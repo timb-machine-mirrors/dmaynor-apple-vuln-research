@@ -206,7 +206,7 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 | DriverKit servers | 5 |
 | Apple Intelligence services | 29+ |
 
-### 2026-03-12 — Phase 2.4: Entitlements (Partial — 3 of 4 subtasks)
+### 2026-03-12 — Phase 2.4: Entitlements Complete (4 of 4 subtasks)
 - Extracted entitlements from 813 system binaries: /usr/bin (112), /usr/sbin (75), /usr/libexec (302), daemons (324)
 - Cataloged 2,377 unique entitlement keys; 1,223 (51.5%) are private (`com.apple.private.*`)
 - Identified 1,296 platform binaries (80.7%) across /usr/bin, /usr/sbin, /usr/libexec, /sbin — all Platform ID 26
@@ -222,6 +222,17 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **amfid** holds set-permissive and can-allow-non-platform — compromising it disables code signing enforcement
   - **rootless.install** held by 15 binaries including cryptexd, storagekitd, system_installd — can write to SIP-protected paths
   - **NVRAM-CSR** writable by 3 binaries — they can modify SIP configuration variables
+  - **M-series comparison (SDK diff method):** 42 definitively new entitlement keys in macOS 26 (not present on M-series):
+    - Exclave subsystem: 6 keys, 29 binary grants — entirely new hardware
+    - Intelligence Platform: 15 keys, 78 grants — broadest new category (38 binaries)
+    - Generative AI/CipherML: 9 keys, 16 grants — on-device inference engine
+    - OS Intelligence: 4 keys — battery/usage prediction
+    - Centauri coprocessor: 2 keys — new always-on sensing coprocessor
+    - task-for-pid-allow completely removed (present on macOS 15)
+    - ANE expanded: adapter weight (LoRA) and large model entitlements added
+    - 234 new private frameworks, 26 new public frameworks vs macOS 15
+    - FoundationModels.framework is new public API for on-device model inference
+    - Key attack surface deltas: Exclave boundary (16 trust boundaries), Intelligence tool-calling (confused deputy), CipherML dynamic model loading (model poisoning), Centauri unsandboxed access
 
 ## Decisions Log
 | Date | Decision | Reasoning |

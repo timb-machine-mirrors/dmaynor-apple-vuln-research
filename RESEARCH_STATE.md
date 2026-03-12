@@ -59,7 +59,7 @@
 - [x] System binary entitlement extraction — 813 binaries with entitlements across /usr/bin (112), /usr/sbin (75), /usr/libexec (302), daemons (324)
 - [x] Platform binary identification — 1,296/1,606 (80.7%) are platform binaries, Platform ID 26
 - [x] Private entitlement catalog — 2,377 unique keys, 1,223 private; 230 with TCC.allow, 6 Exclave keys, 15+ Intelligence keys
-- [~] Compare against M-series entitlement sets
+- [x] Compare against M-series entitlement sets — 42 new keys (Exclave 6, Intelligence 28+, Generative 9), task-for-pid removed, 234 new private frameworks, SDK-diff method
 
 ### 2.5 Frameworks
 - [ ] Private framework inventory

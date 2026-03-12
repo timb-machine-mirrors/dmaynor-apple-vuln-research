@@ -1,0 +1,154 @@
+{
+  "comparison_metadata": {
+    "target": "MacBook Neo (A18 Pro t8140) — macOS 26.3.2 Tahoe (25D2140)",
+    "baseline": "macOS 15 Sequoia (M-series) — via SDK diff + known entitlement sets",
+    "date": "2026-03-12",
+    "method": "SDK framework diff (15.4 vs 26.2) + entitlement catalog analysis + naming convention analysis"
+  },
+  "summary": {
+    "total_entitlement_keys_a18": 2379,
+    "definitively_new_keys_macos26": 42,
+    "new_binary_grants": 152,
+    "total_binary_grants": 12989,
+    "new_grant_percentage": 1.17,
+    "removed_entitlements": ["task-for-pid-allow"],
+    "new_public_frameworks_in_26": 26,
+    "removed_public_frameworks_in_26": 1,
+    "new_private_frameworks_in_26": 234,
+    "removed_private_frameworks_in_26": 29
+  },
+  "new_entitlement_categories": {
+    "exclave_subsystem": {
+      "description": "Secure hardware enclave (Exclave/Conclave) — entirely new to A18 Pro, not present on any M-series",
+      "total_keys": 6,
+      "total_grants": 29,
+      "keys": {
+        "com.apple.private.exclaves.conclave-host": {"count": 16, "holders": ["alwaysonexclavesd", "aonsensed", "audiomxd", "cameracaptured", "historicalaudiod", "micactivityd", "mobileassetd", "corespeechd_system", "WindowServer"]},
+        "com.apple.private.exclaves.kernel-domain": {"count": 6, "holders": ["coreaudiod", "audiomxd", "logd"]},
+        "com.apple.private.vfs.exclave-fs-register": {"count": 4, "holders": ["mobileassetd", "MobileAssetEarlyBootTask", "MSUEarlyBootTask"]},
+        "com.apple.private.exclaves.indicator_min_on_time": {"count": 1, "holders": ["WindowServer"]},
+        "com.apple.private.exclaves.conclave-spawn": {"count": 1, "holders": ["xpcproxy"]},
+        "com.apple.private.exclaves.boot": {"count": 1, "holders": ["init_exclavekit"]}
+      },
+      "security_implications": "Compromising any conclave-host daemon allows injecting code into Exclave environment. kernel-domain grants kernel-level Exclave access to only 3 userspace daemons."
+    },
+    "intelligence_platform": {
+      "description": "Apple Intelligence orchestration — new subsystem for on-device AI inference and coordination",
+      "total_keys": 15,
+      "total_grants": 78,
+      "keys": {
+        "com.apple.private.intelligenceplatform.use-cases": 38,
+        "com.apple.private.intelligenceplatform.client-identifier": 16,
+        "com.apple.private.intelligenceplatform.views.read-only": 6,
+        "com.apple.intelligenceplatform.View": 5,
+        "com.apple.intelligenceplatform.Sysdiagnose": 2,
+        "com.apple.intelligenceflow.context": 2,
+        "com.apple.intelligenceflow.internal": 1,
+        "com.apple.intelligenceflow.toolbox": 1,
+        "com.apple.intelligenceflow.uiContext": 1,
+        "com.apple.intelligentrouting.recommendationservice": 1,
+        "com.apple.intelligenceplatform.IntelligencePlatformComputeService": 1,
+        "com.apple.intelligenceplatform.EntityResolution": 1,
+        "com.apple.intelligenceplatform.Coordination": 1,
+        "com.apple.private.security.storage.IntelligencePlatform": 1,
+        "com.apple.private.security.storage.AppleIntelligencePlatform": 1
+      },
+      "security_implications": "38 binaries can access intelligence use-cases — broadest new entitlement category. intelligenceflow.toolbox enables tool-calling framework access."
+    },
+    "generative_ai": {
+      "description": "Generative AI / CipherML inference — on-device model execution",
+      "total_keys": 9,
+      "total_grants": 16,
+      "keys": {
+        "com.apple.generativeexperiences.availabilityService": 7,
+        "com.apple.generativeexperiences.sysdiagnose": 2,
+        "com.apple.private.ciphermld.allow": 2,
+        "com.apple.CipherMLService.allow": 1,
+        "com.apple.private.ciphermld.dynamicUseCase.allow": 1,
+        "com.apple.generativeexperiences.textcomposition": 1,
+        "com.apple.generativeexperiences.FailureTracking": 1,
+        "com.apple.generativeexperiences.availabilityService.waitlistStatus": 1,
+        "com.apple.generativeexperiences.availabilityService.secureWriteCloudSubscriptionFeaturesAvailability": 1
+      },
+      "security_implications": "ciphermld.allow grants direct on-device ML inference — only 2 daemons have this. dynamicUseCase.allow enables runtime model loading."
+    },
+    "os_intelligence": {
+      "description": "OS-level intelligence features — battery/charging/usage prediction",
+      "total_keys": 4,
+      "total_grants": 15,
+      "keys": {
+        "com.apple.osintelligence.charging": 6,
+        "com.apple.osintelligence.battery": 6,
+        "com.apple.osintelligence.inactivity": 2,
+        "com.apple.osintelligence.lastlock": 1
+      }
+    },
+    "centauri_coprocessor": {
+      "description": "Centauri coprocessor communication — new coprocessor framework on A18",
+      "total_keys": 2,
+      "total_grants": 14,
+      "keys": {
+        "com.apple.centaurid.xpc": 12,
+        "com.apple.private.applecentaurimanager.user-access": 2
+      },
+      "security_implications": "aonsensed has DriverKit access to AppleCentauriControl — direct coprocessor access from an unsandboxed daemon"
+    },
+    "misc_new": {
+      "description": "Other new-to-26 keys",
+      "keys": {
+        "com.apple.private.security.storage.MobileAssetGenerativeModels": 15,
+        "com.apple.batteryintelligenced.batteryanalysis-read": 8,
+        "com.apple.private.diagnostic-intelligence": 4,
+        "com.apple.runningboard.assertions.WiFiAware": 2,
+        "AppleIntelligence.Availability": 1,
+        "com.apple.aned.private.adapterWeight.allow": 1,
+        "com.apple.developer.ane.increased-model-size-limit": 2
+      }
+    }
+  },
+  "removed_from_m_series": {
+    "task_for_pid_allow": {
+      "description": "com.apple.security.get-task-allow / task-for-pid-allow removed from all system binaries",
+      "security_impact": "Significant hardening — prevents process injection via task_for_pid Mach trap",
+      "note": "get-task-allow still present on 3 binaries for debugging, but task-for-pid-allow completely gone"
+    }
+  },
+  "changed_on_a18": {
+    "ane_entitlements": {
+      "description": "ANE entitlements expanded for Exclave-native operation",
+      "new_keys": ["com.apple.aned.private.adapterWeight.allow", "com.apple.developer.ane.increased-model-size-limit"],
+      "note": "Adapter weights are Intelligence-era — enable LoRA-style model customization on ANE"
+    },
+    "driverkit_entitlements": {
+      "description": "DriverKit unchanged in key count (5) but Centauri adds new userclient-access target",
+      "new_targets": ["com.apple.driver.AppleCentauriControl"]
+    }
+  },
+  "unchanged_categories": {
+    "tcc": {"keys": 19, "note": "Same structure as macOS 15, no new TCC key types"},
+    "kernel_task": {"keys": 23, "note": "Same set minus task-for-pid"},
+    "rootless_sip": {"keys": 58, "note": "Same structure"},
+    "amfi": {"keys": 8, "note": "Same structure"},
+    "driverkit": {"keys": 5, "note": "Same key names, new targets"},
+    "nvram": {"keys": 10, "note": "Same structure"}
+  },
+  "new_frameworks_security_relevant": [
+    "AlwaysOnExclavesServices.framework",
+    "AppleIntelligenceReporting.framework",
+    "AppleIntelligenceReportingProcessing.framework",
+    "CallIntelligence.framework",
+    "CommunicationTrust.framework",
+    "CodesignKit.framework",
+    "GenerativePartnerService.framework",
+    "GenerativePartnerServiceUI.framework",
+    "IntelligencePlatformDataActions.framework",
+    "IntelligencePlatformQuery.framework",
+    "IntelligenceSimulation.framework",
+    "IntelligenceTasksEngine.framework",
+    "LocalAuthenticationCredentialServices.framework",
+    "MapsIntelligence.framework",
+    "SensingPredictExclaveDaemon.framework",
+    "UIIntelligenceInteraction.framework",
+    "VideoIntelligence.framework"
+  ]
+}
