@@ -144,7 +144,7 @@
 - [x] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does — 197KB Swift daemon, root, NO sandbox, auto-restart (crash/exit/demand). Launches com.apple.conclave.AlwaysOnExclaves, runs AOE worker+message threads via _exclaves_ctl_trap. XPC forwarder with entitlement check. Links Tightbeam + AlwaysOnExclavesServices (shared cache). Only 1 entitlement (conclave-host). Low code complexity but high blast radius if compromised. Exclave hosts always-on audio/sensors/ML. Sandbox should be added — requirements are narrow and expressible.
 
 ### 5.4 Unprivileged IOKit UserClient Fuzzing Targets
-- [~] Build PoC to open each of the 21 unprivileged UserClients
-- [~] Enumerate external methods per UserClient — method count, input/output structs
+- [x] Build PoC to open each of the 21 unprivileged UserClients — built uc_scanner tool (tools/custom/uc-scanner/), 17/21 opened (4 failed: RTBuddy needs per-nub match, DCP/Dock need connected devices), 12 services have succeeding selectors, 15 total no-arg successes
+- [x] Enumerate external methods per UserClient — method count, input/output structs — 6-probe scan per selector (no-args, scalar-in, scalar-out, struct-in, struct-out, inout). AppleKeyStore: 424 reachable + 3 succeed + 17 scalar-sensitive. IOSurfaceRoot: 512 catch-all. AppleAPFSContainer: 73 reachable + 13 struct-sensitive. AMFI: 9 reachable + 7 struct-sensitive. AppleFDEKeyStore/MobileApNonce/HIDTransport fully gated (NotPrivileged). Full JSON: artifacts/iokit-userclient/uc-method-scan.json
 - [ ] Identify highest-value targets based on method count and kernel access
 - [ ] Create fuzzing harness framework for IOKit UserClients

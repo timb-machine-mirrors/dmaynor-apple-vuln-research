@@ -2,6 +2,23 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.4: UserClient PoC + Method Enumeration
+- **Built `uc_scanner` tool** (`tools/custom/uc-scanner/`) — C program that opens each service, probes 512 selectors with 6 calling conventions
+- **17/21 services opened** (4 failed: RTBuddyService needs per-nub matching, DCPAVDevice/DCPDPDevice/DockChannel need connected hardware)
+- **12 services have succeeding selectors**, **15 total selectors succeed with no arguments**
+- **Tier 1 fuzzing targets (highest value):**
+  - **AppleKeyStore: 424 reachable methods** (BadArg), 3 succeed (sel 0,1,16 return scalar+struct), 80 NotPrivileged. 17 selectors change behavior with scalar input (privilege check). Largest unprivileged kernel attack surface.
+  - **IOSurfaceRoot: 512 catch-all methods** — all selectors dispatched, all return BadArg. Use IOSurface framework API for structured calls. Historical jailbreak target.
+  - **AppleAPFSContainer: 73 reachable methods**, 1 succeeds (sel 33). 13 struct-sensitive selectors. APFS volume/snapshot/encryption operations.
+- **Tier 2 targets:**
+  - **AMFI: 9 reachable**, 2 succeed (sel 4, 17 = CS policy queries). 7 struct-sensitive (entitlement query blobs).
+  - **AppleAuthCP: 15 reachable**, 0 succeed. MFi authentication chip, 20 scalar-sensitive.
+  - **IOAESAccelerator: 2 reachable**, 1 succeeds (sel 2 returns HW AES info).
+- **Fully gated (not fuzzable unprivileged):** AppleFDEKeyStore (502/512 NotPrivileged), AppleMobileApNonce (all NotPrivileged), AppleHIDTransportDevice (all NotPrivileged), AppleNVMeController (all Error catch-all)
+- **AppleKeyStore sel 3,4,13,23,27 etc.:** Change from BadArg to NotPrivileged when given 1 scalar — these check a scalar privilege value before the operation. Finding the right value bypasses initial gate.
+- Finding: `findings/os/iokit-userclient-fuzzing-targets.md`
+- Artifacts: `artifacts/iokit-userclient/uc-method-scan.json`
+
 ### 2026-03-12 — Phase 5.3: SPTM/TXM Trust Boundary Analysis
 - **GXF (Guarded eXecution Framework)** provides 3-level privilege hierarchy: GL2 (SPTM), GL1 (Secure Kernel/ExclaveOS), GL0 (TXM/Conclaves)
 - **SPTM** (GL2, highest): Sole authority over page tables and frame retyping. 185KB chip-specific firmware (`sptm.t8140.release.im4p`). 14 exported kernel symbols, `sptm_retype` most security-critical.
