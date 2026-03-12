@@ -45,9 +45,27 @@ State files:
 - Custom tools go in `tools/custom/<tool-name>/` with docs in `tools/registry/`
 
 ## Hardware
-- **Target:** MacBook Neo (Mac17,5) — Apple A18 Pro, 6 cores (2P+4E), 8GB RAM, macOS 26 Tahoe
+- **Target:** MacBook Neo (Mac17,5) — Apple A18 Pro (t8140), 6 cores (2P+4E), 8GB RAM, macOS 26 Tahoe (25D2140)
 - **Baselines:** MacBook Air M5 (clean, unopened), MacBook Air M3
 - **Lab equipment:** Saleae 16/16, Rigol oscilloscope, Tigard, Bus Pirate v3/v5, Dreamscope
+
+## Cross-Platform Research Strategy
+The A18 Pro (t8140) is identical silicon to iPhone 16 Pro. MacBook Neo serves as an iPhone research proxy:
+- **Shared**: kernel, IOKit, DART, SEP, ANE, GPU, ISP silicon and drivers (42 iOS-shared kexts = 17%)
+- **Mac advantages**: no app sandbox by default, dtrace/lldb/kperf available, SIP can be disabled, DriverKit debuggable in userspace
+- **Porting barriers**: iPhone has stricter entitlement checks, app sandbox limits service reach, no permissive boot
+- **Mac-only surfaces**: MediaTek MT7932 WiFi/BT (iPhone uses Broadcom)
+- **Strategy**: develop and test IOKit/Mach/kernel primitives on Mac where you have visibility, then assess iPhone applicability
+
+## Priority Attack Surfaces
+1. 240 unprotected UserClients (only 7 entitlements gate any)
+2. MediaTek MT7932 WiFi/BT (first MTK in Mac, test-driver entitlement in prod BT)
+3. Apple Intelligence (29+ services, 12+ daemons, tool-calling framework)
+4. Exclave framework (16+ services, active development)
+5. 21 DART units (all `dart,t8110` — single bug affects all coprocessors)
+6. ISP (67MB MMIO, 7 DARTs, firmware loads pre-kernel)
+7. Video codecs AVE2+AVD (1.6MB combined, historical targets)
+8. AGXDeviceUserClient (45 instances, complex GPU interface)
 
 ## Safety Rules
 - Don't brick the machine. Observe first, modify carefully.
