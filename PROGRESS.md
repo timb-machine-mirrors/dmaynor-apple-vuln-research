@@ -288,6 +288,23 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **39 IOKit-triggered daemons** — USB device insertion triggers daemon activation before user interaction.
   - **83% root dominance** — macOS daemon privilege model is significantly less de-privileged than iOS.
 
+### 2026-03-12 — Phase 3.1: WiFi Chipset and Driver Analysis
+- **MediaTek MT7932** "Sunrise/IZUBA" — first MediaTek WiFi in any Mac (all prior used Broadcom)
+- Silicon revision A1, PCIe Gen2 x1, vendor 0x14C3, device 0x7932
+- WiFi 6E (802.11ax) on 2.4/5/6 GHz, 59 channels on 6 GHz, no WiFi 7
+- **DriverKit architecture** — entire driver runs in userspace (`com.apple.AppleSunriseWLAN.dext`, 11.2 MB)
+- Minimal kernel shim (`com.apple.driver.AppleSunrise`) + CoreCapture logging
+- 8 virtual interface personalities: Infra, AWDL, SoftAP, NAN Discovery, NAN Data, 2x LowLatency, CoreCapture
+- Separate DART domains for WiFi (0x40) and Bluetooth (0x41)
+- **Key security findings:**
+  - **`allow-any-userclient-access = true` (CRITICAL)** — any process can open IO80211APIUserClient. No entitlement gate at DEXT level. Widest possible local WiFi attack surface.
+  - **DEV + MFG firmware shipped in production** — IZUBA_DEV_W7932_2.bin and IZUBA_WIFI_MFG_MT7932_2.bin present. If loadable, may expose debug/test interfaces.
+  - **First MediaTek = unaudited firmware** — 1.19 MB ARM firmware, entirely new target vs well-audited Broadcom.
+  - **WiFi Aware (NAN) interfaces** — new complex protocol, less mature, own UserClient instances.
+  - **6 GHz AWDL** — new capability, expands over-the-air attack surface.
+  - **CoreCapture diagnostics** — core dumps enabled, diagnostic pipes potentially accessible without entitlements.
+  - **BCM4387 compat strings** — device tree declares Broadcom compatibility despite MediaTek silicon.
+
 ### 2026-03-12 — Phase 3.1: USB-C Controller and Capabilities
 - **2 USB-C ports, NO Thunderbolt** — dramatically reduced external attack surface vs M-series MacBooks
 - USB controller: `AppleT8140USBXHCI` (Synopsys DWC3 IP, T8140-specific driver)
