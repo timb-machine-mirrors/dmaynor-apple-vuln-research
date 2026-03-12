@@ -10,7 +10,7 @@ Extended fuzzing and probing of the three highest-value unprivileged IOKit UserC
 50K iterations on AppleKeyStore, 20K on AppleAPFSContainer, framework-level probing on IOSurfaceRoot.
 
 **Key findings:**
-- **AppleKeyStore:** 436 interesting results across 50K iterations. Only sel 0, 1, 16, 19 trigger non-standard behavior. Sel 0,1,16 are info queries that succeed with any input. **Sel 19 returns 0xe00002e2 (kIOReturnNoResources)** — a unique error not seen on other selectors.
+- **AppleKeyStore:** 436 interesting results across 50K iterations. Only sel 0, 1, 16, 19 trigger non-standard behavior. Sel 0,1,16 are info queries that succeed with any input. **Sel 19 returns 0xe00002e2 (kIOReturnNotPermitted)** — a unique error not seen on other selectors. This is `OblitClassD` (obliterate class D keys) — permission-denied, not resource shortage.
 - **AppleKeyStore scalar-gated selectors:** All 12 tested selectors (3,4,13,23,27,31,42,43,55,57,58,68) return BadArg regardless of scalar values 0-0xFFFFFFFF. Need struct input, not just scalars.
 - **AppleAPFSContainer:** 0 interesting findings in 20K iterations. All random inputs return expected error codes. Well-hardened.
 - **IOSurfaceRoot:** Framework API works fully from unprivileged user. **2GB IOSurface allocations succeed** (memory pressure concern). Surface creation, memory mapping, Mach port sharing, property set/get all operational. Raw selectors all return BadArg.
@@ -32,7 +32,7 @@ Extended fuzzing and probing of the three highest-value unprivileged IOKit UserC
 | 0 | 105 | SUCCESS | 0x00000000 | Info query — always succeeds |
 | 1 | 124 | SUCCESS | 0x00000000 | Info query — always succeeds |
 | 16 | 107 | SUCCESS | 0x00000000 | Status check — always succeeds, <2us |
-| 19 | 100 | UNEXPECTED | 0xe00002e2 | **NoResources** — unique error |
+| 19 | 100 | UNEXPECTED | 0xe00002e2 | **NotPermitted** — OblitClassD, unique error |
 
 No other selectors (out of 512) produced interesting results. The remaining ~49,564
 iterations all returned standard BadArg (0xe00002c2) or NotPrivileged (0xe00002c1).
@@ -51,20 +51,45 @@ iterations all returned standard BadArg (0xe00002c2) or NotPrivileged (0xe00002c
 to do significantly more work. Sel 1 is a keychain bag status query that processes
 scalar inputs as key identifiers — certain values may trigger SEP communication.
 
-### Selector 19 (NoResources)
+### Selector 19 (NotPermitted — OblitClassD) [CORRECTED]
 
-Sel 19 consistently returns `0xe00002e2` (kIOReturnNoResources) regardless of input:
-- No args → NoResources
-- 1 scalar → NoResources
-- Struct input → NoResources
-- Scalar + struct → NoResources
+**Error code correction:** `0xe00002e2` is `kIOReturnNotPermitted`, NOT `kIOReturnNoResources`
+(`kIOReturnNoResources` is `0xe00002be`). This changes the analysis significantly.
 
-This is distinct from the other 508 selectors which return BadArg or NotPrivileged.
-kIOReturnNoResources indicates the kernel attempted to allocate a resource for this
-operation but failed. Possible interpretations:
-1. This is a keybag creation selector that needs SEP resources
-2. The resource pool for this operation type is exhausted
-3. The error masks a deeper access control check
+Sel 19 consistently returns `0xe00002e2` (kIOReturnNotPermitted) regardless of input:
+- No args → NotPermitted
+- 1 scalar → NotPermitted
+- Struct input → NotPermitted
+- Scalar + struct → NotPermitted
+
+Based on XNU source analysis (`AppleKeyStore.h`, `content_protection_test.c`), selector 19
+is `kAppleKeyStoreOblitClassD` — an operation to obliterate (destroy) all Class D encryption
+keys. The kernel checks a permission/state condition BEFORE examining arguments.
+
+This is a **permission gate**, not a resource issue:
+1. The operation likely requires specific entitlements (`com.apple.private.applekeystore.*`)
+2. May also require device to be in a specific state (e.g., unlocked, DFU)
+3. The fast rejection time (2-3us) confirms no argument processing occurs
+4. This is NOT exploitable from unprivileged context — it's a clean permission denial
+
+### Historical Selector Map (from XNU sources)
+
+| Sel | Operation | Notes |
+|-----|-----------|-------|
+| 0 | initUserClient / getStatus | Succeeds unprivileged |
+| 1 | getKeyBagInfo | Succeeds unprivileged, processes scalar as key ID |
+| 2 | KeyBagCreate | Entitlement-gated |
+| 3 | KeyBagCopyData | scalar=[keybag_id], struct_out=0x8000 |
+| 4 | KeyBagRelease | scalar=[keybag_id] |
+| 6 | KeyBagCreateWithData | struct_in=keybag_blob TLV, scalar_out=[id] |
+| 10 | KeyWrap | scalar=[keybag_id, key_class], struct=key_data |
+| 11 | KeyUnwrap | scalar=[keybag_id, key_class], struct=wrapped_key |
+| 12 | KeyBagUnlock | scalar=[keybag_id], struct=passcode |
+| 13 | KeyBagLock | scalar=[keybag_id] |
+| 16 | getOSType / isReady | Succeeds unprivileged |
+| 19 | OblitClassD | NotPermitted (permission gate) |
+| 20-30 | Identity/persona ops | AKSIdentity* family |
+| 31-70 | Ref key ops | create/encrypt/decrypt/wrap/unwrap/sign/attest |
 
 ### Scalar-Gated Selectors (12 tested)
 
@@ -150,18 +175,28 @@ fuzzing would require reverse-engineering APFS private API structures from
 
 ## Recommendations for Future Work
 
-1. **AppleKeyStore sel 19:** Investigate why kIOReturnNoResources is returned. This may
-   indicate a keybag creation path that could be exploited if resources can be freed.
+1. **AppleKeyStore sel 19 (OblitClassD):** [DEPRIORITIZED] Now identified as a clean
+   permission gate (kIOReturnNotPermitted). Not exploitable from unprivileged context.
 
 2. **AppleKeyStore sel 1 timing:** The 5828us outlier needs investigation. If certain
-   scalar values cause SEP communication, this could be a timing oracle.
+   scalar values cause SEP communication, this could be a timing oracle for keybag
+   enumeration.
 
 3. **IOSurface memory exhaustion:** Build a PoC that creates maximum-size surfaces
    to test jetsam behavior and potential kernel panic on OOM.
 
-4. **APFS structured fuzzing:** Extract APFS operation structs from `diskutil` and
+4. **IOSurface property injection:** Test whether WindowServer or GPU drivers read
+   custom IOSurface properties without type validation. Type confusion potential.
+
+5. **AppleKeyStore struct-aware fuzzing:** Use reversed struct formats from XNU sources
+   (aks_raw_key_t, keybag TLV format, passcode_change_struct) to build structure-aware
+   mutations for the ~70 selectors that return BadArgument.
+
+6. **APFS structured fuzzing:** Extract APFS operation structs from `diskutil` and
    `fsck_apfs` binaries to build structure-aware mutations.
 
-5. **AppleKeyStore struct+scalar combined:** The scalar-gated selectors need struct
-   input. Reverse AppleKeyStore struct formats from `security` command and
-   Security.framework.
+## Corrections Log
+
+- **2026-03-12 (Phase 5.7):** Error code 0xe00002e2 corrected from kIOReturnNoResources
+  to kIOReturnNotPermitted. Sel 19 identified as OblitClassD via XNU source analysis.
+  kIOReturnNoResources is actually 0xe00002be.

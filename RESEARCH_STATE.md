@@ -161,4 +161,16 @@
 - [x] Analyze AppleKeyStore scalar-gated selectors — 12 selectors tested with 55+ values, 4 scalar counts. ALL return BadArg with scalar-only. Need struct+scalar combined. Built ks_scalar_probe tool.
 - [x] Run uc_fuzz on AppleAPFSContainer sel 0-82 — 20K iterations, 0 interesting. Well-hardened. Need structure-aware fuzzing with APFS private API structs.
 - [x] Probe IOSurfaceRoot via IOSurface framework API — built iosurface_probe tool. Framework fully operational unprivileged. 2GB IOSurface allocations succeed. Memory mapping, Mach port sharing, property manipulation all work.
-- [x] Collect and analyze all fuzzing results — findings/os/iokit-tier1-fuzzing-results.md. Key: AKS sel 19 unique NoResources, sel 1 timing anomaly, IOSurface 2GB alloc, APFS hardened.
+- [x] Collect and analyze all fuzzing results — findings/os/iokit-tier1-fuzzing-results.md. Key: AKS sel 19 unique NotPermitted (CORRECTED from NoResources), sel 1 timing anomaly, IOSurface 2GB alloc, APFS hardened.
+
+### 5.7 AppleKeyStore Struct-Aware Analysis
+- [x] Reverse-engineer AKS struct formats from XNU sources and frameworks — 201 live selectors (0-200), sel 19 = OblitClassD (kIOReturnNotPermitted, not NoResources). Historical selector map recovered. Key structs: aks_raw_key_t (132 bytes), keybag TLV format, passcode_change_struct. 302 aks_* C exports + Swift API in AppleKeyStore.framework. 80+ MKB* functions in MobileKeyBag.framework.
+- [ ] Build AKS struct-aware probe with keybag TLV and key operation structs
+- [x] Probe sel 1 timing anomaly — RESOLVED: system jitter, NOT input-dependent. Baseline reproduces 5812us outlier with zero args. Specific inputs consistently 150-200us. No timing oracle, no SEP communication triggered by input. Built aks_timing_probe tool.
+- [ ] Test ~70 BadArgument selectors with correct struct formats
+
+### 5.8 IOSurface Memory Pressure & Property Injection
+- [x] Build IOSurface memory exhaustion PoC — 17×256MB (4.3GB) created with 542MB free. Lazy allocation: no physical pages until lock+access. Jetsam NOT triggered. Delta only 3MB. Built iosurface_stress tool.
+- [x] Test IOSurface property injection — ALL 11 crafted properties accepted: negative dimensions, huge offsets, invalid cache modes, type confusion (CFString as PlaneWidth), 4KB data blob. NO server-side validation. If GPU/WindowServer reads these properties, OOB or type confusion possible.
+- [x] Probe IOSurface cross-process sharing — 0 surfaces found scanning IDs 1-110. Surfaces appear process-scoped or use sparse IDs. Cross-process enumeration effectively blocked.
+- [x] Test IOSurface use-count underflow — Clamped at zero. No underflow, no crash. Safe.

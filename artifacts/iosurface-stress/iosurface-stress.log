@@ -1,0 +1,52 @@
+=== IOSurface Stress & Security Probe ===
+PID: 61944, UID: 501
+
+=== Test 1: Memory Exhaustion (max 20 surfaces) ===
+  Free memory before: 542 MB
+  [  1] ID=12 alloc=256 MB  free=542 MB
+  [  2] ID=18 alloc=256 MB  free=542 MB
+  [  3] ID=22 alloc=256 MB  free=542 MB
+  [  4] ID=25 alloc=256 MB  free=542 MB
+  [  6] ID=31 alloc=256 MB  free=542 MB
+  [  8] ID=35 alloc=256 MB  free=542 MB
+  [ 10] ID=38 alloc=256 MB  free=542 MB
+  [ 12] ID=40 alloc=256 MB  free=542 MB
+  [ 14] ID=43 alloc=256 MB  free=542 MB
+  [ 16] ID=45 alloc=256 MB  free=542 MB
+  SAFETY STOP: 4GB total allocated
+  Created 17 surfaces
+  Free memory after: 542 MB (delta: 0 MB)
+  PID still alive: 61944 (we survived)
+  Free memory after release: 542 MB (recovered: 0 MB)
+
+=== Test 2: Property Injection ===
+  Surface ID=12
+  [IOSurfaceColorSpace] set=0xdeadbeef readback=0xdeadbeef (crafted color space)
+  [IOSurfacePlaneWidth] set=0xffffffff readback=0xffffffff (negative plane width)
+  [IOSurfacePlaneHeight] set=0xffffffff readback=0xffffffff (negative plane height)
+  [IOSurfacePlaneBytesPerRow] set=0x7fffffff readback=0x7fffffff (huge plane BPR)
+  [IOSurfacePlaneOffset] set=0xffffffff readback=0xffffffff (huge plane offset)
+  [IOSurfacePlaneSize] set=0x0 readback=0x0 (zero plane size)
+  [IOSurfaceElementWidth] set=0x0 readback=0x0 (zero element width)
+  [IOSurfaceElementHeight] set=0x0 readback=0x0 (zero element height)
+  [IOSurfacePlaneBase] set=0x41414141 readback=0x41414141 (crafted plane base)
+  [IOSurfaceCacheMode] set=0xff readback=0xff (invalid cache mode)
+  [IOSurfaceIsGlobal] set=0x1 readback=0x1 (force global flag)
+  [TypeConfusion] PlaneWidth set as string: typeID=7 (CFString)
+  [LargeBlob] 4KB data property: STORED
+
+=== Test 3: Cross-Process Surface Enumeration ===
+  Our surface ID: 12
+  Scanned IDs 1-112: found 0 surfaces from other processes
+
+=== Test 4: Use-Count Underflow ===
+  Surface ID=12
+  Initial: IsInUse=0, Seed=0
+  After +1: IsInUse=1, Seed=0
+  After -1: IsInUse=0, Seed=0
+  After -1 (underflow?): IsInUse=0, Seed=0
+  After 5 more decrements: IsInUse=0, Seed=0
+  After +1 from underflow: IsInUse=1, Seed=0
+  After 10 increments: IsInUse=1, Seed=0
+
+=== Done ===

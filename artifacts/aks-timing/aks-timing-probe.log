@@ -1,0 +1,47 @@
+=== AppleKeyStore Timing Oracle Probe ===
+PID: 61943, UID: 501
+
+Opened AppleKeyStore connection: 0x1513
+
+
+=== Baseline Timing (10 calls each, no args) ===
+  sel  0: min=   19 us avg=   40 us max=  152 us ret=0x00000000
+  sel  1: min=  160 us avg=  697 us max= 5420 us ret=0x00000000
+  sel 16: min=    1 us avg=    1 us max=    2 us ret=0x00000000
+=== Sweep sel 1, scalar[0] = 0..1000 ===
+  Found 0 slow calls (>500 us) in range 0-1000
+
+=== Sweep sel 1, 4 scalars ===
+  norm: [all-zero] avg=130 us max=131 us ret=0x00000000
+  norm: [s0=1] avg=130 us max=135 us ret=0x00000000
+  norm: [s1=1] avg=130 us max=139 us ret=0x00000000
+  norm: [s2=1] avg=135 us max=137 us ret=0x00000000
+  norm: [s3=1] avg=123 us max=128 us ret=0x00000000
+  norm: [s0=max32] avg=127 us max=135 us ret=0x00000000
+  norm: [s0=max64] avg=125 us max=128 us ret=0x00000000
+  norm: [all-ones] avg=135 us max=142 us ret=0x00000000
+  norm: [s0=2 (system keybag?)] avg=120 us max=131 us ret=0x00000000
+  norm: [s0=3] avg=129 us max=133 us ret=0x00000000
+  norm: [s0=0xFF] avg=116 us max=119 us ret=0x00000000
+  norm: [s0=0x100] avg=110 us max=111 us ret=0x00000000
+  norm: [s0=0x1000] avg=122 us max=135 us ret=0x00000000
+  norm: [s0=fake_handle] avg=129 us max=133 us ret=0x00000000
+  norm: [s0=501 (user UID)] avg=124 us max=127 us ret=0x00000000
+  norm: [s1=501 (user UID)] avg=141 us max=148 us ret=0x00000000
+  norm: [s2=501 (user UID)] avg=127 us max=131 us ret=0x00000000
+
+=== Sweep sel 1, 4 scalars + struct ===
+  norm: [zeros-256] avg=123 us max=129 us ret=0x00000000
+  norm: [0xFF-256] avg=130 us max=133 us ret=0x00000000
+  norm: [0x41-256] avg=127 us max=131 us ret=0x00000000
+  norm: [zeros-128] avg=137 us max=153 us ret=0x00000000
+  norm: [zeros-64] avg=131 us max=139 us ret=0x00000000
+  norm: [zeros-32] avg=129 us max=135 us ret=0x00000000
+  norm: [zeros-16] avg=131 us max=133 us ret=0x00000000
+  norm: [zeros-8] avg=123 us max=130 us ret=0x00000000
+  norm: [zeros-4] avg=128 us max=132 us ret=0x00000000
+
+  Random struct sweep (100 iterations):
+  Random sweep: min=109 us avg=128 us max=158 us
+
+=== Done ===

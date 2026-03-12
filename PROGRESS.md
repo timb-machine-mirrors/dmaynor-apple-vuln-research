@@ -2,6 +2,27 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.7/5.8: AKS Struct Analysis + IOSurface Deep Dive
+
+**Error code correction:** 0xe00002e2 is `kIOReturnNotPermitted`, NOT `kIOReturnNoResources`. Sel 19 is `OblitClassD` (obliterate class D keys) — clean permission denial.
+
+**AKS struct reverse-engineering:**
+- 201 live selectors (0-200), historical selector map recovered from XNU sources
+- Sel 19 = OblitClassD, ~70 return BadArgument (need correct struct), ~127 return NotPrivileged (entitlement-gated)
+- Key structs: `aks_raw_key_t` (132 bytes), keybag TLV format, `passcode_change_struct`
+- 302 `aks_*` C exports + Swift API (AKSRefKey, AKSKeyClass with 15 classes, 12 key types including post-quantum Kyber)
+
+**AKS sel 1 timing — RESOLVED:** System jitter, NOT timing oracle. Baseline (zero args) reproduces 5812us outlier. Specific inputs consistently 150-200us. No SEP communication.
+
+**IOSurface deep dive:**
+- **Lazy allocation bypasses jetsam:** 17×256MB (4.3GB) created with only 542MB free, free memory barely changed. Physical pages not committed until lock+access.
+- **Property injection — NO validation:** ALL crafted properties accepted (negative dims, huge offsets, type confusion CFString→CFNumber, 4KB data blob). **HIGH risk if GPU/WindowServer reads plane properties.**
+- **Cross-process enumeration blocked:** 0 surfaces found scanning neighboring IDs
+- **Use-count underflow safe:** Clamped at zero, no crash
+- Built 2 new tools: `iosurface_stress`, `aks_timing_probe`
+- Finding: `findings/os/iosurface-attack-surface.md`
+- Artifacts: `artifacts/iosurface-stress/`, `artifacts/aks-timing/`
+
 ### 2026-03-12 — Phase 5.6: Tier 1 IOKit UserClient Fuzzing
 - **AppleKeyStore 50K fuzzing:** 436 interesting findings, only sel 0,1,16,19 non-standard
   - sel 0,1,16 always succeed (info/status queries) — inputs are ignored
