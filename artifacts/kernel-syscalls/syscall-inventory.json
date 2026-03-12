@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "date": "2026-03-12",
+    "target": "MacBook Neo (Mac17,5)",
+    "chip": "A18 Pro (t8140)",
+    "kernel": "xnu-12377.91.3~2/RELEASE_ARM64_T8140",
+    "os": "macOS 26.3.2 (25D2140)",
+    "phase": "3.3",
+    "task": "System call table analysis"
+  },
+  "bsd_syscalls": {
+    "defined_count": 459,
+    "max_number": 558,
+    "unused_slots": 99,
+    "new_in_macos26": [
+      {"name": "funmount", "number": 164},
+      {"name": "coalition_policy_set", "number": 556},
+      {"name": "coalition_policy_get", "number": 557}
+    ],
+    "recent_additions": [
+      {"name": "objc_bp_assist_cfg_np", "number": 535},
+      {"name": "tracker_action", "number": 546},
+      {"name": "debug_syscall_reject", "number": 547},
+      {"name": "debug_syscall_reject_config", "number": 548},
+      {"name": "graftdmg", "number": 549},
+      {"name": "map_with_linking_np", "number": 550},
+      {"name": "freadlink", "number": 551},
+      {"name": "record_system_event", "number": 552},
+      {"name": "mkfifoat", "number": 553},
+      {"name": "mknodat", "number": 554},
+      {"name": "ungraftdmg", "number": 555}
+    ],
+    "high_interest_categories": {
+      "skywalk_networking": {"count": 12, "range": "503-514", "syscalls": ["nexus_open", "nexus_register", "nexus_deregister", "nexus_create", "nexus_destroy", "nexus_get_opt", "nexus_set_opt", "channel_open", "channel_get_info", "channel_sync", "channel_get_opt", "channel_set_opt"]},
+      "necp": {"count": 5, "numbers": [460, 501, 502, 522, 523]},
+      "memorystatus": {"count": 3, "numbers": [440, 453, 534]},
+      "guarded_fd": {"count": 7, "numbers": [441, 442, 443, 484, 485, 486, 487]},
+      "coalition": {"count": 5, "numbers": [458, 459, 532, 556, 557]},
+      "persona": {"count": 1, "numbers": [494]},
+      "debug": {"count": 4, "numbers": [529, 535, 547, 548]},
+      "dmg_graft": {"count": 2, "numbers": [549, 555]}
+    }
+  },
+  "mach_traps": {
+    "approximate_count": 60,
+    "categories": {
+      "vm_memory": 6,
+      "port_management": 14,
+      "messaging": 4,
+      "task_thread_host": 11,
+      "timer": 5,
+      "semaphore": 7,
+      "misc": 10
+    },
+    "a18_specific_traps": [
+      {"name": "_exclaves_ctl_trap", "risk": "P0", "purpose": "Exclave control — direct userspace-to-Exclave entry"},
+      {"name": "_kernel_image4_monitor_trap", "risk": "P1", "purpose": "SPTM Image4 monitor — boot chain verification"},
+      {"name": "crossarch_trap", "risk": "P2", "purpose": "Cross-architecture trap — unknown (Rosetta? heterogeneous compute?)"}
+    ],
+    "critical_traps": [
+      {"name": "mach_msg2_trap", "risk": "P0", "reason": "New fast-path IPC — affects ALL Mach messaging"},
+      {"name": "iokit_user_client_trap", "risk": "P1", "reason": "Fast path to 240 unprotected UserClients"},
+      {"name": "task_for_pid", "risk": "P1", "reason": "Restricted but historically exploited"}
+    ]
+  },
+  "exclave_kernel_exports": [
+    "exclaves_register_xrt_hosted_callbacks",
+    "exclaves_get_status",
+    "exclaves_sensor_start",
+    "exclaves_sensor_stop",
+    "exclaves_sensor_status",
+    "exclaves_sensor_tick_rate",
+    "exclaves_display_healthcheck_rate"
+  ],
+  "sptm_symbols": {
+    "sptm_retype": true,
+    "sptm_cputrace_functions": 13,
+    "legacy_ppl_references": ["pmap_claim_reserved_ppl_page", "pmap_free_reserved_ppl_page", "nvme_ppl_get_desc"]
+  },
+  "macf_callbacks": {
+    "total": 286,
+    "distribution": {
+      "vnode": 58, "proc": 36, "mount": 17, "file": 16, "socket": 14,
+      "system": 13, "cred": 9, "sysvsem": 8, "sysvshm": 8, "devfs": 6,
+      "pipe": 6, "posixsem": 6, "posixshm": 6, "sysvmsg": 6,
+      "exc_action": 5, "iokit": 5, "graft": 4, "kext": 3, "thread": 2,
+      "necp": 2, "skywalk": 2, "pty": 2
+    },
+    "key_hooks": [
+      "mac__call__proc_check_syscall_unix",
+      "mac__call__proc_check_syscall_mac",
+      "mac__call__iokit_check_open",
+      "mac__call__vnode_check_exec"
+    ]
+  },
+  "syscall_filtering": {
+    "kernel_exports": [
+      "proc_get_syscall_filter_mask",
+      "proc_set_syscall_filter_callbacks",
+      "proc_set_syscall_filter_index",
+      "proc_set_syscall_filter_mask"
+    ],
+    "per_process_filtering": true
+  },
+  "platform_diagnostics": {
+    "kdebug_symbols": 10,
+    "kpc_symbols": 9,
+    "kauth_functions": 20
+  },
+  "kernel_binary_constraints": {
+    "total_symbols": 6814,
+    "text_symbols": 0,
+    "stripped": true,
+    "dtrace_probes": 0,
+    "dev_kmem": false,
+    "sptm_protected": true,
+    "mig_routines_visible": 0
+  },
+  "security_priorities": [
+    {"id": "P0-1", "target": "_exclaves_ctl_trap", "reason": "New userspace-to-Exclave entry, bypasses BSD syscall filtering"},
+    {"id": "P0-2", "target": "mach_msg2_trap", "reason": "New IPC fast path, affects all Mach messaging"},
+    {"id": "P1-1", "target": "debug_syscall_reject (547/548)", "reason": "Debug interface in production kernel"},
+    {"id": "P1-2", "target": "_kernel_image4_monitor_trap", "reason": "SPTM Image4 access from userspace"},
+    {"id": "P1-3", "target": "286 MACF callbacks", "reason": "Wide hook surface, confused deputy potential"},
+    {"id": "P2-1", "target": "Skywalk syscalls (503-514)", "reason": "Direct kernel networking, bypasses socket layer"},
+    {"id": "P2-2", "target": "crossarch_trap", "reason": "Unknown purpose, undocumented"},
+    {"id": "P2-3", "target": "graftdmg/ungraftdmg (549/555)", "reason": "New filesystem primitives with MACF hooks"},
+    {"id": "P2-4", "target": "coalition_policy (556/557)", "reason": "New process group policy manipulation"}
+  ]
+}

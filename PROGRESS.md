@@ -474,6 +474,26 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Findings: `findings/hw/shared-memory-regions.md`, `findings/os/iokit-shared-memory.md`, `findings/hw/dart-iommu/carveouts-trustzones.md`
 - Artifacts: `artifacts/shared-memory/shared-memory-inventory.json`
 
+### 2026-03-12 — Phase 3.3: System Call Table Analysis
+- **3 syscall entry planes** enumerated: 459 BSD syscalls, ~60 Mach traps, 3 A18-specific traps
+- **Kernel:** xnu-12377.91.3~2/RELEASE_ARM64_T8140, heavily stripped (6,814 symbols, 0 text symbols)
+- **New in macOS 26:** `SYS_funmount` (164), `coalition_policy_set/get` (556/557), plus ~10 recent additions (graftdmg, debug_syscall_reject, map_with_linking_np, etc.)
+- **286 MACF policy callbacks** across 22 categories — Sandbox/AMFI enforcement hooks
+- **Key security findings:**
+  - **P0: `_exclaves_ctl_trap`** — NEW Mach trap providing direct userspace-to-Exclave entry. Bypasses BSD syscall filtering entirely. Most significant new kernel attack surface on A17+/A18. 7 Exclave kernel exports (sensor start/stop, display healthcheck) suggest active interfaces.
+  - **P0: `mach_msg2_trap`** — New IPC fast path replacing mach_msg_overwrite_trap. Bug here affects ALL Mach IPC (every daemon, framework, XPC service).
+  - **P1: `debug_syscall_reject` (547/548)** — Syscall rejection debug interface shipped in production kernel. Could probe/manipulate kernel syscall filtering.
+  - **P1: `_kernel_image4_monitor_trap`** — SPTM Image4 monitor access from userspace. Bugs affect boot chain integrity.
+  - **P1: 286 MACF callbacks** — Wide interposition surface, each a potential confused deputy.
+  - **P2: 12 Skywalk syscalls** (503-514) — Direct kernel networking bypassing socket layer.
+  - **P2: `crossarch_trap`** — Unknown purpose, undocumented.
+  - **P2: DMG graft syscalls** (549/555) with 4 new MACF hooks.
+  - **SPTM symbols:** `sptm_retype` + 13 cputrace functions. Legacy PPL names retained.
+  - **Syscall filtering:** 4 kernel exports for per-process syscall filter masks.
+  - **dtrace blocked:** 0 probes returned (SIP), 0 MIG routines visible (stripped) — binary disassembly needed for deeper analysis.
+- Findings: `findings/os/kernel-syscall-surface.md`
+- Artifacts: `artifacts/kernel-syscalls/syscall-inventory.json`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
