@@ -182,7 +182,7 @@
 ## Phase 6: PoC Development & Active Probing
 
 ### 6.1 MT7932 Bluetooth UserClient Active Probing
-- [~] Build BT UserClient probe tool — open AppleSunriseBluetooth clients, test all 11 selectors
+- [x] Build BT UserClient probe tool — **KERNEL PANIC**: DEXT crashed repeatedly (SIGABRT/abort()), exceeded IOUserServer threshold → kernel panic. Unprivileged DoS confirmed. See findings/hw/bt-dext-crash-kernel-panic.md
 - [ ] Test coredump trigger (sel 4) — does it actually dump to /cores/?
 - [ ] Test functionReset (sel 5) — PCIe FLR, observe BT stack behavior
 - [ ] Test SendImage (sel 7) — probe firmware upload with crafted data
