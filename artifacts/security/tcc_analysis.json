@@ -1,0 +1,296 @@
+{
+  "metadata": {
+    "date": "2026-03-12",
+    "target": "MacBook Neo (Mac17,5) — A18 Pro (t8140)",
+    "os": "macOS 26.3.2 Tahoe (25D2140)",
+    "analysis_type": "TCC Security Assessment"
+  },
+  "database_access": {
+    "user_tcc_db": {
+      "path": "~/Library/Application Support/com.apple.TCC/TCC.db",
+      "readable": false,
+      "error": "authorization denied",
+      "directory_listable": false,
+      "directory_error": "Operation not permitted",
+      "note": "New hardening in macOS 26 — was readable in macOS 15"
+    },
+    "system_tcc_db": {
+      "path": "/Library/Application Support/com.apple.TCC/TCC.db",
+      "readable": false,
+      "error": "SIP protected"
+    },
+    "legacy_path": {
+      "path": "/private/var/db/tcc/",
+      "exists": false
+    },
+    "find_enumerable": false,
+    "find_results": 0
+  },
+  "tccd": {
+    "binary_path": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+    "legacy_path_exists": false,
+    "legacy_path": "/usr/libexec/tccd",
+    "system_daemon": {
+      "label": "com.apple.tccd.system",
+      "pid": 449,
+      "state": "running",
+      "plist": "/System/Library/LaunchDaemons/com.apple.tccd.system.plist",
+      "arguments": ["tccd", "system"]
+    },
+    "user_daemon": {
+      "label": "com.apple.tccd",
+      "pid": 1333,
+      "state": "running",
+      "plist": "/System/Library/LaunchAgents/com.apple.tccd.plist",
+      "uid": 501
+    },
+    "entitlements": {
+      "com.apple.fileprovider.acl-read": true,
+      "com.apple.private.coreservices.canmaplsdatabase": true,
+      "com.apple.private.endpoint-security.submit.tcc": true,
+      "com.apple.private.kernel.global-proc-info": true,
+      "com.apple.private.notificationcenterui.tcc": true,
+      "com.apple.private.responsibility.set-arbitrary": true,
+      "com.apple.private.security.storage.SystemTCC": true,
+      "com.apple.private.security.storage.TCC": true,
+      "com.apple.private.security.syspolicy.bundle-protection.metrics": true,
+      "com.apple.private.system-extensions.tcc": true,
+      "com.apple.private.tcc.allow": ["kTCCServiceSystemPolicyAllFiles"],
+      "com.apple.private.tcc.manager": true,
+      "com.apple.private.usernotifications.bundle-identifiers": ["com.apple.tccd"],
+      "com.apple.rootless.storage.TCC": true,
+      "com.apple.runningboard.process-state": true
+    },
+    "critical_entitlements": [
+      "com.apple.private.tcc.manager",
+      "com.apple.rootless.storage.TCC",
+      "com.apple.private.security.storage.TCC",
+      "com.apple.private.security.storage.SystemTCC",
+      "com.apple.private.responsibility.set-arbitrary"
+    ]
+  },
+  "tcc_services": {
+    "total_count": 77,
+    "sensor_kit_sub_services": 31,
+    "services": [
+      "kTCCServiceAccessibility",
+      "kTCCServiceAccessoryNotifications",
+      "kTCCServiceAccessoryWiFiNetworkSharing",
+      "kTCCServiceAddressBook",
+      "kTCCServiceAll",
+      "kTCCServiceAppleEvents",
+      "kTCCServiceAudioCapture",
+      "kTCCServiceBluetoothAlways",
+      "kTCCServiceBluetoothPeripheral",
+      "kTCCServiceBluetoothWhileInUse",
+      "kTCCServiceCalendar",
+      "kTCCServiceCalls",
+      "kTCCServiceCamera",
+      "kTCCServiceContactlessAccess",
+      "kTCCServiceContactlessAccessPayments",
+      "kTCCServiceContactsFull",
+      "kTCCServiceContactsLimited",
+      "kTCCServiceCrashDetection",
+      "kTCCServiceDeveloperTool",
+      "kTCCServiceEndpointSecurityClient",
+      "kTCCServiceEnergyKitGuidance",
+      "kTCCServiceExposureNotification",
+      "kTCCServiceExposureNotificationRegion",
+      "kTCCServiceExternalCameraMedia",
+      "kTCCServiceFacebook",
+      "kTCCServiceFaceID",
+      "kTCCServiceFallDetection",
+      "kTCCServiceFileProviderDomain",
+      "kTCCServiceFileProviderPresence",
+      "kTCCServiceFinancialData",
+      "kTCCServiceFocusStatus",
+      "kTCCServiceGameCenterFriends",
+      "kTCCServiceKeyboardNetwork",
+      "kTCCServiceLinkedIn",
+      "kTCCServiceListenEvent",
+      "kTCCServiceLiverpool",
+      "kTCCServiceMediaLibrary",
+      "kTCCServiceMicrophone",
+      "kTCCServiceMicrophoneInjection",
+      "kTCCServiceMotion",
+      "kTCCServiceMSO",
+      "kTCCServiceNearbyInteraction",
+      "kTCCServicePasteboard",
+      "kTCCServicePhotos",
+      "kTCCServicePhotosAdd",
+      "kTCCServicePKPassLibraryBackgroundAddPasses",
+      "kTCCServicePostEvent",
+      "kTCCServicePrototype3Rights",
+      "kTCCServicePrototype4Rights",
+      "kTCCServiceReminders",
+      "kTCCServiceRemoteDesktop",
+      "kTCCServiceScreenCapture",
+      "kTCCServiceSecureElementAccess",
+      "kTCCServiceShareKit",
+      "kTCCServiceSinaWeibo",
+      "kTCCServiceSiri",
+      "kTCCServiceSpeechRecognition",
+      "kTCCServiceSystemPolicyAllFiles",
+      "kTCCServiceSystemPolicyAppBundles",
+      "kTCCServiceSystemPolicyAppData",
+      "kTCCServiceSystemPolicyDesktopFolder",
+      "kTCCServiceSystemPolicyDeveloperFiles",
+      "kTCCServiceSystemPolicyDocumentsFolder",
+      "kTCCServiceSystemPolicyDownloadsFolder",
+      "kTCCServiceSystemPolicyNetworkVolumes",
+      "kTCCServiceSystemPolicyRemovableVolumes",
+      "kTCCServiceSystemPolicySysAdminFiles",
+      "kTCCServiceTencentWeibo",
+      "kTCCServiceTwitter",
+      "kTCCServiceUbiquity",
+      "kTCCServiceUserTracking",
+      "kTCCServiceVirtualMachineNetworking",
+      "kTCCServiceVoiceBanking",
+      "kTCCServiceWebBrowserPublicKeyCredential",
+      "kTCCServiceWebKitIntelligentTrackingPrevention",
+      "kTCCServiceWillow"
+    ],
+    "new_in_macos_26": [
+      "kTCCServiceAccessoryNotifications",
+      "kTCCServiceAccessoryWiFiNetworkSharing",
+      "kTCCServiceBluetoothWhileInUse",
+      "kTCCServiceCalls",
+      "kTCCServiceContactlessAccess",
+      "kTCCServiceContactlessAccessPayments",
+      "kTCCServiceCrashDetection",
+      "kTCCServiceEnergyKitGuidance",
+      "kTCCServiceExternalCameraMedia",
+      "kTCCServiceFallDetection",
+      "kTCCServiceFinancialData",
+      "kTCCServiceMicrophoneInjection",
+      "kTCCServiceSecureElementAccess",
+      "kTCCServiceVirtualMachineNetworking",
+      "kTCCServiceVoiceBanking"
+    ],
+    "intelligence_related": [],
+    "intelligence_note": "No Apple Intelligence TCC services found — AI permissions handled outside TCC"
+  },
+  "feature_flags": {
+    "accessoryDBOptimization": "FeatureComplete",
+    "accessoryPermission": "FeatureComplete",
+    "bluetoothUIExtension": "FeatureComplete",
+    "calendarAddAuth": "FeatureComplete",
+    "iconImprovements": "FeatureComplete",
+    "reminderPrompt": "FeatureComplete",
+    "sessionPidAuth": "FeatureComplete",
+    "systemTCCMigration": "FeatureComplete",
+    "writeOnlyAuthorization": "FeatureComplete"
+  },
+  "permission_kit": {
+    "path": "/System/Library/Frameworks/PermissionKit.framework",
+    "language": "Swift",
+    "export_count": 272,
+    "dependencies": [
+      "AskTo.framework (private)",
+      "AskToCore.framework (private)",
+      "Accounts.framework",
+      "Combine.framework",
+      "Foundation.framework",
+      "CoreFoundation.framework",
+      "CoreGraphics.framework",
+      "ImageIO.framework"
+    ],
+    "key_types": [
+      "PermissionChoice (id, title, answer: .approval/.denial)",
+      "PermissionQuestion (id, title, subtitle, topic, choices, defaultChoice, expirationDate)"
+    ],
+    "new_features": [
+      "Time-limited permissions via expirationDate",
+      "Question/answer consent model",
+      "AskTo/AskToCore prompt infrastructure"
+    ]
+  },
+  "tcc_framework": {
+    "path": "/System/Library/PrivateFrameworks/TCC.framework",
+    "export_count": 318,
+    "key_apis": {
+      "access_check": ["TCCAccessCheckAuditToken", "TCCAccessPreflight", "TCCAccessPreflightWithAuditToken"],
+      "access_request": ["TCCAccessRequest", "TCCAccessRequestIndirect", "TCCAccessRequestIndirectWithOptions"],
+      "access_set": ["TCCAccessSet", "TCCAccessSetForBundle", "TCCAccessSetForBundleId", "TCCAccessSetForAuditToken"],
+      "access_reset": ["TCCAccessReset", "TCCAccessResetAll", "TCCAccessResetForBundle"],
+      "policy": ["TCCAccessDeclarePolicy", "TCCAccessSelectPolicyForExtensionWithIdentifier"],
+      "override": ["TCCAccessOverride", "TCCAccessSetOverride", "TCCAccessGetOverride"],
+      "credential": ["tcc_credential_create_for_process_with_audit_token", "tcc_credential_create_for_self_with_assumed_identity"],
+      "events": ["tcc_events_subscribe", "tcc_events_unsubscribe"],
+      "new_session_pid": ["tcc_authorization_record_set_session_pid", "tcc_authorization_record_set_session_pid_version"]
+    }
+  },
+  "other_tcc_binaries": {
+    "lsd": {
+      "path": "/usr/libexec/lsd",
+      "tcc_allow": ["kTCCServiceSystemPolicyAllFiles"],
+      "risk": "Full disk access — file type/UTI handling attack surface"
+    },
+    "timed": {
+      "tcc_entitlements": "none found"
+    },
+    "locationd": {
+      "tcc_entitlements": "none found"
+    }
+  },
+  "system_files": [
+    "/System/Library/FeatureFlags/Domain/TCC.plist",
+    "/System/Library/PreferencePanes/Security.prefPane/Contents/Resources/PrivacyTCCServices.plist",
+    "/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources/TCCServiceList.plist",
+    "/System/Library/PrivateFrameworks/TCC.framework/Versions/A/Resources/TCCMigration.bundle",
+    "/System/Library/PrivateFrameworks/TCC.framework/Versions/A/Resources/SystemTCCMigration.bundle",
+    "/System/Library/PrivateFrameworks/TCCSystemMigration.framework",
+    "/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/XPCServices/TCCProfileService.xpc"
+  ],
+  "bypass_vectors": [
+    {
+      "id": "TCC-BV-001",
+      "name": "tccd XPC compromise",
+      "severity": "critical",
+      "description": "tccd holds com.apple.private.tcc.manager — any code execution grants complete TCC bypass",
+      "surfaces": ["XPC message handling", "SQLite query injection", "Migration bundle loading"]
+    },
+    {
+      "id": "TCC-BV-002",
+      "name": "Identity assumption",
+      "severity": "high",
+      "description": "tcc_credential_create_for_self_with_assumed_identity may allow identity spoofing",
+      "surfaces": ["Identity validation logic"]
+    },
+    {
+      "id": "TCC-BV-003",
+      "name": "Responsibility chain manipulation",
+      "severity": "high",
+      "description": "tccd can reassign process responsibility via set-arbitrary entitlement",
+      "surfaces": ["Responsibility assignment logic"]
+    },
+    {
+      "id": "TCC-BV-004",
+      "name": "MDM profile TCC override",
+      "severity": "high",
+      "description": "MDM profiles can pre-approve TCC entries via TCCProfileService.xpc",
+      "surfaces": ["Profile enrollment", "TCCProfileService.xpc"]
+    },
+    {
+      "id": "TCC-BV-005",
+      "name": "Write-only auth boundary",
+      "severity": "medium",
+      "description": "New writeOnlyAuthorization may leak read data via write side channels",
+      "surfaces": ["Calendar write-only", "Photos add-only"]
+    },
+    {
+      "id": "TCC-BV-006",
+      "name": "lsd full disk access",
+      "severity": "medium",
+      "description": "Launch Services daemon has SystemPolicyAllFiles — compromise grants FDA",
+      "surfaces": ["UTI registration", "File type handling"]
+    },
+    {
+      "id": "TCC-BV-007",
+      "name": "PermissionKit prompt manipulation",
+      "severity": "medium",
+      "description": "New question/answer model may be susceptible to prompt suppression or auto-answer",
+      "surfaces": ["PermissionQuestion flow", "AskTo framework"]
+    }
+  ]
+}

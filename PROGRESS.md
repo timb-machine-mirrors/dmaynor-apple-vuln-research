@@ -260,7 +260,7 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
     - IntelligencePlatformCore (86 deps) and IntelligenceFlowPlannerRuntime (76 deps) are in the system-wide top 15 for fan-out.
     - SoftLinking (66 dependents) and CoreAnalytics (44 dependents) are private frameworks in the global top 20 fan-in.
 
-### 2026-03-12 — Phase 2.6: Security Configuration (Partial — 3 of 6 subtasks)
+### 2026-03-12 — Phase 2.6: Security Configuration Complete (6 of 6 subtasks)
 - Analyzed SIP, AMFI, and kernel hardening features on the A18 Pro
 - **SIP:** Fully enabled, CSR flags = 0x0, SSV sealed, authenticated root, CTRR, FileVault on. No boot-args. 20 wildcard writable rootless paths (`/usr/local`, `/System/Library/Caches`, `/private/var/folders`). `/usr/bin` no longer exists — binaries unified under `/bin`.
 - **AMFI:** Full production enforcement. 19 sysctls enumerated. Key flags: `forced_cs_kill=1`, `hsp_enable=1`, `launch_constraints_enforced=1` (bitmask 0xF — all 4 categories). Legacy `kern.cs_*` sysctls removed, replaced by `security.mac.amfi.*`. 6 trust caches (v4, device-personalized). 10 scripting interpreters have hardened runtime exception 0x300 (JIT+arbitrary code). `allow_only_platform_code=0` and `exec_requires_trustcache=0` — Mac policy is significantly more permissive than iPhone on identical silicon. `com.apple.amfi.lockdown` service exists but deactivated (Lockdown Mode off).
@@ -268,6 +268,9 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **Strongest:** FPAC+FPACCOMBINE (hardware PAC with instant fault), BTI (forward-edge CFI), CTRRv3 (latest kernel text immutability), 22 DART units, CSV2+CSV3 (Spectre-v2/Meltdown mitigated in silicon), 12 MAC enforcement policies active, SME2 present
   - **Missing/disabled:** No MTE (heap safety — Google ships on Pixel 8+), no SSBS (Spectre-v4), no SPECRES/SPECRES2 (branch predictor flush), no ECBHB (Spectre-BHB). Lockdown Mode off.
   - **Research-relevant:** `IODARTMapperClient` UserClient exposes DART mapping to userspace (potential IOMMU bypass). SME2 matrix registers (ZA/ZT0) could leak across context switches. Developer mode ON + no trust cache requirement = much more permissive than iOS.
+- **Sandbox profiles:** 501 total profiles. 320 (64%) reference IOKit, 204 (41%) reference network, **150 (30%) have both** (highest-value escape targets). 98% of LaunchDaemons (415/422) lack plist-level sandbox refs — most sandbox at runtime. 17 new Intelligence profiles; `safety-inference-extension-macos.sb` has 61 IOKit refs (6th highest). `alwaysonexclavesd` has no sandbox profile. Key unsandboxed daemons: bluetoothd, airportd, hidd, WindowServer, MobileFileIntegrity.
+- **TCC analysis:** TCC.db now **completely inaccessible** in macOS 26 (was readable in macOS 15) — closes info-disclosure vector. 77 TCC service constants, **15 new** (AccessoryNotifications, BluetoothWhileInUse, Calls, ContactlessAccess, FinancialData, MicrophoneInjection, SecureElementAccess, VirtualMachineNetworking, etc.). **No Apple Intelligence TCC services** — AI permissions handled outside TCC. tccd relocated into TCC.framework. New PermissionKit.framework (public, Swift) with time-limited grants. 7 bypass vectors identified (tccd XPC = critical, identity assumption = high).
+- **Secure boot attestation:** Full SHA2-384 Image4 chain: SecureROM → iBoot 13822.81.10 → **SPTM + TXM** (replaces PPL — newer, less-audited) → kernel → kext collections → 3 cryptexes (OS, App, ExclaveOS). 12 SEP endpoints. No discrete Secure Element (integrated SEP). All boot objects verified against single manifest hash. Identical t8140 silicon = iPhone 16 Pro parity for all boot chain vulnerabilities.
 
 ## Decisions Log
 | Date | Decision | Reasoning |

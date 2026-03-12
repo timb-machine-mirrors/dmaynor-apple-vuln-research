@@ -1,0 +1,3583 @@
+{
+  "metadata": {
+    "date": "2026-03-12",
+    "target": "MacBook Neo (Mac17,5) A18 Pro t8140",
+    "os": "macOS 26.3.2 Tahoe (25D2140)",
+    "profiles_path": "/System/Library/Sandbox/Profiles/"
+  },
+  "summary": {
+    "total_profiles": 501,
+    "iokit_only": 170,
+    "network_only": 54,
+    "both_iokit_network": 150,
+    "neither": 127,
+    "launch_daemons_total": 422,
+    "launch_daemons_no_sandbox_ref": 415,
+    "user_app_containers": 341
+  },
+  "categories": {
+    "intelligence_ai": [
+      "com.apple.ANECompilerService.sb",
+      "com.apple.CoreMLModelSecurityService.sb",
+      "com.apple.GenerativeFunctions.generativeexperiencesd.sb",
+      "com.apple.ModelCatalog.ModelCatalogAgent.sb",
+      "com.apple.ModelCatalog.modelcatalogd.sb",
+      "com.apple.aned.sb",
+      "com.apple.aneuserd.sb",
+      "com.apple.callintelligenced.sb",
+      "com.apple.ciphermld.sb",
+      "com.apple.intelligenceflow.intelligencecontextd.sb",
+      "com.apple.intelligenceflow.intelligenceflowd.sb",
+      "com.apple.intelligenceplatform.IntelligencePlatformComputeService.sb",
+      "com.apple.intelligenceplatformd.sb",
+      "com.apple.intelligencetasksd.sb",
+      "com.apple.mlhostd.sb",
+      "com.apple.mlruntimed.sb",
+      "modelmanagerd.sb",
+      "safety-inference-extension-macos.sb"
+    ],
+    "centauri_exclave": [
+      "com.apple.centaurid.sb"
+    ],
+    "private_cloud_compute": [
+      "com.apple.privatecloudcomputed.sb",
+      "com.apple.siriinferenced.sb",
+      "safety-inference-extension-macos.sb"
+    ]
+  },
+  "capability_groups": {
+    "iokit_and_network": [
+      "NFRestoreService.sb",
+      "application.sb",
+      "appsandbox-common.sb",
+      "apsd.sb",
+      "bluetoothuserd.sb",
+      "cloudpaird.sb",
+      "cmioextension.sb",
+      "com.apple.AirPlayXPCHelper.sb",
+      "com.apple.AppSSOAgent.login.sb",
+      "com.apple.AppSSOAgent.sb",
+      "com.apple.AppStoreDaemon.StoreUIService.sb",
+      "com.apple.AssetCacheTetheratorService.sb",
+      "com.apple.ClassroomKit.ResourcesService.sb",
+      "com.apple.CommerceKit.TransactionService.sb",
+      "com.apple.ContextStoreAgent.sb",
+      "com.apple.CryptoTokenKit.ctkahp.sb",
+      "com.apple.DiagnosticsKit.XPCTestService.sb",
+      "com.apple.FeatureAccessAgent.sb",
+      "com.apple.GSSCred.sb",
+      "com.apple.GameOverlayUI.sb",
+      "com.apple.LOMXPCService.sb",
+      "com.apple.PerfPowerServices.sb",
+      "com.apple.RemoteManagementAgent.sb",
+      "com.apple.StocksKitService.sb",
+      "com.apple.WorkflowKit.BackgroundShortcutRunner.sb",
+      "com.apple.accessoryupdaterd.sb",
+      "com.apple.akd.sb",
+      "com.apple.amsondevicestoraged.sb",
+      "com.apple.analyticsd.sb",
+      "com.apple.ap.adprivacyd.sb",
+      "com.apple.ap.promotedcontentd.sb",
+      "com.apple.appleaccountd.sb",
+      "com.apple.appleidsetupd.sb",
+      "com.apple.appstoreagent.sb",
+      "com.apple.appstorecomponentsd.sb",
+      "com.apple.appstored.sb",
+      "com.apple.assessmentagent.sb",
+      "com.apple.assetsubscriptiond.sb",
+      "com.apple.assistantd.sb",
+      "com.apple.audio.AUHostingService.sb",
+      "com.apple.audio.coreaudiod.sb",
+      "com.apple.auearlyboot.sb",
+      "com.apple.authd.sb",
+      "com.apple.avconferenced.sb",
+      "com.apple.callintelligenced.sb",
+      "com.apple.chronod.sb",
+      "com.apple.cmio.iOSScreenCaptureAssistant.sb",
+      "com.apple.commerce.sb",
+      "com.apple.contextstored.sb",
+      "com.apple.coreduetd.sb",
+      "com.apple.dasd.sb",
+      "com.apple.deleted.sb",
+      "com.apple.devicecheckd.sb",
+      "com.apple.diskimagescontroller.sb",
+      "com.apple.diskimagesiod.sb",
+      "com.apple.donotdisturbd.sb",
+      "com.apple.duetexpertd.sb",
+      "com.apple.facetimemessagestored.sb",
+      "com.apple.familycircled.sb",
+      "com.apple.financed.sb",
+      "com.apple.gamed.sb",
+      "com.apple.homed.sb",
+      "com.apple.iCloudNotificationAgent.sb",
+      "com.apple.identityservicesd.sb",
+      "com.apple.imagent.sb",
+      "com.apple.imtransferservices.IMTransferAgent.sb",
+      "com.apple.inputanalyticsd.sb",
+      "com.apple.intelligenceflow.intelligenceflowd.sb",
+      "com.apple.intelligenceplatformd.sb",
+      "com.apple.itunescloudd.sb",
+      "com.apple.jetpackassetd.sb",
+      "com.apple.knowledge-agent.sb",
+      "com.apple.lightsoutmanagementd.consolidated.sb",
+      "com.apple.locationd.sb",
+      "com.apple.mDNSResponderHelper.sb",
+      "com.apple.managedappdistributionagent.sb",
+      "com.apple.managedappdistributiond.sb",
+      "com.apple.mapspushd.sb",
+      "com.apple.mlruntimed.sb",
+      "com.apple.mobile.softwareupdated.sb",
+      "com.apple.navd.sb",
+      "com.apple.nehelper.sb",
+      "com.apple.nesessionmanager.sb",
+      "com.apple.opendirectoryd-deny-default.sb",
+      "com.apple.parsec-fbf.sb",
+      "com.apple.parsecd.sb",
+      "com.apple.passd.sb",
+      "com.apple.printtool.agent.sb",
+      "com.apple.printtool.daemon.sb",
+      "com.apple.rapportd.sb",
+      "com.apple.remindd.sb",
+      "com.apple.remotemanagementd.sb",
+      "com.apple.replicatord.sb",
+      "com.apple.reversetemplated.sb",
+      "com.apple.secd.sb",
+      "com.apple.secureelementservice.sb",
+      "com.apple.securemessagingagent.sb",
+      "com.apple.security.XPCAcmeService.sb",
+      "com.apple.securityd.sb",
+      "com.apple.securityd_system.sb",
+      "com.apple.securityuploadd.sb",
+      "com.apple.sharingd.sb",
+      "com.apple.shazamd.sb",
+      "com.apple.siriactionsd.sb",
+      "com.apple.sirittsd.sb",
+      "com.apple.soundanalysisd.sb",
+      "com.apple.speech.speechsynthesisd.sb",
+      "com.apple.sportsd.sb",
+      "com.apple.storeaccountd.sb",
+      "com.apple.storeassetd.sb",
+      "com.apple.storedownloadd.sb",
+      "com.apple.storelegacy.sb",
+      "com.apple.storeuid.sb",
+      "com.apple.studentd.sb",
+      "com.apple.suggestd.sb",
+      "com.apple.swtransparencyd.sb",
+      "com.apple.symptomsd-diag.sb",
+      "com.apple.telephonyutilities.callservicesd.sb",
+      "com.apple.testmanagerd.sb",
+      "com.apple.tipsd.sb",
+      "com.apple.transparencyd.sb",
+      "com.apple.trustd.sb",
+      "com.apple.uarpassetmanagerd.sb",
+      "com.apple.uarpupdaterservice.display.sb",
+      "com.apple.usbmuxd.sb",
+      "com.apple.useractivityd.sb",
+      "com.apple.voicememod.sb",
+      "com.apple.wifianalyticsd.sb",
+      "com.apple.wifip2pd.sb",
+      "container.sb",
+      "cryptex-session-default.sb",
+      "cryptex-session-template.sb",
+      "darwin-container-default.sb",
+      "darwin-container-template.sb",
+      "dataaccessd.sb",
+      "diagnosticextensionsd.sb",
+      "fdr_client-device.sb",
+      "findmybeaconingd.sb",
+      "findmylocateagent.sb",
+      "ip-service.sb",
+      "lockdownmoded.sb",
+      "mobileactivationd.sb",
+      "nfcd.sb",
+      "racoon.sb",
+      "recoverylogd.sb",
+      "searchpartyd.sb",
+      "searchpartyuseragent.sb",
+      "seld.sb",
+      "system.sb",
+      "threadradiod.sb"
+    ],
+    "iokit_only": [
+      "ASPCarryLog.sb",
+      "BTLEServer.sb",
+      "NANDTaskScheduler.sb",
+      "airlock.sb",
+      "blastdoor.sb",
+      "calaccessd.sb",
+      "colorsyncd.sb",
+      "com.apple.ANECompilerService.sb",
+      "com.apple.AppSSODaemon.sb",
+      "com.apple.AudioComponentRegistrar.sb",
+      "com.apple.AuthenticationServices.ASConfigurationSubscriber.sb",
+      "com.apple.BiomeAgent.sb",
+      "com.apple.BiomeWriteService.sb",
+      "com.apple.ClassroomKit.ClassroomMCXService.sb",
+      "com.apple.CloudDocsDaemon.container-metadata-extractor.sb",
+      "com.apple.CoreGraphics.CGPDFService.sb",
+      "com.apple.CoreMLModelSecurityService.sb",
+      "com.apple.DumpGPURestart.sb",
+      "com.apple.FPCKService.sb",
+      "com.apple.GameController.gamecontrolleragentd.sb",
+      "com.apple.GameController.gamecontrollerd.sb",
+      "com.apple.GamePolicyAgent.sb",
+      "com.apple.GenerativeFunctions.generativeexperiencesd.sb",
+      "com.apple.HydraRenderingService.sb",
+      "com.apple.ImageIOXPCService.sb",
+      "com.apple.Magnifier.sb",
+      "com.apple.ManagedSettingsAgent.sb",
+      "com.apple.MetricMeasurementHelper.sb",
+      "com.apple.MobileAccessoryUpdater.EAUpdaterService.sb",
+      "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService.sb",
+      "com.apple.MobileAccessoryUpdater.ThunderboltAccessoryUpdaterService.sb",
+      "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService.sb",
+      "com.apple.ModelCatalog.ModelCatalogAgent.sb",
+      "com.apple.ModelCatalog.modelcatalogd.sb",
+      "com.apple.MotionTrackingAgent.sb",
+      "com.apple.PerfPowerServicesExtended.sb",
+      "com.apple.RAQL-Inline-Service.sb",
+      "com.apple.RemoteManagementMCXProfile.sb",
+      "com.apple.RemoteManagementMCXService.sb",
+      "com.apple.STExtractionService.sb",
+      "com.apple.ServicesUIAgent.sb",
+      "com.apple.SetStoreUpdateService.sb",
+      "com.apple.SharePlay.GroupSessionService.sb",
+      "com.apple.SiriTTSTrainingAgent.sb",
+      "com.apple.SpeechRecognitionCore.speechrecognitiond.sb",
+      "com.apple.StorageManagement.Service.sb",
+      "com.apple.TrustedPeersHelper.sb",
+      "com.apple.UARPAssetManagerServiceMobileAsset.sb",
+      "com.apple.UARPUpdaterServiceAFU.sb",
+      "com.apple.UARPUpdaterServiceHID.sb",
+      "com.apple.UARPUpdaterServiceLegacyAudio.sb",
+      "com.apple.UARPUpdaterServiceUSBPD.sb",
+      "com.apple.UIKitSystemApp.sb",
+      "com.apple.WindowManager.sb",
+      "com.apple.WindowServer.sb",
+      "com.apple.accessibility.AccessibilityOnboarding.sb",
+      "com.apple.accessibility.AccessibilityReader.sb",
+      "com.apple.accessibility.LiveSpeech.sb",
+      "com.apple.accessibility.LiveTranscriptionAgent.sb",
+      "com.apple.aned.sb",
+      "com.apple.aneuserd.sb",
+      "com.apple.appleh13camerad.sb",
+      "com.apple.appleh16camerad.sb",
+      "com.apple.applekeystored.sb",
+      "com.apple.asktod.sb",
+      "com.apple.assistant_cdmd.sb",
+      "com.apple.audio.AudioConverterService.Hardened.sb",
+      "com.apple.audio.AudioConverterService.sb",
+      "com.apple.audio.SandboxHelper.sb",
+      "com.apple.audio.systemsoundserverd.sb",
+      "com.apple.audiomxd.sb",
+      "com.apple.backgroundtaskmanagementsubscriber.sb",
+      "com.apple.biomed.sb",
+      "com.apple.biomestreamtool.sb",
+      "com.apple.biomesyncd.sb",
+      "com.apple.centaurid.sb",
+      "com.apple.cmio.VDCAssistant.sb",
+      "com.apple.cmio.registerassistantservice.sb",
+      "com.apple.colorsync.displayservices.sb",
+      "com.apple.containermanagerd.sb",
+      "com.apple.corekdld.sb",
+      "com.apple.coreservicesd.sb",
+      "com.apple.corespeechd.sb",
+      "com.apple.corespeechd.system.sb",
+      "com.apple.ctkbind.sb",
+      "com.apple.ctkd.sb",
+      "com.apple.devicemanagementclient.managedeventsd.sb",
+      "com.apple.diagnosticd.sb",
+      "com.apple.dmd.sb",
+      "com.apple.fairplaydeviceidentityd.sb",
+      "com.apple.fileproviderd.sb",
+      "com.apple.filevaultd.sb",
+      "com.apple.gamepolicyd.sb",
+      "com.apple.gpusw.ParavirtualizedGraphicsGPUTask.sb",
+      "com.apple.gputoolsserviced.sb",
+      "com.apple.heard.sb",
+      "com.apple.iMessage.shared.sb",
+      "com.apple.imtranscoding.IMTranscoderAgent.sb",
+      "com.apple.installcoordinationd.sb",
+      "com.apple.intelligenceflow.intelligencecontextd.sb",
+      "com.apple.intelligenceplatform.IntelligencePlatformComputeService.sb",
+      "com.apple.intelligencetasksd.sb",
+      "com.apple.kernelmanager_helper.sb",
+      "com.apple.kernelmanagerd.sb",
+      "com.apple.knowledgeconstructiond.sb",
+      "com.apple.lightsoutmanagementd.sb",
+      "com.apple.linkd.sb",
+      "com.apple.liveactivitiesd.sb",
+      "com.apple.lockoutagent.sb",
+      "com.apple.logd.sb",
+      "com.apple.logd_helper.sb",
+      "com.apple.logd_reporter.sb",
+      "com.apple.lskdd.sb",
+      "com.apple.mediaremoted.sb",
+      "com.apple.metrickitd.sb",
+      "com.apple.milod.sb",
+      "com.apple.naturallanguaged.sb",
+      "com.apple.nearbyd.sb",
+      "com.apple.proactived.sb",
+      "com.apple.proactiveeventtrackerd.sb",
+      "com.apple.protectedcloudstorage.protectedcloudkeysyncing.sb",
+      "com.apple.ptpcamerad.sb",
+      "com.apple.quicklook.ThumbnailsAgent.sb",
+      "com.apple.relatived.sb",
+      "com.apple.remotemanagement.AccountSubscriber.sb",
+      "com.apple.remotemanagement.DiskManagementSubscriber.sb",
+      "com.apple.remotemanagement.InteractiveLegacyProfilesSubscriber.sb",
+      "com.apple.remotemanagement.LegacyProfilesSubscriber.sb",
+      "com.apple.remotemanagement.ManagedAppsSubscriber.sb",
+      "com.apple.remotemanagement.ManagedConfigurationFilesSubscriber.sb",
+      "com.apple.remotemanagement.ManagedSettingsSubscriber.sb",
+      "com.apple.remotemanagement.ManagementTestSubscriber.sb",
+      "com.apple.remotemanagement.PasscodeSettingsSubscriber.sb",
+      "com.apple.remotemanagement.PowerSubscriber.sb",
+      "com.apple.remotemanagement.ScreenSharingSubscriber.sb",
+      "com.apple.remotemanagement.SecuritySubscriber.sb",
+      "com.apple.remotemanagement.SoftwareUpdateSubscriber.sb",
+      "com.apple.replayd.sb",
+      "com.apple.revisiond.sb",
+      "com.apple.runningboard.sb",
+      "com.apple.siri.SuggestionsBookkeepingService.sb",
+      "com.apple.speech.localspeechrecognition.sb",
+      "com.apple.systemstats.analysis.sb",
+      "com.apple.textunderstandingd.sb",
+      "com.apple.timesync.audioclocksyncd.sb",
+      "com.apple.tracd.sb",
+      "com.apple.transparencyStaticKey.sb",
+      "com.apple.triald.sb",
+      "com.apple.triald.system.sb",
+      "com.apple.uarpd.sb",
+      "com.apple.uarphidd.sb",
+      "com.apple.uarppersonalizationd.sb",
+      "com.apple.usbaudiod.sb",
+      "com.apple.usbpowerd.sb",
+      "com.apple.usermanagerhelper.sb",
+      "com.apple.usernotificationsd.sb",
+      "com.apple.uvcassistant.sb",
+      "com.apple.xpc.xpcroleaccountd.sb",
+      "frameworks.sb",
+      "media-extension-video-decoder.sb",
+      "mobile_storage_mounter.sb",
+      "mobiletimerd.sb",
+      "modelmanagerd.sb",
+      "nsattributedstringagent.sb",
+      "quicklook-preview.sb",
+      "quicklook-thumbnail-secure.sb",
+      "quicklook-thumbnail.sb",
+      "safety-inference-extension-macos.sb",
+      "spotlight-import.sb",
+      "usernoted.sb"
+    ],
+    "network_only": [
+      "CoreThreadCommissionerServiced.sb",
+      "WeatherKitAuthService.sb",
+      "betaenrollmentagent.sb",
+      "betaenrollmentd.sb",
+      "com.apple.AssetCacheLocatorService.sb",
+      "com.apple.EnergyKitService.sb",
+      "com.apple.Maps.mapssyncd.sb",
+      "com.apple.ScopedBookmarkAgent.sb",
+      "com.apple.SubmitDiagInfo.sb",
+      "com.apple.amp.mediasharingd.sb",
+      "com.apple.amsengagementd.sb",
+      "com.apple.ap.PromotedContentJetService.sb",
+      "com.apple.arkitd.sb",
+      "com.apple.backgroundassets.managed.helper.service.sb",
+      "com.apple.bird.sb",
+      "com.apple.bookassetd.sb",
+      "com.apple.bookdatastored.sb",
+      "com.apple.businessservicesd.sb",
+      "com.apple.captiveagent.sb",
+      "com.apple.ciphermld.sb",
+      "com.apple.coreidvd.sb",
+      "com.apple.email.AccountsUISupportService.sb",
+      "com.apple.email.maild.sb",
+      "com.apple.gamesaved.sb",
+      "com.apple.geoanalyticsd.sb",
+      "com.apple.healthd.sb",
+      "com.apple.homeenergyd.sb",
+      "com.apple.iMessage.addressbook.sb",
+      "com.apple.icloud.findmydeviced.findmydevice-user-agent.sb",
+      "com.apple.maps.destinationd.sb",
+      "com.apple.mtlcompilerservice.sb",
+      "com.apple.neagent.sb",
+      "com.apple.networkqualityd.sb",
+      "com.apple.networkqualityrelay.sb",
+      "com.apple.networkscored.sb",
+      "com.apple.networkserviceproxy.sb",
+      "com.apple.nexusd.sb",
+      "com.apple.noticeboard.agent.sb",
+      "com.apple.noticeboard.state.sb",
+      "com.apple.privatecloudcomputed.sb",
+      "com.apple.progressd.sb",
+      "com.apple.rpcbind.sb",
+      "com.apple.rtcreportingd.sb",
+      "com.apple.siriknowledged.sb",
+      "com.apple.srp-mdns-proxy.sb",
+      "com.apple.statuskitagent.sb",
+      "com.apple.stickersd.sb",
+      "com.apple.storekitagent.sb",
+      "com.apple.swcd.sb",
+      "com.apple.translationd.sb",
+      "directoryserver.sb",
+      "nsurlsessiond.sb",
+      "watchlistd.sb",
+      "weatherd.sb"
+    ],
+    "restricted": [
+      "AudioAccessoryAssetManagementXPCService.sb",
+      "CryptegraftService.sb",
+      "SensingPredictXPCService.sb",
+      "SpatialAudioProfileXPCService.sb",
+      "accessorysensormgrd.sb",
+      "bsd.sb",
+      "com.apple.AppStoreDaemon.StorePrivilegedODRService.sb",
+      "com.apple.AppStoreDaemon.StorePrivilegedTaskService.sb",
+      "com.apple.AssetCacheManagerService.sb",
+      "com.apple.CMValidateMovieDataReferenceService.sb",
+      "com.apple.ClassroomKit.BooksService.sb",
+      "com.apple.CodeSigningHelper.sb",
+      "com.apple.FTLivePhotoService.sb",
+      "com.apple.FaceTime.FTConversationService.sb",
+      "com.apple.FilesystemMetadataSnapshotService.sb",
+      "com.apple.IMAutomaticHistoryDeletionAgent.sb",
+      "com.apple.IOAccelMemoryInfoCollector.sb",
+      "com.apple.MENotificationAgent.sb",
+      "com.apple.MEValidationService.sb",
+      "com.apple.MTLAssetUpgraderD.sb",
+      "com.apple.OSLogService.sb",
+      "com.apple.PIPAgent.sb",
+      "com.apple.Photos.CPLDiagnose.sb",
+      "com.apple.ReportGPURestart.sb",
+      "com.apple.SharingXPCHelper.sb",
+      "com.apple.SpeechRecognitionCore.brokerd.sb",
+      "com.apple.StreamingUnzipService.sb",
+      "com.apple.USDLib.FormatLoader.sb",
+      "com.apple.XprotectFramework.AnalysisService.sb",
+      "com.apple.accessibility.mediaaccessibilityd.sb",
+      "com.apple.analyticsagent.sb",
+      "com.apple.appinstalld.sb",
+      "com.apple.assistantd.transcoded.sb",
+      "com.apple.audio.CrashHandlerService.sb",
+      "com.apple.audio.isolated.historicalaudiod.sb",
+      "com.apple.audio.isolated.micactivityd.sb",
+      "com.apple.avatarsd.sb",
+      "com.apple.backgroundtaskmanagementd.sb",
+      "com.apple.callhistoryd.sb",
+      "com.apple.cf.appsleepd.sb",
+      "com.apple.cfprefsd.sb",
+      "com.apple.colorsync.useragent.sb",
+      "com.apple.communicationtrustd.sb",
+      "com.apple.contacts.postersyncd.sb",
+      "com.apple.contactsd.sb",
+      "com.apple.controlstrip.sb",
+      "com.apple.coredatad.sb",
+      "com.apple.corefoundation.sb",
+      "com.apple.coreservices.appleevents.appleeventsd.sb",
+      "com.apple.coreservices.launchservices.launchservicesd.sb",
+      "com.apple.countryd.sb",
+      "com.apple.datadetectors.sourceaccess.sb",
+      "com.apple.desktopservices.ArchiveService.sb",
+      "com.apple.diagnosticservicesd.sb",
+      "com.apple.distnoted.sb",
+      "com.apple.doorsd.sb",
+      "com.apple.doubleagentd.sb",
+      "com.apple.dprivacyd.agent.sb",
+      "com.apple.dprivacyd.daemon.sb",
+      "com.apple.ecosystemagent.sb",
+      "com.apple.ecosystemanalyticsd.sb",
+      "com.apple.ecosystemd.sb",
+      "com.apple.efilogin-helper.sb",
+      "com.apple.extensionkitservice.sb",
+      "com.apple.frauddefensed.sb",
+      "com.apple.fskit.fskit_agent.sb",
+      "com.apple.fskitd.sb",
+      "com.apple.gamecontroller.ConfigService.sb",
+      "com.apple.handwritingd.sb",
+      "com.apple.homeeventsd.sb",
+      "com.apple.icdd.sb",
+      "com.apple.iconservicesagent.sb",
+      "com.apple.iconservicesd.sb",
+      "com.apple.imdpersistence.IMDPersistenceAgent.sb",
+      "com.apple.imklaunchagent.sb",
+      "com.apple.intelligentroutingd.sb",
+      "com.apple.keychainsharingmessagingd.sb",
+      "com.apple.mediacontinuityd.sb",
+      "com.apple.mlhostd.sb",
+      "com.apple.nlcd.sb",
+      "com.apple.notify-test-lockdown.sb",
+      "com.apple.notify-tests.sb",
+      "com.apple.notifyd.sb",
+      "com.apple.osanalyticshelper.sb",
+      "com.apple.pboard.sb",
+      "com.apple.pluginkit.pkd.sb",
+      "com.apple.secinitd.sb",
+      "com.apple.security.KeychainStasher.sb",
+      "com.apple.siriinferenced.sb",
+      "com.apple.sociallayerd.sb",
+      "com.apple.spotlight.CSExattrCryptoService.sb",
+      "com.apple.storage.spinandd.sb",
+      "com.apple.storereceiptinstaller.sb",
+      "com.apple.swiftuitraced.sb",
+      "com.apple.synapse.contentlinkingd.sb",
+      "com.apple.syncdefaultsd.sb",
+      "com.apple.sysextd.sb",
+      "com.apple.systemstatusd.sb",
+      "com.apple.tccd.sb",
+      "com.apple.textcomposerd.sb",
+      "com.apple.trial.TrialArchivingService.sb",
+      "com.apple.trustdFileHelper.sb",
+      "com.apple.tzlinkd.sb",
+      "com.apple.usbnotificationagent.sb",
+      "com.apple.videosubscriptionsd.sb",
+      "com.apple.writeconfig.sb",
+      "com.apple.xip.sb",
+      "contacts.sb",
+      "coresymbolicationd.sb",
+      "cryptex-default-shared-tmp.sb",
+      "cryptex-session-base.sb",
+      "cryptex-session-ruby-insecure.sb",
+      "cryptex-session-ruby-secure.sb",
+      "cryptex-session-shared-tmp.sb",
+      "darwin-container-base.sb",
+      "darwin-container-ruby-insecure.sb",
+      "darwin-container-ruby-secure.sb",
+      "darwin-container-shared-tmp.sb",
+      "dyld-support.sb",
+      "iWorkXPC.sb",
+      "media-extension-format-reader.sb",
+      "mediaanalysisd-access.sb",
+      "mobile_storage_proxy.sb",
+      "opendirectory.sb",
+      "sensingpredictd.sb",
+      "sensornetd.sb",
+      "talagentd.sb"
+    ]
+  },
+  "high_risk_unsandboxed_daemons": [
+    "com.apple.bluetoothd",
+    "com.apple.airportd",
+    "com.apple.configd",
+    "com.apple.opendirectoryd",
+    "com.apple.securityd",
+    "com.apple.securityd.system",
+    "com.apple.WindowServer",
+    "com.apple.hidd",
+    "com.apple.alwaysonexclavesd",
+    "com.apple.MobileFileIntegrity",
+    "com.apple.kernelmanagerd",
+    "com.apple.endpointsecurity.endpointsecurityd",
+    "com.apple.runningboardd",
+    "com.apple.installd"
+  ],
+  "profiles": [
+    {
+      "name": "ASPCarryLog",
+      "file": "ASPCarryLog.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "AudioAccessoryAssetManagementXPCService",
+      "file": "AudioAccessoryAssetManagementXPCService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "BTLEServer",
+      "file": "BTLEServer.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "CoreThreadCommissionerServiced",
+      "file": "CoreThreadCommissionerServiced.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "CryptegraftService",
+      "file": "CryptegraftService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "NANDTaskScheduler",
+      "file": "NANDTaskScheduler.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "NFRestoreService",
+      "file": "NFRestoreService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "SensingPredictXPCService",
+      "file": "SensingPredictXPCService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "SpatialAudioProfileXPCService",
+      "file": "SpatialAudioProfileXPCService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "WeatherKitAuthService",
+      "file": "WeatherKitAuthService.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "accessorysensormgrd",
+      "file": "accessorysensormgrd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "airlock",
+      "file": "airlock.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "application",
+      "file": "application.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "appsandbox-common",
+      "file": "appsandbox-common.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "apsd",
+      "file": "apsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "betaenrollmentagent",
+      "file": "betaenrollmentagent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "betaenrollmentd",
+      "file": "betaenrollmentd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "blastdoor",
+      "file": "blastdoor.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "bluetoothuserd",
+      "file": "bluetoothuserd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "bsd",
+      "file": "bsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "calaccessd",
+      "file": "calaccessd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "cloudpaird",
+      "file": "cloudpaird.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "cmioextension",
+      "file": "cmioextension.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "colorsyncd",
+      "file": "colorsyncd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ANECompilerService",
+      "file": "com.apple.ANECompilerService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.AirPlayXPCHelper",
+      "file": "com.apple.AirPlayXPCHelper.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.AppSSOAgent.login",
+      "file": "com.apple.AppSSOAgent.login.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.AppSSOAgent",
+      "file": "com.apple.AppSSOAgent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.AppSSODaemon",
+      "file": "com.apple.AppSSODaemon.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.AppStoreDaemon.StorePrivilegedODRService",
+      "file": "com.apple.AppStoreDaemon.StorePrivilegedODRService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.AppStoreDaemon.StorePrivilegedTaskService",
+      "file": "com.apple.AppStoreDaemon.StorePrivilegedTaskService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.AppStoreDaemon.StoreUIService",
+      "file": "com.apple.AppStoreDaemon.StoreUIService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.AssetCacheLocatorService",
+      "file": "com.apple.AssetCacheLocatorService.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.AssetCacheManagerService",
+      "file": "com.apple.AssetCacheManagerService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.AssetCacheTetheratorService",
+      "file": "com.apple.AssetCacheTetheratorService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.AudioComponentRegistrar",
+      "file": "com.apple.AudioComponentRegistrar.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.AuthenticationServices.ASConfigurationSubscriber",
+      "file": "com.apple.AuthenticationServices.ASConfigurationSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.BiomeAgent",
+      "file": "com.apple.BiomeAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.BiomeWriteService",
+      "file": "com.apple.BiomeWriteService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.CMValidateMovieDataReferenceService",
+      "file": "com.apple.CMValidateMovieDataReferenceService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ClassroomKit.BooksService",
+      "file": "com.apple.ClassroomKit.BooksService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ClassroomKit.ClassroomMCXService",
+      "file": "com.apple.ClassroomKit.ClassroomMCXService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ClassroomKit.ResourcesService",
+      "file": "com.apple.ClassroomKit.ResourcesService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.CloudDocsDaemon.container-metadata-extractor",
+      "file": "com.apple.CloudDocsDaemon.container-metadata-extractor.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.CodeSigningHelper",
+      "file": "com.apple.CodeSigningHelper.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.CommerceKit.TransactionService",
+      "file": "com.apple.CommerceKit.TransactionService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.ContextStoreAgent",
+      "file": "com.apple.ContextStoreAgent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.CoreGraphics.CGPDFService",
+      "file": "com.apple.CoreGraphics.CGPDFService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.CoreMLModelSecurityService",
+      "file": "com.apple.CoreMLModelSecurityService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.CryptoTokenKit.ctkahp",
+      "file": "com.apple.CryptoTokenKit.ctkahp.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.DiagnosticsKit.XPCTestService",
+      "file": "com.apple.DiagnosticsKit.XPCTestService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.DumpGPURestart",
+      "file": "com.apple.DumpGPURestart.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.EnergyKitService",
+      "file": "com.apple.EnergyKitService.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.FPCKService",
+      "file": "com.apple.FPCKService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.FTLivePhotoService",
+      "file": "com.apple.FTLivePhotoService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.FaceTime.FTConversationService",
+      "file": "com.apple.FaceTime.FTConversationService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.FeatureAccessAgent",
+      "file": "com.apple.FeatureAccessAgent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.FilesystemMetadataSnapshotService",
+      "file": "com.apple.FilesystemMetadataSnapshotService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.GSSCred",
+      "file": "com.apple.GSSCred.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.GameController.gamecontrolleragentd",
+      "file": "com.apple.GameController.gamecontrolleragentd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.GameController.gamecontrollerd",
+      "file": "com.apple.GameController.gamecontrollerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.GameOverlayUI",
+      "file": "com.apple.GameOverlayUI.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.GamePolicyAgent",
+      "file": "com.apple.GamePolicyAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.GenerativeFunctions.generativeexperiencesd",
+      "file": "com.apple.GenerativeFunctions.generativeexperiencesd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.HydraRenderingService",
+      "file": "com.apple.HydraRenderingService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.IMAutomaticHistoryDeletionAgent",
+      "file": "com.apple.IMAutomaticHistoryDeletionAgent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.IOAccelMemoryInfoCollector",
+      "file": "com.apple.IOAccelMemoryInfoCollector.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ImageIOXPCService",
+      "file": "com.apple.ImageIOXPCService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.LOMXPCService",
+      "file": "com.apple.LOMXPCService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.MENotificationAgent",
+      "file": "com.apple.MENotificationAgent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MEValidationService",
+      "file": "com.apple.MEValidationService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MTLAssetUpgraderD",
+      "file": "com.apple.MTLAssetUpgraderD.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.Magnifier",
+      "file": "com.apple.Magnifier.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ManagedSettingsAgent",
+      "file": "com.apple.ManagedSettingsAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.Maps.mapssyncd",
+      "file": "com.apple.Maps.mapssyncd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.MetricMeasurementHelper",
+      "file": "com.apple.MetricMeasurementHelper.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MobileAccessoryUpdater.EAUpdaterService",
+      "file": "com.apple.MobileAccessoryUpdater.EAUpdaterService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService",
+      "file": "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MobileAccessoryUpdater.ThunderboltAccessoryUpdaterService",
+      "file": "com.apple.MobileAccessoryUpdater.ThunderboltAccessoryUpdaterService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService",
+      "file": "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ModelCatalog.ModelCatalogAgent",
+      "file": "com.apple.ModelCatalog.ModelCatalogAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ModelCatalog.modelcatalogd",
+      "file": "com.apple.ModelCatalog.modelcatalogd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.MotionTrackingAgent",
+      "file": "com.apple.MotionTrackingAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.OSLogService",
+      "file": "com.apple.OSLogService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.PIPAgent",
+      "file": "com.apple.PIPAgent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.PerfPowerServices",
+      "file": "com.apple.PerfPowerServices.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.PerfPowerServicesExtended",
+      "file": "com.apple.PerfPowerServicesExtended.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.Photos.CPLDiagnose",
+      "file": "com.apple.Photos.CPLDiagnose.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.RAQL-Inline-Service",
+      "file": "com.apple.RAQL-Inline-Service.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.RemoteManagementAgent",
+      "file": "com.apple.RemoteManagementAgent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.RemoteManagementMCXProfile",
+      "file": "com.apple.RemoteManagementMCXProfile.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.RemoteManagementMCXService",
+      "file": "com.apple.RemoteManagementMCXService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ReportGPURestart",
+      "file": "com.apple.ReportGPURestart.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.STExtractionService",
+      "file": "com.apple.STExtractionService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ScopedBookmarkAgent",
+      "file": "com.apple.ScopedBookmarkAgent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.ServicesUIAgent",
+      "file": "com.apple.ServicesUIAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SetStoreUpdateService",
+      "file": "com.apple.SetStoreUpdateService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SharePlay.GroupSessionService",
+      "file": "com.apple.SharePlay.GroupSessionService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SharingXPCHelper",
+      "file": "com.apple.SharingXPCHelper.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SiriTTSTrainingAgent",
+      "file": "com.apple.SiriTTSTrainingAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SpeechRecognitionCore.brokerd",
+      "file": "com.apple.SpeechRecognitionCore.brokerd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SpeechRecognitionCore.speechrecognitiond",
+      "file": "com.apple.SpeechRecognitionCore.speechrecognitiond.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.StocksKitService",
+      "file": "com.apple.StocksKitService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.StorageManagement.Service",
+      "file": "com.apple.StorageManagement.Service.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.StreamingUnzipService",
+      "file": "com.apple.StreamingUnzipService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.SubmitDiagInfo",
+      "file": "com.apple.SubmitDiagInfo.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.TrustedPeersHelper",
+      "file": "com.apple.TrustedPeersHelper.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.UARPAssetManagerServiceMobileAsset",
+      "file": "com.apple.UARPAssetManagerServiceMobileAsset.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.UARPUpdaterServiceAFU",
+      "file": "com.apple.UARPUpdaterServiceAFU.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.UARPUpdaterServiceHID",
+      "file": "com.apple.UARPUpdaterServiceHID.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.UARPUpdaterServiceLegacyAudio",
+      "file": "com.apple.UARPUpdaterServiceLegacyAudio.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.UARPUpdaterServiceUSBPD",
+      "file": "com.apple.UARPUpdaterServiceUSBPD.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.UIKitSystemApp",
+      "file": "com.apple.UIKitSystemApp.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.USDLib.FormatLoader",
+      "file": "com.apple.USDLib.FormatLoader.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.WindowManager",
+      "file": "com.apple.WindowManager.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.WindowServer",
+      "file": "com.apple.WindowServer.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.WorkflowKit.BackgroundShortcutRunner",
+      "file": "com.apple.WorkflowKit.BackgroundShortcutRunner.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.XprotectFramework.AnalysisService",
+      "file": "com.apple.XprotectFramework.AnalysisService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.accessibility.AccessibilityOnboarding",
+      "file": "com.apple.accessibility.AccessibilityOnboarding.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.accessibility.AccessibilityReader",
+      "file": "com.apple.accessibility.AccessibilityReader.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.accessibility.LiveSpeech",
+      "file": "com.apple.accessibility.LiveSpeech.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.accessibility.LiveTranscriptionAgent",
+      "file": "com.apple.accessibility.LiveTranscriptionAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.accessibility.mediaaccessibilityd",
+      "file": "com.apple.accessibility.mediaaccessibilityd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.accessoryupdaterd",
+      "file": "com.apple.accessoryupdaterd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.akd",
+      "file": "com.apple.akd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.amp.mediasharingd",
+      "file": "com.apple.amp.mediasharingd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.amsengagementd",
+      "file": "com.apple.amsengagementd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.amsondevicestoraged",
+      "file": "com.apple.amsondevicestoraged.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.analyticsagent",
+      "file": "com.apple.analyticsagent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.analyticsd",
+      "file": "com.apple.analyticsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.aned",
+      "file": "com.apple.aned.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.aneuserd",
+      "file": "com.apple.aneuserd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ap.PromotedContentJetService",
+      "file": "com.apple.ap.PromotedContentJetService.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.ap.adprivacyd",
+      "file": "com.apple.ap.adprivacyd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.ap.promotedcontentd",
+      "file": "com.apple.ap.promotedcontentd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.appinstalld",
+      "file": "com.apple.appinstalld.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.appleaccountd",
+      "file": "com.apple.appleaccountd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.appleh13camerad",
+      "file": "com.apple.appleh13camerad.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.appleh16camerad",
+      "file": "com.apple.appleh16camerad.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.appleidsetupd",
+      "file": "com.apple.appleidsetupd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.applekeystored",
+      "file": "com.apple.applekeystored.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.appstoreagent",
+      "file": "com.apple.appstoreagent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.appstorecomponentsd",
+      "file": "com.apple.appstorecomponentsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.appstored",
+      "file": "com.apple.appstored.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.arkitd",
+      "file": "com.apple.arkitd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.asktod",
+      "file": "com.apple.asktod.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.assessmentagent",
+      "file": "com.apple.assessmentagent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.assetsubscriptiond",
+      "file": "com.apple.assetsubscriptiond.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.assistant_cdmd",
+      "file": "com.apple.assistant_cdmd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.assistantd",
+      "file": "com.apple.assistantd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.assistantd.transcoded",
+      "file": "com.apple.assistantd.transcoded.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.AUHostingService",
+      "file": "com.apple.audio.AUHostingService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.audio.AudioConverterService.Hardened",
+      "file": "com.apple.audio.AudioConverterService.Hardened.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.AudioConverterService",
+      "file": "com.apple.audio.AudioConverterService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.CrashHandlerService",
+      "file": "com.apple.audio.CrashHandlerService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.SandboxHelper",
+      "file": "com.apple.audio.SandboxHelper.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.coreaudiod",
+      "file": "com.apple.audio.coreaudiod.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.audio.isolated.historicalaudiod",
+      "file": "com.apple.audio.isolated.historicalaudiod.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.isolated.micactivityd",
+      "file": "com.apple.audio.isolated.micactivityd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audio.systemsoundserverd",
+      "file": "com.apple.audio.systemsoundserverd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.audiomxd",
+      "file": "com.apple.audiomxd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.auearlyboot",
+      "file": "com.apple.auearlyboot.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.authd",
+      "file": "com.apple.authd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.avatarsd",
+      "file": "com.apple.avatarsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.avconferenced",
+      "file": "com.apple.avconferenced.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.backgroundassets.managed.helper.service",
+      "file": "com.apple.backgroundassets.managed.helper.service.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.backgroundtaskmanagementd",
+      "file": "com.apple.backgroundtaskmanagementd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.backgroundtaskmanagementsubscriber",
+      "file": "com.apple.backgroundtaskmanagementsubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.biomed",
+      "file": "com.apple.biomed.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.biomestreamtool",
+      "file": "com.apple.biomestreamtool.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.biomesyncd",
+      "file": "com.apple.biomesyncd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.bird",
+      "file": "com.apple.bird.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.bookassetd",
+      "file": "com.apple.bookassetd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.bookdatastored",
+      "file": "com.apple.bookdatastored.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.businessservicesd",
+      "file": "com.apple.businessservicesd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.callhistoryd",
+      "file": "com.apple.callhistoryd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.callintelligenced",
+      "file": "com.apple.callintelligenced.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.captiveagent",
+      "file": "com.apple.captiveagent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.centaurid",
+      "file": "com.apple.centaurid.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.cf.appsleepd",
+      "file": "com.apple.cf.appsleepd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.cfprefsd",
+      "file": "com.apple.cfprefsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.chronod",
+      "file": "com.apple.chronod.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.ciphermld",
+      "file": "com.apple.ciphermld.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.cmio.VDCAssistant",
+      "file": "com.apple.cmio.VDCAssistant.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.cmio.iOSScreenCaptureAssistant",
+      "file": "com.apple.cmio.iOSScreenCaptureAssistant.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.cmio.registerassistantservice",
+      "file": "com.apple.cmio.registerassistantservice.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.colorsync.displayservices",
+      "file": "com.apple.colorsync.displayservices.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.colorsync.useragent",
+      "file": "com.apple.colorsync.useragent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.commerce",
+      "file": "com.apple.commerce.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.communicationtrustd",
+      "file": "com.apple.communicationtrustd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.contacts.postersyncd",
+      "file": "com.apple.contacts.postersyncd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.contactsd",
+      "file": "com.apple.contactsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.containermanagerd",
+      "file": "com.apple.containermanagerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.contextstored",
+      "file": "com.apple.contextstored.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.controlstrip",
+      "file": "com.apple.controlstrip.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.coredatad",
+      "file": "com.apple.coredatad.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.coreduetd",
+      "file": "com.apple.coreduetd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.corefoundation",
+      "file": "com.apple.corefoundation.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.coreidvd",
+      "file": "com.apple.coreidvd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.corekdld",
+      "file": "com.apple.corekdld.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.coreservices.appleevents.appleeventsd",
+      "file": "com.apple.coreservices.appleevents.appleeventsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.coreservices.launchservices.launchservicesd",
+      "file": "com.apple.coreservices.launchservices.launchservicesd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.coreservicesd",
+      "file": "com.apple.coreservicesd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.corespeechd",
+      "file": "com.apple.corespeechd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.corespeechd.system",
+      "file": "com.apple.corespeechd.system.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.countryd",
+      "file": "com.apple.countryd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ctkbind",
+      "file": "com.apple.ctkbind.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ctkd",
+      "file": "com.apple.ctkd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.dasd",
+      "file": "com.apple.dasd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.datadetectors.sourceaccess",
+      "file": "com.apple.datadetectors.sourceaccess.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.deleted",
+      "file": "com.apple.deleted.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.desktopservices.ArchiveService",
+      "file": "com.apple.desktopservices.ArchiveService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.devicecheckd",
+      "file": "com.apple.devicecheckd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.devicemanagementclient.managedeventsd",
+      "file": "com.apple.devicemanagementclient.managedeventsd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.diagnosticd",
+      "file": "com.apple.diagnosticd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.diagnosticservicesd",
+      "file": "com.apple.diagnosticservicesd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.diskimagescontroller",
+      "file": "com.apple.diskimagescontroller.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.diskimagesiod",
+      "file": "com.apple.diskimagesiod.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.distnoted",
+      "file": "com.apple.distnoted.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.dmd",
+      "file": "com.apple.dmd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.donotdisturbd",
+      "file": "com.apple.donotdisturbd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.doorsd",
+      "file": "com.apple.doorsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.doubleagentd",
+      "file": "com.apple.doubleagentd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.dprivacyd.agent",
+      "file": "com.apple.dprivacyd.agent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.dprivacyd.daemon",
+      "file": "com.apple.dprivacyd.daemon.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.duetexpertd",
+      "file": "com.apple.duetexpertd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.ecosystemagent",
+      "file": "com.apple.ecosystemagent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ecosystemanalyticsd",
+      "file": "com.apple.ecosystemanalyticsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ecosystemd",
+      "file": "com.apple.ecosystemd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.efilogin-helper",
+      "file": "com.apple.efilogin-helper.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.email.AccountsUISupportService",
+      "file": "com.apple.email.AccountsUISupportService.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.email.maild",
+      "file": "com.apple.email.maild.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.extensionkitservice",
+      "file": "com.apple.extensionkitservice.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.facetimemessagestored",
+      "file": "com.apple.facetimemessagestored.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.fairplaydeviceidentityd",
+      "file": "com.apple.fairplaydeviceidentityd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.familycircled",
+      "file": "com.apple.familycircled.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.fileproviderd",
+      "file": "com.apple.fileproviderd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.filevaultd",
+      "file": "com.apple.filevaultd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.financed",
+      "file": "com.apple.financed.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.frauddefensed",
+      "file": "com.apple.frauddefensed.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.fskit.fskit_agent",
+      "file": "com.apple.fskit.fskit_agent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.fskitd",
+      "file": "com.apple.fskitd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.gamecontroller.ConfigService",
+      "file": "com.apple.gamecontroller.ConfigService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.gamed",
+      "file": "com.apple.gamed.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.gamepolicyd",
+      "file": "com.apple.gamepolicyd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.gamesaved",
+      "file": "com.apple.gamesaved.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.geoanalyticsd",
+      "file": "com.apple.geoanalyticsd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.gpusw.ParavirtualizedGraphicsGPUTask",
+      "file": "com.apple.gpusw.ParavirtualizedGraphicsGPUTask.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.gputoolsserviced",
+      "file": "com.apple.gputoolsserviced.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.handwritingd",
+      "file": "com.apple.handwritingd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.healthd",
+      "file": "com.apple.healthd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.heard",
+      "file": "com.apple.heard.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.homed",
+      "file": "com.apple.homed.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.homeenergyd",
+      "file": "com.apple.homeenergyd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.homeeventsd",
+      "file": "com.apple.homeeventsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.iCloudNotificationAgent",
+      "file": "com.apple.iCloudNotificationAgent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.iMessage.addressbook",
+      "file": "com.apple.iMessage.addressbook.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.iMessage.shared",
+      "file": "com.apple.iMessage.shared.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.icdd",
+      "file": "com.apple.icdd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.icloud.findmydeviced.findmydevice-user-agent",
+      "file": "com.apple.icloud.findmydeviced.findmydevice-user-agent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.iconservicesagent",
+      "file": "com.apple.iconservicesagent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.iconservicesd",
+      "file": "com.apple.iconservicesd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.identityservicesd",
+      "file": "com.apple.identityservicesd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.imagent",
+      "file": "com.apple.imagent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.imdpersistence.IMDPersistenceAgent",
+      "file": "com.apple.imdpersistence.IMDPersistenceAgent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.imklaunchagent",
+      "file": "com.apple.imklaunchagent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.imtranscoding.IMTranscoderAgent",
+      "file": "com.apple.imtranscoding.IMTranscoderAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.imtransferservices.IMTransferAgent",
+      "file": "com.apple.imtransferservices.IMTransferAgent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.inputanalyticsd",
+      "file": "com.apple.inputanalyticsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.installcoordinationd",
+      "file": "com.apple.installcoordinationd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.intelligenceflow.intelligencecontextd",
+      "file": "com.apple.intelligenceflow.intelligencecontextd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.intelligenceflow.intelligenceflowd",
+      "file": "com.apple.intelligenceflow.intelligenceflowd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.intelligenceplatform.IntelligencePlatformComputeService",
+      "file": "com.apple.intelligenceplatform.IntelligencePlatformComputeService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.intelligenceplatformd",
+      "file": "com.apple.intelligenceplatformd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.intelligencetasksd",
+      "file": "com.apple.intelligencetasksd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.intelligentroutingd",
+      "file": "com.apple.intelligentroutingd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.itunescloudd",
+      "file": "com.apple.itunescloudd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.jetpackassetd",
+      "file": "com.apple.jetpackassetd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.kernelmanager_helper",
+      "file": "com.apple.kernelmanager_helper.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.kernelmanagerd",
+      "file": "com.apple.kernelmanagerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.keychainsharingmessagingd",
+      "file": "com.apple.keychainsharingmessagingd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.knowledge-agent",
+      "file": "com.apple.knowledge-agent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.knowledgeconstructiond",
+      "file": "com.apple.knowledgeconstructiond.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.lightsoutmanagementd.consolidated",
+      "file": "com.apple.lightsoutmanagementd.consolidated.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.lightsoutmanagementd",
+      "file": "com.apple.lightsoutmanagementd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.linkd",
+      "file": "com.apple.linkd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.liveactivitiesd",
+      "file": "com.apple.liveactivitiesd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.locationd",
+      "file": "com.apple.locationd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.lockoutagent",
+      "file": "com.apple.lockoutagent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.logd",
+      "file": "com.apple.logd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.logd_helper",
+      "file": "com.apple.logd_helper.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.logd_reporter",
+      "file": "com.apple.logd_reporter.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.lskdd",
+      "file": "com.apple.lskdd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.mDNSResponderHelper",
+      "file": "com.apple.mDNSResponderHelper.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.managedappdistributionagent",
+      "file": "com.apple.managedappdistributionagent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.managedappdistributiond",
+      "file": "com.apple.managedappdistributiond.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.maps.destinationd",
+      "file": "com.apple.maps.destinationd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.mapspushd",
+      "file": "com.apple.mapspushd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.mediacontinuityd",
+      "file": "com.apple.mediacontinuityd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.mediaremoted",
+      "file": "com.apple.mediaremoted.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.metrickitd",
+      "file": "com.apple.metrickitd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.milod",
+      "file": "com.apple.milod.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.mlhostd",
+      "file": "com.apple.mlhostd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.mlruntimed",
+      "file": "com.apple.mlruntimed.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.mobile.softwareupdated",
+      "file": "com.apple.mobile.softwareupdated.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.mtlcompilerservice",
+      "file": "com.apple.mtlcompilerservice.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.naturallanguaged",
+      "file": "com.apple.naturallanguaged.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.navd",
+      "file": "com.apple.navd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.neagent",
+      "file": "com.apple.neagent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.nearbyd",
+      "file": "com.apple.nearbyd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.nehelper",
+      "file": "com.apple.nehelper.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.nesessionmanager",
+      "file": "com.apple.nesessionmanager.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.networkqualityd",
+      "file": "com.apple.networkqualityd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.networkqualityrelay",
+      "file": "com.apple.networkqualityrelay.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.networkscored",
+      "file": "com.apple.networkscored.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.networkserviceproxy",
+      "file": "com.apple.networkserviceproxy.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.nexusd",
+      "file": "com.apple.nexusd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.nlcd",
+      "file": "com.apple.nlcd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.noticeboard.agent",
+      "file": "com.apple.noticeboard.agent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.noticeboard.state",
+      "file": "com.apple.noticeboard.state.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.notify-test-lockdown",
+      "file": "com.apple.notify-test-lockdown.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.notify-tests",
+      "file": "com.apple.notify-tests.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.notifyd",
+      "file": "com.apple.notifyd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.opendirectoryd-deny-default",
+      "file": "com.apple.opendirectoryd-deny-default.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.osanalyticshelper",
+      "file": "com.apple.osanalyticshelper.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.parsec-fbf",
+      "file": "com.apple.parsec-fbf.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.parsecd",
+      "file": "com.apple.parsecd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.passd",
+      "file": "com.apple.passd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.pboard",
+      "file": "com.apple.pboard.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.pluginkit.pkd",
+      "file": "com.apple.pluginkit.pkd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.printtool.agent",
+      "file": "com.apple.printtool.agent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.printtool.daemon",
+      "file": "com.apple.printtool.daemon.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.privatecloudcomputed",
+      "file": "com.apple.privatecloudcomputed.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.proactived",
+      "file": "com.apple.proactived.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.proactiveeventtrackerd",
+      "file": "com.apple.proactiveeventtrackerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.progressd",
+      "file": "com.apple.progressd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.protectedcloudstorage.protectedcloudkeysyncing",
+      "file": "com.apple.protectedcloudstorage.protectedcloudkeysyncing.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.ptpcamerad",
+      "file": "com.apple.ptpcamerad.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.quicklook.ThumbnailsAgent",
+      "file": "com.apple.quicklook.ThumbnailsAgent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.rapportd",
+      "file": "com.apple.rapportd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.relatived",
+      "file": "com.apple.relatived.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remindd",
+      "file": "com.apple.remindd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.remotemanagement.AccountSubscriber",
+      "file": "com.apple.remotemanagement.AccountSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.DiskManagementSubscriber",
+      "file": "com.apple.remotemanagement.DiskManagementSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.InteractiveLegacyProfilesSubscriber",
+      "file": "com.apple.remotemanagement.InteractiveLegacyProfilesSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.LegacyProfilesSubscriber",
+      "file": "com.apple.remotemanagement.LegacyProfilesSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.ManagedAppsSubscriber",
+      "file": "com.apple.remotemanagement.ManagedAppsSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.ManagedConfigurationFilesSubscriber",
+      "file": "com.apple.remotemanagement.ManagedConfigurationFilesSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.ManagedSettingsSubscriber",
+      "file": "com.apple.remotemanagement.ManagedSettingsSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.ManagementTestSubscriber",
+      "file": "com.apple.remotemanagement.ManagementTestSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.PasscodeSettingsSubscriber",
+      "file": "com.apple.remotemanagement.PasscodeSettingsSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.PowerSubscriber",
+      "file": "com.apple.remotemanagement.PowerSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.ScreenSharingSubscriber",
+      "file": "com.apple.remotemanagement.ScreenSharingSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.SecuritySubscriber",
+      "file": "com.apple.remotemanagement.SecuritySubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagement.SoftwareUpdateSubscriber",
+      "file": "com.apple.remotemanagement.SoftwareUpdateSubscriber.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.remotemanagementd",
+      "file": "com.apple.remotemanagementd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.replayd",
+      "file": "com.apple.replayd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.replicatord",
+      "file": "com.apple.replicatord.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.reversetemplated",
+      "file": "com.apple.reversetemplated.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.revisiond",
+      "file": "com.apple.revisiond.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.rpcbind",
+      "file": "com.apple.rpcbind.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.rtcreportingd",
+      "file": "com.apple.rtcreportingd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.runningboard",
+      "file": "com.apple.runningboard.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.secd",
+      "file": "com.apple.secd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.secinitd",
+      "file": "com.apple.secinitd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.secureelementservice",
+      "file": "com.apple.secureelementservice.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.securemessagingagent",
+      "file": "com.apple.securemessagingagent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.security.KeychainStasher",
+      "file": "com.apple.security.KeychainStasher.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.security.XPCAcmeService",
+      "file": "com.apple.security.XPCAcmeService.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.securityd",
+      "file": "com.apple.securityd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.securityd_system",
+      "file": "com.apple.securityd_system.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.securityuploadd",
+      "file": "com.apple.securityuploadd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.sharingd",
+      "file": "com.apple.sharingd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.shazamd",
+      "file": "com.apple.shazamd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.siri.SuggestionsBookkeepingService",
+      "file": "com.apple.siri.SuggestionsBookkeepingService.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.siriactionsd",
+      "file": "com.apple.siriactionsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.siriinferenced",
+      "file": "com.apple.siriinferenced.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.siriknowledged",
+      "file": "com.apple.siriknowledged.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.sirittsd",
+      "file": "com.apple.sirittsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.sociallayerd",
+      "file": "com.apple.sociallayerd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.soundanalysisd",
+      "file": "com.apple.soundanalysisd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.speech.localspeechrecognition",
+      "file": "com.apple.speech.localspeechrecognition.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.speech.speechsynthesisd",
+      "file": "com.apple.speech.speechsynthesisd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.sportsd",
+      "file": "com.apple.sportsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.spotlight.CSExattrCryptoService",
+      "file": "com.apple.spotlight.CSExattrCryptoService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.srp-mdns-proxy",
+      "file": "com.apple.srp-mdns-proxy.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.statuskitagent",
+      "file": "com.apple.statuskitagent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.stickersd",
+      "file": "com.apple.stickersd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.storage.spinandd",
+      "file": "com.apple.storage.spinandd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.storeaccountd",
+      "file": "com.apple.storeaccountd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.storeassetd",
+      "file": "com.apple.storeassetd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.storedownloadd",
+      "file": "com.apple.storedownloadd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.storekitagent",
+      "file": "com.apple.storekitagent.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.storelegacy",
+      "file": "com.apple.storelegacy.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.storereceiptinstaller",
+      "file": "com.apple.storereceiptinstaller.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.storeuid",
+      "file": "com.apple.storeuid.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.studentd",
+      "file": "com.apple.studentd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.suggestd",
+      "file": "com.apple.suggestd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.swcd",
+      "file": "com.apple.swcd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.swiftuitraced",
+      "file": "com.apple.swiftuitraced.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.swtransparencyd",
+      "file": "com.apple.swtransparencyd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.symptomsd-diag",
+      "file": "com.apple.symptomsd-diag.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.synapse.contentlinkingd",
+      "file": "com.apple.synapse.contentlinkingd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.syncdefaultsd",
+      "file": "com.apple.syncdefaultsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.sysextd",
+      "file": "com.apple.sysextd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.systemstats.analysis",
+      "file": "com.apple.systemstats.analysis.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.systemstatusd",
+      "file": "com.apple.systemstatusd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.tccd",
+      "file": "com.apple.tccd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.telephonyutilities.callservicesd",
+      "file": "com.apple.telephonyutilities.callservicesd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.testmanagerd",
+      "file": "com.apple.testmanagerd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.textcomposerd",
+      "file": "com.apple.textcomposerd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.textunderstandingd",
+      "file": "com.apple.textunderstandingd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.timesync.audioclocksyncd",
+      "file": "com.apple.timesync.audioclocksyncd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.tipsd",
+      "file": "com.apple.tipsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.tracd",
+      "file": "com.apple.tracd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.translationd",
+      "file": "com.apple.translationd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.transparencyStaticKey",
+      "file": "com.apple.transparencyStaticKey.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.transparencyd",
+      "file": "com.apple.transparencyd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.trial.TrialArchivingService",
+      "file": "com.apple.trial.TrialArchivingService.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.triald",
+      "file": "com.apple.triald.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.triald.system",
+      "file": "com.apple.triald.system.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.trustd",
+      "file": "com.apple.trustd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.trustdFileHelper",
+      "file": "com.apple.trustdFileHelper.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.tzlinkd",
+      "file": "com.apple.tzlinkd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.uarpassetmanagerd",
+      "file": "com.apple.uarpassetmanagerd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.uarpd",
+      "file": "com.apple.uarpd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.uarphidd",
+      "file": "com.apple.uarphidd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.uarppersonalizationd",
+      "file": "com.apple.uarppersonalizationd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.uarpupdaterservice.display",
+      "file": "com.apple.uarpupdaterservice.display.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.usbaudiod",
+      "file": "com.apple.usbaudiod.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.usbmuxd",
+      "file": "com.apple.usbmuxd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.usbnotificationagent",
+      "file": "com.apple.usbnotificationagent.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.usbpowerd",
+      "file": "com.apple.usbpowerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.useractivityd",
+      "file": "com.apple.useractivityd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.usermanagerhelper",
+      "file": "com.apple.usermanagerhelper.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.usernotificationsd",
+      "file": "com.apple.usernotificationsd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.uvcassistant",
+      "file": "com.apple.uvcassistant.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.videosubscriptionsd",
+      "file": "com.apple.videosubscriptionsd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.voicememod",
+      "file": "com.apple.voicememod.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.wifianalyticsd",
+      "file": "com.apple.wifianalyticsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.wifip2pd",
+      "file": "com.apple.wifip2pd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "com.apple.writeconfig",
+      "file": "com.apple.writeconfig.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.xip",
+      "file": "com.apple.xip.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "com.apple.xpc.xpcroleaccountd",
+      "file": "com.apple.xpc.xpcroleaccountd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "contacts",
+      "file": "contacts.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "container",
+      "file": "container.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "coresymbolicationd",
+      "file": "coresymbolicationd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "cryptex-default-shared-tmp",
+      "file": "cryptex-default-shared-tmp.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "cryptex-session-base",
+      "file": "cryptex-session-base.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "cryptex-session-default",
+      "file": "cryptex-session-default.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "cryptex-session-ruby-insecure",
+      "file": "cryptex-session-ruby-insecure.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "cryptex-session-ruby-secure",
+      "file": "cryptex-session-ruby-secure.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "cryptex-session-shared-tmp",
+      "file": "cryptex-session-shared-tmp.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "cryptex-session-template",
+      "file": "cryptex-session-template.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "darwin-container-base",
+      "file": "darwin-container-base.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "darwin-container-default",
+      "file": "darwin-container-default.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "darwin-container-ruby-insecure",
+      "file": "darwin-container-ruby-insecure.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "darwin-container-ruby-secure",
+      "file": "darwin-container-ruby-secure.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "darwin-container-shared-tmp",
+      "file": "darwin-container-shared-tmp.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "darwin-container-template",
+      "file": "darwin-container-template.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "dataaccessd",
+      "file": "dataaccessd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "diagnosticextensionsd",
+      "file": "diagnosticextensionsd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "directoryserver",
+      "file": "directoryserver.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "dyld-support",
+      "file": "dyld-support.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "fdr_client-device",
+      "file": "fdr_client-device.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "findmybeaconingd",
+      "file": "findmybeaconingd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "findmylocateagent",
+      "file": "findmylocateagent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "frameworks",
+      "file": "frameworks.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "iWorkXPC",
+      "file": "iWorkXPC.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "ip-service",
+      "file": "ip-service.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "lockdownmoded",
+      "file": "lockdownmoded.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "media-extension-format-reader",
+      "file": "media-extension-format-reader.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "media-extension-video-decoder",
+      "file": "media-extension-video-decoder.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "mediaanalysisd-access",
+      "file": "mediaanalysisd-access.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "mobile_storage_mounter",
+      "file": "mobile_storage_mounter.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "mobile_storage_proxy",
+      "file": "mobile_storage_proxy.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "mobileactivationd",
+      "file": "mobileactivationd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "mobiletimerd",
+      "file": "mobiletimerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "modelmanagerd",
+      "file": "modelmanagerd.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "nfcd",
+      "file": "nfcd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "nsattributedstringagent",
+      "file": "nsattributedstringagent.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "nsurlsessiond",
+      "file": "nsurlsessiond.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "opendirectory",
+      "file": "opendirectory.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "quicklook-preview",
+      "file": "quicklook-preview.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "quicklook-thumbnail-secure",
+      "file": "quicklook-thumbnail-secure.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "quicklook-thumbnail",
+      "file": "quicklook-thumbnail.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "racoon",
+      "file": "racoon.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "recoverylogd",
+      "file": "recoverylogd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "safety-inference-extension-macos",
+      "file": "safety-inference-extension-macos.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "searchpartyd",
+      "file": "searchpartyd.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "searchpartyuseragent",
+      "file": "searchpartyuseragent.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "seld",
+      "file": "seld.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "sensingpredictd",
+      "file": "sensingpredictd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "sensornetd",
+      "file": "sensornetd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "spotlight-import",
+      "file": "spotlight-import.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "system",
+      "file": "system.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "talagentd",
+      "file": "talagentd.sb",
+      "has_iokit": false,
+      "has_network": false
+    },
+    {
+      "name": "threadradiod",
+      "file": "threadradiod.sb",
+      "has_iokit": true,
+      "has_network": true
+    },
+    {
+      "name": "usernoted",
+      "file": "usernoted.sb",
+      "has_iokit": true,
+      "has_network": false
+    },
+    {
+      "name": "watchlistd",
+      "file": "watchlistd.sb",
+      "has_iokit": false,
+      "has_network": true
+    },
+    {
+      "name": "weatherd",
+      "file": "weatherd.sb",
+      "has_iokit": false,
+      "has_network": true
+    }
+  ]
+}

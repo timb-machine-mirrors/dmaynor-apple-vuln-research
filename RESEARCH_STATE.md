@@ -70,9 +70,9 @@
 - [x] SIP status and configuration — Full SIP, SSV sealed, authenticated root, CTRR, FileVault, CSR=0x0, no boot-args, 20 writable rootless paths
 - [x] AMFI policy — Full enforcement, FPAC kill, HSP enabled, launch constraints 0xF, 6 trust caches v4, 10 scripting exceptions, no provisioning profiles
 - [x] Kernel hardening features (KTRR, PPL, PAC configuration) — FPAC+FPACCOMBINE (strongest PAC), BTI, CTRRv3, 22 DARTs, CSV2+CSV3, 12 MAC policies; NO MTE/SSBS/SPECRES/ECBHB
-- [~] Sandbox profile inventory
-- [~] TCC database analysis
-- [~] Secure boot attestation
+- [x] Sandbox profile inventory — 501 profiles, 320 with IOKit, 204 with network, 150 with both; 98% daemons lack plist sandbox refs; 17 Intelligence profiles, alwaysonexclavesd unsandboxed
+- [x] TCC database analysis — TCC.db now fully inaccessible (hardened in macOS 26), 77 services (15 new), no AI TCC services, tccd relocated to TCC.framework, PermissionKit new public API, 7 bypass vectors
+- [x] Secure boot attestation — SHA2-384 Image4 chain, SPTM+TXM (replaces PPL), 3 cryptexes (OS/App/ExclaveOS), 12 SEP endpoints, no discrete SE, identical to iPhone 16 Pro
 
 ### 2.7 System Daemons
 - [ ] Daemon inventory with privilege levels

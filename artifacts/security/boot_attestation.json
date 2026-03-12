@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "date": "2026-03-12",
+    "target": "Mac17,5 (MacBook Neo)",
+    "chip": "Apple A18 Pro (t8140)",
+    "os": "macOS 26.3.2 Tahoe (25D2140)",
+    "firmware": "iBoot-13822.81.10",
+    "serial": "HYW7T4VR7Y",
+    "model_number": "MHFG4LL/A"
+  },
+  "sip_status": {
+    "system_integrity_protection": "enabled",
+    "authenticated_root": "enabled"
+  },
+  "device_identity": {
+    "chip_id": "0x00008140",
+    "board_id": "0x00000064",
+    "unique_chip_id": "0x001a350a220b001c",
+    "security_domain": 1,
+    "production_cert": true,
+    "development_cert": false,
+    "certificate_production_status": 1,
+    "certificate_security_mode": 1,
+    "effective_production_status_ap": 1,
+    "effective_security_mode_ap": 1,
+    "effective_production_status_sep": 1,
+    "effective_security_mode_sep": 1,
+    "debug_enabled": false,
+    "external_boot": false
+  },
+  "boot_chain": {
+    "crypto_hash_method": "sha2-384",
+    "boot_manifest_hash": "1ecd69c19406d7e3ffc6edce25ad1d9dcb819ddc80d39e2c3d1c85d34e5c4adfb05ce85e75f40c6717de185ee5c96154",
+    "boot_nonce": "63bf7d2bb6247325",
+    "boot_uuid": "BEDC40F3-4251-408A-85F0-198BC93BBDED",
+    "root_snapshot": "com.apple.os.update-9D92AAB661B13088B712B1C1BBF9C90C46B6DBE9FAD51890DD7E7A203B59E83F",
+    "image4_supported": true,
+    "image4_cert_type": 0,
+    "security_downgradable": true,
+    "allowed_boot_args": ["trace", "trace_wake", "kperf", "-x", "-v", "trm_enabled", "trace_typefilter", "nox86exec"]
+  },
+  "secure_boot_hashes": {
+    "primary_manifest_hash": "1ecd69c19406d7e3ffc6edce25ad1d9dcb819ddc80d39e2c3d1c85d34e5c4adfb05ce85e75f40c6717de185ee5c96154",
+    "secondary_manifest_hash_sfr": "f231d4dfde9f3d4f51fcf5e6fc754e6178fd634b0a43e80d8e0412604372b62f8770ecf1f46159b2e85fbf73b24d4ec8",
+    "local_policy_hash": "4f21bf6c05f3a44c9ee3bbc8e1fc337ec8fdc3ccb5cc0dc3e365ea2f62b9d6f2d5034c1f794aae83953f86d001817404",
+    "sidp_rom_manifest_hash": "f231d4dfde9f3d4f51fcf5e6fc754e6178fd634b0a43e80d8e0412604372b62f8770ecf1f46159b2e85fbf73b24d4ec8",
+    "objects_primary": {
+      "ibot": "iBoot firmware",
+      "ibdt": "iBoot data",
+      "krnl": "XNU kernel",
+      "dtre": "Device tree",
+      "bstc": "Boot static trust cache",
+      "trst": "Trust cache",
+      "isys": "Immutable system kext collection",
+      "csys": "Codeless system kexts",
+      "sptm": "Secure Page Table Monitor",
+      "trxm": "Trust eXecution Monitor",
+      "excl": "ExclaveOS",
+      "exic": "Exclave init cache",
+      "extc": "External trust cache",
+      "siof": "System I/O firmware",
+      "pmpf": "Power management platform firmware",
+      "sm3f": "Storage manager firmware",
+      "anef": "Apple Neural Engine firmware",
+      "avef": "Video encoder firmware",
+      "aopf": "Always-On Processor firmware",
+      "ispf": "Image Signal Processor firmware",
+      "dcp2": "Display coprocessor 2 firmware",
+      "gfxf": "GPU firmware",
+      "gf1f": "GPU firmware (secondary)",
+      "mtpf": "Multi-Touch Processor firmware"
+    },
+    "objects_secondary_sfr": {
+      "logo": "Boot logo",
+      "dcpf": "Display coprocessor firmware (recovery)",
+      "ibd1": "iBoot data (recovery)",
+      "ansf": "ANS firmware (recovery)"
+    }
+  },
+  "boot_breadcrumbs_stage_two": [
+    "siof", "pmpf", "sm3f", "dtre", "ibdt", "isys", "csys",
+    "bstc", "trst", "krnl", "trxm", "excl", "sptm", "exic", "extc"
+  ],
+  "sep_attestation": {
+    "sep_booted": true,
+    "has_xart": true,
+    "sep_camera_disable": false,
+    "matched_at_boot": true,
+    "endpoints": [
+      {"name": "sep-endpoint,cntl", "function": "SEP Control"},
+      {"name": "sep-endpoint,hibe", "function": "SEP Hibernation", "driver": "SEPHibernation.kext"},
+      {"name": "sep-endpoint,stac", "function": "Secure Token / Authentication"},
+      {"name": "sep-endpoint,xars", "function": "xART Service (anti-replay tickets)", "driver": "AppleSEPXARTService"},
+      {"name": "sep-endpoint,xarm", "function": "xART Manager"},
+      {"name": "sep-endpoint,pnon", "function": "Persistent Nonce"},
+      {"name": "sep-endpoint,hdcp", "function": "HDCP key management"},
+      {"name": "sep-endpoint,sbio", "function": "Secure Biometrics (Touch ID)"},
+      {"name": "sep-endpoint,skdl", "function": "Secure Key Deletion"},
+      {"name": "sep-endpoint,sse", "function": "Secure Storage Engine"},
+      {"name": "sep-endpoint,scrd", "function": "Secure Credential"},
+      {"name": "sep-endpoint,sks", "function": "Secure Key Store"}
+    ],
+    "nvme_sep_binding": true
+  },
+  "cryptexes": {
+    "os": {
+      "path": "/System/Cryptexes/OS",
+      "target": "/System/Volumes/Preboot/Cryptexes/OS",
+      "contents": ["System", "usr"]
+    },
+    "app": {
+      "path": "/System/Cryptexes/App",
+      "target": "/System/Volumes/Preboot/Cryptexes/App",
+      "contents": ["Library", "System", "usr"]
+    },
+    "exclave_os": {
+      "path": "/System/Cryptexes/ExclaveOS",
+      "target": "/System/Volumes/Preboot/Cryptexes/ExclaveOS",
+      "contents": ["System/ExclaveKit"]
+    },
+    "incoming_staging": "/System/Volumes/Preboot/Cryptexes/Incoming"
+  },
+  "disk_layout": {
+    "disk0s1": {"type": "Apple_APFS_ISC", "size_mb": 576.7, "purpose": "iBoot System Container"},
+    "disk0s2": {"type": "Apple_APFS", "size_gb": 494.3, "purpose": "Main system container"},
+    "disk0s3": {"type": "Apple_APFS_Recovery", "size_gb": 5.4, "purpose": "System Recovery"},
+    "volumes": {
+      "macintosh_hd": {"disk": "disk3s1", "size_gb": 12.5, "sealed_snapshot": true},
+      "preboot": {"disk": "disk3s2", "size_gb": 8.7},
+      "recovery": {"disk": "disk3s3", "size_gb": 1.6},
+      "data": {"disk": "disk3s5", "size_gb": 34.5},
+      "vm": {"disk": "disk3s6", "size_gb": 1.1}
+    }
+  },
+  "kernel_collection": {
+    "path": "/System/Volumes/Preboot/BEDC40F3-4251-408A-85F0-198BC93BBDED/boot/1ECD69C19406D7E3FFC6EDCE25AD1D9DCB819DDC80D39E2C3D1C85D34E5C4ADFB05CE85E75F40C6717DE185EE5C96154/System/Library/Caches/com.apple.kernelcaches/kernelcache",
+    "uuid": "2F37C30D-6B71-BB9D-82CB-FA94C7F2EBE3",
+    "notable_kexts": [
+      "com.apple.driver.AppleT8140",
+      "com.apple.driver.AppleMobileFileIntegrity",
+      "com.apple.driver.AppleSEPManager",
+      "com.apple.AppleSystemPolicy",
+      "com.apple.driver.AppleNVMeController"
+    ]
+  },
+  "attestation_frameworks": {
+    "device_check": "/System/Library/Frameworks/DeviceCheck.framework",
+    "device_check_internal": "/System/Library/PrivateFrameworks/DeviceCheckInternal.framework",
+    "app_attest_internal": "/System/Library/PrivateFrameworks/AppAttestInternal.framework"
+  },
+  "hardware_security": {
+    "gid_aes_key": true,
+    "uid_aes_key": true,
+    "esdm_fuses": 0,
+    "dram_type": "LPDDR5",
+    "dram_size_gb": 8,
+    "apple_fabric_present": false,
+    "jcop_se_present": false,
+    "secure_rom_hash_present": true
+  },
+  "sip_blocked_operations": {
+    "bputil_detail": "requires root",
+    "bputil_list": "requires root",
+    "cryptexctl": "not found in PATH",
+    "boot_policy_modification": "requires 1TR/recoveryOS",
+    "custom_kext_loading": "requires reduced security",
+    "amfi_bypass": "not possible under full security",
+    "kernel_memory_access": "requires SIP disable"
+  },
+  "attack_surface_notes": {
+    "highest_value": "SPTM firmware — page table control if compromised",
+    "most_accessible": "Coprocessor firmware (ANE/ISP/DCP/AVE) — Image4 verified but run on DMA-capable coprocessors",
+    "novel": "TXM (trxm) — new trust execution model, less audited than legacy PPL",
+    "persistence": "LocalPolicy (lpol) — SEP-signed, modifiable if SEP compromised",
+    "shared_with_iphone": "All boot chain components identical to iPhone 16 Pro (t8140 silicon)"
+  }
+}
