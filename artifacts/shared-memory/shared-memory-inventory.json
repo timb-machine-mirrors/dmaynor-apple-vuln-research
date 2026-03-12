@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "date": "2026-03-12",
+    "target": "MacBook Neo (Mac17,5)",
+    "chip": "A18 Pro (t8140)",
+    "os": "macOS 26.3.2 (25D2140)",
+    "phase": "3.2",
+    "task": "Shared memory regions"
+  },
+  "dram": {
+    "base": "0x10000000000",
+    "size_bytes": 8589934592,
+    "size_human": "8 GB",
+    "page_size": 16384
+  },
+  "trustzone": {
+    "tz0_size_bytes": 34275328,
+    "tz0_size_human": "32.6 MB",
+    "tz0_size_set": true,
+    "darts_with_tz_access": [
+      {"name": "dart-dcp", "id": 8, "sid_count": 29, "has_dapf": true},
+      {"name": "dart-usb", "id": 7, "sid_count": 29, "has_dapf": true}
+    ]
+  },
+  "dapf_coverage": {
+    "darts_with_dapf": ["dart-aop", "dart-pmp", "dart-mtp", "dart-usb", "dart-dcp", "dart-dcpext0", "dart-ave", "dart-isp", "dart-ane"],
+    "darts_without_dapf": ["dart-sep", "dart-sio", "dart-rsm", "dart-scaler", "dart-jpeg0", "dart-jpeg1", "dart-avd", "dart-apr", "dart-dispgrt", "dart-apcie0"],
+    "coverage_ratio": "8/21"
+  },
+  "gpu_shared_memory": {
+    "shared_region_base": "0x101fff380000000",
+    "shared_region_size_bytes": 134217728,
+    "shared_region_size_human": "128 MB",
+    "l2_region_base": "0x101fff340000000",
+    "l2_region_size_bytes": 4194304,
+    "l2_region_size_human": "4 MB",
+    "carveout_enforced": false,
+    "active_buffer_descriptors": 2613,
+    "active_client_shared_machines": 45
+  },
+  "coprocessor_shared_firmware": [
+    {"name": "MTP", "base": "0x101ea7a0000", "size_mb": 17.8, "shares_base_with": "DCP"},
+    {"name": "DCP", "base": "0x101ea7a0000", "size_mb": 17.8, "shares_base_with": "MTP"},
+    {"name": "AOP2", "base": "0x300500000", "size_mb": 16, "shares_base_with": "PMP"},
+    {"name": "PMP", "base": "0x300500000", "size_mb": 16, "shares_base_with": "AOP2"}
+  ],
+  "iosurface": {
+    "active_clients": 52,
+    "entitlement_required": false,
+    "notable_clients": ["WindowServer", "ANECompilerService", "VTDecoderXPCService", "Safari", "WebKit", "Siri"]
+  },
+  "iokit_shared_memory_providers": {
+    "total_classes": 45,
+    "active_on_a18": 31,
+    "total_userclient_classes": 96,
+    "percentage_with_shared_memory": 32,
+    "high_risk": [
+      {
+        "class": "IOBluetoothHCIUserClient",
+        "risk": "P0",
+        "reason": "withClientBuffer(addr, size, task*) maps user-provided memory into kernel"
+      },
+      {
+        "class": "IOAccelContext2",
+        "risk": "P1",
+        "reason": "Primary GPU shared memory with complex data/sideband buffers"
+      },
+      {
+        "class": "IO80211APIUserClient",
+        "risk": "P1",
+        "reason": "WiFi API shared memory, MT7932 global buffer pools"
+      }
+    ],
+    "gated_variants": [
+      "IOHIDLibUserClient",
+      "IOHIDEventSystemUserClient",
+      "IOHIDEventServiceUserClient",
+      "IOHIDResourceDeviceUserClient",
+      "IOFastPathUserClient",
+      "IOStreamUserClient"
+    ]
+  },
+  "custom_dataqueues": [
+    {
+      "name": "IOBluetoothDataQueue",
+      "risk": "P0",
+      "pattern": "reverse_mapping",
+      "notes": "withClientBuffer maps user-provided address/size into kernel"
+    },
+    {
+      "name": "AppleSunriseBluetooth IPC Ring Buffer",
+      "risk": "P1",
+      "pattern": "shared_ring_buffer",
+      "notes": "MT7932 BT DEXT IPC with getIPCSharedRingBufferMap"
+    },
+    {
+      "name": "IOCircularDataQueue",
+      "risk": "P2",
+      "pattern": "circular_buffer",
+      "notes": "Cursor-based, used by HID and CoreCapture"
+    },
+    {
+      "name": "Skywalk DataQueues",
+      "risk": "P2",
+      "pattern": "tx_rx_queues",
+      "notes": "~20 queues across 4 network interfaces"
+    }
+  ],
+  "major_carveouts": [
+    {"region": 102, "base": "0xff00000000", "size_gb": 4.0, "purpose": "PCIe aperture"},
+    {"region": 24, "base": "0x10003448000", "size_gb": 7.6, "purpose": "Main OS memory pool"},
+    {"region": 45, "base": "0x10004000000", "size_mb": 512, "purpose": "GPU carveout"},
+    {"region": 46, "base": "0x10024000000", "size_mb": 480, "purpose": "GPU/display buffer"},
+    {"region": 48, "base": "0x10042100000", "size_mb": 512, "purpose": "Framebuffer"},
+    {"region": 186, "base": "0x10062400000", "size_mb": 256, "purpose": "ISP camera buffer"},
+    {"region": 167, "base": "0x10074004000", "size_mb": 124, "purpose": "ANE working memory"},
+    {"region": 4, "size_mb": 32.6, "purpose": "TZ0/SEP"}
+  ],
+  "exclave_memory": [
+    {"name": "ExclaveOSIntegrityCatalog", "base": "0x1000e0dc000", "size_mb": 0.98},
+    {"name": "ExclaveOSTrustCache", "base": "0x1000e1d8000", "size_kb": 1.5}
+  ],
+  "os_shared_memory": {
+    "dyld_shared_cache_size_gb": 2.68,
+    "shared_region_version": 3,
+    "shared_region_count": 2,
+    "aslr_slid_pages": 87434,
+    "sysv_shm_configured": true,
+    "sysv_shm_active_segments": 0,
+    "commpage_present": true,
+    "dev_mem_available": false,
+    "dev_kmem_available": false
+  },
+  "security_priorities": [
+    {"id": "P0-1", "target": "IOBluetoothDataQueue", "category": "reverse_mapping", "reason": "User-controlled address/size mapped into kernel"},
+    {"id": "P0-2", "target": "GPU carveout", "category": "enforcement_disabled", "reason": "uat-enforce-gpu-carveout=0 with 1.5GB reserved"},
+    {"id": "P1-1", "target": "MTP/DCP shared base", "category": "cross_processor", "reason": "Shared 0x101ea7a0000, DCP has TZ access"},
+    {"id": "P1-2", "target": "13 DARTs without DAPF", "category": "missing_hw_protection", "reason": "Software-only page table isolation"},
+    {"id": "P1-3", "target": "IOSurfaceRoot", "category": "no_entitlement", "reason": "52 clients, zero entitlement gating"},
+    {"id": "P2-1", "target": "ISP buffer", "category": "privacy", "reason": "256MB camera buffer, pre-privacy-control"},
+    {"id": "P2-2", "target": "Skywalk DataQueues", "category": "kernel_ipc", "reason": "~20 queues, corruption = kernel write"},
+    {"id": "P2-3", "target": "Gated clientMemoryForType", "category": "race_condition", "reason": "6 classes with prior TOCTOU concerns"},
+    {"id": "P2-4", "target": "ExclaveOS TrustCache", "category": "small_allowlist", "reason": "1.5KB trust cache, dumpable"}
+  ]
+}

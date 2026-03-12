@@ -449,6 +449,31 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **VRAM = 87 MB**, PRAM = 1 MB exposed at high physical addresses.
   - **ESM (Exclave Security Manager) = only 16K** — deliberately minimal.
 
+### 2026-03-12 — Phase 3.2: Shared Memory Regions
+- **7 shared memory categories** comprehensively mapped across hardware and OS layers
+- **45 kernel classes** expose shared memory to userspace via `clientMemoryForType` (31 active on A18)
+- **104 DART carveouts** totaling ~14 GB reserved address space from 8 GB DRAM
+- **132 MB GPU shared region** (128 MB + 4 MB L2) between GPU firmware and AP
+- **52 IOSurface clients** with ZERO entitlement gating — any process can create cross-process GPU memory
+- **~2,613 active IOGPUBufferMemoryDescriptor** instances (massive GPU buffer surface)
+- **Coprocessor shared firmware:** MTP/DCP share base address `0x101ea7a0000`, AOP2/PMP share SRAM at `0x300500000`
+- **Key security findings:**
+  - **P0: IOBluetoothDataQueue reverse-mapping** — `withClientBuffer(addr, size, task*)` takes USER-PROVIDED address/size and maps into kernel. Inverse of normal IOKit pattern, historically prone to validation bugs. Combined with MT7932 `allow-any-userclient-access=true` = highest-priority shared memory target.
+  - **P0: GPU carveout enforcement disabled** — `uat-enforce-gpu-carveout=0` with 1.5 GB GPU carveouts and 2,613 buffer descriptors. GPU-mediated attacks may access memory beyond intended boundaries.
+  - **P1: MTP/DCP shared firmware base** — DCP (external display, has `inclusive-tz-range` for TZ memory access) shares firmware base with MTP (keyboard/trackpad input). DCP vulnerability could affect input subsystem.
+  - **P1: 13 of 21 DARTs lack DAPF** — no hardware address protection filters, rely solely on software page tables.
+  - **P1: IOSurface (52 clients, no entitlements)** — primary cross-process shared memory, historical exploitation target.
+  - **P2: ISP 256 MB camera buffer** — pre-privacy-control image capture memory.
+  - **P2: 6 classes with "gated" clientMemoryForType** — prior TOCTOU race condition concerns in HID/audio/stream.
+  - **P2: ExclaveOS TrustCache = 1.5 KB** — small, dumpable code signing allowlist.
+  - **16 shared timestamp channels** between AP and coprocessors.
+  - **Audio shared DART proxy** via Exclave framework (`com.apple.service.AudioSharedDARTMapper`).
+  - **1 AppleSEPSharedMemoryChannel** — single SEP communication shared memory interface.
+  - **Skywalk ~20 DataQueues** for kernel-userspace networking across 4 interfaces.
+  - **dyld shared cache 2.68 GB** — COW-shared across all arm64e processes, ASLR-slid (87K pages).
+- Findings: `findings/hw/shared-memory-regions.md`, `findings/os/iokit-shared-memory.md`, `findings/hw/dart-iommu/carveouts-trustzones.md`
+- Artifacts: `artifacts/shared-memory/shared-memory-inventory.json`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

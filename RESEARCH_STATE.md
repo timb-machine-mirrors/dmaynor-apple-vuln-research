@@ -93,7 +93,7 @@
 - [x] DMA protections and IOMMU configuration — 21 DARTs all dart,t8110, 9 have bypass SIDs (critical: PCIe 2GB granularity + bypass SID 16/18), 104 carveouts (14.4GB), uniform IP = single point of failure
 - [x] MMIO regions mapping — 426 regions, 2.3GB total MMIO, shared 16K DART control page at 0x30079C000, ISP=63MB, GPU=64MB, MCC=752MB, WiFi/BT PCIe BARs at 0xB80000000
 - [x] Inter-processor communication channels — 12 ASCWrap v6 coprocessors, 51 RTBuddy endpoints, 3 Exclave mailboxes, 30 Exclave services, 58 AFK endpoints, 2 DockChannels, ISP has 5 Exclave DART mappers (most complex)
-- [~] Shared memory regions
+- [x] Shared memory regions — 45 IOKit shared memory classes (31 active on A18), 104 DART carveouts (14GB), 128MB GPU shared region (carveout enforcement DISABLED), 52 IOSurface clients (no entitlements), IOBluetoothDataQueue reverse-mapping P0, MTP/DCP shared firmware base, 13 DARTs without DAPF
 
 ### 3.3 Kernel Attack Surface
 - [ ] System call table analysis
