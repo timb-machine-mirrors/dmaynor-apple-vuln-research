@@ -50,10 +50,10 @@
 - [x] Driver matching properties analysis — 5 DEXT servers, CDHash verification, IOProviderClass stacking mapped
 
 ### 2.3 System Services
-- [ ] Mach service enumeration (bootstrap_check_in)
-- [ ] XPC service inventory
-- [ ] launchd job analysis (system + user domains)
-- [ ] Service entitlement requirements
+- [~] Mach service enumeration (bootstrap_check_in)
+- [~] XPC service inventory
+- [~] launchd job analysis (system + user domains)
+- [~] Service entitlement requirements
 
 ### 2.4 Entitlements
 - [ ] System binary entitlement extraction
