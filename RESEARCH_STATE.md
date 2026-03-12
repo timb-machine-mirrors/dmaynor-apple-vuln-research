@@ -31,10 +31,10 @@
 - [x] Compare firmware versions against iPhone 16 Pro known versions — same SoC but MT7932 WiFi/BT is Mac-only (iPhone uses Broadcom)
 
 ### 1.4 Boot Chain
-- [ ] Secure boot policy enumeration
-- [ ] Local policy status
-- [ ] Boot mode identification
-- [ ] Recovery environment characterization
+- [~] Secure boot policy enumeration
+- [~] Local policy status
+- [~] Boot mode identification
+- [~] Recovery environment characterization
 
 ## Phase 2: OS Enumeration
 ### 2.1 Kernel Extensions
