@@ -11,6 +11,7 @@ This is an authorized R&D machine dedicated to this research.
 7. If time/context allows, pick the next task. Otherwise exit cleanly.
 
 ## Rules
+- **EXCLUDE /Volumes/r_d** — This is the external backup drive. Do NOT enumerate, scan, analyze, or include it in any research. It is not a research target.
 - **SIP is enabled.** Many kernel/firmware operations will be blocked. When you hit a SIP wall:
   - Document exactly what was blocked and what error you got
   - Note what information IS accessible without disabling SIP

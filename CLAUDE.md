@@ -53,3 +53,4 @@ State files:
 - Don't brick the machine. Observe first, modify carefully.
 - No SIP disabling, kernel modifications, or firmware writes without explicit human approval.
 - Flag risky operations and skip them if running autonomously.
+- **EXCLUDE /Volumes/r_d from all research.** That drive is for backups only — not a research target.
