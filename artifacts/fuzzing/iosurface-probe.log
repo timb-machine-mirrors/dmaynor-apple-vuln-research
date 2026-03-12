@@ -1,0 +1,47 @@
+=== IOSurface Framework Attack Surface Probe ===
+PID: 36215, UID: 501
+
+=== Test 1: Surface Creation ===
+  [minimal] IOSurface ID=12
+    Size: 64x64, BytesPerRow: 256
+    AllocSize: 16384, PixelFormat: 0x42475241
+    PlaneCount: 0, ElementWidth: 1, ElementHeight: 1
+    IsInUse: 0, Seed: 0
+    Lock: 0x00000000
+    BaseAddress: 0x102b3c000 (accessible)
+    MachPort: 0x2407
+
+=== Test 2: Extreme Size Surfaces ===
+  [1x1 pixel] Created: ID=12 size=1x1 alloc=16384
+  [4Kx4K] Created: ID=12 size=4096x4096 alloc=67108864
+  [16Kx16K (huge)] Created: ID=12 size=16384x16384 alloc=1073741824
+  [0x0 (zero)] FAILED to create
+  [negative] FAILED to create
+  [huge BytesPerRow] Created: ID=12 size=1x1 alloc=2147483648
+
+=== Test 3: Property Manipulation ===
+  Surface ID: 12
+  Set/Get custom property: OK
+  Remove property: OK (removed)
+  After IncrementUseCount: IsInUse=1
+  After DecrementUseCount: IsInUse=0
+  Lookup by ID 12: FOUND (same process)
+  Lookup ID=0: NOT FOUND
+  Lookup ID=0xFFFFFFFF: NOT FOUND
+
+=== Test 4: Raw IOSurfaceRoot UserClient ===
+  Opened IOSurfaceRoot UserClient: conn=0x2613
+  sel=  0: 0xe00002c2
+  sel=  1: 0xe00002c2
+  sel=  2: 0xe00002c2
+  sel=  6: 0xe00002c2
+  sel=  8: 0xe00002c2
+  sel=  9: 0xe00002c2
+  sel= 10: 0xe00002c2
+  sel= 15: 0xe00002c2
+  sel= 19: 0xe00002c2
+  sel= 20: 0xe00002c2
+  sel= 25: 0xe00002c2
+  sel= 33: 0xe00002c2
+
+=== Done ===

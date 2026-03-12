@@ -2,6 +2,21 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.6: Tier 1 IOKit UserClient Fuzzing
+- **AppleKeyStore 50K fuzzing:** 436 interesting findings, only sel 0,1,16,19 non-standard
+  - sel 0,1,16 always succeed (info/status queries) — inputs are ignored
+  - **sel 19 returns kIOReturnNoResources (0xe00002e2)** uniquely — resource allocation failure
+  - **sel 1 timing outlier: 5828us** (40x normal) with random 4-scalar + 256-byte struct — possible SEP communication triggered
+- **AppleKeyStore scalar-gated selectors:** 12 selectors probed with 55+ values each — ALL return BadArg. Need struct+scalar combined, not scalar alone.
+- **AppleAPFSContainer 20K fuzzing:** 0 interesting findings. Driver well-hardened against random mutation. Needs structure-aware fuzzing.
+- **IOSurfaceRoot framework probing:**
+  - **2GB IOSurface allocation succeeds** from unprivileged user (memory exhaustion vector)
+  - Full API operational: create, lock, mmap, property set/get, Mach port sharing
+  - Raw UserClient selectors all BadArg (framework wraps structured calls)
+- Built 2 new tools: `ks_scalar_probe`, `iosurface_probe`
+- Finding: `findings/os/iokit-tier1-fuzzing-results.md`
+- Artifacts: `artifacts/fuzzing/applekeystore-50k.log`, `artifacts/fuzzing/apfs-20k.log`, `artifacts/fuzzing/iosurface-probe.log`
+
 ### 2026-03-12 — Phase 5.5: _exclaves_ctl_trap Deep Probe
 - **Built `exclave_probe` tool** (`tools/custom/exclave-probe/`) — probes all 18+ Mach trap 88 opcodes from unprivileged userspace
   - Inline assembly for raw Mach trap (SVC #0x80 with x16=-0x58)

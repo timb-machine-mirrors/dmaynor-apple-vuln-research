@@ -1,0 +1,110 @@
+=== AppleKeyStore Scalar-Gated Selector Analysis ===
+PID: 36073, UID: 501
+
+--- Baseline (no arguments) ---
+  sel=  3: 0xe00002c2 (BadArg)
+  sel=  4: 0xe00002c2 (BadArg)
+  sel= 13: 0xe00002c2 (BadArg)
+  sel= 23: 0xe00002c2 (BadArg)
+  sel= 27: 0xe00002c2 (BadArg)
+  sel= 31: 0xe00002c2 (BadArg)
+  sel= 42: 0xe00002c2 (BadArg)
+  sel= 43: 0xe00002c2 (BadArg)
+  sel= 55: 0xe00002c2 (BadArg)
+  sel= 57: 0xe00002c2 (BadArg)
+  sel= 58: 0xe00002c2 (BadArg)
+  sel= 68: 0xe00002c2 (BadArg)
+
+--- Single Scalar Sweep ---
+
+sel=3:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=4:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=13:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=23:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=27:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=31:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=42:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=43:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=55:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=57:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=58:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+sel=68:
+  scalar[0]=    0 (0x0): 0xe00002c2 (BadArg)
+  scalar_count=2 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=4 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=8 (all zero): 0xe00002c2 (BadArg)
+  scalar_count=16 (all zero): 0xe00002c2 (BadArg)
+
+--- Selector 19 Deep Probe (returned NoResources in fuzzing) ---
+  no args: 0xe00002e2 (NoResources)
+  1 scalar=0: 0xe00002e2 (NoResources)
+  struct_in=256 bytes: 0xe00002e2 (NoResources)
+  1 scalar=0 + struct=256: 0xe00002e2 (NoResources)
+
+=== Done ===

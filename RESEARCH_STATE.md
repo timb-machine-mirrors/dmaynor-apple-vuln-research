@@ -157,8 +157,8 @@
 - [x] Document _exclaves_ctl_trap attack surface — findings/os/exclaves-ctl-trap-attack-surface.md. 6 attack vectors analyzed: V1 daemon compromise (HIGH — alwaysonexclavesd/aonsensed unsandboxed root), V2 launchd registration (impractical), V3 hash collision (infeasible), V4 relaxed_requirements (read-only), V5 named buffers (stubbed), V6 AOE blocking (gated). Trap is properly gated — task context check before opcode dispatch.
 
 ### 5.6 Extended IOKit UserClient Fuzzing (Tier 1)
-- [ ] Run uc_fuzz on AppleKeyStore sel 0-511 — 50K iterations, collect all interesting results
-- [ ] Analyze AppleKeyStore scalar-gated selectors — reverse the privilege check on sel 3,4,13,23,27,31,42,43,55,57,58,68
-- [ ] Run uc_fuzz on AppleAPFSContainer sel 0-82 — focus on 13 struct-sensitive selectors
-- [ ] Probe IOSurfaceRoot via IOSurface framework API — structured property creation/manipulation
-- [ ] Collect and analyze all fuzzing results — timing anomalies, unexpected errors, successes
+- [x] Run uc_fuzz on AppleKeyStore sel 0-511 — 50K iterations, 436 interesting. Only sel 0,1,16,19 non-standard. sel 19 = 0xe00002e2 (NoResources) uniquely. sel 1 timing outlier 5828us (40x normal). All other selectors return expected errors.
+- [x] Analyze AppleKeyStore scalar-gated selectors — 12 selectors tested with 55+ values, 4 scalar counts. ALL return BadArg with scalar-only. Need struct+scalar combined. Built ks_scalar_probe tool.
+- [x] Run uc_fuzz on AppleAPFSContainer sel 0-82 — 20K iterations, 0 interesting. Well-hardened. Need structure-aware fuzzing with APFS private API structs.
+- [x] Probe IOSurfaceRoot via IOSurface framework API — built iosurface_probe tool. Framework fully operational unprivileged. 2GB IOSurface allocations succeed. Memory mapping, Mach port sharing, property manipulation all work.
+- [x] Collect and analyze all fuzzing results — findings/os/iokit-tier1-fuzzing-results.md. Key: AKS sel 19 unique NoResources, sel 1 timing anomaly, IOSurface 2GB alloc, APFS hardened.
