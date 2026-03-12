@@ -56,9 +56,9 @@
 - [x] Service entitlement requirements — Apple Intelligence: 29+ services, 12+ daemons; Exclave coordinator; debug env in security daemons
 
 ### 2.4 Entitlements
-- [ ] System binary entitlement extraction
-- [ ] Platform binary identification
-- [ ] Private entitlement catalog
+- [~] System binary entitlement extraction
+- [~] Platform binary identification
+- [~] Private entitlement catalog
 - [ ] Compare against M-series entitlement sets
 
 ### 2.5 Frameworks
