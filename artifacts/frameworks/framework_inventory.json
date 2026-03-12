@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "target": "MacBook Neo (A18 Pro t8140) — macOS 26.3.2 Tahoe (25D2140)",
+    "date": "2026-03-12",
+    "method": "SDK diff (15.4 vs 26.2) + on-disk inventory + dyld_info export analysis"
+  },
+  "counts": {
+    "public_frameworks_on_disk": 302,
+    "private_frameworks_on_disk": 2152,
+    "sdk_15_public": 270,
+    "sdk_15_private": 1915,
+    "sdk_26_public": 295,
+    "sdk_26_private": 2120,
+    "new_public_in_26": 26,
+    "removed_public_in_26": 1,
+    "new_private_in_26": 234,
+    "removed_private_in_26": 29,
+    "on_disk_only_not_in_sdk": 34,
+    "total_frameworks": 2454
+  },
+  "new_public_frameworks": [
+    "ActivityKit.framework",
+    "ARKit.framework",
+    "CompositorServices.framework",
+    "DeclaredAgeRange.framework",
+    "FoundationModels.framework",
+    "GameSave.framework",
+    "GeoToolbox.framework",
+    "IdentityDocumentServices.framework",
+    "IdentityDocumentServicesUI.framework",
+    "ImmersiveMediaSupport.framework",
+    "LiveCommunicationKit.framework",
+    "MetalPerformancePrimitives.framework",
+    "PaperKit.framework",
+    "PermissionKit.framework",
+    "RelevanceKit.framework",
+    "TelephonyMessagingKit.framework",
+    "WiFiAware.framework",
+    "_ARKit_SwiftUI.framework",
+    "_CompositorServices_SwiftUI.framework",
+    "_GeoToolbox_AppIntents.framework",
+    "_LocationEssentials.framework",
+    "_PermissionKit_AppKit.framework",
+    "_PermissionKit_SwiftUI.framework",
+    "_Photos_AppIntents.framework",
+    "_PhotosUI_WidgetKit.framework",
+    "_WebKit_SwiftUI.framework"
+  ],
+  "removed_public_frameworks": ["AGL.framework"],
+  "security_relevant_new_frameworks": {
+    "exclave_sensing": {
+      "frameworks": ["AlwaysOnExclavesServices.framework", "CentauriAlphaPatchBay.framework", "CentauriBetaPatchBay.framework", "SensingPredictExclaveDaemon.framework"],
+      "on_disk_only": ["Centauri.framework", "CentauriBooter.framework", "CentauriController.framework", "CentauriDiagnostic.framework", "AirshipCentauriHelper.framework"],
+      "total": 9,
+      "notes": "Centauri is a power/sensing coprocessor. Exports include CENGetSiKPublicKey (cryptographic identity), CENRebootIntoLowPowerMode, CENGetPMUFaultInfo. Alpha/Beta PatchBay suggests two Centauri communication channels."
+    },
+    "intelligence_ai": {
+      "frameworks": ["AppleIntelligenceReporting.framework", "AppleIntelligenceReportingProcessing.framework", "CallIntelligence.framework", "CoreMLOdie.framework", "GenerativePartnerService.framework", "GenerativePartnerServiceUI.framework", "IntelligencePlatformDataActions.framework", "IntelligencePlatformQuery.framework", "IntelligenceSimulation.framework", "IntelligenceTasksEngine.framework", "MapsIntelligence.framework", "ODIE.framework", "PriMLETL.framework", "TextUnderstanding.framework", "TextUnderstandingFoundation.framework", "TextUnderstandingRuntime.framework", "UIIntelligenceInteraction.framework", "VideoIntelligence.framework"],
+      "total": 18,
+      "notes": "ODIE supports float8 formats (e5m2, e4m3fn) for low-precision inference. FoundationModels (public) has Transcript/ToolOutput/TextSegment — tool-calling API. GenerativePartnerService integrates third-party AI providers."
+    },
+    "security_crypto": {
+      "frameworks": ["CodesignKit.framework", "CommunicationTrust.framework", "LocalAuthenticationCredentialServices.framework", "SecureMessaging.framework", "SecureMessagingAgentCore.framework", "SwiftCRLite.framework", "SwiftTLS.framework", "UnblockClient.framework", "UnblockService.framework"],
+      "total": 9,
+      "notes": "SwiftCRLite is a new Swift implementation of CRLite certificate revocation. CodesignKit exposes code signing to framework consumers."
+    },
+    "identity_verification": {
+      "frameworks": ["CoreIDCred.framework", "CoreIDCredBuilder.framework", "CoreIDV.framework", "CoreIDVRGBLiveness.framework", "CoreIDVShared.framework", "CoreIDVUI.framework"],
+      "total": 6,
+      "notes": "Full identity verification stack including RGB liveness detection. New for document scanning (driver's license, passport)."
+    },
+    "network_protocol": {
+      "frameworks": ["BluetoothFirmware.framework", "DataRelay.framework", "DataRelay_Private.framework", "GRPCCoreInternal.framework", "GRPCInProcessTransportInternal.framework", "GRPCProtobufInternal.framework", "GRPCURLSessionTransportInternal.framework", "NetworkQuality.framework", "NetworkScore.framework", "XPCDistributed.framework"],
+      "total": 10,
+      "notes": "Full gRPC stack is new — likely for Apple Intelligence cloud communication. XPCDistributed suggests distributed XPC across devices. BluetoothFirmware is new (previously in kext)."
+    },
+    "device_recovery": {
+      "frameworks": ["CoreRepairBase.framework", "CoreRepairCore.framework", "CoreRepairKit.framework", "CoreRepairUI.framework", "DeviceRecovery.framework", "DeviceRecoveryBrainSupport.framework"],
+      "total": 6,
+      "notes": "Full device repair/recovery stack — new for on-device diagnostics."
+    },
+    "iot_accessory": {
+      "frameworks": ["AccessorySensorManager_Private.framework", "AccessorySensorManagerServices.framework", "AccessorySetupKitCore.framework", "AliroReader.framework", "Airship.framework", "Ecosystem.framework", "UARPAssetManager.framework", "UARPKit.framework"],
+      "total": 8,
+      "notes": "AliroReader is NFC/UWB digital key reader with crypto. UARP is Universal Accessory Restore Protocol. Airship is a new IoT ecosystem framework."
+    },
+    "hardware_access": {
+      "on_disk_only": ["AppleGPIOUser.framework"],
+      "notes": "Direct GPIO access from userspace. Not in SDK — extremely private."
+    }
+  },
+  "on_disk_only_frameworks": [
+    "ACIAdapter.framework",
+    "AirshipCentauriHelper.framework",
+    "AirTrafficHost.framework",
+    "AppleCredentialManager.framework",
+    "AppleGPIOUser.framework",
+    "BinaryAssetTag.framework",
+    "CameraColorProcessing.framework",
+    "Centauri.framework",
+    "CentauriBooter.framework",
+    "CentauriController.framework",
+    "CentauriDiagnostic.framework",
+    "ContinuousDialogManagerService.framework",
+    "CoreThreadCommissionerService.framework",
+    "CVAMatrix.framework",
+    "DeviceLink.framework",
+    "ExtensionFoundation.framework",
+    "ExtensionKit.framework",
+    "GraphCompute.framework",
+    "HealthKit.framework",
+    "HWAdapter.framework",
+    "ManagedConfiguration.framework",
+    "MobileDevice.framework",
+    "MobileSpotlightIndex.framework",
+    "MobileStoreDemoKit.framework",
+    "Network.framework",
+    "PaperBoardUI.framework",
+    "PhotosUIComponents.framework",
+    "SILManagerAssets.framework",
+    "SiriRemembersInternal",
+    "SystemMigration_SDKHeaders.framework",
+    "VFXBase.framework",
+    "VoiceServices.framework",
+    "XPCServices"
+  ]
+}

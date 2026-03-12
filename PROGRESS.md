@@ -234,6 +234,21 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
     - FoundationModels.framework is new public API for on-device model inference
     - Key attack surface deltas: Exclave boundary (16 trust boundaries), Intelligence tool-calling (confused deputy), CipherML dynamic model loading (model poisoning), Centauri unsandboxed access
 
+### 2026-03-12 — Phase 2.5: Frameworks (Partial — 2 of 3 subtasks)
+- Inventoried 2,454 frameworks (302 public, 2,152 private) on macOS 26.3.2 Tahoe
+- SDK diff: 26 new public, 234 new private, 1 removed public (AGL), 29 removed private
+- 34 frameworks on disk NOT in SDK — extremely private APIs including Centauri core and AppleGPIOUser
+- **Key findings:**
+  - **Centauri coprocessor ecosystem (9 frameworks):** Always-on sensing/power coprocessor with crypto identity (SiK public key), power table management, Alpha/Beta PatchBay communication channels. 5 of 9 not in SDK.
+  - **Intelligence/AI stack (18 new frameworks):** ODIE (On-Device Inference Engine) with float8 quantized inference. FoundationModels public API with tool-calling (Transcript.ToolOutput). GenerativePartnerService for third-party AI integration. TextUnderstanding NLP stack.
+  - **Security/Crypto reimplementations (9 frameworks):** SwiftCRLite (certificate revocation), SwiftTLS, CodesignKit, SecureMessaging, CommunicationTrust — new Swift code for security-critical functions.
+  - **Identity verification (6 frameworks):** CoreIDV stack with RGB liveness detection for document scanning.
+  - **gRPC stack (4 new frameworks):** Full gRPC support — likely for Private Cloud Compute backend.
+  - **XPCDistributed.framework:** New cross-device XPC — distributed IPC attack surface.
+  - **AppleGPIOUser.framework:** Direct GPIO from userspace, not in SDK — extremely privileged.
+  - **ZhuGeSupport removed** but entitlements still reference it — potential dead code paths.
+  - 234 new private frameworks is one of the largest framework expansions in macOS history.
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
