@@ -2,6 +2,20 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.1: MTK vs BCM Attack Surface Comparison
+- Compared MT7932 "Sunrise" attack surface against Broadcom BCM4387/4388 using on-disk binary analysis + historical CVE research
+- **Critical finding: MTK scored 45/50 vs BCM's 19/50 on attack surface risk** (2.4x higher)
+- **3 critical entitlement regressions** vs BCM:
+  - MTK WiFi+BT have `allow-any-userclient-access` — BCM does NOT (biggest single regression)
+  - MTK BT has `test-driver` entitlement — BCM does NOT
+  - MTK WiFi+BT lack `hardened-process` and `app-sandbox` — BCM HAS both
+- BCM DEXT on disk: 10.3MB, 28,779 symbols, ~2,186 get/set handlers (but entitlement-gated)
+- MTK exposes capabilities BCM never does: arbitrary firmware upload (SendImage), raw HCI/ACL/SCO/ISO read/write, coredump trigger, PCIe FLR
+- Broadcom has 30+ Apple-relevant CVEs over 8 years (Broadpwn, Over The Air, Spectra, KrØØk) — MT7932 has ZERO published research
+- Every Broadcom vulnerability pattern (frame parsing overflow, firmware event injection, WiFi↔BT coexistence, host driver event handling) applies to MTK with equal or greater risk
+- Shared WiFi+BT DART on PCIe is novel for Mac — Spectra-style cross-chip attacks likely easier
+- Full comparison: `findings/analysis/mtk-vs-bcm-attack-surface-comparison.md`
+
 ### 2026-03-12 — Phase 5.1: MediaTek MT7932 WiFi/BT DEXT Deep Dive
 - Reversed both DriverKit DEXT binaries (WiFi 11.2MB, BT 1.16MB) using nm, otool, strings
 - **WiFi DEXT (AppleSunriseWLAN):**

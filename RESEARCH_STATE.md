@@ -128,7 +128,7 @@
 - [x] Analyze BT DEXT with test-driver entitlement — PE_i_can_has_debugger called, JTAGDetectEnable exported, isLoggingEnabled::debuggable static; debug SOP system built-in; no explicit test-driver code gate found (may affect DriverKit runtime validation)
 - [x] Map firmware loading path — connac3 protocol: btmtk_load_rom_patch_connac3 → DMA or WMT cmd; 20+ firmware load functions; SendImage ExternalMethod (selector 7) accepts arbitrary data (structureInputSize=0xFFFFFFFF); custom TLSF allocator for firmware buffers
 - [x] Investigate allow-any-userclient-access — BT: 9 selectors (powerModule/open/close/powerCycle/coredumpModule/functionReset/SendImage/TimeSync) + 2 IPC selectors (read/write on HCI/ACL/SCO/ISO channels); WiFi: IO80211APIUserClient dispatches 486 IOCTLs; ALL accessible without entitlements
-- [~] Compare MTK driver attack surface vs BCM (historical CVEs as reference)
+- [x] Compare MTK driver attack surface vs BCM (historical CVEs as reference) — MTK 2.4x higher attack surface score (45/50 vs 19/50): allow-any-userclient-access (BCM lacks it), test-driver entitlement, no hardened-process, JTAG/ATE/MFG debug code, arbitrary firmware upload, raw HCI channel access, custom TLSF allocator, shared WiFi+BT DART, zero prior security research
 
 ### 5.2 Apple Intelligence IPC Deep Dive
 - [ ] Map all Intelligence Mach services and their access requirements
