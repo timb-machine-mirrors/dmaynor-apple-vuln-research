@@ -260,6 +260,15 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
     - IntelligencePlatformCore (86 deps) and IntelligenceFlowPlannerRuntime (76 deps) are in the system-wide top 15 for fan-out.
     - SoftLinking (66 dependents) and CoreAnalytics (44 dependents) are private frameworks in the global top 20 fan-in.
 
+### 2026-03-12 — Phase 2.6: Security Configuration (Partial — 3 of 6 subtasks)
+- Analyzed SIP, AMFI, and kernel hardening features on the A18 Pro
+- **SIP:** Fully enabled, CSR flags = 0x0, SSV sealed, authenticated root, CTRR, FileVault on. No boot-args. 20 wildcard writable rootless paths (`/usr/local`, `/System/Library/Caches`, `/private/var/folders`). `/usr/bin` no longer exists — binaries unified under `/bin`.
+- **AMFI:** Full production enforcement. 19 sysctls enumerated. Key flags: `forced_cs_kill=1`, `hsp_enable=1`, `launch_constraints_enforced=1` (bitmask 0xF — all 4 categories). Legacy `kern.cs_*` sysctls removed, replaced by `security.mac.amfi.*`. 6 trust caches (v4, device-personalized). 10 scripting interpreters have hardened runtime exception 0x300 (JIT+arbitrary code). `allow_only_platform_code=0` and `exec_requires_trustcache=0` — Mac policy is significantly more permissive than iPhone on identical silicon. `com.apple.amfi.lockdown` service exists but deactivated (Lockdown Mode off).
+- **Kernel hardening:**
+  - **Strongest:** FPAC+FPACCOMBINE (hardware PAC with instant fault), BTI (forward-edge CFI), CTRRv3 (latest kernel text immutability), 22 DART units, CSV2+CSV3 (Spectre-v2/Meltdown mitigated in silicon), 12 MAC enforcement policies active, SME2 present
+  - **Missing/disabled:** No MTE (heap safety — Google ships on Pixel 8+), no SSBS (Spectre-v4), no SPECRES/SPECRES2 (branch predictor flush), no ECBHB (Spectre-BHB). Lockdown Mode off.
+  - **Research-relevant:** `IODARTMapperClient` UserClient exposes DART mapping to userspace (potential IOMMU bypass). SME2 matrix registers (ZA/ZT0) could leak across context switches. Developer mode ON + no trust cache requirement = much more permissive than iOS.
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
