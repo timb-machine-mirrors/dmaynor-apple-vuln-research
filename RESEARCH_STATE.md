@@ -56,9 +56,9 @@
 - [x] Service entitlement requirements — Apple Intelligence: 29+ services, 12+ daemons; Exclave coordinator; debug env in security daemons
 
 ### 2.4 Entitlements
-- [~] System binary entitlement extraction
-- [~] Platform binary identification
-- [~] Private entitlement catalog
+- [x] System binary entitlement extraction — 813 binaries with entitlements across /usr/bin (112), /usr/sbin (75), /usr/libexec (302), daemons (324)
+- [x] Platform binary identification — 1,296/1,606 (80.7%) are platform binaries, Platform ID 26
+- [x] Private entitlement catalog — 2,377 unique keys, 1,223 private; 230 with TCC.allow, 6 Exclave keys, 15+ Intelligence keys
 - [ ] Compare against M-series entitlement sets
 
 ### 2.5 Frameworks

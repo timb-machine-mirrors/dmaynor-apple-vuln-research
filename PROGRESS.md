@@ -57,19 +57,29 @@
 - Product node reveals: `graphics-featureset-class` = APPLE9, `has-virtualization` = 1, `exclaves-enabled` = 1
 
 ## Key Findings
-- **A18 Pro = t8140**: Same silicon in MacBook Neo and iPhone 16 Pro. Mac provides more permissive research surface.
+
+### Hardware Layer
+- **A18 Pro = t8140**: Same silicon in MacBook Neo and iPhone 16 Pro. Mac is an iPhone research proxy with guardrails removed.
 - **FPAC + BTI + PAC2**: Full hardware CFI stack. Exploitation requires signing gadgets or architectural bypasses.
-- **No MTE**: Apple continues to not enable hardware memory tagging despite silicon support in the ARM spec.
-- **SME/SME2 enabled**: New matrix extension with 512-bit SVL. Context management is a potential attack surface.
-- **E-core underclocking**: Mac E-cores appear capped at ~1.47 GHz vs ~2.42 GHz on iPhone — thermal/power profile difference.
-- **Exclave framework**: 16+ services in a new coprocessor isolation model. ANE and ISP run natively in Exclaves.
-- **21 DART units**: Extensive IOMMU coverage; all share `dart,t8110` IP — single vulnerability affects all.
-- **ISP = largest MMIO**: 67MB MMIO region with 7 DARTs — most complex DMA topology on the SoC.
-- **security-downgradable = 1**: Chosen node flag allowing security downgrade — needs deeper investigation.
-- **GPU shared region**: 32GB shared memory region is a potential inter-process data leakage vector.
-- **MediaTek MT7932 WiFi/BT**: First MediaTek wireless in a Mac. Device tree says BCM4387 but actual HW is MTK. New, less-tested attack surface.
-- **Boot chain order**: RSM3 → AVE → ISP → GFX → PMP → kernel. ISP/GFX firmware loaded before kernel.
-- **iBoot 13822.81.10**: Single-stage boot. Boot breadcrumbs in NVRAM reveal full firmware load sequence.
+- **No MTE**: Apple skips hardware memory tagging — UAF and heap corruption remain viable.
+- **No SSBS, no SPECRES**: Limited speculation mitigation — side channels worth investigating.
+- **SME/SME2 enabled**: New matrix extension with 512-bit SVL. Context management during switches is a potential leak vector.
+- **21 DART units (all `dart,t8110`)**: Single IOMMU bug affects every coprocessor on the SoC.
+- **ISP = largest MMIO**: 67MB MMIO region with 7 DARTs — most complex DMA topology. Firmware loads before kernel.
+- **GPU shared region**: 32GB shared memory — potential inter-process data leakage.
+- **security-downgradable = 1**: macOS allows security downgrade by design (iPhone does not).
+- **Boot chain**: RSM3 → AVE → ISP → GFX → PMP → kernel. ISP/GFX firmware loaded before kernel.
+- **MediaTek MT7932 WiFi/BT**: First MTK wireless in a Mac. Device tree says BCM4387 but actual HW is MTK. Less battle-tested.
+
+### OS Layer
+- **240 unprotected UserClients**: Only 7 entitlements gate any UserClients — massive unprivileged IOKit surface.
+- **Apple Intelligence = largest new surface**: 29+ Mach services, 12+ daemons, tool-calling framework, third-party credential storage.
+- **Exclave framework**: 16+ services, new isolation model, `exclaves-test` node = active development.
+- **42 iOS-shared kexts (17%)**: Bugs in these affect both Mac and iPhone.
+- **Sunrise WiFi/BT**: test-driver entitlement in production BT, no hardened-process on WLAN, new WiFiDKCoreCapture registry plane.
+- **Video codecs (AVE2+AVD)**: 1.6MB combined — largest kexts, historical exploit targets.
+- **AGXDeviceUserClient**: 45 instances, complex GPU interface, historical exploit target.
+- **trustd/securityd debug flags**: DEBUGSCOPE environment variables set in production security daemons.
 
 ### 2026-03-12 — Phase 1.4: Boot Chain Analysis Complete
 - Secure Boot: Full Security with all protections enabled (SIP, CTRR, SSV, boot-arg filtering)
@@ -152,6 +162,66 @@
   - Push notifications (APS) is largest single namespace (73 services in user domain)
   - WiFiDKCoreCapture is a new registry plane for MediaTek diagnostic capture
   - No third-party LaunchDaemons/Agents installed (clean system)
+
+### 2026-03-12 — Mid-Research Assessment: Cross-Platform Security Posture
+
+**Core Insight: MacBook Neo as iPhone 16 Pro Research Proxy**
+
+The A18 Pro (t8140) is identical silicon in both devices. macOS provides a dramatically more permissive research surface: no app sandbox by default, developer tools (dtrace, lldb, kperf), SIP can be disabled (`security-downgradable = 1`), DriverKit drivers debuggable in userspace, and no code signing enforcement for research tools. Bugs found here in shared kernel/IOKit/hardware code are directly applicable to iPhone 16 Pro.
+
+**Hardware Security Posture:**
+- Strong CFI (FPAC + BTI + PAC2) — exploitation requires signing gadgets or architectural bypasses
+- No MTE — use-after-free and heap corruption remain viable primitives
+- No SSBS, no SPECRES — limited speculation mitigation, side channels worth investigating
+- SME/SME2 context management during switches could leak state
+
+**Priority Attack Surfaces (ranked):**
+1. **240 unprotected UserClients** — massive unprivileged IOKit surface, only 7 entitlements gate anything
+2. **MediaTek MT7932 WiFi/BT** — first MTK wireless in a Mac, less battle-tested than Broadcom, DriverKit userspace driver (debuggable), new WiFiDKCoreCapture registry plane, test-driver entitlement in production BT
+3. **Apple Intelligence** — 29+ Mach services, 12+ daemons, largest new service surface in macOS Tahoe, includes tool-calling framework (confused deputy risk) and third-party credential storage
+4. **Exclave framework** — 16+ services, new isolation model, `exclaves-test` node suggests active development, ANE/ISP run natively
+5. **21 DART units (all `dart,t8110`)** — single IOMMU bug affects every coprocessor
+6. **ISP** — 67MB MMIO, 7 DARTs, firmware loads before kernel
+7. **Video codecs (AVE2+AVD)** — 1.6MB combined, largest kexts, historical exploit targets
+8. **AGXDeviceUserClient** — 45 instances, complex GPU interface, historical exploit target
+
+**Cross-Platform Applicability:**
+- 42 iOS-shared kexts (17% of loaded) — bugs in these affect both platforms
+- Kernel, IOKit, DART, SEP, ANE silicon is identical
+- Main porting barriers: iPhone's stricter entitlement checks, app sandbox, no permissive boot
+- Mac-only: MediaTek WiFi (iPhone uses Broadcom), some Mac-specific kexts
+- iPhone-only: baseband, cellular stack
+
+**By the Numbers (Phase 1-2.3 complete):**
+| Metric | Count |
+|--------|-------|
+| Loaded kexts | 249 (748 on disk) |
+| IOService nodes | 1,685 (381 unique classes) |
+| Unprotected UserClients | 240 |
+| Mach services | 2,007 |
+| LaunchDaemons/Agents | 882 |
+| DART units | 21 |
+| A18-unique kexts | 14 |
+| iOS-shared kexts | 42 |
+| DriverKit servers | 5 |
+| Apple Intelligence services | 29+ |
+
+### 2026-03-12 — Phase 2.4: Entitlements (Partial — 3 of 4 subtasks)
+- Extracted entitlements from 813 system binaries: /usr/bin (112), /usr/sbin (75), /usr/libexec (302), daemons (324)
+- Cataloged 2,377 unique entitlement keys; 1,223 (51.5%) are private (`com.apple.private.*`)
+- Identified 1,296 platform binaries (80.7%) across /usr/bin, /usr/sbin, /usr/libexec, /sbin — all Platform ID 26
+- **Key findings:**
+  - **TCC exposure:** 230 binaries have `com.apple.private.tcc.allow` (silent TCC bypass). 15 can modify TCC database, 12 can delete entries.
+  - **No task-for-pid-allow anywhere** — Apple has removed this from all system binaries. Major hardening win.
+  - **Exclave entitlements (NEW):** 6 distinct keys. 16 daemons can host conclaves, only 3 have kernel-domain. WindowServer controls hardware privacy indicator timing.
+  - **Apple Intelligence entitlements (NEW):** 15+ keys, 38 binaries access intelligence use cases. `ciphermld.allow` gates on-device ML inference.
+  - **Trust cache operators:** cryptexd can load/unload trust caches — compromising it = code signing bypass.
+  - **Sandbox escapes:** 5 completely unsandboxed daemons (aonsensed, inboxupdaterd, mpsgraphtool, gputoolsserviced, modelmanagerdump). 18 binaries can clear library validation (dylib injection).
+  - **coreaudiod** is the most entitlement-diverse daemon: exclaves.kernel-domain + rootless + library-validation-disable + driverkit + TCC
+  - **siriknowledged** has 234 entitlements — widest attack surface of any single binary
+  - **amfid** holds set-permissive and can-allow-non-platform — compromising it disables code signing enforcement
+  - **rootless.install** held by 15 binaries including cryptexd, storagekitd, system_installd — can write to SIP-protected paths
+  - **NVRAM-CSR** writable by 3 binaries — they can modify SIP configuration variables
 
 ## Decisions Log
 | Date | Decision | Reasoning |
