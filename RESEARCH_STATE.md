@@ -39,8 +39,8 @@
 ## Phase 2: OS Enumeration
 ### 2.1 Kernel Extensions
 - [x] Full kext inventory with version numbers — 249 loaded (242 with addresses), 748 on disk, 16 DriverKit, 14 T8140-specific, 8 Exclave kexts
-- [ ] Identify kexts unique to A18/MacBook Neo
-- [ ] Identify kexts shared with iPhone/iPad
+- [x] Identify kexts unique to A18/MacBook Neo — 14 T8140-specific loaded, Everest P-core, T8142/T8310/T8150 future refs on disk, MediaTek Sunrise exclusive
+- [~] Identify kexts shared with iPhone/iPad
 - [ ] Document kext entitlements and sandbox profiles
 
 ### 2.2 IOKit Drivers

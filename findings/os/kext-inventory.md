@@ -384,6 +384,87 @@ The `AppleARMPlatform` kext has 105 downstream dependencies. A vulnerability her
 ### 9. No Third-Party System Extensions Active
 `systemextensionsctl` shows 0 extensions. The HighPoint RAID kexts in /Library/Extensions/ are likely legacy and probably not loaded.
 
+## A18-Unique and Generation-Specific Analysis
+
+### CPU Microarchitecture — Everest (A18 P-cores)
+The loaded error handler is `AppleEverestErrorHandler` — **Everest is the A18 P-core codename**. All known Apple CPU error handlers on disk:
+
+| Kext | CPU Core | Chip(s) |
+|------|----------|---------|
+| AppleCycloneErrorHandler | Cyclone | A7 |
+| AppleTwisterErrorHandler | Twister | A9 |
+| AppleVortexErrorHandler | Vortex | A12 |
+| AppleLightningErrorHandler | Lightning | A13 |
+| AppleAvalancheErrorHandler | Avalanche | A15/M2 |
+| AppleFireStormErrorHandler | Firestorm | A14/M1 |
+| **AppleEverestErrorHandler** | **Everest** | **A18/A18 Pro** |
+
+### T8140-Specific Kexts (loaded on this machine)
+These 14 kexts are specific to the A18 Pro or its immediate generation:
+
+| Kext | Category | Notes |
+|------|----------|-------|
+| AppleT8140 | SoC platform | A18 Pro platform driver |
+| AppleT8140ANEHAL | ANE | Neural Engine HAL |
+| AppleT8140CLPC | Power | CPU/cluster power controller |
+| AppleT8140MCC | Memory | Memory controller — **new vs T8132** |
+| AppleT8140PCIe | Bus | PCIe controller |
+| AppleT8140PMGR | Power | Power manager |
+| AudioDMAController-T8140 | Audio | DMA controller |
+| AppleEverestErrorHandler | CPU | P-core error handler |
+| AGXG17P | GPU | A18 Pro GPU driver |
+| AGXFirmwareKextG17PRTBuddy | GPU | GPU firmware |
+| AppleH16ANEInterface | ANE | ANE interface (H16 generation) |
+| AppleH16CameraInterface | Camera | ISP interface (H16 generation) |
+| AppleMobileDispH17P-DCP | Display | H17P display pipe |
+| EXDisplayPipeH17P | Display | Exclave display pipe |
+
+### T8142 Kexts (on disk, not loaded — A18 non-Pro variant)
+The T8142 has 10 kexts on disk including `CLPCServer` — suggesting a potential server/desktop variant:
+- `AppleT8142CLPCServer.kext` — server CLPC (interesting: no T8140 server variant)
+- `AppleT8142SOCTuner.kext` — has its own SOCTuner (T8140 uses T8030SOCTuner)
+
+### Future Chip References Found on Disk
+- `AppleT8310ANEHAL.kext` — T8310 likely = next-gen ANE (A19?)
+- `AppleT8150PMGR.kext` — T8150 likely = next-gen power manager
+
+### Novel Kexts (not present on older Apple Silicon generations)
+These kexts represent new subsystems or architectures:
+
+| Kext | Category | Significance |
+|------|----------|-------------|
+| **ExclaveKextClient** | Exclave | New coprocessor isolation framework |
+| **ExclavesAudioKext** | Exclave | Audio in Exclave isolation |
+| **ExclaveSEPManagerProxy** | Exclave | SEP-Exclave bridge |
+| **EXBrightKext/Calibration/PIL** | Exclave | Brightness in Exclave |
+| **EXDisplayPipeH17P** | Exclave | Display pipe in Exclave |
+| **SharedDARTMapperProxy** | DMA | Shared IOMMU mapping |
+| **IISAudioIsolatedStreamECProxy** | Audio | Isolated I2S audio stream |
+| **AppleLockdownMode** | Security | Lockdown Mode kernel enforcement |
+| **lifs** | Filesystem | Log-structured Integrated FS (v1) |
+| **XrtHostedXnu** | XR | visionOS hosting in XNU |
+| **AppleCentauriManager** | Interface | Centauri management |
+| **AppleConvergedIPCOLYBTControl** | Wireless | Olympus BT control (converged) |
+| **AppleConvergedPCI** | Bus | Converged PCI |
+| **AppleOLYHAL/Mac** | Wireless | Olympus HAL (on disk, not loaded) |
+
+### MediaTek Sunrise — Unique to A18 Mac
+The `AppleSunriseWLAN.dext` and `AppleSunriseBluetooth.dext` are **exclusive to A18 Mac** — no other Mac has used MediaTek wireless. The kext-level architecture:
+- `AppleSunrise.kext` (kernel, loaded) — Sunrise PCI-level driver (links to corecapture, AppleEmbeddedPCIE)
+- `com.apple.AppleSunriseWLAN.dext` (DriverKit, userspace) — WLAN driver
+- `com.apple.AppleSunriseBluetooth.dext` (DriverKit, userspace) — BT driver
+- Meanwhile, Broadcom `IO80211Family.kext`, `AppleBCMWLANCore.kext`, `WLANDriver.kext` remain on disk (for other Mac models in this build)
+
+### Key Differences: T8140 vs T8132 (A18 Pro vs A17 Pro)
+1. **MCC kext**: T8140 has `AppleT8140MCC` — T8132 does NOT have a dedicated MCC kext
+2. **Error handler**: Everest (T8140) vs unnamed (T8132 likely uses Avalanche or similar)
+3. **SOCTuner**: T8140 reuses `AppleT8030SOCTuner` — T8132 has its own `AppleT8132SOCTuner`
+4. **PCIe**: T8140 has one PCIe kext — T8132 has PCIe + PCIeC (dual controller?)
+5. **GPU**: G17P (T8140) vs G16G/G16X (T8132)
+6. **Camera**: H16CameraInterface (T8140) vs H13CameraInterface (older)
+7. **ANE**: Both H16ANEInterface — same generation ANE interface
+8. **Display**: H17P-DCP (T8140) vs H16G-DCP (T8132 equivalent)
+
 ## Artifacts
 - `artifacts/kext-inventory/loaded-kexts-raw.txt` — full kmutil showloaded output
 - `artifacts/kext-inventory/ondisk-kexts.txt` — all 748 on-disk kexts
