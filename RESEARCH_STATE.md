@@ -98,7 +98,7 @@
 ### 3.3 Kernel Attack Surface
 - [x] System call table analysis — 459 BSD syscalls (558 max), ~60 Mach traps, 3 A18-specific traps (_exclaves_ctl_trap P0, _kernel_image4_monitor_trap, crossarch_trap), mach_msg2_trap new IPC fast path P0, 286 MACF callbacks, debug_syscall_reject in prod, 12 Skywalk syscalls, kernel stripped (0 text symbols, 0 dtrace probes)
 - [x] Mach trap analysis — 54 active traps (97 slots), _exclaves_ctl_trap (19 opcodes) P0, mach_msg2_trap new IPC fast path P0, 339 MIG routines across 26 subsystems, 3 new MIG routines in macOS 26, doubleagent xattr subsystem, __crossarch_trap undocumented
-- [ ] IOKit UserClient attack surface
+- [~] IOKit UserClient attack surface
 - [ ] Network stack entry points
 
 ## Phase 4: Cross-Platform Diff
