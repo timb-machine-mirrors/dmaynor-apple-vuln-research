@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "kernel": "xnu-12377.91.3~2/RELEASE_ARM64_T8140",
+    "os": "macOS 26.3.2 Tahoe",
+    "chip": "Apple A18 Pro (t8140)",
+    "date": "2026-03-12"
+  },
+  "interfaces": {
+    "total": 15,
+    "active": 13,
+    "wireless": ["en0", "ap1", "awdl0", "llw0"],
+    "tunnel": ["utun0", "utun1", "utun2", "utun3", "utun4", "utun5", "utun6", "utun7"],
+    "loopback": ["lo0"],
+    "disabled": ["gif0", "stf0"]
+  },
+  "skywalk_syscalls": [
+    {"number": "0x1f7", "decimal": 503, "name": "__nexus_open"},
+    {"number": "0x1f8", "decimal": 504, "name": "__nexus_register"},
+    {"number": "0x1f9", "decimal": 505, "name": "__nexus_deregister"},
+    {"number": "0x1fa", "decimal": 506, "name": "__nexus_create"},
+    {"number": "0x1fb", "decimal": 507, "name": "__nexus_destroy"},
+    {"number": "0x1fc", "decimal": 508, "name": "__nexus_get_opt"},
+    {"number": "0x1fd", "decimal": 509, "name": "__nexus_set_opt"},
+    {"number": "0x1fe", "decimal": 510, "name": "__channel_open"},
+    {"number": "0x1ff", "decimal": 511, "name": "__channel_get_info"},
+    {"number": "0x200", "decimal": 512, "name": "__channel_sync"},
+    {"number": "0x201", "decimal": 513, "name": "__channel_get_opt"},
+    {"number": "0x202", "decimal": 514, "name": "__channel_set_opt"}
+  ],
+  "necp": {
+    "socket_policies": 589,
+    "non_app_policies": 219,
+    "ip_policies": 0,
+    "sessions": 13,
+    "client_fds": 138,
+    "clients": 190,
+    "arenas": 7,
+    "nexus_flows": 35,
+    "socket_flows": 2
+  },
+  "listeners": {
+    "tcp": [
+      {"daemon": "rapportd", "port": 49304, "user": "dmaynor", "proto": "IPv4+IPv6"}
+    ],
+    "udp": [
+      {"daemon": "identityservicesd", "sockets": 7, "user": "dmaynor"},
+      {"daemon": "homed", "ports": [51762, 62178], "user": "dmaynor"},
+      {"daemon": "replicatord", "port": 55819, "user": "dmaynor"},
+      {"daemon": "sharingd", "sockets": 2, "user": "dmaynor"}
+    ]
+  },
+  "bonjour_services": [
+    "_ssh._tcp", "_sftp-ssh._tcp", "_airplay._tcp", "_raop._tcp",
+    "_asquic._udp", "_companion-link._tcp", "_sleep-proxy._udp",
+    "_meshcop._udp", "_trel._udp"
+  ],
+  "filtering": {
+    "application_firewall": "DISABLED",
+    "pf_rules": 0,
+    "content_filters": 0,
+    "nke_filters": ["ppp", "l2tp"],
+    "necp_policies": 589
+  },
+  "protocol_families": [
+    "net.cfil", "net.classq", "net.filter", "net.inet", "net.ipsec",
+    "net.key", "net.link", "net.local", "net.mpklog", "net.ndrv",
+    "net.necp", "net.netagent", "net.pktsched", "net.ppp", "net.qos",
+    "net.restricted", "net.route", "net.soflow", "net.statistics",
+    "net.stats", "net.systm", "net.tracker", "net.utun", "net.vsock"
+  ]
+}

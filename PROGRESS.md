@@ -537,6 +537,25 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Findings: `findings/os/iokit-userclient-attack-surface.md`
 - Artifacts: `artifacts/iokit-userclient/userclient-access-scan.json`
 
+### 2026-03-12 — Phase 3.3: Network Stack Entry Points
+- **4 kernel entry planes:** BSD sockets (599 sysctls), Skywalk (12 syscalls), NKE filters (2), content filter (0 active)
+- **15 network interfaces:** 4 wireless (en0/ap1/awdl0/llw0), 8 tunnels (utun0-7), loopback, 2 disabled
+- **12 Skywalk syscalls** (0x1f7-0x202): nexus_open/register/deregister/create/destroy/get_opt/set_opt, channel_open/get_info/sync/get_opt/set_opt — direct kernel-bypass networking
+- **589 NECP socket policies** across 13 sessions, 190 clients, 7 shared memory arenas, 35 nexus flows
+- **15 network-facing daemons** (mDNSResponder, airportd, bluetoothd, configd, rapportd, sharingd, etc.)
+- **Key security findings:**
+  - **P1: Skywalk channel_sync ring buffers** — shared memory between kernel and userspace for zero-copy networking. Classic TOCTOU race condition surface. Active flow switches on en0/ap1/awdl0 with IP reassembly (frag_limit 3264) and GSO (16384 MTU).
+  - **P1: NECP policy complexity** — 589 rules per connection evaluation, 7 shared memory arenas. Policy bypass could redirect traffic away from content filters or hijack nexus channels.
+  - **P2: Application Firewall DISABLED** — no host-level network filtering. PF has no rules. Content filter has 0 attachments. All remote traffic reaches kernel/daemons unfiltered.
+  - **P2: _asquic._udp Bonjour service** — Apple Services over QUIC, new protocol with relatively new parsing code.
+  - **P2: vsock (VM networking)** — net.vsock present with 512KB buffers, 0 active connections. Cross-VM attack surface when Virtualization.framework is active.
+  - **P2: net.tracker** — New sysctl namespace for network tracker detection/prevention.
+  - **P2: WiFi frame processing** — All 802.11 frames through MTK MT7932 DriverKit DEXT with `allow-any-userclient-access=true` and shared DART with BT.
+  - **Listeners:** rapportd TCP 49304 (both IPv4/IPv6), identityservicesd 7 UDP sockets, homed UDP 51762/62178, replicatord UDP, sharingd UDP.
+  - **Bonjour services:** _ssh, _sftp-ssh, _airplay, _raop, _asquic, _companion-link, _sleep-proxy, _meshcop, _trel.
+- Findings: `findings/os/network-stack-entry-points.md`
+- Artifacts: `artifacts/network-stack/network-inventory.json`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
