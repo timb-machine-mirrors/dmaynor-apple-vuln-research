@@ -64,7 +64,7 @@
 ### 2.5 Frameworks
 - [x] Private framework inventory — 2,454 total (302 public, 2,152 private), 34 on-disk-only not in SDK
 - [x] New/changed frameworks vs macOS on M-series — 26 new public, 234 new private, 29 removed; Centauri 9 FWs, Intelligence 18 FWs, Security/Crypto 9 FWs
-- [ ] Framework dependency analysis
+- [~] Framework dependency analysis
 
 ### 2.6 Security Configuration
 - [ ] SIP status and configuration
