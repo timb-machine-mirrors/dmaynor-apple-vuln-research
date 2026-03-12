@@ -2,7 +2,7 @@
 
 **Target:** MacBook Neo (Mac17,5) — Apple A18 Pro (t8140), macOS 26 Tahoe (25D2140)
 **Date:** 2026-03-12
-**Status:** Initial analysis complete
+**Status:** Deep analysis — trust boundary mapping, CTRR, Image4, cryptex, entitlements
 
 ## Executive Summary
 
@@ -233,15 +233,366 @@ security.codesigning.trustcaches.num_engineering: 0
 
 5. **NVMe SPTM bincompat**: The "bincompat breakage" error string suggests version-sensitive integration — older NVMe firmware might interact differently with newer SPTM.
 
+## CTRR (Configurable Text Read-only Region)
+
+### CTRR Version
+```
+machdep.ctrr_type: ctrrv3
+```
+
+CTRRv3 is the latest generation of hardware-enforced read-only memory protection. CTRR locks down kernel text and read-only data regions at boot time, preventing modification even by EL1 (kernel). On SPTM-based systems, CTRR works in concert with SPTM to ensure:
+- Kernel text pages cannot be remapped as writable
+- SPTM's own code regions are locked before kernel handoff
+- TXM's code regions are similarly protected
+
+CTRRv3 is specific to A17+/M3+ generation chips. The "v3" designation likely adds Exclave-aware protections compared to CTRRv1 (A14-A16) and CTRRv2 (M1/M2).
+
+**Research note:** No sysctl exposes CTRR range addresses or lock status. The CTRR configuration is set by iBoot before kernel boot and is not modifiable at runtime. The `machdep.ctrr_type` sysctl is the only observable indicator.
+
+---
+
+## Trust Domain Map
+
+### Exception Levels and Execution Domains
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  EL3 (Secure Monitor)                                                  │
+│    SecureROM / iBoot secure services                                   │
+│    Not directly observable from macOS                                  │
+├────────────────────────────────────────────────────────────────────────┤
+│  EL2 (Hypervisor / SPTM)                                              │
+│    SPTM runs here — owns all page table operations                    │
+│    Memory regions: SPTM, SPTM-virt, SPTM-rx, SPTM-ro, SPTM-rw,     │
+│                    SPTM-rs, SPTM-rm, SPTM-le, SPTM-bx, SPTM-entry  │
+│    Firmware: sptm.t8140.release.im4p (185KB)                          │
+│    CTRR-locked at boot                                                 │
+│                                                                        │
+│  EL2 (TXM — co-resident with SPTM at EL2)                            │
+│    TXM runs here — owns code signing verification                     │
+│    Memory regions: TXM, TXM-virt, TXM-rx, TXM-ro, TXM-rw,          │
+│                    TXM-rs, TXM-rm, TXM-le, TXM-bx, TXM-entry       │
+│    Firmware: txm.macosx.release.im4p (173KB)                          │
+│    CTRR-locked at boot                                                 │
+│                                                                        │
+│  EL2 (ExclaveOS — hardware-isolated domain)                           │
+│    ExclaveOS runtime with own dyld shared cache (96MB)                │
+│    37+ frameworks (audio, speech, ISP, ML, sensors)                   │
+│    Firmware: exclavecore_bundle.t8140.RELEASE.im4p (31MB)             │
+│    Own trust cache, own cryptex (ExclaveOS cryptex)                   │
+│    Communicates with kernel via mailboxes + _exclaves_ctl_trap        │
+├────────────────────────────────────────────────────────────────────────┤
+│  EL1 (Kernel / XNU)                                                    │
+│    XNU kernel (krnl), Boot Kext Collection, System Kext Collection    │
+│    Cannot modify page tables directly — must call SPTM                │
+│    Cannot verify code signatures — must call TXM                      │
+│    pmap_cs_* functions are the kernel-side TXM interface              │
+│    __DATA_SPTM segment (336KB) = dispatch tables for SPTM calls      │
+│    AMFI (AppleMobileFileIntegrity) enforces policy using TXM results  │
+├────────────────────────────────────────────────────────────────────────┤
+│  EL0 (Userspace)                                                       │
+│    All userspace processes                                             │
+│    Trust cache loading requires entitlement + AMFI approval + TXM     │
+│    Code must be in trust cache OR validly signed                      │
+│    _exclaves_ctl_trap provides direct Exclave communication           │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Boot Mode Detection in Kernel
+
+The kernel's `ConfigurationSettings` class has three boot mode checks:
+```
+ConfigurationSettings::bootedWithTXM()   — Returns true on this system (monitor=2)
+ConfigurationSettings::bootedWithCSM()   — CSM = Code Signing Monitor (alternate name)
+ConfigurationSettings::bootedWithPPL()   — Returns false on A18 Pro
+```
+
+`security.codesigning.monitor = 2` means TXM is active. Values: 0=none, 1=PPL, 2=TXM.
+
+---
+
+## Image4 Trust Chain — How TXM Verifies Code
+
+### Architecture
+
+```
+SecureROM (GID key) → iBoot → Image4 Manifest (AP ticket) → Individual payloads
+                                    ↓
+                              TXM loads trust caches
+                                    ↓
+                              AMFI enforces at runtime
+```
+
+### Boot Chain Payloads (all Image4 verified, SHA2-384)
+
+| FourCC | Payload | Verified By |
+|--------|---------|-------------|
+| `ibot` | iBoot | SecureROM |
+| `sptm` | SPTM firmware | iBoot |
+| `trxm` | TXM firmware | iBoot |
+| `excl` | ExclaveOS | iBoot |
+| `exic` | Exclave Init Cache | iBoot |
+| `extc` | External Trust Cache | iBoot |
+| `trst` | Boot Trust Cache | iBoot |
+| `bstc` | Boot Static Trust Cache | iBoot |
+| `krnl` | XNU Kernel | iBoot (via manifest) |
+| `dtre` | Device Tree | iBoot |
+| `isys` | Immutable System kexts | iBoot |
+
+### Boot Breadcrumbs (decoded from NVRAM)
+
+The actual iBoot firmware loading order observed on this device:
+1. `rsm3` — Storage Manager firmware
+2. `avef` — AVE (video encoder) firmware
+3. `ispf` — ISP firmware
+4. `gfxf` — GPU firmware
+5. `rtsc` — RTC/clock firmware
+6. `rspt` — **SPTM** (Secure Page Table Monitor)
+7. `pmpf` — Power Management firmware
+8. `rdtr` — Device Tree
+9. `rdsk` — RAM Disk
+10. `rkrn` — **Kernel** (XNU)
+
+**Key observation:** SPTM loads BEFORE the kernel. This is by design — SPTM must be running and controlling page tables before XNU starts. TXM is similarly loaded by iBoot before the kernel.
+
+### SPTM Firmware Images on Disk
+
+Per-chip SPTM images found in restore firmware:
+```
+sptm.t6020.release.im4p    — M2 Pro/Max
+sptm.t6030.release.im4p    — M3
+sptm.t6031.release.im4p    — M3 Pro
+sptm.t6041.release.im4p    — M4 Pro
+sptm.t6050.release.im4p    — M5
+sptm.t8112.release.im4p    — M2
+sptm.t8122.release.im4p    — M3
+sptm.t8132.release.im4p    — M4
+sptm.t8140.release.im4p    — A18 Pro (this device, 185KB)
+sptm.t8142.release.im4p    — (unknown, possibly A18)
+```
+
+**TXM has a single image for all chips:** `txm.macosx.release.im4p` (173KB). This means TXM is architecture-independent (runs on a virtual machine or has a generic ISA), while SPTM is chip-specific (tied to the physical page table format of each SoC).
+
+### ExclaveOS Core Bundles
+```
+exclavecore_bundle.t6050.RELEASE.im4p    — M5 (29MB)
+exclavecore_bundle.t8140.RELEASE.im4p    — A18 Pro (31MB)
+exclavecore_bundle.t8142.RELEASE.im4p    — (31MB)
+```
+
+### Trust Cache Runtime
+
+TXM manages trust caches through the `pmap_cs` kernel interface:
+
+```
+_pmap_lookup_in_loaded_trust_caches    — Query if cdhash is trusted
+_pmap_lookup_in_static_trust_cache     — Query static (boot) trust cache
+_pmap_cs_configuration                 — Get CS configuration
+__pmap_cs_runtime_init                 — Initialize TXM CS runtime
+__pmap_cs_runtime_execute_object       — Execute Image4 object in TXM
+__pmap_cs_runtime_resolve_expert       — Resolve trust expert
+__pmap_cs_runtime_set_nonce            — Set anti-replay nonce
+__pmap_cs_runtime_roll_nonce           — Roll nonce forward
+__pmap_cs_runtime_copy_nonce           — Copy current nonce
+__pmap_cs_runtime_get_identifier_*     — Extract identifiers from trust objects
+__img4_runtime_pmap_cs                 — Image4 runtime bridge to pmap CS
+```
+
+The kernel embeds `_img4_chip_*` and `_img4_nonce_domain_*` symbols that define the Image4 evaluation policies for different trust cache types:
+- `_img4_chip_cryptex1_boot_reduced` — Reduced-trust boot cryptex
+- `_img4_chip_cryptex1_generic` — Generic (OTA update) cryptex
+- `_img4_chip_cryptex1_asset` — Asset (ML model) cryptex
+- `_img4_nonce_domain_trust_cache` — Nonce domain for trust cache anti-replay
+- `_img4_nonce_domain_cryptex` — Nonce domain for cryptex operations
+
+### Trust Cache Statistics
+```
+security.codesigning.trustcaches.num_static: 2       — Boot trust caches (loaded by iBoot)
+security.codesigning.trustcaches.num_loadable: 2     — Runtime-loaded trust caches (by cryptexd)
+security.codesigning.trustcaches.num_engineering: 0  — No engineering trust caches
+security.mac.amfi.trust_cache_interface: 4           — Interface version 4
+```
+
+---
+
+## Cryptex Infrastructure and TXM Trust
+
+### Three Cryptex Domains
+
+```
+/System/Volumes/Preboot/Cryptexes/
+├── OS/          — Operating system cryptex (Safari, WebKit, system updates)
+├── App/         — Application cryptex (Safari.app, browser extensions)
+└── ExclaveOS/   — ExclaveOS cryptex (Exclave frameworks, dyld cache)
+```
+
+### OS Cryptex Trust Chain
+
+Each cryptex has its own trust verification:
+```
+os.dmg                          — 6.8GB OS cryptex disk image
+os.dmg.root_hash                — Merkle tree root hash
+os.dmg.trustcache               — Trust cache (3.9KB, cdhash list)
+app.dmg                         — 52MB app cryptex
+app.dmg.root_hash               — Root hash
+app.dmg.trustcache              — Trust cache (2KB)
+apticket.j700ap.*.im4m          — Per-device AP ticket (Image4 manifest)
+BuildManifest.plist             — 6MB build manifest with all valid configurations
+```
+
+The `apticket.j700ap.1A350A220B001C.im4m` file is the **personalized** AP ticket for this specific device (ECID 1A350A220B001C). This ties the cryptex to this hardware instance, preventing transplantation.
+
+### ExclaveOS Cryptex Contents
+
+```
+ExclaveOS/System/ExclaveKit/
+├── System/Library/
+│   ├── dyld/
+│   │   ├── dyld_shared_cache_arm64e     — 96MB shared cache
+│   │   ├── dyld_shared_cache_arm64e.atlas
+│   │   └── dyld_shared_cache_arm64e.symbols — 36MB symbols
+│   └── Frameworks/                       — 37 frameworks including:
+│       ├── Accelerate.framework
+│       ├── AOPVoiceTriggerSecure.framework
+│       ├── AVFAudio.framework
+│       ├── CoreFoundation.framework
+│       ├── DeviceTreeKit.framework
+│       ├── ExclavesAudioDrivers.framework
+│       ├── ExclavesMessageQueue{Consumer,Producer,Types}.framework
+│       ├── Foundation.framework
+│       ├── MobileAssetExclaveComponent.framework
+│       ├── MobileGestalt.framework
+│       ├── OSLogExclaves.framework
+│       ├── SharedMemory.framework
+│       ├── SoundAnalysis.framework
+│       ├── T8140_RGB_ISP_EK_Component.framework  — ISP for THIS chip
+│       ├── TransitKit.framework
+│       ├── Vision.framework
+│       ├── VoiceTriggerSecure.framework
+│       └── XnuNotifications.framework
+└── usr/
+    ├── bin/tightbeam_stub                — IPC stub binary
+    └── lib/
+        ├── dyld                          — ExclaveOS dynamic linker (823KB)
+        ├── swift/                        — Swift runtime
+        └── system/                       — System libraries
+```
+
+### Cryptex Trust Loading
+
+`cryptexd` is the central daemon that loads cryptex trust caches into the kernel via TXM. Its entitlements reveal the full trust type taxonomy:
+
+```
+com.apple.private.pmap.load-trust-cache:
+  - global.pdi                              — Personalized Device Identity (global)
+  - personalized.cryptex-research           — Research cryptex (SRD devices)
+  - personalized.pdi                        — Personalized PDI
+  - personalized.ddi                        — Developer Disk Image
+  - personalized.supplemental-persistent    — Persistent supplemental
+  - personalized.supplemental-ephemeral     — Ephemeral supplemental
+  - cryptex1.boot.os                        — OS boot cryptex
+  - cryptex1.boot.app                       — App boot cryptex
+  - cryptex1.preboot.app                    — App preboot cryptex
+  - cryptex1.preboot.os                     — OS preboot cryptex
+  - cryptex1.safari-downlevel               — Safari downlevel update
+  - cryptex1.generic                        — Generic OTA
+  - cryptex1.generic.supplemental           — Generic supplemental
+
+com.apple.private.amfi.can-load-trust-cache: true
+com.apple.private.unload-trust-cache: true
+com.apple.private.security.AppleImage4.user-client: true
+```
+
+---
+
+## SPTM/TXM Entitlement Catalog
+
+### Trust Cache Loading Entitlements
+
+Only 5 binaries on the system can load trust caches into TXM:
+
+| Binary | Entitlement | Trust Types |
+|--------|-------------|-------------|
+| `/usr/libexec/cryptexd` | `pmap.load-trust-cache` | 13 types (OS, App, PDI, DDI, research, generic, supplemental) |
+| `/usr/libexec/cryptexd` | `amfi.can-load-trust-cache` | Boolean gate |
+| `/usr/libexec/cryptexd` | `unload-trust-cache` | Can also UNLOAD trust caches |
+| `/usr/libexec/MobileStorageMounter` | `pmap.load-trust-cache` | (developer disk images) |
+| `/usr/libexec/MobileStorageMounter` | `amfi.can-load-trust-cache` | Boolean gate |
+| `/usr/libexec/mobileassetd` | `pmap.load-trust-cache` | (ML model assets) |
+| `/usr/libexec/NRDUpdated` | `pmap.load-trust-cache` | (NRD updates) |
+| `/usr/bin/trustcachectl` | `pmap.load-trust-cache` | (manual trust cache loading) |
+
+### Image4 UserClient Entitlements
+
+Only 7 binaries can open the AppleImage4UserClient:
+
+| Binary | Purpose |
+|--------|---------|
+| `/usr/libexec/cryptexd` | Cryptex installation and verification |
+| `/usr/libexec/MobileStorageMounter` | Developer disk mounting |
+| `/usr/libexec/mobileassetd` | Asset management |
+| `/usr/libexec/corerepaird` | System repair (also has `img4.nonce.trust-cache`) |
+| `/usr/libexec/MobileAssetEarlyBootTask` | Early boot asset loading |
+| `/usr/libexec/mobile_storage_proxy` | Storage proxy |
+| `/usr/libexec/mobilerepaird` | Mobile repair |
+
+### AMFI Policy Entitlements
+
+| Binary | Entitlement | Significance |
+|--------|-------------|-------------|
+| `/usr/libexec/amfid` | `amfi.developer-mode-control` | Can toggle developer mode |
+| `/usr/libexec/automation_trampoline` | `amfi.can-allow-non-platform` | Can allow non-platform code |
+| `/usr/libexec/automation_trampoline` | `amfi.set-permissive` | Can set permissive AMFI mode |
+| `/usr/libexec/lsd` | `amfi.can-check-trust-cache` | Launch Services trust cache queries |
+| `/usr/libexec/online-auth-agent` | `amfi.can-set-denylist` | Can set AMFI denylist |
+| `/usr/libexec/online-auth-agent` | `amfi.garbage-collect-profiles` | Can GC provisioning profiles |
+
+---
+
+## SPTM/TXM Interaction with Exclaves
+
+SPTM and ExclaveOS are closely integrated:
+
+1. **SPTM protects Exclave memory**: Exclave memory regions are typed as SPTM-managed pages, preventing kernel access
+2. **ExclaveOS has its own trust cache**: The ExclaveOS cryptex (`/System/Volumes/Preboot/Cryptexes/ExclaveOS/`) is verified via Image4 separately from the OS cryptex
+3. **Exclave boot stage**: `kern.exclaves_boot_stage: 100` (fully booted) — ExclaveOS is loaded after SPTM/TXM but before userspace
+4. **IORegistry evidence**: `nvme-iboot-sptm-security` property on the NVMe controller confirms iBoot established SPTM security context for storage before kernel boot
+5. **DART isolation**: 11+ DART mapper channels provide hardware-level DMA isolation for Exclave coprocessors (AOP, SEP, DCP, ISP)
+
+### Exclave-SPTM Trust Flow
+```
+iBoot loads sptm.t8140 → SPTM takes control of page tables
+iBoot loads txm.macosx → TXM takes control of code signing
+iBoot loads exclavecore_bundle.t8140 → ExclaveOS boots in SPTM-protected memory
+iBoot loads kernel + trust caches → Kernel boots, can only call SPTM/TXM APIs
+cryptexd loads runtime trust caches → TXM validates via Image4, kernel enforces via AMFI
+```
+
+---
+
 ## SPRR/TPRO References
 
 The kernel contains `sprr_tpro` and `sprr_tpro_pagers` strings, indicating SPRR (System Protection Register Region) and TPRO (a newer permission mechanism) are still used on A18 Pro, likely as the hardware mechanism underlying SPTM isolation.
+
+---
+
+## IORegistry Evidence
+
+```
+nvme-iboot-sptm-security = <>    — Empty data, but presence confirms SPTM security for NVMe
+exclave-io-ranges = <...>         — Physical address ranges allocated to Exclave coprocessors
+```
+
+---
 
 ## Related Components
 
 - **ExclaveOSTrustCache**: A separate trust cache for ExclaveOS, managed alongside TXM trust caches
 - **TrustCache memory regions**: Multiple boot-time regions (rx, ro, rw, rs, rm, le, bx, entry, virt) for trust cache data
 - **`nvme-iboot-sptm-security`**: IORegistry property on the NVMe controller, confirming iBoot-level SPTM security integration for storage
+- **Bootability.trustcache**: Image4-wrapped trust cache for boot capability verification (contains IMG4 manifest with BOARD, CEPO, CHIP, CPRO, CSEC, SDOM properties)
+
+---
 
 ## Raw Data
 
@@ -261,4 +612,19 @@ kern.secure_kernel: 0               — Not in secure kernel mode
 kern.securelevel: 0                  — Securelevel 0
 hw.features.allows_security_research: 0  — Not SRD device
 security.mac.lockdown_mode_state: 0  — Lockdown mode off
+machdep.ctrr_type: ctrrv3           — CTRR version 3
+security.codesigning.monitor: 2      — TXM active (not PPL)
+security.mac.amfi.trust_cache_interface: 4  — Trust cache interface v4
+security.mac.amfi.launch_constraints_enforced: 1
+security.mac.amfi.developer_mode_status: 1
+kern.exclaves_status: 1              — Exclaves active
+kern.exclaves_boot_stage: 100        — Fully booted
+```
+
+### SPTM/TXM Firmware Sizes
+```
+sptm.t8140.release.im4p:                    185KB  (chip-specific)
+txm.macosx.release.im4p:                    173KB  (universal)
+exclavecore_bundle.t8140.RELEASE.im4p:       31MB  (chip-specific)
+ExclaveOS dyld_shared_cache_arm64e:          96MB  (shared cache)
 ```
