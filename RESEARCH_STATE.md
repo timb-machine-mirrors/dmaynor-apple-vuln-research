@@ -97,7 +97,7 @@
 
 ### 3.3 Kernel Attack Surface
 - [x] System call table analysis — 459 BSD syscalls (558 max), ~60 Mach traps, 3 A18-specific traps (_exclaves_ctl_trap P0, _kernel_image4_monitor_trap, crossarch_trap), mach_msg2_trap new IPC fast path P0, 286 MACF callbacks, debug_syscall_reject in prod, 12 Skywalk syscalls, kernel stripped (0 text symbols, 0 dtrace probes)
-- [ ] Mach trap analysis
+- [~] Mach trap analysis
 - [ ] IOKit UserClient attack surface
 - [ ] Network stack entry points
 
