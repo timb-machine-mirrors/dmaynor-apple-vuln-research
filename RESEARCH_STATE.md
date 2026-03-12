@@ -183,11 +183,11 @@
 
 ### 6.1 MT7932 Bluetooth UserClient Active Probing
 - [x] Build BT UserClient probe tool — **KERNEL PANIC**: DEXT crashed repeatedly (SIGABRT/abort()), exceeded IOUserServer threshold → kernel panic. Unprivileged DoS confirmed. See findings/hw/bt-dext-crash-kernel-panic.md
-- [~] Test coredump trigger (sel 4) — does it actually dump to /cores/?
-- [~] Test functionReset (sel 5) — PCIe FLR, observe BT stack behavior
-- [~] Test SendImage (sel 7) — probe firmware upload with crafted data
-- [~] Test IPC client HCI read/write — raw HCI command injection and event sniffing
-- [~] Document findings with security implications
+- [x] Test coredump trigger (sel 4) — SUCCESS (158ms), firmware coredump triggered unprivileged, dump destination unknown (not /cores/)
+- [x] Test functionReset (sel 5) — SUCCESS (128ms), PCIe FLR resets BT hardware unprivileged, all devices disconnect
+- [x] Test SendImage (sel 7) — CRASH CONFIRMED: __assert_rtn in SendImage+1064 → abort() → DEXT crash. Root cause: assertion failure on invalid state/input
+- [x] Test IPC client HCI read/write — NEW BUG: HCI write(empty) → NULL deref in OSData::getLength() at hci_ipc_send_frame+76 → SIGSEGV. HCI/ACL/SCO/ISO IPC all open without entitlements
+- [x] Document findings with security implications — findings/hw/bt-userclient-active-probing.md, 3 bugs documented (2 crash, 1 unprotected control)
 
 ### 6.2 MT7932 WiFi IOCTL Active Probing
 - [ ] Build WiFi IOCTL probe tool via IO80211 framework

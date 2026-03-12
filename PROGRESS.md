@@ -2,6 +2,39 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 6.1 COMPLETE: MT7932 BT UserClient Active Probing
+
+**3 bugs discovered, 2 crash vectors, all unprivileged (no entitlements needed):**
+
+**Bug 1 (NEW): HCI IPC Write NULL Pointer Dereference**
+- `write(empty)` to HCI IPC client → `OSData::getLength()` on NULL → SIGSEGV at 0x28
+- Stack: `hci_ipc_send_frame+76` → `AppleSunriseBluetoothIPCClient::write+172`
+- Missing NULL check on structureInput before passing to send function
+- Crash report: `com.apple.AppleSunriseBluetooth-2026-03-12-194946.ips`
+
+**Bug 2: SendImage Assertion Failure (root cause identified)**
+- `__assert_rtn` at SendImage+1064 → `.cold.4` → `abort()` → DEXT crash
+- Assertion fails for all input formats (empty, small, MTK header, 1KB, 64KB)
+- 1064 bytes into handler = validates internal state/protocol stage, not just input format
+
+**Bug 3: Unprivileged BT Control Operations**
+- sel 3 (powerCycle): SUCCESS, 429ms — disconnects all BT devices
+- sel 4 (coredumpModule): SUCCESS, 158ms — triggers firmware coredump (destination unknown)
+- sel 5 (functionReset): SUCCESS, 128ms — PCIe FLR, resets BT hardware
+- All work without any entitlements
+
+**IPC Client findings:**
+- 4 IPC instances found: HCI, ACL, SCO, ISO
+- HCI opens without entitlements (ACL/SCO/ISO likely same but DEXT crashed before testing)
+- read(chan=0-3): BadArg — wrong channel format
+- write(empty): crashes DEXT (Bug 1)
+
+**Cascade to kernel panic:** Both crash bugs cause DEXT respawn; after ~5 crashes → kernel panic
+(IOUserServer.cpp:4295). Any app can trigger this.
+
+**Built:** `bt_safe_probe` tool (v2) with isolated per-selector testing and DEXT health monitoring.
+**Findings:** `findings/hw/bt-userclient-active-probing.md`
+
 ### 2026-03-12 — Phase 5.7 COMPLETE: AppleKeyStore Struct-Aware Analysis
 
 **AKS struct-aware probing:**

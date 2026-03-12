@@ -1,0 +1,133 @@
+{"app_name":"com.apple.AppleSunriseBluetooth","timestamp":"2026-03-12 19:49:46.00 -0400","app_version":"1.0","slice_uuid":"0211d443-f6e0-3fc7-a4b3-d0c8cd8306a9","build_version":"1","platform":10,"bundleID":"com.apple.AppleSunriseBluetooth","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"name":"com.apple.AppleSunriseBluetooth","incident_id":"6B48E0C6-4A34-40A5-ACB7-0326016AAD81"}
+{
+  "uptime" : 2000,
+  "procRole" : "Default",
+  "version" : 2,
+  "userID" : 270,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 505,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-12 19:49:46.3787 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "6B48E0C6-4A34-40A5-ACB7-0326016AAD81",
+  "pid" : 534,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-12 19:36:32.8416 -0400",
+  "procStartAbsTime" : 29894168843,
+  "procExitAbsTime" : 48939321764,
+  "procName" : "com.apple.AppleSunriseBluetooth",
+  "procPath" : "\/System\/Library\/DriverExtensions\/com.apple.AppleSunriseBluetooth.dext\/com.apple.AppleSunriseBluetooth",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.0","CFBundleVersion":"1","CFBundleIdentifier":"com.apple.AppleSunriseBluetooth"},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.apple.AppleSunriseBluetooth",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "throttleTimeout" : 10,
+  "codeSigningID" : "com.apple.AppleSunriseBluetooth",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570522385,
+  "codeSigningValidationCategory" : 1,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"AACAUsADX9YIFED5CUVAuCoZCBI\/XQByCUChUkARSXrgE4iawANf1g==","atPC":"CBRA+QgBQLkAXUCSwANf1n8jA9X0T76p\/XsBqf1DAJH0AwGq8wMAqg=="},
+  "bootSessionUUID" : "EE948ED3-C0B6-41EA-93AE-63278D512C98",
+  "wakeTime" : 804,
+  "sleepWakeUUID" : "325259D7-EF21-402F-9020-FC7300205860",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x28 is not in any region.  Bytes before following region: 4300767192\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      100588000-1005d0000    [  288K] r-x\/r-x SM=COW  \/System\/Library\/DriverExtensions\/com.apple.AppleSunriseBluetooth.dext\/com.apple.AppleSunriseBluetooth",
+  "exception" : {"codes":"0x0000000000000001, 0x0000000000000028","rawCodes":[1,40],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x0000000000000028"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":534},
+  "vmregioninfo" : "0x28 is not in any region.  Bytes before following region: 4300767192\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      100588000-1005d0000    [  288K] r-x\/r-x SM=COW  \/System\/Library\/DriverExtensions\/com.apple.AppleSunriseBluetooth.dext\/com.apple.AppleSunriseBluetooth",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 1,
+  "threads" : [{"id":5333,"frames":[{"imageOffset":27696,"symbol":"__sigsuspend_nocancel","symbolLocation":8,"imageIndex":2},{"imageOffset":107860,"symbol":"_dispatch_sigsuspend","symbolLocation":48,"imageIndex":3},{"imageOffset":107812,"symbol":"_dispatch_sig_thread","symbolLocation":56,"imageIndex":3}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6167244736},{"value":6167244864},{"value":419432703},{"value":0},{"value":0},{"value":6167244736},{"value":6167244736},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":410},{"value":6765129096},{"value":0},{"value":6729582688,"symbolLocation":0,"symbol":"_dispatch_sigsuspend.mask"},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6729422164},"cpsr":{"value":536870912},"fp":{"value":6167244704},"sp":{"value":6167244688},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6730161200},"far":{"value":0}}},{"triggered":true,"id":21460,"threadState":{"x":[{"value":0},{"value":0},{"value":6168386288},{"value":8970888987046115584,"symbolLocation":8970888982745317376,"symbol":"AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)"},{"value":49962578040},{"value":0},{"value":6168387756},{"value":6168386700},{"value":17370599928068374660},{"value":0},{"value":4309798552},{"value":21460},{"value":358912},{"value":1541515302500864},{"value":14979194043015992057},{"value":27021597764222976},{"value":5925189003962582892,"symbolLocation":5925188997247664128,"symbol":"OSData::getLength() const"},{"value":4301062856},{"value":0},{"value":6168386288},{"value":4309846880},{"value":0},{"value":0},{"value":101647365},{"value":6168387672},{"value":4301189120,"symbolLocation":104560,"symbol":"debug_sop_fabric"},{"value":101647369},{"value":6168389008},{"value":27866029460030752,"symbolLocation":27866022694354944,"symbol":"_OS_dispatch_mach_msg_vtable"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4300895244},"cpsr":{"value":2147484672},"fp":{"value":6168385808},"sp":{"value":6168385712},"esr":{"value":2449473542,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":6714918764,"matchesCrashFrame":1},"far":{"value":40}},"queue":"AppleSunriseBluetooth_serial_queue_hci","frames":[{"imageOffset":96108,"symbol":"OSData::getLength() const","symbolLocation":0,"imageIndex":5},{"imageOffset":128012,"symbol":"hci_ipc_send_frame","symbolLocation":76,"imageIndex":1},{"imageOffset":31148,"symbol":"AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)","symbolLocation":172,"imageIndex":1},{"imageOffset":33284,"symbol":"invocation function for block in AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)","symbolLocation":32,"imageIndex":1},{"imageOffset":44048,"symbol":"IODispatchQueue::DispatchSync_f(void*, void (*)(void*))","symbolLocation":76,"imageIndex":5},{"imageOffset":31316,"symbol":"AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)","symbolLocation":340,"imageIndex":1},{"imageOffset":61800,"symbol":"IOUserClient::_ExternalMethod_Impl(unsigned long long, unsigned long long const*, unsigned int, OSData*, IOMemoryDescriptor*, unsigned long long*, unsigned int*, unsigned long long, OSData**, IOMemoryDescriptor*, OSAction*)","symbolLocation":188,"imageIndex":5},{"imageOffset":206756,"symbol":"IOUserClient::_ExternalMethod_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, unsigned long long, unsigned long long const*, unsigned int, OSData*, IOMemoryDescriptor*, unsigned long long*, unsigned int*, unsigned long long, OSData**, IOMemoryDescriptor*, OSAction*))","symbolLocation":296,"imageIndex":5},{"imageOffset":206228,"symbol":"IOUserClient::_Dispatch(IOUserClient*, IORPC)","symbolLocation":192,"imageIndex":5},{"imageOffset":174684,"symbol":"AppleSunriseBluetoothIPCClient::_Dispatch(AppleSunriseBluetoothIPCClient*, IORPC)","symbolLocation":224,"imageIndex":1},{"imageOffset":174448,"symbol":"AppleSunriseBluetoothIPCClient::Dispatch(IORPC)","symbolLocation":40,"imageIndex":1},{"imageOffset":34620,"symbol":"invocation function for block in OSMetaClassBase::Invoke(IORPC)","symbolLocation":156,"imageIndex":5},{"imageOffset":44308,"symbol":"IODispatchQueue::DispatchSync_f(void*, void (*)(void*))","symbolLocation":336,"imageIndex":5},{"imageOffset":33248,"symbol":"OSMetaClassBase::Invoke(IORPC)","symbolLocation":992,"imageIndex":5},{"imageOffset":74108,"symbol":"Server(void*, mach_msg_header_t*, mach_msg_header_t*)","symbolLocation":484,"imageIndex":5},{"imageOffset":73420,"symbol":"uiomessage(void*)","symbolLocation":244,"imageIndex":5},{"imageOffset":43260,"symbol":"uiomachchannel(void*, dispatch_mach_reason_t, dispatch_mach_msg_s*, int)","symbolLocation":384,"imageIndex":5},{"imageOffset":137776,"symbol":"_dispatch_mach_msg_invoke","symbolLocation":468,"imageIndex":3},{"imageOffset":61252,"symbol":"_dispatch_lane_serial_drain","symbolLocation":336,"imageIndex":3},{"imageOffset":141800,"symbol":"_dispatch_mach_invoke","symbolLocation":856,"imageIndex":3},{"imageOffset":61252,"symbol":"_dispatch_lane_serial_drain","symbolLocation":336,"imageIndex":3},{"imageOffset":64496,"symbol":"_dispatch_lane_invoke","symbolLocation":440,"imageIndex":3},{"imageOffset":69388,"symbol":"_dispatch_workloop_invoke","symbolLocation":1624,"imageIndex":3},{"imageOffset":107192,"symbol":"_dispatch_root_queue_drain_deferred_wlh","symbolLocation":292,"imageIndex":3},{"imageOffset":105384,"symbol":"_dispatch_workloop_worker_thread","symbolLocation":692,"imageIndex":3},{"imageOffset":26220,"symbol":"_pthread_wqthread","symbolLocation":408,"imageIndex":6},{"imageOffset":55036,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":6}]},{"id":22104,"frames":[{"imageOffset":99492,"symbol":"iokit_user_client_trap","symbolLocation":8,"imageIndex":5},{"imageOffset":47448,"symbol":"IOInterruptDispatchSourceThread(void*)","symbolLocation":420,"imageIndex":5},{"imageOffset":18232,"symbol":"_pthread_start","symbolLocation":140,"imageIndex":6},{"imageOffset":55048,"symbol":"thread_start","symbolLocation":8,"imageIndex":6}],"threadState":{"x":[{"value":18446744073172681451},{"value":0},{"value":65087},{"value":6169538400},{"value":0},{"value":0},{"value":0},{"value":0},{"value":4309778432},{"value":1541515302500866},{"value":1541515302500864},{"value":1541515302500866},{"value":116729604724488193},{"value":116711750545436674},{"value":2095104},{"value":4},{"value":18446744073709551516},{"value":6765130624},{"value":0},{"value":49962575000},{"value":36423401472},{"value":6169538312},{"value":6169538328},{"value":6169538336},{"value":6169538352},{"value":6169538368},{"value":6169538376},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6714870104},"cpsr":{"value":1610612736},"fp":{"value":6169538496},"sp":{"value":6169538304},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6714922148},"far":{"value":0}}},{"id":22421,"frames":[],"threadState":{"x":[{"value":6166671360},{"value":0},{"value":6166134784},{"value":0},{"value":278532},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6166671360},"esr":{"value":0},"pc":{"value":6731060980},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4303388672,
+    "size" : 655360,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4300767232,
+    "CFBundleShortVersionString" : "1.0",
+    "CFBundleIdentifier" : "com.apple.AppleSunriseBluetooth",
+    "size" : 294912,
+    "uuid" : "0211d443-f6e0-3fc7-a4b3-d0c8cd8306a9",
+    "path" : "\/System\/Library\/DriverExtensions\/com.apple.AppleSunriseBluetooth.dext\/com.apple.AppleSunriseBluetooth",
+    "name" : "com.apple.AppleSunriseBluetooth",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6730133504,
+    "size" : 247240,
+    "uuid" : "28c367e2-e99d-3636-8a86-3142a624e9bf",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6729314304,
+    "size" : 298140,
+    "uuid" : "0ba9da93-8b41-3206-82c2-503c8cbcda3a",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libdispatch.dylib",
+    "name" : "libdispatch.dylib"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6714822656,
+    "size" : 278542,
+    "uuid" : "aae4b070-5e40-3650-95f6-1848b8cdf985",
+    "path" : "\/System\/DriverKit\/System\/Library\/Frameworks\/DriverKit.framework\/DriverKit",
+    "name" : "DriverKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6731005952,
+    "size" : 62160,
+    "uuid" : "c0748a14-fbe7-3d43-91ee-d7fadd656ba3",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  }
+],
+  "sharedCache" : {
+  "base" : 6714556416,
+  "size" : 90914816,
+  "uuid" : "b324918e-7a58-3ce2-b265-a92c04b0840c"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=10.6M resident=0K(0%) swapped_out_or_unallocated=10.6M(100%)\nWritable regions: Total=23.2M written=128K(1%) resident=128K(1%) swapped_out=0K(0%) unallocated=23.1M(99%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nKernel Alloc Once                   32K        1 \nMALLOC                            20.7M        9 \nMALLOC guard page                 3936K        4 \nSTACK GUARD                         64K        4 \nStack                             2208K        5 \nStack Guard                       64.0M        2 \nVM_ALLOCATE                        144K        6 \n__AUTH                              36K        9 \n__AUTH_CONST                       136K       20 \n__DATA                             329K       22 \n__DATA_CONST                        79K       20 \n__DATA_DIRTY                        22K        4 \n__LINKEDIT                        6512K        3 \n__TEXT                            4384K       22 \n__TPRO_CONST                       144K        2 \npage table in kernel               128K        1 \n===========                     =======  ======= \nTOTAL                            102.4M      134 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "AppleSunriseBluetooth_serial_queue_hci"
+  }
+},
+  "logWritingSignature" : "8eb323a4e1ea26721ac25847c4982c4704436883",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1
+}
