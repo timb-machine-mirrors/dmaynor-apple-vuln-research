@@ -42,6 +42,20 @@
 - Memory: 8GB LPDDR5, Hynix vendor
 - Artifacts: full dump, arm-io listing, compatible strings, chosen node, structured JSON
 
+### 2026-03-12 — Phase 1.3: Firmware Inventory Complete
+- System firmware: iBoot 13822.81.10, single-stage boot
+- Decoded boot chain firmware load order from NVRAM breadcrumbs: RSM3 → AVE → ISP → GFX → PMP → kernel
+- **CRITICAL: WiFi/BT is MediaTek MT7932, NOT Broadcom** despite `wlan-pcie,bcm4387` compatible string
+  - WiFi: MTK_driverkit-290.14 (DriverKit, userspace driver "AppleSunriseWLAN")
+  - BT: MT7932, HCI rev 0914, firmware "IzubaA" variant
+  - First MediaTek wireless in a Mac — new attack surface
+- NVMe: Apple SSD AP0512Z, Sandisk S5E TLC, FW 2914.80., AES-XTS encryption
+- Display: DP855 TCON, firmware v300, security level 3
+- USB-C: both ports at FW version 0x99
+- All coprocessors use ascwrap-v6 mailbox; individual RTKit versions not exposed to userspace
+- ISP/ANE firmware loaded in boot chain, not from disk (Exclave-native)
+- Product node reveals: `graphics-featureset-class` = APPLE9, `has-virtualization` = 1, `exclaves-enabled` = 1
+
 ## Key Findings
 - **A18 Pro = t8140**: Same silicon in MacBook Neo and iPhone 16 Pro. Mac provides more permissive research surface.
 - **FPAC + BTI + PAC2**: Full hardware CFI stack. Exploitation requires signing gadgets or architectural bypasses.
@@ -53,6 +67,9 @@
 - **ISP = largest MMIO**: 67MB MMIO region with 7 DARTs — most complex DMA topology on the SoC.
 - **security-downgradable = 1**: Chosen node flag allowing security downgrade — needs deeper investigation.
 - **GPU shared region**: 32GB shared memory region is a potential inter-process data leakage vector.
+- **MediaTek MT7932 WiFi/BT**: First MediaTek wireless in a Mac. Device tree says BCM4387 but actual HW is MTK. New, less-tested attack surface.
+- **Boot chain order**: RSM3 → AVE → ISP → GFX → PMP → kernel. ISP/GFX firmware loaded before kernel.
+- **iBoot 13822.81.10**: Single-stage boot. Boot breadcrumbs in NVRAM reveal full firmware load sequence.
 
 ### 2026-03-12 — Infrastructure Hardening (human + agent session)
 - Built autonomous research loop (`scripts/research-loop.sh`):

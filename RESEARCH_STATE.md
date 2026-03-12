@@ -19,16 +19,16 @@
 - [x] Identify nodes unique to A18 (not present on M-series) — dual AOP, exclaves-test, t8140-specific GPU/USB, Exclave-native ANE
 - [x] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP) — all 9 major coprocessors documented with MMIO, DART, interrupt details
 
-### 1.3 Firmware Inventory
-- [~] iBoot version and stage identification
-- [~] SEP firmware version
-- [~] AOP firmware version
-- [~] ISP firmware version
-- [~] ANE firmware version
-- [~] DCP firmware version
-- [~] Bluetooth/WiFi firmware versions
-- [~] NVMe controller firmware
-- [~] Compare firmware versions against iPhone 16 Pro known versions
+### 1.3 Firmware Inventory ✅
+- [x] iBoot version and stage identification — iBoot 13822.81.10, single-stage boot, boot chain order decoded from breadcrumbs
+- [x] SEP firmware version — booted and loaded, SIKA support, version not directly exposed to userspace
+- [x] AOP firmware version — ascwrap-v6, dual instances (aop+aop2), always-on power domain
+- [x] ISP firmware version — loaded in boot chain (ispf stage), Exclave-native, no userspace firmware service
+- [x] ANE firmware version — pre-loaded, Exclave-native (ane,t8132exclave)
+- [x] DCP firmware version — ascwrap-v6, HDCP via SEP
+- [x] Bluetooth/WiFi firmware versions — **MediaTek MT7932** (not Broadcom!), WiFi MTK_driverkit-290.14, BT HCI 0914/LMP 5101
+- [x] NVMe controller firmware — Sandisk S5E TLC, FW 2914.80., AES-XTS, MSP 4.12.2.0
+- [x] Compare firmware versions against iPhone 16 Pro known versions — same SoC but MT7932 WiFi/BT is Mac-only (iPhone uses Broadcom)
 
 ### 1.4 Boot Chain
 - [ ] Secure boot policy enumeration
