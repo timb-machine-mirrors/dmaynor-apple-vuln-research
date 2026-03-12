@@ -62,8 +62,8 @@
 - [x] Compare against M-series entitlement sets — 42 new keys (Exclave 6, Intelligence 28+, Generative 9), task-for-pid removed, 234 new private frameworks, SDK-diff method
 
 ### 2.5 Frameworks
-- [ ] Private framework inventory
-- [ ] New/changed frameworks vs macOS on M-series
+- [~] Private framework inventory
+- [~] New/changed frameworks vs macOS on M-series
 - [ ] Framework dependency analysis
 
 ### 2.6 Security Configuration
