@@ -1,0 +1,264 @@
+{
+  "chip": "t8140 (A18 Pro)",
+  "device": "MacBook Neo (Mac17,5)",
+  "dart_ip": "dart,t8110",
+  "dart_driver": "com.apple.driver.AppleT8110DART",
+  "total_darts": 21,
+  "page_size": 16384,
+  "tz0_size_bytes": 34177024,
+  "carveout_regions": 104,
+  "carveout_total_mb": 14381,
+  "darts_with_bypass": 8,
+  "darts": {
+    "dart-apcie0": {
+      "dart_id": 0,
+      "options": "0x37",
+      "sids": [
+        16,
+        17,
+        18
+      ],
+      "bypass_sids": [
+        16,
+        18
+      ],
+      "has_bypass": true,
+      "subsystem": "PCIe (WiFi MT7932 / NVMe)"
+    },
+    "dart-aop": {
+      "dart_id": 1,
+      "options": "0x65",
+      "sids": [
+        12,
+        0,
+        16,
+        3,
+        8,
+        10
+      ],
+      "bypass_sids": [
+        12
+      ],
+      "has_bypass": true,
+      "subsystem": "Always-On Processor"
+    },
+    "dart-pmp": {
+      "dart_id": 2,
+      "options": "0x25",
+      "sids": [
+        0,
+        2
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Power Management Processor"
+    },
+    "dart-sep": {
+      "dart_id": 3,
+      "options": "0x25",
+      "sids": [
+        0,
+        1
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Secure Enclave Processor"
+    },
+    "dart-sio": {
+      "dart_id": 4,
+      "options": "0x25",
+      "sids": [
+        0,
+        1
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Serial I/O"
+    },
+    "dart-rsm": {
+      "dart_id": 5,
+      "options": "0x25",
+      "sids": [
+        0
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Reset/Sleep Manager"
+    },
+    "dart-mtp": {
+      "dart_id": 6,
+      "options": "0x25",
+      "sids": [
+        0
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Multi-Touch Processor"
+    },
+    "dart-usb": {
+      "dart_id": 7,
+      "options": "0x27",
+      "sids": [
+        1,
+        14
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "USB-C XHCI (Synopsys DWC3)"
+    },
+    "dart-dcp": {
+      "dart_id": 8,
+      "options": "0x65",
+      "sids": [
+        23,
+        15
+      ],
+      "bypass_sids": [
+        15
+      ],
+      "has_bypass": true,
+      "subsystem": "Display Co-Processor"
+    },
+    "dart-disp0": {
+      "dart_id": 9,
+      "options": "0x65",
+      "sids": [
+        0,
+        16
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Display Pipeline 0"
+    },
+    "dart-dispgrt": {
+      "dart_id": 10,
+      "options": "0x65",
+      "sids": [
+        8
+      ],
+      "bypass_sids": [
+        8
+      ],
+      "has_bypass": true,
+      "subsystem": "Display GRT"
+    },
+    "dart-dcpext0": {
+      "dart_id": 11,
+      "options": "0x65",
+      "sids": [
+        23
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "DCP External"
+    },
+    "dart-dispext0": {
+      "dart_id": 12,
+      "options": "0x65",
+      "sids": [
+        0,
+        16
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Display External Pipeline 0"
+    },
+    "dart-scaler": {
+      "dart_id": 13,
+      "options": "0x25",
+      "sids": [
+        0,
+        1
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Display Scaler"
+    },
+    "dart-jpeg0-h17p": {
+      "dart_id": 14,
+      "options": "0x25",
+      "sids": [
+        0
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "JPEG Encoder 0"
+    },
+    "dart-jpeg1-h17p": {
+      "dart_id": 15,
+      "options": "0x25",
+      "sids": [
+        0
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "JPEG Encoder 1"
+    },
+    "dart-ave": {
+      "dart_id": 16,
+      "options": "0x25",
+      "sids": [
+        0,
+        12
+      ],
+      "bypass_sids": [
+        12
+      ],
+      "has_bypass": true,
+      "subsystem": "Video Encoder (AVE2)"
+    },
+    "dart-avd": {
+      "dart_id": 17,
+      "options": "0x25",
+      "sids": [
+        0,
+        1,
+        2
+      ],
+      "bypass_sids": [],
+      "has_bypass": false,
+      "subsystem": "Video Decoder (AVD)"
+    },
+    "dart-apr": {
+      "dart_id": 18,
+      "options": "0x25",
+      "sids": [
+        0
+      ],
+      "bypass_sids": [
+        15
+      ],
+      "has_bypass": true,
+      "subsystem": "Audio Processor"
+    },
+    "dart-isp": {
+      "dart_id": 19,
+      "options": "0x25",
+      "sids": [
+        0,
+        12
+      ],
+      "bypass_sids": [
+        13
+      ],
+      "has_bypass": true,
+      "subsystem": "Image Signal Processor"
+    },
+    "dart-ane": {
+      "dart_id": 20,
+      "options": "0x25",
+      "sids": [
+        0,
+        11,
+        15,
+        10,
+        13
+      ],
+      "bypass_sids": [
+        10
+      ],
+      "has_bypass": true,
+      "subsystem": "Apple Neural Engine"
+    }
+  }
+}

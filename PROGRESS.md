@@ -397,6 +397,27 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - SIKA (SEP Integrity Key Architecture) enabled
   - NVMeSEPNotifier — NVMe encryption key lifecycle notifications to SEP
 
+### 2026-03-12 — Phase 3.2: DMA Protections and IOMMU Configuration
+- **21 DART units + GPU embedded DART** — all using identical `dart,t8110` IP revision
+- Single driver: `AppleT8110DART` (0x3032 bytes) + `IODARTFamily` (0x25a0 bytes, 7 dependents)
+- Uniform 16K page size across all DARTs
+- 21 unique DART IDs (0-20), mapped to subsystems: PCIe, USB, Display (5), Video codec (4), Coprocessors (10)
+- **Key security findings:**
+  - **9 of 21 DARTs have bypass SIDs** — firmware DMA without IOMMU translation: PCIe (SID 16,18), AOP (12), DCP (15), Display GRT (8), AVE (12), APR (15), ISP (13), ANE (10)
+  - **PCIe DART has 2GB protection granularity** — coarsest of any DART. WiFi MT7932 firmware compromise + bypass SID = physical memory access within 2GB-aligned windows
+  - **Uniform DART IP = single point of failure** — one T8110 DART bug bypasses all 21 coprocessor isolation boundaries. Same silicon as iPhone 16 Pro.
+  - **4 distinct DART option profiles:** 0x25 (14 standard coprocessor DARTs), 0x65 (5 display DARTs), 0x37 (PCIe), 0x27 (USB) — external-facing paths have extra capability bits
+  - **104 carveout memory regions** totaling ~14.4 GB carved from DRAM for coprocessor use
+  - **TZ0 = 32.6 MB** reserved exclusively for SEP
+  - **Display DARTs have pte-remap-carveout-only** — restricts remapping to designated regions (positive finding)
+  - **ISP has most complex DART setup** — 3 tunables sets, 7 MMIO register regions, bypass SID 13
+  - **ANE (Exclave-native) has bypass SID 10** — ML workload → physical memory if Exclave compromised
+  - **Audio shared DART proxy** — `audio-shared-dart-proxy` node creates indirect DMA path (confused deputy potential)
+  - **PIODMA alternative path** — `ApplePIODMA` + `AppleT6020PCIePIODMA` for CPU-mediated DMA (lower bandwidth but different trust model)
+  - **GPU uses embedded translation** — not covered by IODARTFamily; AGXAcceleratorG17P with 1GB+ dedicated regions
+  - **DART tunables locked at boot** — CTRR prevents post-boot modification (positive finding)
+  - All findings directly applicable to iPhone 16 Pro (same t8140/dart,t8110)
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
