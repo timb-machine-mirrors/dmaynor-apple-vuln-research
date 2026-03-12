@@ -99,7 +99,7 @@
 - [x] System call table analysis — 459 BSD syscalls (558 max), ~60 Mach traps, 3 A18-specific traps (_exclaves_ctl_trap P0, _kernel_image4_monitor_trap, crossarch_trap), mach_msg2_trap new IPC fast path P0, 286 MACF callbacks, debug_syscall_reject in prod, 12 Skywalk syscalls, kernel stripped (0 text symbols, 0 dtrace probes)
 - [x] Mach trap analysis — 54 active traps (97 slots), _exclaves_ctl_trap (19 opcodes) P0, mach_msg2_trap new IPC fast path P0, 339 MIG routines across 26 subsystems, 3 new MIG routines in macOS 26, doubleagent xattr subsystem, __crossarch_trap undocumented
 - [x] IOKit UserClient attack surface — 98 unique classes, 21 open unprivileged (of 73 tested), 6 P0/P1 targets: AppleKeyStore (~70 methods), AppleFDEKeyStore (~30), AMFI (2 succeed), IOAESAccelerator, RTBuddy (11 coprocessors), AppleMobileApNonce; 24 entitlement-gated, 4 privilege-gated
-- [ ] Network stack entry points
+- [~] Network stack entry points
 
 ## Phase 4: Cross-Platform Diff
 - [ ] Set up M5 Air for comparison
