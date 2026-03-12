@@ -178,3 +178,33 @@
 - [x] Test kIOSurfaceCreationProperties overwrite — SetValue returns success but readback returns original values. Key effectively read-only. AGX consumption of this key is SAFE.
 - [x] Test property persistence across Mach port — Custom user properties DO survive IOSurfaceCreateMachPort→IOSurfaceLookupFromMachPort. Attacker can inject custom properties visible to receiving process. IOSurfaceName auto-leaks creating process name.
 - [x] Run burst-lock test — 16×256MB created + 1M page faults in 0.427s. vm_statistics64.free_count unchanged — IOSurface physical pages tracked in separate accounting bucket. Jetsam monitoring may miss IOSurface memory pressure.
+
+## Phase 6: PoC Development & Active Probing
+
+### 6.1 MT7932 Bluetooth UserClient Active Probing
+- [~] Build BT UserClient probe tool — open AppleSunriseBluetooth clients, test all 11 selectors
+- [ ] Test coredump trigger (sel 4) — does it actually dump to /cores/?
+- [ ] Test functionReset (sel 5) — PCIe FLR, observe BT stack behavior
+- [ ] Test SendImage (sel 7) — probe firmware upload with crafted data
+- [ ] Test IPC client HCI read/write — raw HCI command injection and event sniffing
+- [ ] Document findings with security implications
+
+### 6.2 MT7932 WiFi IOCTL Active Probing
+- [ ] Build WiFi IOCTL probe tool via IO80211 framework
+- [ ] Test monitor mode enablement (setMONITOR_MODE)
+- [ ] Test action frame TX (setTX_ACTION_FRAME, setACTION_FRAME_PARAMS)
+- [ ] Test NAN vendor-specific attribute injection
+- [ ] Test debug command subsystem access
+- [ ] Document findings
+
+### 6.3 ANE DirectPathClient Probing
+- [ ] Build ANE DirectPath probe — open client, enumerate methods
+- [ ] Test model submission via _ANEClient
+- [ ] Test IOSurface-backed DMA with crafted surfaces
+- [ ] Document findings
+
+### 6.4 Apple Intelligence Tool Execution PoC
+- [ ] Build prompt injection PoC via crafted email/message content
+- [ ] Test disableToolBoxAllowList preference bypass
+- [ ] Test auto-execute tool chain (risk level 2 tools)
+- [ ] Document findings
