@@ -1,0 +1,3255 @@
+{
+  "total_services": 650,
+  "services": {
+    "com.apple.AirPlayXPCHelper": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpointmanager.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpoint.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpointstream.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpointstreamaudioengine.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.samplebufferconsumer.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.bufferedairplayglobalroutingregistry.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpointplaybacksession.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpointpicker.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.endpointuiagent.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.coremedia.routediscoverer.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.coremedia.routingcontext.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.coremedia.volumecontroller.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.coremedia.endpointremotecontrolsession.xpc": {
+      "daemon": "com.apple.AirPlayXPCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.PlatformSSO.login.service-xpc": {
+      "daemon": "com.apple.AppSSOAgent.login",
+      "user": "_securityagent",
+      "hide_until_checkIn": null
+    },
+    "com.apple.PlatformSSO.daemon-xpc": {
+      "daemon": "com.apple.AppSSODaemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.AssetCache.builtin": {
+      "daemon": "com.apple.AssetCache.builtin",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AssetCacheC.builtin": {
+      "daemon": "com.apple.AssetCache.builtin",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AssetCache.builtin.CacheDelete": {
+      "daemon": "com.apple.AssetCache.builtin",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AssetCacheLocatorService": {
+      "daemon": "com.apple.AssetCacheLocatorService",
+      "user": "_assetcache",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AssetCacheManagerService": {
+      "daemon": "com.apple.AssetCacheManagerService",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AssetCacheTetheratorService": {
+      "daemon": "com.apple.AssetCacheTetheratorService",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.BTLEAudioController.xpc": {
+      "daemon": "com.apple.BTServer.le",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.BTLELoggingManager.xpc": {
+      "daemon": "com.apple.BTServer.le",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.BTServer.le": {
+      "daemon": "com.apple.BTServer.le",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarppersonalization.btleserver": {
+      "daemon": "com.apple.BTServer.le",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.BlueTool": {
+      "daemon": "com.apple.BlueTool",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ContainerMigrationService": {
+      "daemon": "com.apple.ContainerMigrationService",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.LocalAuthentication.apd": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.LocalAuthentication.aptouchid": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CoreAuthentication.daemon": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CoreAuthentication.daemon.libxpc": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CoreAuthentication.daemon.EndpointProvider": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.LocalAuthentication.RemoteUIHost": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.LocalAuthentication.appassword": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.LocalAuthentication.apctk": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.LocalAuthentication.AuthenticationHintsProvider": {
+      "daemon": "com.apple.CoreAuthentication.daemon",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CrashReporterSupportHelper": {
+      "daemon": "com.apple.CrashReporterSupportHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.CryptoTokenKit.IntermediateKey": {
+      "daemon": "com.apple.CryptoTokenKit.ahp",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CryptoTokenKit.AuthenticationHintsProvider.daemon.libxpc": {
+      "daemon": "com.apple.CryptoTokenKit.ahp",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CryptoTokenKit.AuthenticationHintsProvider": {
+      "daemon": "com.apple.CryptoTokenKit.ahp",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.DataDetectorsSourceAccess": {
+      "daemon": "com.apple.DataDetectorsSourceAccess",
+      "user": "_datadetectors",
+      "hide_until_checkIn": true
+    },
+    "com.apple.DesktopServicesHelper": {
+      "daemon": "com.apple.DesktopServicesHelper",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.DumpPanic.Accessory.PanicReceived": {
+      "daemon": "com.apple.DumpPanic.Accessory",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.FileCoordination.kernel.ipc": {
+      "daemon": "com.apple.FileCoordination",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.FileCoordination": {
+      "daemon": "com.apple.FileCoordination",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ProgressReporting": {
+      "daemon": "com.apple.FileCoordination",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GSSCred": {
+      "daemon": "com.apple.GSSCred",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.gamecontrollerd": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.gamecontrollerd.app": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.gamecontrollerd.driver": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.gamecontrollerd.haptics": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.gamecontrollerd.agent": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.gamecontrollerd.fastpathproxy": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.GameController.system-button-service": {
+      "daemon": "com.apple.GameController.gamecontrollerd",
+      "user": "_gamecontrollerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gpumemd.client": {
+      "daemon": "com.apple.IOAccelMemoryInfoCollector",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gpumemd.source": {
+      "daemon": "com.apple.IOAccelMemoryInfoCollector",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.InstallerDiagnostics.installerdiagd": {
+      "daemon": "com.apple.InstallerDiagnostics.installerdiagd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.InstallerProgress": {
+      "daemon": "com.apple.InstallerProgress",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "org.h5l.ntlm-service": {
+      "daemon": "com.apple.Kerberos.digest-service",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "org.h5l.kcm": {
+      "daemon": "com.apple.Kerberos.kcm",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "org.h5l.kdc": {
+      "daemon": "com.apple.Kerberos.kdc",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.ManagedClient.enroll": {
+      "daemon": "com.apple.ManagedClient.enroll",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ManagedClient.mechanism": {
+      "daemon": "com.apple.ManagedClient.mechanism",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ManagedClient.agent": {
+      "daemon": "com.apple.ManagedClient",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ManagedClient.startup": {
+      "daemon": "com.apple.ManagedClient.startup",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.amfi.lockdown": {
+      "daemon": "com.apple.MobileFileIntegrity",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.amfi.xpc": {
+      "daemon": "com.apple.MobileFileIntegrity",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.amfi.nsxpc": {
+      "daemon": "com.apple.MobileFileIntegrity",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.MobileFileIntegrity": {
+      "daemon": "com.apple.MobileFileIntegrity",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.NetworkLinkConditioner": {
+      "daemon": "com.apple.NetworkLinkConditioner",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.NetworkSharing": {
+      "daemon": "com.apple.NetworkSharing",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerlog.plxpclogger.xpc": {
+      "daemon": "com.apple.PerfPowerServices",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerlog_mover": {
+      "daemon": "com.apple.PerfPowerServices",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerlogd.XPCService.xpc": {
+      "daemon": "com.apple.PerfPowerServicesExtended",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usernotifications.delegate.com.apple.powerui.smartcharging": {
+      "daemon": "com.apple.PowerUIAgent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerui.smartChargeManager": {
+      "daemon": "com.apple.PowerUIAgent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerui.bdcdata": {
+      "daemon": "com.apple.PowerUIAgent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usernotifications.delegate.com.apple.powerui.lowpowermode": {
+      "daemon": "com.apple.PowerUIAgent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.RFBEventHelper": {
+      "daemon": "com.apple.RFBEventHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.RemoteDesktop.PrivilegeProxy": {
+      "daemon": "com.apple.RemoteDesktop.PrivilegeProxy",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ReportCrash.DirectoryService": {
+      "daemon": "com.apple.ReportCrash.Root",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.ReportMemoryException": {
+      "daemon": "com.apple.ReportMemoryException",
+      "user": "_reportmemoryexception",
+      "hide_until_checkIn": null
+    },
+    "com.apple.ReportSystemMemory": {
+      "daemon": "com.apple.ReportSystemMemory",
+      "user": "_reportsystemmemory",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.helper": {
+      "daemon": "com.apple.SCHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.OSASubmission.client": {
+      "daemon": "com.apple.SubmitDiagInfo",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.OSASyncProxy.client": {
+      "daemon": "com.apple.SubmitDiagInfo",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.TrustEvaluationAgent": {
+      "daemon": "com.apple.TrustEvaluationAgent.system",
+      "user": "_trustevaluationagent",
+      "hide_until_checkIn": true
+    },
+    "com.apple.xpc.activity.control": {
+      "daemon": "com.apple.UserEventAgent-System",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.xpc.activity.unmanaged": {
+      "daemon": "com.apple.UserEventAgent-System",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.UNCUserNotification": {
+      "daemon": "com.apple.UserNotificationCenter",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SpatialConnect.host": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.iohideventsystem": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.windowserver": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.windowserver.active": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.windowserver.watchdog": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CARenderServer": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CoreDisplay.master": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.CoreDisplay.Notification": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.VirtualDisplay": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.backboard.hid-services.xpc": {
+      "daemon": "com.apple.WindowServer",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.WirelessCoexManager": {
+      "daemon": "com.apple.WirelessRadioManager-osx",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.WirelessRadioManager": {
+      "daemon": "com.apple.WirelessRadioManager-osx",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessories.connection-info-server": {
+      "daemon": "com.apple.accessoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessories.externalaccessory-server": {
+      "daemon": "com.apple.accessoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessories.hid": {
+      "daemon": "com.apple.accessoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessories.now-playing": {
+      "daemon": "com.apple.accessoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessories.transport-server": {
+      "daemon": "com.apple.accessoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.MobileAccessoryUpdater": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessoryupdater.observer": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessoryupdater.uarp.standaloneCommandListener": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessoryupdater.launchauhelper": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarppersonalization": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.MobileAccessoryUpdater.defaultClient": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.accessoryupdater.uarp": {
+      "daemon": "com.apple.accessoryupdaterd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.adid": {
+      "daemon": "com.apple.adid",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.afpfs_afpLoad": {
+      "daemon": "com.apple.afpfs_afpLoad",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.afpfs_checkafp": {
+      "daemon": "com.apple.afpfs_checkafp",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.airportd": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifi.sharekit": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifi.useragent": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.corewifi-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.corewifi.internal-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.corewifi.readonly-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifi-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.corewifi.unrestricted-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corewlan-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.corewifi.user-agent-xpc": {
+      "daemon": "com.apple.airportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ak.anisette.xpc": {
+      "daemon": "com.apple.akd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ak.auth.xpc": {
+      "daemon": "com.apple.akd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.alf": {
+      "daemon": "com.apple.alf.agent",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.ALF.ApplicationFirewall.message": {
+      "daemon": "com.apple.alf.agent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.alwaysonexclaves": {
+      "daemon": "com.apple.alwaysonexclavesd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.analyticsd": {
+      "daemon": "com.apple.analyticsd",
+      "user": "_analyticsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.analyticsd.messagetracer": {
+      "daemon": "com.apple.analyticsd",
+      "user": "_analyticsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appleneuralengine.private": {
+      "daemon": "com.apple.aned",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appleneuralengine": {
+      "daemon": "com.apple.aned",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aneuserd": {
+      "daemon": "com.apple.aneuserd",
+      "user": "_neuralengine",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aonsensed.xpc": {
+      "daemon": "com.apple.aonsensed",
+      "user": "_aonsensed",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aonsensed.ipc": {
+      "daemon": "com.apple.aonsensed",
+      "user": "_aonsensed",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appinstalld": {
+      "daemon": "com.apple.appinstalld",
+      "user": "_appinstalld",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appleh13camerad": {
+      "daemon": "com.apple.appleh13camerad",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appleh16camerad": {
+      "daemon": "com.apple.appleh16camerad",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.applekeystored": {
+      "daemon": "com.apple.applekeystored",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.applekeystored.notification": {
+      "daemon": "com.apple.applekeystored",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appleseed.fbahelperd": {
+      "daemon": "com.apple.appleseed.fbahelperd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.appstored.xpc": {
+      "daemon": "com.apple.appstored",
+      "user": "_appstore",
+      "hide_until_checkIn": true
+    },
+    "com.apple.apsd": {
+      "daemon": "com.apple.apsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aslmanager": {
+      "daemon": "com.apple.aslmanager",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.asr": {
+      "daemon": "com.apple.asr",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.siri.uaf.subscription.service": {
+      "daemon": "com.apple.assetsubscriptiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AttentionAwareness": {
+      "daemon": "com.apple.attentionawarenessd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.AudioComponentRegistrar": {
+      "daemon": "com.apple.historicalaudiod",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.BTAudioHALPluginAccessories": {
+      "daemon": "com.apple.audio.coreaudiod",
+      "user": "_coreaudiod",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.audiohald": {
+      "daemon": "com.apple.audio.coreaudiod",
+      "user": "_coreaudiod",
+      "hide_until_checkIn": null
+    },
+    "com.apple.audio.coreaudiod": {
+      "daemon": "com.apple.audio.coreaudiod",
+      "user": "_coreaudiod",
+      "hide_until_checkIn": null
+    },
+    "com.apple.audio.driver-registrar": {
+      "daemon": "com.apple.audio.coreaudiod",
+      "user": "_coreaudiod",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coremedia.systemcontroller.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.isolated.micactivityd": {
+      "daemon": "com.apple.audio.micactivityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.isolated.micacticty.client.service": {
+      "daemon": "com.apple.audio.micactivityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.SystemSoundServer-OSX": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.audioanalyticsd": {
+      "daemon": "com.apple.audioanalyticsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.AudioSession": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.mediaexperience.endpoint.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.mediaexperience.xctest.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.airplay.agent.services": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.audio.voicetrigger.xpc": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.orchestrator.registrar.service": {
+      "daemon": "com.apple.audiomxd",
+      "user": "_audiomxd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.auditd": {
+      "daemon": "com.apple.auditd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.automountd": {
+      "daemon": "com.apple.automountd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.avb.audio.driver": {
+      "daemon": "com.apple.avbdeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.avb.audio.configuration": {
+      "daemon": "com.apple.avbdeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.avb.acquiremode": {
+      "daemon": "com.apple.avbdeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.avb.daemonconfig": {
+      "daemon": "com.apple.avbdeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.avb.audio.driver2": {
+      "daemon": "com.apple.avbdeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backgroundtaskmanagement.registrar": {
+      "daemon": "com.apple.backgroundtaskmanagementd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backgroundtaskmanagement": {
+      "daemon": "com.apple.backgroundtaskmanagementd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backgroundtaskmanagement.sfl": {
+      "daemon": "com.apple.backgroundtaskmanagementd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backgroundtaskmanagement.responses": {
+      "daemon": "com.apple.backgroundtaskmanagementd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backupd-helper.status": {
+      "daemon": "com.apple.backupd-helper",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.TMCacheDelete": {
+      "daemon": "com.apple.backupd-helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backupd.sandbox.xpc": {
+      "daemon": "com.apple.backupd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.backupd.xpc": {
+      "daemon": "com.apple.backupd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.backupd.session.xpc": {
+      "daemon": "com.apple.backupd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.backupd.status.xpc": {
+      "daemon": "com.apple.backupd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.backupd": {
+      "daemon": "com.apple.backupd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.backupd-status": {
+      "daemon": "com.apple.backupd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.seeding.enrollment-helper": {
+      "daemon": "com.apple.betaenrollmentd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.biome.access.system": {
+      "daemon": "com.apple.biomed",
+      "user": "_biome",
+      "hide_until_checkIn": true
+    },
+    "com.apple.biome.compute.publisher.service": {
+      "daemon": "com.apple.biomed",
+      "user": "_biome",
+      "hide_until_checkIn": true
+    },
+    "com.apple.biome.compute.source": {
+      "daemon": "com.apple.biomed",
+      "user": "_biome",
+      "hide_until_checkIn": true
+    },
+    "com.apple.biometrickitd": {
+      "daemon": "com.apple.biometrickitd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.server.bluetooth.le.att.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.server.bluetooth": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.server.bluetooth.le.pipe.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bluetooth.BTPacketLogger.ios": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.server.bluetooth.bbprovider.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usernotifications.delegate.com.apple.ExposureNotification.UserNotification": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.server.bluetooth.classic.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bluetooth.BTPacketLogger": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ExposureNotification": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wirelessproxd": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.BTAudioHALPlugin.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ULLAConcierge.xpc.diagnostics": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.server.bluetooth.general.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bluetooth.cloudkit.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bluetooth.xpc": {
+      "daemon": "com.apple.bluetoothd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.BluetoothUIService": {
+      "daemon": "com.apple.bluetoothuiservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bootinstalld": {
+      "daemon": "com.apple.bootinstalld",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bosreporter": {
+      "daemon": "com.apple.bosreporter",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bridgeOSUpdateProxy": {
+      "daemon": "com.apple.bridgeOSUpdateProxy",
+      "user": "_softwareupdate",
+      "hide_until_checkIn": true
+    },
+    "com.apple.bsd.dirhelper": {
+      "daemon": "com.apple.bsd.dirhelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cameracaptured": {
+      "daemon": "com.apple.cameracaptured",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.captiveagent": {
+      "daemon": "com.apple.captiveagent",
+      "user": "_captiveagent",
+      "hide_until_checkIn": true
+    },
+    "com.apple.centaurid.xpc": {
+      "daemon": "com.apple.centaurid",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cfnetwork.cfnetworkagent": {
+      "daemon": "com.apple.cfnetwork.cfnetworkagent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cfprefsd.daemon": {
+      "daemon": "com.apple.cfprefsd.xpc.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cloudasset.cloudd.system": {
+      "daemon": "com.apple.cloudd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cloudd.system": {
+      "daemon": "com.apple.cloudd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cloudd.system.cache-delete": {
+      "daemon": "com.apple.cloudd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.VDCAssistant.control": {
+      "daemon": "com.apple.cmio.VDCAssistant",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.VDCAssistant": {
+      "daemon": "com.apple.cmio.VDCAssistant",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.iOSScreenCaptureAssistant": {
+      "daemon": "com.apple.cmio.iOSScreenCaptureAssistant",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.registerassistantservice": {
+      "daemon": "com.apple.cmio.registerassistantservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.registerassistantservice.system-extensions": {
+      "daemon": "com.apple.cmio.registerassistantservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.registerassistantservice.usernotification": {
+      "daemon": "com.apple.cmio.registerassistantservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.system-extensions": {
+      "daemon": "com.apple.cmio.registerassistantservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.continuitycaptureaudio.receiverhelper.xpc": {
+      "daemon": "com.apple.cmio.registerassistantservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.continuitycaptureaudio.providerhelper.xpc": {
+      "daemon": "com.apple.cmio.registerassistantservice",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.uvcassistantextension": {
+      "daemon": "com.apple.cmio.uvcassistantextension",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cmio.videodriverkithostextension": {
+      "daemon": "com.apple.cmio.videodriverkithostextension",
+      "user": "_cmiodalassistants",
+      "hide_until_checkIn": true
+    },
+    "com.apple.colorsync.displayservices": {
+      "daemon": "com.apple.colorsync.displayservices",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.colorsyncd": {
+      "daemon": "com.apple.colorsyncd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.DNSConfiguration": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.IPMonitorControl": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.NetworkCategoryManager": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.NetworkInformation": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.PPPController": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.PPPController-priv": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.configd": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SystemConfiguration.configd.watchdog": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.network.EAPOLController": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.network.IPConfiguration": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.networking.captivenetworksupport": {
+      "daemon": "com.apple.configd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.containermanagerd": {
+      "daemon": "com.apple.containermanagerd.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.containermanagerd.system": {
+      "daemon": "com.apple.containermanagerd.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreduetd.context": {
+      "daemon": "com.apple.contextstored",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.backlightd": {
+      "daemon": "com.apple.corebrightnessd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corecaptured": {
+      "daemon": "com.apple.corecaptured",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreduetd.knowledge": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.proactive.SuggestionRequest.ps_unstructured_reminder_interaction_suggestions": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.proactive.SuggestionRequest.ps_facetime_fallback_interaction_model": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.proactive.SuggestionRequest.ps_unstructured_calendar_interaction_suggestions": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corespotlight.receiver.coreduet": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreduetd.people": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.proactive.SuggestionRequest.cd_calendar_interaction_suggestions": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.proactive.SuggestionRequest.ps_facetime_interaction_model": {
+      "daemon": "com.apple.coreduetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corercd": {
+      "daemon": "com.apple.corercd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corerepair": {
+      "daemon": "com.apple.corerepaird",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corerepair.intentControl": {
+      "daemon": "com.apple.corerepaird",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corerepair.preflightControl": {
+      "daemon": "com.apple.corerepaird",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corerepair.diagnostics-controller": {
+      "daemon": "com.apple.corerepaird",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreservices.appleevents": {
+      "daemon": "com.apple.coreservices.appleevents",
+      "user": "_appleevents",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreservices.launchservicesd": {
+      "daemon": "com.apple.coreservices.launchservicesd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreservices.sharedfilelistd.xpc": {
+      "daemon": "com.apple.coreservices.sharedfilelistd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.CoreServices.coreservicesd": {
+      "daemon": "com.apple.coreservicesd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.corespeech_launchagent.xpc": {
+      "daemon": "com.apple.corespeechd.system",
+      "user": "_corespeechd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.corestorage.corestoragehelperd": {
+      "daemon": "com.apple.corestorage.corestoragehelperd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coresymbolicationd": {
+      "daemon": "com.apple.coresymbolicationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.countryd.update": {
+      "daemon": "com.apple.countryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ctkd.slot-registry": {
+      "daemon": "com.apple.ctkd",
+      "user": "_ctkd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ctkd.slot-client": {
+      "daemon": "com.apple.ctkd",
+      "user": "_ctkd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ctkd.token-client": {
+      "daemon": "com.apple.ctkd",
+      "user": "_ctkd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cvmsServ": {
+      "daemon": "com.apple.cvmsServ",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.duetactivityscheduler": {
+      "daemon": "com.apple.dasd-OSX",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.xpc.datastore": {
+      "daemon": "com.apple.datastored",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.deleted_helper": {
+      "daemon": "com.apple.deleted_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.cache_delete_orphan_dir_handler": {
+      "daemon": "com.apple.deleted_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.devicemanagementclient.managedeventsd": {
+      "daemon": "com.apple.devicemanagementclient.managedeventsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.managedconfiguration.teslad.deppush-prod": {
+      "daemon": "com.apple.devicemanagementclient.teslad",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.managedconfiguration.teslad": {
+      "daemon": "com.apple.devicemanagementclient.teslad",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.DeviceRecoveryEnvironmentService": {
+      "daemon": "com.apple.devicerecoveryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.DeviceRecoveryOverrideService": {
+      "daemon": "com.apple.devicerecoveryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.DeviceRecoveryService": {
+      "daemon": "com.apple.devicerecoveryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diagnosticd": {
+      "daemon": "com.apple.diagnosticd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diagnosticextensions.osx.spotlight.helper": {
+      "daemon": "com.apple.diagnosticextensions.osx.spotlight.helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diagnosticextensions.osx.timemachine.helper": {
+      "daemon": "com.apple.diagnosticextensions.osx.timemachine.helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diagnosticservicesd": {
+      "daemon": "com.apple.diagnosticservicesd",
+      "user": "_diagnosticservicesd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.DiskArbitration.diskarbitrationd": {
+      "daemon": "com.apple.diskarbitrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diskimagesiod.xpc": {
+      "daemon": "com.apple.diskimagesiod",
+      "user": "_diskimagesiod",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diskimagesiod.cachedelete": {
+      "daemon": "com.apple.diskimagesiod",
+      "user": "_diskimagesiod",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diskimagesiod.ram.xpc": {
+      "daemon": "com.apple.diskimagesiod.ram",
+      "user": "_diskimagesiod",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diskimagesiod.spb.xpc": {
+      "daemon": "com.apple.diskimagesiod.spb",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.distributed_notifications@0v3": {
+      "daemon": "com.apple.distnoted.xpc.daemon",
+      "user": "_distnote",
+      "hide_until_checkIn": true
+    },
+    "com.apple.distributed_notifications@1v3": {
+      "daemon": "com.apple.distnoted.xpc.daemon",
+      "user": "_distnote",
+      "hide_until_checkIn": true
+    },
+    "com.apple.doubleagentd.ctl": {
+      "daemon": "com.apple.doubleagentd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.doubleagentd": {
+      "daemon": "com.apple.doubleagentd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.system.DirectoryService.legacy": {
+      "daemon": "com.apple.dspluginhelperd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.dt.automationmode.writer": {
+      "daemon": "com.apple.dt.automationmode-writer",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.dt.automationmode.reader": {
+      "daemon": "com.apple.dt.automationmode-writer",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.dvdplayback.setregion_service": {
+      "daemon": "com.apple.dvdplayback.setregion",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.eapolcfg_auth": {
+      "daemon": "com.apple.eapolcfg_auth",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ecosystem_analytics.rosetta_analysis": {
+      "daemon": "com.apple.ecosystemanalyticsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ecosystem.database": {
+      "daemon": "com.apple.ecosystemd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ecosystem.notifications": {
+      "daemon": "com.apple.ecosystemd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ecosystem.processreporter": {
+      "daemon": "com.apple.ecosystemd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ecosystem.rosetta": {
+      "daemon": "com.apple.ecosystemd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.efilogin-helper": {
+      "daemon": "com.apple.efilogin-helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.eligibilityd": {
+      "daemon": "com.apple.eligibilityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.endpointsecurity.endpointsecurityd.xpc": {
+      "daemon": "com.apple.endpointsecurity.endpointsecurityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.endpointsecurity.system-extensions": {
+      "daemon": "com.apple.endpointsecurity.endpointsecurityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.endpointsecurity.endpointsecurityd.mig": {
+      "daemon": "com.apple.endpointsecurity.endpointsecurityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.coreservices.appleevents.aeserver": {
+      "daemon": "com.apple.eppc",
+      "user": "_eppc",
+      "hide_until_checkIn": true
+    },
+    "com.apple.erasecontentsettingshelperd": {
+      "daemon": "com.apple.erasecontentsettingshelperd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.unfreed": {
+      "daemon": "com.apple.fairplayd",
+      "user": "_fpsd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.arcade.fpsd": {
+      "daemon": "com.apple.fairplayd",
+      "user": "_fpsd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.fairplayd": {
+      "daemon": "com.apple.fairplayd",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.fpsd": {
+      "daemon": "com.apple.fairplayd",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.fpsd.sim": {
+      "daemon": "com.apple.fairplayd",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.fairplayd.xpc": {
+      "daemon": "com.apple.fairplayd",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.fairplaydeviceidentityd": {
+      "daemon": "com.apple.fairplaydeviceidentityd",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.familycontrols": {
+      "daemon": "com.apple.familycontrols",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.familycontrols.authorizer": {
+      "daemon": "com.apple.familycontrols",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.filesystems.fskitd": {
+      "daemon": "com.apple.filesystems.fskitd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.filesystems.userfs_helper": {
+      "daemon": "com.apple.filesystems.userfs_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.filesystems.localLiveFiles": {
+      "daemon": "com.apple.filesystems.userfsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.filesystems.userfsd": {
+      "daemon": "com.apple.filesystems.userfsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.findmy.LocalBeaconing": {
+      "daemon": "com.apple.findmy.findmybeaconingd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.findmy.findmybeaconingd.push": {
+      "daemon": "com.apple.findmy.findmybeaconingd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.findmymacd": {
+      "daemon": "com.apple.findmymac",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.findmymacmessenger": {
+      "daemon": "com.apple.findmymacmessenger",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.fontmover": {
+      "daemon": "com.apple.fontmover",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.FSEvents": {
+      "daemon": "com.apple.fseventsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.fskit.fskit_helper": {
+      "daemon": "com.apple.fskit.fskit_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gamepolicyd.tool": {
+      "daemon": "com.apple.gamepolicyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gamepolicyd.tool.privileged": {
+      "daemon": "com.apple.gamepolicyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gamepolicyd.app": {
+      "daemon": "com.apple.gamepolicyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gamepolicyd.app.privileged": {
+      "daemon": "com.apple.gamepolicyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gamepolicyd.mobile-asset": {
+      "daemon": "com.apple.gamepolicyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.griddatad.registration": {
+      "daemon": "com.apple.griddatad",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.gssd": {
+      "daemon": "com.apple.gssd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.handwritingd.remoterecognition": {
+      "daemon": "com.apple.handwritingd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.handwritingd.pksettings": {
+      "daemon": "com.apple.handwritingd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.handwritingd.pkanalytics": {
+      "daemon": "com.apple.handwritingd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.hdiejectd": {
+      "daemon": "com.apple.hdiejectd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.hdiejectd.xpc": {
+      "daemon": "com.apple.hdiejectd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.hidpreferenceshelper": {
+      "daemon": "com.apple.hidd",
+      "user": "_hidd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.isolated.historicalaudiod": {
+      "daemon": "com.apple.historicalaudiod",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.audio.isolated.historicalaudio.client.service": {
+      "daemon": "com.apple.historicalaudiod",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.findmydeviced": {
+      "daemon": "com.apple.icloud.findmydeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.findmydeviced.aps-demo": {
+      "daemon": "com.apple.icloud.findmydeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.findmydeviced.aps-development": {
+      "daemon": "com.apple.icloud.findmydeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.findmydeviced.aps-production": {
+      "daemon": "com.apple.icloud.findmydeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.findmydeviced.ua-services": {
+      "daemon": "com.apple.icloud.findmydeviced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.searchparty.BeaconScanningSession": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.pairingmanager": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.searchparty.managedperipheral": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.beaconmanager": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.searchparty.ObservationStoreService": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.finderstatemanager": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.searchparty.BeaconKeyService": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.accessorydiscoverymanager": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.scheduler": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.advertisementcache": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.aps": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.icloud.searchpartyd.beaconmanager.agentdaemoninternal": {
+      "daemon": "com.apple.icloud.searchpartyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.iconservices": {
+      "daemon": "com.apple.iconservices.iconservicesagent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.iconservices.store": {
+      "daemon": "com.apple.iconservices.iconservicesd",
+      "user": "_iconservices",
+      "hide_until_checkIn": true
+    },
+    "com.apple.inboxupdaterd": {
+      "daemon": "com.apple.inboxupdaterd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.Pairing": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.MigrateFrom": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.SelectSource": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.Customize": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.ODUtils": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.Progress": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installandsetup.systemmigrationd.Debug": {
+      "daemon": "com.apple.installandsetup.systemmigrationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installcoordinationd": {
+      "daemon": "com.apple.installcoordinationd",
+      "user": "_installcoordinationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.InstallProgress.xpc": {
+      "daemon": "com.apple.installcoordinationd",
+      "user": "_installcoordinationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.installd": {
+      "daemon": "com.apple.installd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.installd.CacheDelete": {
+      "daemon": "com.apple.installd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.kcproxy": {
+      "daemon": "com.apple.kcproxy",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.KernelManagementHelperServer": {
+      "daemon": "com.apple.kernelmanager_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.KernelExtensionServer": {
+      "daemon": "com.apple.kernelmanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.KernelManagementPingServer": {
+      "daemon": "com.apple.kernelmanagerd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.kernelmanagerd.system-extensions": {
+      "daemon": "com.apple.kernelmanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.Kernel[UNC]Notifications": {
+      "daemon": "com.apple.kuncd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.AppleLOM.XPC": {
+      "daemon": "com.apple.lightsoutmanagementd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AppleLOM.Watchdog": {
+      "daemon": "com.apple.lightsoutmanagementd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.ldcm.ldcm-server": {
+      "daemon": "com.apple.liquiddetectiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.locationd.desktop.registration": {
+      "daemon": "com.apple.locationd",
+      "user": "_locationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.locationd.desktop.agent": {
+      "daemon": "com.apple.locationd",
+      "user": "_locationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.locationd.desktop.spi": {
+      "daemon": "com.apple.locationd",
+      "user": "_locationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.locationd.desktop.synchronous": {
+      "daemon": "com.apple.locationd",
+      "user": "_locationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.locationd.simulation": {
+      "daemon": "com.apple.locationd",
+      "user": "_locationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.locationd.routine": {
+      "daemon": "com.apple.locationd",
+      "user": "_locationd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lockd": {
+      "daemon": "com.apple.lockd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.logd": {
+      "daemon": "com.apple.logd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logd.admin": {
+      "daemon": "com.apple.logd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logd.cachedelete": {
+      "daemon": "com.apple.logd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logd.events": {
+      "daemon": "com.apple.logd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logd.realtime": {
+      "daemon": "com.apple.logd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logd.watchdog": {
+      "daemon": "com.apple.logd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logd_helper": {
+      "daemon": "com.apple.logd_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.logind": {
+      "daemon": "com.apple.logind",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.loginwindow": {
+      "daemon": "com.apple.loginwindow",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.open": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.dissemination": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.diagnostics": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.plugin": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.extensions": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.openurl": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.modifydb": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.mapdb": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.personaobserver": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.encryption": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.trustedsignatures": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.translocation": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lsd.advertisingidentifiers": {
+      "daemon": "com.apple.lsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.lskdd": {
+      "daemon": "com.apple.lskdd",
+      "user": "_fpsd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.dnssd.service": {
+      "daemon": "com.apple.mDNSResponder",
+      "user": "_mdnsresponder",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mDNSResponder.control": {
+      "daemon": "com.apple.mDNSResponder",
+      "user": "_mdnsresponder",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mDNSResponder.log_utility": {
+      "daemon": "com.apple.mDNSResponder",
+      "user": "_mdnsresponder",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mDNSResponder_Helper": {
+      "daemon": "com.apple.mDNSResponderHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.managedappdistributiond.xpc": {
+      "daemon": "com.apple.managedappdistributiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.managedappdistributiond.xpc.agent": {
+      "daemon": "com.apple.managedappdistributiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mbsystemadministration.override": {
+      "daemon": "com.apple.mbsystemadministration",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mbsystemadministration": {
+      "daemon": "com.apple.mbsystemadministration",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mbusertrampoline": {
+      "daemon": "com.apple.mbusertrampoline",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mdmclient.daemon": {
+      "daemon": "com.apple.mdmclient.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mdmclient.daemon.unrestricted": {
+      "daemon": "com.apple.mdmclient.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.mdmclient.daemon.push.production": {
+      "daemon": "com.apple.mdmclient.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.mdmclient.daemon.push.development": {
+      "daemon": "com.apple.mdmclient.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.mdmclient.daemon.dep.push.production": {
+      "daemon": "com.apple.mdmclient.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mediacontrol.xpc": {
+      "daemon": "com.apple.mediaremoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mediaremoted.xpc": {
+      "daemon": "com.apple.mediaremoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mmaintenanced": {
+      "daemon": "com.apple.memory-maintenance",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mmaintenanced.server": {
+      "daemon": "com.apple.memory-maintenance",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.metadata.mds.index": {
+      "daemon": "com.apple.metadata.mds.index",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.index.xpc": {
+      "daemon": "com.apple.metadata.mds.index",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.index.readonly": {
+      "daemon": "com.apple.metadata.mds.index.readonly",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.index.readonly.xpc": {
+      "daemon": "com.apple.metadata.mds.index.readonly",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds": {
+      "daemon": "com.apple.metadata.mds",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.cachedelete": {
+      "daemon": "com.apple.metadata.mds",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.legacy": {
+      "daemon": "com.apple.metadata.mds",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.xpcs": {
+      "daemon": "com.apple.metadata.mds",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.metadata.mds.scan": {
+      "daemon": "com.apple.metadata.mds.scan",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.metadata.mds.spindump": {
+      "daemon": "com.apple.metadata.mds.spindump",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.misagent": {
+      "daemon": "com.apple.misagent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.NRDUpdated": {
+      "daemon": "com.apple.mobile.NRDUpdated",
+      "user": "_softwareupdate",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.keybagd.mach": {
+      "daemon": "com.apple.mobile.keybagd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.keybagd.xpc": {
+      "daemon": "com.apple.mobile.keybagd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.obliteration": {
+      "daemon": "com.apple.mobile.obliteration",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.softwareupdated": {
+      "daemon": "com.apple.mobile.softwareupdated",
+      "user": "_softwareupdate",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.storage_mounter.xpc": {
+      "daemon": "com.apple.mobile.storage_mounter",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.storage_mounter_proxy": {
+      "daemon": "com.apple.mobile.storage_mounter_proxy",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.usermanagerd.xpc": {
+      "daemon": "com.apple.mobile.usermanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobile.keybagd.UserManager.xpc": {
+      "daemon": "com.apple.mobile.usermanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.libinfo.muser": {
+      "daemon": "com.apple.mobile.usermanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobileactivationd": {
+      "daemon": "com.apple.mobileactivationd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobileassetd.v2": {
+      "daemon": "com.apple.mobileassetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobileassetd": {
+      "daemon": "com.apple.mobileassetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobileassetd.push-notifications": {
+      "daemon": "com.apple.mobileassetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobileassetd.cache-delete": {
+      "daemon": "com.apple.mobileassetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobileasset.autoasset": {
+      "daemon": "com.apple.mobileassetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.mobileassetd": {
+      "daemon": "com.apple.mobileassetd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.mobilegestalt.xpc": {
+      "daemon": "com.apple.mobilegestalt.xpc",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.modelcatalog.catalog": {
+      "daemon": "com.apple.modelcatalogd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.modelcatalog.subscriptions": {
+      "daemon": "com.apple.modelcatalogd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.modelmanager": {
+      "daemon": "com.apple.modelmanagerd",
+      "user": "_modelmanagerd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.modelmanager.simulator": {
+      "daemon": "com.apple.modelmanagerd",
+      "user": "_modelmanagerd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.musicd": {
+      "daemon": "com.apple.musicd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nearbyd.xpc.nearbyinteraction": {
+      "daemon": "com.apple.nearbyd",
+      "user": "_nearbyd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nearbyd.xpc.nearbyinteraction.observer": {
+      "daemon": "com.apple.nearbyd",
+      "user": "_nearbyd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nehelper": {
+      "daemon": "com.apple.nehelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.networkd_privileged": {
+      "daemon": "com.apple.nehelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nesessionmanager.flow-divert-token": {
+      "daemon": "com.apple.nesessionmanager",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nesessionmanager": {
+      "daemon": "com.apple.nesessionmanager",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nesessionmanager.content-filter": {
+      "daemon": "com.apple.nesessionmanager",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nesessionmanager.system-extensions": {
+      "daemon": "com.apple.nesessionmanager",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.netauth.sys.auth": {
+      "daemon": "com.apple.netauth.sys.auth",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.netauth.sys.gui": {
+      "daemon": "com.apple.netauth.sys.gui",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nfcd": {
+      "daemon": "com.apple.nfcd",
+      "user": "_applepay",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nfcd.hwmanager": {
+      "daemon": "com.apple.nfcd",
+      "user": "_applepay",
+      "hide_until_checkIn": true
+    },
+    "com.apple.noticeboard.state": {
+      "daemon": "com.apple.noticeboard.state",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.notification_center": {
+      "daemon": "com.apple.notifyd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nsurlsessiond": {
+      "daemon": "com.apple.nsurlsessiond",
+      "user": "_nsurlsessiond",
+      "hide_until_checkIn": true
+    },
+    "com.apple.nsurlsessiond-launchondemand": {
+      "daemon": "com.apple.nsurlsessiond",
+      "user": "_nsurlsessiond",
+      "hide_until_checkIn": true
+    },
+    "com.apple.oahd-root-helper": {
+      "daemon": "com.apple.oahd-root-helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.oahd": {
+      "daemon": "com.apple.oahd",
+      "user": "_oahd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.ocspd": {
+      "daemon": "com.apple.ocspd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.online-auth-agent.xpc": {
+      "daemon": "com.apple.online-authd.xpc",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.opendirectoryd.osWatchdog": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.opendirectoryd.rpc": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.system.DirectoryService.libinfo_v1": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.DirectoryService.membership_v1": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.opendirectoryd.api": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.opendirectoryd.libinfo": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.opendirectoryd.membership": {
+      "daemon": "com.apple.opendirectoryd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.osanalytics.diagnosticmonitor": {
+      "daemon": "com.apple.osanalytics.osanalyticshelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.osanalytics.osanalyticshelper": {
+      "daemon": "com.apple.osanalytics.osanalyticshelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.OSIntelligence.battery": {
+      "daemon": "com.apple.ospredictiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.OSIntelligence": {
+      "daemon": "com.apple.ospredictiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.OSIntelligence.lastlock": {
+      "daemon": "com.apple.ospredictiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usernotifications.delegate.com.apple.osintelligence.notifications": {
+      "daemon": "com.apple.ospredictiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.OSIntelligence.charging": {
+      "daemon": "com.apple.ospredictiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.pcapd-local": {
+      "daemon": "com.apple.pcapd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.pcapd-traceroute": {
+      "daemon": "com.apple.pcapd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.PerfPowerMetricMonitor.xpc": {
+      "daemon": "com.apple.perfpowermetricd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.pfd": {
+      "daemon": "com.apple.pfd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.PowerManagement.control": {
+      "daemon": "com.apple.powerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.iokit.powerdxpc": {
+      "daemon": "com.apple.powerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerd.lowpowermode": {
+      "daemon": "com.apple.powerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerdatad": {
+      "daemon": "com.apple.powerdatad",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerexperienced.resourceusage": {
+      "daemon": "com.apple.powerexperienced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerexperienced.powermodes": {
+      "daemon": "com.apple.powerexperienced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerexperienced.powermodesservice": {
+      "daemon": "com.apple.powerexperienced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerexperienced.powertargetcontroller": {
+      "daemon": "com.apple.powerexperienced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerexperienced.powermitigationsmanager.service": {
+      "daemon": "com.apple.powerexperienced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerexperienced.powertargetcontrollerservice": {
+      "daemon": "com.apple.powerexperienced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.powerlogHelperd.XPCService.xpc": {
+      "daemon": "com.apple.powerlogHelperd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.preferences.timezone.admintool": {
+      "daemon": "com.apple.preferences.timezone.admintool",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.printtool.daemon": {
+      "daemon": "com.apple.printtool.daemon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SecureNetworking.IPSec": {
+      "daemon": "com.apple.racoon",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.AutoUnlock.System.AuthenticationHintsProvider": {
+      "daemon": "com.apple.rapportd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.relatived.tempest": {
+      "daemon": "com.apple.relatived",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.relatived.public": {
+      "daemon": "com.apple.relatived",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.relatived.internal": {
+      "daemon": "com.apple.relatived",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.relatived.status": {
+      "daemon": "com.apple.relatived",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remoted": {
+      "daemon": "com.apple.remoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remoted.compute-platform": {
+      "daemon": "com.apple.remoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remoted.control": {
+      "daemon": "com.apple.remoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remoted.coredevice": {
+      "daemon": "com.apple.remoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remoted.virtualization": {
+      "daemon": "com.apple.remoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remoted.watchdog": {
+      "daemon": "com.apple.remoted",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.remotemanagementd.http.apns-dev": {
+      "daemon": "com.apple.remotemanagementd",
+      "user": "_rmd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.remotemanagementd.http.apns-prod": {
+      "daemon": "com.apple.remotemanagementd",
+      "user": "_rmd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remotemanagementd": {
+      "daemon": "com.apple.remotemanagementd",
+      "user": "_rmd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.remotemanagementd.store": {
+      "daemon": "com.apple.remotemanagementd",
+      "user": "_rmd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.RemotePairTool": {
+      "daemon": "com.apple.remotepairtool",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.revisiond": {
+      "daemon": "com.apple.revisiond",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.revisiond.cache-delete": {
+      "daemon": "com.apple.revisiond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.rtcreportingd": {
+      "daemon": "com.apple.rtcreportingd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.runningboard.resource_notify": {
+      "daemon": "com.apple.runningboardd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.runningboard": {
+      "daemon": "com.apple.runningboardd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sandboxd": {
+      "daemon": "com.apple.sandboxd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.screensharing.server": {
+      "daemon": "com.apple.screensharing",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.iokit.scsid": {
+      "daemon": "com.apple.scsid",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.secinitd": {
+      "daemon": "com.apple.secinitd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.secinitd.fileoperations": {
+      "daemon": "com.apple.secinitd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.agent.login": {
+      "daemon": "com.apple.security.agent.login",
+      "user": "_securityagent",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.authhost": {
+      "daemon": "com.apple.security.authhost",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.authtrampoline": {
+      "daemon": "com.apple.security.authtrampoline",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.cryptex.xpc": {
+      "daemon": "com.apple.security.cryptexd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.cryptexd": {
+      "daemon": "com.apple.security.cryptexd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.AppleSystemPolicy.mig": {
+      "daemon": "com.apple.security.syspolicy",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.security.syspolicy.kext": {
+      "daemon": "com.apple.security.syspolicy",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.syspolicy.exec": {
+      "daemon": "com.apple.security.syspolicy",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.security.syspolicy": {
+      "daemon": "com.apple.security.syspolicy",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.SecurityServer": {
+      "daemon": "com.apple.securityd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.securityd.systemkeychain": {
+      "daemon": "com.apple.securityd.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.seld.aps": {
+      "daemon": "com.apple.seld",
+      "user": "_applepay",
+      "hide_until_checkIn": true
+    },
+    "com.apple.seld.tsmmanager": {
+      "daemon": "com.apple.seld",
+      "user": "_applepay",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sessionlogoutd": {
+      "daemon": "com.apple.sessionlogoutd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.smbd": {
+      "daemon": "com.apple.smbd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.softwareupdated": {
+      "daemon": "com.apple.softwareupdated",
+      "user": "_softwareupdate",
+      "hide_until_checkIn": true
+    },
+    "com.apple.softwareupdated.OSUpdate": {
+      "daemon": "com.apple.softwareupdated",
+      "user": "_softwareupdate",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sumaccontroller": {
+      "daemon": "com.apple.softwareupdated",
+      "user": "_softwareupdate",
+      "hide_until_checkIn": true
+    },
+    "com.apple.libquitd": {
+      "daemon": "com.apple.spindump",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.spinreporterd": {
+      "daemon": "com.apple.spindump",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.spindump": {
+      "daemon": "com.apple.spindump",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.srp-mdns-proxy.proxy": {
+      "daemon": "com.apple.srp-mdns-proxy",
+      "user": "_mdnsresponder",
+      "hide_until_checkIn": true
+    },
+    "com.apple.startupdiskhelper": {
+      "daemon": "com.apple.startupdiskhelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.storagekitd": {
+      "daemon": "com.apple.storagekitd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.storagekitd.dm": {
+      "daemon": "com.apple.storagekitd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.storereceiptinstaller": {
+      "daemon": "com.apple.storereceiptinstaller",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.suhelperd": {
+      "daemon": "com.apple.suhelperd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.swiftuitracingsupport.xpc": {
+      "daemon": "com.apple.swiftuitraced",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.diagnosticpipeline.tasking": {
+      "daemon": "com.apple.symptomsd-diag",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diagnosticpipeline.tasking.service": {
+      "daemon": "com.apple.symptomsd-diag",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.symptomsd-diag.CacheDelete": {
+      "daemon": "com.apple.symptomsd-diag",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.symptom_diagnostics": {
+      "daemon": "com.apple.symptomsd-diag",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.diagnosticpipeline.service": {
+      "daemon": "com.apple.symptomsd-diag",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.symptoms.symptomsd.managed_events": {
+      "daemon": "com.apple.symptomsd",
+      "user": "_networkd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usymptomsd": {
+      "daemon": "com.apple.symptomsd",
+      "user": "_networkd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.resource_notify.host": {
+      "daemon": "com.apple.symptomsd",
+      "user": "_networkd",
+      "hide_until_checkIn": null
+    },
+    "com.apple.symptom_analytics": {
+      "daemon": "com.apple.symptomsd",
+      "user": "_networkd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sysdiagnose.kernel.ipc": {
+      "daemon": "com.apple.sysdiagnose",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.sysdiagnose.CacheDelete": {
+      "daemon": "com.apple.sysdiagnose",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sysdiagnose.service.xpc": {
+      "daemon": "com.apple.sysdiagnose",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.sysdiagnose_helper": {
+      "daemon": "com.apple.sysdiagnose_helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sysextd": {
+      "daemon": "com.apple.sysextd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system.logger": {
+      "daemon": "com.apple.syslogd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.sysmond": {
+      "daemon": "com.apple.sysmond",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.system_installd": {
+      "daemon": "com.apple.system_installd",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.system_installd.CacheDelete": {
+      "daemon": "com.apple.system_installd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.systemstats.analysis": {
+      "daemon": "com.apple.systemstats.analysis",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.systemstatus": {
+      "daemon": "com.apple.systemstatusd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.systemstatus.publisher": {
+      "daemon": "com.apple.systemstatusd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.systemstatus.activityattribution": {
+      "daemon": "com.apple.systemstatusd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.tailspind": {
+      "daemon": "com.apple.tailspind",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.tailspind.ktrace_background": {
+      "daemon": "com.apple.tailspind",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.taskgated.helper": {
+      "daemon": "com.apple.taskgated-helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.taskgated": {
+      "daemon": "com.apple.taskgated",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.tccd.system": {
+      "daemon": "com.apple.tccd.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.dt.xctestd.remote.runner": {
+      "daemon": "com.apple.testmanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.dt.xctestd.remote.target": {
+      "daemon": "com.apple.testmanagerd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.thermald": {
+      "daemon": "com.apple.thermald",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wpantund.xpc": {
+      "daemon": "com.apple.threadradiod",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.timed.xpc": {
+      "daemon": "com.apple.timed",
+      "user": "_timed",
+      "hide_until_checkIn": true
+    },
+    "com.apple.timesync.expositor": {
+      "daemon": "com.apple.timesync.audioclocksyncd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.timesync.manager": {
+      "daemon": "com.apple.timesync.audioclocksyncd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.timesync.ptp.manager": {
+      "daemon": "com.apple.timesync.audioclocksyncd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usernotifications.delegate.com.apple.TimeZoneUpdates.tzd": {
+      "daemon": "com.apple.timezoneupdates.tzd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.timezoneupdates.tzd.server": {
+      "daemon": "com.apple.timezoneupdates.tzd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.private.alloy.timezonesync-idswake": {
+      "daemon": "com.apple.timezoneupdates.tzd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.touchbarserver": {
+      "daemon": "com.apple.touchbarserver",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.touchbarserver.mig": {
+      "daemon": "com.apple.touchbarserver",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.touchbarserver.plugin": {
+      "daemon": "com.apple.touchbarserver",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.touchbarserver.render": {
+      "daemon": "com.apple.touchbarserver",
+      "user": "root",
+      "hide_until_checkIn": null
+    },
+    "com.apple.TrustedAccessory.XPC": {
+      "daemon": "com.apple.tracd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.triald.system.from-agent": {
+      "daemon": "com.apple.triald.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.triald.system.cache-delete": {
+      "daemon": "com.apple.triald.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.triald.system.internal": {
+      "daemon": "com.apple.triald.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.triald.system.namespace-management": {
+      "daemon": "com.apple.triald.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.trial.system.status": {
+      "daemon": "com.apple.triald.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.aps.system.triald": {
+      "daemon": "com.apple.triald.system",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.trustd": {
+      "daemon": "com.apple.trustd",
+      "user": "_trustd",
+      "hide_until_checkIn": true
+    },
+    "com.apple.trustdFileHelper": {
+      "daemon": "com.apple.trustdFileHelper",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.tzlink": {
+      "daemon": "com.apple.tzlinkd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarpassetmanager.uarp": {
+      "daemon": "com.apple.uarpassetmanagerd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarpassetmanager.settings": {
+      "daemon": "com.apple.uarpassetmanagerd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarp.asset.personalization.complete": {
+      "daemon": "com.apple.uarpd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarp.endpoint.transport": {
+      "daemon": "com.apple.uarpd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uarp.endpoint.control": {
+      "daemon": "com.apple.uarpd",
+      "user": "_accessoryupdater",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uninstall.service": {
+      "daemon": "com.apple.uninstalld",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.uninstalld": {
+      "daemon": "com.apple.uninstalld",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.unmountassistant.sysagent": {
+      "daemon": "com.apple.unmountassistant.sysagent",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usbaudiod": {
+      "daemon": "com.apple.usbaudiod",
+      "user": "_coreaudiod",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wallpaper.export": {
+      "daemon": "com.apple.wallpaper.export",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.warmd.server": {
+      "daemon": "com.apple.warmd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.watchdogd.optin.registration": {
+      "daemon": "com.apple.watchdogd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.unblock": {
+      "daemon": "com.apple.watchdogd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifianalyticsd": {
+      "daemon": "com.apple.wifianalyticsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifianalyticsd.devicestore": {
+      "daemon": "com.apple.wifianalyticsd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifip2pd": {
+      "daemon": "com.apple.wifip2pd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.usernotifications.delegate.com.apple.wifivelocityd.usernotification": {
+      "daemon": "com.apple.wifivelocityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.wifivelocityd": {
+      "daemon": "com.apple.wifivelocityd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.xpc.roleaccountd": {
+      "daemon": "com.apple.xpc.roleaccountd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.xpc.smd": {
+      "daemon": "com.apple.xpc.smd",
+      "user": "root",
+      "hide_until_checkIn": true
+    },
+    "com.apple.xscertd.helper": {
+      "daemon": "com.apple.xscertd-helper",
+      "user": "root",
+      "hide_until_checkIn": true
+    }
+  }
+}

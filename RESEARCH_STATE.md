@@ -76,7 +76,7 @@
 
 ### 2.7 System Daemons
 - [x] Daemon inventory with privilege levels — 422 daemons (350 root/83%), 49 service accounts, 315 expose 661 Mach services, 27 network listeners, 55 high-value targets scored
-- [ ] IPC surface mapping per daemon
+- [x] IPC surface mapping per daemon — 650 Mach services from 312 daemons, 27 network listeners, 7 dual-exposure, 39 IOKit-triggered activations
 - [ ] Daemon entitlement analysis
 - [ ] New daemons not present on M-series
 
