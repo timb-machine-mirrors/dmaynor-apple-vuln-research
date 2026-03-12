@@ -1,0 +1,420 @@
+{
+  "com.apple.CoreAuthentication.daemon": {
+    "user": "root",
+    "mach_services": 9,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier"
+    ],
+    "entitlement_count": 36
+  },
+  "com.apple.DumpPanic.Accessory": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.private.diagnostic-intelligence",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier"
+    ],
+    "entitlement_count": 27
+  },
+  "com.apple.DumpPanic": {
+    "user": "root",
+    "mach_services": 0,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.private.diagnostic-intelligence",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier"
+    ],
+    "entitlement_count": 27
+  },
+  "com.apple.PerfPowerServices": {
+    "user": "root",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.centaurid.xpc"
+    ],
+    "entitlement_count": 112
+  },
+  "com.apple.PerfPowerServicesExtended": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.centaurid.xpc"
+    ],
+    "entitlement_count": 125
+  },
+  "com.apple.PowerUIAgent": {
+    "user": "root",
+    "mach_services": 4,
+    "reasons": [
+      "has new entitlement: com.apple.osintelligence.battery",
+      "has new entitlement: com.apple.osintelligence.charging"
+    ],
+    "entitlement_count": 40
+  },
+  "com.apple.ReportCrash.Root": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.diagnostic-intelligence"
+    ],
+    "entitlement_count": 41
+  },
+  "com.apple.WindowServer": {
+    "user": "root",
+    "mach_services": 10,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.conclave-host",
+      "has new entitlement: com.apple.private.exclaves.indicator_min_on_time"
+    ],
+    "entitlement_count": 52
+  },
+  "com.apple.alwaysonexclavesd": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "name contains \"exclave\"",
+      "has new entitlement: com.apple.private.exclaves.conclave-host"
+    ],
+    "entitlement_count": 1
+  },
+  "com.apple.aned": {
+    "user": "root",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.private.security.storage.MobileAssetGenerativeModels"
+    ],
+    "entitlement_count": 13
+  },
+  "com.apple.aonsensed": {
+    "user": "_aonsensed",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.conclave-host"
+    ],
+    "entitlement_count": 41
+  },
+  "com.apple.appleh16camerad": {
+    "user": "_cmiodalassistants",
+    "mach_services": 1,
+    "reasons": [
+      "name contains \"h16\""
+    ],
+    "entitlement_count": 16
+  },
+  "com.apple.assetsubscriptiond": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.private.security.storage.MobileAssetGenerativeModels",
+      "has new entitlement: com.apple.generativeexperiences.availabilityService"
+    ],
+    "entitlement_count": 19
+  },
+  "com.apple.audio.coreaudiod": {
+    "user": "_coreaudiod",
+    "mach_services": 5,
+    "reasons": [
+      "has new entitlement: com.apple.modelmanager.inferenceMonitor",
+      "has new entitlement: com.apple.private.exclaves.kernel-domain"
+    ],
+    "entitlement_count": 32
+  },
+  "com.apple.audio.isolated.micactivityd": {
+    "user": "root",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.conclave-host"
+    ],
+    "entitlement_count": 7
+  },
+  "com.apple.audiomxd": {
+    "user": "_audiomxd",
+    "mach_services": 12,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.kernel-domain",
+      "has new entitlement: com.apple.private.exclaves.conclave-host"
+    ],
+    "entitlement_count": 13
+  },
+  "com.apple.biomed": {
+    "user": "_biome",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.private.security.storage.IntelligencePlatform"
+    ],
+    "entitlement_count": 31
+  },
+  "com.apple.bluetoothd": {
+    "user": "root",
+    "mach_services": 15,
+    "reasons": [
+      "has new entitlement: com.apple.centaurid.xpc"
+    ],
+    "entitlement_count": 142
+  },
+  "com.apple.cameracaptured": {
+    "user": "_cmiodalassistants",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.conclave-host",
+      "has new entitlement: com.apple.modelmanager.assertion"
+    ],
+    "entitlement_count": 16
+  },
+  "com.apple.centaurid": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.applecentaurimanager.user-access",
+      "name contains \"centauri\""
+    ],
+    "entitlement_count": 10
+  },
+  "com.apple.cmio.uvcassistantextension": {
+    "user": "_cmiodalassistants",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.modelmanager.assertion"
+    ],
+    "entitlement_count": 8
+  },
+  "com.apple.coreduetd": {
+    "user": "root",
+    "mach_services": 8,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier"
+    ],
+    "entitlement_count": 54
+  },
+  "com.apple.corespeechd_system": {
+    "user": "_corespeechd",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.speech-model-training",
+      "has new entitlement: com.apple.private.exclaves.conclave-host",
+      "has new entitlement: com.apple.private.intelligenceplatform.views.read-only",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier",
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases"
+    ],
+    "entitlement_count": 155
+  },
+  "com.apple.dasd": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.osintelligence.charging"
+    ],
+    "entitlement_count": 94
+  },
+  "com.apple.dprivacyd": {
+    "user": "root",
+    "mach_services": 0,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases"
+    ],
+    "entitlement_count": 20
+  },
+  "com.apple.ecosystemanalyticsd": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "name contains \"ecosystemanalytic\""
+    ],
+    "entitlement_count": 0
+  },
+  "com.apple.ecosystemd": {
+    "user": "root",
+    "mach_services": 4,
+    "reasons": [
+      "name contains \"ecosystemd\""
+    ],
+    "entitlement_count": 4
+  },
+  "com.apple.gamepolicyd": {
+    "user": "root",
+    "mach_services": 5,
+    "reasons": [
+      "has new entitlement: com.apple.modelmanager.assertion"
+    ],
+    "entitlement_count": 12
+  },
+  "com.apple.handwritingd": {
+    "user": "root",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.modelcatalog.full-access"
+    ],
+    "entitlement_count": 22
+  },
+  "com.apple.audio.isolated.historicalaudiod": {
+    "user": "root",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.conclave-host"
+    ],
+    "entitlement_count": 15
+  },
+  "com.apple.liquiddetectiond": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "name contains \"liquiddetection\""
+    ],
+    "entitlement_count": 4
+  },
+  "com.apple.logd": {
+    "user": "root",
+    "mach_services": 6,
+    "reasons": [
+      "has new entitlement: com.apple.private.exclaves.kernel-domain"
+    ],
+    "entitlement_count": 11
+  },
+  "com.apple.memory-maintenance": {
+    "user": "root",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.modelmanager.assertion",
+      "has new entitlement: com.apple.modelmanager.query"
+    ],
+    "entitlement_count": 10
+  },
+  "com.apple.mobileassetd": {
+    "user": "root",
+    "mach_services": 6,
+    "reasons": [
+      "has new entitlement: com.apple.private.vfs.exclave-fs-register",
+      "has new entitlement: com.apple.private.security.storage.MobileAssetGenerativeModels",
+      "has new entitlement: com.apple.private.exclaves.conclave-host",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier",
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases"
+    ],
+    "entitlement_count": 57
+  },
+  "com.apple.modelcatalogd": {
+    "user": "root",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.private.security.storage.MobileAssetGenerativeModels",
+      "has new entitlement: com.apple.private.security.storage.AppleIntelligencePlatform",
+      "has new entitlement: com.apple.generativeexperiences.FailureTracking",
+      "name contains \"modelcatalog\"",
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases"
+    ],
+    "entitlement_count": 20
+  },
+  "com.apple.modelmanagerd": {
+    "user": "_modelmanagerd",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.private.security.storage.MobileAssetGenerativeModels",
+      "name contains \"modelmanager\"",
+      "has new entitlement: com.apple.modelcatalog.full-access",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier",
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.modelmanager.inferenceprovidermanager"
+    ],
+    "entitlement_count": 31
+  },
+  "com.apple.osanalytics.osanalyticshelper": {
+    "user": "root",
+    "mach_services": 2,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases"
+    ],
+    "entitlement_count": 52
+  },
+  "com.apple.ospredictiond": {
+    "user": "root",
+    "mach_services": 5,
+    "reasons": [
+      "name contains \"osprediction\"",
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.osintelligence.battery"
+    ],
+    "entitlement_count": 30
+  },
+  "com.apple.perfpowermetricd": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.centaurid.xpc"
+    ],
+    "entitlement_count": 125
+  },
+  "com.apple.powerd": {
+    "user": "root",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.osintelligence.inactivity"
+    ],
+    "entitlement_count": 20
+  },
+  "com.apple.powerexperienced": {
+    "user": "root",
+    "mach_services": 6,
+    "reasons": [
+      "has new entitlement: com.apple.osintelligence.battery",
+      "has new entitlement: com.apple.osintelligence.charging"
+    ],
+    "entitlement_count": 12
+  },
+  "com.apple.powerlogHelperd": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.centaurid.xpc"
+    ],
+    "entitlement_count": 125
+  },
+  "com.apple.security.agent.login": {
+    "user": "_securityagent",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.private.intelligenceplatform.client-identifier"
+    ],
+    "entitlement_count": 27
+  },
+  "com.apple.softwareupdated": {
+    "user": "_softwareupdate",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.osintelligence.lastlock",
+      "has new entitlement: com.apple.osintelligence.inactivity"
+    ],
+    "entitlement_count": 43
+  },
+  "com.apple.spindump": {
+    "user": "root",
+    "mach_services": 3,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases",
+      "has new entitlement: com.apple.modelmanager.query"
+    ],
+    "entitlement_count": 26
+  },
+  "com.apple.sysdiagnose_helper": {
+    "user": "root",
+    "mach_services": 1,
+    "reasons": [
+      "has new entitlement: com.apple.generativeexperiences.sysdiagnose",
+      "has new entitlement: com.apple.modelmanager.inference",
+      "has new entitlement: com.apple.centaurid.xpc"
+    ],
+    "entitlement_count": 48
+  },
+  "com.apple.triald.system": {
+    "user": "root",
+    "mach_services": 6,
+    "reasons": [
+      "has new entitlement: com.apple.private.intelligenceplatform.use-cases"
+    ],
+    "entitlement_count": 21
+  }
+}

@@ -78,7 +78,7 @@
 - [x] Daemon inventory with privilege levels — 422 daemons (350 root/83%), 49 service accounts, 315 expose 661 Mach services, 27 network listeners, 55 high-value targets scored
 - [x] IPC surface mapping per daemon — 650 Mach services from 312 daemons, 27 network listeners, 7 dual-exposure, 39 IOKit-triggered activations
 - [x] Daemon entitlement analysis — 324 daemons with entitlements, 1782 unique keys, 112 TCC bypass, 11 Exclave hosts, 2 unsandboxed, 16 Intelligence platform
-- [ ] New daemons not present on M-series
+- [x] New daemons not present on M-series — 47 daemons with macOS 26/A18 indicators, ~8 entirely new binaries, 25 Intelligence-enhanced, 11 Exclave-enhanced
 
 ## Phase 3: Attack Surface Mapping
 ### 3.1 External Interfaces
