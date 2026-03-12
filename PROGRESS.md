@@ -134,6 +134,25 @@
   - CDHash verification gates all DEXT loading — prevents unauthorized driver replacement
   - IOUserDockChannelSerial provides physical debug/diagnostic serial access
 
+### 2026-03-12 — Phase 2.3: System Services Complete
+- 2,007 total Mach services: 664 system domain (407 active), 1,343 user domain (885 active)
+- 422 LaunchDaemons, 460 LaunchAgents, 87 always-running KeepAlive daemons
+- 380 embedded XPC services (96 in public, 284 in private frameworks)
+- **Key findings:**
+  - Apple Intelligence is the largest new service surface: 29+ Mach services, 12+ dedicated daemons
+    - intelligenceplatformd: entity tagging, knowledge graph, inference support
+    - generativeexperiencesd: text composition, summarization, RAG retrieval
+    - ciphermld: on-device ML inference with 12-hour model rotation
+    - ExternalPartnerCredentialStorage: stores third-party AI provider credentials
+    - intelligenceflow.toolbox: AI tool-calling framework (confused deputy risk)
+  - alwaysonexclavesd: always-on Exclave coordinator with crash recovery, `com.apple.conclave.AlwaysOnExclaves`
+  - trustd and securityd.system have DEBUGSCOPE environment variables set in production
+  - SecurityAgent runs as `_securityagent` user (separate privilege domain)
+  - ANE daemon (aned) has `com.apple.ane.iokit-user-access` entitlement, activates on app registration
+  - Push notifications (APS) is largest single namespace (73 services in user domain)
+  - WiFiDKCoreCapture is a new registry plane for MediaTek diagnostic capture
+  - No third-party LaunchDaemons/Agents installed (clean system)
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

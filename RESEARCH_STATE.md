@@ -49,11 +49,11 @@
 - [x] UserClient enumeration and access requirements — 48 UserClient classes, 240 instances unprotected, only 7 entitlements gate any
 - [x] Driver matching properties analysis — 5 DEXT servers, CDHash verification, IOProviderClass stacking mapped
 
-### 2.3 System Services
-- [~] Mach service enumeration (bootstrap_check_in)
-- [~] XPC service inventory
-- [~] launchd job analysis (system + user domains)
-- [~] Service entitlement requirements
+### 2.3 System Services ✅
+- [x] Mach service enumeration (bootstrap_check_in) — 2,007 total: 664 system (407 active), 1,343 user (885 active)
+- [x] XPC service inventory — 380 embedded XPC services (96 public + 284 private frameworks)
+- [x] launchd job analysis (system + user domains) — 422 daemons, 460 agents, 87 KeepAlive
+- [x] Service entitlement requirements — Apple Intelligence: 29+ services, 12+ daemons; Exclave coordinator; debug env in security daemons
 
 ### 2.4 Entitlements
 - [ ] System binary entitlement extraction

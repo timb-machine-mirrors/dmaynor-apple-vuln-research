@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "phase": "2.3",
+    "topic": "System Services",
+    "date": "2026-03-12",
+    "target": "MacBook Neo (A18 Pro / t8140)",
+    "os": "macOS 26 Tahoe (25D2140)"
+  },
+  "service_counts": {
+    "system_domain": {"total": 664, "active": 407, "on_demand": 257},
+    "user_domain": {"total": 1343, "active": 885, "on_demand": 458},
+    "grand_total": 2007
+  },
+  "launch_plists": {
+    "system_daemons": 422,
+    "system_agents": 460,
+    "keepalive_daemons": 87,
+    "on_demand_daemons": 325
+  },
+  "xpc_services": {
+    "public_frameworks": 96,
+    "private_frameworks": 284,
+    "total": 380
+  },
+  "apple_intelligence": {
+    "total_mach_services": 29,
+    "intelligence_platform_services": 14,
+    "intelligence_flow_services": 8,
+    "generative_experiences_services": 12,
+    "daemons": [
+      "intelligenceplatformd",
+      "intelligenceflowd",
+      "generativeexperiencesd",
+      "intelligencecontextd",
+      "intelligencetasksd",
+      "knowledgeconstructiond",
+      "ciphermld",
+      "siriinferenced",
+      "textcomposerd",
+      "aned",
+      "aneuserd"
+    ],
+    "security_concerns": [
+      "ExternalPartnerCredentialStorage — third-party credential theft",
+      "intelligenceflow.toolbox — tool-calling injection",
+      "generativeexperiences.retriever — RAG data exfiltration",
+      "intelligenceflow.querydecoration — query manipulation",
+      "ciphermld model rotation — supply chain attack on models"
+    ]
+  },
+  "exclave_services": {
+    "alwaysonexclavesd": {
+      "conclave": "com.apple.conclave.AlwaysOnExclaves",
+      "keepalive": true,
+      "crash_recovery": true,
+      "mach_service": "com.apple.alwaysonexclaves"
+    }
+  },
+  "security_services": {
+    "active": [
+      "com.apple.tccd.system",
+      "com.apple.security.syspolicy.exec",
+      "com.apple.security.syspolicy.kext",
+      "com.apple.security.syspolicy",
+      "com.apple.authd",
+      "com.apple.trustd",
+      "com.apple.sandboxd",
+      "com.apple.amfi.nsxpc",
+      "com.apple.applekeystored",
+      "com.apple.biometrickitd",
+      "com.apple.security.cryptexd",
+      "com.apple.endpointsecurity.endpointsecurityd.xpc",
+      "com.apple.endpointsecurity.endpointsecurityd.mig"
+    ],
+    "on_demand": [
+      "com.apple.amfi.xpc",
+      "com.apple.amfi.lockdown",
+      "com.apple.security.agent.login",
+      "com.apple.security.authhost",
+      "com.apple.security.authtrampoline"
+    ]
+  }
+}
