@@ -2,6 +2,21 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.3: Exclave Framework Service Mapping
+- **7 named ExclaveOS kernel services:** AlwaysOnExclavesProxy, ExclaveIndicatorController, FrameMint, LogServer_xnuproxy, PanicInit, Stackshot, SensorCopyRequest
+- **9 conclave-host daemons** joining named conclaves: alwaysonexclavesd, aonsensed, corespeechd, coreaudiod, WindowServer, appleh16camerad, bluetoothd, mobileassetd, init_exclavekit
+- **3 loaded kexts:** ExclavesAudioKext, ExclaveSEPManagerProxy, ExclaveKextClient
+- **ExclaveOS runtime:** 100MB arm64e dyld shared cache with 82+ frameworks (Espresso ML, Vision, SoundAnalysis, ISP, audio DSP, credential management)
+- **Located at** `/System/Volumes/Preboot/Cryptexes/ExclaveOS/`
+- **3 hardware mailbox channels** (AOP, AOP2, DCP) + **11 DART mapper channels** for memory isolation
+- **Security findings:**
+  - WindowServer controls privacy indicator timing (`indicator_min_on_time`) — compromise suppresses camera/mic indicators
+  - mobileassetd has `exclave-fs-register` — asset poisoning vector for ExclaveOS filesystem
+  - alwaysonexclavesd runs unsandboxed as root with auto-restart
+  - coreaudiod has kernel-domain Exclave access — most privileged, complex daemon
+  - ISP has 5 DART mappers — most complex trust boundary crossing
+- Finding: `findings/os/exclave-framework-services.md`
+
 ### 2026-03-12 — Phase 5.2: Prompt Injection Vector Analysis (CRITICAL FINDINGS)
 - **10 injection vectors identified, 3 rated CRITICAL:**
   1. **Screen content injection** — `intelligencecontextd` has `screencapturekit.noprompt` for silent screen capture; on-screen text enters LLM context, any displayed content is an injection surface

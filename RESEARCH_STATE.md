@@ -138,7 +138,7 @@
 - [x] Check for prompt injection vectors in system tool chain — 10 injection vectors identified (3 CRITICAL): screen content injection via silent capture (screencapturekit.noprompt), email/message injection during summarization, tool execution without confirmation (540/930 tools auto-execute at risk level 2). CN_Guardrail safety model is China-regulatory only (not anti-injection). Response validation disabled (responseValidationRules: false). disableToolBoxAllowList + shouldDisableSearchPlusActConfirmation prefs bypass safety. NLG denylist only 20 entries for bugs not safety. No input sanitization or injection detection found. Attack chain: crafted email→summarize→SearchMailIntent(auto)→ForwardMessageIntent(exfil)
 
 ### 5.3 Exclave Framework Deep Dive
-- [~] Map all Exclave services and their host daemons
+- [x] Map all Exclave services and their host daemons — 7 named ExclaveOS kernel services (AlwaysOnExclavesProxy, ExclaveIndicatorController, FrameMint, LogServer_xnuproxy, PanicInit, Stackshot, SensorCopyRequest), 9 conclave-host daemons, 3 loaded kexts (ExclavesAudioKext, ExclaveSEPManagerProxy, ExclaveKextClient), 100MB arm64e ExclaveOS dyld shared cache with 82+ FWs (Espresso, ML, ISP, audio), 3 mailbox channels (AOP/AOP2/DCP), 11 DART mappers. WindowServer controls indicator timing, mobileassetd can register exclave FSes, alwaysonexclavesd unsandboxed root, coreaudiod has kernel-domain access
 - [ ] Analyze ExclaveKit IPC protocol — message types, serialization
 - [ ] Investigate SPTM/TXM trust boundaries — what runs inside vs outside
 - [ ] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does
