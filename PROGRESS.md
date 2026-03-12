@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.2: Apple Intelligence Credential Storage
+- External partner credentials stored in **macOS Data Protection Keychain via SEP** (AppleKeyStoreUserClient) — not on disk
+- Only registered partner: **OpenAI/ChatGPT** (`com.apple.openai.chatgpt`, `signInOptional: true`)
+- Only 3 binaries have keychain access group: generativeexperiencesd, assistantd, GenerativeAssistantExtension.appex
+- XPC entitlement checking with audit trail on every call
+- AMS (Apple Media Services) handles OAuth flow via `chatgpt-config` bag key
+- No token refresh/revoke mechanism found in framework symbols
+- Typo in prod code: `ExternalParterCredentialStorageError` (missing 'n' in Partner)
+- Finding: `findings/os/apple-intelligence-credential-storage.md`
+
 ### 2026-03-12 — Phase 5.2: Apple Intelligence IPC Deep Dive
 - Mapped 29+ Intelligence daemons, 100+ Mach services, 230+ private frameworks
 - **intelligenceflowd** is the highest-value target: reads ALL TCC grants (kTCCServiceAll), overrides Camera/Mic/Photos/Contacts/Calendar/etc., clipboard access, ANE, shortcuts execution, 37 Biome streams
