@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.2: Apple Intelligence Data Flow Tracing
+- **Complete 7-stage pipeline mapped:** User → Siri.app → assistantd → intelligenceflowd → intelligencecontextd → modelmanagerd → HostInferenceProviderService.appex
+- **4 trust boundary crossings** identified, all via Mach IPC (XPC), no encryption between stages
+- **intelligencecontextd** collects 30+ context types including silent screen capture (`screencapturekit.noprompt`), 15 Biome streams, 5 Knosis knowledge graph indexes
+- **Safety enforcement is architecturally separate** — GenerativeExperiencesSafetyInferenceProvider.appex hosted by modelmanagerd; bypassable if modelmanagerd compromised
+- **Planner overrides from MobileAsset** (`UAF.Sage.IFPlannerOverrides`) — asset poisoning could modify planner behavior
+- **modelmanagerd crosses privilege boundary** — system daemon with ANE/GPU IOKit access serving per-user agent requests
+- **Serialization:** Swift Codable over XPC dictionaries externally, protobuf internally for planner transcripts
+- Finding: `findings/os/apple-intelligence-data-flow.md`
+
 ### 2026-03-12 — Phase 5.2: Apple Intelligence Credential Storage
 - External partner credentials stored in **macOS Data Protection Keychain via SEP** (AppleKeyStoreUserClient) — not on disk
 - Only registered partner: **OpenAI/ChatGPT** (`com.apple.openai.chatgpt`, `signInOptional: true`)
