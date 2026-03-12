@@ -109,9 +109,9 @@
 - [ ] Prioritize targets for deep dive
 
 ### 3.4 Apple Neural Engine (ANE) Deep Dive
-- [ ] Enumerate ANE device nodes and MMIO regions from IORegistry
-- [ ] Identify ANE-related private frameworks (ANECompiler, Espresso, AppleNeuralEngine)
-- [ ] Map ANE entitlement requirements — what can access it without platform entitlements?
+- [~] Enumerate ANE device nodes and MMIO regions from IORegistry
+- [~] Identify ANE-related private frameworks (ANECompiler, Espresso, AppleNeuralEngine)
+- [~] Map ANE entitlement requirements — what can access it without platform entitlements?
 - [ ] Investigate _ANEClient / _ANECompiler private API surface (ref: github.com/maderix/ANE)
 - [ ] Compare A18 Pro ANE configuration against M-series ANE (ref: github.com/eiln/ane)
 - [ ] Check if maderix/ANE training code works on A18 Pro — same MIL format?
