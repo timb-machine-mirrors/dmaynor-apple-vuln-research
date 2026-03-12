@@ -131,7 +131,7 @@
 - [x] Compare MTK driver attack surface vs BCM (historical CVEs as reference) — MTK 2.4x higher attack surface score (45/50 vs 19/50): allow-any-userclient-access (BCM lacks it), test-driver entitlement, no hardened-process, JTAG/ATE/MFG debug code, arbitrary firmware upload, raw HCI channel access, custom TLSF allocator, shared WiFi+BT DART, zero prior security research
 
 ### 5.2 Apple Intelligence IPC Deep Dive
-- [~] Map all Intelligence Mach services and their access requirements
+- [x] Map all Intelligence Mach services and their access requirements — 29+ daemons, 100+ Mach services, 230+ private FWs; intelligenceflowd is highest-value (TCC kTCCServiceAll read, camera/mic/contacts/email/health/shortcuts/37 Biome streams); callintelligenced has system-wide audio tap + temporary-sandbox; textcomposerd allows HTTP; 3 daemons use temporary-sandbox; generativeexperiencesd stores external partner credentials
 - [ ] Analyze tool-calling framework — how third-party tools are invoked, trust boundaries
 - [ ] Investigate credential storage for third-party AI services
 - [ ] Trace data flow from user input through Intelligence pipeline to model
