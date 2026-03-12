@@ -89,7 +89,7 @@
 - [x] Sensor inventory (accelerometer, gyro, ambient light, etc.) — 14+ subsystems: ALS (CT817), Touch ID (Mesa/Platinum), accel/gyro/compass via AOP, liquid detection on USB-C (new), SMC temp, ISP camera, mic array with LPMicInjection, proximity, lid, MTP trackpad, activity sensors; aonsensed unsandboxed+Exclave+CoreML, spu_SCMHIDDebug in prod
 
 ### 3.2 Internal Boundaries
-- [~] SEP communication interface
+- [x] SEP communication interface — ASCWrap v6 mailbox, 12 endpoints (cntl/hibe/stac/xars/xarm/pnon/hdcp/sbio/skdl/sse/scrd/sks), DART ID 3 with 4MB pages, 34MB TZ0, ExclaveSEPManagerProxy NEW, 106+ KeyStore UserClients, 13 kexts (313KB), SIKA enabled
 - [ ] DMA protections and IOMMU configuration
 - [ ] MMIO regions mapping
 - [ ] Inter-processor communication channels

@@ -376,6 +376,27 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - Liquid detection is new Mac attack surface (iPhone heritage)
   - iPhone sensor stubs (heart rate, optical, workout) have code in AOP without hardware
 
+### 2026-03-12 — Phase 3.2: SEP Communication Interface
+- **12 named SEP endpoints** mapped with drivers, UserClients, and active consumers
+- **SEP hardware:** `iop-sep,ascwrap-v6`, AArch64, 2 MMIO regions (8MB + 1.5KB), 4 interrupts
+- **Trust Zone (TZ0):** 34MB reserved memory exclusively for SEP
+- **SEP DART:** ID 3, `dart,t8110`, 4MB page size (coarse), 2 stream IDs
+- **Endpoint map:**
+  - `cntl` — control, `hibe` — hibernation, `stac` — accessory auth (coreauthd)
+  - `xars/xarm` — XART anti-replay counters, `pnon` — unknown, `hdcp` — 6 display interfaces
+  - `sbio` — Touch ID (biometrickitd), `skdl` — Key Derivation (corekdld)
+  - `sse` — Secure Storage Element (nfcd/passd/seserviced), `scrd/sks` — unknown
+- **13 SEP kexts** totaling ~313KB of kernel-mode SEP mediation code
+- **Key security findings:**
+  - 106+ processes hold AppleKeyStoreUserClient — broadest kernel interface into SEP
+  - ExclaveSEPManagerProxy is NEW — dual trust boundary (Exclave+SEP), IOProbeScore 10000
+  - modelmanagerd has 62 SEP entitlement references (AI model key management)
+  - DART 4MB pages = coarse DMA protection granularity
+  - `pnon` and `scrd` endpoints have no matched driver (undocumented)
+  - aonsensed: unsandboxed + 9 SEP references (sensor daemon with key access)
+  - SIKA (SEP Integrity Key Architecture) enabled
+  - NVMeSEPNotifier — NVMe encryption key lifecycle notifications to SEP
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

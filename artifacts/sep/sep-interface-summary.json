@@ -1,0 +1,67 @@
+{
+  "date": "2026-03-12",
+  "phase": "3.2",
+  "sep_device": {
+    "compatible": "iop-sep,ascwrap-v6",
+    "architecture": "aarch64",
+    "mmio_regions": [
+      {"address": "0x7260000000", "size": 8390656, "purpose": "primary"},
+      {"address": "0x7205000000", "size": 1536, "purpose": "control registers"}
+    ],
+    "interrupts": 4,
+    "sika_support": true,
+    "firmware_loaded": true,
+    "boot_slot": 3
+  },
+  "trust_zone": {
+    "tz0_size": 33947648,
+    "tz0_size_hex": "0x02098000",
+    "configured": true
+  },
+  "dart": {
+    "id": 3,
+    "compatible": "dart,t8110",
+    "page_size": 4194304,
+    "stream_ids": 2,
+    "vm_ranges": [
+      {"base": "0x0", "size": "0xFFFF000000"},
+      {"base": "0x10000", "size": "0x5000000000"}
+    ]
+  },
+  "endpoints": [
+    {"name": "cntl", "driver": "AppleSEPDeviceService", "user_client": null, "purpose": "Control channel"},
+    {"name": "hibe", "driver": "HibernationService", "user_client": null, "purpose": "Secure hibernation"},
+    {"name": "stac", "driver": "AppleTrustedAccessoryManager", "user_client": "AppleTrustedAccessoryManagerUserClient", "purpose": "MFi accessory auth", "active_consumer": "coreauthd"},
+    {"name": "xars", "driver": "AppleSEPXARTService", "user_client": null, "purpose": "XART anti-replay service"},
+    {"name": "xarm", "driver": "AppleSEPXARTService", "user_client": null, "purpose": "XART anti-replay manager"},
+    {"name": "pnon", "driver": "AppleSEPDeviceService", "user_client": null, "purpose": "Unknown (possibly provisioning/nonce)"},
+    {"name": "hdcp", "driver": "AppleSEPHDCPManager", "user_client": null, "purpose": "HDCP key management", "children": 6},
+    {"name": "sbio", "driver": "AppleMesaSEPDriver", "user_client": "AppleBiometricServicesUserClient", "purpose": "Touch ID biometrics", "active_consumer": "biometrickitd"},
+    {"name": "skdl", "driver": "CoreKDLDriver", "user_client": "CoreKDLUserClient", "purpose": "Key Derivation Layer", "active_consumer": "corekdld"},
+    {"name": "sse", "driver": "AppleSSE", "user_client": "AppleSSEUserClient", "purpose": "Secure Storage Element (NFC/Apple Pay)", "active_consumers": ["nfcd", "passd", "seserviced"]},
+    {"name": "scrd", "driver": "AppleSEPDeviceService", "user_client": null, "purpose": "Unknown (possibly secure credential)"},
+    {"name": "sks", "driver": "AppleSEPDeviceService", "user_client": null, "purpose": "SEP KeyStore"}
+  ],
+  "additional_interfaces": [
+    {"name": "NVMeSEPNotifier", "purpose": "NVMe encryption key lifecycle"},
+    {"name": "ExclaveSEPManagerProxy", "purpose": "Exclave framework bridge", "is_new": true},
+    {"name": "AppleSEPGenericTransfer", "purpose": "Bulk data transfer"},
+    {"name": "AppleSEPSharedMemoryChannel", "purpose": "High-bandwidth shared memory"}
+  ],
+  "kext_count": 13,
+  "total_kext_code_kb": 313,
+  "keystore_user_client_count": "106+",
+  "security_findings": {
+    "high": [
+      "106+ processes hold AppleKeyStoreUserClient",
+      "ExclaveSEPManagerProxy is new dual-boundary code path",
+      "modelmanagerd has 62 SEP entitlement references",
+      "DART page size 4MB (coarse granularity)"
+    ],
+    "medium": [
+      "pnon and scrd endpoints have no matched driver",
+      "6 HDCP interfaces on single endpoint",
+      "aonsensed unsandboxed with 9 SEP references"
+    ]
+  }
+}
