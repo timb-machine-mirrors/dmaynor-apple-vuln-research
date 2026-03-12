@@ -418,6 +418,23 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **DART tunables locked at boot** — CTRR prevents post-boot modification (positive finding)
   - All findings directly applicable to iPhone 16 Pro (same t8140/dart,t8110)
 
+### 2026-03-12 — Phase 3.2: Inter-Processor Communication Channels
+- **12 ASCWrap v6 firmware coprocessors** mapped: AOP (×2), PMP, SEP, SIO, ANS, SMC, MTP, DCP, DCPext, GFX (×2)
+- **51 RTBuddy IPC endpoints**: DCP (16), DCPEXT (16), AOP (5), TraceKit (4), ANS (2), SMC (2), GFX (4), PMP (1), SIO (1)
+- **3 Exclave secure mailboxes**: AOP, AOP2, DCP — each with SecureRTBuddyProxy driver
+- **30 Exclave service interfaces** (15 service + EDK pairs): ANE, Audio (×4), Display (×3), ISP, SEP, SPMI, DriverKit, HelloDrivers
+- **58 AFK framework endpoints**: 30 DCP/DCPEXT display operations + 2 firmware services
+- **2 DockChannel high-bandwidth pipes**: UART debug + MTP trackpad transport (6 register regions)
+- **Key findings:**
+  - ISP has 5 Exclave DART mappers — most complex Exclave DMA, highest error probability
+  - ExclaveSEPManager creates dual trust boundary (SEP + Exclave) — single vulnerability bridges both
+  - 4 TraceKit debug endpoints active in production (DCP, DCPEXT, ANS, SMC)
+  - All 12 coprocessors share ASCWrap v6 stack — single mailbox handling bug affects all
+  - Audio Exclave has 4 separate services including always-on LPMic (Siri hotword)
+  - 10 Exclave DART mappers total — AOP(2), SEP(1), DCP(2), ISP(5)
+  - ~155 KB of kernel IPC code (compact but critical)
+  - All IPC identical to iPhone 16 Pro (minus DCPext and plus cellular baseband)
+
 ### 2026-03-12 — Phase 3.2: MMIO Regions Mapping
 - **426 MMIO-mapped regions** totaling ~2.3 GB across the A18 Pro SoC
 - Physical address space spans 0x210050000 to 0x101F1A5C000
