@@ -542,7 +542,79 @@ The following loaded kexts share code lineage with iPhone/iPad. Vulnerabilities 
 5. **SEP stack**: AppleSEPManager is the same codebase. SEP communication channel attacks from iOS apply.
 6. **~42 iOS-shared kexts** out of 242 loaded (**17%** of loaded kexts share code with iOS).
 
+## Kext Entitlements and Sandbox Analysis
+
+### Kernel Kexts: No Separate Entitlements
+Kernel kexts in the Boot Kernel Collection (BKC) are **not individually signed with entitlements**. They are validated as part of the BKC via Image4 manifest — `codesign` reports "code object is not signed at all" because the trust comes from the boot chain, not individual code signatures. This means:
+- All loaded kexts have **full kernel privilege** by virtue of being in the BKC
+- Access control is at the **UserClient level** — determining which userspace processes can open IOKit connections
+- The kext matching/loading policy is enforced by `kmutil` and the boot policy
+
+### DriverKit Extensions: Userspace Entitlements
+DriverKit extensions run in userspace with restricted entitlements. Key findings:
+
+**MediaTek Sunrise WLAN (AppleSunriseWLAN.dext):**
+- `com.apple.developer.driverkit` — base DriverKit
+- `com.apple.developer.driverkit.allow-any-userclient-access` — **any UserClient can access**
+- `com.apple.developer.driverkit.family.networking` — networking family
+- `com.apple.developer.driverkit.transport.pci` + `.bridge` — PCI transport with bridge access
+- `com.apple.private.wifi.driverkit` — private WiFi entitlement
+- `com.apple.private.enable-coredump-on-panic` — crash dumps to `/cores/`
+- `com.apple.security.exception.files.absolute-path.read-write: /cores/` — filesystem write exception
+
+**MediaTek Sunrise Bluetooth (AppleSunriseBluetooth.dext):**
+- Same base entitlements as WLAN
+- `com.apple.private.bluetooth.driverkit` — private BT entitlement
+- **`com.apple.private.driverkit.test-driver`** — **test driver entitlement present in production!**
+
+**Centauri (Alpha/Beta/Control):**
+- `com.apple.driver.centauri.publish` — publish capability
+- `com.apple.private.corecaptureclient.driverkit` — core capture
+- `com.apple.private.coprocessor-logging` (Control only)
+- `com.apple.private.driverkit.allows-publish` (Control only)
+
+**BCM WLAN (inactive but present):**
+- `com.apple.developer.hardened-process` — hardened process (Sunrise lacks this!)
+
+### Security-Notable Entitlement Findings
+
+1. **Sunrise BT has `test-driver` entitlement in production** — `com.apple.private.driverkit.test-driver` is a development/testing entitlement. Its presence in a production driver is unusual and may indicate incomplete cleanup or intentionally reduced restrictions.
+
+2. **Sunrise WLAN allows any UserClient access** — `driverkit.allow-any-userclient-access` means any process can potentially open a UserClient to this driver, not just those with specific DriverKit entitlements.
+
+3. **Sunrise lacks `hardened-process`** — The BCM WLAN driver has `com.apple.developer.hardened-process` but Sunrise does not. This means Sunrise may have weaker memory protections.
+
+4. **Both Sunrise drivers can write to `/cores/`** — filesystem write exception for crash dumps. This is normal but provides a known writable path.
+
+### Sandbox Profiles for ANE/Camera
+
+**aned (ANE daemon):**
+- Deny-default profile
+- Opens: `H11ANEInUserClient`, `H1xANELoadBalancerClient`, `IOSurfaceRootUserClient`
+- Cache at: `/Library/Caches/com.apple.aned`
+- Mach-lookup: `com.apple.powerlog.plxpclogger.xpc`, PerfPowerTelemetry
+- No dynamic code generation, no file-map-executable
+
+**appleh16camerad (H16 camera daemon):**
+- Deny-default profile
+- Opens: `AGXDeviceUserClient`, `AppleH16CamInUserClient`, `IOSurfaceRootUserClient`, `H11ANEInDirectPathClient`, `H1xANELoadBalancerClient`, `AppleAVE2UserClient`, `AppleKeyStoreUserClient`, `IOSurfaceAcceleratorClient`
+- **Camera can access GPU, ANE, video encoder, AND keystore** — wide IOKit surface
+- Mach-lookup: TCC, neural engine, power management, window server
+- Can map AGXMetal bundles as executable
+- Writes to `/private/var/folders/zz` and preference domains
+- Internal-only: can read firmware from `/usr/local/share/firmware/isp`
+
+### Key Sandbox Observations
+1. **Camera daemon has extremely wide IOKit access** — GPU + ANE + video encoder + keystore in one sandbox profile. This is a high-value compromise target.
+2. **ANE daemon sandbox is relatively tight** — only ANE and IOSurface UserClients.
+3. **No dedicated WiFi/Sunrise sandbox profile found** — DriverKit manages its own sandboxing.
+
 ## Artifacts
 - `artifacts/kext-inventory/loaded-kexts-raw.txt` — full kmutil showloaded output
 - `artifacts/kext-inventory/ondisk-kexts.txt` — all 748 on-disk kexts
 - `artifacts/kext-inventory/driverkit-extensions.txt` — DriverKit extension listing
+- `artifacts/kext-inventory/driverkit-entitlements.txt` — all DriverKit extension entitlements
+- `artifacts/kext-inventory/com.apple.aned.sb` — ANE daemon sandbox profile
+- `artifacts/kext-inventory/com.apple.aneuserd.sb` — ANE user daemon sandbox profile
+- `artifacts/kext-inventory/com.apple.ANECompilerService.sb` — ANE compiler sandbox
+- `artifacts/kext-inventory/com.apple.appleh16camerad.sb` — H16 camera daemon sandbox (A18-specific)

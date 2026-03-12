@@ -37,11 +37,11 @@
 - [x] Recovery environment characterization — 5.37GB Apple_APFS_Recovery partition, Apple Fabric protocol, JCOP 21.05 SE
 
 ## Phase 2: OS Enumeration
-### 2.1 Kernel Extensions
+### 2.1 Kernel Extensions ✅
 - [x] Full kext inventory with version numbers — 249 loaded (242 with addresses), 748 on disk, 16 DriverKit, 14 T8140-specific, 8 Exclave kexts
 - [x] Identify kexts unique to A18/MacBook Neo — 14 T8140-specific loaded, Everest P-core, T8142/T8310/T8150 future refs on disk, MediaTek Sunrise exclusive
 - [x] Identify kexts shared with iPhone/iPad — ~42 iOS-shared kexts (17%), IOMobileGraphicsFamily, AMFI, SEP stack, S5L-era bus drivers
-- [ ] Document kext entitlements and sandbox profiles
+- [x] Document kext entitlements and sandbox profiles — kernel kexts unsigned (BKC trust), Sunrise BT has test-driver entitlement, H16 camera has wide IOKit access
 
 ### 2.2 IOKit Drivers
 - [ ] Full IORegistry dump (all planes)

@@ -100,6 +100,24 @@
 - In-progress marker `[~]` prevents duplicate work across iterations
 - Added Phase 3.4: ANE Deep Dive (9 tasks) based on maderix/ANE and eiln/ane prior work
 
+### 2026-03-12 — Phase 2.1: Kernel Extensions Complete
+- Full kext inventory: 249 loaded (242 with kernel addresses, 7 KPIs), 748 on disk, 16 DriverKit extensions
+- 14 T8140-specific kexts loaded: SoC platform, GPU (G17P), ANE (H16), Camera (H16), Display (H17P), Everest error handler
+- 8 Exclave framework kexts in production use (audio, display, SEP proxy, brightness)
+- ~42 iOS-shared kexts (17% of loaded) including IOMobileGraphicsFamily, AMFI, CoreTrust, SEP stack
+- Legacy S5L-era bus drivers from iPhone 3GS through 6s still loaded on A18
+- **Key findings:**
+  - Sunrise BT dext has `com.apple.private.driverkit.test-driver` entitlement in production
+  - Sunrise WLAN allows any UserClient access, lacks hardened-process (BCM WLAN has it)
+  - H16 camera daemon sandbox allows access to GPU, ANE, video encoder, AND keystore — wide IOKit surface
+  - ANE daemon sandbox is tighter — only ANE and IOSurface UserClients
+  - T8142 (A18 non-Pro variant) has CLPCServer kext — potential server/desktop product
+  - T8310 ANEHAL and T8150 PMGR on disk — future chip kexts
+  - lifs filesystem v1 — new, early maturity
+  - XrtHostedXnu — visionOS hosting compiled into kernel
+  - Video codecs (AVE2+AVD) are largest kexts at 1.6MB combined — major attack surface
+  - AppleARMPlatform has 105 downstream dependencies — highest-impact target
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
