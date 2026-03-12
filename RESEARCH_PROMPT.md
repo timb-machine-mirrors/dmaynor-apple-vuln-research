@@ -26,6 +26,8 @@ This is an authorized R&D machine dedicated to this research.
 - If you hit something risky, skip it and note it in PROGRESS.md for human review
 - If a research path is exhausted or blocked, move to the next task
 - Push to remote is handled by the loop script — don't push yourself
+- **DO NOT recommend or draft Apple disclosures.** We are still investigating. Log all crashes, panics, and crash dumps thoroughly. The human will decide when/if to disclose.
+- **When a crash or panic occurs:** Save ALL crash logs, panic logs, and diagnostic reports from /Library/Logs/DiagnosticReports/ to `artifacts/`. Document exact reproduction steps (selector, input, sequence). Try to isolate the minimal trigger. Explore related vectors before moving on.
 
 ## Handling Errors
 - If a command fails, document the error and try an alternative approach
@@ -47,6 +49,16 @@ Each finding should include:
 - Security implications (if any)
 - What was blocked by SIP (if applicable)
 - Comparison notes (if applicable — e.g., "this differs from M-series because...")
+
+## Crash/Panic Handling
+When you trigger a crash or kernel panic:
+1. Check `/Library/Logs/DiagnosticReports/` for .panic, .ips, .diag files
+2. Copy ALL relevant reports to `artifacts/<component>-crash/`
+3. Document: which selector, what input, what sequence of calls led to the crash
+4. Try to isolate the **minimal reproduction** — single selector + minimal input
+5. Check if the crash is an assertion (abort/SIGABRT) or memory corruption (SIGSEGV/SIGBUS)
+6. Explore adjacent selectors and inputs for additional crash paths
+7. Do NOT recommend disclosure — just document thoroughly
 
 ## Scope Per Iteration
 - Aim to complete 1-3 related subtasks per iteration
