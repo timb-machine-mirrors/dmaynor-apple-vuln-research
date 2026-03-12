@@ -38,7 +38,7 @@
 
 ## Phase 2: OS Enumeration
 ### 2.1 Kernel Extensions
-- [ ] Full kext inventory with version numbers
+- [~] Full kext inventory with version numbers
 - [ ] Identify kexts unique to A18/MacBook Neo
 - [ ] Identify kexts shared with iPhone/iPad
 - [ ] Document kext entitlements and sandbox profiles
