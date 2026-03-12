@@ -96,7 +96,7 @@
 - [x] Shared memory regions — 45 IOKit shared memory classes (31 active on A18), 104 DART carveouts (14GB), 128MB GPU shared region (carveout enforcement DISABLED), 52 IOSurface clients (no entitlements), IOBluetoothDataQueue reverse-mapping P0, MTP/DCP shared firmware base, 13 DARTs without DAPF
 
 ### 3.3 Kernel Attack Surface
-- [ ] System call table analysis
+- [~] System call table analysis
 - [ ] Mach trap analysis
 - [ ] IOKit UserClient attack surface
 - [ ] Network stack entry points
