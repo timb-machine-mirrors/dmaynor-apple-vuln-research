@@ -2,6 +2,36 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.5: _exclaves_ctl_trap Deep Probe
+- **Built `exclave_probe` tool** (`tools/custom/exclave-probe/`) — probes all 18+ Mach trap 88 opcodes from unprivileged userspace
+  - Inline assembly for raw Mach trap (SVC #0x80 with x16=-0x58)
+  - `dlsym` resolution of all 24 wrapper functions from libsystem_kernel
+  - Extended probes: 20 Exclave service name lookups, 11 scope values, 14 undocumented opcodes (0x13-0x20)
+- **All opcodes return ECONNABORTED (53)** — uniform early rejection before opcode dispatch
+  - The kernel checks if the calling task has an exclave domain association
+  - This check happens BEFORE opcode parsing — no opcode-specific kernel code is reached
+  - scope=0 → ECONNABORTED (no default domain), scope≠0 → ENOTDIR (20, invalid domain type)
+- **Conclave registration flow mapped:**
+  - launchd reads `_Conclave` key from daemon plist → registers task with kernel
+  - Kernel checks `com.apple.private.exclaves.conclave-host` entitlement
+  - `kern.task_conclave` sysctl confirms conclave association
+  - CL4/CL4Wide Tightbeam transport carries exclave IPC
+  - `init_exclavekit` binary (com.apple.private.exclaves.boot entitlement) bootstraps at boot
+  - `kern.exclaves_boot_stage=100` (fully booted), `kern.exclaves_relaxed_requirements=0` (read-only, strict)
+- **9 conclave-host daemons identified:**
+  - **alwaysonexclavesd** — root, NO sandbox (CRITICAL target)
+  - **aonsensed** — root, NO sandbox (HIGH target)
+  - audiomxd, WindowServer, cameracaptured, historicalaudiod, micactivityd, corespeechd, mobileassetd
+- **Tightbeam selector hash collision analysis:**
+  - 33 unique 64-bit enum discriminator tags — uniform bit distribution, full 64-bit range
+  - Hash function embedded in Protogen compiler (not runtime-exposed)
+  - Brute-force preimage: ~2^64 attempts (infeasible without hash function recovery)
+- **6 attack vectors documented:** daemon compromise (HIGH), launchd registration (impractical), hash collision (infeasible), relaxed_requirements sysctl (dead end), named buffers (stubbed), AOE blocking (gated)
+- **Security assessment:** Trap is properly gated — task context check prevents unprivileged access. Primary attack path: compromise unsandboxed conclave-host daemons (alwaysonexclavesd, aonsensed)
+- Finding: `findings/os/exclaves-ctl-trap-attack-surface.md`
+- Artifacts: `artifacts/exclave-probe/exclave-probe-results.json`
+- Tool: `tools/custom/exclave-probe/exclave_probe.c`
+
 ### 2026-03-12 — Phase 5.4: UserClient PoC + Method Enumeration
 - **Built `uc_scanner` tool** (`tools/custom/uc-scanner/`) — C program that opens each service, probes 512 selectors with 6 calling conventions
 - **17/21 services opened** (4 failed: RTBuddyService needs per-nub matching, DCPAVDevice/DCPDPDevice/DockChannel need connected hardware)
