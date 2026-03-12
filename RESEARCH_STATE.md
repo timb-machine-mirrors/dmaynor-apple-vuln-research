@@ -30,11 +30,11 @@
 - [x] NVMe controller firmware — Sandisk S5E TLC, FW 2914.80., AES-XTS, MSP 4.12.2.0
 - [x] Compare firmware versions against iPhone 16 Pro known versions — same SoC but MT7932 WiFi/BT is Mac-only (iPhone uses Broadcom)
 
-### 1.4 Boot Chain
-- [~] Secure boot policy enumeration
-- [~] Local policy status
-- [~] Boot mode identification
-- [~] Recovery environment characterization
+### 1.4 Boot Chain ✅
+- [x] Secure boot policy enumeration — Full Security, SIP enabled, CTRR enabled, boot-arg filtering, SSV enabled
+- [x] Local policy status — production signed, no MDM, no aux kext collection, no security overrides
+- [x] Boot mode identification — normal local boot, single-stage iBoot 13822.81.10, SHA-384 chain
+- [x] Recovery environment characterization — 5.37GB Apple_APFS_Recovery partition, Apple Fabric protocol, JCOP 21.05 SE
 
 ## Phase 2: OS Enumeration
 ### 2.1 Kernel Extensions

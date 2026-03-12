@@ -71,6 +71,19 @@
 - **Boot chain order**: RSM3 → AVE → ISP → GFX → PMP → kernel. ISP/GFX firmware loaded before kernel.
 - **iBoot 13822.81.10**: Single-stage boot. Boot breadcrumbs in NVRAM reveal full firmware load sequence.
 
+### 2026-03-12 — Phase 1.4: Boot Chain Analysis Complete
+- Secure Boot: Full Security with all protections enabled (SIP, CTRR, SSV, boot-arg filtering)
+- Single-stage iBoot 13822.81.10 with SHA-384 trust chain
+- Signed System Volume (SSV) sealed snapshot at /
+- Apple Pay Secure Element: JCOP 21.05, NXP hardware (N5E platform), FW 0x82350500
+- Recovery partition: 5.37GB Apple_APFS_Recovery, Apple Fabric protocol
+- No third-party kexts loaded (panicmedic-auxkc-present = false)
+- `bputil` requires root — boot policy details blocked without sudo
+- **Key notes:**
+  - `security-downgradable` = 1 allows transition to Permissive Security (by design for macOS)
+  - Boot-arg whitelist includes `kperf`/`trace` — profiling available
+  - JCOP SE is independent security domain from SEP
+
 ### 2026-03-12 — Infrastructure Hardening (human + agent session)
 - Built autonomous research loop (`scripts/research-loop.sh`):
   - Restart-with-state pattern: reads RESEARCH_STATE.md each iteration, fresh context
