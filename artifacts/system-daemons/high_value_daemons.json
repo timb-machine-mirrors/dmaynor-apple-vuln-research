@@ -1,0 +1,1230 @@
+[
+  {
+    "label": "com.apple.AirPlayXPCHelper",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/AirPlayXPCHelper"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.AirPlayXPCHelper",
+      "com.apple.coremedia.endpointmanager.xpc",
+      "com.apple.coremedia.endpoint.xpc",
+      "com.apple.coremedia.endpointstream.xpc",
+      "com.apple.coremedia.endpointstreamaudioengine.xpc",
+      "com.apple.coremedia.samplebufferconsumer.xpc",
+      "com.apple.coremedia.bufferedairplayglobalroutingregistry.xpc",
+      "com.apple.coremedia.endpointplaybacksession.xpc",
+      "com.apple.coremedia.endpointpicker.xpc",
+      "com.apple.coremedia.endpointuiagent.xpc",
+      "com.apple.coremedia.routediscoverer.xpc",
+      "com.apple.coremedia.routingcontext.xpc",
+      "com.apple.coremedia.volumecontroller.xpc",
+      "com.apple.coremedia.endpointremotecontrolsession.xpc"
+    ],
+    "mach_service_count": 14,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 20
+  },
+  {
+    "label": "com.apple.bluetoothd",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/bluetoothd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.server.bluetooth.le.att.xpc",
+      "com.apple.server.bluetooth",
+      "com.apple.server.bluetooth.le.pipe.xpc",
+      "com.apple.bluetooth.BTPacketLogger.ios",
+      "com.apple.server.bluetooth.bbprovider.xpc",
+      "com.apple.usernotifications.delegate.com.apple.ExposureNotification.UserNotification",
+      "com.apple.server.bluetooth.classic.xpc",
+      "com.apple.bluetooth.BTPacketLogger",
+      "com.apple.ExposureNotification",
+      "com.apple.wirelessproxd",
+      "com.apple.BTAudioHALPlugin.xpc",
+      "com.apple.ULLAConcierge.xpc.diagnostics",
+      "com.apple.server.bluetooth.general.xpc",
+      "com.apple.bluetooth.cloudkit.xpc",
+      "com.apple.bluetooth.xpc"
+    ],
+    "mach_service_count": 15,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 20
+  },
+  {
+    "label": "com.apple.configd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/configd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.SystemConfiguration.DNSConfiguration",
+      "com.apple.SystemConfiguration.IPMonitorControl",
+      "com.apple.SystemConfiguration.NetworkCategoryManager",
+      "com.apple.SystemConfiguration.NetworkInformation",
+      "com.apple.SystemConfiguration.PPPController",
+      "com.apple.SystemConfiguration.PPPController-priv",
+      "com.apple.SystemConfiguration.configd",
+      "com.apple.SystemConfiguration.configd.watchdog",
+      "com.apple.network.EAPOLController",
+      "com.apple.network.IPConfiguration",
+      "com.apple.networking.captivenetworksupport"
+    ],
+    "mach_service_count": 11,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 17
+  },
+  {
+    "label": "com.apple.lsd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/lsd",
+      "runAsRoot"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.lsd.open",
+      "com.apple.lsd.dissemination",
+      "com.apple.lsd.diagnostics",
+      "com.apple.lsd.plugin",
+      "com.apple.lsd.extensions",
+      "com.apple.lsd.openurl",
+      "com.apple.lsd.modifydb",
+      "com.apple.lsd.mapdb",
+      "com.apple.lsd.personaobserver",
+      "com.apple.lsd.encryption",
+      "com.apple.lsd.trustedsignatures",
+      "com.apple.security.translocation",
+      "com.apple.lsd.advertisingidentifiers"
+    ],
+    "mach_service_count": 13,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 17
+  },
+  {
+    "label": "com.apple.airportd",
+    "program": "/usr/libexec/airportd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.airportd",
+      "com.apple.wifi.sharekit",
+      "com.apple.wifi.useragent",
+      "com.apple.private.corewifi-xpc",
+      "com.apple.private.corewifi.internal-xpc",
+      "com.apple.private.corewifi.readonly-xpc",
+      "com.apple.wifi-xpc",
+      "com.apple.private.corewifi.unrestricted-xpc",
+      "com.apple.corewlan-xpc",
+      "com.apple.private.corewifi.user-agent-xpc"
+    ],
+    "mach_service_count": 10,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 15
+  },
+  {
+    "label": "com.apple.audiomxd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/audiomxd"
+    ],
+    "user": "_audiomxd",
+    "group": "_audiomxd",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.audio.AudioSession",
+      "com.apple.coremedia.endpointuiagent.xpc",
+      "com.apple.coremedia.routediscoverer.xpc",
+      "com.apple.coremedia.routingcontext.xpc",
+      "com.apple.coremedia.systemcontroller.xpc",
+      "com.apple.coremedia.volumecontroller.xpc",
+      "com.apple.mediaexperience.endpoint.xpc",
+      "com.apple.mediaexperience.xctest.xpc",
+      "com.apple.audio.SystemSoundServer-OSX",
+      "com.apple.airplay.agent.services",
+      "com.apple.audio.voicetrigger.xpc",
+      "com.apple.audio.orchestrator.registrar.service"
+    ],
+    "mach_service_count": 12,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 15
+  },
+  {
+    "label": "com.apple.icloud.searchpartyd",
+    "program": "/usr/libexec/searchpartyd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.searchparty.BeaconScanningSession",
+      "com.apple.icloud.searchpartyd.pairingmanager",
+      "com.apple.searchparty.managedperipheral",
+      "com.apple.icloud.searchpartyd.beaconmanager",
+      "com.apple.searchparty.ObservationStoreService",
+      "com.apple.icloud.searchpartyd.finderstatemanager",
+      "com.apple.searchparty.BeaconKeyService",
+      "com.apple.icloud.searchpartyd.accessorydiscoverymanager",
+      "com.apple.icloud.searchpartyd.scheduler",
+      "com.apple.icloud.searchpartyd.advertisementcache",
+      "com.apple.icloud.searchpartyd.aps",
+      "com.apple.icloud.searchpartyd.beaconmanager.agentdaemoninternal"
+    ],
+    "mach_service_count": 12,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 15
+  },
+  {
+    "label": "com.apple.logd",
+    "program": "/usr/libexec/logd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.logd",
+      "com.apple.logd.admin",
+      "com.apple.logd.cachedelete",
+      "com.apple.logd.events",
+      "com.apple.logd.realtime",
+      "com.apple.logd.watchdog"
+    ],
+    "mach_service_count": 6,
+    "sockets": true,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 15
+  },
+  {
+    "label": "com.apple.WindowServer",
+    "program": "",
+    "program_args": [
+      "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer",
+      "-daemon"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.SpatialConnect.host",
+      "com.apple.iohideventsystem",
+      "com.apple.windowserver",
+      "com.apple.windowserver.active",
+      "com.apple.windowserver.watchdog",
+      "com.apple.CARenderServer",
+      "com.apple.CoreDisplay.master",
+      "com.apple.CoreDisplay.Notification",
+      "com.apple.VirtualDisplay",
+      "com.apple.backboard.hid-services.xpc"
+    ],
+    "mach_service_count": 10,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 14
+  },
+  {
+    "label": "com.apple.remoted",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/remoted"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.remoted",
+      "com.apple.remoted.compute-platform",
+      "com.apple.remoted.control",
+      "com.apple.remoted.coredevice",
+      "com.apple.remoted.virtualization",
+      "com.apple.remoted.watchdog"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 14
+  },
+  {
+    "label": "com.apple.opendirectoryd",
+    "program": "/usr/libexec/opendirectoryd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.opendirectoryd.osWatchdog",
+      "com.apple.private.opendirectoryd.rpc",
+      "com.apple.system.DirectoryService.libinfo_v1",
+      "com.apple.system.DirectoryService.membership_v1",
+      "com.apple.system.opendirectoryd.api",
+      "com.apple.system.opendirectoryd.libinfo",
+      "com.apple.system.opendirectoryd.membership"
+    ],
+    "mach_service_count": 7,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 13
+  },
+  {
+    "label": "com.apple.CoreAuthentication.daemon",
+    "program": "",
+    "program_args": [
+      "/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.LocalAuthentication.apd",
+      "com.apple.LocalAuthentication.aptouchid",
+      "com.apple.CoreAuthentication.daemon",
+      "com.apple.CoreAuthentication.daemon.libxpc",
+      "com.apple.CoreAuthentication.daemon.EndpointProvider",
+      "com.apple.LocalAuthentication.RemoteUIHost",
+      "com.apple.LocalAuthentication.appassword",
+      "com.apple.LocalAuthentication.apctk",
+      "com.apple.LocalAuthentication.AuthenticationHintsProvider"
+    ],
+    "mach_service_count": 9,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 12
+  },
+  {
+    "label": "com.apple.metadata.mds",
+    "program": "",
+    "program_args": [
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.metadata.mds",
+      "com.apple.metadata.mds.cachedelete",
+      "com.apple.metadata.mds.legacy",
+      "com.apple.metadata.mds.xpcs"
+    ],
+    "mach_service_count": 4,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 12
+  },
+  {
+    "label": "com.apple.avbdeviced",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/avbdeviced"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.avb.audio.driver",
+      "com.apple.avb.audio.configuration",
+      "com.apple.avb.acquiremode",
+      "com.apple.avb.daemonconfig",
+      "com.apple.avb.audio.driver2"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 11
+  },
+  {
+    "label": "com.apple.coreduetd",
+    "program": "/usr/libexec/coreduetd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Adaptive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.coreduetd.knowledge",
+      "com.apple.proactive.SuggestionRequest.ps_unstructured_reminder_interaction_suggestions",
+      "com.apple.proactive.SuggestionRequest.ps_facetime_fallback_interaction_model",
+      "com.apple.proactive.SuggestionRequest.ps_unstructured_calendar_interaction_suggestions",
+      "com.apple.corespotlight.receiver.coreduet",
+      "com.apple.coreduetd.people",
+      "com.apple.proactive.SuggestionRequest.cd_calendar_interaction_suggestions",
+      "com.apple.proactive.SuggestionRequest.ps_facetime_interaction_model"
+    ],
+    "mach_service_count": 8,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 11
+  },
+  {
+    "label": "com.apple.installandsetup.systemmigrationd",
+    "program": "",
+    "program_args": [
+      "/System/Library/PrivateFrameworks/SystemMigration.framework/Resources/systemmigrationd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.installandsetup.systemmigrationd.Pairing",
+      "com.apple.installandsetup.systemmigrationd.MigrateFrom",
+      "com.apple.installandsetup.systemmigrationd.SelectSource",
+      "com.apple.installandsetup.systemmigrationd.Customize",
+      "com.apple.installandsetup.systemmigrationd.ODUtils",
+      "com.apple.installandsetup.systemmigrationd.Progress",
+      "com.apple.installandsetup.systemmigrationd.Debug"
+    ],
+    "mach_service_count": 7,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 11
+  },
+  {
+    "label": "com.apple.corerepaird",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/corerepaird"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.corerepair",
+      "com.apple.corerepair.intentControl",
+      "com.apple.corerepair.preflightControl",
+      "com.apple.corerepair.diagnostics-controller"
+    ],
+    "mach_service_count": 4,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 10
+  },
+  {
+    "label": "com.apple.mobileassetd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/mobileassetd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.mobileassetd.v2",
+      "com.apple.mobileassetd",
+      "com.apple.mobileassetd.push-notifications",
+      "com.apple.mobileassetd.cache-delete",
+      "com.apple.mobileasset.autoasset",
+      "com.apple.aps.mobileassetd"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 10
+  },
+  {
+    "label": "com.apple.racoon",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/racoon",
+      "-D"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.SecureNetworking.IPSec"
+    ],
+    "mach_service_count": 1,
+    "sockets": true,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 10
+  },
+  {
+    "label": "com.apple.screensharing",
+    "program": "",
+    "program_args": [
+      "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.screensharing.server"
+    ],
+    "mach_service_count": 1,
+    "sockets": true,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 10
+  },
+  {
+    "label": "com.apple.touchbarserver",
+    "program": "/usr/libexec/TouchBarServer",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.touchbarserver",
+      "com.apple.touchbarserver.mig",
+      "com.apple.touchbarserver.plugin",
+      "com.apple.touchbarserver.render"
+    ],
+    "mach_service_count": 4,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 10
+  },
+  {
+    "label": "org.cups.cupsd",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/cupsd",
+      "-l"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": "conditional",
+    "mach_services": [],
+    "mach_service_count": 0,
+    "sockets": true,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 10
+  },
+  {
+    "label": "com.apple.PowerUIAgent",
+    "program": "/usr/libexec/PowerUIAgent",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.usernotifications.delegate.com.apple.powerui.smartcharging",
+      "com.apple.powerui.smartChargeManager",
+      "com.apple.powerui.bdcdata",
+      "com.apple.usernotifications.delegate.com.apple.powerui.lowpowermode"
+    ],
+    "mach_service_count": 4,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.backupd",
+    "program": "/System/Library/CoreServices/TimeMachine/backupd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Adaptive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.backupd.sandbox.xpc",
+      "com.apple.backupd.xpc",
+      "com.apple.backupd.session.xpc",
+      "com.apple.backupd.status.xpc",
+      "com.apple.backupd",
+      "com.apple.backupd-status"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.cmio.registerassistantservice",
+    "program": "/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Adaptive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.cmio.registerassistantservice",
+      "com.apple.cmio.registerassistantservice.system-extensions",
+      "com.apple.cmio.registerassistantservice.usernotification",
+      "com.apple.cmio.system-extensions",
+      "com.apple.continuitycaptureaudio.receiverhelper.xpc",
+      "com.apple.continuitycaptureaudio.providerhelper.xpc"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": false,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.corebrightnessd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/corebrightnessd",
+      "--launchd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.backlightd"
+    ],
+    "mach_service_count": 1,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.powerd",
+    "program": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.PowerManagement.control",
+      "com.apple.iokit.powerdxpc",
+      "com.apple.powerd.lowpowermode"
+    ],
+    "mach_service_count": 3,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.powerexperienced",
+    "program": "/usr/libexec/powerexperienced",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.powerexperienced.resourceusage",
+      "com.apple.powerexperienced.powermodes",
+      "com.apple.powerexperienced.powermodesservice",
+      "com.apple.powerexperienced.powertargetcontroller",
+      "com.apple.powerexperienced.powermitigationsmanager.service",
+      "com.apple.powerexperienced.powertargetcontrollerservice"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": false,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.triald.system",
+    "program": "/usr/libexec/triald_system",
+    "program_args": [
+      "/usr/libexec/triald_system"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Adaptive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.triald.system.from-agent",
+      "com.apple.triald.system.cache-delete",
+      "com.apple.triald.system.internal",
+      "com.apple.triald.system.namespace-management",
+      "com.apple.trial.system.status",
+      "com.apple.aps.system.triald"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 9
+  },
+  {
+    "label": "com.apple.KernelEventAgent",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/KernelEventAgent"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": true,
+    "mach_services": [],
+    "mach_service_count": 0,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.PerfPowerServices",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/PerfPowerServices"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Adaptive",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.powerlog.plxpclogger.xpc",
+      "com.apple.powerlog_mover"
+    ],
+    "mach_service_count": 2,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.UserEventAgent-System",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/UserEventAgent",
+      "(System)"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.xpc.activity.control",
+      "com.apple.xpc.activity.unmanaged"
+    ],
+    "mach_service_count": 2,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.accessoryd",
+    "program": "",
+    "program_args": [
+      "/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.accessories.connection-info-server",
+      "com.apple.accessories.externalaccessory-server",
+      "com.apple.accessories.hid",
+      "com.apple.accessories.now-playing",
+      "com.apple.accessories.transport-server"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.audio.isolated.micactivityd",
+    "program": "/usr/libexec/micactivityd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.audio.isolated.micactivityd",
+      "com.apple.audio.isolated.micacticty.client.service",
+      "com.apple.audio.AudioComponentRegistrar"
+    ],
+    "mach_service_count": 3,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.dasd",
+    "program": "/usr/libexec/dasd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.duetactivityscheduler"
+    ],
+    "mach_service_count": 1,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.fairplayd",
+    "program": "/System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd",
+    "program_args": [],
+    "user": "_fpsd",
+    "group": "_fpsd",
+    "process_type": "",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.unfreed",
+      "com.apple.arcade.fpsd",
+      "com.apple.fairplayd",
+      "com.apple.fpsd",
+      "com.apple.fpsd.sim",
+      "com.apple.fairplayd.xpc"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.gamepolicyd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/gamepolicyd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Adaptive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.gamepolicyd.tool",
+      "com.apple.gamepolicyd.tool.privileged",
+      "com.apple.gamepolicyd.app",
+      "com.apple.gamepolicyd.app.privileged",
+      "com.apple.gamepolicyd.mobile-asset"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.audio.isolated.historicalaudiod",
+    "program": "/usr/libexec/historicalaudiod",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.audio.isolated.historicalaudiod",
+      "com.apple.audio.isolated.historicalaudio.client.service",
+      "com.apple.audio.AudioComponentRegistrar"
+    ],
+    "mach_service_count": 3,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.icloud.findmydeviced",
+    "program": "/usr/libexec/findmydeviced",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.icloud.findmydeviced",
+      "com.apple.icloud.findmydeviced.aps-demo",
+      "com.apple.icloud.findmydeviced.aps-development",
+      "com.apple.icloud.findmydeviced.aps-production",
+      "com.apple.icloud.findmydeviced.ua-services"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.inboxupdaterd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/inboxupdaterd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.inboxupdaterd"
+    ],
+    "mach_service_count": 1,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.locationd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/locationd"
+    ],
+    "user": "_locationd",
+    "group": "_locationd",
+    "process_type": "",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.locationd.desktop.registration",
+      "com.apple.locationd.desktop.agent",
+      "com.apple.locationd.desktop.spi",
+      "com.apple.locationd.desktop.synchronous",
+      "com.apple.locationd.simulation",
+      "com.apple.locationd.routine"
+    ],
+    "mach_service_count": 6,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.mdmclient.daemon",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/mdmclient",
+      "daemon"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.mdmclient.daemon",
+      "com.apple.mdmclient.daemon.unrestricted",
+      "com.apple.aps.mdmclient.daemon.push.production",
+      "com.apple.aps.mdmclient.daemon.push.development",
+      "com.apple.aps.mdmclient.daemon.dep.push.production"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.metadata.mds.index",
+    "program": "",
+    "program_args": [
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.metadata.mds.index",
+      "com.apple.metadata.mds.index.xpc"
+    ],
+    "mach_service_count": 2,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.metadata.mds.index.readonly",
+    "program": "",
+    "program_args": [
+      "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.metadata.mds.index.readonly",
+      "com.apple.metadata.mds.index.readonly.xpc"
+    ],
+    "mach_service_count": 2,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.ospredictiond",
+    "program": "/usr/libexec/ospredictiond",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.OSIntelligence.battery",
+      "com.apple.OSIntelligence",
+      "com.apple.OSIntelligence.lastlock",
+      "com.apple.usernotifications.delegate.com.apple.osintelligence.notifications",
+      "com.apple.OSIntelligence.charging"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.revisiond",
+    "program": "",
+    "program_args": [
+      "/System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": true,
+    "mach_services": [
+      "com.apple.revisiond",
+      "com.apple.revisiond.cache-delete"
+    ],
+    "mach_service_count": 2,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.rpcbind",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/rpcbind"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": "conditional",
+    "mach_services": [],
+    "mach_service_count": 0,
+    "sockets": true,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.security.cryptexd",
+    "program": "/usr/libexec/cryptexd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": "conditional",
+    "mach_services": [
+      "com.apple.security.cryptex.xpc",
+      "com.apple.security.cryptexd"
+    ],
+    "mach_service_count": 2,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.security.syspolicy",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/syspolicyd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.security.AppleSystemPolicy.mig",
+      "com.apple.security.syspolicy.kext",
+      "com.apple.security.syspolicy.exec",
+      "com.apple.security.syspolicy"
+    ],
+    "mach_service_count": 4,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.security.xprotectd",
+    "program": "/usr/libexec/xprotectd",
+    "program_args": [],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": true,
+    "mach_services": [],
+    "mach_service_count": 0,
+    "sockets": false,
+    "enable_pressured_exit": false,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.smbd",
+    "program": "",
+    "program_args": [
+      "/usr/sbin/smbd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.smbd"
+    ],
+    "mach_service_count": 1,
+    "sockets": true,
+    "enable_pressured_exit": false,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.symptomsd-diag",
+    "program": "/usr/libexec/symptomsd-diag",
+    "program_args": [
+      "/usr/libexec/symptomsd-diag"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.aps.diagnosticpipeline.tasking",
+      "com.apple.diagnosticpipeline.tasking.service",
+      "com.apple.symptomsd-diag.CacheDelete",
+      "com.apple.symptom_diagnostics",
+      "com.apple.diagnosticpipeline.service"
+    ],
+    "mach_service_count": 5,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.sysdiagnose",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/sysdiagnosed"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.sysdiagnose.kernel.ipc",
+      "com.apple.sysdiagnose.CacheDelete",
+      "com.apple.sysdiagnose.service.xpc"
+    ],
+    "mach_service_count": 3,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.sysdiagnose",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/sysdiagnosed"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.sysdiagnose.kernel.ipc",
+      "com.apple.sysdiagnose.CacheDelete",
+      "com.apple.sysdiagnose.service.xpc"
+    ],
+    "mach_service_count": 3,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": false,
+    "attack_score": 8
+  },
+  {
+    "label": "com.apple.timesync.audioclocksyncd",
+    "program": "",
+    "program_args": [
+      "/usr/libexec/audioclocksyncd"
+    ],
+    "user": "root",
+    "group": "",
+    "process_type": "Interactive",
+    "keep_alive": false,
+    "mach_services": [
+      "com.apple.timesync.expositor",
+      "com.apple.timesync.manager",
+      "com.apple.timesync.ptp.manager"
+    ],
+    "mach_service_count": 3,
+    "sockets": false,
+    "enable_pressured_exit": true,
+    "enable_transactions": true,
+    "attack_score": 8
+  }
+]

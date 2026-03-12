@@ -75,7 +75,7 @@
 - [x] Secure boot attestation — SHA2-384 Image4 chain, SPTM+TXM (replaces PPL), 3 cryptexes (OS/App/ExclaveOS), 12 SEP endpoints, no discrete SE, identical to iPhone 16 Pro
 
 ### 2.7 System Daemons
-- [~] Daemon inventory with privilege levels
+- [x] Daemon inventory with privilege levels — 422 daemons (350 root/83%), 49 service accounts, 315 expose 661 Mach services, 27 network listeners, 55 high-value targets scored
 - [ ] IPC surface mapping per daemon
 - [ ] Daemon entitlement analysis
 - [ ] New daemons not present on M-series
