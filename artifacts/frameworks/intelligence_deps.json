@@ -1,0 +1,2084 @@
+{
+  "metadata": {
+    "generated": "2026-03-12",
+    "target": "MacBook Neo (A18 Pro / t8140)",
+    "os": "macOS 26.3.2 Tahoe (25D2140)",
+    "framework_count": 19
+  },
+  "summary": {
+    "total_unique_dependencies": 181,
+    "unique_private_frameworks": 102,
+    "unique_public_frameworks": 36,
+    "unique_private_framework_names": [
+      "AVConference",
+      "Anvil",
+      "AppIntentsServices",
+      "AppStoreDaemon",
+      "AppleIntelligenceReporting",
+      "AppleIntelligenceReportingProcessing",
+      "AppleMediaServices",
+      "AppleMediaServicesUI",
+      "AssistantServices",
+      "BackgroundSystemTasks",
+      "BaseBoard",
+      "BiomeFoundation",
+      "BiomeLibrary",
+      "BiomePubSub",
+      "BiomeStorage",
+      "BiomeStreams",
+      "BiomeSync",
+      "CallIntelligence",
+      "CallsUtilities",
+      "CallsXPC",
+      "CascadeSets",
+      "CollectionsInternal",
+      "ContextKit",
+      "CoreAnalytics",
+      "CoreMLOdie",
+      "CoreSuggestions",
+      "CoreSuggestionsInternals",
+      "DataDetectorsCore",
+      "DocumentUnderstanding",
+      "DocumentUnderstandingClient",
+      "Email",
+      "EmailCore",
+      "EmojiFoundation",
+      "Espresso",
+      "FTServices",
+      "FaceTimeMessageStore",
+      "FeatureFlags",
+      "FeedbackLogger",
+      "GRDBInternal",
+      "GenerativeFunctions",
+      "GenerativeFunctionsFoundation",
+      "GenerativeModels",
+      "GenerativeModelsFoundation",
+      "GenerativePartnerService",
+      "GenerativePartnerServiceUI",
+      "GeoAnalytics",
+      "GeoServices",
+      "ImagePlaygroundInternal",
+      "IntelligenceFlow",
+      "IntelligencePlatform",
+      "IntelligencePlatformCore",
+      "IntelligencePlatformDataActions",
+      "IntelligencePlatformLibrary",
+      "IntelligencePlatformQuery",
+      "IntelligenceSimulation",
+      "IntelligenceTasksEngine",
+      "InternalSwiftProtobuf",
+      "JetEngine",
+      "LinkServices",
+      "MapsIntelligence",
+      "MediaExperience",
+      "MobileAsset",
+      "MobileKeyBag",
+      "ModelCatalog",
+      "ModelManagerServices",
+      "Morpheus",
+      "MorpheusExtensions",
+      "ODIE",
+      "OSEligibility",
+      "OnBoardingKit",
+      "PegasusAPI",
+      "PersonalIntelligenceCore",
+      "PersonalizationPortrait",
+      "PersonalizationPortraitInternals",
+      "PowerLog",
+      "PriMLETL",
+      "PrivateFederatedLearning",
+      "ProactiveDaemonSupport",
+      "ProactiveHarvesting",
+      "PromptKit",
+      "Recap",
+      "ScreenTimeCore",
+      "SensitiveContentAnalysisML",
+      "Settings",
+      "SiriAnalytics",
+      "SiriInstrumentation",
+      "SiriTTSService",
+      "SoftLinking",
+      "SpotlightReceiver",
+      "TelephonyUtilities",
+      "TextUnderstanding",
+      "TextUnderstandingFoundation",
+      "TextUnderstandingRuntime",
+      "TextUnderstandingShared",
+      "TokenGeneration",
+      "TokenGenerationCore",
+      "ToolKit",
+      "Trial",
+      "UIIntelligenceInteraction",
+      "UIIntelligenceSupport",
+      "UnifiedAssetFramework",
+      "VideoIntelligence"
+    ],
+    "unique_public_framework_names": [
+      "Accelerate",
+      "Accounts",
+      "AppIntents",
+      "AppKit",
+      "BackgroundAssets",
+      "Combine",
+      "Contacts",
+      "CoreFoundation",
+      "CoreGraphics",
+      "CoreML",
+      "CoreServices",
+      "CoreSpotlight",
+      "CoreVideo",
+      "CryptoKit",
+      "DataDetection",
+      "DeviceActivity",
+      "EventKit",
+      "FinanceKit",
+      "Foundation",
+      "FoundationModels",
+      "IOSurface",
+      "ImageIO",
+      "ImagePlayground",
+      "Intents",
+      "Metal",
+      "MetalPerformanceShadersGraph",
+      "NaturalLanguage",
+      "SafariServices",
+      "Security",
+      "Speech",
+      "SwiftData",
+      "SwiftUI",
+      "UserNotifications",
+      "VideoToolbox",
+      "WebKit",
+      "_AuthenticationServices_SwiftUI"
+    ]
+  },
+  "internal_dependency_graph": {
+    "FoundationModels": [
+      "AppleIntelligenceReporting"
+    ],
+    "CoreMLOdie": [
+      "ODIE"
+    ],
+    "IntelligencePlatformDataActions": [
+      "IntelligencePlatformQuery"
+    ],
+    "TextUnderstanding": [
+      "TextUnderstandingFoundation"
+    ],
+    "TextUnderstandingRuntime": [
+      "TextUnderstanding",
+      "TextUnderstandingFoundation"
+    ],
+    "GenerativePartnerServiceUI": [
+      "GenerativePartnerService"
+    ],
+    "AppleIntelligenceReportingProcessing": [
+      "AppleIntelligenceReporting"
+    ]
+  },
+  "frameworks": {
+    "FoundationModels": {
+      "path": "/System/Library/Frameworks/FoundationModels.framework/FoundationModels",
+      "direct_dep_count": 50,
+      "strong_link_count": 32,
+      "weak_link_count": 18,
+      "dependencies": {
+        "private_frameworks": [
+          "AppleIntelligenceReporting",
+          "GenerativeFunctions",
+          "GenerativeFunctionsFoundation",
+          "GenerativeModels",
+          "GenerativeModelsFoundation",
+          "ModelCatalog",
+          "OSEligibility",
+          "PromptKit",
+          "SensitiveContentAnalysisML",
+          "SoftLinking",
+          "TokenGeneration",
+          "TokenGenerationCore"
+        ],
+        "public_frameworks": [
+          "BackgroundAssets",
+          "CoreFoundation",
+          "CoreGraphics",
+          "Foundation",
+          "FoundationModels",
+          "ImageIO",
+          "NaturalLanguage"
+        ],
+        "swift_runtime": [
+          "libswiftAVFoundation",
+          "libswiftAccelerate",
+          "libswiftAppleArchive",
+          "libswiftCompression",
+          "libswiftCore",
+          "libswiftCoreAudio",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftCoreMIDI",
+          "libswiftCoreMedia",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftNaturalLanguage",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftObservation",
+          "libswiftQuartzCore",
+          "libswiftRegexBuilder",
+          "libswiftSynchronization",
+          "libswiftSystem",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswift_StringProcessing",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libMobileGestalt",
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "BackgroundAssets",
+          "category": "asset_download",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctions",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctionsFoundation",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModels",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModelsFoundation",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelCatalog",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "OSEligibility",
+          "category": "eligibility_gate",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "PromptKit",
+          "category": "prompt_engineering",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "SensitiveContentAnalysisML",
+          "category": "content_safety",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "SoftLinking",
+          "category": "dynamic_loading",
+          "trust_boundary": "process",
+          "weak_linked": false
+        },
+        {
+          "dependency": "TokenGeneration",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "TokenGenerationCore",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libMobileGestalt",
+          "category": "device_identity",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "app_boundary",
+        "coprocessor",
+        "ipc_boundary",
+        "network",
+        "process",
+        "system_daemon"
+      ]
+    },
+    "ODIE": {
+      "path": "/System/Library/PrivateFrameworks/ODIE.framework/ODIE",
+      "direct_dep_count": 23,
+      "strong_link_count": 15,
+      "weak_link_count": 8,
+      "dependencies": {
+        "private_frameworks": [
+          "ODIE"
+        ],
+        "public_frameworks": [
+          "Foundation",
+          "IOSurface",
+          "Metal"
+        ],
+        "swift_runtime": [
+          "libswiftAccelerate",
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDarwin",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftSynchronization",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "IOSurface",
+          "category": "kernel_interface",
+          "trust_boundary": "kernel",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Metal",
+          "category": "gpu_compute",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "coprocessor",
+        "ipc_boundary",
+        "kernel"
+      ]
+    },
+    "CoreMLOdie": {
+      "path": "/System/Library/PrivateFrameworks/CoreMLOdie.framework/CoreMLOdie",
+      "direct_dep_count": 22,
+      "strong_link_count": 13,
+      "weak_link_count": 9,
+      "dependencies": {
+        "private_frameworks": [
+          "CoreMLOdie",
+          "Espresso",
+          "ODIE"
+        ],
+        "public_frameworks": [
+          "Accelerate",
+          "Foundation",
+          "MetalPerformanceShadersGraph"
+        ],
+        "swift_runtime": [
+          "libswiftAccelerate",
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftObjectiveC",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libMobileGestalt",
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "Accelerate",
+          "category": "hw_compute",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "MetalPerformanceShadersGraph",
+          "category": "gpu_compute",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Espresso",
+          "category": "ml_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libMobileGestalt",
+          "category": "device_identity",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": false
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "coprocessor",
+        "ipc_boundary",
+        "system_daemon"
+      ]
+    },
+    "PriMLETL": {
+      "path": "/System/Library/PrivateFrameworks/PriMLETL.framework/PriMLETL",
+      "direct_dep_count": 59,
+      "strong_link_count": 44,
+      "weak_link_count": 15,
+      "dependencies": {
+        "private_frameworks": [
+          "BiomeLibrary",
+          "BiomeStreams",
+          "Email",
+          "EmailCore",
+          "EmojiFoundation",
+          "FeatureFlags",
+          "GenerativeFunctions",
+          "GenerativeFunctionsFoundation",
+          "GenerativeModels",
+          "GenerativeModelsFoundation",
+          "ImagePlaygroundInternal",
+          "IntelligencePlatformLibrary",
+          "MobileKeyBag",
+          "ModelCatalog",
+          "ModelManagerServices",
+          "Morpheus",
+          "MorpheusExtensions",
+          "PriMLETL",
+          "PrivateFederatedLearning",
+          "PromptKit",
+          "TokenGeneration",
+          "TokenGenerationCore"
+        ],
+        "public_frameworks": [
+          "AppKit",
+          "Combine",
+          "CoreFoundation",
+          "CoreGraphics",
+          "CoreML",
+          "CoreSpotlight",
+          "CryptoKit",
+          "Foundation",
+          "ImageIO",
+          "ImagePlayground",
+          "Intents",
+          "NaturalLanguage",
+          "Security"
+        ],
+        "swift_runtime": [
+          "libswiftAccelerate",
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftCoreLocation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftIntents",
+          "libswiftMLCompute",
+          "libswiftMetal",
+          "libswiftNaturalLanguage",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftSpatial",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswift_StringProcessing",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "PrivateFederatedLearning",
+          "category": "federated_learning",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreML",
+          "category": "ml_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomeStreams",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "IntelligencePlatformLibrary",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Security",
+          "category": "crypto_auth",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModels",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "TokenGeneration",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Morpheus",
+          "category": "image_generation",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "MorpheusExtensions",
+          "category": "image_generation",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ImagePlaygroundInternal",
+          "category": "image_generation",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CryptoKit",
+          "category": "crypto_auth",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Email",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "EmailCore",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "FeatureFlags",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctions",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctionsFoundation",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModelsFoundation",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "MobileKeyBag",
+          "category": "keybag_access",
+          "trust_boundary": "sep_coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelCatalog",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelManagerServices",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "PromptKit",
+          "category": "prompt_engineering",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "TokenGenerationCore",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "app_boundary",
+        "coprocessor",
+        "ipc_boundary",
+        "local_storage",
+        "network",
+        "sep_coprocessor",
+        "system_daemon"
+      ]
+    },
+    "IntelligencePlatformDataActions": {
+      "path": "/System/Library/PrivateFrameworks/IntelligencePlatformDataActions.framework/IntelligencePlatformDataActions",
+      "direct_dep_count": 41,
+      "strong_link_count": 20,
+      "weak_link_count": 21,
+      "dependencies": {
+        "private_frameworks": [
+          "BiomeStreams",
+          "IntelligencePlatform",
+          "IntelligencePlatformCore",
+          "IntelligencePlatformDataActions",
+          "IntelligencePlatformLibrary",
+          "IntelligencePlatformQuery",
+          "InternalSwiftProtobuf",
+          "PegasusAPI",
+          "ScreenTimeCore"
+        ],
+        "public_frameworks": [
+          "AppIntents",
+          "CoreFoundation",
+          "DeviceActivity",
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftAVFoundation",
+          "libswiftAccelerate",
+          "libswiftCompression",
+          "libswiftCore",
+          "libswiftCoreAudio",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftCoreLocation",
+          "libswiftCoreMIDI",
+          "libswiftCoreMedia",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftIntents",
+          "libswiftMLCompute",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftVideoToolbox",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A",
+          "libsqlite3"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "BiomeStreams",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "IntelligencePlatform",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "IntelligencePlatformCore",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "IntelligencePlatformLibrary",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libsqlite3",
+          "category": "database",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "local_storage",
+        "system_daemon"
+      ]
+    },
+    "IntelligencePlatformQuery": {
+      "path": "/System/Library/PrivateFrameworks/IntelligencePlatformQuery.framework/IntelligencePlatformQuery",
+      "direct_dep_count": 22,
+      "strong_link_count": 17,
+      "weak_link_count": 5,
+      "dependencies": {
+        "private_frameworks": [
+          "BiomeFoundation",
+          "BiomePubSub",
+          "BiomeStorage",
+          "BiomeStreams",
+          "BiomeSync",
+          "GRDBInternal",
+          "IntelligencePlatformQuery",
+          "InternalSwiftProtobuf"
+        ],
+        "public_frameworks": [
+          "CoreFoundation",
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftObjectiveC",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_StringProcessing",
+          "libswiftos"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A",
+          "libsqlite3"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "libsqlite3",
+          "category": "database",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomeStreams",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomeFoundation",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomePubSub",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomeStorage",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomeSync",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GRDBInternal",
+          "category": "database",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "local_storage"
+      ]
+    },
+    "IntelligenceTasksEngine": {
+      "path": "/System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/IntelligenceTasksEngine",
+      "direct_dep_count": 16,
+      "strong_link_count": 12,
+      "weak_link_count": 4,
+      "dependencies": {
+        "private_frameworks": [
+          "BackgroundSystemTasks",
+          "BiomeFoundation",
+          "CascadeSets",
+          "IntelligenceTasksEngine"
+        ],
+        "public_frameworks": [
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftObjectiveC",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_DarwinFoundation1",
+          "libswiftos"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "BiomeFoundation",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": false
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "local_storage"
+      ]
+    },
+    "IntelligenceSimulation": {
+      "path": "/System/Library/PrivateFrameworks/IntelligenceSimulation.framework/IntelligenceSimulation",
+      "direct_dep_count": 13,
+      "strong_link_count": 7,
+      "weak_link_count": 6,
+      "dependencies": {
+        "private_frameworks": [
+          "IntelligenceSimulation"
+        ],
+        "public_frameworks": [
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftObjectiveC",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary"
+      ]
+    },
+    "TextUnderstanding": {
+      "path": "/System/Library/PrivateFrameworks/TextUnderstanding.framework/TextUnderstanding",
+      "direct_dep_count": 25,
+      "strong_link_count": 13,
+      "weak_link_count": 12,
+      "dependencies": {
+        "private_frameworks": [
+          "DocumentUnderstandingClient",
+          "EmailCore",
+          "ProactiveDaemonSupport",
+          "TextUnderstanding",
+          "TextUnderstandingFoundation"
+        ],
+        "public_frameworks": [
+          "CoreSpotlight",
+          "Foundation",
+          "Intents"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftCoreLocation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftIntents",
+          "libswiftMetal",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "EmailCore",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "local_storage"
+      ]
+    },
+    "TextUnderstandingFoundation": {
+      "path": "/System/Library/PrivateFrameworks/TextUnderstandingFoundation.framework/TextUnderstandingFoundation",
+      "direct_dep_count": 14,
+      "strong_link_count": 8,
+      "weak_link_count": 6,
+      "dependencies": {
+        "private_frameworks": [
+          "FeatureFlags",
+          "TextUnderstandingFoundation"
+        ],
+        "public_frameworks": [
+          "CoreFoundation",
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftObjectiveC",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswiftos"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "FeatureFlags",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "network"
+      ]
+    },
+    "TextUnderstandingRuntime": {
+      "path": "/System/Library/PrivateFrameworks/TextUnderstandingRuntime.framework/TextUnderstandingRuntime",
+      "direct_dep_count": 67,
+      "strong_link_count": 47,
+      "weak_link_count": 20,
+      "dependencies": {
+        "private_frameworks": [
+          "CascadeSets",
+          "CollectionsInternal",
+          "ContextKit",
+          "CoreAnalytics",
+          "CoreSuggestions",
+          "CoreSuggestionsInternals",
+          "DataDetectorsCore",
+          "DocumentUnderstanding",
+          "DocumentUnderstandingClient",
+          "EmailCore",
+          "FeatureFlags",
+          "GenerativeFunctionsFoundation",
+          "GenerativeModels",
+          "GenerativeModelsFoundation",
+          "GeoServices",
+          "IntelligencePlatformLibrary",
+          "PersonalIntelligenceCore",
+          "PersonalizationPortrait",
+          "PersonalizationPortraitInternals",
+          "ProactiveDaemonSupport",
+          "ProactiveHarvesting",
+          "SpotlightReceiver",
+          "TextUnderstanding",
+          "TextUnderstandingFoundation",
+          "TextUnderstandingRuntime",
+          "TextUnderstandingShared",
+          "Trial"
+        ],
+        "public_frameworks": [
+          "Combine",
+          "Contacts",
+          "CoreFoundation",
+          "CoreML",
+          "CoreSpotlight",
+          "DataDetection",
+          "EventKit",
+          "FinanceKit",
+          "Foundation",
+          "Intents",
+          "NaturalLanguage"
+        ],
+        "swift_runtime": [
+          "libswiftAVFoundation",
+          "libswiftAccelerate",
+          "libswiftCompression",
+          "libswiftCore",
+          "libswiftCoreAudio",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftCoreLocation",
+          "libswiftCoreMIDI",
+          "libswiftCoreMedia",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftIntents",
+          "libswiftMLCompute",
+          "libswiftMetal",
+          "libswiftNaturalLanguage",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftVideoToolbox",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswift_StringProcessing",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "Contacts",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreML",
+          "category": "ml_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "EventKit",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "FinanceKit",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ContextKit",
+          "category": "context_collection",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreAnalytics",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "EmailCore",
+          "category": "pii_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "FeatureFlags",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctionsFoundation",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModels",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModelsFoundation",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GeoServices",
+          "category": "location_network",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "IntelligencePlatformLibrary",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "PersonalIntelligenceCore",
+          "category": "user_profiling",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "PersonalizationPortrait",
+          "category": "user_profiling",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "PersonalizationPortraitInternals",
+          "category": "user_profiling",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Trial",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": false
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "app_boundary",
+        "coprocessor",
+        "ipc_boundary",
+        "local_storage",
+        "network",
+        "system_daemon"
+      ]
+    },
+    "UIIntelligenceInteraction": {
+      "path": "/System/Library/PrivateFrameworks/UIIntelligenceInteraction.framework/UIIntelligenceInteraction",
+      "direct_dep_count": 23,
+      "strong_link_count": 11,
+      "weak_link_count": 12,
+      "dependencies": {
+        "private_frameworks": [
+          "BaseBoard",
+          "Recap",
+          "UIIntelligenceInteraction",
+          "UIIntelligenceSupport"
+        ],
+        "public_frameworks": [
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftSpatial",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary"
+      ]
+    },
+    "GenerativePartnerService": {
+      "path": "/System/Library/PrivateFrameworks/GenerativePartnerService.framework/GenerativePartnerService",
+      "direct_dep_count": 25,
+      "strong_link_count": 12,
+      "weak_link_count": 13,
+      "dependencies": {
+        "private_frameworks": [
+          "GenerativeModels",
+          "GenerativePartnerService",
+          "ModelCatalog",
+          "TokenGenerationCore"
+        ],
+        "public_frameworks": [
+          "CoreFoundation",
+          "Foundation",
+          "Security"
+        ],
+        "swift_runtime": [
+          "libswiftAccelerate",
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "GenerativeModels",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Security",
+          "category": "crypto_auth",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelCatalog",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "TokenGenerationCore",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "coprocessor",
+        "ipc_boundary",
+        "system_daemon"
+      ]
+    },
+    "GenerativePartnerServiceUI": {
+      "path": "/System/Library/PrivateFrameworks/GenerativePartnerServiceUI.framework/GenerativePartnerServiceUI",
+      "direct_dep_count": 53,
+      "strong_link_count": 35,
+      "weak_link_count": 18,
+      "dependencies": {
+        "private_frameworks": [
+          "Anvil",
+          "AppStoreDaemon",
+          "AppleMediaServices",
+          "AppleMediaServicesUI",
+          "AssistantServices",
+          "CoreAnalytics",
+          "GenerativeModels",
+          "GenerativeModelsFoundation",
+          "GenerativePartnerService",
+          "GenerativePartnerServiceUI",
+          "JetEngine",
+          "ModelCatalog",
+          "OnBoardingKit",
+          "Settings",
+          "TokenGenerationCore"
+        ],
+        "public_frameworks": [
+          "Accounts",
+          "AppIntents",
+          "AppKit",
+          "Combine",
+          "CoreFoundation",
+          "CoreGraphics",
+          "CoreServices",
+          "Foundation",
+          "SafariServices",
+          "Security",
+          "SwiftUI",
+          "WebKit",
+          "_AuthenticationServices_SwiftUI"
+        ],
+        "swift_runtime": [
+          "libswiftAccelerate",
+          "libswiftCompression",
+          "libswiftCore",
+          "libswiftCoreAudio",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftCoreLocation",
+          "libswiftCoreMIDI",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftIntents",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftObservation",
+          "libswiftQuartzCore",
+          "libswiftSpatial",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "GenerativeModels",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Security",
+          "category": "crypto_auth",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "WebKit",
+          "category": "web_content",
+          "trust_boundary": "untrusted",
+          "weak_linked": false
+        },
+        {
+          "dependency": "AssistantServices",
+          "category": "siri_integration",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreAnalytics",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModelsFoundation",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelCatalog",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "TokenGenerationCore",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "SafariServices",
+          "category": "web_content",
+          "trust_boundary": "untrusted",
+          "weak_linked": true
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "coprocessor",
+        "ipc_boundary",
+        "system_daemon",
+        "untrusted"
+      ]
+    },
+    "CallIntelligence": {
+      "path": "/System/Library/PrivateFrameworks/CallIntelligence.framework/CallIntelligence",
+      "direct_dep_count": 64,
+      "strong_link_count": 30,
+      "weak_link_count": 34,
+      "dependencies": {
+        "private_frameworks": [
+          "AVConference",
+          "AppIntentsServices",
+          "AssistantServices",
+          "CallIntelligence",
+          "CallsUtilities",
+          "CallsXPC",
+          "CoreAnalytics",
+          "FTServices",
+          "FaceTimeMessageStore",
+          "GenerativeFunctions",
+          "GenerativeFunctionsFoundation",
+          "GenerativeModels",
+          "GenerativeModelsFoundation",
+          "IntelligenceFlow",
+          "LinkServices",
+          "MediaExperience",
+          "ModelCatalog",
+          "PowerLog",
+          "PromptKit",
+          "SiriTTSService",
+          "TelephonyUtilities",
+          "TokenGeneration",
+          "TokenGenerationCore",
+          "ToolKit",
+          "Trial"
+        ],
+        "public_frameworks": [
+          "CoreFoundation",
+          "CoreML",
+          "Foundation",
+          "NaturalLanguage",
+          "Speech",
+          "SwiftData",
+          "UserNotifications"
+        ],
+        "swift_runtime": [
+          "libswiftAVFoundation",
+          "libswiftAccelerate",
+          "libswiftCallKit",
+          "libswiftCompression",
+          "libswiftCore",
+          "libswiftCoreAudio",
+          "libswiftCoreFoundation",
+          "libswiftCoreImage",
+          "libswiftCoreLocation",
+          "libswiftCoreMIDI",
+          "libswiftCoreMedia",
+          "libswiftCoreMediaIO",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftIntents",
+          "libswiftMLCompute",
+          "libswiftMetal",
+          "libswiftNaturalLanguage",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftObservation",
+          "libswiftQuartzCore",
+          "libswiftRegexBuilder",
+          "libswiftSynchronization",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "Trial",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreML",
+          "category": "ml_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "AVConference",
+          "category": "realtime_media",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "AssistantServices",
+          "category": "siri_integration",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreAnalytics",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctions",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeFunctionsFoundation",
+          "category": "llm_functions",
+          "trust_boundary": "app_boundary",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelCatalog",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "PowerLog",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "GenerativeModels",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": true
+        },
+        {
+          "dependency": "GenerativeModelsFoundation",
+          "category": "llm_models",
+          "trust_boundary": "system_daemon",
+          "weak_linked": true
+        },
+        {
+          "dependency": "PromptKit",
+          "category": "prompt_engineering",
+          "trust_boundary": "app_boundary",
+          "weak_linked": true
+        },
+        {
+          "dependency": "TokenGeneration",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": true
+        },
+        {
+          "dependency": "TokenGenerationCore",
+          "category": "llm_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": true
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "app_boundary",
+        "coprocessor",
+        "ipc_boundary",
+        "network",
+        "system_daemon"
+      ]
+    },
+    "MapsIntelligence": {
+      "path": "/System/Library/PrivateFrameworks/MapsIntelligence.framework/MapsIntelligence",
+      "direct_dep_count": 22,
+      "strong_link_count": 14,
+      "weak_link_count": 8,
+      "dependencies": {
+        "private_frameworks": [
+          "GeoAnalytics",
+          "GeoServices",
+          "MapsIntelligence",
+          "Trial"
+        ],
+        "public_frameworks": [
+          "CoreFoundation",
+          "CoreML",
+          "CryptoKit",
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMLCompute",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "GeoServices",
+          "category": "location_network",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreML",
+          "category": "ml_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CryptoKit",
+          "category": "crypto_auth",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Trial",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "coprocessor",
+        "ipc_boundary",
+        "network",
+        "system_daemon"
+      ]
+    },
+    "VideoIntelligence": {
+      "path": "/System/Library/PrivateFrameworks/VideoIntelligence.framework/VideoIntelligence",
+      "direct_dep_count": 30,
+      "strong_link_count": 21,
+      "weak_link_count": 9,
+      "dependencies": {
+        "private_frameworks": [
+          "Espresso",
+          "FeatureFlags",
+          "MobileAsset",
+          "VideoIntelligence"
+        ],
+        "public_frameworks": [
+          "CoreFoundation",
+          "CoreGraphics",
+          "CoreVideo",
+          "Foundation",
+          "IOSurface",
+          "VideoToolbox"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreAudio",
+          "libswiftCoreFoundation",
+          "libswiftCoreMedia",
+          "libswiftDarwin",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftObjectiveC",
+          "libswiftSynchronization",
+          "libswiftSystem",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftVideoToolbox",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libobjc.A"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "IOSurface",
+          "category": "kernel_interface",
+          "trust_boundary": "kernel",
+          "weak_linked": false
+        },
+        {
+          "dependency": "Espresso",
+          "category": "ml_inference",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "VideoToolbox",
+          "category": "video_codec",
+          "trust_boundary": "coprocessor",
+          "weak_linked": false
+        },
+        {
+          "dependency": "FeatureFlags",
+          "category": "experimentation",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "MobileAsset",
+          "category": "asset_download",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "coprocessor",
+        "ipc_boundary",
+        "kernel",
+        "network"
+      ]
+    },
+    "AppleIntelligenceReporting": {
+      "path": "/System/Library/PrivateFrameworks/AppleIntelligenceReporting.framework/AppleIntelligenceReporting",
+      "direct_dep_count": 18,
+      "strong_link_count": 12,
+      "weak_link_count": 6,
+      "dependencies": {
+        "private_frameworks": [
+          "AppleIntelligenceReporting",
+          "IntelligencePlatformLibrary"
+        ],
+        "public_frameworks": [
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftObjectiveC",
+          "libswiftSynchronization",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswift_DarwinFoundation1",
+          "libswiftos"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libbsm.0",
+          "libobjc.A",
+          "libz.1"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "IntelligencePlatformLibrary",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "system_daemon"
+      ]
+    },
+    "AppleIntelligenceReportingProcessing": {
+      "path": "/System/Library/PrivateFrameworks/AppleIntelligenceReportingProcessing.framework/AppleIntelligenceReportingProcessing",
+      "direct_dep_count": 33,
+      "strong_link_count": 21,
+      "weak_link_count": 12,
+      "dependencies": {
+        "private_frameworks": [
+          "AppleIntelligenceReporting",
+          "AppleIntelligenceReportingProcessing",
+          "BiomeStreams",
+          "CoreAnalytics",
+          "FeedbackLogger",
+          "IntelligencePlatformLibrary",
+          "ModelCatalog",
+          "SiriAnalytics",
+          "SiriInstrumentation",
+          "UnifiedAssetFramework"
+        ],
+        "public_frameworks": [
+          "Combine",
+          "CoreFoundation",
+          "Foundation"
+        ],
+        "swift_runtime": [
+          "libswiftAccelerate",
+          "libswiftCore",
+          "libswiftCoreFoundation",
+          "libswiftDispatch",
+          "libswiftIOKit",
+          "libswiftMetal",
+          "libswiftOSLog",
+          "libswiftObjectiveC",
+          "libswiftQuartzCore",
+          "libswiftUniformTypeIdentifiers",
+          "libswiftXPC",
+          "libswift_Builtin_float",
+          "libswift_Concurrency",
+          "libswift_DarwinFoundation1",
+          "libswiftos",
+          "libswiftsimd"
+        ],
+        "system_libs": [
+          "libSystem.B",
+          "libbsm.0",
+          "libobjc.A",
+          "libz.1"
+        ]
+      },
+      "security_relevant_deps": [
+        {
+          "dependency": "SiriAnalytics",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "FeedbackLogger",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "BiomeStreams",
+          "category": "on_device_data",
+          "trust_boundary": "local_storage",
+          "weak_linked": false
+        },
+        {
+          "dependency": "CoreAnalytics",
+          "category": "telemetry",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "IntelligencePlatformLibrary",
+          "category": "intelligence_core",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "ModelCatalog",
+          "category": "model_management",
+          "trust_boundary": "system_daemon",
+          "weak_linked": false
+        },
+        {
+          "dependency": "UnifiedAssetFramework",
+          "category": "asset_download",
+          "trust_boundary": "network",
+          "weak_linked": false
+        },
+        {
+          "dependency": "libswiftXPC",
+          "category": "ipc",
+          "trust_boundary": "ipc_boundary",
+          "weak_linked": true
+        }
+      ],
+      "trust_boundaries_crossed": [
+        "ipc_boundary",
+        "local_storage",
+        "network",
+        "system_daemon"
+      ]
+    }
+  },
+  "surprising_findings": [
+    "PriMLETL links to PrivateFederatedLearning (federated learning \u2014 sends data)",
+    "PriMLETL links to Email (direct PII data access)",
+    "PriMLETL links to EmailCore (direct PII data access)",
+    "PriMLETL links to MobileKeyBag (SEP/keybag access)",
+    "TextUnderstanding links to EmailCore (direct PII data access)",
+    "TextUnderstandingRuntime links to Contacts (direct PII data access)",
+    "TextUnderstandingRuntime links to EventKit (direct PII data access)",
+    "TextUnderstandingRuntime links to FinanceKit (direct PII data access)",
+    "TextUnderstandingRuntime links to EmailCore (direct PII data access)",
+    "GenerativePartnerServiceUI links to WebKit (web content rendering in AI stack)",
+    "GenerativePartnerServiceUI links to SafariServices (web content rendering in AI stack)"
+  ],
+  "trust_boundary_summary": {
+    "kernel": "IOKit, IOSurface \u2014 direct kernel surface",
+    "sep_coprocessor": "MobileKeyBag \u2014 SEP interaction for key material",
+    "coprocessor": "CoreML, Espresso, Metal, Accelerate, TokenGeneration, VideoToolbox \u2014 ANE/GPU/DSP offload",
+    "system_daemon": "Security, ModelCatalog, GenerativeModels, CoreAnalytics, AssistantServices, IntelligencePlatform* \u2014 XPC to privileged daemons",
+    "network": "GeoServices, Trial, PrivateFederatedLearning, MobileAsset \u2014 external data fetch",
+    "local_storage": "Biome*, sqlite3, PersonalizationPortrait, Contacts, EventKit, Email \u2014 on-device PII",
+    "app_boundary": "GenerativeFunctions, PromptKit \u2014 app-provided prompts cross into system",
+    "untrusted": "WebKit, SafariServices \u2014 renders untrusted web content",
+    "ipc_boundary": "XPC \u2014 all inter-process communication"
+  }
+}

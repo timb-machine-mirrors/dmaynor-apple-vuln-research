@@ -234,7 +234,7 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
     - FoundationModels.framework is new public API for on-device model inference
     - Key attack surface deltas: Exclave boundary (16 trust boundaries), Intelligence tool-calling (confused deputy), CipherML dynamic model loading (model poisoning), Centauri unsandboxed access
 
-### 2026-03-12 — Phase 2.5: Frameworks (Partial — 2 of 3 subtasks)
+### 2026-03-12 — Phase 2.5: Frameworks Complete (3 of 3 subtasks)
 - Inventoried 2,454 frameworks (302 public, 2,152 private) on macOS 26.3.2 Tahoe
 - SDK diff: 26 new public, 234 new private, 1 removed public (AGL), 29 removed private
 - 34 frameworks on disk NOT in SDK — extremely private APIs including Centauri core and AppleGPIOUser
@@ -248,6 +248,17 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **AppleGPIOUser.framework:** Direct GPIO from userspace, not in SDK — extremely privileged.
   - **ZhuGeSupport removed** but entitlements still reference it — potential dead code paths.
   - 234 new private frameworks is one of the largest framework expansions in macOS history.
+  - **Framework dependency analysis (55 new frameworks):**
+    - Intelligence stack: 181 unique deps across 19 frameworks, loosely coupled via shared substrate (GenerativeModels, TokenGeneration, ModelCatalog)
+    - **Critical chokepoints:** ModelCatalog (12 dependents — ML model loading), ToolKit (10 — tool dispatch), InternalSwiftProtobuf (9 — deserialization), TokenGenerationCore (8 — LLM inference)
+    - **WebKit loop in AI stack:** GenerativePartnerServiceUI links WebKit + SafariServices — untrusted web content → AI system → untrusted again. WebKit exploit in partner response could reach GenerativeModels.
+    - **PriMLETL bridges three trust domains:** MobileKeyBag (SEP) + PrivateFederatedLearning (network) + Email (PII) — single framework crosses SEP, network, and personal data boundaries.
+    - **TextUnderstandingRuntime:** 67 deps, direct access to Contacts/EventKit/FinanceKit/EmailCore/GeoServices — broadest PII access of any Intelligence FW.
+    - **Centauri: 6/7 frameworks link IOKit directly.** Only top-level facade is abstracted. CentauriDiagnostic (debug interface) ships in production.
+    - **SwiftTLS is feature-flagged** — links FeatureFlags framework, TLS behavior toggleable at runtime.
+    - **Zero cross-dependencies between Centauri and Security/Crypto** — fully isolated trust domains.
+    - IntelligencePlatformCore (86 deps) and IntelligenceFlowPlannerRuntime (76 deps) are in the system-wide top 15 for fan-out.
+    - SoftLinking (66 dependents) and CoreAnalytics (44 dependents) are private frameworks in the global top 20 fan-in.
 
 ## Decisions Log
 | Date | Decision | Reasoning |

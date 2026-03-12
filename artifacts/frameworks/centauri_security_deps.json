@@ -1,0 +1,501 @@
+{
+  "metadata": {
+    "generated": "2026-03-12",
+    "target": "MacBook Neo (Mac17,5) — A18 Pro (t8140)",
+    "os": "macOS 26 Tahoe (25D2140)",
+    "tool": "dyld_info -dependents",
+    "arch": "arm64e"
+  },
+  "frameworks": {
+    "centauri": {
+      "Centauri": {
+        "path": "/System/Library/PrivateFrameworks/Centauri.framework/Centauri",
+        "deps": [
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "High-level Centauri API. ObjC-based. No IOKit — delegates hardware access to CentauriController."
+      },
+      "CentauriAlphaPatchBay": {
+        "path": "/System/Library/PrivateFrameworks/CentauriAlphaPatchBay.framework/CentauriAlphaPatchBay",
+        "deps": [
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "IOKit"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "Direct IOKit link. Data plane for Centauri Alpha channel. C/CF-based (no ObjC)."
+      },
+      "CentauriBetaPatchBay": {
+        "path": "/System/Library/PrivateFrameworks/CentauriBetaPatchBay.framework/CentauriBetaPatchBay",
+        "deps": [
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "IOKit"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "Direct IOKit link. Data plane for Centauri Beta channel. Identical dep profile to AlphaPatchBay."
+      },
+      "CentauriBooter": {
+        "path": "/System/Library/PrivateFrameworks/CentauriBooter.framework/CentauriBooter",
+        "deps": [
+          "AirshipCentauriHelper",
+          "CentauriController",
+          "MSUDataAccessor",
+          "IOKit",
+          "Foundation",
+          "AppleConvergedFirmwareUpdater",
+          "libamsupport.dylib",
+          "libMobileGestalt.dylib",
+          "libobjc.A.dylib",
+          "libc++.1.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [
+          "AirshipCentauriHelper",
+          "CentauriController",
+          "MSUDataAccessor",
+          "AppleConvergedFirmwareUpdater"
+        ],
+        "notes": "Firmware boot orchestrator. Links AppleConvergedFirmwareUpdater (firmware update path), MSUDataAccessor (Mobile Software Update), MobileGestalt (device identity). CRITICAL: firmware update trust chain lives here."
+      },
+      "CentauriController": {
+        "path": "/System/Library/PrivateFrameworks/CentauriController.framework/CentauriController",
+        "deps": [
+          "IOKit",
+          "CoreFoundation",
+          "libc++.1.dylib",
+          "libSystem.B.dylib"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "Core hardware controller. C++/CF-based. Direct IOKit — this is the primary kernel interface for Centauri coprocessor."
+      },
+      "CentauriDiagnostic": {
+        "path": "/System/Library/PrivateFrameworks/CentauriDiagnostic.framework/CentauriDiagnostic",
+        "deps": [
+          "Centauri",
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "IOKit"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [
+          "Centauri"
+        ],
+        "notes": "Diagnostic/debug interface. Links both Centauri (high-level API) and IOKit (direct). Potential debug surface in production."
+      },
+      "AirshipCentauriHelper": {
+        "path": "/System/Library/PrivateFrameworks/AirshipCentauriHelper.framework/AirshipCentauriHelper",
+        "deps": [
+          "Airship",
+          "CoreFoundation",
+          "IOKit",
+          "libc++.1.dylib",
+          "libSystem.B.dylib"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [
+          "Airship"
+        ],
+        "notes": "Bridge between Airship (AirDrop/proximity) and Centauri coprocessor. IOKit direct. Implies Centauri has a role in wireless proximity features."
+      }
+    },
+    "security_crypto": {
+      "SwiftCRLite": {
+        "path": "/System/Library/PrivateFrameworks/SwiftCRLite.framework/SwiftCRLite",
+        "deps": [
+          "CascadingFilters",
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "Security",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": true,
+        "private_fw_deps": [
+          "CascadingFilters"
+        ],
+        "notes": "Certificate revocation via CRLite bloom filters. Links CascadingFilters (probabilistic data structure). Security.framework for cert operations."
+      },
+      "SwiftTLS": {
+        "path": "/System/Library/PrivateFrameworks/SwiftTLS.framework/SwiftTLS",
+        "deps": [
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CryptoKit",
+          "CryptoKitPrivate",
+          "FeatureFlags",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [
+          "CryptoKitPrivate",
+          "FeatureFlags"
+        ],
+        "notes": "TLS implementation in Swift. Links CryptoKitPrivate (private crypto APIs beyond public CryptoKit). FeatureFlags dep means TLS behavior is feature-gated — potential for config-based attack surface changes."
+      },
+      "CodesignKit": {
+        "path": "/System/Library/PrivateFrameworks/CodesignKit.framework/CodesignKit",
+        "deps": [
+          "ExtensionFoundation",
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "SURPRISING: No Security.framework link. Links ExtensionFoundation — may delegate actual signing to extensions. Weak-links to Metal and Accelerate (GPU compute for signing?)."
+      },
+      "CommunicationTrust": {
+        "path": "/System/Library/PrivateFrameworks/CommunicationTrust.framework/CommunicationTrust",
+        "deps": [
+          "CommunicationsFilter",
+          "CallsUtilities",
+          "LiveCommunicationKit",
+          "CallsPersistence",
+          "CallsXPC",
+          "TelephonyUtilities",
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "Contacts",
+          "CoreFoundation",
+          "SensitiveContentAnalysis",
+          "SwiftData",
+          "ArgumentParserInternal",
+          "CallHistory",
+          "CorePhoneNumbers",
+          "FTServices",
+          "IDSFoundation",
+          "PeopleSuggester",
+          "UserManagement",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [
+          "CommunicationsFilter",
+          "CallsUtilities",
+          "CallsPersistence",
+          "CallsXPC",
+          "TelephonyUtilities",
+          "ArgumentParserInternal",
+          "CallHistory",
+          "CorePhoneNumbers",
+          "FTServices",
+          "IDSFoundation",
+          "PeopleSuggester",
+          "UserManagement"
+        ],
+        "notes": "SURPRISING: Massive dependency tree for a 'trust' framework — 19 deps including SwiftData, SensitiveContentAnalysis, Contacts, PeopleSuggester. More of a 'communication safety' framework than pure crypto trust. Links FTServices/IDSFoundation (iMessage infra). ArgumentParserInternal is unusual — CLI tool disguised as framework?"
+      },
+      "SecureMessaging": {
+        "path": "/System/Library/PrivateFrameworks/SecureMessaging.framework/SecureMessaging",
+        "deps": [
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "CryptoKit",
+          "Security",
+          "CoreAnalytics",
+          "FeatureFlags",
+          "IDSFoundation",
+          "SwiftMLS",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": true,
+        "private_fw_deps": [
+          "CoreAnalytics",
+          "FeatureFlags",
+          "IDSFoundation",
+          "SwiftMLS"
+        ],
+        "notes": "MLS (Messaging Layer Security) implementation for iMessage. Links Security + CryptoKit + SwiftMLS. FeatureFlags means MLS rollout is gated. CoreAnalytics implies telemetry on crypto operations."
+      },
+      "SecureMessagingAgentCore": {
+        "path": "/System/Library/PrivateFrameworks/SecureMessagingAgentCore.framework/SecureMessagingAgentCore",
+        "deps": [
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation",
+          "CryptoKit",
+          "BackgroundSystemTasks",
+          "CommonUtilities",
+          "FTServices",
+          "IDS",
+          "IDSFoundation",
+          "SecureMessaging",
+          "StorageContainersPrivate",
+          "SwiftASN1Internal",
+          "SwiftMLS",
+          "libsqlite3.dylib",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [
+          "BackgroundSystemTasks",
+          "CommonUtilities",
+          "FTServices",
+          "IDS",
+          "IDSFoundation",
+          "SecureMessaging",
+          "StorageContainersPrivate",
+          "SwiftASN1Internal",
+          "SwiftMLS"
+        ],
+        "notes": "Agent daemon for MLS key management. Links sqlite3 directly (local key/state storage). SwiftASN1Internal for certificate parsing. IDS/FTServices for Apple Push/iMessage transport. BackgroundSystemTasks for key rotation scheduling."
+      },
+      "LocalAuthenticationCredentialServices": {
+        "path": "/System/Library/PrivateFrameworks/LocalAuthenticationCredentialServices.framework/LocalAuthenticationCredentialServices",
+        "deps": [
+          "SoftLinking",
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [
+          "SoftLinking"
+        ],
+        "notes": "Thin wrapper. SoftLinking dep means it dynamically resolves symbols at runtime — actual credential handling code is loaded lazily, making static analysis harder."
+      },
+      "UnblockClient": {
+        "path": "/System/Library/PrivateFrameworks/UnblockClient.framework/UnblockClient",
+        "deps": [
+          "Foundation",
+          "MobileKeyBag",
+          "Security",
+          "libMobileGestalt.dylib",
+          "CoreAnalytics",
+          "CoreServices",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation"
+        ],
+        "links_iokit": false,
+        "links_security": true,
+        "private_fw_deps": [
+          "MobileKeyBag",
+          "CoreAnalytics"
+        ],
+        "notes": "Device unlock client. MobileKeyBag = SEP keybag access (data protection keys). Security.framework + MobileGestalt (device identity). SECURITY-CRITICAL: interfaces with SEP for unlock operations."
+      },
+      "UnblockService": {
+        "path": "/System/Library/PrivateFrameworks/UnblockService.framework/UnblockService",
+        "deps": [
+          "Foundation",
+          "SampleAnalysis",
+          "UnblockClient",
+          "OSAnalytics",
+          "CoreAnalytics",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "CoreFoundation"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [
+          "SampleAnalysis",
+          "UnblockClient",
+          "OSAnalytics",
+          "CoreAnalytics"
+        ],
+        "notes": "SURPRISING: Links SampleAnalysis and OSAnalytics — crash/performance analysis frameworks in an unlock service. Diagnostics collection during unlock failures. UnblockClient does the actual SEP work."
+      }
+    },
+    "additional": {
+      "AliroReader": {
+        "path": "/System/Library/PrivateFrameworks/AliroReader.framework/AliroReader",
+        "deps": [
+          "Security",
+          "CryptoKit",
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "swift_runtime"
+        ],
+        "links_iokit": false,
+        "links_security": true,
+        "private_fw_deps": [],
+        "notes": "NFC digital key reader (Aliro standard). Security + CryptoKit for key exchange. No NFC framework link — likely uses CoreNFC via higher layer or direct NFC hardware via IOKit in a hosting daemon."
+      },
+      "XPCDistributed": {
+        "path": "/System/Library/PrivateFrameworks/XPCDistributed.framework/XPCDistributed",
+        "deps": [
+          "libswiftXPC.dylib",
+          "libSystem.B.dylib",
+          "Combine",
+          "libobjc.A.dylib",
+          "swift_runtime",
+          "libswiftDistributed.dylib"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "Swift Distributed Actors over XPC. Uses swift Distributed runtime. Combine for reactive patterns. No Security link — auth presumably handled at XPC layer."
+      },
+      "BluetoothFirmware": {
+        "path": "/System/Library/PrivateFrameworks/BluetoothFirmware.framework/BluetoothFirmware",
+        "deps": [
+          "libSystem.B.dylib"
+        ],
+        "links_iokit": false,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "MINIMAL: Only libSystem. Likely a firmware blob container or very low-level C interface. No IOKit — may use raw syscalls or mach ports."
+      },
+      "AppleGPIOUser": {
+        "path": "/System/Library/PrivateFrameworks/AppleGPIOUser.framework/AppleGPIOUser",
+        "deps": [
+          "Foundation",
+          "libobjc.A.dylib",
+          "libSystem.B.dylib",
+          "IOKit"
+        ],
+        "links_iokit": true,
+        "links_security": false,
+        "private_fw_deps": [],
+        "notes": "Userspace GPIO access via IOKit. Direct hardware pin control from userspace. SECURITY NOTE: GPIO access could toggle hardware lines (reset, enable, debug pins)."
+      }
+    }
+  },
+  "analysis": {
+    "iokit_linked": [
+      "CentauriAlphaPatchBay",
+      "CentauriBetaPatchBay",
+      "CentauriBooter",
+      "CentauriController",
+      "CentauriDiagnostic",
+      "AirshipCentauriHelper",
+      "AppleGPIOUser"
+    ],
+    "security_framework_linked": [
+      "SwiftCRLite",
+      "SecureMessaging",
+      "UnblockClient",
+      "AliroReader"
+    ],
+    "cryptokit_linked": [
+      "SwiftTLS",
+      "SecureMessaging",
+      "SecureMessagingAgentCore",
+      "AliroReader"
+    ],
+    "cross_group_deps": {
+      "centauri_to_security": "NONE — no Centauri framework links any Security/Crypto framework",
+      "security_to_centauri": "NONE — no Security/Crypto framework links any Centauri framework",
+      "note": "Complete isolation between Centauri coprocessor stack and Security/Crypto stack"
+    },
+    "trust_boundary_map": {
+      "centauri_app_to_coprocessor": [
+        "App/Daemon",
+        "-> Centauri.framework (ObjC API, no IOKit)",
+        "-> CentauriController.framework (C++, IOKit)",
+        "-> IOKit UserClient -> kernel driver",
+        "-> DART -> Centauri coprocessor"
+      ],
+      "centauri_data_plane": [
+        "CentauriAlphaPatchBay / CentauriBetaPatchBay",
+        "-> IOKit (direct, bypasses Centauri.framework)",
+        "-> kernel driver -> coprocessor"
+      ],
+      "centauri_firmware_boot": [
+        "CentauriBooter",
+        "-> AirshipCentauriHelper -> Airship (proximity)",
+        "-> CentauriController -> IOKit -> kernel",
+        "-> AppleConvergedFirmwareUpdater (firmware images)",
+        "-> MSUDataAccessor (software update)",
+        "-> MobileGestalt (device identity)"
+      ],
+      "unblock_to_sep": [
+        "UnblockService -> UnblockClient",
+        "-> MobileKeyBag (SEP keybag)",
+        "-> Security.framework",
+        "-> SEP (via MobileKeyBag mach service)"
+      ]
+    },
+    "surprising_findings": [
+      {
+        "framework": "CodesignKit",
+        "finding": "No Security.framework dependency. Links ExtensionFoundation instead. Weak-links Metal and Accelerate — may use GPU compute for signature verification.",
+        "severity": "interesting"
+      },
+      {
+        "framework": "CommunicationTrust",
+        "finding": "19 dependencies including SwiftData, SensitiveContentAnalysis, Contacts, PeopleSuggester, ArgumentParserInternal. Massive attack surface for a trust framework.",
+        "severity": "high"
+      },
+      {
+        "framework": "SwiftTLS",
+        "finding": "Links FeatureFlags — TLS behavior can be toggled via feature flags. Also links CryptoKitPrivate (private API beyond public CryptoKit).",
+        "severity": "medium"
+      },
+      {
+        "framework": "BluetoothFirmware",
+        "finding": "Only links libSystem.B.dylib — no IOKit, no Foundation, nothing. Likely firmware blob container or uses raw mach port communication.",
+        "severity": "interesting"
+      },
+      {
+        "framework": "CentauriDiagnostic",
+        "finding": "Diagnostic/debug framework ships in production with both Centauri API and direct IOKit access. Potential diagnostic backdoor if accessible.",
+        "severity": "high"
+      },
+      {
+        "framework": "AirshipCentauriHelper",
+        "finding": "Bridges Airship (AirDrop/proximity) to Centauri coprocessor — Centauri handles wireless proximity, not just generic coprocessor tasks.",
+        "severity": "medium"
+      },
+      {
+        "framework": "UnblockService",
+        "finding": "Links SampleAnalysis and OSAnalytics — crash analysis in unlock path. Could leak timing or state info about unlock attempts.",
+        "severity": "medium"
+      },
+      {
+        "framework": "LocalAuthenticationCredentialServices",
+        "finding": "Uses SoftLinking — dynamically resolves all credential handling at runtime. Static analysis will miss actual dependencies.",
+        "severity": "medium"
+      },
+      {
+        "framework": "SecureMessaging",
+        "finding": "Links CoreAnalytics — telemetry on crypto/MLS operations. Analytics from crypto code is a potential side-channel.",
+        "severity": "medium"
+      },
+      {
+        "framework": "CentauriAlphaPatchBay/CentauriBetaPatchBay",
+        "finding": "Dual data channels (Alpha/Beta) with identical dependency profiles. Both bypass Centauri.framework and go direct to IOKit — separate communication channels to coprocessor.",
+        "severity": "interesting"
+      }
+    ]
+  }
+}

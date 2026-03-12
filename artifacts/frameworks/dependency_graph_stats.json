@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "generated": "2026-03-12",
+    "platform": "macOS 26 Tahoe (25D2140)",
+    "device": "MacBook Neo (Mac17,5) — A18 Pro (t8140)",
+    "method": "dyld_info -dependents + otool -L"
+  },
+  "fan_in_top30_most_depended_upon": {
+    "description": "Libraries depended upon by the MOST public frameworks. A vulnerability here has the widest blast radius.",
+    "data": [
+      {"library": "libSystem.B.dylib", "dependents": 290, "type": "system"},
+      {"library": "libobjc.A.dylib", "dependents": 254, "type": "system"},
+      {"library": "Foundation", "dependents": 248, "type": "framework"},
+      {"library": "CoreFoundation", "dependents": 234, "type": "framework"},
+      {"library": "libswiftCore.dylib", "dependents": 147, "type": "swift-runtime"},
+      {"library": "CoreGraphics", "dependents": 111, "type": "framework"},
+      {"library": "libswift_Concurrency.dylib", "dependents": 108, "type": "swift-runtime"},
+      {"library": "libswiftos.dylib", "dependents": 103, "type": "swift-runtime"},
+      {"library": "Security", "dependents": 103, "type": "framework"},
+      {"library": "CoreServices", "dependents": 97, "type": "framework"},
+      {"library": "libc++.1.dylib", "dependents": 92, "type": "system"},
+      {"library": "libswiftObjectiveC.dylib", "dependents": 87, "type": "swift-runtime"},
+      {"library": "AppKit", "dependents": 81, "type": "framework"},
+      {"library": "SoftLinking", "dependents": 66, "type": "private-framework"},
+      {"library": "libswiftDispatch.dylib", "dependents": 62, "type": "swift-runtime"},
+      {"library": "libswiftCoreFoundation.dylib", "dependents": 61, "type": "swift-runtime"},
+      {"library": "IOKit", "dependents": 60, "type": "framework"},
+      {"library": "ImageIO", "dependents": 50, "type": "framework"},
+      {"library": "libMobileGestalt.dylib", "dependents": 48, "type": "system"},
+      {"library": "CoreAnalytics", "dependents": 44, "type": "private-framework"},
+      {"library": "QuartzCore", "dependents": 43, "type": "framework"},
+      {"library": "UniformTypeIdentifiers", "dependents": 40, "type": "framework"},
+      {"library": "Combine", "dependents": 40, "type": "framework"},
+      {"library": "libswiftUniformTypeIdentifiers.dylib", "dependents": 38, "type": "swift-runtime"},
+      {"library": "SwiftUI", "dependents": 38, "type": "framework"},
+      {"library": "IOSurface", "dependents": 34, "type": "framework"},
+      {"library": "Accelerate", "dependents": 33, "type": "framework"},
+      {"library": "libswiftObservation.dylib", "dependents": 30, "type": "swift-runtime"},
+      {"library": "Metal", "dependents": 30, "type": "framework"},
+      {"library": "CoreMedia", "dependents": 30, "type": "framework"}
+    ]
+  },
+  "fan_out_top30_private_frameworks": {
+    "description": "Private frameworks with the MOST dependencies. Largest transitive trust surface — compromise any dependency and you compromise these.",
+    "data": [
+      {"framework": "HomeKitDaemonLegacy", "dependency_count": 218},
+      {"framework": "PhotosUICore", "dependency_count": 128},
+      {"framework": "HomeKitDaemon", "dependency_count": 126},
+      {"framework": "GameStoreKit", "dependency_count": 108},
+      {"framework": "AppPredictionInternal", "dependency_count": 103},
+      {"framework": "SearchUI", "dependency_count": 92},
+      {"framework": "OmniSearch", "dependency_count": 86},
+      {"framework": "IntelligencePlatformCore", "dependency_count": 86, "note": "NEW in macOS 26"},
+      {"framework": "ActionKit", "dependency_count": 85},
+      {"framework": "ImagePlaygroundInternal", "dependency_count": 84},
+      {"framework": "SiriMessagesFlow", "dependency_count": 82},
+      {"framework": "WorkflowKit", "dependency_count": 81},
+      {"framework": "IntelligenceFlowPlannerRuntime", "dependency_count": 76, "note": "NEW in macOS 26"},
+      {"framework": "CDMFoundation", "dependency_count": 76},
+      {"framework": "PassKitCore", "dependency_count": 75},
+      {"framework": "CoreSuggestionsInternals", "dependency_count": 75},
+      {"framework": "ConversationKit", "dependency_count": 75},
+      {"framework": "SiriUI", "dependency_count": 73},
+      {"framework": "NotesUI", "dependency_count": 73},
+      {"framework": "SiriInference", "dependency_count": 72},
+      {"framework": "PhotoLibraryServices", "dependency_count": 71},
+      {"framework": "SiriAudioSupport", "dependency_count": 70},
+      {"framework": "MailUI", "dependency_count": 70},
+      {"framework": "IMDaemonCore", "dependency_count": 70},
+      {"framework": "VideosUI", "dependency_count": 69},
+      {"framework": "AOSUI", "dependency_count": 69},
+      {"framework": "IMSharedUtilities", "dependency_count": 68},
+      {"framework": "AppStoreKit", "dependency_count": 68},
+      {"framework": "AVConference", "dependency_count": 67},
+      {"framework": "SiriInformationSearch", "dependency_count": 66}
+    ]
+  },
+  "fan_out_top30_public_frameworks": {
+    "description": "Public frameworks with the MOST dependencies.",
+    "data": [
+      {"framework": "CreateML", "dependency_count": 82},
+      {"framework": "AppKit", "dependency_count": 79},
+      {"framework": "StickerKit", "dependency_count": 50},
+      {"framework": "CompositorServices", "dependency_count": 46},
+      {"framework": "CloudKit", "dependency_count": 46},
+      {"framework": "ImmersiveMediaSupport", "dependency_count": 45},
+      {"framework": "AuthenticationServices", "dependency_count": 45},
+      {"framework": "FinanceKit", "dependency_count": 43},
+      {"framework": "WidgetKit", "dependency_count": 42},
+      {"framework": "WebKit", "dependency_count": 41},
+      {"framework": "SwiftUICore", "dependency_count": 41},
+      {"framework": "Photos", "dependency_count": 40},
+      {"framework": "MediaPlayer", "dependency_count": 40},
+      {"framework": "ContactsUI", "dependency_count": 40},
+      {"framework": "SwiftUI", "dependency_count": 39},
+      {"framework": "SoundAnalysis", "dependency_count": 39},
+      {"framework": "Vision", "dependency_count": 38},
+      {"framework": "PaperKit", "dependency_count": 38},
+      {"framework": "LinkPresentation", "dependency_count": 38},
+      {"framework": "HealthKit", "dependency_count": 38},
+      {"framework": "FinanceKitUI", "dependency_count": 37},
+      {"framework": "Speech", "dependency_count": 35},
+      {"framework": "SensitiveContentAnalysis", "dependency_count": 35},
+      {"framework": "MediaToolbox", "dependency_count": 35},
+      {"framework": "CreateMLComponents", "dependency_count": 34},
+      {"framework": "RealityFoundation", "dependency_count": 33},
+      {"framework": "SpriteKit", "dependency_count": 32},
+      {"framework": "SceneKit", "dependency_count": 32},
+      {"framework": "MapKit", "dependency_count": 32},
+      {"framework": "ImagePlayground", "dependency_count": 32}
+    ]
+  },
+  "new_macos26_framework_dependencies": {
+    "description": "Dependency counts for new macOS 26 frameworks, sorted by fan-out (most deps = largest attack surface)",
+    "data": [
+      {"framework": "IntelligencePlatformCore", "deps": 86, "category": "apple-intelligence"},
+      {"framework": "IntelligenceFlowPlannerRuntime", "deps": 76, "category": "apple-intelligence"},
+      {"framework": "GenerativeExperiencesRuntime", "deps": 57, "category": "generative-ai"},
+      {"framework": "GenerativeAssistantActions", "deps": 50, "category": "generative-ai"},
+      {"framework": "IntelligenceFlowRuntime", "deps": 49, "category": "apple-intelligence"},
+      {"framework": "CoreIDVShared", "deps": 46, "category": "identity-verification"},
+      {"framework": "IntelligenceFlowContextRuntime", "deps": 44, "category": "apple-intelligence"},
+      {"framework": "IntelligenceFlowPlannerSupport", "deps": 42, "category": "apple-intelligence"},
+      {"framework": "IntelligencePlatform", "deps": 41, "category": "apple-intelligence"},
+      {"framework": "GenerativePartnerServiceUI", "deps": 35, "category": "generative-ai"},
+      {"framework": "FoundationModels", "deps": 32, "category": "generative-ai"},
+      {"framework": "GenerativeModels", "deps": 31, "category": "generative-ai"},
+      {"framework": "GenerativeAssistantUI", "deps": 30, "category": "generative-ai"},
+      {"framework": "CoreIDVUI", "deps": 30, "category": "identity-verification"},
+      {"framework": "IntelligenceFlow", "deps": 24, "category": "apple-intelligence"},
+      {"framework": "GenerativeAssistantSettings", "deps": 22, "category": "generative-ai"},
+      {"framework": "GenerativeFunctionsInstrumentation", "deps": 21, "category": "generative-ai"},
+      {"framework": "IntelligencePlatformDataActions", "deps": 20, "category": "apple-intelligence"},
+      {"framework": "GenerativeModelsFoundation", "deps": 20, "category": "generative-ai"},
+      {"framework": "GenerativeAssistantCommon", "deps": 20, "category": "generative-ai"},
+      {"framework": "PermissionKit", "deps": 17, "category": "permissions"},
+      {"framework": "IntelligencePlatformQuery", "deps": 17, "category": "apple-intelligence"},
+      {"framework": "IntelligencePlatformLibrary", "deps": 17, "category": "apple-intelligence"},
+      {"framework": "CoreIDV", "deps": 17, "category": "identity-verification"},
+      {"framework": "ODIE", "deps": 15, "category": "ml-compute"},
+      {"framework": "IntelligenceFlowContext", "deps": 15, "category": "apple-intelligence"},
+      {"framework": "IntelligenceFlowShared", "deps": 14, "category": "apple-intelligence"},
+      {"framework": "IntelligenceFlowFeedbackDataCollector", "deps": 14, "category": "apple-intelligence"},
+      {"framework": "CentauriBooter", "deps": 13, "category": "exclave-firmware"},
+      {"framework": "GenerativeExperiences", "deps": 13, "category": "generative-ai"},
+      {"framework": "IntelligenceTasksEngine", "deps": 12, "category": "apple-intelligence"},
+      {"framework": "IntelligenceFlowAppIntentsPreviewToolSupport", "deps": 12, "category": "apple-intelligence"},
+      {"framework": "GenerativePartnerService", "deps": 12, "category": "generative-ai"},
+      {"framework": "XPCDistributed", "deps": 11, "category": "ipc"},
+      {"framework": "WiFiAware", "deps": 11, "category": "networking"},
+      {"framework": "GenerativeFunctionsFoundation", "deps": 11, "category": "generative-ai"},
+      {"framework": "GenerativeExperiencesUI", "deps": 11, "category": "generative-ai"},
+      {"framework": "SwiftTLS", "deps": 10, "category": "crypto"},
+      {"framework": "IntelligencePlatformCompute", "deps": 10, "category": "apple-intelligence"},
+      {"framework": "GraphComputeRT", "deps": 10, "category": "ml-compute"},
+      {"framework": "GenerativeAssistantEnablementFlow", "deps": 10, "category": "generative-ai"},
+      {"framework": "SwiftCRLite", "deps": 9, "category": "crypto"},
+      {"framework": "GenerativeFunctions", "deps": 9, "category": "generative-ai"},
+      {"framework": "AliroReader", "deps": 9, "category": "access-control"},
+      {"framework": "IntelligenceSimulation", "deps": 7, "category": "apple-intelligence"},
+      {"framework": "CoreIDVRGBLiveness", "deps": 7, "category": "identity-verification"},
+      {"framework": "CentauriDiagnostic", "deps": 7, "category": "exclave-firmware"},
+      {"framework": "IntelligenceEngine", "deps": 6, "category": "apple-intelligence"},
+      {"framework": "ExclaveSISPTestServices", "deps": 5, "category": "exclave"},
+      {"framework": "CentauriController", "deps": 5, "category": "exclave-firmware"},
+      {"framework": "Centauri", "deps": 5, "category": "exclave-firmware"},
+      {"framework": "AppleGPIOUser", "deps": 5, "category": "hardware"},
+      {"framework": "CentauriBetaPatchBay", "deps": 4, "category": "exclave-firmware"},
+      {"framework": "CentauriAlphaPatchBay", "deps": 4, "category": "exclave-firmware"},
+      {"framework": "BluetoothFirmware", "deps": 2, "category": "bluetooth"}
+    ],
+    "totals": {
+      "total_new_frameworks_analyzed": 55,
+      "frameworks_with_no_binary": 3,
+      "note": "ExclaveFDRDecode, GraphCompute, CVAMatrix had no extractable binary (stub or empty)"
+    }
+  },
+  "fan_in_among_new_frameworks": {
+    "description": "Most commonly depended-upon libraries among the new macOS 26 frameworks specifically. These are chokepoints within the Apple Intelligence stack.",
+    "data": [
+      {"library": "libSystem.B.dylib", "count": 55},
+      {"library": "libobjc.A.dylib", "count": 51},
+      {"library": "Foundation", "count": 50},
+      {"library": "libswiftCore.dylib", "count": 45},
+      {"library": "libswiftos.dylib", "count": 42},
+      {"library": "libswift_Concurrency.dylib", "count": 37},
+      {"library": "CoreFoundation", "count": 36},
+      {"library": "libswiftObjectiveC.dylib", "count": 20},
+      {"library": "libswiftCoreFoundation.dylib", "count": 17},
+      {"library": "libswift_StringProcessing.dylib", "count": 16},
+      {"library": "libswiftDispatch.dylib", "count": 15},
+      {"library": "CoreGraphics", "count": 14},
+      {"library": "ModelCatalog", "count": 12, "note": "AI model loading — high-value target"},
+      {"library": "BiomeStreams", "count": 12, "note": "Biome telemetry pipeline"},
+      {"library": "Security", "count": 12},
+      {"library": "Combine", "count": 12},
+      {"library": "ProactiveDaemonSupport", "count": 11},
+      {"library": "IntelligencePlatformLibrary", "count": 11},
+      {"library": "GenerativeFunctionsFoundation", "count": 11},
+      {"library": "ToolKit", "count": 10, "note": "Siri tool-calling framework"},
+      {"library": "NaturalLanguage", "count": 10},
+      {"library": "CryptoKit", "count": 10},
+      {"library": "AppIntents", "count": 10},
+      {"library": "InternalSwiftProtobuf", "count": 9, "note": "Protobuf parsing — deserialization surface"},
+      {"library": "IntelligenceFlowShared", "count": 9},
+      {"library": "IOKit", "count": 9},
+      {"library": "CoreServices", "count": 9},
+      {"library": "TokenGenerationCore", "count": 8, "note": "LLM token generation"},
+      {"library": "GenerativeModels", "count": 8},
+      {"library": "FeatureFlags", "count": 8}
+    ]
+  },
+  "circular_dependencies": {
+    "description": "No true circular dependencies found among new frameworks, but there are dense interconnection clusters that function as near-cycles.",
+    "notable_clusters": [
+      {
+        "cluster": "Intelligence Flow Mesh",
+        "members": ["IntelligenceFlow", "IntelligenceFlowShared", "IntelligenceFlowContext", "IntelligenceFlowPlannerSupport", "IntelligenceFlowPlannerRuntime", "IntelligenceFlowRuntime", "IntelligenceFlowContextRuntime"],
+        "pattern": "DAG with IntelligenceFlowShared as root, but PlannerRuntime pulls in 6 Intelligence* peers",
+        "risk": "Bug in IntelligenceFlowShared propagates to all 7 flow frameworks"
+      },
+      {
+        "cluster": "Generative Stack",
+        "members": ["GenerativeFunctionsFoundation", "GenerativeFunctions", "GenerativeModelsFoundation", "GenerativeModels", "GenerativeExperiences", "GenerativeExperiencesRuntime"],
+        "pattern": "Layered DAG: Foundation->Functions->Models->Experiences. GenerativeModels re-exports GenerativeModelsFoundation.",
+        "risk": "GenerativeFunctionsFoundation is foundation for entire Generative stack — 11 frameworks depend on it"
+      },
+      {
+        "cluster": "Intelligence-Generative Bridge",
+        "members": ["IntelligencePlatformCore", "GenerativeExperiencesRuntime"],
+        "pattern": "IntelligencePlatformCore links GenerativeFunctions+Foundation+Models+ModelsFoundation. GenerativeExperiencesRuntime links IntelligencePlatform+FlowContext+FlowShared+PlatformLibrary.",
+        "risk": "These two frameworks bridge the Intelligence and Generative stacks — compromise either to pivot between stacks"
+      }
+    ]
+  },
+  "surprising_linkages": [
+    {
+      "framework": "IntelligencePlatformCore",
+      "surprise": "Links HealthKit, CoreMotion, Speech — Intelligence platform has direct access to health data, motion sensors, and speech recognition",
+      "security_implication": "Compromise of Intelligence platform could yield biometric and health data"
+    },
+    {
+      "framework": "IntelligenceFlowPlannerRuntime",
+      "surprise": "Links OmniSearch, SiriInference, SiriNaturalLanguageParsing, VectorSearch, LLMCache — full search and LLM pipeline in one framework",
+      "security_implication": "76 dependencies = massive transitive trust surface for the AI planner"
+    },
+    {
+      "framework": "CoreIDVShared",
+      "surprise": "Links NearField, SEService, CryptoTokenKit, DeviceIdentity, LocalAuthentication, Vision — full identity verification with NFC, Secure Element, biometrics, and computer vision",
+      "security_implication": "Identity verification framework has direct hardware access to SE and NFC"
+    },
+    {
+      "framework": "GenerativeAssistantActions",
+      "surprise": "Links PDFKit, MobileKeyBag — AI assistant actions can read PDFs and access keychain",
+      "security_implication": "Tool-calling framework with document parsing + credential access"
+    },
+    {
+      "framework": "CentauriBooter",
+      "surprise": "Links AppleConvergedFirmwareUpdater, MSUDataAccessor — Centauri (exclave) booter handles firmware updates",
+      "security_implication": "Firmware update path for Secure Exclave — persistence vector if compromised"
+    },
+    {
+      "framework": "GenerativeExperiencesRuntime",
+      "surprise": "Links MobileKeyBag, ConfigurationProfiles, RegulatoryDomain — AI experiences runtime has access to key material and MDM profiles",
+      "security_implication": "AI runtime with credential store and enterprise management access"
+    },
+    {
+      "framework": "XPCDistributed",
+      "surprise": "Links libswiftDistributed.dylib — uses Swift distributed actors over XPC",
+      "security_implication": "New IPC primitive — distributed actor protocol may have novel serialization bugs"
+    },
+    {
+      "framework": "ODIE",
+      "surprise": "Links Metal, IOSurface with Accelerate — on-device inference engine with direct GPU access",
+      "security_implication": "Minimal dependency count (15) but direct GPU/memory mapping — hardware-adjacent attack surface"
+    },
+    {
+      "framework": "FoundationModels",
+      "surprise": "Links TokenGeneration, TokenGenerationCore, SensitiveContentAnalysisML — public API for on-device LLM with content filtering",
+      "security_implication": "Public framework (developer-accessible) wrapping LLM inference — potential for prompt injection via app API"
+    }
+  ],
+  "security_analysis": {
+    "critical_chokepoints": [
+      {
+        "library": "ModelCatalog",
+        "reason": "12 new frameworks depend on it. Controls which ML models get loaded. Compromise = load malicious model across entire Intelligence stack.",
+        "dependers": ["IntelligenceFlow", "IntelligenceFlowPlannerRuntime", "IntelligenceFlowPlannerSupport", "IntelligencePlatform", "IntelligencePlatformCore", "GenerativeModels", "GenerativeModelsFoundation", "GenerativeExperiences", "GenerativeExperiencesRuntime", "GenerativePartnerService", "GenerativePartnerServiceUI", "FoundationModels"]
+      },
+      {
+        "library": "TokenGenerationCore",
+        "reason": "8 frameworks depend on it. Core LLM token generation. Bugs here affect all on-device AI inference.",
+        "dependers": ["IntelligenceFlowPlannerRuntime", "GenerativeAssistantActions", "GenerativeAssistantCommon", "GenerativeModels", "GenerativeExperiencesRuntime", "GenerativePartnerService", "GenerativePartnerServiceUI", "FoundationModels"]
+      },
+      {
+        "library": "InternalSwiftProtobuf",
+        "reason": "9 frameworks depend on it. Protobuf deserialization is a common source of memory corruption bugs.",
+        "dependers": ["IntelligenceFlow", "IntelligenceFlowFeedbackDataCollector", "IntelligenceFlowPlannerSupport", "IntelligenceFlowRuntime", "IntelligencePlatformCore", "IntelligencePlatformDataActions", "IntelligencePlatformLibrary", "IntelligencePlatformQuery", "GenerativeExperiencesRuntime"]
+      },
+      {
+        "library": "ToolKit",
+        "reason": "10 frameworks depend on it. Siri tool-calling framework — dispatches actions to apps. Compromise = arbitrary action execution.",
+        "dependers": ["IntelligenceFlow", "IntelligenceFlowShared", "IntelligenceFlowContext", "IntelligenceFlowPlannerSupport", "IntelligenceFlowPlannerRuntime", "IntelligenceFlowRuntime", "IntelligenceFlowFeedbackDataCollector", "IntelligenceFlowAppIntentsPreviewToolSupport", "GenerativeAssistantActions"]
+      }
+    ],
+    "attack_surface_summary": {
+      "total_new_frameworks": 55,
+      "total_dependencies_across_new_frameworks": 1198,
+      "average_deps_per_framework": 21.8,
+      "frameworks_with_40_plus_deps": 9,
+      "frameworks_in_shared_cache_only": 52,
+      "frameworks_with_on_disk_binary": 3,
+      "categories": {
+        "apple-intelligence": 18,
+        "generative-ai": 17,
+        "identity-verification": 4,
+        "exclave-firmware": 6,
+        "crypto": 2,
+        "ml-compute": 2,
+        "networking": 1,
+        "ipc": 1,
+        "permissions": 1,
+        "access-control": 1,
+        "hardware": 1,
+        "bluetooth": 1
+      }
+    }
+  }
+}

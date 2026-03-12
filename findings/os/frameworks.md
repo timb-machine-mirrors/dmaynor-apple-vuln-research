@@ -182,4 +182,8 @@ Key dependency chains for security analysis:
 
 ## Artifacts
 - `artifacts/frameworks/framework_inventory.json` — structured inventory with all counts and categorizations
+- `artifacts/frameworks/intelligence_deps.json` — Intelligence stack dependency analysis
+- `artifacts/frameworks/centauri_security_deps.json` — Centauri + Security/Crypto dependency analysis
+- `artifacts/frameworks/dependency_graph_stats.json` — system-wide fan-in/fan-out statistics
+- Dependency analysis: see `findings/os/framework-dependencies.md`
 - SDK diff available via: `diff <(ls .../MacOSX15.4.sdk/.../PrivateFrameworks/ | sort) <(ls .../MacOSX26.2.sdk/.../PrivateFrameworks/ | sort)`
