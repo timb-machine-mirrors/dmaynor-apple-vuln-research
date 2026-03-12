@@ -1,17 +1,17 @@
 # Research State
 
-## Status: READY
+## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-12
 
 ---
 
 ## Phase 1: Hardware Fingerprinting
-### 1.1 Chip Identification
-- [ ] Silicon revision, chip-id, board-id extraction
-- [ ] Core topology mapping (P-cores, E-cores, frequencies)
-- [ ] Compare chip-id against known A18 Pro variants (iPhone 16 Pro)
-- [ ] Identify any Mac-specific silicon features or fuses
+### 1.1 Chip Identification ✅
+- [x] Silicon revision, chip-id, board-id extraction — t8140, J700AP, rev B1 (0x11), fuse-rev 1
+- [x] Core topology mapping (P-cores, E-cores, frequencies) — 2P (~4.05 GHz) + 4E (~1.47 GHz), 17 P-core DVFS states
+- [x] Compare chip-id against known A18 Pro variants (iPhone 16 Pro) — same t8140, different board (J700AP vs D94AP)
+- [x] Identify any Mac-specific silicon features or fuses — SME/SME2 enabled, FPAC enabled, no MTE, no SSBS
 
 ### 1.2 Device Tree
 - [ ] Dump IODeviceTree plane
