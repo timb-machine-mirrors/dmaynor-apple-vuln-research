@@ -1,14 +1,17 @@
 CC = clang
 CFLAGS = -Wall -Wextra -O2 -arch arm64
 FRAMEWORKS = -framework IOKit -framework CoreFoundation
-TARGET = uc_scanner
+TARGETS = uc_scanner uc_fuzz
 
-all: $(TARGET)
+all: $(TARGETS)
 
-$(TARGET): uc_scanner.c
+uc_scanner: uc_scanner.c
+	$(CC) $(CFLAGS) $(FRAMEWORKS) -o $@ $<
+
+uc_fuzz: uc_fuzz.c
 	$(CC) $(CFLAGS) $(FRAMEWORKS) -o $@ $<
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGETS)
 
 .PHONY: all clean
