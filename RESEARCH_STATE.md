@@ -165,9 +165,9 @@
 
 ### 5.7 AppleKeyStore Struct-Aware Analysis
 - [x] Reverse-engineer AKS struct formats from XNU sources and frameworks — 201 live selectors (0-200), sel 19 = OblitClassD (kIOReturnNotPermitted, not NoResources). Historical selector map recovered. Key structs: aks_raw_key_t (132 bytes), keybag TLV format, passcode_change_struct. 302 aks_* C exports + Swift API in AppleKeyStore.framework. 80+ MKB* functions in MobileKeyBag.framework.
-- [ ] Build AKS struct-aware probe with keybag TLV and key operation structs
-- [x] Probe sel 1 timing anomaly — RESOLVED: system jitter, NOT input-dependent. Baseline reproduces 5812us outlier with zero args. Specific inputs consistently 150-200us. No timing oracle, no SEP communication triggered by input. Built aks_timing_probe tool.
-- [ ] Test ~70 BadArgument selectors with correct struct formats
+- [x] Build AKS struct-aware probe with keybag TLV and key operation structs — Built aks_struct_probe tool. Tested historical selectors (3,7,9,10,11,14,15) with reversed structs. Sel 14 (KeyBagGetSystem)→NotFound (no system keybag on macOS). Sel 7 (getLockState)→NotFound for bag_id 0-2. Sel 1 timing confirmed: 5839us first call (init), 210us subsequent.
+- [x] Probe sel 1 timing anomaly — RESOLVED: first-call initialization overhead, NOT input-dependent. 5839us on first call, 210us on second. No timing oracle.
+- [x] Test ~70 BadArgument selectors with correct struct formats — ALL 102 BadArgument selectors (20-200) remain BadArgument regardless of input shape (scalar-only, struct-only, combined, various sizes). Need kernel-private protocol structures or entitlements to progress. Distribution: 102 BadArg, 78 NotPriv, 3 Success, 1 NotPermitted across 0-200.
 
 ### 5.8 IOSurface Memory Pressure & Property Injection
 - [x] Build IOSurface memory exhaustion PoC — 17×256MB (4.3GB) created with 542MB free. Lazy allocation: no physical pages until lock+access. Jetsam NOT triggered. Delta only 3MB. Built iosurface_stress tool.

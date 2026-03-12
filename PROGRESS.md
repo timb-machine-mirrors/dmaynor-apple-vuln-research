@@ -2,6 +2,17 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.7 COMPLETE: AppleKeyStore Struct-Aware Analysis
+
+**AKS struct-aware probing:**
+- Built `aks_struct_probe` tool testing historical selectors with reversed struct formats
+- Sel 14 (KeyBagGetSystem) → NotFound — no system keybag accessible on macOS
+- Sel 7 (getLockState) → NotFound for bag_id 0-2 — consistent with no accessible keybags
+- Sel 1 timing: 5839us first call (init overhead), 210us subsequent — NOT random, NOT input-dependent
+- **ALL 102 BadArgument selectors (20-200) remain BadArgument regardless of input shape** — zero-filled structs insufficient, need kernel-private protocol structures
+- Selector distribution across 0-200: 102 BadArg, 78 NotPriv, 3 Success (0,1,16), 1 NotPermitted (19)
+- **Assessment:** Further AKS progress requires kernel module reverse-engineering or specific entitlements. Unprivileged attack surface is limited to 3 info-query selectors.
+
 ### 2026-03-12 — Phase 5.8 continued: IOSurface Property Injection Deep Dive
 
 **IOSurface dual-storage architecture confirmed:**

@@ -1,0 +1,120 @@
+=== AppleKeyStore Struct-Aware Probe ===
+PID: 63500, UID: 501
+
+Opened AppleKeyStore connection: 0x1407
+
+=== Group 1: Info Selectors (expected: SUCCESS) ===
+  sel   0 [initUserClient      ]: 0x00000000 (SUCCESS) 234 us sout=[0x0] struct_out=65536 [00000000000000000000000000000000...] | status query
+  sel   1 [getKeyBagInfo       ]: 0x00000000 (SUCCESS) 5814 us sout=[0x0] struct_out=65536 [00000000000000000000000000000000...] | keybag info, no args
+  sel   1 [getKeyBagInfo+sc    ]: 0x00000000 (SUCCESS) 184 us sout=[0x0] struct_out=65536 [00000000000000000000000000000000...] | keybag info, scalar=0
+  sel  16 [getOSType           ]: 0x00000000 (SUCCESS) 3 us sout=[0x0] struct_out=65536 [00000000000000000000000000000000...] | type/ready check
+
+=== Group 2: Keybag Operations (scalar-only) ===
+  sel  14 [KeyBagGetSystem     ]: 0xe00002f0 (NotFound) 109 us | get system keybag ID
+  sel   7 [getLockState        ]: 0xe00002f0 (NotFound) 98 us | lock state bag_id=0
+  sel   7 [getLockState        ]: 0xe00002f0 (NotFound) 83 us | lock state bag_id=1
+  sel   7 [getLockState        ]: 0xe00002f0 (NotFound) 81 us | lock state bag_id=2
+  sel   3 [KeyBagCopyData      ]: 0xe00002c2 (BadArgument) 9 us | copy data bag_id=0
+  sel   3 [KeyBagCopyData      ]: 0xe00002c2 (BadArgument) 4 us | copy data bag_id=1
+  sel   3 [KeyBagCopyData      ]: 0xe00002c2 (BadArgument) 4 us | copy data bag_id=2
+
+=== Group 3: Key Operations (struct input) ===
+  sel  10 [KeyWrap             ]: 0xe00002c2 (BadArgument) 2 us | wrap key bag=0 class=4
+  sel  11 [KeyUnwrap           ]: 0xe00002c2 (BadArgument) 1 us | unwrap key bag=0 class=4
+  sel   9 [UnlockDevice        ]: 0xe00002c2 (BadArgument) 7 us | unlock with empty
+  sel  15 [ChangeSecret        ]: 0xe00002c2 (BadArgument) 5 us | change empty→empty
+
+=== Group 4: Extended Selectors (20-70) ===
+  --- Pass 1: No-args scan (identifying reachable selectors) ---
+  sel  20: 0xe00002c1 (NotPrivileged)
+  sel  21: 0xe00002c1 (NotPrivileged)
+  sel  22: 0xe00002c1 (NotPrivileged)
+  sel  23: 0xe00002c2 (BadArgument)
+  sel  24: 0xe00002c2 (BadArgument)
+  sel  25: 0xe00002c2 (BadArgument)
+  sel  26: 0xe00002c2 (BadArgument)
+  sel  27: 0xe00002c2 (BadArgument)
+  sel  28: 0xe00002c2 (BadArgument)
+  sel  29: 0xe00002c2 (BadArgument)
+  sel  30: 0xe00002c2 (BadArgument)
+  sel  31: 0xe00002c2 (BadArgument)
+  sel  32: 0xe00002c2 (BadArgument)
+  sel  33: 0xe00002c1 (NotPrivileged)
+  sel  34: 0xe00002c1 (NotPrivileged)
+  sel  35: 0xe00002c2 (BadArgument)
+  sel  36: 0xe00002c1 (NotPrivileged)
+  sel  37: 0xe00002c1 (NotPrivileged)
+  sel  38: 0xe00002c1 (NotPrivileged)
+  sel  39: 0xe00002c1 (NotPrivileged)
+  sel  40: 0xe00002c2 (BadArgument)
+  sel  41: 0xe00002c1 (NotPrivileged)
+  sel  42: 0xe00002c2 (BadArgument)
+  sel  43: 0xe00002c2 (BadArgument)
+  sel  44: 0xe00002c2 (BadArgument)
+  sel  45: 0xe00002c2 (BadArgument)
+  sel  46: 0xe00002c2 (BadArgument)
+  sel  47: 0xe00002c2 (BadArgument)
+  sel  48: 0xe00002c2 (BadArgument)
+  sel  49: 0xe00002c2 (BadArgument)
+  sel  50: 0xe00002c2 (BadArgument)
+  sel  51: 0xe00002c1 (NotPrivileged)
+  sel  52: 0xe00002c2 (BadArgument)
+  sel  53: 0xe00002c1 (NotPrivileged)
+  sel  54: 0xe00002c1 (NotPrivileged)
+  sel  55: 0xe00002c2 (BadArgument)
+  sel  56: 0xe00002c2 (BadArgument)
+  sel  57: 0xe00002c2 (BadArgument)
+  sel  58: 0xe00002c2 (BadArgument)
+  sel  59: 0xe00002c1 (NotPrivileged)
+  sel  60: 0xe00002c1 (NotPrivileged)
+  sel  61: 0xe00002c1 (NotPrivileged)
+  sel  62: 0xe00002c1 (NotPrivileged)
+  sel  63: 0xe00002c2 (BadArgument)
+  sel  64: 0xe00002c2 (BadArgument)
+  sel  65: 0xe00002c1 (NotPrivileged)
+  sel  66: 0xe00002c1 (NotPrivileged)
+  sel  67: 0xe00002c1 (NotPrivileged)
+  sel  68: 0xe00002c2 (BadArgument)
+  sel  69: 0xe00002c2 (BadArgument)
+  sel  70: 0xe00002c2 (BadArgument)
+
+  --- Pass 2: Struct input on BadArgument selectors ---
+  sel  23: all shapes → BadArgument (uniform)
+  sel  24: all shapes → BadArgument (uniform)
+  sel  25: all shapes → BadArgument (uniform)
+  sel  26: all shapes → BadArgument (uniform)
+  sel  27: all shapes → BadArgument (uniform)
+  sel  28: all shapes → BadArgument (uniform)
+  sel  29: all shapes → BadArgument (uniform)
+  sel  30: all shapes → BadArgument (uniform)
+  sel  31: all shapes → BadArgument (uniform)
+  sel  32: all shapes → BadArgument (uniform)
+  sel  35: all shapes → BadArgument (uniform)
+  sel  40: all shapes → BadArgument (uniform)
+  sel  42: all shapes → BadArgument (uniform)
+  sel  43: all shapes → BadArgument (uniform)
+  sel  44: all shapes → BadArgument (uniform)
+  sel  45: all shapes → BadArgument (uniform)
+  sel  46: all shapes → BadArgument (uniform)
+  sel  47: all shapes → BadArgument (uniform)
+  sel  48: all shapes → BadArgument (uniform)
+  sel  49: all shapes → BadArgument (uniform)
+  sel  50: all shapes → BadArgument (uniform)
+  sel  52: all shapes → BadArgument (uniform)
+  sel  55: all shapes → BadArgument (uniform)
+  sel  56: all shapes → BadArgument (uniform)
+  sel  57: all shapes → BadArgument (uniform)
+  sel  58: all shapes → BadArgument (uniform)
+  sel  63: all shapes → BadArgument (uniform)
+  sel  64: all shapes → BadArgument (uniform)
+  sel  68: all shapes → BadArgument (uniform)
+  sel  69: all shapes → BadArgument (uniform)
+  sel  70: all shapes → BadArgument (uniform)
+
+=== Group 5: High Selectors (71-200) Quick Scan ===
+  Summary (71-200): 71 BadArg, 59 NotPriv, 0 other
+
+  --- Struct input on high BadArg selectors ---
+  No high selectors changed behavior with struct input
+
+=== Done ===
