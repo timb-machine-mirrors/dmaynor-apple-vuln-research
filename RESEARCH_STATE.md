@@ -20,15 +20,15 @@
 - [x] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP) — all 9 major coprocessors documented with MMIO, DART, interrupt details
 
 ### 1.3 Firmware Inventory
-- [ ] iBoot version and stage identification
-- [ ] SEP firmware version
-- [ ] AOP firmware version
-- [ ] ISP firmware version
-- [ ] ANE firmware version
-- [ ] DCP firmware version
-- [ ] Bluetooth/WiFi firmware versions
-- [ ] NVMe controller firmware
-- [ ] Compare firmware versions against iPhone 16 Pro known versions
+- [~] iBoot version and stage identification
+- [~] SEP firmware version
+- [~] AOP firmware version
+- [~] ISP firmware version
+- [~] ANE firmware version
+- [~] DCP firmware version
+- [~] Bluetooth/WiFi firmware versions
+- [~] NVMe controller firmware
+- [~] Compare firmware versions against iPhone 16 Pro known versions
 
 ### 1.4 Boot Chain
 - [ ] Secure boot policy enumeration
