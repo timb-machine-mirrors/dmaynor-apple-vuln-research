@@ -494,6 +494,26 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Findings: `findings/os/kernel-syscall-surface.md`
 - Artifacts: `artifacts/kernel-syscalls/syscall-inventory.json`
 
+### 2026-03-12 — Phase 3.3: Mach Trap Analysis
+- **54 active Mach traps** in 97-slot table (slots -10 through -96), plus 43 kern_invalid slots
+- **339 MIG routines** across 26 subsystems — message-based kernel RPC via mach_msg/mach_msg2
+- Disassembled libsystem_kernel.dylib to extract all trap numbers and decoded Exclave dispatch
+- Compared macOS 26.2 SDK MIG defs against macOS 15.4 SDK to identify new kernel interfaces
+- **Trap categories:** 16 port management, 7 VM, 3 IPC, 7 semaphore, 5 timer, 7 task/thread, 3 sched, 3 time, 2 voucher, 5 swap, 1 exclave
+- **41 traps callable by any unprivileged process** — no entitlement check at trap level
+- **Key security findings:**
+  - **P0: `_exclaves_ctl_trap` (-88)** — Single trap multiplexing **19 operation codes** for direct Exclave entry. Operations include buffer create/copyin/copyout, sensor start/stop, conclave launch, privacy indicator timing (`indicator_min_on_time` could suppress camera/mic indicators), AOE (Always-On Engine) setup/loops. Primary callers: alwaysonexclavesd (12 refs), aonsensed (2 refs, unsandboxed). 11 daemons have conclave-host entitlement.
+  - **P0: `mach_msg2_trap` (-47)** — New IPC fast path with complex retry logic. `mach_msg2_internal` retries on MACH_SEND_INTERRUPTED with masked options (AND ~0x440), retries on MACH_RCV_BODY_ERROR with further option manipulation (AND ~0x4441). Option bit manipulation edge cases could cause racy behavior. Every XPC/MIG/framework IPC call flows through this trap.
+  - **P1: `__crossarch_trap` (BSD 38)** — Completely undocumented positive-number trap in libsystem_kernel. Name suggests cross-architecture execution (Rosetta 2?). No SDK headers describe it.
+  - **P1: New MIG routine `mach_vm_update_pointers_with_remote_tags`** — PAC pointer tag management across processes. Incorrect tag updates could forge PAC signatures. Takes/returns pointer lists.
+  - **P1: `doubleagent` MIG subsystem (ID 6300)** — AppleDouble xattr handling via fileports. 4 routines: lookup/allocate/list/remove xattr. Fileport lifetime races, xattr name validation (127 bytes), 34KB structured return buffer.
+  - **P2: New MIG `mach_vm_deferred_reclamation_buffer_query`** — Reveals VM layout (address + size) of target task's deferred reclamation buffer. Information disclosure.
+  - **P2: New MIG `mach_memory_entry_get_page_counts`** — Returns resident/dirty/swapped counts. Side channel for memory access patterns.
+  - **Hardening: `task_for_pid` trap still in table** but gate entitlement `task-for-pid-allow` removed from ALL system binaries in macOS 26.
+- **MIG subsystem sizes:** task (68 routines), mach_vm (49), mach_port (43), thread_act (31), vm_map (29), mach_host (28), host_priv (23)
+- Findings: `findings/os/mach-trap-analysis.md`
+- Artifacts: `artifacts/mach-traps/mach-trap-inventory.json`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
