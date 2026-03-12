@@ -2,6 +2,18 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.3: alwaysonexclavesd Deep Analysis
+- **197KB Swift daemon**, root, **NO sandbox**, auto-restart on crash/exit/demand
+- Launches `com.apple.conclave.AlwaysOnExclaves` via `exclaves_launch_conclave()`
+- Runs AOE worker + message threads via `_exclaves_ctl_trap` (Mach trap -88)
+- XPC forwarder on `com.apple.alwaysonexclaves` with entitlement check
+- Links `Tightbeam.framework` (IPC) + `AlwaysOnExclavesServices.framework` (in shared cache)
+- Only 1 entitlement: `com.apple.private.exclaves.conclave-host`
+- **Low code complexity but HIGH blast radius** — root + no sandbox + Exclave access
+- Exclave hosts: always-on audio (LPMic/Siri hotword), sensors, sound analysis, credential management
+- **Sandbox should be added** — daemon's actual requirements (Mach listener, sysctl read, Exclave traps, pthread) are all expressible in deny-default profile
+- Finding: `findings/os/alwaysonexclavesd-analysis.md`
+
 ### 2026-03-12 — Phase 5.3: Exclave Framework Service Mapping
 - **7 named ExclaveOS kernel services:** AlwaysOnExclavesProxy, ExclaveIndicatorController, FrameMint, LogServer_xnuproxy, PanicInit, Stackshot, SensorCopyRequest
 - **9 conclave-host daemons** joining named conclaves: alwaysonexclavesd, aonsensed, corespeechd, coreaudiod, WindowServer, appleh16camerad, bluetoothd, mobileassetd, init_exclavekit

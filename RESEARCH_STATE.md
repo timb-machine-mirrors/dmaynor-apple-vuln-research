@@ -141,7 +141,7 @@
 - [x] Map all Exclave services and their host daemons — 7 named ExclaveOS kernel services (AlwaysOnExclavesProxy, ExclaveIndicatorController, FrameMint, LogServer_xnuproxy, PanicInit, Stackshot, SensorCopyRequest), 9 conclave-host daemons, 3 loaded kexts (ExclavesAudioKext, ExclaveSEPManagerProxy, ExclaveKextClient), 100MB arm64e ExclaveOS dyld shared cache with 82+ FWs (Espresso, ML, ISP, audio), 3 mailbox channels (AOP/AOP2/DCP), 11 DART mappers. WindowServer controls indicator timing, mobileassetd can register exclave FSes, alwaysonexclavesd unsandboxed root, coreaudiod has kernel-domain access
 - [ ] Analyze ExclaveKit IPC protocol — message types, serialization
 - [ ] Investigate SPTM/TXM trust boundaries — what runs inside vs outside
-- [ ] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does
+- [x] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does — 197KB Swift daemon, root, NO sandbox, auto-restart (crash/exit/demand). Launches com.apple.conclave.AlwaysOnExclaves, runs AOE worker+message threads via _exclaves_ctl_trap. XPC forwarder with entitlement check. Links Tightbeam + AlwaysOnExclavesServices (shared cache). Only 1 entitlement (conclave-host). Low code complexity but high blast radius if compromised. Exclave hosts always-on audio/sensors/ML. Sandbox should be added — requirements are narrow and expressible.
 
 ### 5.4 Unprivileged IOKit UserClient Fuzzing Targets
 - [ ] Build PoC to open each of the 21 unprivileged UserClients
