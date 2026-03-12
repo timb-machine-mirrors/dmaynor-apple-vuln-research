@@ -102,6 +102,7 @@
 - [x] Network stack entry points — 15 interfaces, 12 Skywalk syscalls (0x1f7-0x202), 589 NECP policies, 15 network daemons, 1 TCP + 4 UDP listeners, 9 Bonjour services, NO active firewall/PF filtering, vsock present, net.tracker new
 
 ## Phase 4: Cross-Platform Diff
+**BLOCKED: M5 Air is physically unopened. Requires human to set up hardware.**
 - [ ] Set up M5 Air for comparison
 - [ ] Run same enumeration on M5
 - [ ] Automated diff of all findings
@@ -120,4 +121,30 @@
 - [x] Document ANE kernel driver (AppleH13CamIn/ANE kexts) attack surface — 6 UserClient classes, 281KB kext (3rd largest coprocessor), Exclave proxy with 4 upcall handlers + 8 TB_FATAL panic paths, IOSurface DMA race condition pattern, all UserClients entitlement-gated but DirectPath clients sandboxed open to all apps
 
 ## Phase 5: Deep Dives
-(Populated after Phase 4 analysis — plus ANE findings from 3.4)
+
+### 5.1 MediaTek MT7932 WiFi/BT Deep Dive
+- [~] Reverse-engineer DriverKit DEXT binary — exported classes, external methods, command dispatch
+- [ ] Enumerate WiFi management interfaces — private IOCTLs, Apple80211 commands, NAN/WiFi Aware
+- [ ] Analyze BT DEXT with test-driver entitlement — what does test-driver enable, can it be reached?
+- [ ] Map firmware loading path — where firmware lives, update mechanism, signature verification
+- [ ] Investigate allow-any-userclient-access — what UserClient types exist, what methods are exposed
+- [ ] Compare MTK driver attack surface vs BCM (historical CVEs as reference)
+
+### 5.2 Apple Intelligence IPC Deep Dive
+- [ ] Map all Intelligence Mach services and their access requirements
+- [ ] Analyze tool-calling framework — how third-party tools are invoked, trust boundaries
+- [ ] Investigate credential storage for third-party AI services
+- [ ] Trace data flow from user input through Intelligence pipeline to model
+- [ ] Check for prompt injection vectors in system tool chain
+
+### 5.3 Exclave Framework Deep Dive
+- [ ] Map all Exclave services and their host daemons
+- [ ] Analyze ExclaveKit IPC protocol — message types, serialization
+- [ ] Investigate SPTM/TXM trust boundaries — what runs inside vs outside
+- [ ] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does
+
+### 5.4 Unprivileged IOKit UserClient Fuzzing Targets
+- [ ] Build PoC to open each of the 21 unprivileged UserClients
+- [ ] Enumerate external methods per UserClient — method count, input/output structs
+- [ ] Identify highest-value targets based on method count and kernel access
+- [ ] Create fuzzing harness framework for IOKit UserClients
