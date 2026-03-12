@@ -272,6 +272,22 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - **TCC analysis:** TCC.db now **completely inaccessible** in macOS 26 (was readable in macOS 15) — closes info-disclosure vector. 77 TCC service constants, **15 new** (AccessoryNotifications, BluetoothWhileInUse, Calls, ContactlessAccess, FinancialData, MicrophoneInjection, SecureElementAccess, VirtualMachineNetworking, etc.). **No Apple Intelligence TCC services** — AI permissions handled outside TCC. tccd relocated into TCC.framework. New PermissionKit.framework (public, Swift) with time-limited grants. 7 bypass vectors identified (tccd XPC = critical, identity assumption = high).
 - **Secure boot attestation:** Full SHA2-384 Image4 chain: SecureROM → iBoot 13822.81.10 → **SPTM + TXM** (replaces PPL — newer, less-audited) → kernel → kext collections → 3 cryptexes (OS, App, ExclaveOS). 12 SEP endpoints. No discrete Secure Element (integrated SEP). All boot objects verified against single manifest hash. Identical t8140 silicon = iPhone 16 Pro parity for all boot chain vulnerabilities.
 
+### 2026-03-12 — Phase 2.7: System Daemons Complete (4 of 4 subtasks)
+- Inventoried 422 system daemons with privilege levels, IPC surfaces, entitlements, and macOS 26 novelty analysis
+- **Daemon inventory:** 350 (83%) run as root, 72 as 49 unique non-root service accounts. 186 root + 107 non-root processes running at snapshot time. 55 high-value targets scored by attack surface (root + IPC + network + persistence).
+- **IPC surface mapping:** 312 daemons expose 650 named Mach services. 27 network socket listeners. 7 dual-exposure daemons (Mach + network): diagnosticd, logd, mDNSResponder, racoon, screensharing, smbd, AEServer. 119 daemons use LaunchEvents (39 activate on IOKit device matching — USB insertion triggers daemon code). 87 daemons have no registered IPC.
+- **Entitlement analysis:** 324 daemons carry entitlements, 1,782 unique keys across all daemon binaries. Most privileged: corespeechd (155), bluetoothd (142), PerfPowerServicesExtended (125). 112 daemons have TCC bypass. 11 daemons are Exclave conclave-hosts. 2 explicitly unsandboxed (aonsensed, inboxupdaterd). 4 can load trust caches (code signing bypass). 24 have NVRAM access. 79 have global Mach lookup exceptions.
+- **New daemons analysis:** 47 daemons carry macOS 26 / A18 indicators. ~8 appear entirely new: alwaysonexclavesd, centaurid, modelcatalogd, modelmanagerd, appleh16camerad, liquiddetectiond, ecosystemd, ecosystemanalyticsd. 25 existing daemons gained Intelligence platform entitlements. 11 gained Exclave capabilities. 7 gained Centauri access.
+- **Key findings:**
+  - **bluetoothd (score 20, 142 entitlements, 15 Mach services)** — #1 daemon target. Root, MediaTek MT7932, Centauri access, wireless-reachable.
+  - **corespeechd (155 entitlements)** — Most entitled daemon. Exclave + Intelligence + ANE + speech training. Runs as _corespeechd.
+  - **mobileassetd** — Can register Exclave filesystems AND manage generative model assets. Supply-chain attack vector for Exclave environment.
+  - **Intelligence entitlements in 25 existing daemons** — AI attack surface woven throughout daemon landscape, not isolated to AI services.
+  - **aonsensed** — Unsandboxed + Exclave conclave-host + CoreML neural engine. Unusual privilege combination for a sensor daemon.
+  - **dasd (94 entitlements, root, temporary-sandbox)** — Activity scheduler with wide privileges, minimal sandbox.
+  - **39 IOKit-triggered daemons** — USB device insertion triggers daemon activation before user interaction.
+  - **83% root dominance** — macOS daemon privilege model is significantly less de-privileged than iOS.
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
