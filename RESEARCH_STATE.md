@@ -82,7 +82,7 @@
 
 ## Phase 3: Attack Surface Mapping
 ### 3.1 External Interfaces
-- [~] USB-C controller and capabilities
+- [x] USB-C controller and capabilities — 2 USB-C ports (no Thunderbolt!), AppleT8140USBXHCI (Synopsys DWC3), single DART ID 7, SN201202x PD controllers on SPMI, UARP PD daemon in training-wheels sandbox
 - [ ] WiFi chipset and driver analysis
 - [ ] Bluetooth stack analysis (MTK_7932)
 - [ ] NFC/UWB presence check

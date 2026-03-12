@@ -288,6 +288,23 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **39 IOKit-triggered daemons** — USB device insertion triggers daemon activation before user interaction.
   - **83% root dominance** — macOS daemon privilege model is significantly less de-privileged than iOS.
 
+### 2026-03-12 — Phase 3.1: USB-C Controller and Capabilities
+- **2 USB-C ports, NO Thunderbolt** — dramatically reduced external attack surface vs M-series MacBooks
+- USB controller: `AppleT8140USBXHCI` (Synopsys DWC3 IP, T8140-specific driver)
+- ATC PHY: `atc-phy,t8130` (reused from A17 Pro / iPhone 15 Pro)
+- Single DART ID 7 (`dart,t8110`, reused from M3) protects all USB DMA — single point of failure
+- USB-C PD: Two Apple SN201202x controllers on SPMI bus, firmware-updatable via UARP
+- MagSafe: `AppleDockConnectAIC` inductive port, proprietary accessory protocol
+- USB device mode explicitly disabled (`usb-device-disable = 1`)
+- 20 USB-related kexts loaded, 5 DriverKit serial DEXTs, 9+ UserClient classes
+- **Key security findings:**
+  - **UARPUpdaterServiceUSBPD runs in training-wheels sandbox** — `(allow (with report) default)` means no enforcement. This daemon holds AppleHPMUserClient (direct PD controller kernel interface). Compromising it grants PD firmware update capability.
+  - **Single DART for all USB** — DART ID 7 bypass exposes entire USB subsystem
+  - **Apple UVDM protocol active on Port 1** — vendor-defined messages over CC line for DFU/diagnostics
+  - **AppleUSBUserHCI** — virtual HCI kext loaded, could allow virtual USB device injection from userspace
+  - **No Thunderbolt = no external PCIe DMA** — positive security finding, eliminates major M-series attack class
+  - **Synopsys DWC3 IP** — well-known USB controller with historical CVEs, Apple-customized
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
