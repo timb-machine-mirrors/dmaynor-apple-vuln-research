@@ -338,6 +338,44 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **No Thunderbolt = no external PCIe DMA** — positive security finding, eliminates major M-series attack class
   - **Synopsys DWC3 IP** — well-known USB controller with historical CVEs, Apple-customized
 
+### 2026-03-12 — Phase 3.1: NFC/UWB Presence Check
+- **NFC: PRESENT** — Apple Stockholm NFC controller on SPMI bus
+  - `nfc,primary,spmi` with 7 interrupts, model `0x60` (NXP PN5xx/SN2xx)
+  - `AppleStockholmControl.kext` loaded, `nfcd` daemon runs as `_applepay`
+  - SEP Secure Storage Element (SSE) with 3 UserClients (nfcd, passd, seserviced)
+  - Used for Apple Pay — NFC transactions route through SEP
+  - **Security:** `nfc.log = Yes` in production (debug logging), nfcd has firmware restore entitlements, SPMI bus shared with PMU
+  - No CoreNFC on macOS (reduced third-party attack surface vs iPhone)
+- **UWB: NOT PRESENT** — No U1/U2/U3 chip on MacBook Neo
+  - AOP firmware has `aop_rose_ctrl` wake reason but `rose` actions are empty (`{}`)
+  - `nearbyd` daemon runs with Rose (UWB) entitlements but operates BT-only
+  - NearbyInteraction.framework present but limited to BT ranging
+  - Eliminates entire wireless ranging attack surface present on iPhone 16 Pro
+  - Software stubs grant unnecessary UWB entitlements to nearbyd
+
+### 2026-03-12 — Phase 3.1: Sensor Inventory Complete
+- **14+ sensor subsystems** identified, managed through AOP (Always-On Processor)
+- **AOP sensor endpoints decoded:** 15+ SPU functions, 16+ AOP wake reasons
+- Sensors inherited from iPhone 16 Pro t8140 SoC — many iPhone-specific sensor stubs in AOP
+- **Key sensors:**
+  - **ALS:** CT817 chip, AOP SPU HID, no color support
+  - **Touch ID (Mesa):** SensorID 13142, SPI bus, Platinum sub-processor in AOP, self-test OK
+  - **IMU:** Accelerometer + gyroscope + compass via AOP SPU
+  - **Liquid detection:** 2 sensors (one per USB-C port), `liquiddetectiond` daemon, IOPort-triggered
+  - **Temperature:** SMC multi-point thermal (mTPLmTLL), NVMe temp sensor, 20+ PMU power sensors
+  - **Camera:** H16-specific ISP, appleh16camerad daemon, 67MB MMIO/7 DARTs
+  - **Microphones:** Always-on voice trigger, LPMicInjection low-power path, sound analysis, audio dosimetry
+  - **Proximity:** `aop_prox` — wake-on-approach
+  - **Trackpad (MTP):** Force Touch, dedicated coprocessor, gesture/touch SPU endpoints
+  - **Activity:** Pedometer, impact detection, workout detection, sedentary alarm via `aonsensed`
+- **AOP codenames decoded:** Platinum=Touch ID, Mesa=fingerprint HW, Rose=UWB (stub), Romeo/Juliet=accessory events, CT817=ALS, TTW=Tap-to-Wake
+- **Key security findings:**
+  - `aonsensed` is UNSANDBOXED with Exclave conclave-host + CoreML neural engine + camera + Bluetooth
+  - `spu_SCMHIDDebug` debug endpoint present in production AOP firmware
+  - AOP is sensor trust root — single point of failure for all sensor data
+  - Liquid detection is new Mac attack surface (iPhone heritage)
+  - iPhone sensor stubs (heart rate, optical, workout) have code in AOP without hardware
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

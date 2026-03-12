@@ -1,0 +1,132 @@
+{
+  "date": "2026-03-12",
+  "phase": "3.1",
+  "total_sensor_subsystems": 14,
+  "sensors": [
+    {
+      "name": "Ambient Light Sensor (ALS)",
+      "chip": "CT817",
+      "bus": "AOP SPU HID",
+      "ioclass": "AppleSPUCT817",
+      "aop_endpoints": ["spu_als", "aop_threshold_als"],
+      "user_client": "AppleSPUUserClient",
+      "color_support": false,
+      "product_id": 10
+    },
+    {
+      "name": "Touch ID / Biometric (Mesa)",
+      "chip": "Mesa (SensorID 13142)",
+      "bus": "SPI (clock phase 3)",
+      "ioclass": "AppleMesaSensor",
+      "aop_endpoints": ["spu_mesa_reset", "spu_platinum"],
+      "user_client": "AppleMesaUserClient",
+      "driver": "AppleBiometricSensor.kext",
+      "self_test": "OK",
+      "monitoring": ["power", "1v8_current", "ESD_resets", "SPI_errors"]
+    },
+    {
+      "name": "Accelerometer",
+      "bus": "AOP SPU",
+      "aop_endpoints": ["Accel reports"]
+    },
+    {
+      "name": "Gyroscope",
+      "bus": "AOP SPU",
+      "aop_endpoints": ["Gyro reports"]
+    },
+    {
+      "name": "Compass / Magnetometer",
+      "bus": "AOP SPU",
+      "aop_endpoints": ["Compass reports"]
+    },
+    {
+      "name": "Liquid Detection (USB-C)",
+      "daemon": "liquiddetectiond",
+      "ioclass": "IOPortFeatureLDCM",
+      "ports_monitored": 2,
+      "mach_service": "com.apple.ldcm.ldcm-server",
+      "poll_interval_seconds": 3600,
+      "trigger": "IOKit port events"
+    },
+    {
+      "name": "Temperature (SMC)",
+      "ioclass": "AppleSMCSensorDispatcher",
+      "channels": "mTPLmTLL",
+      "timer_interval_ms": 1000,
+      "user_client": "AppleSMCSensorDispatcherUserClient",
+      "additional": ["AppleEmbeddedNVMeTemperatureSensor", "20+ AppleARMPMUPowerSensor"]
+    },
+    {
+      "name": "Camera (ISP)",
+      "driver": "AppleH16CamIn",
+      "daemon": "appleh16camerad",
+      "mmio_size": "67MB",
+      "dart_count": 7
+    },
+    {
+      "name": "Microphone Array",
+      "aop_endpoints": ["aop-audio", "aop-voicetrigger", "aop-audprov", "LPMicInjection", "audio_env_dosimetry", "sound_analysis"],
+      "always_on_voice_trigger": true,
+      "low_power_mic_injection": true
+    },
+    {
+      "name": "Proximity Sensor",
+      "aop_endpoints": ["aop_prox"],
+      "purpose": "Wake-on-approach / lid proximity"
+    },
+    {
+      "name": "Lid / Clamshell Sensor",
+      "aop_endpoints": ["aop_smart_cover"],
+      "type": "Hall effect"
+    },
+    {
+      "name": "Trackpad (MTP)",
+      "ioclass": "AppleMtpHIDDevice",
+      "aop_endpoints": ["spu_touch", "spu_gesture"],
+      "force_touch": true,
+      "bus": "SPI to MTP coprocessor"
+    },
+    {
+      "name": "Activity / Motion Sensors",
+      "daemon": "aonsensed",
+      "aop_endpoints": ["spu_activity_alarm", "spu_sedentary_alarm", "aop_workout_detected", "aop_ped_fence", "aop_impact"],
+      "unsandboxed": true,
+      "exclave_host": true,
+      "neural_engine_access": true
+    },
+    {
+      "name": "Wireless Charging Detection",
+      "aop_endpoints": ["aop_wireless_chrg", "aop_romeo_unplug_detected", "aop_juliet_unplug_detected"],
+      "purpose": "MagSafe detection"
+    }
+  ],
+  "aop_codenames": {
+    "Platinum": "Touch ID biometric processor",
+    "Mesa": "Touch ID fingerprint sensor hardware",
+    "Lisa": "Unknown sensor",
+    "Osmium": "Unknown sensor",
+    "Grape": "Unknown sensor",
+    "Opal": "Unknown sensor (has reset)",
+    "Rose": "UWB (stub, no hardware)",
+    "Romeo": "Accessory unplug detection",
+    "Juliet": "Secondary accessory unplug",
+    "Brook": "Unknown AOP function",
+    "Eclipse": "Unknown AOP function",
+    "Wombat": "Unknown AOP function",
+    "CT817": "ALS chip",
+    "CBLite": "Cable/connector event",
+    "TTW": "Tap-to-Wake"
+  },
+  "security_findings": {
+    "high": [
+      "aonsensed unsandboxed with Exclave+CoreML+camera+BT",
+      "spu_SCMHIDDebug debug endpoint in production AOP",
+      "AOP is sensor trust root - compromise affects all sensors"
+    ],
+    "medium": [
+      "Liquid detection on USB-C ports (new attack surface)",
+      "20+ PMU power sensors (power analysis vectors)",
+      "iPhone sensor stubs in AOP (code present without hardware)"
+    ]
+  }
+}

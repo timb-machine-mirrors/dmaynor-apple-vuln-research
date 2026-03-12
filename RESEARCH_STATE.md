@@ -85,8 +85,8 @@
 - [x] USB-C controller and capabilities — 2 USB-C ports (no Thunderbolt!), AppleT8140USBXHCI (Synopsys DWC3), single DART ID 7, SN201202x PD controllers on SPMI, UARP PD daemon in training-wheels sandbox
 - [x] WiFi chipset and driver analysis — MediaTek MT7932 "Sunrise/IZUBA", first MTK in Mac, DriverKit userspace driver, allow-any-userclient-access=true (CRITICAL), DEV+MFG firmware shipped, WiFi 6E, NAN/WiFi Aware interfaces
 - [x] Bluetooth stack analysis (MTK_7932) — PCIe-attached (first Mac!), test-driver entitlement in prod DEXT (CRITICAL), allow-any-userclient-access=true, 6+ UserClients, shared DART with WiFi, BT 5.2+ with ISO/LE Audio
-- [~] NFC/UWB presence check
-- [~] Sensor inventory (accelerometer, gyro, ambient light, etc.)
+- [x] NFC/UWB presence check — NFC present (Stockholm SPMI, nfcd as _applepay, SSE/SEP for Apple Pay), UWB NOT present (no U1/U2 chip, AOP rose stub empty, nearbyd BT-only fallback)
+- [x] Sensor inventory (accelerometer, gyro, ambient light, etc.) — 14+ subsystems: ALS (CT817), Touch ID (Mesa/Platinum), accel/gyro/compass via AOP, liquid detection on USB-C (new), SMC temp, ISP camera, mic array with LPMicInjection, proximity, lid, MTP trackpad, activity sensors; aonsensed unsandboxed+Exclave+CoreML, spu_SCMHIDDebug in prod
 
 ### 3.2 Internal Boundaries
 - [ ] SEP communication interface

@@ -1,0 +1,60 @@
+{
+  "date": "2026-03-12",
+  "phase": "3.1",
+  "nfc": {
+    "present": true,
+    "controller": "Apple Stockholm",
+    "bus": "SPMI",
+    "device_type": "stockholm-spmi",
+    "compatible": "nfc,primary,spmi",
+    "nfcc_model": "0x60",
+    "interrupts": 7,
+    "spmi_follower_reset": true,
+    "data_over_spmi": true,
+    "kext": "com.apple.driver.AppleStockholmControl",
+    "kext_version": "1.0.0",
+    "daemon": "/usr/libexec/nfcd",
+    "daemon_user": "_applepay",
+    "mach_services": ["com.apple.nfcd", "com.apple.nfcd.hwmanager"],
+    "user_clients": [
+      "AppleStockholmControlUserClient",
+      "AppleSSEUserClient"
+    ],
+    "sep_sse_consumers": ["nfcd", "passd", "seserviced"],
+    "debug_logging": true,
+    "frameworks": ["NearField.framework", "NearFieldPrivateServices.framework"],
+    "entitlement_count": 15,
+    "security_findings": [
+      "nfc.log=Yes in production (debug logging)",
+      "nfcd has nfrestore+nfstorage (firmware manipulation)",
+      "3 SSE UserClients = 3 SEP trust boundary crossings",
+      "SPMI bus shared with PMU and other peripherals"
+    ]
+  },
+  "uwb": {
+    "present": false,
+    "hardware_chip": null,
+    "reason": "No U1/U2/U3 chip in device tree. AOP rose entry has empty action dictionaries.",
+    "aop_rose_stub": true,
+    "aop_rose_actions": {
+      "perform-command": {},
+      "set-property": {},
+      "get-property": {}
+    },
+    "nearbyd_running": true,
+    "nearbyd_user": "_nearbyd",
+    "nearbyd_has_rose_entitlements": true,
+    "fallback": "BT-only proximity",
+    "frameworks": ["NearbyInteraction.framework", "NearbySessions.framework"],
+    "security_findings": [
+      "No UWB hardware eliminates wireless ranging attack surface",
+      "nearbyd has UWB entitlements despite no hardware",
+      "AOP firmware contains Rose code paths (shared t8140 SoC image)"
+    ]
+  },
+  "comparison_iphone16pro": {
+    "nfc": "identical (Stockholm on SPMI)",
+    "uwb": "iPhone has U2, MacBook Neo has NONE",
+    "nearby_interaction": "iPhone uses UWB+BT, MacBook Neo BT-only"
+  }
+}
