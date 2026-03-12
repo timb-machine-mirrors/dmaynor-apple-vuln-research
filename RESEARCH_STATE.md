@@ -90,7 +90,7 @@
 
 ### 3.2 Internal Boundaries
 - [x] SEP communication interface — ASCWrap v6 mailbox, 12 endpoints (cntl/hibe/stac/xars/xarm/pnon/hdcp/sbio/skdl/sse/scrd/sks), DART ID 3 with 4MB pages, 34MB TZ0, ExclaveSEPManagerProxy NEW, 106+ KeyStore UserClients, 13 kexts (313KB), SIKA enabled
-- [ ] DMA protections and IOMMU configuration
+- [~] DMA protections and IOMMU configuration
 - [ ] MMIO regions mapping
 - [ ] Inter-processor communication channels
 - [ ] Shared memory regions
