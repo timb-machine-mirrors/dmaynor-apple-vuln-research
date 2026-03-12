@@ -418,6 +418,20 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **DART tunables locked at boot** — CTRR prevents post-boot modification (positive finding)
   - All findings directly applicable to iPhone 16 Pro (same t8140/dart,t8110)
 
+### 2026-03-12 — Phase 3.2: MMIO Regions Mapping
+- **426 MMIO-mapped regions** totaling ~2.3 GB across the A18 Pro SoC
+- Physical address space spans 0x210050000 to 0x101F1A5C000
+- **Key findings:**
+  - **Shared DART control register at 0x30079C000** — single 16K page mapped by ALL 21 DARTs. Kernel write to this page could disable all IOMMU protection simultaneously.
+  - **WiFi/BT PCIe BARs at 0xB80000000** — 1MB each, external-facing, combined with DART bypass SIDs = DRAM access path from compromised firmware.
+  - **ISP = 63 MB** contiguous MMIO (2nd largest coprocessor) with 7 DART regions and bypass SID 13.
+  - **MCC (Memory Controller) = 752 MB** — largest single mapping, DRAM controller registers.
+  - **GPU/SGX = 64 MB** — largest coprocessor, 45 UserClients, separate firmware ASCs.
+  - **Multiple MMIO overlaps** between PMGR/error-handler/ANE/ISP — shared power gating coordination.
+  - **PCIe outbound window = 256 MB** at 0x1CB0000000.
+  - **VRAM = 87 MB**, PRAM = 1 MB exposed at high physical addresses.
+  - **ESM (Exclave Security Manager) = only 16K** — deliberately minimal.
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

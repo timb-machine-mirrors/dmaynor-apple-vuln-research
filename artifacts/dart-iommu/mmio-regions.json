@@ -1,0 +1,2991 @@
+{
+  "chip": "t8140 (A18 Pro)",
+  "total_regions": 426,
+  "total_mmio_bytes": 2411387728,
+  "address_space_start": "0x210050000",
+  "address_space_end": "0x101f1a5c000",
+  "regions": [
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x210050000",
+      "size": 8192,
+      "end": "0x210052000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210050000",
+      "size": 15667200,
+      "end": "0x210f41000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210050000",
+      "size": 65536,
+      "end": "0x210060000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x210150000",
+      "size": 8192,
+      "end": "0x210152000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210150000",
+      "size": 65536,
+      "end": "0x210160000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x210250000",
+      "size": 8192,
+      "end": "0x210252000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210250000",
+      "size": 65536,
+      "end": "0x210260000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x210350000",
+      "size": 8192,
+      "end": "0x210352000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210350000",
+      "size": 65536,
+      "end": "0x210360000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210e20000",
+      "size": 8192,
+      "end": "0x210e22000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210e40000",
+      "size": 36864,
+      "end": "0x210e49000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210e50000",
+      "size": 15208448,
+      "end": "0x211cd1000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x210e70000",
+      "size": 4096,
+      "end": "0x210e71000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x210f00000",
+      "size": 8192,
+      "end": "0x210f02000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211000000",
+      "size": 16728064,
+      "end": "0x211ff4000"
+    },
+    {
+      "device": "ane@F0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x211000000",
+      "size": 16728064,
+      "end": "0x211ff4000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x211050000",
+      "size": 8192,
+      "end": "0x211052000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211050000",
+      "size": 15667200,
+      "end": "0x211f41000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211050000",
+      "size": 65536,
+      "end": "0x211060000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x211150000",
+      "size": 8192,
+      "end": "0x211152000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211150000",
+      "size": 65536,
+      "end": "0x211160000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211e20000",
+      "size": 8192,
+      "end": "0x211e22000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211e40000",
+      "size": 45056,
+      "end": "0x211e4b000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211e50000",
+      "size": 15208448,
+      "end": "0x212cd1000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x211e70000",
+      "size": 4096,
+      "end": "0x211e71000"
+    },
+    {
+      "device": "arm-io@10F00000",
+      "class": "IOPlatformDevice",
+      "address": "0x211f00000",
+      "size": 8192,
+      "end": "0x211f02000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x220000000",
+      "size": 788529152,
+      "end": "0x24f000000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x220000000",
+      "size": 788529152,
+      "end": "0x24f000000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x24f000000",
+      "size": 16384,
+      "end": "0x24f004000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x24f008000",
+      "size": 32768,
+      "end": "0x24f010000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x250000000",
+      "size": 16384,
+      "end": "0x250004000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x250008000",
+      "size": 32768,
+      "end": "0x250010000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x251000000",
+      "size": 16384,
+      "end": "0x251004000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x251008000",
+      "size": 32768,
+      "end": "0x251010000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x252000000",
+      "size": 16384,
+      "end": "0x252004000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x25300a000",
+      "size": 2468,
+      "end": "0x25300a9a4"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x254000000",
+      "size": 131072,
+      "end": "0x254020000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x25f000000",
+      "size": 16384,
+      "end": "0x25f004000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x26f000000",
+      "size": 16384,
+      "end": "0x26f004000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x280900000",
+      "size": 32768,
+      "end": "0x280908000"
+    },
+    {
+      "device": "dart-sep@70B80000",
+      "class": "AppleARMIODevice",
+      "address": "0x280b80000",
+      "size": 131072,
+      "end": "0x280ba0000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x280d00000",
+      "size": 262144,
+      "end": "0x280d40000"
+    },
+    {
+      "device": "sep@72600000",
+      "class": "AppleARMIODevice",
+      "address": "0x282050000",
+      "size": 393216,
+      "end": "0x2820b0000"
+    },
+    {
+      "device": "sep@72600000",
+      "class": "AppleARMIODevice",
+      "address": "0x282600000",
+      "size": 557056,
+      "end": "0x282688000"
+    },
+    {
+      "device": "ave@75100000",
+      "class": "AppleARMIODevice",
+      "address": "0x284000000",
+      "size": 16777216,
+      "end": "0x285000000"
+    },
+    {
+      "device": "ave@75100000",
+      "class": "AppleARMIODevice",
+      "address": "0x285050000",
+      "size": 16384,
+      "end": "0x285054000"
+    },
+    {
+      "device": "dart-ave@75080000",
+      "class": "AppleARMIODevice",
+      "address": "0x285080000",
+      "size": 49152,
+      "end": "0x28508c000"
+    },
+    {
+      "device": "dart-ave@75080000",
+      "class": "AppleARMIODevice",
+      "address": "0x285094000",
+      "size": 16384,
+      "end": "0x285098000"
+    },
+    {
+      "device": "dart-ave@75080000",
+      "class": "AppleARMIODevice",
+      "address": "0x2850a0000",
+      "size": 49152,
+      "end": "0x2850ac000"
+    },
+    {
+      "device": "dart-ave@75080000",
+      "class": "AppleARMIODevice",
+      "address": "0x2850b0000",
+      "size": 16384,
+      "end": "0x2850b4000"
+    },
+    {
+      "device": "ave@75100000",
+      "class": "AppleARMIODevice",
+      "address": "0x285100000",
+      "size": 4571136,
+      "end": "0x28555c000"
+    },
+    {
+      "device": "ave@75100000",
+      "class": "AppleARMIODevice",
+      "address": "0x285800000",
+      "size": 8388608,
+      "end": "0x286000000"
+    },
+    {
+      "device": "jpeg0@7D000000",
+      "class": "AppleARMIODevice",
+      "address": "0x28d000000",
+      "size": 16384,
+      "end": "0x28d004000"
+    },
+    {
+      "device": "dart-jpeg0-h17p@7D020000",
+      "class": "AppleARMIODevice",
+      "address": "0x28d020000",
+      "size": 49152,
+      "end": "0x28d02c000"
+    },
+    {
+      "device": "jpeg1@7D060000",
+      "class": "AppleARMIODevice",
+      "address": "0x28d060000",
+      "size": 16384,
+      "end": "0x28d064000"
+    },
+    {
+      "device": "dart-jpeg1-h17p@7D080000",
+      "class": "AppleARMIODevice",
+      "address": "0x28d080000",
+      "size": 49152,
+      "end": "0x28d08c000"
+    },
+    {
+      "device": "scaler0@81000000",
+      "class": "AppleARMIODevice",
+      "address": "0x290000000",
+      "size": 32768,
+      "end": "0x290008000"
+    },
+    {
+      "device": "scaler0@81000000",
+      "class": "AppleARMIODevice",
+      "address": "0x291000000",
+      "size": 229376,
+      "end": "0x291038000"
+    },
+    {
+      "device": "scaler0@81000000",
+      "class": "AppleARMIODevice",
+      "address": "0x291204000",
+      "size": 16384,
+      "end": "0x291208000"
+    },
+    {
+      "device": "scaler0@81000000",
+      "class": "AppleARMIODevice",
+      "address": "0x291210000",
+      "size": 16384,
+      "end": "0x291214000"
+    },
+    {
+      "device": "dart-scaler@81260000",
+      "class": "AppleARMIODevice",
+      "address": "0x291260000",
+      "size": 131072,
+      "end": "0x291280000"
+    },
+    {
+      "device": "apr@85000000",
+      "class": "AppleARMIODevice",
+      "address": "0x294000000",
+      "size": 32768,
+      "end": "0x294008000"
+    },
+    {
+      "device": "apr@85000000",
+      "class": "AppleARMIODevice",
+      "address": "0x295000000",
+      "size": 16384,
+      "end": "0x295004000"
+    },
+    {
+      "device": "dart-apr@85020000",
+      "class": "AppleARMIODevice",
+      "address": "0x295020000",
+      "size": 131072,
+      "end": "0x295040000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300000000",
+      "size": 458752,
+      "end": "0x300070000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300000000",
+      "size": 491520,
+      "end": "0x300078000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300000000",
+      "size": 458752,
+      "end": "0x300070000"
+    },
+    {
+      "device": "dwi@F0200000",
+      "class": "AppleARMIODevice",
+      "address": "0x300200000",
+      "size": 16384,
+      "end": "0x300204000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300208000",
+      "size": 32768,
+      "end": "0x300210000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300280000",
+      "size": 524288,
+      "end": "0x300300000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300280000",
+      "size": 32768,
+      "end": "0x300288000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x30028c000",
+      "size": 16384,
+      "end": "0x300290000"
+    },
+    {
+      "device": "dart-pmp@F0300000",
+      "class": "AppleARMIODevice",
+      "address": "0x300300000",
+      "size": 49152,
+      "end": "0x30030c000"
+    },
+    {
+      "device": "dart-pmp@F0300000",
+      "class": "AppleARMIODevice",
+      "address": "0x300310000",
+      "size": 16384,
+      "end": "0x300314000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x3003c0000",
+      "size": 16384,
+      "end": "0x3003c4000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x3003c0000",
+      "size": 196608,
+      "end": "0x3003f0000"
+    },
+    {
+      "device": "ane@F0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x3003c0000",
+      "size": 196608,
+      "end": "0x3003f0000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x3003d0000",
+      "size": 16384,
+      "end": "0x3003d4000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x3003d0000",
+      "size": 16384,
+      "end": "0x3003d4000"
+    },
+    {
+      "device": "pmp@F0E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x3003d0000",
+      "size": 16384,
+      "end": "0x3003d4000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x300478000",
+      "size": 5276,
+      "end": "0x30047949c"
+    },
+    {
+      "device": "pmp@F0E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x300500000",
+      "size": 655360,
+      "end": "0x3005a0000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300700000",
+      "size": 835584,
+      "end": "0x3007cc000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300700000",
+      "size": 98304,
+      "end": "0x300718000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300700000",
+      "size": 835584,
+      "end": "0x3007cc000"
+    },
+    {
+      "device": "isp@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300700000",
+      "size": 98304,
+      "end": "0x300718000"
+    },
+    {
+      "device": "ane@F0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300700000",
+      "size": 98304,
+      "end": "0x300718000"
+    },
+    {
+      "device": "ave@75100000",
+      "class": "AppleARMIODevice",
+      "address": "0x300708000",
+      "size": 16384,
+      "end": "0x30070c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300724000",
+      "size": 16384,
+      "end": "0x300728000"
+    },
+    {
+      "device": "isp@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300724000",
+      "size": 16384,
+      "end": "0x300728000"
+    },
+    {
+      "device": "ane@F0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300724000",
+      "size": 16384,
+      "end": "0x300728000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300728000",
+      "size": 16384,
+      "end": "0x30072c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300728000",
+      "size": 16384,
+      "end": "0x30072c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300730000",
+      "size": 81920,
+      "end": "0x300744000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300760000",
+      "size": 16384,
+      "end": "0x300764000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300764000",
+      "size": 16384,
+      "end": "0x300768000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x300768000",
+      "size": 16384,
+      "end": "0x30076c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300768000",
+      "size": 16384,
+      "end": "0x30076c000"
+    },
+    {
+      "device": "mcc@F0780000",
+      "class": "AppleARMIODevice",
+      "address": "0x300780000",
+      "size": 16384,
+      "end": "0x300784000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300780000",
+      "size": 16384,
+      "end": "0x300784000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x300780000",
+      "size": 16384,
+      "end": "0x300784000"
+    },
+    {
+      "device": "dart-apcie0@90000000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-pmp@F0300000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-sep@70B80000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-sio@75060000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-usb@AF00000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-usb@AF00000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-dcp@2340000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-disp0@2300000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-dispgrt@2320000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-dcpext0@6340000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-dispext0@6300000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-scaler@81260000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-jpeg0-h17p@7D020000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-jpeg1-h17p@7D080000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-ave@75080000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-avd@71020000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-apr@85020000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "dart-ane@F1800000",
+      "class": "AppleARMIODevice",
+      "address": "0x30079c000",
+      "size": 16384,
+      "end": "0x3007a0000"
+    },
+    {
+      "device": "pmp@F0E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x300850000",
+      "size": 16384,
+      "end": "0x300854000"
+    },
+    {
+      "device": "pmp@F0E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x300e00000",
+      "size": 557056,
+      "end": "0x300e88000"
+    },
+    {
+      "device": "aic@F1000000",
+      "class": "AppleARMIODevice",
+      "address": "0x301000000",
+      "size": 1884160,
+      "end": "0x3011cc000"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x302000000",
+      "size": 16777216,
+      "end": "0x303000000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x302000000",
+      "size": 16777216,
+      "end": "0x303000000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x302800000",
+      "size": 770048,
+      "end": "0x3028bc000"
+    },
+    {
+      "device": "disp0@0",
+      "class": "AppleARMIODevice",
+      "address": "0x302800000",
+      "size": 770048,
+      "end": "0x3028bc000"
+    },
+    {
+      "device": "dispext0@4000000",
+      "class": "AppleARMIODevice",
+      "address": "0x302800000",
+      "size": 770048,
+      "end": "0x3028bc000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x302900000",
+      "size": 16384,
+      "end": "0x302904000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x308004000",
+      "size": 4096,
+      "end": "0x308005000"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x308008000",
+      "size": 4,
+      "end": "0x308008004"
+    },
+    {
+      "device": "aes@7500C000",
+      "class": "AppleARMIODevice",
+      "address": "0x308078000",
+      "size": 16384,
+      "end": "0x30807c000"
+    },
+    {
+      "device": "avd@70000000",
+      "class": "AppleARMIODevice",
+      "address": "0x308078000",
+      "size": 16384,
+      "end": "0x30807c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x308100000",
+      "size": 688128,
+      "end": "0x3081a8000"
+    },
+    {
+      "device": "dockchannel-uart@F8128000",
+      "class": "AppleARMIODevice",
+      "address": "0x30810c000",
+      "size": 4096,
+      "end": "0x30810d000"
+    },
+    {
+      "device": "dockchannel-uart@F8128000",
+      "class": "AppleARMIODevice",
+      "address": "0x308128000",
+      "size": 65536,
+      "end": "0x308138000"
+    },
+    {
+      "device": "nub-gpio@F81F0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3081f0000",
+      "size": 16384,
+      "end": "0x3081f4000"
+    },
+    {
+      "device": "secure-repair@F81F0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3081f0000",
+      "size": 16384,
+      "end": "0x3081f4000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x308200000",
+      "size": 507904,
+      "end": "0x30827c000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x308200000",
+      "size": 507904,
+      "end": "0x30827c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x308280000",
+      "size": 524288,
+      "end": "0x308300000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x308280000",
+      "size": 524288,
+      "end": "0x308300000"
+    },
+    {
+      "device": "dart-aop@FC0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a4000",
+      "size": 16384,
+      "end": "0x3082a8000"
+    },
+    {
+      "device": "dart-rsm@F99A0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a4000",
+      "size": 16384,
+      "end": "0x3082a8000"
+    },
+    {
+      "device": "dart-mtp@4800000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a4000",
+      "size": 16384,
+      "end": "0x3082a8000"
+    },
+    {
+      "device": "aop@600000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a8000",
+      "size": 8,
+      "end": "0x3082a8008"
+    },
+    {
+      "device": "admac-base-ns@3800000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a8000",
+      "size": 8,
+      "end": "0x3082a8008"
+    },
+    {
+      "device": "admac-leap-ns@3300000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a8000",
+      "size": 8,
+      "end": "0x3082a8008"
+    },
+    {
+      "device": "admac-leap-s@3200000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082a8000",
+      "size": 8,
+      "end": "0x3082a8008"
+    },
+    {
+      "device": "wdt@F82B0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082b0000",
+      "size": 16384,
+      "end": "0x3082b4000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082b8000",
+      "size": 65536,
+      "end": "0x3082c8000"
+    },
+    {
+      "device": "wdt@F82B0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082b8008",
+      "size": 4,
+      "end": "0x3082b800c"
+    },
+    {
+      "device": "wdt@F82B0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082b8020",
+      "size": 4,
+      "end": "0x3082b8024"
+    },
+    {
+      "device": "wdt@F82B0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082b802c",
+      "size": 4,
+      "end": "0x3082b8030"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x3082b8044",
+      "size": 12,
+      "end": "0x3082b8050"
+    },
+    {
+      "device": "wdt@F82B0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082bc224",
+      "size": 4,
+      "end": "0x3082bc228"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082c8000",
+      "size": 16384,
+      "end": "0x3082cc000"
+    },
+    {
+      "device": "ane@F0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082c8000",
+      "size": 16384,
+      "end": "0x3082cc000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082d0000",
+      "size": 32768,
+      "end": "0x3082d8000"
+    },
+    {
+      "device": "dock-connect@82D8008",
+      "class": "IOPlatformDevice",
+      "address": "0x3082d8008",
+      "size": 4,
+      "end": "0x3082d800c"
+    },
+    {
+      "device": "error-handler@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082dc000",
+      "size": 98304,
+      "end": "0x3082f4000"
+    },
+    {
+      "device": "aes@7500C000",
+      "class": "AppleARMIODevice",
+      "address": "0x3082dc000",
+      "size": 32768,
+      "end": "0x3082e4000"
+    },
+    {
+      "device": "nub-spmi1@F8614000",
+      "class": "AppleARMIODevice",
+      "address": "0x308600000",
+      "size": 16384,
+      "end": "0x308604000"
+    },
+    {
+      "device": "nub-spmi1@F8614000",
+      "class": "AppleARMIODevice",
+      "address": "0x308604000",
+      "size": 16384,
+      "end": "0x308608000"
+    },
+    {
+      "device": "nub-spmi1@F8614000",
+      "class": "AppleARMIODevice",
+      "address": "0x308614000",
+      "size": 16384,
+      "end": "0x308618000"
+    },
+    {
+      "device": "nub-spmi0@F8714000",
+      "class": "AppleARMIODevice",
+      "address": "0x308700000",
+      "size": 16384,
+      "end": "0x308704000"
+    },
+    {
+      "device": "nub-spmi0@F8714000",
+      "class": "AppleARMIODevice",
+      "address": "0x308704000",
+      "size": 16384,
+      "end": "0x308708000"
+    },
+    {
+      "device": "nub-spmi0@F8714000",
+      "class": "AppleARMIODevice",
+      "address": "0x308714000",
+      "size": 16384,
+      "end": "0x308718000"
+    },
+    {
+      "device": "nub-spmi-a0@F8908000",
+      "class": "AppleARMIODevice",
+      "address": "0x308900000",
+      "size": 16384,
+      "end": "0x308904000"
+    },
+    {
+      "device": "nub-spmi-a0@F8908000",
+      "class": "AppleARMIODevice",
+      "address": "0x308904000",
+      "size": 16384,
+      "end": "0x308908000"
+    },
+    {
+      "device": "nub-spmi-a0@F8908000",
+      "class": "AppleARMIODevice",
+      "address": "0x308908000",
+      "size": 16384,
+      "end": "0x30890c000"
+    },
+    {
+      "device": "rsm@F9825000",
+      "class": "AppleARMIODevice",
+      "address": "0x309825000",
+      "size": 16384,
+      "end": "0x309829000"
+    },
+    {
+      "device": "rsm@F9825000",
+      "class": "AppleARMIODevice",
+      "address": "0x3098c0000",
+      "size": 4,
+      "end": "0x3098c0004"
+    },
+    {
+      "device": "dart-rsm@F99A0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3099a0000",
+      "size": 49152,
+      "end": "0x3099ac000"
+    },
+    {
+      "device": "smc@FC600000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c050000",
+      "size": 16384,
+      "end": "0x30c054000"
+    },
+    {
+      "device": "smc@FC600000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c600000",
+      "size": 557056,
+      "end": "0x30c688000"
+    },
+    {
+      "device": "smc@FC600000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c810000",
+      "size": 256,
+      "end": "0x30c810100"
+    },
+    {
+      "device": "smc-gpio@FC820000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c820000",
+      "size": 16384,
+      "end": "0x30c824000"
+    },
+    {
+      "device": "aon-ptd@FC840000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c840000",
+      "size": 16384,
+      "end": "0x30c844000"
+    },
+    {
+      "device": "aon-ptd@FC840000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c850000",
+      "size": 16384,
+      "end": "0x30c854000"
+    },
+    {
+      "device": "aon-ptd@FC840000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c858000",
+      "size": 16384,
+      "end": "0x30c85c000"
+    },
+    {
+      "device": "aon-ptd@FC840000",
+      "class": "AppleARMIODevice",
+      "address": "0x30c860000",
+      "size": 16384,
+      "end": "0x30c864000"
+    },
+    {
+      "device": "socd-trace-ram@DE73014",
+      "class": "IOPlatformDevice",
+      "address": "0x30de73014",
+      "size": 792,
+      "end": "0x30de7332c"
+    },
+    {
+      "device": "aop@600000",
+      "class": "AppleARMIODevice",
+      "address": "0x310050000",
+      "size": 16384,
+      "end": "0x310054000"
+    },
+    {
+      "device": "aop@600000",
+      "class": "AppleARMIODevice",
+      "address": "0x310600000",
+      "size": 557056,
+      "end": "0x310688000"
+    },
+    {
+      "device": "aop@600000",
+      "class": "AppleARMIODevice",
+      "address": "0x31062c000",
+      "size": 245768,
+      "end": "0x310668008"
+    },
+    {
+      "device": "aop-gpio@824000",
+      "class": "AppleARMIODevice",
+      "address": "0x310824000",
+      "size": 16384,
+      "end": "0x310828000"
+    },
+    {
+      "device": "aop-spmi0@914000",
+      "class": "AppleARMIODevice",
+      "address": "0x310900000",
+      "size": 16384,
+      "end": "0x310904000"
+    },
+    {
+      "device": "aop-spmi0@914000",
+      "class": "AppleARMIODevice",
+      "address": "0x310904000",
+      "size": 16384,
+      "end": "0x310908000"
+    },
+    {
+      "device": "aop-spmi0@914000",
+      "class": "AppleARMIODevice",
+      "address": "0x310914000",
+      "size": 16384,
+      "end": "0x310918000"
+    },
+    {
+      "device": "aop@600000",
+      "class": "AppleARMIODevice",
+      "address": "0x310c00000",
+      "size": 1966080,
+      "end": "0x310de0000"
+    },
+    {
+      "device": "dart-aop@FC0000",
+      "class": "AppleARMIODevice",
+      "address": "0x310fc0000",
+      "size": 49152,
+      "end": "0x310fcc000"
+    },
+    {
+      "device": "aop2@1600000",
+      "class": "AppleARMIODevice",
+      "address": "0x311050000",
+      "size": 16384,
+      "end": "0x311054000"
+    },
+    {
+      "device": "aop2@1600000",
+      "class": "AppleARMIODevice",
+      "address": "0x311600000",
+      "size": 557056,
+      "end": "0x311688000"
+    },
+    {
+      "device": "aop2@1600000",
+      "class": "AppleARMIODevice",
+      "address": "0x31162c000",
+      "size": 245768,
+      "end": "0x311668008"
+    },
+    {
+      "device": "admac-leap-s@3200000",
+      "class": "AppleARMIODevice",
+      "address": "0x313200000",
+      "size": 212992,
+      "end": "0x313234000"
+    },
+    {
+      "device": "leap-s-adma-rx-0@1320C000",
+      "class": "ADMAChannelInterface",
+      "address": "0x31320c000",
+      "size": 512,
+      "end": "0x31320c200"
+    },
+    {
+      "device": "leap-s-adma-rx-0@1320C000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313214000",
+      "size": 4,
+      "end": "0x313214004"
+    },
+    {
+      "device": "leap-s-adma-rx-0@1320C000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313214100",
+      "size": 4,
+      "end": "0x313214104"
+    },
+    {
+      "device": "leap-s-adma-rx-0@1320C000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313214200",
+      "size": 4,
+      "end": "0x313214204"
+    },
+    {
+      "device": "admac-leap-ns@3300000",
+      "class": "AppleARMIODevice",
+      "address": "0x313300000",
+      "size": 212992,
+      "end": "0x313334000"
+    },
+    {
+      "device": "leap-ns-adma-tx-0@13308000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313308000",
+      "size": 512,
+      "end": "0x313308200"
+    },
+    {
+      "device": "leap-ns-adma-tx-4@13308800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313308800",
+      "size": 512,
+      "end": "0x313308a00"
+    },
+    {
+      "device": "leap-ns-adma-rx-4@1330C800",
+      "class": "ADMAChannelInterface",
+      "address": "0x31330c800",
+      "size": 512,
+      "end": "0x31330ca00"
+    },
+    {
+      "device": "leap-ns-adma-tx-0@13308000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313310000",
+      "size": 4,
+      "end": "0x313310004"
+    },
+    {
+      "device": "leap-ns-adma-tx-4@13308800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313310010",
+      "size": 4,
+      "end": "0x313310014"
+    },
+    {
+      "device": "leap-ns-adma-tx-0@13308000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313310100",
+      "size": 4,
+      "end": "0x313310104"
+    },
+    {
+      "device": "leap-ns-adma-tx-4@13308800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313310110",
+      "size": 4,
+      "end": "0x313310114"
+    },
+    {
+      "device": "leap-ns-adma-tx-0@13308000",
+      "class": "ADMAChannelInterface",
+      "address": "0x313310200",
+      "size": 4,
+      "end": "0x313310204"
+    },
+    {
+      "device": "leap-ns-adma-tx-4@13308800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313310210",
+      "size": 4,
+      "end": "0x313310214"
+    },
+    {
+      "device": "leap-ns-adma-rx-4@1330C800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313314010",
+      "size": 4,
+      "end": "0x313314014"
+    },
+    {
+      "device": "leap-ns-adma-rx-4@1330C800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313314110",
+      "size": 4,
+      "end": "0x313314114"
+    },
+    {
+      "device": "leap-ns-adma-rx-4@1330C800",
+      "class": "ADMAChannelInterface",
+      "address": "0x313314210",
+      "size": 4,
+      "end": "0x313314214"
+    },
+    {
+      "device": "admac-base-ns@3800000",
+      "class": "AppleARMIODevice",
+      "address": "0x313800000",
+      "size": 212992,
+      "end": "0x313834000"
+    },
+    {
+      "device": "base-ns-adma-tx-2@13808400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313808400",
+      "size": 512,
+      "end": "0x313808600"
+    },
+    {
+      "device": "base-ns-adma-tx-3@13808600",
+      "class": "ADMAChannelInterface",
+      "address": "0x313808600",
+      "size": 512,
+      "end": "0x313808800"
+    },
+    {
+      "device": "base-ns-adma-tx-5@13808A00",
+      "class": "ADMAChannelInterface",
+      "address": "0x313808a00",
+      "size": 512,
+      "end": "0x313808c00"
+    },
+    {
+      "device": "base-ns-adma-rx-1@1380C200",
+      "class": "ADMAChannelInterface",
+      "address": "0x31380c200",
+      "size": 512,
+      "end": "0x31380c400"
+    },
+    {
+      "device": "base-ns-adma-rx-2@1380C400",
+      "class": "ADMAChannelInterface",
+      "address": "0x31380c400",
+      "size": 512,
+      "end": "0x31380c600"
+    },
+    {
+      "device": "base-ns-adma-rx-3@1380C600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31380c600",
+      "size": 512,
+      "end": "0x31380c800"
+    },
+    {
+      "device": "base-ns-adma-tx-2@13808400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313810008",
+      "size": 4,
+      "end": "0x31381000c"
+    },
+    {
+      "device": "base-ns-adma-tx-3@13808600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31381000c",
+      "size": 4,
+      "end": "0x313810010"
+    },
+    {
+      "device": "base-ns-adma-tx-5@13808A00",
+      "class": "ADMAChannelInterface",
+      "address": "0x313810014",
+      "size": 4,
+      "end": "0x313810018"
+    },
+    {
+      "device": "base-ns-adma-tx-2@13808400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313810108",
+      "size": 4,
+      "end": "0x31381010c"
+    },
+    {
+      "device": "base-ns-adma-tx-3@13808600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31381010c",
+      "size": 4,
+      "end": "0x313810110"
+    },
+    {
+      "device": "base-ns-adma-tx-5@13808A00",
+      "class": "ADMAChannelInterface",
+      "address": "0x313810114",
+      "size": 4,
+      "end": "0x313810118"
+    },
+    {
+      "device": "base-ns-adma-tx-2@13808400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313810208",
+      "size": 4,
+      "end": "0x31381020c"
+    },
+    {
+      "device": "base-ns-adma-tx-3@13808600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31381020c",
+      "size": 4,
+      "end": "0x313810210"
+    },
+    {
+      "device": "base-ns-adma-tx-5@13808A00",
+      "class": "ADMAChannelInterface",
+      "address": "0x313810214",
+      "size": 4,
+      "end": "0x313810218"
+    },
+    {
+      "device": "base-ns-adma-rx-1@1380C200",
+      "class": "ADMAChannelInterface",
+      "address": "0x313814004",
+      "size": 4,
+      "end": "0x313814008"
+    },
+    {
+      "device": "base-ns-adma-rx-2@1380C400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313814008",
+      "size": 4,
+      "end": "0x31381400c"
+    },
+    {
+      "device": "base-ns-adma-rx-3@1380C600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31381400c",
+      "size": 4,
+      "end": "0x313814010"
+    },
+    {
+      "device": "base-ns-adma-rx-1@1380C200",
+      "class": "ADMAChannelInterface",
+      "address": "0x313814104",
+      "size": 4,
+      "end": "0x313814108"
+    },
+    {
+      "device": "base-ns-adma-rx-2@1380C400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313814108",
+      "size": 4,
+      "end": "0x31381410c"
+    },
+    {
+      "device": "base-ns-adma-rx-3@1380C600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31381410c",
+      "size": 4,
+      "end": "0x313814110"
+    },
+    {
+      "device": "base-ns-adma-rx-1@1380C200",
+      "class": "ADMAChannelInterface",
+      "address": "0x313814204",
+      "size": 4,
+      "end": "0x313814208"
+    },
+    {
+      "device": "base-ns-adma-rx-2@1380C400",
+      "class": "ADMAChannelInterface",
+      "address": "0x313814208",
+      "size": 4,
+      "end": "0x31381420c"
+    },
+    {
+      "device": "base-ns-adma-rx-3@1380C600",
+      "class": "ADMAChannelInterface",
+      "address": "0x31381420c",
+      "size": 4,
+      "end": "0x313814210"
+    },
+    {
+      "device": "mtp@4600000",
+      "class": "AppleARMIODevice",
+      "address": "0x314050000",
+      "size": 16384,
+      "end": "0x314054000"
+    },
+    {
+      "device": "mtp@4600000",
+      "class": "AppleARMIODevice",
+      "address": "0x314600000",
+      "size": 557056,
+      "end": "0x314688000"
+    },
+    {
+      "device": "dart-mtp@4800000",
+      "class": "AppleARMIODevice",
+      "address": "0x314800000",
+      "size": 49152,
+      "end": "0x31480c000"
+    },
+    {
+      "device": "dart-mtp@4800000",
+      "class": "AppleARMIODevice",
+      "address": "0x314810000",
+      "size": 16384,
+      "end": "0x314814000"
+    },
+    {
+      "device": "mtp-gpio@4838000",
+      "class": "AppleARMIODevice",
+      "address": "0x314838000",
+      "size": 16384,
+      "end": "0x31483c000"
+    },
+    {
+      "device": "dockchannel-mtp@4B00000",
+      "class": "AppleARMIODevice",
+      "address": "0x314b00000",
+      "size": 4096,
+      "end": "0x314b01000"
+    },
+    {
+      "device": "dockchannel-mtp@4B00000",
+      "class": "AppleARMIODevice",
+      "address": "0x314b14000",
+      "size": 4096,
+      "end": "0x314b15000"
+    },
+    {
+      "device": "dockchannel-mtp@4B00000",
+      "class": "AppleARMIODevice",
+      "address": "0x314b28000",
+      "size": 4096,
+      "end": "0x314b29000"
+    },
+    {
+      "device": "dockchannel-mtp@4B00000",
+      "class": "AppleARMIODevice",
+      "address": "0x314b2c000",
+      "size": 4096,
+      "end": "0x314b2d000"
+    },
+    {
+      "device": "dockchannel-mtp@4B00000",
+      "class": "AppleARMIODevice",
+      "address": "0x314b30000",
+      "size": 4096,
+      "end": "0x314b31000"
+    },
+    {
+      "device": "dockchannel-mtp@4B00000",
+      "class": "AppleARMIODevice",
+      "address": "0x314b34000",
+      "size": 4096,
+      "end": "0x314b35000"
+    },
+    {
+      "device": "gpio0@A000000",
+      "class": "AppleARMIODevice",
+      "address": "0x31a000000",
+      "size": 1048576,
+      "end": "0x31a100000"
+    },
+    {
+      "device": "isp@10000000",
+      "class": "AppleARMIODevice",
+      "address": "0x320000000",
+      "size": 67010560,
+      "end": "0x323fe8000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3228c0000",
+      "size": 49152,
+      "end": "0x3228cc000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3228d0000",
+      "size": 16384,
+      "end": "0x3228d4000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3228e0000",
+      "size": 49152,
+      "end": "0x3228ec000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x3228f4000",
+      "size": 16384,
+      "end": "0x3228f8000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x322900000",
+      "size": 49152,
+      "end": "0x32290c000"
+    },
+    {
+      "device": "dart-isp@128C0000",
+      "class": "AppleARMIODevice",
+      "address": "0x322914000",
+      "size": 16384,
+      "end": "0x322918000"
+    },
+    {
+      "device": "avd@70000000",
+      "class": "AppleARMIODevice",
+      "address": "0x380000000",
+      "size": 20987904,
+      "end": "0x381404000"
+    },
+    {
+      "device": "dart-avd@71020000",
+      "class": "AppleARMIODevice",
+      "address": "0x381020000",
+      "size": 131072,
+      "end": "0x381040000"
+    },
+    {
+      "device": "aes@7500C000",
+      "class": "AppleARMIODevice",
+      "address": "0x38500c000",
+      "size": 16384,
+      "end": "0x385010000"
+    },
+    {
+      "device": "i2c0@75010000",
+      "class": "AppleARMIODevice",
+      "address": "0x385010000",
+      "size": 16384,
+      "end": "0x385014000"
+    },
+    {
+      "device": "i2c2@75018000",
+      "class": "AppleARMIODevice",
+      "address": "0x385018000",
+      "size": 16384,
+      "end": "0x38501c000"
+    },
+    {
+      "device": "pwm@75040000",
+      "class": "AppleARMIODevice",
+      "address": "0x385040000",
+      "size": 16384,
+      "end": "0x385044000"
+    },
+    {
+      "device": "dart-sio@75060000",
+      "class": "AppleARMIODevice",
+      "address": "0x385060000",
+      "size": 131072,
+      "end": "0x385080000"
+    },
+    {
+      "device": "spi2@75108000",
+      "class": "AppleARMIODevice",
+      "address": "0x385108000",
+      "size": 16384,
+      "end": "0x38510c000"
+    },
+    {
+      "device": "spi3@7510C000",
+      "class": "AppleARMIODevice",
+      "address": "0x38510c000",
+      "size": 16384,
+      "end": "0x385110000"
+    },
+    {
+      "device": "qspi@75110000",
+      "class": "AppleARMIODevice",
+      "address": "0x385110000",
+      "size": 16384,
+      "end": "0x385114000"
+    },
+    {
+      "device": "qspi@75110000",
+      "class": "AppleARMIODevice",
+      "address": "0x385110800",
+      "size": 16384,
+      "end": "0x385114800"
+    },
+    {
+      "device": "uart0@75200000",
+      "class": "AppleARMIODevice",
+      "address": "0x385200000",
+      "size": 16384,
+      "end": "0x385204000"
+    },
+    {
+      "device": "uart4@75210000",
+      "class": "AppleARMIODevice",
+      "address": "0x385210000",
+      "size": 16384,
+      "end": "0x385214000"
+    },
+    {
+      "device": "uart5@75214000",
+      "class": "AppleARMIODevice",
+      "address": "0x385214000",
+      "size": 16384,
+      "end": "0x385218000"
+    },
+    {
+      "device": "sio@75E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x385850000",
+      "size": 16384,
+      "end": "0x385854000"
+    },
+    {
+      "device": "sio@75E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x385e00000",
+      "size": 557056,
+      "end": "0x385e88000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x389050000",
+      "size": 16384,
+      "end": "0x389054000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x389600000",
+      "size": 557056,
+      "end": "0x389688000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38b000000",
+      "size": 16777216,
+      "end": "0x38c000000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38db00000",
+      "size": 131072,
+      "end": "0x38db20000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38db90000",
+      "size": 49152,
+      "end": "0x38db9c000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dc00000",
+      "size": 16384,
+      "end": "0x38dc04000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dc20000",
+      "size": 16384,
+      "end": "0x38dc24000"
+    },
+    {
+      "device": "sart-ans@7DC50000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dc50000",
+      "size": 49152,
+      "end": "0x38dc5c000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dcc0000",
+      "size": 393216,
+      "end": "0x38dd20000"
+    },
+    {
+      "device": "sart-ans@7DC50000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dcc0000",
+      "size": 16384,
+      "end": "0x38dcc4000"
+    },
+    {
+      "device": "sart-ans@7DC50000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dd44000",
+      "size": 16384,
+      "end": "0x38dd48000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x38dd47c00",
+      "size": 16384,
+      "end": "0x38dd4bc00"
+    },
+    {
+      "device": "dart-apcie0@90000000",
+      "class": "AppleARMIODevice",
+      "address": "0x390000000",
+      "size": 131072,
+      "end": "0x390020000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x390024000",
+      "size": 16384,
+      "end": "0x390028000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x390028000",
+      "size": 32768,
+      "end": "0x390030000"
+    },
+    {
+      "device": "apcie0-piodma@80030000",
+      "class": "AppleARMIODevice",
+      "address": "0x390030000",
+      "size": 16384,
+      "end": "0x390034000"
+    },
+    {
+      "device": "apcie0-piodma@80030000",
+      "class": "AppleARMIODevice",
+      "address": "0x390034000",
+      "size": 16384,
+      "end": "0x390038000"
+    },
+    {
+      "device": "apcie0-piodma@80030000",
+      "class": "AppleARMIODevice",
+      "address": "0x390038000",
+      "size": 16384,
+      "end": "0x39003c000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x39003c000",
+      "size": 16384,
+      "end": "0x390040000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x390044000",
+      "size": 16384,
+      "end": "0x390048000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x390048000",
+      "size": 16384,
+      "end": "0x39004c000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x391024000",
+      "size": 16384,
+      "end": "0x391028000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x391028000",
+      "size": 32768,
+      "end": "0x391030000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x39103c000",
+      "size": 16384,
+      "end": "0x391040000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x391044000",
+      "size": 16384,
+      "end": "0x391048000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x391048000",
+      "size": 16384,
+      "end": "0x39104c000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x392024000",
+      "size": 16384,
+      "end": "0x392028000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x392028000",
+      "size": 32768,
+      "end": "0x392030000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x39203c000",
+      "size": 16384,
+      "end": "0x392040000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x392044000",
+      "size": 16384,
+      "end": "0x392048000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x392048000",
+      "size": 16384,
+      "end": "0x39204c000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x394000000",
+      "size": 16384,
+      "end": "0x394004000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x395044000",
+      "size": 16384,
+      "end": "0x395048000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x395046200",
+      "size": 16384,
+      "end": "0x39504a200"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x396000000",
+      "size": 16777216,
+      "end": "0x397000000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x397000000",
+      "size": 262144,
+      "end": "0x397040000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x397020000",
+      "size": 16384,
+      "end": "0x397024000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x397024000",
+      "size": 16384,
+      "end": "0x397028000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x397028000",
+      "size": 16384,
+      "end": "0x39702c000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x397040000",
+      "size": 163840,
+      "end": "0x397068000"
+    },
+    {
+      "device": "ans@79600000",
+      "class": "AppleARMIODevice",
+      "address": "0x3cdcc0000",
+      "size": 65536,
+      "end": "0x3cdcd0000"
+    },
+    {
+      "device": "ane@F0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x400000000",
+      "size": 33554432,
+      "end": "0x402000000"
+    },
+    {
+      "device": "dart-ane@F1800000",
+      "class": "AppleARMIODevice",
+      "address": "0x401800000",
+      "size": 49152,
+      "end": "0x40180c000"
+    },
+    {
+      "device": "dart-ane@F1800000",
+      "class": "AppleARMIODevice",
+      "address": "0x401810000",
+      "size": 16384,
+      "end": "0x401814000"
+    },
+    {
+      "device": "dart-ane@F1800000",
+      "class": "AppleARMIODevice",
+      "address": "0x401820000",
+      "size": 131072,
+      "end": "0x401840000"
+    },
+    {
+      "device": "dart-ane@F1800000",
+      "class": "AppleARMIODevice",
+      "address": "0x401840000",
+      "size": 131072,
+      "end": "0x401860000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x401868000",
+      "size": 32768,
+      "end": "0x401870000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x401878000",
+      "size": 16384,
+      "end": "0x40187c000"
+    },
+    {
+      "device": "event-log-handler@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x401878000",
+      "size": 16384,
+      "end": "0x40187c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x40195c000",
+      "size": 16384,
+      "end": "0x401960000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x401960000",
+      "size": 16384,
+      "end": "0x401964000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x401974000",
+      "size": 16384,
+      "end": "0x401978000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x408000000",
+      "size": 16777216,
+      "end": "0x409000000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a080000",
+      "size": 16384,
+      "end": "0x40a084000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a200000",
+      "size": 16384,
+      "end": "0x40a204000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a280000",
+      "size": 71680,
+      "end": "0x40a291800"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a28c000",
+      "size": 22528,
+      "end": "0x40a291800"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a28d000",
+      "size": 16384,
+      "end": "0x40a291000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a300000",
+      "size": 16384,
+      "end": "0x40a304000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a800000",
+      "size": 16384,
+      "end": "0x40a804000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a800000",
+      "size": 16384,
+      "end": "0x40a804000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40a980000",
+      "size": 16384,
+      "end": "0x40a984000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40aa80000",
+      "size": 16384,
+      "end": "0x40aa84000"
+    },
+    {
+      "device": "usb-drd@A280000",
+      "class": "AppleARMIODevice",
+      "address": "0x40aa84000",
+      "size": 16384,
+      "end": "0x40aa88000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40aa90000",
+      "size": 16384,
+      "end": "0x40aa94000"
+    },
+    {
+      "device": "dart-usb@AF00000",
+      "class": "AppleARMIODevice",
+      "address": "0x40af00000",
+      "size": 49152,
+      "end": "0x40af0c000"
+    },
+    {
+      "device": "dart-usb@AF00000",
+      "class": "AppleARMIODevice",
+      "address": "0x40af80000",
+      "size": 49152,
+      "end": "0x40af8c000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b000000",
+      "size": 16384,
+      "end": "0x40b004000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b000800",
+      "size": 16384,
+      "end": "0x40b004800"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b000a00",
+      "size": 16384,
+      "end": "0x40b004a00"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b001000",
+      "size": 16384,
+      "end": "0x40b005000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b002000",
+      "size": 16384,
+      "end": "0x40b006000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b002200",
+      "size": 16384,
+      "end": "0x40b006200"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b002600",
+      "size": 16384,
+      "end": "0x40b006600"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b002800",
+      "size": 16384,
+      "end": "0x40b006800"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b002a00",
+      "size": 16384,
+      "end": "0x40b006a00"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b004000",
+      "size": 16384,
+      "end": "0x40b008000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b005000",
+      "size": 4096,
+      "end": "0x40b006000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b007000",
+      "size": 16384,
+      "end": "0x40b00b000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b009000",
+      "size": 16384,
+      "end": "0x40b00d000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b00a000",
+      "size": 16384,
+      "end": "0x40b00e000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b00b000",
+      "size": 16384,
+      "end": "0x40b00f000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b00c000",
+      "size": 16384,
+      "end": "0x40b010000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b00d000",
+      "size": 16384,
+      "end": "0x40b011000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b010000",
+      "size": 16384,
+      "end": "0x40b014000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b011000",
+      "size": 16384,
+      "end": "0x40b015000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b012000",
+      "size": 16384,
+      "end": "0x40b016000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b013000",
+      "size": 16384,
+      "end": "0x40b017000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b014000",
+      "size": 16384,
+      "end": "0x40b018000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b016000",
+      "size": 16384,
+      "end": "0x40b01a000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b016400",
+      "size": 16384,
+      "end": "0x40b01a400"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b017000",
+      "size": 16384,
+      "end": "0x40b01b000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b018000",
+      "size": 16384,
+      "end": "0x40b01c000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b020000",
+      "size": 16384,
+      "end": "0x40b024000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b044000",
+      "size": 16384,
+      "end": "0x40b048000"
+    },
+    {
+      "device": "atc0-dpxbar@B04C000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b04c000",
+      "size": 16384,
+      "end": "0x40b050000"
+    },
+    {
+      "device": "atc-phy0@AA90000",
+      "class": "AppleARMIODevice",
+      "address": "0x40b050000",
+      "size": 16384,
+      "end": "0x40b054000"
+    },
+    {
+      "device": "disp0@0",
+      "class": "AppleARMIODevice",
+      "address": "0x410000000",
+      "size": 11517952,
+      "end": "0x410afc000"
+    },
+    {
+      "device": "disp0@0",
+      "class": "AppleARMIODevice",
+      "address": "0x412240000",
+      "size": 65536,
+      "end": "0x412250000"
+    },
+    {
+      "device": "dart-disp0@2300000",
+      "class": "AppleARMIODevice",
+      "address": "0x412300000",
+      "size": 49152,
+      "end": "0x41230c000"
+    },
+    {
+      "device": "dart-disp0@2300000",
+      "class": "AppleARMIODevice",
+      "address": "0x412314000",
+      "size": 16384,
+      "end": "0x412318000"
+    },
+    {
+      "device": "dart-dispgrt@2320000",
+      "class": "AppleARMIODevice",
+      "address": "0x412320000",
+      "size": 49152,
+      "end": "0x41232c000"
+    },
+    {
+      "device": "dart-dispgrt@2320000",
+      "class": "AppleARMIODevice",
+      "address": "0x412334000",
+      "size": 16384,
+      "end": "0x412338000"
+    },
+    {
+      "device": "dart-dcp@2340000",
+      "class": "AppleARMIODevice",
+      "address": "0x412340000",
+      "size": 49152,
+      "end": "0x41234c000"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412370000",
+      "size": 64,
+      "end": "0x412370040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412374000",
+      "size": 64,
+      "end": "0x412374040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412378000",
+      "size": 64,
+      "end": "0x412378040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x41237c000",
+      "size": 64,
+      "end": "0x41237c040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412380000",
+      "size": 64,
+      "end": "0x412380040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412384000",
+      "size": 64,
+      "end": "0x412384040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412388000",
+      "size": 64,
+      "end": "0x412388040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x41238c000",
+      "size": 64,
+      "end": "0x41238c040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412390000",
+      "size": 64,
+      "end": "0x412390040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412394000",
+      "size": 64,
+      "end": "0x412394040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x412398000",
+      "size": 64,
+      "end": "0x412398040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x41239c000",
+      "size": 64,
+      "end": "0x41239c040"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x4123a0000",
+      "size": 64,
+      "end": "0x4123a0040"
+    },
+    {
+      "device": "disp0@0",
+      "class": "AppleARMIODevice",
+      "address": "0x4123a8000",
+      "size": 16384,
+      "end": "0x4123ac000"
+    },
+    {
+      "device": "disp0@0",
+      "class": "AppleARMIODevice",
+      "address": "0x4123ac000",
+      "size": 16384,
+      "end": "0x4123b0000"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x4123ac050",
+      "size": 4,
+      "end": "0x4123ac054"
+    },
+    {
+      "device": "dcp0-expert@F82B8044",
+      "class": "AppleARMIODevice",
+      "address": "0x4123b8000",
+      "size": 64,
+      "end": "0x4123b8040"
+    },
+    {
+      "device": "disp0@0",
+      "class": "AppleARMIODevice",
+      "address": "0x412800000",
+      "size": 8388608,
+      "end": "0x413000000"
+    },
+    {
+      "device": "dcp@2E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x412850000",
+      "size": 16384,
+      "end": "0x412854000"
+    },
+    {
+      "device": "dcp@2E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x412e00000",
+      "size": 557056,
+      "end": "0x412e88000"
+    },
+    {
+      "device": "dcp@2E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x412e2c000",
+      "size": 245768,
+      "end": "0x412e68008"
+    },
+    {
+      "device": "dispext0@4000000",
+      "class": "AppleARMIODevice",
+      "address": "0x414000000",
+      "size": 11517952,
+      "end": "0x414afc000"
+    },
+    {
+      "device": "dispext0@4000000",
+      "class": "AppleARMIODevice",
+      "address": "0x416240000",
+      "size": 65536,
+      "end": "0x416250000"
+    },
+    {
+      "device": "dart-dispext0@6300000",
+      "class": "AppleARMIODevice",
+      "address": "0x416300000",
+      "size": 49152,
+      "end": "0x41630c000"
+    },
+    {
+      "device": "dart-dispext0@6300000",
+      "class": "AppleARMIODevice",
+      "address": "0x416314000",
+      "size": 16384,
+      "end": "0x416318000"
+    },
+    {
+      "device": "dart-dcpext0@6340000",
+      "class": "AppleARMIODevice",
+      "address": "0x416340000",
+      "size": 49152,
+      "end": "0x41634c000"
+    },
+    {
+      "device": "dcpext-expert@63AC050",
+      "class": "AppleARMIODevice",
+      "address": "0x416370000",
+      "size": 64,
+      "end": "0x416370040"
+    },
+    {
+      "device": "dcpext-expert@63AC050",
+      "class": "AppleARMIODevice",
+      "address": "0x416374000",
+      "size": 64,
+      "end": "0x416374040"
+    },
+    {
+      "device": "dispext0@4000000",
+      "class": "AppleARMIODevice",
+      "address": "0x4163ac000",
+      "size": 16384,
+      "end": "0x4163b0000"
+    },
+    {
+      "device": "dcpext-expert@63AC050",
+      "class": "AppleARMIODevice",
+      "address": "0x4163ac050",
+      "size": 4,
+      "end": "0x4163ac054"
+    },
+    {
+      "device": "dispext0@4000000",
+      "class": "AppleARMIODevice",
+      "address": "0x416800000",
+      "size": 8388608,
+      "end": "0x417000000"
+    },
+    {
+      "device": "dcpext@6E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x416850000",
+      "size": 16384,
+      "end": "0x416854000"
+    },
+    {
+      "device": "dcpext@6E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x416e00000",
+      "size": 557056,
+      "end": "0x416e88000"
+    },
+    {
+      "device": "dcpext@6E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x416e2c000",
+      "size": 245768,
+      "end": "0x416e68008"
+    },
+    {
+      "device": "sgx@70000000",
+      "class": "AppleARMIODevice",
+      "address": "0x480000000",
+      "size": 67108864,
+      "end": "0x484000000"
+    },
+    {
+      "device": "sgx@70000000",
+      "class": "AppleARMIODevice",
+      "address": "0x480d00000",
+      "size": 1228800,
+      "end": "0x480e2c000"
+    },
+    {
+      "device": "pmgr@F0700000",
+      "class": "AppleARMIODevice",
+      "address": "0x480e1c000",
+      "size": 16384,
+      "end": "0x480e20000"
+    },
+    {
+      "device": "gfx-asc@72600000",
+      "class": "AppleARMIODevice",
+      "address": "0x482050000",
+      "size": 8,
+      "end": "0x482050008"
+    },
+    {
+      "device": "gfx-asc@72600000",
+      "class": "AppleARMIODevice",
+      "address": "0x482600000",
+      "size": 557056,
+      "end": "0x482688000"
+    },
+    {
+      "device": "gfx1-asc@72E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x482850000",
+      "size": 8,
+      "end": "0x482850008"
+    },
+    {
+      "device": "gfx1-asc@72E00000",
+      "class": "AppleARMIODevice",
+      "address": "0x482e00000",
+      "size": 557056,
+      "end": "0x482e88000"
+    },
+    {
+      "device": "esm@C267C000",
+      "class": "AppleARMIODevice",
+      "address": "0x4d267c000",
+      "size": 16384,
+      "end": "0x4d2680000"
+    },
+    {
+      "device": "bluetooth-pcie@0,1",
+      "class": "IOPCIDevice",
+      "address": "0xb80000000",
+      "size": 1048576,
+      "end": "0xb80100000"
+    },
+    {
+      "device": "wlan@0",
+      "class": "IOPCIDevice",
+      "address": "0xb80100000",
+      "size": 1048576,
+      "end": "0xb80200000"
+    },
+    {
+      "device": "bluetooth-pcie@0,1",
+      "class": "IOPCIDevice",
+      "address": "0xb80200000",
+      "size": 32768,
+      "end": "0xb80208000"
+    },
+    {
+      "device": "wlan@0",
+      "class": "IOPCIDevice",
+      "address": "0xb80208000",
+      "size": 32768,
+      "end": "0xb80210000"
+    },
+    {
+      "device": "apcie@B0000000",
+      "class": "AppleARMIODevice",
+      "address": "0x1cb0000000",
+      "size": 268435456,
+      "end": "0x1cc0000000"
+    },
+    {
+      "device": "vram@EB4B8000",
+      "class": "IOPlatformDevice",
+      "address": "0x101eb4b8000",
+      "size": 91586560,
+      "end": "0x101f0c10000"
+    },
+    {
+      "device": "pram@F18D4000",
+      "class": "IOPlatformDevice",
+      "address": "0x101f18d4000",
+      "size": 1605632,
+      "end": "0x101f1a5c000"
+    }
+  ]
+}
