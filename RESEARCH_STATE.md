@@ -67,9 +67,9 @@
 - [x] Framework dependency analysis — 55 new FWs analyzed, 4 critical chokepoints (ModelCatalog/ToolKit/InternalSwiftProtobuf/TokenGenerationCore), WebKit loop in AI partner stack, CentauriDiagnostic ships in prod
 
 ### 2.6 Security Configuration
-- [ ] SIP status and configuration
-- [ ] AMFI policy
-- [ ] Kernel hardening features (KTRR, PPL, PAC configuration)
+- [~] SIP status and configuration
+- [~] AMFI policy
+- [~] Kernel hardening features (KTRR, PPL, PAC configuration)
 - [ ] Sandbox profile inventory
 - [ ] TCC database analysis
 - [ ] Secure boot attestation
