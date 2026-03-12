@@ -288,6 +288,22 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
   - **39 IOKit-triggered daemons** — USB device insertion triggers daemon activation before user interaction.
   - **83% root dominance** — macOS daemon privilege model is significantly less de-privileged than iOS.
 
+### 2026-03-12 — Phase 3.1: Bluetooth Stack Analysis
+- **MediaTek MT7932** "Sunrise" — first PCIe-attached BT in any Mac (all prior used USB Broadcom)
+- PCIe function 1:0:1 on combo WiFi/BT device, vendor 0x14C3, device 0x793B, silicon rev B1
+- BT 5.2+ with LE Audio (ISO isochronous channels), HCI rev 0914, LMP sub 5101
+- DriverKit DEXT: `com.apple.AppleSunriseBluetooth.dext` (1.16 MB arm64)
+- 4 protocol-specific IPC interfaces: HCI, ACL, SCO, ISO
+- Shared DART (`dart-apcie0`, `dart,t8110`) with WiFi — different logical domains (0x40 vs 0x41) but same hardware
+- **Key security findings:**
+  - **`test-driver = true` in production DEXT (CRITICAL)** — `com.apple.private.driverkit.test-driver` on a shipping BT driver. May relax HCI validation, enable debug commands, or bypass production restrictions. WiFi DEXT does NOT have this.
+  - **`allow-any-userclient-access = true` (CRITICAL)** — any process can open UserClients. Combined with test-driver, this is the highest-priority finding in Phase 3.1.
+  - **WiFi+BT combo pivot** — same MT7932 silicon, shared DART hardware. BT firmware compromise could pivot to WiFi.
+  - **bluetoothd has AOP memory/firmware entitlements** — compromised bluetoothd can read AOP memory and load firmware.
+  - **CoreDumps enabled to /cores/** — crash dumps could leak firmware state and keys.
+  - **AppleCentauriBeta in production** — development group in bluetoothd entitlements.
+  - **3 firmware loading paths** — RAM code in DEXT, system firmware, and calibration data.
+
 ### 2026-03-12 — Phase 3.1: WiFi Chipset and Driver Analysis
 - **MediaTek MT7932** "Sunrise/IZUBA" — first MediaTek WiFi in any Mac (all prior used Broadcom)
 - Silicon revision A1, PCIe Gen2 x1, vendor 0x14C3, device 0x7932
