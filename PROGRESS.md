@@ -2,6 +2,34 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.3: ExclaveKit/Tightbeam IPC Protocol Analysis
+- **No ExclaveKit.framework exists** — "ExclaveKit" is a build target within **Tightbeam.framework** (private)
+- **Wire format:** Pure positional encoding into flat byte buffers — NO type tags, NO field IDs, NO TLV
+  - Schema mismatches cause silent misinterpretation (no runtime type validation)
+  - `raw_encode/raw_decode` variants **bypass prechecks** — potential OOB read/write
+- **13 transport types:** cL4 (secure microkernel), Mach, AFK, RTKit, Darwin, EVE, Unix socket, delegated, etc.
+- **29 Exclave services** defined in auto-generated 814KB header (`exclaves.tightbeam.h`)
+  - Downcalls: conclave lifecycle, audio arbiter, sensor/indicator control, shared memory, stackshot, OSLog, filesystem
+  - Upcalls: IRQ/timer/mapper driver callbacks, ANE power/work, VFS (16 ops), memory alloc, LPW (NEW in Tahoe)
+- **`_exclaves_ctl_trap`** (Mach trap 88): **sole kernel entry point** for all userspace→Exclave communication
+  - 18+ operation codes multiplexed via x1 register
+  - No entitlement gating at userland level — access control entirely kernel-side
+  - 128-byte service name buffer in lookup (parsing target)
+  - Named buffer APIs stubbed (ENOSYS) — disabled on this platform
+- **5 mailbox channels:** AOP, AOP2, DCP, DCP-IOReporting, ESM (Exclave SEP Manager)
+  - All use SecureRTBuddyProxy with IOExclaveProxy=Yes
+  - Each gets dedicated DART SID for hardware-enforced isolation
+- **10 DART mapper streams** for exclave isolation, ISP most complex (5 streams)
+- **15 device-tree registered services** spanning audio (5), ISP, ANE, DCP (3), SEP, SPMI, Hello/FaceID
+- **Selector admission:** 64-bit hash-only — collisions bypass method filtering
+- **SharedMemoryBase.GetPhysicalAddress(es)** — leaks physical addresses from Exclave to kernel (KASLR bypass primitive)
+- **Multipart message reassembly** (accumulator/splitter) — complex state management, common bug source
+- **Protogen code generator** (v347.40.3) — auto-generates all service stubs; generator bugs = systematic across all services
+- **AppleExclaveExampleKextUserClient** — test/example kext with UserClient shipped in PRODUCTION
+- **ExclaveSEPManagerProxy** `mapoolbuffers`/`unmapoolbuffers` — manages SEP↔Exclave DART mappings (bugs = arbitrary memory mapping)
+- **Top security concerns:** (1) positional encoding with no validation, (2) raw_encode OOB, (3) selector hash collision, (4) physical address disclosure, (5) single trap multiplexer confusion, (6) VFS exclave filesystem traversal/TOCTOU, (7) test kext in prod
+- Findings: `findings/os/exclavekit-tightbeam-ipc-protocol.md`, `findings/os/exclaves-ctl-trap-kernel-interface.md`, `findings/hw/exclave-hardware-channels.md`
+
 ### 2026-03-12 — Phase 5.3: alwaysonexclavesd Deep Analysis
 - **197KB Swift daemon**, root, **NO sandbox**, auto-restart on crash/exit/demand
 - Launches `com.apple.conclave.AlwaysOnExclaves` via `exclaves_launch_conclave()`
