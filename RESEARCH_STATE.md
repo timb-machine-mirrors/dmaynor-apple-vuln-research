@@ -144,7 +144,7 @@
 - [x] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does — 197KB Swift daemon, root, NO sandbox, auto-restart (crash/exit/demand). Launches com.apple.conclave.AlwaysOnExclaves, runs AOE worker+message threads via _exclaves_ctl_trap. XPC forwarder with entitlement check. Links Tightbeam + AlwaysOnExclavesServices (shared cache). Only 1 entitlement (conclave-host). Low code complexity but high blast radius if compromised. Exclave hosts always-on audio/sensors/ML. Sandbox should be added — requirements are narrow and expressible.
 
 ### 5.4 Unprivileged IOKit UserClient Fuzzing Targets
-- [ ] Build PoC to open each of the 21 unprivileged UserClients
-- [ ] Enumerate external methods per UserClient — method count, input/output structs
+- [~] Build PoC to open each of the 21 unprivileged UserClients
+- [~] Enumerate external methods per UserClient — method count, input/output structs
 - [ ] Identify highest-value targets based on method count and kernel access
 - [ ] Create fuzzing harness framework for IOKit UserClients
