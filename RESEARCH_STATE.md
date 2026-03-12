@@ -70,9 +70,9 @@
 - [x] SIP status and configuration — Full SIP, SSV sealed, authenticated root, CTRR, FileVault, CSR=0x0, no boot-args, 20 writable rootless paths
 - [x] AMFI policy — Full enforcement, FPAC kill, HSP enabled, launch constraints 0xF, 6 trust caches v4, 10 scripting exceptions, no provisioning profiles
 - [x] Kernel hardening features (KTRR, PPL, PAC configuration) — FPAC+FPACCOMBINE (strongest PAC), BTI, CTRRv3, 22 DARTs, CSV2+CSV3, 12 MAC policies; NO MTE/SSBS/SPECRES/ECBHB
-- [ ] Sandbox profile inventory
-- [ ] TCC database analysis
-- [ ] Secure boot attestation
+- [~] Sandbox profile inventory
+- [~] TCC database analysis
+- [~] Secure boot attestation
 
 ### 2.7 System Daemons
 - [ ] Daemon inventory with privilege levels
