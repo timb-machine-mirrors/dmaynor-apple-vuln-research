@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "phase": "2.2",
+    "topic": "IOKit Drivers",
+    "date": "2026-03-12",
+    "target": "MacBook Neo (A18 Pro / t8140)",
+    "os": "macOS 26 Tahoe (25D2140)",
+    "kernel": "xnu-12377.91.3 RELEASE_ARM64_T8140"
+  },
+  "ioregistry_planes": {
+    "total_planes": 8,
+    "planes": [
+      {"name": "IOService", "lines": 26224, "nodes": 1685},
+      {"name": "IODeviceTree", "lines": 7275, "nodes": 130},
+      {"name": "IOPower", "lines": 5935},
+      {"name": "WiFiDKCoreCapture", "lines": 1354, "note": "NEW - MediaTek Sunrise WiFi diagnostic"},
+      {"name": "IOPort", "lines": 487},
+      {"name": "IOAccessory", "lines": 215},
+      {"name": "IOUSB", "lines": 111},
+      {"name": "CoreCapture", "lines": 84},
+      {"name": "IOFireWire", "lines": 13, "note": "empty"},
+      {"name": "IOAudio", "lines": 13, "note": "empty"}
+    ]
+  },
+  "ioservice_tree": {
+    "total_nodes": 1685,
+    "unique_classes": 381,
+    "top_classes": [
+      {"class": "AppleARMIODevice", "count": 125},
+      {"class": "RootDomainUserClient", "count": 110},
+      {"class": "AppleKeyStoreUserClient", "count": 106},
+      {"class": "CCIOService", "count": 66},
+      {"class": "IODARTMapperNub", "count": 58},
+      {"class": "IODARTMapper", "count": 58},
+      {"class": "IOHIDEventServiceUserClient", "count": 55},
+      {"class": "IOSurfaceRootUserClient", "count": 52},
+      {"class": "RTBuddyEndpointService", "count": 47},
+      {"class": "AGXDeviceUserClient", "count": 45},
+      {"class": "IOUserUserClient", "count": 37},
+      {"class": "AppleAPFSGraft", "count": 32},
+      {"class": "DCPEndpointV2", "count": 30},
+      {"class": "AppleARMPMUTempSensor", "count": 28},
+      {"class": "AppleT8110DART", "count": 21}
+    ]
+  },
+  "userclient_analysis": {
+    "unique_userclient_classes": 48,
+    "unprotected_instances": 240,
+    "entitlement_protected_entitlements": [
+      "com.apple.private.aop-audio.user-access",
+      "com.apple.private.aop-voicetrigger.user-access",
+      "com.apple.iokit.IOPortFamily",
+      "com.apple.afk.user",
+      "com.apple.private.game-controller.GCResource",
+      "com.apple.private.AppleRSMChannel.access",
+      "com.apple.private.timesync.clocksync"
+    ],
+    "top_consumers": [
+      {"pid": 448, "process": "WindowServer", "count": 71},
+      {"pid": 500, "process": "corecaptured", "count": 20},
+      {"pid": 432, "process": "PerfPowerService", "count": 18},
+      {"pid": 478, "process": "airportd", "count": 13},
+      {"pid": 457, "process": "coreaudiod", "count": 13},
+      {"pid": 440, "process": "bluetoothd", "count": 9},
+      {"pid": 1980, "process": "Safari", "count": 8}
+    ]
+  },
+  "driverkit_servers": [
+    {
+      "name": "com.apple.AppleSunriseWLAN",
+      "driver": "MediaTek Sunrise WiFi",
+      "cdhash": "21210de28a673b47bf188061f4e1026261d0d94f",
+      "virtual_interfaces": 7,
+      "note": "NEW - not on M-series"
+    },
+    {
+      "name": "com.apple.AppleSunriseBluetooth",
+      "driver": "MediaTek Sunrise Bluetooth",
+      "cdhash": "2e74ac63b179b275cc24bca527d8ba1b05a3d657",
+      "ipc_interfaces": ["HCI", "ACL", "SCO", "ISO"],
+      "note": "NEW - not on M-series"
+    },
+    {
+      "name": "com.apple.driverkit.AppleUserHIDDrivers",
+      "driver": "HID Event Drivers",
+      "cdhash": "cf21e2d5ee9c185986da7cce33cece174b38733e"
+    },
+    {
+      "name": "com.apple.IOUserBluetoothSerialDriver",
+      "driver": "Bluetooth Serial",
+      "cdhash": "937e444d673809f500798d704ece82d97b9d9fbd"
+    },
+    {
+      "name": "com.apple.IOUserDockChannelSerial",
+      "driver": "Dock Channel Serial",
+      "cdhash": "ff108972dc9c4c6d3cb7dfce4e71c95f6d2cbc8d"
+    }
+  ],
+  "security_findings": {
+    "high_priority": [
+      "240 UserClient instances have no IOKit-level entitlement checks",
+      "AppleKeyStoreUserClient (106 instances) — most exercised kernel interface",
+      "AGXDeviceUserClient (45 instances) — complex GPU interface, historical exploit target",
+      "WiFiDKCoreCapture plane — new diagnostic surface for MediaTek WiFi",
+      "Sunrise WiFi exposes 7 virtual interfaces including NAN and Low Latency"
+    ],
+    "medium_priority": [
+      "IOMobileFramebufferUserClient — iOS-heritage display on Mac",
+      "AppleLIFSUserClient — new filesystem, early maturity",
+      "CoreKDLUserClient — kernel debug logging info disclosure",
+      "RTBuddyEndpointService (47 instances) — coprocessor boundary crossings",
+      "IOUserDockChannelSerial — physical debug/diagnostic access"
+    ]
+  }
+}

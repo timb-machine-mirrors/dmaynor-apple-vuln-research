@@ -118,6 +118,22 @@
   - Video codecs (AVE2+AVD) are largest kexts at 1.6MB combined — major attack surface
   - AppleARMPlatform has 105 downstream dependencies — highest-impact target
 
+### 2026-03-12 — Phase 2.2: IOKit Drivers Complete
+- Full IORegistry enumeration across all 8 planes (IOService, IODeviceTree, IOPower, WiFiDKCoreCapture, IOPort, IOAccessory, IOUSB, CoreCapture)
+- 1,685 IOService nodes, 381 unique classes, 48 UserClient class types
+- 5 DriverKit user-space servers active: Sunrise WiFi, Sunrise BT, HID, BT Serial, Dock Serial
+- **Key findings:**
+  - 240 UserClient instances have NO IOKit-level entitlement checks — security relies entirely on sandbox/TCC
+  - Only 7 unique entitlements gate any UserClients at all
+  - AppleKeyStoreUserClient (106 instances) — most widely opened kernel interface
+  - AGXDeviceUserClient (45 instances) — complex GPU interface, historical exploit target
+  - WiFiDKCoreCapture is a NEW registry plane for MediaTek WiFi diagnostics — not present on M-series
+  - Sunrise WiFi DEXT exposes 7 virtual interfaces (Infra, AWDL, SoftAP, NAN Discovery, NAN Data, Low Latency x2)
+  - WindowServer is the top consumer with 71 active UserClients
+  - RTBuddyEndpointService (47 instances) — each is a coprocessor trust boundary crossing
+  - CDHash verification gates all DEXT loading — prevents unauthorized driver replacement
+  - IOUserDockChannelSerial provides physical debug/diagnostic serial access
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

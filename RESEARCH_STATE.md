@@ -43,11 +43,11 @@
 - [x] Identify kexts shared with iPhone/iPad — ~42 iOS-shared kexts (17%), IOMobileGraphicsFamily, AMFI, SEP stack, S5L-era bus drivers
 - [x] Document kext entitlements and sandbox profiles — kernel kexts unsigned (BKC trust), Sunrise BT has test-driver entitlement, H16 camera has wide IOKit access
 
-### 2.2 IOKit Drivers
-- [~] Full IORegistry dump (all planes)
-- [~] IOService tree analysis
-- [~] UserClient enumeration and access requirements
-- [~] Driver matching properties analysis
+### 2.2 IOKit Drivers ✅
+- [x] Full IORegistry dump (all planes) — 8 planes, 26K lines IOService, 1685 nodes, WiFiDKCoreCapture is new
+- [x] IOService tree analysis — 381 unique classes, AppleARMIODevice (125), RTBuddyEndpointService (47), 21 DARTs
+- [x] UserClient enumeration and access requirements — 48 UserClient classes, 240 instances unprotected, only 7 entitlements gate any
+- [x] Driver matching properties analysis — 5 DEXT servers, CDHash verification, IOProviderClass stacking mapped
 
 ### 2.3 System Services
 - [ ] Mach service enumeration (bootstrap_check_in)
