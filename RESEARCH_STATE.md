@@ -82,7 +82,7 @@
 
 ## Phase 3: Attack Surface Mapping
 ### 3.1 External Interfaces
-- [ ] USB-C controller and capabilities
+- [~] USB-C controller and capabilities
 - [ ] WiFi chipset and driver analysis
 - [ ] Bluetooth stack analysis (MTK_7932)
 - [ ] NFC/UWB presence check
