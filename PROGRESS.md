@@ -514,6 +514,29 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Findings: `findings/os/mach-trap-analysis.md`
 - Artifacts: `artifacts/mach-traps/mach-trap-inventory.json`
 
+### 2026-03-12 — Phase 3.3: IOKit UserClient Attack Surface
+- **98 unique IOUserClient classes** identified from IORegistry
+- **73 services tested** with custom unprivileged probe (IOServiceOpen + IOConnectCallScalarMethod 0-511)
+- **21 services open from unprivileged process** without any entitlements or root
+- **24 blocked by entitlement** (IOServiceOpen returns kIOReturnNotPermitted)
+- **4 blocked by privilege** (GPU, ProcessorTrace, PPM, SPU)
+- **2 exclusive access** (IOHIDSystem held by WindowServer, AppleMesa by biometrickitd)
+- **Key security findings:**
+  - **P0: AppleKeyStore** — ~70 active selectors (range 0-163), sel 0/1/16 succeed with no args. 106+ process instances. Broadest unprivileged kernel interface into SEP. Historical jailbreak target.
+  - **P0: AppleFDEKeyStore** — ~30 active selectors (range 0-29), sel 0-1 succeed. FileVault disk encryption key management. State machine (NotOpen errors require session setup).
+  - **P0: AppleMobileFileIntegrity** — 7 active selectors, sel 4 and 17 succeed. Code signing policy queries from any process.
+  - **P1: IOAESAccelerator** — sel 2 succeeds, sel 3-511 all handled (catch-all). Hardware AES crypto engine opens unprivileged.
+  - **P1: RTBuddy** — Opens to 11+ coprocessor instances. Direct mailbox communication to DCP, AOP, ANS, SMC, GFX, PMP, SIO, MTP.
+  - **P1: AppleMobileApNonce** — All 512 selectors handled (catch-all). Boot nonce for Image4 personalization.
+  - **P1: AppleHIDTransportDevice** — All 512 selectors handled (catch-all). HID keyboard/trackpad transport layer.
+  - **P1: AppleBiometricServices** — sel 0 returns 0x102 (non-standard). Touch ID access.
+  - **P1: AppleAuthCP** — 10 selectors accept args. MFi/accessory authentication chip.
+  - **P1: AppleAPFSContainer** — 10 selectors active, sel 33 succeeds. APFS filesystem operations.
+  - **Notable:** AGXAcceleratorG17P (GPU) blocked by privilege, not entitlement — accessible to WindowServer/GPU apps. IOSurfaceRoot opens but methods blocked (use IOSurface framework API instead).
+  - **Security model:** Critical services split roughly 1:1 between entitlement-gated and open. Open ones (KeyStore, FDEKeyStore, AES, AMFI) rely entirely on per-method argument validation.
+- Findings: `findings/os/iokit-userclient-attack-surface.md`
+- Artifacts: `artifacts/iokit-userclient/userclient-access-scan.json`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|

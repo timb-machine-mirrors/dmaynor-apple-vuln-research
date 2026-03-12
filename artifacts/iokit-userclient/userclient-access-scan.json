@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "kernel": "xnu-12377.91.3~2/RELEASE_ARM64_T8140",
+    "os": "macOS 26.3.2 Tahoe",
+    "chip": "Apple A18 Pro (t8140)",
+    "scan_method": "IOServiceOpen from unprivileged user process (type=0), IOConnectCallScalarMethod selector probe 0-511",
+    "date": "2026-03-12"
+  },
+  "summary": {
+    "total_unique_userclient_classes": 98,
+    "services_tested": 73,
+    "openable_without_entitlement": 21,
+    "blocked_not_permitted": 24,
+    "blocked_not_privileged": 4,
+    "blocked_exclusive": 2,
+    "blocked_other": 6,
+    "no_service_found": 16
+  },
+  "openable_services": [
+    {
+      "service": "AppleKeyStore",
+      "userclient_class": "AppleKeyStoreUserClient",
+      "active_selectors": "~70 (0-163 range)",
+      "success_selectors": [0, 1, 16],
+      "security_notes": "Largest UserClient — key management. 106+ process instances. sel 0-1 succeed without args. sel 8/19/32 return NotReadable. ~50 selectors accept args (BadArgument).",
+      "priority": "P0",
+      "attack_surface": "Key creation/deletion/wrapping, SEP communication, credential management"
+    },
+    {
+      "service": "IOSurfaceRoot",
+      "userclient_class": "IOSurfaceRootUserClient",
+      "active_selectors": "0 (all return NotPermitted)",
+      "security_notes": "Opens successfully but all selectors return NotPermitted. Likely needs IOSurface framework to create surfaces via different code path (IOSurfaceCreate API).",
+      "priority": "P1",
+      "attack_surface": "Cross-process GPU shared memory, 52 clients with no entitlement gate"
+    },
+    {
+      "service": "AppleSMC",
+      "userclient_class": "AppleSMCClient",
+      "active_selectors": "2 (sel 0-1 succeed)",
+      "security_notes": "System Management Controller. sel 0-1 succeed with no args. sel 3+ return NotPrivileged. Read-only sensor access likely available.",
+      "priority": "P2",
+      "attack_surface": "Temperature/fan/power sensor reads, SMC key read/write"
+    },
+    {
+      "service": "IOReportHub",
+      "userclient_class": "IOReportUserClient",
+      "active_selectors": "3 (sel 0-1 succeed, sel 4 NoFrames)",
+      "security_notes": "Performance/power reporting. Information disclosure of system metrics.",
+      "priority": "P3",
+      "attack_surface": "System performance counters, power metrics"
+    },
+    {
+      "service": "IOAESAccelerator",
+      "userclient_class": "IOAESAcceleratorUserClient",
+      "active_selectors": "~510 (sel 2 succeeds, sel 3-511 return Error)",
+      "security_notes": "Hardware AES engine. sel 2 succeeds with no arguments. Selectors 3+ accepted but return generic error. May expose encryption/decryption operations.",
+      "priority": "P1",
+      "attack_surface": "Hardware crypto operations — AES encrypt/decrypt, key scheduling"
+    },
+    {
+      "service": "AppleMobileFileIntegrity",
+      "userclient_class": "AppleMobileFileIntegrityUserClient",
+      "active_selectors": "7 (sel 0-1 NotPriv, sel 4/17 succeed, sel 10/12-14 BadArg)",
+      "security_notes": "AMFI — code signing enforcement. sel 4 and 17 succeed! Query-type operations for code signing status.",
+      "priority": "P0",
+      "attack_surface": "Code signing policy queries, entitlement lookups, potential policy manipulation"
+    },
+    {
+      "service": "AppleAPFSContainer",
+      "userclient_class": "AppleAPFSUserClient",
+      "active_selectors": "10 (sel 3 returns 0xc00d, sel 33 succeeds, 6 selectors BadArg/NoFrames)",
+      "security_notes": "APFS filesystem. sel 33 succeeds. Filesystem operations including snapshot, encryption, volume management.",
+      "priority": "P1",
+      "attack_surface": "APFS volume/snapshot operations, encryption key management"
+    },
+    {
+      "service": "AppleStockholmControl",
+      "userclient_class": "AppleStockholmControlUserClient",
+      "active_selectors": "0 (all NotPermitted)",
+      "security_notes": "NFC controller (Apple Pay). Opens but no selectors work — entitlement checks at method level.",
+      "priority": "P2",
+      "attack_surface": "NFC/Apple Pay hardware control"
+    },
+    {
+      "service": "AppleBiometricServices",
+      "userclient_class": "AppleBiometricServicesUserClient",
+      "active_selectors": "1 (sel 0 returns 0x102)",
+      "security_notes": "Touch ID biometric. sel 0 returns non-standard code. May indicate authentication bypass vector.",
+      "priority": "P1",
+      "attack_surface": "Biometric enrollment/verification"
+    },
+    {
+      "service": "AppleFDEKeyStore",
+      "userclient_class": "AppleFDEKeyStoreUserClient",
+      "active_selectors": "~30 (sel 0-1 succeed, 20+ selectors BadArg/NotOpen)",
+      "security_notes": "FileVault disk encryption keys. sel 0-1 succeed! Wide selector surface (0-29 all handled). 0xe00002cd = kIOReturnNotOpen suggests connection state machine.",
+      "priority": "P0",
+      "attack_surface": "FileVault encryption key management, volume key wrapping/unwrapping"
+    },
+    {
+      "service": "AppleCLPC",
+      "userclient_class": "AppleCLPCUserClient",
+      "active_selectors": "9 (sel 0, 2-9 BadArg)",
+      "security_notes": "Core-Level Power Controller. 9 selectors accept args. Controls P/E core scheduling and DVFS.",
+      "priority": "P2",
+      "attack_surface": "CPU frequency/voltage control, core migration"
+    },
+    {
+      "service": "AppleDockChannel",
+      "userclient_class": "AppleDockChannelUserClient",
+      "active_selectors": "0",
+      "security_notes": "Serial debug/diagnostic channel. Opens but no selectors respond — likely needs specific setup.",
+      "priority": "P2",
+      "attack_surface": "Debug serial I/O to coprocessors"
+    },
+    {
+      "service": "AppleAuthCP",
+      "userclient_class": "AppleAuthCPUserClient",
+      "active_selectors": "~10 (sel 0-1,6-7,11,13,17-18,21 BadArg, sel 24+ NotReady)",
+      "security_notes": "Authentication coprocessor. 10 selectors accept args. 0xe00002c6 = kIOReturnNotReady.",
+      "priority": "P1",
+      "attack_surface": "Accessory authentication, MFi chip communication"
+    },
+    {
+      "service": "DCPAVControllerProxy",
+      "userclient_class": "DCPAVControllerProxyUserClient",
+      "active_selectors": "3 (sel 7,9,10 succeed)",
+      "security_notes": "Display coprocessor AV controller. 3 selectors succeed with no args — likely status/info queries.",
+      "priority": "P2",
+      "attack_surface": "Display pipeline control, HDCP management"
+    },
+    {
+      "service": "DCPDPControllerProxy",
+      "userclient_class": "DCPDPControllerProxyUserClient",
+      "active_selectors": "0 (all NotPermitted)",
+      "security_notes": "DisplayPort controller. Opens but all methods blocked.",
+      "priority": "P3",
+      "attack_surface": "DisplayPort link control"
+    },
+    {
+      "service": "AppleHIDTransportDevice",
+      "userclient_class": "AppleHIDTransportDeviceUserClient",
+      "active_selectors": "512 (all return BadArgument)",
+      "security_notes": "HID transport. All 512 selectors accept args — catch-all dispatch. Large undifferentiated attack surface.",
+      "priority": "P1",
+      "attack_surface": "HID device communication, keyboard/trackpad transport"
+    },
+    {
+      "service": "AppleMultitouchDevice",
+      "userclient_class": "AppleMultitouchDeviceUserClient",
+      "active_selectors": "1 (sel 9 succeeds)",
+      "security_notes": "Trackpad/touch controller. sel 9 succeeds — likely info/status query.",
+      "priority": "P2",
+      "attack_surface": "Multi-touch input processing"
+    },
+    {
+      "service": "RTBuddy",
+      "userclient_class": "RTBuddyUserClient",
+      "active_selectors": "2 (sel 1-2 return NoFrames)",
+      "security_notes": "Coprocessor mailbox. Opens to 11 RTBuddy instances. 0xe00002ea = NoFrames. IPC framing needed.",
+      "priority": "P1",
+      "attack_surface": "Direct coprocessor communication — DCP, AOP, SEP, ANS, SMC, GFX, PMP, SIO, MTP"
+    },
+    {
+      "service": "AppleMobileApNonce",
+      "userclient_class": "AppleMobileApNonceUserClient",
+      "active_selectors": "512 (all BadArgument)",
+      "security_notes": "AP nonce for personalization. All selectors handled — catch-all. Controls boot nonce for Image4 chain.",
+      "priority": "P1",
+      "attack_surface": "Boot nonce read/set — affects Image4 personalization, OTA update signing"
+    },
+    {
+      "service": "EXBrightKext",
+      "userclient_class": "EXBrightKextUserClient",
+      "active_selectors": "2 (sel 4 Error, sel 8 succeeds)",
+      "security_notes": "Exclave brightness control. sel 8 succeeds — likely brightness query/set. Exclave-native kext.",
+      "priority": "P2",
+      "attack_surface": "Display brightness via Exclave framework"
+    },
+    {
+      "service": "AppleNVMeController",
+      "userclient_class": "AppleNVMeUserClient",
+      "active_selectors": "0 (all NotPermitted)",
+      "security_notes": "NVMe controller. Opens but all methods blocked at selector level.",
+      "priority": "P3",
+      "attack_surface": "NVMe command passthrough"
+    }
+  ],
+  "blocked_services": {
+    "entitlement_required": [
+      "AppleImage4", "AppleCredentialManager", "AppleSEPManager",
+      "AppleSSE", "AppleTrustedAccessoryManager", "AppleSystemPolicy",
+      "BootPolicy", "IODARTMapper", "ApplePTD", "AppleARMSPMIController",
+      "AppleEmbeddedPCIE", "AppleEpochManager", "AppleIPAppender",
+      "AppleARMSPIDevice", "IONetworkStack", "AppleSmartIO",
+      "IOHDIXController", "AppleHPM", "IOPAudioVoiceTriggerDevice",
+      "IOUserEthernetResource", "AppleSmartBatteryManager"
+    ],
+    "privilege_required": [
+      "AGXAcceleratorG17P", "AppleProcessorTrace", "ApplePPM", "AppleSPU"
+    ],
+    "exclusive_access": [
+      "IOHIDSystem", "AppleMesa"
+    ]
+  }
+}
