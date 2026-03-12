@@ -578,6 +578,13 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - **Corrected access model:** The kernel driver agent found that ALL UserClients check `com.apple.ane.iokit-user-access`, but the sandbox `ane-client` function unconditionally grants DirectPathClient access — the sandbox opens what the kext would otherwise gate. This is the security-relevant gap.
 - Findings: `findings/os/ane-private-api-surface.md`, `findings/hw/ane-cross-chip-comparison.md`, `findings/os/ane-sandbox-ipc-surface.md`, `findings/hw/ane-kernel-attack-surface.md`
 
+### 2026-03-12 — Phase 3.4: maderix/ANE Compatibility Assessment
+- **Result:** Would NOT run unmodified on A18 Pro / macOS 26, but only minor changes needed
+- **Three must-fix issues:** (1) milaneflow C symbols gone — use ObjC `_ANEInMemoryModelDescriptor initWithNetworkText:weights:optionsPlist:isMILModel:` instead, (2) `_ANEClient` method selectors changed — `initWithRestrictedAccessAllowed:` replaces `initWithClientInfo:`, `evaluateWithModel:options:request:qos:error:` replaces `evaluateModel:`, (3) architecture string `h17` vs `H16G`
+- **All core APIs confirmed present:** _ANEClient (46 methods), _ANEInMemoryModel (41), _ANEInMemoryModelDescriptor (14), _ANEIOSurfaceObject (9), all ANECCompile* functions, IOSurface loads without entitlements, Mach service accessible unprivileged
+- **Same silicon confirmed:** `ane,t8132exclave` compatible string, AppleH16ANEInterface kext, 16 cores — A18 Pro and M4 share ANE IP block
+- Findings: `findings/analysis/maderix-ane-compatibility-assessment.md`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
