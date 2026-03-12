@@ -138,7 +138,7 @@
 - [x] Check for prompt injection vectors in system tool chain — 10 injection vectors identified (3 CRITICAL): screen content injection via silent capture (screencapturekit.noprompt), email/message injection during summarization, tool execution without confirmation (540/930 tools auto-execute at risk level 2). CN_Guardrail safety model is China-regulatory only (not anti-injection). Response validation disabled (responseValidationRules: false). disableToolBoxAllowList + shouldDisableSearchPlusActConfirmation prefs bypass safety. NLG denylist only 20 entries for bugs not safety. No input sanitization or injection detection found. Attack chain: crafted email→summarize→SearchMailIntent(auto)→ForwardMessageIntent(exfil)
 
 ### 5.3 Exclave Framework Deep Dive
-- [ ] Map all Exclave services and their host daemons
+- [~] Map all Exclave services and their host daemons
 - [ ] Analyze ExclaveKit IPC protocol — message types, serialization
 - [ ] Investigate SPTM/TXM trust boundaries — what runs inside vs outside
 - [ ] Document alwaysonexclavesd (unsandboxed) — why unsandboxed, what it does
