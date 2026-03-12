@@ -44,10 +44,10 @@
 - [x] Document kext entitlements and sandbox profiles — kernel kexts unsigned (BKC trust), Sunrise BT has test-driver entitlement, H16 camera has wide IOKit access
 
 ### 2.2 IOKit Drivers
-- [ ] Full IORegistry dump (all planes)
-- [ ] IOService tree analysis
-- [ ] UserClient enumeration and access requirements
-- [ ] Driver matching properties analysis
+- [~] Full IORegistry dump (all planes)
+- [~] IOService tree analysis
+- [~] UserClient enumeration and access requirements
+- [~] Driver matching properties analysis
 
 ### 2.3 System Services
 - [ ] Mach service enumeration (bootstrap_check_in)
