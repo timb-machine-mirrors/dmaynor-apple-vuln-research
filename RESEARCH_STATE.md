@@ -112,12 +112,12 @@
 - [x] Enumerate ANE device nodes and MMIO regions from IORegistry — 6 nodes, 48MB MMIO, 16 cores h17 arch, DART ID 20 with bypass SIDs 10/13, 7 Exclave isolation domains, firmware pre-loaded in trusted boot
 - [x] Identify ANE-related private frameworks (ANECompiler, Espresso, AppleNeuralEngine) — 2 public + 12 private FWs, 2 daemons (aned root/aneuserd _neuralengine), 2 XPC services, 93 compile functions, "Zin" Mach-O format, Espresso ABSENT
 - [x] Map ANE entitlement requirements — what can access it without platform entitlements? — **ANY APP** can access ANE: DirectPathClient open to all sandboxed apps (no entitlement, no TCC), aned Mach service also open to all, only non-DirectPath UserClients gated by com.apple.ane.iokit-user-access
-- [ ] Investigate _ANEClient / _ANECompiler private API surface (ref: github.com/maderix/ANE)
-- [ ] Compare A18 Pro ANE configuration against M-series ANE (ref: github.com/eiln/ane)
+- [~] Investigate _ANEClient / _ANECompiler private API surface (ref: github.com/maderix/ANE)
+- [~] Compare A18 Pro ANE configuration against M-series ANE (ref: github.com/eiln/ane)
 - [ ] Check if maderix/ANE training code works on A18 Pro — same MIL format?
-- [ ] Enumerate ANE DART/IOMMU configuration — shared memory trust boundaries
-- [ ] Investigate ANE sandbox profile and IPC surface
-- [ ] Document ANE kernel driver (AppleH13CamIn/ANE kexts) attack surface
+- [~] Enumerate ANE DART/IOMMU configuration — shared memory trust boundaries
+- [~] Investigate ANE sandbox profile and IPC surface
+- [~] Document ANE kernel driver (AppleH13CamIn/ANE kexts) attack surface
 
 ## Phase 5: Deep Dives
 (Populated after Phase 4 analysis — plus ANE findings from 3.4)
