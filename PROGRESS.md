@@ -2,6 +2,23 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.3: SPTM/TXM Trust Boundary Analysis
+- **GXF (Guarded eXecution Framework)** provides 3-level privilege hierarchy: GL2 (SPTM), GL1 (Secure Kernel/ExclaveOS), GL0 (TXM/Conclaves)
+- **SPTM** (GL2, highest): Sole authority over page tables and frame retyping. 185KB chip-specific firmware (`sptm.t8140.release.im4p`). 14 exported kernel symbols, `sptm_retype` most security-critical.
+- **TXM** (GL0): Code signing verification and trust cache management. 173KB universal firmware (single image for all chips). Selector-based API. `security.codesigning.monitor: 2` confirms TXM active.
+- **Key security property:** TXM compromise (GL0) does NOT compromise SPTM (GL2) — hardware-enforced separation
+- **PPL→SPTM transition** at M2/t8112 generation. M1/M1 Pro are last PPL chips. All subsequent use SPTM/TXM.
+- **SPTM integrates with:** NVMe, SART (DMA protection), UAT (GPU page tables) — 3 hardware-facing attack surfaces
+- **CTRRv3** (latest generation) — locks kernel text, SPTM code, TXM code at boot
+- **19 boot-time memory regions** (10 SPTM + 9 TXM) with separate rx/ro/rw/entry mappings
+- **3 cryptex domains:** OS (6.8GB), App (52MB), ExclaveOS (96MB shared cache + 37 FWs)
+- **Trust cache loading:** Only 5 binaries can load trust caches (cryptexd, MobileStorageMounter, mobileassetd, NRDUpdated, trustcachectl)
+- **`sptm_stability_hacks`** string suggests workarounds in security-critical code — worth investigating
+- **Zero sysctl exposure** for SPTM — no runtime knobs or status queries
+- **SPRR/TPRO** confirmed active as hardware mechanism underlying GXF isolation
+- **Public research:** arXiv 2510.09272 (Oct 2025) first comprehensive analysis, Dataflow Forensics disassembly series, Proteas's blog, Sven Peter SPRR/GXF docs
+- Finding: `findings/os/sptm-txm-analysis.md`
+
 ### 2026-03-12 — Phase 5.3: ExclaveKit/Tightbeam IPC Protocol Analysis
 - **No ExclaveKit.framework exists** — "ExclaveKit" is a build target within **Tightbeam.framework** (private)
 - **Wire format:** Pure positional encoding into flat byte buffers — NO type tags, NO field IDs, NO TLV

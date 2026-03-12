@@ -10,6 +10,49 @@ SPTM and TXM are the replacements for PPL (Page Protection Layer) on Apple Silic
 
 ## Architecture Overview
 
+### GXF Privilege Model (GL0/GL1/GL2)
+
+Apple Silicon uses a custom hardware extension called **GXF (Guarded eXecution Framework)** that adds
+a parallel privilege hierarchy alongside ARM's standard EL0-EL3. GXF uses custom instructions
+(`GENTER`/`GEXIT`) and **SPRR (Shadow Permission Remap Registers)** to create isolated execution
+domains at the same exception level:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  GL2 (Guarded Level 2) — HIGHEST PRIVILEGE                  │
+│    SPTM: Secure Page Table Monitor                          │
+│    Sole authority over page tables and frame retyping        │
+│    185KB firmware (sptm.t8140.release.im4p)                 │
+├─────────────────────────────────────────────────────────────┤
+│  GL1 (Guarded Level 1)                                      │
+│    Secure Kernel / ExclaveOS runtime                        │
+│    Manages conclave lifecycle, sensor control, audio capture │
+│    31MB core bundle + 96MB shared cache                     │
+├─────────────────────────────────────────────────────────────┤
+│  GL0 (Guarded Level 0) — LOWEST GUARDED PRIVILEGE           │
+│    TXM: Trusted Execution Monitor                           │
+│    Code signing verification and trust cache management     │
+│    173KB firmware (txm.macosx.release.im4p)                 │
+│    Conclaves (isolated Exclave domains)                     │
+├─────────────────────────────────────────────────────────────┤
+│  Standard ARM EL1 (Kernel)                                  │
+│    XNU — cannot modify page tables or verify signatures     │
+│    Must call SPTM (via libsptm) and TXM (via pmap_cs)      │
+├─────────────────────────────────────────────────────────────┤
+│  Standard ARM EL0 (Userspace)                               │
+│    All user processes, _exclaves_ctl_trap for Exclave IPC   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Key security property:** A TXM compromise (GL0) does NOT automatically compromise SPTM (GL2) due
+to the hardware-enforced privilege separation. SPTM at GL2 can restrict what GL0/GL1 can do, while
+GL0 cannot escalate to GL2 without exploiting SPTM itself.
+
+**SPRR/TPRO:** The kernel contains `sprr_tpro` and `sprr_tpro_pagers` strings, confirming SPRR and
+TPRO (a newer permission mechanism) underlie the GXF privilege isolation on A18 Pro. SPRR remaps
+page table permission bits differently per guarded level, so the same page can be RW at GL2 but
+read-only at EL1.
+
 ### PPL vs SPTM/TXM Transition
 
 Chip-by-chip analysis of all kernels present on this system:
@@ -628,3 +671,25 @@ txm.macosx.release.im4p:                    173KB  (universal)
 exclavecore_bundle.t8140.RELEASE.im4p:       31MB  (chip-specific)
 ExclaveOS dyld_shared_cache_arm64e:          96MB  (shared cache)
 ```
+
+---
+
+## Public Research References
+
+- **arXiv 2510.09272** — "Modern iOS Security Features — A Deep Dive into SPTM, TXM, and Exclaves" (Oct 2025): First comprehensive academic reverse-engineering. Covers frame retyping, domain model, GXF privilege levels, xnuproxy, Tightbeam IPC.
+- **Dataflow Forensics (df-f.com)** — Multi-part SPTM analysis series including "SPTM - The Last Bits" (Nov 2025): disassembly analysis, libsptm layout, IOMMU init.
+- **Proteas's Blog** (Jun 2023) — Early SPTM notes from A15/A16 appearance.
+- **Sven Peter (blog.svenpeter.dev)** — Original SPRR/GXF hardware documentation from M1 reverse engineering.
+- **Asahi Linux (asahilinux.org/docs/hw/cpu/sprr-gxf/)** — Community SPRR/GXF documentation.
+- **Antid0te SG** — Commercial training course on SPTM/TXM/SK/Exclaves.
+- **Apple Platform Security Guide (March 2026)** — Official documentation: SPTM/TXM replace PPL on A15+/M2+.
+
+## Known Gaps (Future Work)
+
+1. **SPTM firmware static analysis** — Extract and disassemble `sptm.t8140.release.im4p` from IPSW
+2. **Frame retype transition graph** — Map all valid page type transitions in `sptm_retype`; impossible-state bugs could allow page table corruption
+3. **TXM selector fuzzing** — Enumerate all TXM selectors via error response probing
+4. **SPRR register state dump** — Document actual SPRR permission mappings per guarded level
+5. **UAT SPTM interaction** — GPU page table manipulation through AGX as SPTM probe
+6. **`sptm_stability_hacks`** — Investigate what stability workarounds exist in security-critical code
+7. **Update kernel-hardening.md** — Currently incorrectly describes PPL as active on A18 Pro; should reference SPTM/TXM
