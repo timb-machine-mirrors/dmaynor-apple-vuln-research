@@ -112,12 +112,12 @@
 - [x] Enumerate ANE device nodes and MMIO regions from IORegistry — 6 nodes, 48MB MMIO, 16 cores h17 arch, DART ID 20 with bypass SIDs 10/13, 7 Exclave isolation domains, firmware pre-loaded in trusted boot
 - [x] Identify ANE-related private frameworks (ANECompiler, Espresso, AppleNeuralEngine) — 2 public + 12 private FWs, 2 daemons (aned root/aneuserd _neuralengine), 2 XPC services, 93 compile functions, "Zin" Mach-O format, Espresso ABSENT
 - [x] Map ANE entitlement requirements — what can access it without platform entitlements? — **ANY APP** can access ANE: DirectPathClient open to all sandboxed apps (no entitlement, no TCC), aned Mach service also open to all, only non-DirectPath UserClients gated by com.apple.ane.iokit-user-access
-- [~] Investigate _ANEClient / _ANECompiler private API surface (ref: github.com/maderix/ANE)
-- [~] Compare A18 Pro ANE configuration against M-series ANE (ref: github.com/eiln/ane)
+- [x] Investigate _ANEClient / _ANECompiler private API surface (ref: github.com/maderix/ANE) — 34 ObjC classes in AppleNeuralEngine, 149 C exports in ANECompiler, _ANEClient has 46 methods + 7 do* direct-kernel methods, _ANEVirtualClient has 66 methods with 32+32 IOSurface struct, sparse validation (only ZinIsOutsideBounds), typos in prod code suggest less review
+- [x] Compare A18 Pro ANE configuration against M-series ANE (ref: github.com/eiln/ane) — Same IP block as M4 (ane,t8132exclave), h17 arch (vs H16G for M4), 8 HAL kexts on disk, Exclave integration is major differentiator vs M1/M2, eiln/ane targets pre-exclave ane,t8020, maderix/ANE works at userspace level
 - [ ] Check if maderix/ANE training code works on A18 Pro — same MIL format?
-- [~] Enumerate ANE DART/IOMMU configuration — shared memory trust boundaries
-- [~] Investigate ANE sandbox profile and IPC surface
-- [~] Document ANE kernel driver (AppleH13CamIn/ANE kexts) attack surface
+- [x] Enumerate ANE DART/IOMMU configuration — shared memory trust boundaries — DART ID 20 with 9 mappers, bypass SIDs 10/13 (DMA without IOMMU), 7 Exclave isolation SIDs, DAPF hardware filters present, IOSurface→DART SID 0→ANE DMA flow
+- [x] Investigate ANE sandbox profile and IPC surface — 3 sandbox profiles all deny-default, 5 XPC protocols, boot-arg entitlement bypass exists (gated on isInternalBuild=No), ANECompilerService has typo entitlement (decypt), no network in any profile
+- [x] Document ANE kernel driver (AppleH13CamIn/ANE kexts) attack surface — 6 UserClient classes, 281KB kext (3rd largest coprocessor), Exclave proxy with 4 upcall handlers + 8 TB_FATAL panic paths, IOSurface DMA race condition pattern, all UserClients entitlement-gated but DirectPath clients sandboxed open to all apps
 
 ## Phase 5: Deep Dives
 (Populated after Phase 4 analysis — plus ANE findings from 3.4)
