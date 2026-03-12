@@ -54,6 +54,22 @@
 - **security-downgradable = 1**: Chosen node flag allowing security downgrade — needs deeper investigation.
 - **GPU shared region**: 32GB shared memory region is a potential inter-process data leakage vector.
 
+### 2026-03-12 — Infrastructure Hardening (human + agent session)
+- Built autonomous research loop (`scripts/research-loop.sh`):
+  - Restart-with-state pattern: reads RESEARCH_STATE.md each iteration, fresh context
+  - caffeinate to prevent sleep, git cleanup before/after iterations
+  - Graceful quota handling: 3 consecutive failures → stop with backoff
+  - Push to GitHub every 3 successful iterations
+  - Heartbeat file (`.research-heartbeat`) for external monitoring
+- Cron automation:
+  - `check-research-agent.sh` every 5 min — auto-restarts loop in tmux if not running
+  - `backup-to-external.sh` every 15 min — rsync ~/code to /Volumes/r_d (4TB ExFAT)
+  - `disable-crons.sh` to tear down when research completes
+- Installed Claudeception for autonomous skill extraction
+- RESEARCH_STATE.md supports inflight task addition (loop picks up new tasks next iteration)
+- In-progress marker `[~]` prevents duplicate work across iterations
+- Added Phase 3.4: ANE Deep Dive (9 tasks) based on maderix/ANE and eiln/ane prior work
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
