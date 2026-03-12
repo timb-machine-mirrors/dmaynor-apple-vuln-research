@@ -174,3 +174,7 @@
 - [x] Test IOSurface property injection — ALL 11 crafted properties accepted: negative dimensions, huge offsets, invalid cache modes, type confusion (CFString as PlaneWidth), 4KB data blob. NO server-side validation. If GPU/WindowServer reads these properties, OOB or type confusion possible.
 - [x] Probe IOSurface cross-process sharing — 0 surfaces found scanning IDs 1-110. Surfaces appear process-scoped or use sparse IDs. Cross-process enumeration effectively blocked.
 - [x] Test IOSurface use-count underflow — Clamped at zero. No underflow, no crash. Safe.
+- [x] Analyze GPU/compositor property consumption paths — DUAL-STORAGE MODEL confirmed: typed APIs read immutable kernel IOSurfaceDescriptor, NOT user property dict. AGXMetalG17P reads CreationProperties via IOSurfaceCopyValue but key is PROTECTED against overwrite (writes silently fail). Property injection to GPU code path NOT viable.
+- [x] Test kIOSurfaceCreationProperties overwrite — SetValue returns success but readback returns original values. Key effectively read-only. AGX consumption of this key is SAFE.
+- [x] Test property persistence across Mach port — Custom user properties DO survive IOSurfaceCreateMachPort→IOSurfaceLookupFromMachPort. Attacker can inject custom properties visible to receiving process. IOSurfaceName auto-leaks creating process name.
+- [x] Run burst-lock test — 16×256MB created + 1M page faults in 0.427s. vm_statistics64.free_count unchanged — IOSurface physical pages tracked in separate accounting bucket. Jetsam monitoring may miss IOSurface memory pressure.

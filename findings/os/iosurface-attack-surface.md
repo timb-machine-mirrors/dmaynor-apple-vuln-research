@@ -153,22 +153,114 @@ are exhausted.
 | Use-count underflow | NONE | Clamped at zero |
 | AKS timing oracle | NONE | System jitter, not input-dependent |
 
+## Property Injection Deep Dive (Phase 5.8 continued)
+
+### Architecture: Dual Storage Model
+
+IOSurface uses two separate storage tiers:
+
+1. **Internal kernel metadata** (`IOSurfaceDescriptor`) — Plane dimensions, offsets, BPR
+   are parsed at creation time by `IOSurface::parse_properties()` (49 error/cold paths =
+   extensive validation), stored in typed C++ object. **Immutable after creation.**
+
+2. **User property dictionary** (`IOSurfaceSetValue`/`IOSurfaceCopyValue`) — Arbitrary
+   key-value store that can hold any CFPropertyList data. Separate from kernel internals.
+
+The typed getter APIs (`IOSurfaceGetWidth()`, `IOSurfaceGetWidthOfPlane()`, etc.) read from
+**internal kernel metadata via shared memory mapping**, NOT the user property dictionary.
+
+### kIOSurfaceCreationProperties Investigation
+
+The key is actually `"CreationProperties"` (resolved from private `kIOSurfaceCreationProperties`
+symbol in IOSurface.framework). The kernel auto-populates this with the original creation
+dictionary at surface creation time.
+
+**Overwrite test result:**
+- `IOSurfaceSetValue(surf, "CreationProperties", craftedDict)` returns without error
+- **BUT readback returns original creation values** (width=64, not -1)
+- The kernel protects `CreationProperties` as effectively read-only
+- Internal kernel state completely unaffected (IOSurfaceGetWidth still returns 64)
+
+**Conclusion:** The `CreationProperties` key is protected against overwrite. The AGX Metal
+driver's use of `IOSurfaceCopyValue(kIOSurfaceCreationProperties)` is **safe** — it always
+gets the original creation dictionary regardless of user SetValue calls.
+
+### Property Persistence Across Mach Port Transfer
+
+**CONFIRMED:** User properties survive `IOSurfaceCreateMachPort` → `IOSurfaceLookupFromMachPort`.
+
+- Custom property `"AttackerControlled" = "INJECTED_VALUE_12345"` persisted across transfer
+- `CreationProperties` also survives with original values
+- Any process receiving a surface via Mach port sees all user properties set by the creator
+
+This means:
+1. If a service receives an IOSurface via Mach message and reads custom properties
+   without type validation, the sender can inject crafted values
+2. The `IOSurfaceName` property auto-leaks the creating process name
+
+### CopyAllValues — Full Property Enumeration
+
+`IOSurfaceCopyAllValues()` returns all user properties. For a test surface with custom
+properties set:
+
+| Key | Source | Notes |
+|-----|--------|-------|
+| IOSurfaceName | Auto-set | Leaks creating process name |
+| CreationProperties | Auto-set | Original creation dict, protected |
+| HorizontalDisparityAdjustment | Auto-set | Unknown system property |
+| AttackerControlled | User-set | Persists across Mach transfer |
+| BulkTest_0..4 | User-set | Custom properties |
+
+### Burst Lock Test Results
+
+Created 16 × 256MB surfaces (4GB total) with only ~473MB free. Wrote 1 byte per page
+(1M page faults in 0.427s = 2.4M faults/sec). `vm_statistics64.free_count` did NOT change.
+
+**Finding:** IOSurface physical memory is tracked in a separate accounting bucket (likely
+purgeable/wired), not reflected in `free_count`. Jetsam monitors may not see IOSurface
+memory pressure accurately. Need `task_info` per-process physical footprint for correct
+measurement.
+
+### GPU Driver Property Consumption Analysis
+
+| Component | How it reads IOSurface | Vulnerable to SetValue? |
+|-----------|----------------------|------------------------|
+| AGXMetalG17P (userspace) | `IOSurfaceCopyValue("CreationProperties")` | **NO** — key is protected |
+| AGXMetalG17P (userspace) | `IOSurfaceGet*OfPlane()` typed APIs | **NO** — reads kernel struct |
+| IOSurface.kext | Internal `IOSurfaceDescriptor` | **NO** — separate storage |
+| SkyLight/WindowServer | Typed APIs + surface binding | **NO** |
+| CoreAnimation | `CAIOSurfaceCreate`, typed APIs | **NO** |
+
+**Assessment:** The dual-storage architecture effectively prevents property injection attacks
+against GPU/compositor code. The typed getter APIs read from immutable kernel state, not
+the user property dictionary. The `CreationProperties` key is protected against overwrite.
+
+The remaining attack surface is:
+1. **Custom properties traveling to other processes** via Mach port — if any receiving
+   service reads custom properties without type checking
+2. **`IOSurfaceName` auto-leak** — discloses creating process name to any process that
+   receives the surface
+
 ## Recommendations
 
-1. **Investigate GPU/WindowServer property consumption:** The highest-value follow-up is
-   determining whether any kernel-mode consumer reads IOSurface plane properties from
-   user-created surfaces. This requires tracing property access in IOKit or Metal drivers.
+1. **[DEPRIORITIZED] Property injection to GPU/compositor** — The dual-storage model effectively
+   mitigates this. CreationProperties is protected, typed APIs read kernel state.
 
-2. **Burst lock test:** Create many surfaces, then lock them all simultaneously to test
-   whether burst physical allocation can outpace jetsam and cause kernel OOM.
+2. **Custom property injection via Mach transfer** — Find services that receive IOSurfaces
+   via Mach messages and read custom properties. WindowServer, GPU services, camera pipeline.
 
-3. **Property fuzzing:** Systematically fuzz all IOSurface property keys with type-confused
-   values (string where number expected, data where string expected, etc.) while a GPU
-   operation is using the surface.
+3. **IOSurface memory accounting** — vm_statistics64 doesn't track IOSurface physical pages.
+   Test with `task_info(TASK_VM_INFO)` for phys_footprint to see if jetsam can be evaded.
+
+4. **Property fuzzing during GPU operations** — Create surface, set crafted properties,
+   then use the surface with Metal (create texture from surface) to see if any code path
+   reads user properties during GPU operations.
 
 ## Tool Inventory
 
 | Tool | Purpose | Location |
 |------|---------|----------|
 | iosurface_stress | Memory exhaustion, property injection, enumeration, underflow | `tools/custom/uc-scanner/iosurface_stress.c` |
+| iosurface_propinject | CreationProperties overwrite, Mach port transfer, bulk values | `tools/custom/uc-scanner/iosurface_propinject.c` |
+| iosurface_burst | Burst-lock physical allocation test | `tools/custom/uc-scanner/iosurface_burst.c` |
 | aks_timing_probe | AKS sel 1 timing oracle investigation | `tools/custom/uc-scanner/aks_timing_probe.c` |

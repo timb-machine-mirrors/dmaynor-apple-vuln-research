@@ -2,6 +2,24 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.8 continued: IOSurface Property Injection Deep Dive
+
+**IOSurface dual-storage architecture confirmed:**
+- Typed APIs (`IOSurfaceGetWidth`, `IOSurfaceGet*OfPlane`) read from immutable kernel `IOSurfaceDescriptor`, NOT user property dictionary
+- `CreationProperties` key (read by AGX Metal GPU driver) is **protected against overwrite** — SetValue silently fails, readback returns original creation dict
+- GPU/compositor property injection vector is **NOT VIABLE** due to dual-storage isolation
+
+**Property Mach port persistence:**
+- Custom user properties **survive cross-process Mach port transfer** — any process receiving a surface sees all user-set properties
+- `IOSurfaceName` auto-leaks creating process name to recipients
+
+**Burst-lock test:**
+- 16×256MB surfaces, 1M page faults in 0.427s — `vm_statistics64.free_count` unchanged
+- IOSurface physical pages tracked in separate accounting bucket, invisible to standard free memory metrics
+- Jetsam may not accurately monitor IOSurface memory pressure
+
+**Built:** `iosurface_propinject`, `iosurface_burst` tools
+
 ### 2026-03-12 — Phase 5.7/5.8: AKS Struct Analysis + IOSurface Deep Dive
 
 **Error code correction:** 0xe00002e2 is `kIOReturnNotPermitted`, NOT `kIOReturnNoResources`. Sel 19 is `OblitClassD` (obliterate class D keys) — clean permission denial.

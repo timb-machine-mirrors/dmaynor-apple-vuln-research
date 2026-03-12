@@ -1,0 +1,61 @@
+=== IOSurface Property Injection Attack Probe ===
+PID: 63172, UID: 501
+
+Created test surface: ID=16, 64x64
+
+=== Test 1: Read kIOSurfaceCreationProperties ===
+  Key resolved: "CreationProperties"
+  Original creation props: CFDictionary (6 entries)
+    key[0]: IOSurfaceHeight
+    key[1]: IOSurfaceWidth
+    key[2]: IOSurfacePixelFormat
+    key[3]: IOSurfaceBytesPerRow
+    key[4]: IOSurfacePixelSizeCastingAllowed
+    key[5]: IOSurfaceName
+  Via string key: NULL
+
+=== Test 2: Overwrite kIOSurfaceCreationProperties ===
+  Attempting IOSurfaceSetValue with crafted creation dict...
+  OVERWRITE SUCCEEDED!
+  Readback after overwrite: CFDictionary (6 entries)
+    key[0]: IOSurfaceHeight
+    key[1]: IOSurfaceWidth
+    key[2]: IOSurfacePixelFormat
+    key[3]: IOSurfaceBytesPerRow
+    key[4]: IOSurfacePixelSizeCastingAllowed
+    key[5]: IOSurfaceName
+  Readback Width: 64 (0x40) — original
+  Kernel internal width: 64 (should still be 64)
+  Kernel internal height: 64 (should still be 64)
+  Kernel internal BPR: 256 (should still be 256)
+
+=== Test 5: Enumerate All Properties ===
+  IOSurfaceName: CFString = "iosurface_propinject"
+
+=== Test 3: Property Persistence Across Mach Port ===
+  Created Mach port: 0x2507
+  Received surface from port: ID=16
+  Custom property survived Mach port transfer!
+  Transferred property: CFString = "INJECTED_VALUE_12345"
+  kIOSurfaceCreationProperties survived transfer!
+  Creation props after transfer: CFDictionary (6 entries)
+    key[0]: IOSurfaceHeight
+    key[1]: IOSurfaceWidth
+    key[2]: IOSurfacePixelFormat
+    key[3]: IOSurfaceBytesPerRow
+    key[4]: IOSurfacePixelSizeCastingAllowed
+    key[5]: IOSurfaceName
+
+=== Test 4: Bulk Attachments ===
+  All values: 9 entries
+    key[0]: IOSurfaceName
+    key[1]: BulkTest_0
+    key[2]: HorizontalDisparityAdjustment
+    key[3]: AttackerControlled
+    key[4]: BulkTest_4
+    key[5]: BulkTest_3
+    key[6]: BulkTest_2
+    key[7]: CreationProperties
+    key[8]: BulkTest_1
+
+=== Done ===
