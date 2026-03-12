@@ -190,12 +190,12 @@
 - [x] Document findings with security implications — findings/hw/bt-userclient-active-probing.md, 3 bugs documented (2 crash, 1 unprotected control)
 
 ### 6.2 MT7932 WiFi IOCTL Active Probing
-- [ ] Build WiFi IOCTL probe tool via IO80211 framework
-- [ ] Test monitor mode enablement (setMONITOR_MODE)
-- [ ] Test action frame TX (setTX_ACTION_FRAME, setACTION_FRAME_PARAMS)
-- [ ] Test NAN vendor-specific attribute injection
-- [ ] Test debug command subsystem access
-- [ ] Document findings
+- [~] Build WiFi IOCTL probe tool via IO80211 framework
+- [~] Test monitor mode enablement (setMONITOR_MODE)
+- [~] Test action frame TX (setTX_ACTION_FRAME, setACTION_FRAME_PARAMS)
+- [~] Test NAN vendor-specific attribute injection
+- [~] Test debug command subsystem access
+- [~] Document findings
 
 ### 6.3 ANE DirectPathClient Probing
 - [ ] Build ANE DirectPath probe — open client, enumerate methods
