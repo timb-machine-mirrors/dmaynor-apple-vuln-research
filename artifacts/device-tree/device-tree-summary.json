@@ -1,0 +1,172 @@
+{
+  "metadata": {
+    "date": "2026-03-12",
+    "target": "MacBook Neo (Mac17,5)",
+    "soc": "A18 Pro (t8140)",
+    "kernel": "xnu-12377.91.3~2/RELEASE_ARM64_T8140",
+    "os_build": "25D2140"
+  },
+  "top_level_nodes": [
+    "device-tree", "chosen", "aliases", "memory@0", "options", "cpus",
+    "pram@F18D4000", "vram@EB4B8000", "socd-trace-ram@DE73014",
+    "hibernate@1", "amfm-sunrise", "arm-io@10F00000", "buttons",
+    "dock-debug-wireless", "dock-connect@82D8008", "port-usb-c-1",
+    "port-usb-c-2", "backlight", "filesystems-props", "fillmore",
+    "sacm", "defaults", "product", "iboot-syscfg", "exbright",
+    "exclaves-test"
+  ],
+  "coprocessors": {
+    "sep": {
+      "address": "0x72600000",
+      "compatible": "iop-sep,ascwrap-v6",
+      "sika_support": true,
+      "aarch64": true,
+      "fw_booted": true,
+      "dart_count": 2,
+      "interrupt_count": 4
+    },
+    "ane": {
+      "address": "0xF0000000",
+      "compatible": "ane,t8132exclave",
+      "exclave": true,
+      "exclave_service": "com.apple.service.ANEExclave",
+      "ane_type": "0x200",
+      "dart_count": 2,
+      "interrupt_count": 2
+    },
+    "dcp": {
+      "address": "0x2E00000",
+      "compatible": "iop,ascwrap-v6",
+      "hdcp_channels": 5,
+      "hdcp_parent": "sep",
+      "exclave_service": "com.apple.service.SecureRTBuddyDCP",
+      "dart_count": 1,
+      "interrupt_count": 4
+    },
+    "aop": {
+      "address": "0x600000",
+      "compatible": "iop,ascwrap-v6",
+      "always_on": true,
+      "exclave_services": ["SecureRTBuddyAOP", "AudioDriverLPMic"],
+      "dart_count": 1,
+      "interrupt_count": 4
+    },
+    "aop2": {
+      "address": "0x1600000",
+      "compatible": "iop,ascwrap-v6",
+      "exclave_service": "SecureRTBuddyAOP2"
+    },
+    "isp": {
+      "address": "0x10000000",
+      "compatible": ["isp,isp-generic-ex", "isp,s5l8960x"],
+      "exclave": true,
+      "exclave_service": "com.apple.service.ISPEngine",
+      "mmio_size_bytes": 67010560,
+      "dart_count": 7,
+      "interrupt_count": 5,
+      "camera_front": true,
+      "face_detection": true
+    },
+    "gpu": {
+      "address": "0x70000000",
+      "compatible": "gpu,t8140",
+      "perf_states": 15,
+      "metal_standard": 1,
+      "shared_region_size_gb": 32,
+      "interrupt_count": 8
+    },
+    "smc": {
+      "address": "0xFC600000",
+      "compatible": "iop,ascwrap-v6",
+      "interrupt_count": 4
+    },
+    "mtp": {
+      "address": "0x4600000",
+      "compatible": "iop,ascwrap-v6",
+      "dart_count": 1,
+      "interrupt_count": 4
+    }
+  },
+  "dart_units": {
+    "count": 21,
+    "compatible": "dart,t8110",
+    "units": [
+      {"name": "dart-apcie0", "address": "0x90000000", "protects": "PCIe"},
+      {"name": "dart-aop", "address": "0xFC0000", "protects": "AOP"},
+      {"name": "dart-pmp", "address": "0xF0300000", "protects": "PMP"},
+      {"name": "dart-sep", "address": "0x70B80000", "protects": "SEP"},
+      {"name": "dart-sio", "address": "0x75060000", "protects": "Serial IO"},
+      {"name": "dart-rsm", "address": "0xF99A0000", "protects": "RSM"},
+      {"name": "dart-mtp", "address": "0x4800000", "protects": "MTP"},
+      {"name": "dart-usb", "address": "0xAF00000", "protects": "USB"},
+      {"name": "dart-dcp", "address": "0x2340000", "protects": "DCP"},
+      {"name": "dart-disp0", "address": "0x2300000", "protects": "Display 0"},
+      {"name": "dart-dispgrt", "address": "0x2320000", "protects": "Display GRT"},
+      {"name": "dart-dcpext0", "address": "0x6340000", "protects": "External DCP"},
+      {"name": "dart-dispext0", "address": "0x6300000", "protects": "External Display"},
+      {"name": "dart-scaler", "address": "0x81260000", "protects": "Scaler"},
+      {"name": "dart-jpeg0-h17p", "address": "0x7D020000", "protects": "JPEG 0"},
+      {"name": "dart-jpeg1-h17p", "address": "0x7D080000", "protects": "JPEG 1"},
+      {"name": "dart-ave", "address": "0x75080000", "protects": "Video Encoder"},
+      {"name": "dart-avd", "address": "0x71020000", "protects": "Video Decoder"},
+      {"name": "dart-apr", "address": "0x85020000", "protects": "APR"},
+      {"name": "dart-isp", "address": "0x128C0000", "protects": "ISP"},
+      {"name": "dart-ane", "address": "0xF1800000", "protects": "ANE"}
+    ]
+  },
+  "exclave_services": [
+    "com.apple.service.ANEExclave",
+    "com.apple.service.ISPEngine",
+    "com.apple.service.AudioDriver",
+    "com.apple.service.AudioDriverVT",
+    "com.apple.service.AudioDriverLPMic",
+    "com.apple.service.AudioSharedDARTMapper",
+    "com.apple.service.SecureRTBuddyAOP",
+    "com.apple.service.SecureRTBuddyAOP2",
+    "com.apple.service.SecureRTBuddyDCP",
+    "com.apple.service.ExclaveSEPManager",
+    "com.apple.service.EXDisplayPipeDriver_xnuproxy",
+    "com.apple.service.EXBrightCore",
+    "com.apple.service.HPMicAudioDriver",
+    "com.apple.service.HelloDrivers",
+    "com.apple.service.ExclaveDriverKit",
+    "com.apple.service.XSPMIQueue"
+  ],
+  "boot_security": {
+    "secure_boot": true,
+    "production_cert": true,
+    "production_status_ap": true,
+    "production_status_sep": true,
+    "security_mode_ap": true,
+    "security_mode_sep": true,
+    "debug_enabled": false,
+    "external_boot": false,
+    "security_downgradable": true,
+    "crypto_hash": "sha2-384",
+    "amfi_trust_cache_load": false,
+    "allowed_boot_args": "trace,trace_wake,kperf,-x,-v,trm_enabled,trace_typefilter,nox86exec"
+  },
+  "memory": {
+    "type": "LPDDR5",
+    "size_gb": 8,
+    "base_address": "0x100000000000",
+    "vendor": "Hynix",
+    "vendor_id": 6
+  },
+  "wireless": {
+    "wifi": "bcm4387",
+    "bluetooth": "n88"
+  },
+  "cpu_cores": {
+    "e_cores": {
+      "count": 4,
+      "compatible": "apple,sawtooth",
+      "cluster_id": 0
+    },
+    "p_cores": {
+      "count": 2,
+      "compatible": "apple,everest",
+      "cluster_id": 1
+    }
+  }
+}
