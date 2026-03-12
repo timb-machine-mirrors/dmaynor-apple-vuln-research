@@ -1,0 +1,55 @@
+# Apple Silicon Vulnerability Research — A18 Pro (MacBook Neo)
+
+## Project Purpose
+Systematic security research of the MacBook Neo (A18 Pro) — the first A-series chip in a Mac laptop.
+This is a dedicated R&D machine. All research is authorized.
+
+## Research Approach
+- Research drives skills, not the other way around. Extract skills at natural pause points.
+- Software-first: exhaust OS-level research before hardware probing.
+- Document everything. Every finding, dead end, and decision gets recorded.
+- When we need a tool, build it first if practical. Register it in `tools/registry/TOOL_REGISTRY.md`.
+
+## Repository Structure
+```
+findings/          — Research findings organized by layer
+  hw/              — Hardware-layer findings
+  os/              — OS-layer findings
+  analysis/        — Cross-cutting analysis and diffs
+artifacts/         — Raw dumps, binary artifacts, exported data
+tools/             — Custom tools and tool registry
+  registry/        — Tool documentation and metadata
+  custom/          — Custom-built research tools
+docs/              — Design docs, specs, research plans
+scripts/           — Automation scripts (loop, orchestration)
+```
+
+## Research Loop
+This project uses a restart-with-state research loop:
+1. Read `RESEARCH_STATE.md` for current progress
+2. Pick next pending task
+3. Research, document findings, commit
+4. Update `RESEARCH_STATE.md` and `PROGRESS.md`
+5. Exit cleanly — loop restarts with fresh context
+
+State files:
+- `RESEARCH_STATE.md` — machine-readable task tracking (what's done, what's next)
+- `PROGRESS.md` — human-readable summary of all work done
+- `RESEARCH_PROMPT.md` — the prompt fed to each loop iteration
+
+## Conventions
+- Findings are markdown with structured JSON artifacts where machine-parseable data is needed
+- Commit frequently with descriptive messages
+- Use agents for parallel research — orchestration agent dispatches, document agent writes
+- Skill family namespace: `apple-vuln-research-*` with `{chip}-{os}-{hw|os}` qualifiers
+- Custom tools go in `tools/custom/<tool-name>/` with docs in `tools/registry/`
+
+## Hardware
+- **Target:** MacBook Neo (Mac17,5) — Apple A18 Pro, 6 cores (2P+4E), 8GB RAM, macOS 26 Tahoe
+- **Baselines:** MacBook Air M5 (clean, unopened), MacBook Air M3
+- **Lab equipment:** Saleae 16/16, Rigol oscilloscope, Tigard, Bus Pirate v3/v5, Dreamscope
+
+## Safety Rules
+- Don't brick the machine. Observe first, modify carefully.
+- No SIP disabling, kernel modifications, or firmware writes without explicit human approval.
+- Flag risky operations and skip them if running autonomously.

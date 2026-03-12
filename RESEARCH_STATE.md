@@ -1,0 +1,112 @@
+# Research State
+
+## Status: READY
+## Current Phase: 1 — Hardware Fingerprinting
+## Last Updated: 2026-03-12
+
+---
+
+## Phase 1: Hardware Fingerprinting
+### 1.1 Chip Identification
+- [ ] Silicon revision, chip-id, board-id extraction
+- [ ] Core topology mapping (P-cores, E-cores, frequencies)
+- [ ] Compare chip-id against known A18 Pro variants (iPhone 16 Pro)
+- [ ] Identify any Mac-specific silicon features or fuses
+
+### 1.2 Device Tree
+- [ ] Dump IODeviceTree plane
+- [ ] Extract and analyze device tree properties
+- [ ] Identify nodes unique to A18 (not present on M-series)
+- [ ] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP)
+
+### 1.3 Firmware Inventory
+- [ ] iBoot version and stage identification
+- [ ] SEP firmware version
+- [ ] AOP firmware version
+- [ ] ISP firmware version
+- [ ] ANE firmware version
+- [ ] DCP firmware version
+- [ ] Bluetooth/WiFi firmware versions
+- [ ] NVMe controller firmware
+- [ ] Compare firmware versions against iPhone 16 Pro known versions
+
+### 1.4 Boot Chain
+- [ ] Secure boot policy enumeration
+- [ ] Local policy status
+- [ ] Boot mode identification
+- [ ] Recovery environment characterization
+
+## Phase 2: OS Enumeration
+### 2.1 Kernel Extensions
+- [ ] Full kext inventory with version numbers
+- [ ] Identify kexts unique to A18/MacBook Neo
+- [ ] Identify kexts shared with iPhone/iPad
+- [ ] Document kext entitlements and sandbox profiles
+
+### 2.2 IOKit Drivers
+- [ ] Full IORegistry dump (all planes)
+- [ ] IOService tree analysis
+- [ ] UserClient enumeration and access requirements
+- [ ] Driver matching properties analysis
+
+### 2.3 System Services
+- [ ] Mach service enumeration (bootstrap_check_in)
+- [ ] XPC service inventory
+- [ ] launchd job analysis (system + user domains)
+- [ ] Service entitlement requirements
+
+### 2.4 Entitlements
+- [ ] System binary entitlement extraction
+- [ ] Platform binary identification
+- [ ] Private entitlement catalog
+- [ ] Compare against M-series entitlement sets
+
+### 2.5 Frameworks
+- [ ] Private framework inventory
+- [ ] New/changed frameworks vs macOS on M-series
+- [ ] Framework dependency analysis
+
+### 2.6 Security Configuration
+- [ ] SIP status and configuration
+- [ ] AMFI policy
+- [ ] Kernel hardening features (KTRR, PPL, PAC configuration)
+- [ ] Sandbox profile inventory
+- [ ] TCC database analysis
+- [ ] Secure boot attestation
+
+### 2.7 System Daemons
+- [ ] Daemon inventory with privilege levels
+- [ ] IPC surface mapping per daemon
+- [ ] Daemon entitlement analysis
+- [ ] New daemons not present on M-series
+
+## Phase 3: Attack Surface Mapping
+### 3.1 External Interfaces
+- [ ] USB-C controller and capabilities
+- [ ] WiFi chipset and driver analysis
+- [ ] Bluetooth stack analysis (MTK_7932)
+- [ ] NFC/UWB presence check
+- [ ] Sensor inventory (accelerometer, gyro, ambient light, etc.)
+
+### 3.2 Internal Boundaries
+- [ ] SEP communication interface
+- [ ] DMA protections and IOMMU configuration
+- [ ] MMIO regions mapping
+- [ ] Inter-processor communication channels
+- [ ] Shared memory regions
+
+### 3.3 Kernel Attack Surface
+- [ ] System call table analysis
+- [ ] Mach trap analysis
+- [ ] IOKit UserClient attack surface
+- [ ] Network stack entry points
+
+## Phase 4: Cross-Platform Diff
+- [ ] Set up M5 Air for comparison
+- [ ] Run same enumeration on M5
+- [ ] Automated diff of all findings
+- [ ] Identify unique A18 attack surface
+- [ ] Prioritize targets for deep dive
+
+## Phase 5: Deep Dives
+(Populated after Phase 4 analysis)

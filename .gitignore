@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+
+# Large binary artifacts (track with git-lfs or exclude)
+*.dmg
+*.ipsw
+*.bin
+*.fw
+
+# Sensitive
+.env
+*.key
+*.pem
+
+# Claude local state
+.claude/ralph-loop.local.md
