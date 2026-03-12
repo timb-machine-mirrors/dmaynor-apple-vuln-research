@@ -89,7 +89,7 @@
 - [x] Sensor inventory (accelerometer, gyro, ambient light, etc.) — 14+ subsystems: ALS (CT817), Touch ID (Mesa/Platinum), accel/gyro/compass via AOP, liquid detection on USB-C (new), SMC temp, ISP camera, mic array with LPMicInjection, proximity, lid, MTP trackpad, activity sensors; aonsensed unsandboxed+Exclave+CoreML, spu_SCMHIDDebug in prod
 
 ### 3.2 Internal Boundaries
-- [ ] SEP communication interface
+- [~] SEP communication interface
 - [ ] DMA protections and IOMMU configuration
 - [ ] MMIO regions mapping
 - [ ] Inter-processor communication channels
