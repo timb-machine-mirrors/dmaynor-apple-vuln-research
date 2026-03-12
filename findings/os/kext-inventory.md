@@ -465,6 +465,83 @@ The `AppleSunriseWLAN.dext` and `AppleSunriseBluetooth.dext` are **exclusive to 
 7. **ANE**: Both H16ANEInterface — same generation ANE interface
 8. **Display**: H17P-DCP (T8140) vs H16G-DCP (T8132 equivalent)
 
+## iOS/iPadOS-Shared Kexts (Cross-Platform Attack Surface)
+
+The following loaded kexts share code lineage with iPhone/iPad. Vulnerabilities in these kexts on iOS may apply to this Mac (same t8140 silicon as iPhone 16 Pro).
+
+### Security-Critical iOS-Shared Kexts
+| Kext | Version | iOS Role | Security Relevance |
+|------|---------|----------|-------------------|
+| AppleMobileFileIntegrity (AMFI) | 1.0.5 | Code signing enforcement | Bypass = arbitrary code execution |
+| CoreTrust | 1 | Trust evaluation | Root of code signing trust |
+| AppleImage4 | 7.0.0 | Boot manifest verification | Boot chain integrity |
+| AppleSEPManager | 1.0.1 | Secure Enclave communication | Keys, biometrics, DRM |
+| AppleSEPKeyStore | 2 | Key storage | Keychain, FileVault |
+| FairPlayIOKit | 72.14.0 | DRM enforcement | Content protection |
+| AppleCredentialManager | 1.0 | Credential management | Auth tokens |
+
+### GPU & Graphics (iOS-shared)
+| Kext | Version | Notes |
+|------|---------|-------|
+| IOMobileGraphicsFamily | 343.0.0 | iOS graphics stack, also used on Mac |
+| IOMobileGraphicsFamily-DCP | 343.0.0 | DCP variant |
+| AppleMobileDispH17P-DCP | 140.0 | Display coprocessor pipe |
+| AGXG17P | 345.20.4 | Same GPU IP as iPhone 16 Pro |
+| AppleDCP | 1 | Display Coprocessor |
+
+### Coprocessor Framework (iOS-shared)
+| Kext | Version | Notes |
+|------|---------|-------|
+| RTBuddy | 1.0.0 | RTKit coprocessor framework (all Apple devices) |
+| AppleA7IOP | 1.0.2 | A7-era IOP framework, still in use |
+| AppleA7IOP-ASCWrap-v6 | 1.0.2 | ASC mailbox wrapper |
+| SecureRTBuddyProxy | 1.0.0 | Secure RTKit proxy |
+| IOSlaveProcessor | 1 | Slave processor management |
+
+### Biometrics & Authentication (iOS-shared)
+| Kext | Version | Notes |
+|------|---------|-------|
+| AppleBiometricSensor | 2 | Touch ID sensor |
+| IOBiometricFamily | 1 | Biometric framework |
+| AppleMesaSEPDriver | 100.99 | Mesa = Touch ID SEP driver |
+| AppleStockholmControl | 1.0.0 | Stockholm = NFC/JCOP SE controller |
+
+### Bus Drivers (iOS heritage, legacy naming)
+| Kext | Version | Original SoC | Notes |
+|------|---------|-------------|-------|
+| AppleS5L8920XPWM | 1.0.0d1 | iPhone 3GS era | PWM still using S5L naming |
+| AppleS5L8940XI2C | 1.0.0d2 | iPhone 4S era | I2C bus driver |
+| AppleS5L8960XNCO | 1 | iPhone 5s era | NCO (numerically controlled oscillator) |
+| AppleS8000AES | 1 | iPhone 6s era | AES hardware acceleration |
+| AppleS8000DWI | 1.0.0d1 | iPhone 6s era | DWI bus |
+| AppleM68Buttons | 1.0.0d1 | Pre-iPhone | M68 = power button controller |
+
+### Other iOS-Shared Kexts
+| Kext | Version | Notes |
+|------|---------|-------|
+| IOAccessoryManager | 1.0.0 | MFi/Lightning/USB-C accessory framework |
+| AppleHIDTransport | 9420.1 | HID transport (SPI/I2C for embedded inputs) |
+| AppleEmbeddedAudio | 930.11 | Embedded audio stack |
+| AppleEmbeddedPCIE | 1 | PCIe for embedded devices |
+| AppleEmbeddedTempSensor | 1.0.0 | Temperature monitoring |
+| AppleEmbeddedLightSensor | 1.0.0d1 | ALS |
+| AppleEmbeddedUSBHost | 1 | Embedded USB |
+| AppleMobileApNonce | 1 | Anti-replay nonce |
+| AppleEffaceableStorage | 1.0 | Effaceable storage (secure erase keys) |
+| AppleSmartIO2 | 1 | Smart IO coprocessor |
+| AppleSPU | 1 | Signal processing unit |
+| AppleSSE | 1.0 | Storage security engine |
+| ApplePMP | 1 | PMP coprocessor |
+| AppleNANDConfigAccess | 1.0.0 | NAND config |
+
+### Security Implications
+1. **Same silicon (t8140)**: iPhone 16 Pro and MacBook Neo share the same SoC. Kernel kext vulns that work on one likely work on the other.
+2. **IOMobileGraphicsFamily**: This is the primary GPU interface. It has been the target of numerous iOS jailbreak exploits. The same code runs here.
+3. **S5L/S8000-era code**: Bus drivers dating back to iPhone 3GS-6s era are still loaded. This legacy code has had years of exposure but may also carry deep assumptions.
+4. **AMFI + CoreTrust + Image4**: The iOS code signing stack is identical. AMFI bypasses from iOS research directly apply.
+5. **SEP stack**: AppleSEPManager is the same codebase. SEP communication channel attacks from iOS apply.
+6. **~42 iOS-shared kexts** out of 242 loaded (**17%** of loaded kexts share code with iOS).
+
 ## Artifacts
 - `artifacts/kext-inventory/loaded-kexts-raw.txt` — full kmutil showloaded output
 - `artifacts/kext-inventory/ondisk-kexts.txt` — all 748 on-disk kexts
