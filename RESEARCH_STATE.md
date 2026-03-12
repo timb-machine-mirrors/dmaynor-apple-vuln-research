@@ -14,10 +14,10 @@
 - [x] Identify any Mac-specific silicon features or fuses — SME/SME2 enabled, FPAC enabled, no MTE, no SSBS
 
 ### 1.2 Device Tree
-- [ ] Dump IODeviceTree plane
-- [ ] Extract and analyze device tree properties
-- [ ] Identify nodes unique to A18 (not present on M-series)
-- [ ] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP)
+- [~] Dump IODeviceTree plane
+- [~] Extract and analyze device tree properties
+- [~] Identify nodes unique to A18 (not present on M-series)
+- [~] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP)
 
 ### 1.3 Firmware Inventory
 - [ ] iBoot version and stage identification
