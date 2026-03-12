@@ -132,7 +132,7 @@
 
 ### 5.2 Apple Intelligence IPC Deep Dive
 - [x] Map all Intelligence Mach services and their access requirements — 29+ daemons, 100+ Mach services, 230+ private FWs; intelligenceflowd is highest-value (TCC kTCCServiceAll read, camera/mic/contacts/email/health/shortcuts/37 Biome streams); callintelligenced has system-wide audio tap + temporary-sandbox; textcomposerd allows HTTP; 3 daemons use temporary-sandbox; generativeexperiencesd stores external partner credentials
-- [ ] Analyze tool-calling framework — how third-party tools are invoked, trust boundaries
+- [x] Analyze tool-calling framework — how third-party tools are invoked, trust boundaries — 4-layer architecture: intelligenceflowd orchestrates, ToolKit defines tools (with authenticationPolicy including .none), linkd discovers/hosts AppIntents, siriactionsd executes shortcuts. CRITICAL: ToolBox AllowList bypassable via preferences (disableToolBoxAllowList), confirmation disableable (shouldDisableSearchPlusActConfirmation), agenticPlanner enables multi-step autonomous actions, 3 daemons host third-party extensions, safety inference is separate sandbox
 - [ ] Investigate credential storage for third-party AI services
 - [ ] Trace data flow from user input through Intelligence pipeline to model
 - [ ] Check for prompt injection vectors in system tool chain

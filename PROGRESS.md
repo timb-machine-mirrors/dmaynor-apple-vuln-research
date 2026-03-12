@@ -2,6 +2,22 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.2: Apple Intelligence IPC Deep Dive
+- Mapped 29+ Intelligence daemons, 100+ Mach services, 230+ private frameworks
+- **intelligenceflowd** is the highest-value target: reads ALL TCC grants (kTCCServiceAll), overrides Camera/Mic/Photos/Contacts/Calendar/etc., clipboard access, ANE, shortcuts execution, 37 Biome streams
+- **Tool-calling architecture** has 4 layers: intelligenceflowd → ToolKit → linkd (registry) → siriactionsd (execution)
+- **CRITICAL: ToolBox AllowList is bypassable** via `com.apple.intelligenceflow` preferences (`disableToolBoxAllowList`)
+- **Confirmation can be disabled** via `shouldDisableSearchPlusActConfirmation` preference
+- **agenticPlanner** enables multi-step autonomous actions without per-step confirmation
+- **3 daemons use temporary-sandbox** (modelmanagerd, callintelligenced, intelligencetasksd) — weaker than dedicated profiles
+- **callintelligenced** has system-wide audio tap + telephony tap + transcript manipulation
+- **textcomposerd** allows plaintext HTTP (`NSAllowsArbitraryLoads=true`)
+- **generativeexperiencesd** stores external partner credentials + can force model version switches
+- **Safety inference** runs as separate sandboxed extension — bypass if it fails/times out
+- Tools can declare `authenticationPolicy: .none` requiring no confirmation
+- Transcript redaction bypassable via `bypassTranscriptWriteRedaction` preference
+- Findings: `findings/os/apple-intelligence-services.md`, `findings/os/apple-intelligence-tool-calling-framework.md`
+
 ### 2026-03-12 — Phase 5.1: MTK vs BCM Attack Surface Comparison
 - Compared MT7932 "Sunrise" attack surface against Broadcom BCM4387/4388 using on-disk binary analysis + historical CVE research
 - **Critical finding: MTK scored 45/50 vs BCM's 19/50 on attack surface risk** (2.4x higher)
