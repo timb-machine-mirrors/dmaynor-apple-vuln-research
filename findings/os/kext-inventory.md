@@ -1,0 +1,390 @@
+# Phase 2.1: Kernel Extension Inventory — MacBook Neo (A18 Pro / t8140)
+
+**Date:** 2026-03-12
+**Target:** MacBook Neo (Mac17,5), macOS 26 Tahoe, kernel 25.3.0
+
+## Summary
+
+| Category | Count |
+|----------|-------|
+| Loaded kexts (with kernel addresses) | 242 |
+| KPI (kernel programming interfaces) | 7 |
+| Total loaded (including KPIs) | 249 |
+| On-disk kexts (/System/Library/Extensions/) | 748 |
+| DriverKit extensions (/System/Library/DriverExtensions/) | 16 |
+| Third-party kexts (/Library/Extensions/) | 2 |
+| Apple system kexts (/Library/Apple/System/Library/Extensions/) | 2 |
+| System extensions (systemextensionsctl) | 0 |
+
+## Loaded Kext Inventory (by category)
+
+### Kernel Programming Interfaces (KPIs)
+All at version 25.3.0, UUID 8365D670:
+- `com.apple.kpi.bsd` — BSD subsystem (201 refs)
+- `com.apple.kpi.dsep` — DSEP (11 refs)
+- `com.apple.kpi.iokit` — IOKit (237 refs)
+- `com.apple.kpi.libkern` — libkern (240 refs — most referenced)
+- `com.apple.kpi.mach` — Mach (221 refs)
+- `com.apple.kpi.private` — Private (176 refs)
+- `com.apple.kpi.unsupported` — Unsupported (149 refs)
+
+### Kernel Extension Collections (kec)
+- `com.apple.kec.corecrypto` (26.0) — 18 refs, 0x1eb80 bytes — core crypto, most depended-upon kec
+- `com.apple.kec.AppleEncryptedArchive` (1)
+- `com.apple.kec.Compression` (1.0)
+- `com.apple.kec.InvalidateHmac` (1)
+- `com.apple.kec.Libm` (1) — 6 refs
+- `com.apple.kec.XrtHostedXnu` (1) — XR/visionOS support in XNU
+- `com.apple.kec.pthread` (1)
+
+### Security & Integrity
+- `com.apple.kext.CoreTrust` (1) — code signing trust evaluation
+- `com.apple.security.AppleImage4` (7.0.0) — Image4 manifest verification (boot chain)
+- `com.apple.driver.AppleMobileFileIntegrity` (1.0.5) — AMFI, code signing enforcement
+- `com.apple.security.sandbox` (300.0) — sandbox kernel extension
+- `com.apple.security.quarantine` (4) — file quarantine
+- `com.apple.AppleSystemPolicy` (2.0.0) — system policy (Gatekeeper backend)
+- `com.apple.security.BootPolicy` (1) — boot policy enforcement
+- `com.apple.iokit.EndpointSecurity` (1) — endpoint security framework
+- `com.apple.driver.AppleLockdownMode` (1) — Lockdown Mode enforcement
+- `com.apple.driver.AppleEpochManager` (1) — anti-rollback epoch tracking
+
+### SoC Platform — T8140-Specific (loaded)
+- `com.apple.driver.AppleT8140` (1) — SoC platform driver
+- `com.apple.driver.AppleT8140ANEHAL` (9.300.3) — ANE hardware abstraction
+- `com.apple.driver.AppleT8140CLPC` (1) — CPU/cluster power controller
+- `com.apple.driver.AppleT8140MCC` (1) — memory controller
+- `com.apple.driver.AppleT8140PCIe` (1) — PCIe controller
+- `com.apple.driver.AppleT8140PMGR` (1) — power manager
+- `com.apple.driver.AppleEverestErrorHandler` (1) — CPU error handler (Everest = A18 P-core)
+- `com.apple.driver.AudioDMAController-T8140` (530.10) — audio DMA
+- `com.apple.driver.AppleT8030SOCTuner` (1) — SoC tuning
+
+### T8140-Specific on disk (not loaded — for T8142 variant)
+- `AppleT8142.kext` — T8142 SoC (likely A18 non-Pro)
+- `AppleT8142ANEHAL.kext` — T8142 ANE
+- `AppleT8142CLPC.kext` / `AppleT8142CLPCServer.kext`
+- `AppleT8142MCC.kext`, `AppleT8142PCIe.kext`, `AppleT8142PCIeC.kext`
+- `AppleT8142PMGR.kext`, `AppleT8142SOCTuner.kext`
+- `AudioDMAController_T8142.kext`
+- `AudioDMACLLTEscalationDetector_T8142_macOS.kext`
+
+### GPU (G17P = A18 Pro GPU)
+- `com.apple.AGXG17P` (345.20.4) — 0x1741a bytes — GPU driver
+- `com.apple.AGXFirmwareKextRTBuddy64` (345.20.4) — GPU firmware loader
+- `com.apple.AGXFirmwareKextG17PRTBuddy` (1) — G17P-specific firmware
+- `com.apple.iokit.IOGPUFamily` (129.3.2) — GPU family framework
+- `com.apple.iokit.IOGraphicsFamily` (599) — graphics framework
+
+On disk: G17G (non-Pro), G17X (variant) also present.
+
+### ANE (Neural Engine)
+- `com.apple.driver.AppleH16ANEInterface` (9.300.0) — 0x463df bytes (283KB) — **largest ANE kext**
+- `com.apple.driver.AppleT8140ANEHAL` (9.300.3) — HAL layer
+
+On disk: `AppleH11ANEInterface.kext`, `AppleT8132ANEHAL.kext`, `AppleT6030ANEHAL.kext` etc.
+
+### Camera / ISP
+- `com.apple.driver.AppleH16CameraInterface` (5.311) — 0x26500 bytes (153KB)
+
+### Display / DCP
+- `com.apple.driver.AppleDCP` (1) — Display Coprocessor
+- `com.apple.iokit.IOMobileGraphicsFamily` (343.0.0) — mobile graphics (shared with iOS)
+- `com.apple.iokit.IOMobileGraphicsFamily-DCP` (343.0.0) — DCP variant
+- `com.apple.driver.AppleMobileDispH17P-DCP` (140.0) — H17P display pipe
+- `com.apple.driver.EXDisplayPipeH17P` (1.0.0) — Exclave display pipe
+- `com.apple.driver.AppleDisplayCrossbar` (1.0.0) — display crossbar routing
+- `com.apple.iokit.IODisplayPortFamily` (1.0.0)
+- `com.apple.driver.DCPAVFamilyProxy` (1)
+- `com.apple.driver.DCPDPFamilyProxy` (1)
+- `com.apple.driver.AppleDCPDPTXProxy` (1.0.0)
+- `com.apple.driver.AppleM2ScalerCSCDriver` (265.0.0) — image scaler
+
+### Video Encode/Decode
+- `com.apple.driver.AppleAVE2` (905.29.1) — video encoder, **0xd4c6c bytes (873KB) — largest loaded kext**
+- `com.apple.driver.AppleAVD` (908) — video decoder, 0xb8389 bytes (737KB)
+- `com.apple.driver.AppleProResHW` (526.5) — ProRes hardware codec
+- `com.apple.driver.AppleJPEGDriver` (7.7.2) — JPEG hardware codec
+
+### SEP (Secure Enclave)
+- `com.apple.driver.AppleSEPManager` (1.0.1) — 0xd67c bytes — SEP management
+- `com.apple.driver.AppleSEPKeyStore` (2) — key storage via SEP
+- `com.apple.driver.AppleSEPHDCPManager` (1.0.1) — HDCP via SEP
+- `com.apple.driver.AppleCredentialManager` (1.0) — credential management
+- `com.apple.iokit.AppleSEPGenericTransfer` (1) — generic SEP transfer
+- `com.apple.driver.ExclaveSEPManagerProxy` (1) — Exclave-SEP bridge
+- `com.apple.driver.SEPHibernation` (1) — SEP hibernate support
+- `com.apple.driver.AppleMesaSEPDriver` (100.99) — biometric (Touch ID) SEP
+
+### Exclave Framework (new isolation model)
+- `com.apple.ExclaveKextClient` (1.0.0) — Exclave client interface
+- `com.apple.driver.ExclavesAudioKext` (300.59) — Exclave audio, 5 refs
+- `com.apple.driver.ExclaveSEPManagerProxy` (1) — Exclave-SEP proxy
+- `com.apple.driver.AudioSharedDARTMapperProxy` (300.59) — shared DART for Exclave audio
+- `com.apple.EXBrightCalibrationConsumer` (1.0.0) — brightness calibration
+- `com.apple.EXBrightKext` (1.0.0) — brightness control
+- `com.apple.driver.EXDisplayPipeH17P` (1.0.0) — display pipe
+- `com.apple.driver.IISAudioIsolatedStreamECProxy` (520.2) — isolated audio stream
+
+### Coprocessor Framework (RTBuddy / A7IOP)
+- `com.apple.driver.RTBuddy` (1.0.0) — 18 refs — RTKit coprocessor framework
+- `com.apple.driver.SecureRTBuddyProxy` (1.0.0) — secure RTKit proxy
+- `com.apple.driver.IOSlaveProcessor` (1) — 25 refs — slave processor management
+- `com.apple.driver.AppleA7IOP` (1.0.2) — A7 IOP framework, 11 refs
+- `com.apple.driver.AppleA7IOP-ASCWrap-v6` (1.0.2) — ASC wrap v6
+
+### Audio
+- `com.apple.driver.AppleEmbeddedAudio` (930.11)
+- `com.apple.driver.AppleCSEmbeddedAudio` (930.11) — Cirrus Logic audio
+- `com.apple.driver.AppleCS42L83Audio` (930.11) — CS42L83 codec
+- `com.apple.driver.AppleMAX98360Amp` (930.11) — MAX98360 amplifier
+- `com.apple.driver.AOPAudio2` (300.4) — AOP audio
+- `com.apple.driver.AppleEmbeddedAudioLibs` (500.4)
+- `com.apple.driver.AppleAudioClockLibs` (500.4)
+- `com.apple.iokit.IOPAudioDriverFamily` (300.4)
+- `com.apple.driver.AudioDMAFamily` (530.10)
+- `com.apple.driver.AudioDMAController-T8140` (530.10) — T8140 DMA
+- `com.apple.driver.DMAChannelProxy` (530.10)
+- `com.apple.iokit.IOAudio2Family` (1.0) / `com.apple.iokit.IOAudioFamily` (700.2)
+- `com.apple.iokit.AppleARMIISAudio` (520.2) — I2S audio
+
+### USB
+- `com.apple.iokit.IOUSBHostFamily` (1.2) — 16 refs — USB host framework
+- `com.apple.driver.usb.AppleUSBXHCI` (1.2) — XHCI controller
+- `com.apple.driver.usb.AppleSynopsysUSBXHCI` (1) — Synopsys IP USB3
+- `com.apple.driver.AppleUSBXDCI` (1.0) / `AppleUSBXDCIARM` (1.0) — USB device controller
+- `com.apple.iokit.IOUSBDeviceFamily` (2.0.0)
+- `com.apple.driver.usb.AppleUSBHub` (1.2)
+- `com.apple.driver.usb.AppleUSBHostCompositeDevice` (1.2)
+- `com.apple.driver.AppleEmbeddedUSBHost` (1)
+- `com.apple.driver.usb.AppleUSBHostPacketFilter` (1.0)
+- `com.apple.driver.usb.AppleUSBUserHCI` (1)
+- `com.apple.driver.AppleUSBAudio` (830.32)
+- `com.apple.driver.usb.AppleUSBCommon` (1.0)
+- `com.apple.iokit.IOUSBMassStorageDriver` (272.80.3)
+- `com.apple.driver.AppleUSBMassStorageInterfaceNub` (557)
+- `com.apple.driver.AppleUSBTDM` (557)
+- `com.apple.driver.usb.cdc` (5.0.0) / `com.apple.driver.usb.networking` (5.0.0)
+
+### Thunderbolt / Type-C
+- `com.apple.iokit.IOThunderboltFamily` (9.3.3) — 0x85bd4 bytes (549KB) — 2nd largest kext
+- `com.apple.driver.AppleTypeCPhy` (1) — Type-C physical layer
+- `com.apple.driver.AppleT8130TypeCPhy` (1) — T8130 Type-C (reused on T8140)
+- `com.apple.driver.AppleHPM` (3.4.4) — HPM power delivery
+- `com.apple.driver.AppleUVDM` (1.0.0) / `AppleUVDMDriver` (1.0.0) — USB VDMA
+- `com.apple.driver.AppleAuthCP` (1.0.0) — authentication for accessories
+
+### Storage
+- `com.apple.filesystems.apfs` (2632.80.1) — 0x55bec bytes (351KB), APFS
+- `com.apple.iokit.IONVMeFamily` (2.1.0) — NVMe
+- `com.apple.iokit.IOStorageFamily` (2.1)
+- `com.apple.driver.AppleNANDConfigAccess` (1.0.0)
+- `com.apple.driver.AppleEffaceableStorage` (1.0)
+- `com.apple.driver.AppleFDEKeyStore` (28.30) — FileVault
+- `com.apple.filesystems.hfs.kext` (704.60.4), `hfs.encodings.kext` (1)
+- `com.apple.filesystems.lifs` (1) — Log-structured Integrated File System (new)
+- `com.apple.filesystems.nfs` (1), `com.apple.filesystems.autofs` (3.0), `com.apple.filesystems.tmpfs` (1)
+
+### Networking
+- `com.apple.iokit.IONetworkingFamily` (3.4)
+- `com.apple.iokit.IOSkywalkFamily` (1.0) — Skywalk networking stack
+- `com.apple.driver.mDNSOffloadUserClient` (1.0.1b8) — mDNS offload
+- `com.apple.driver.AppleIPAppender` (1.0)
+- `com.apple.iokit.IOUserEthernet` (1.0.1)
+- `com.apple.nke.ppp` (1.9) / `com.apple.nke.l2tp` (1.9) — VPN
+
+### Bluetooth
+- `com.apple.iokit.IOBluetoothFamily` (9.0.0) — Bluetooth framework
+
+### HID / Input
+- `com.apple.iokit.IOHIDFamily` (2.0.0) — 27 refs — HID framework
+- `com.apple.driver.AppleHIDKeyboard` (9410.2)
+- `com.apple.driver.AppleHIDTransport` (9420.1) — transport layer
+- `com.apple.driver.AppleHIDTransportFIFO` (9420.1) — FIFO transport
+- `com.apple.driver.AppleHIDTransportSCMCommon` (9420.1)
+- `com.apple.driver.AppleInputDeviceSupport` (9420.1)
+- `com.apple.driver.AppleMultitouchDriver` (9430.5) — trackpad
+- `com.apple.driver.AppleTopCaseHIDEventDriver` (9430.1) — top case
+- `com.apple.driver.AppleM68Buttons` (1.0.0d1) — power button
+- `com.apple.driver.AppleSyntheticGameController` (13.3.1)
+
+### Biometrics (Touch ID)
+- `com.apple.driver.AppleBiometricSensor` (2) — biometric sensor
+- `com.apple.iokit.IOBiometricFamily` (1) — biometric framework
+- `com.apple.driver.AppleBiometricServices` (1) — biometric services
+- `com.apple.driver.AppleMesaSEPDriver` (100.99) — Touch ID via SEP
+
+### Power Management
+- `com.apple.driver.AppleSMC` (3.1.9) — System Management Controller, 13 refs
+- `com.apple.driver.AppleARMPMU` (1.0) — ARM PMU
+- `com.apple.driver.AppleDialogPMU` (1.0.1) — Dialog Semiconductor PMU
+- `com.apple.driver.AppleSPMIPMU` (1.0.1) — SPMI PMU
+- `com.apple.driver.ApplePMGR` (1) — power manager, 5 refs
+- `com.apple.driver.ApplePPMCPMS` (3.0) — performance/power management
+- `com.apple.driver.AppleSmartBatteryManager` (161.0.0)
+- `com.apple.driver.AppleBTM` (1.0.1) — battery thermal management
+- `com.apple.driver.AppleCallbackPowerSource` (1)
+- `com.apple.driver.IOHIDPowerSource` (1)
+
+### DRM / Content Protection
+- `com.apple.driver.FairPlayIOKit` (72.14.0) — FairPlay DRM, 0x3eb50 bytes (257KB)
+- `com.apple.iokit.IOHDCPFamily` (1.0.0) — HDCP
+- `com.apple.IOTextEncryptionFamily` (1.0.0) — text encryption
+
+### DMA / IOMMU
+- `com.apple.driver.IODARTFamily` (1) — DART (IOMMU) framework
+- `com.apple.driver.AppleT8110DART` (1) — T8110 DART implementation (reused on T8140)
+- `com.apple.driver.AppleSART` (1) — SART (System Address Region Table)
+- `com.apple.driver.ApplePIODMA` (1) — programmed I/O DMA
+
+### Platform / Bus
+- `com.apple.driver.AppleARMPlatform` (1.0.2) — 105 refs — ARM platform, most depended-upon
+- `com.apple.iokit.IOPCIFamily` (2.9) — PCI framework, 11 refs
+- `com.apple.driver.AppleEmbeddedPCIE` (1) — embedded PCIe
+- `com.apple.driver.AppleSPMI` (1.0.1) — SPMI bus
+- `com.apple.driver.AppleS5L8940XI2C` (1.0.0d2) — I2C bus
+- `com.apple.driver.AppleSPIMC` (1) — SPI bus
+- `com.apple.driver.AppleQSPIMC` (1) — quad-SPI
+- `com.apple.driver.AppleDockChannel` (1) — dock channel interface
+- `com.apple.driver.AppleDockConnect` (1)
+- `com.apple.driver.AppleGPIOICController` (1.0.2) — GPIO controller
+- `com.apple.driver.AppleS8000AES` (1) — AES hardware acceleration
+- `com.apple.driver.AppleS8000DWI` (1.0.0d1) — DWI bus
+- `com.apple.driver.AppleS5L8920XPWM` (1.0.0d1) — PWM
+- `com.apple.driver.AppleS5L8960XNCO` (1) — NCO
+- `com.apple.driver.AppleIISController` (500.2) — I2S controller, 6 refs
+
+### Miscellaneous
+- `com.apple.iokit.IOAccessoryManager` (1.0.0) — 18 refs — accessory framework
+- `com.apple.iokit.IOAVFamily` (1.0.0) — AV framework, 10 refs
+- `com.apple.iokit.IOAVBFamily` (1400.10) — AVB (Audio Video Bridging)
+- `com.apple.iokit.IOCECFamily` (1) — CEC (HDMI control)
+- `com.apple.driver.AppleStockholmControl` (1.0.0) — NFC/SE controller (Stockholm = JCOP SE)
+- `com.apple.driver.AppleProcessorTrace` (1.0.0) — processor trace
+- `com.apple.driver.AppleSmartIO2` (1) — Smart IO
+- `com.apple.driver.AppleSSE` (1.0) — storage security engine
+- `com.apple.driver.AppleSPU` (1) — signal processing unit, 5 refs
+- `com.apple.driver.AppleSecureRepair` (1.0.0)
+- `com.apple.driver.AppleFirmwareKit` (1) / `AppleFirmwareUpdateKext` (1)
+- `com.apple.iokit.IOTimeSyncFamily` (1420.2) / `com.apple.plugin.IOgPTPPlugin` (1420.2) — PTP time sync
+- `com.apple.driver.AppleSerialShim` (1) — serial shim
+- `com.apple.driver.AppleSamsungSerial` (1.0.0d1) — Samsung serial IP
+- `com.apple.driver.AppleOnboardSerial` (1.0)
+- `com.apple.iokit.IOSerialFamily` (11)
+- `com.apple.driver.AppleEmbeddedLightSensor` (1.0.0d1) — ambient light sensor
+- `com.apple.driver.AppleEmbeddedTempSensor` (1.0.0) — temperature sensors
+- `com.apple.driver.AppleARMWatchdogTimer` (1) — watchdog
+- `com.apple.driver.ApplePTD` (1.0.0)
+- `com.apple.driver.CoreKDL` (1) — kernel debug logging
+- `com.apple.driver.AppleEventLogHandler` (1)
+- `com.apple.driver.AppleDiagnosticDataAccessReadOnly` (1.0.0)
+- `com.apple.driver.AppleMobileApNonce` (1) — ApNonce (anti-replay)
+- `com.apple.driver.AppleTrustedAccessory` (1) — MFi accessory authentication
+- `com.apple.driver.AppleRSMChannel` (1) / `AppleRSMDevice` (1) — RSM
+- `com.apple.iokit.IORSMFamily` (1) — RSM family
+- `com.apple.driver.AppleXsanScheme` (3) — Xsan partition scheme
+- `com.apple.BootCache` (40) — boot cache
+- `com.apple.driver.AppleFileSystemDriver` (3.0.1)
+- `com.apple.kext.AppleMatch` (1.0.0d1)
+- `com.apple.kext.triggers` (1.0)
+- `com.apple.driver.AppleBSDKextStarter` (3)
+- `com.apple.iokit.IOKitRegistryCompatibility` (1)
+- `com.apple.driver.DiskImages` (493.0.0) and variants
+- `com.apple.driver.driverkit.serial` (6.0.0)
+- `com.apple.driver.AppleInterruptControllerV3` (1.0.0d1)
+- `com.apple.driver.AppleT6020PCIePIODMA` (1) — PIO DMA (reused from T6020)
+
+## DriverKit Extensions (Userspace Drivers)
+
+16 DriverKit extensions in `/System/Library/DriverExtensions/`:
+
+**Wireless (MediaTek Sunrise — unique to A18 Mac):**
+- `com.apple.AppleSunriseWLAN.dext` — MediaTek MT7932 WiFi (DriverKit, userspace)
+- `com.apple.AppleSunriseBluetooth.dext` — MediaTek MT7932 Bluetooth
+
+**Broadcom WiFi (legacy, on disk but NOT active on this machine):**
+- `com.apple.DriverKit-AppleBCMWLAN.dext`
+
+**Other DriverKit extensions:**
+- `AppleCentauriAlpha.dext`, `AppleCentauriBeta.dext`, `AppleCentauriControl.dext` — Centauri interface
+- `com.apple.AppleUserHIDDrivers.dext` — HID
+- `com.apple.DriverKit-Apple16X50PCI.dext` — serial
+- `com.apple.DriverKit-AppleEthernetE1000.dext` — Intel E1000 Ethernet
+- `com.apple.DriverKit-AppleEthernetIXGBE.dext` — Intel 10GbE
+- `com.apple.DriverKit-AppleEthernetIXL.dext` — Intel XL710
+- `com.apple.DriverKit-AppleEthernetMLX5.dext` — Mellanox ConnectX
+- `com.apple.DriverKit-AppleUSBCHCOM.dext` — USB serial
+- `com.apple.DriverKit-AppleUSBFTDI.dext` — FTDI USB serial
+- `com.apple.DriverKit-AppleUSBPLCOM.dext` — Prolific USB serial
+- `com.apple.DriverKit-AppleUSBSLCOM.dext` — Silicon Labs USB serial
+- `com.apple.DriverKit-AppleUSBSerial.dext`
+- `com.apple.DriverKit-IOUserDockChannelSerial.dext`
+- `com.apple.DriverKit-UVCUserService.dext` — UVC camera
+- `IOUserBluetoothSerialDriver.dext`
+- `XboxGamepad.dext` — Xbox controller support
+
+## Third-Party Kexts
+
+**/Library/Extensions/ (2):**
+- `HighPointIOP.kext` — HighPoint RAID IOP driver
+- `HighPointRR.kext` — HighPoint RocketRAID driver
+
+**/Library/Apple/System/Library/Extensions/ (2):**
+- `AppleKextExcludeList.kext` — kext exclusion list
+- `AppleMobileDevice.kext` — mobile device support
+
+## Largest Loaded Kexts (by size)
+
+| Kext | Size | Notes |
+|------|------|-------|
+| AppleAVE2 (video encoder) | 873KB | Largest, complex media codec |
+| AppleAVD (video decoder) | 737KB | Second largest |
+| IOThunderboltFamily | 549KB | Thunderbolt stack |
+| APFS | 351KB | Filesystem |
+| AppleH16ANEInterface | 283KB | ANE interface |
+| FairPlayIOKit | 257KB | DRM |
+| AppleM2ScalerCSCDriver | 562KB | Image scaler |
+| AppleH16CameraInterface | 153KB | Camera |
+| corecrypto | 126KB | Crypto |
+| AGXG17P (GPU) | 95KB | GPU driver |
+
+## Security-Relevant Observations
+
+### 1. MediaTek Sunrise WiFi/BT in DriverKit
+The `AppleSunriseWLAN.dext` and `AppleSunriseBluetooth.dext` are **userspace DriverKit drivers** for the MediaTek MT7932. This is architecturally more secure than in-kernel Broadcom drivers (which historically had numerous kernel-level vulns). However:
+- Broadcom kexts are still on disk (`AppleBCMWLANCore.kext`, `AppleBCMWLANCoreMac.kext`, firmware hashstores) — these are inactive but present
+- The MediaTek DriverKit driver is less battle-tested than Broadcom
+- DriverKit provides privilege separation but the driver still has DMA access via DART
+
+### 2. Exclave Framework is Pervasive
+8 loaded Exclave-related kexts indicate the Exclave isolation model is actively used for:
+- Audio pipeline (ExclavesAudioKext, AudioSharedDARTMapperProxy, IISAudioIsolatedStreamECProxy)
+- Display (EXDisplayPipeH17P, EXBrightKext, EXBrightCalibrationConsumer)
+- SEP proxy (ExclaveSEPManagerProxy)
+- Generic client (ExclaveKextClient)
+
+### 3. IOMobileGraphicsFamily Present
+`IOMobileGraphicsFamily` (343.0.0) and its DCP variant are loaded — this is the **iOS/iPadOS graphics stack** running on macOS. This shared codebase means iOS GPU vulns may apply.
+
+### 4. Video Codecs are Huge Attack Surface
+AppleAVE2 (873KB) and AppleAVD (737KB) are the largest loaded kexts. These parse complex media formats in the kernel. The `AppleJPEGDriver` and `AppleProResHW` add to this surface.
+
+### 5. 105 References to AppleARMPlatform
+The `AppleARMPlatform` kext has 105 downstream dependencies. A vulnerability here would be extremely high-impact.
+
+### 6. T8110-era Code Reused
+`AppleT8110DART` (IOMMU) and `AppleT8130TypeCPhy` (Type-C) are T8110/T8130 kexts loaded on T8140. This means DART vulnerabilities from the A16/M2 family may carry forward.
+
+### 7. XrtHostedXnu Present
+`com.apple.kec.XrtHostedXnu` suggests visionOS (XR) hosting support compiled into this kernel. Potential cross-device code path.
+
+### 8. lifs Filesystem
+`com.apple.filesystems.lifs` (1) — "Log-structured Integrated File System" is a new filesystem. Minimal version number suggests early development.
+
+### 9. No Third-Party System Extensions Active
+`systemextensionsctl` shows 0 extensions. The HighPoint RAID kexts in /Library/Extensions/ are likely legacy and probably not loaded.
+
+## Artifacts
+- `artifacts/kext-inventory/loaded-kexts-raw.txt` — full kmutil showloaded output
+- `artifacts/kext-inventory/ondisk-kexts.txt` — all 748 on-disk kexts
+- `artifacts/kext-inventory/driverkit-extensions.txt` — DriverKit extension listing

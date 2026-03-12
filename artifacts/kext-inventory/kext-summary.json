@@ -1,0 +1,76 @@
+{
+  "target": "MacBook Neo (Mac17,5), A18 Pro (t8140)",
+  "kernel_version": "25.3.0",
+  "date": "2026-03-12",
+  "counts": {
+    "loaded_kexts_with_addresses": 242,
+    "loaded_kpis": 7,
+    "total_loaded": 249,
+    "ondisk_kexts": 748,
+    "driverkit_extensions": 16,
+    "third_party_kexts": 2,
+    "apple_system_kexts": 2,
+    "system_extensions": 0
+  },
+  "t8140_specific_loaded": [
+    "com.apple.driver.AppleT8140",
+    "com.apple.driver.AppleT8140ANEHAL",
+    "com.apple.driver.AppleT8140CLPC",
+    "com.apple.driver.AppleT8140MCC",
+    "com.apple.driver.AppleT8140PCIe",
+    "com.apple.driver.AppleT8140PMGR",
+    "com.apple.driver.AudioDMAController-T8140",
+    "com.apple.driver.AppleEverestErrorHandler",
+    "com.apple.AGXG17P",
+    "com.apple.AGXFirmwareKextG17PRTBuddy",
+    "com.apple.driver.AppleH16ANEInterface",
+    "com.apple.driver.AppleH16CameraInterface",
+    "com.apple.driver.AppleMobileDispH17P-DCP",
+    "com.apple.driver.EXDisplayPipeH17P"
+  ],
+  "exclave_loaded": [
+    "com.apple.ExclaveKextClient",
+    "com.apple.driver.ExclavesAudioKext",
+    "com.apple.driver.ExclaveSEPManagerProxy",
+    "com.apple.driver.AudioSharedDARTMapperProxy",
+    "com.apple.EXBrightCalibrationConsumer",
+    "com.apple.EXBrightKext",
+    "com.apple.driver.EXDisplayPipeH17P",
+    "com.apple.driver.IISAudioIsolatedStreamECProxy"
+  ],
+  "mediatek_driverkit": [
+    "com.apple.AppleSunriseWLAN.dext",
+    "com.apple.AppleSunriseBluetooth.dext"
+  ],
+  "largest_kexts_bytes": {
+    "AppleAVE2": "0xd4c6c",
+    "AppleAVD": "0xb8389",
+    "IOThunderboltFamily": "0x85bd4",
+    "APFS": "0x55bec",
+    "AppleH16ANEInterface": "0x463df",
+    "FairPlayIOKit": "0x3eb50",
+    "AppleM2ScalerCSCDriver": "0x89108"
+  },
+  "most_depended_kexts": {
+    "AppleARMPlatform": 105,
+    "IOHIDFamily": 27,
+    "IOAccessoryManager": 18,
+    "RTBuddy": 18,
+    "corecrypto": 18,
+    "IOUSBHostFamily": 16,
+    "IOReportFamily": 26,
+    "IOPortFamily": 16,
+    "CoreAnalyticsFamily": 15,
+    "IOPCIFamily": 11
+  },
+  "security_notes": [
+    "MediaTek WiFi/BT drivers run in DriverKit (userspace) - more secure than kernel but less tested",
+    "Broadcom WiFi kexts still on disk but inactive",
+    "IOMobileGraphicsFamily shared with iOS - cross-platform vuln applicability",
+    "T8110 DART code reused - A16/M2 IOMMU vulns may carry forward",
+    "8 Exclave kexts loaded - new isolation model is production",
+    "Video codecs (AVE2+AVD) are 1.6MB combined in-kernel media parsing",
+    "lifs - new filesystem at v1 - early code maturity",
+    "XrtHostedXnu - visionOS hosting paths in kernel"
+  ]
+}
