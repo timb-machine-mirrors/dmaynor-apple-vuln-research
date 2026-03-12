@@ -123,11 +123,11 @@
 ## Phase 5: Deep Dives
 
 ### 5.1 MediaTek MT7932 WiFi/BT Deep Dive
-- [~] Reverse-engineer DriverKit DEXT binary — exported classes, external methods, command dispatch
-- [ ] Enumerate WiFi management interfaces — private IOCTLs, Apple80211 commands, NAN/WiFi Aware
-- [ ] Analyze BT DEXT with test-driver entitlement — what does test-driver enable, can it be reached?
-- [ ] Map firmware loading path — where firmware lives, update mechanism, signature verification
-- [ ] Investigate allow-any-userclient-access — what UserClient types exist, what methods are exposed
+- [x] Reverse-engineer DriverKit DEXT binary — WiFi: 22 classes, 10314 symbols, 486 Apple80211 IOCTLs across 5 interfaces, debug cmd subsystem, monitor mode, MD5/SHA1 impls, ATE test functions; BT: 8 classes, 1357 symbols, 9+2 ExternalMethod selectors
+- [x] Enumerate WiFi management interfaces — 210 InfraInterface + 112 NAN + 72 AWDL + 46 SoftAP + 46 Controller IOCTLs; debug cmds via apple80211 -dbg; NanVendorIoctl; CUSTOM_IOCTL passthrough; action frame TX
+- [x] Analyze BT DEXT with test-driver entitlement — PE_i_can_has_debugger called, JTAGDetectEnable exported, isLoggingEnabled::debuggable static; debug SOP system built-in; no explicit test-driver code gate found (may affect DriverKit runtime validation)
+- [x] Map firmware loading path — connac3 protocol: btmtk_load_rom_patch_connac3 → DMA or WMT cmd; 20+ firmware load functions; SendImage ExternalMethod (selector 7) accepts arbitrary data (structureInputSize=0xFFFFFFFF); custom TLSF allocator for firmware buffers
+- [x] Investigate allow-any-userclient-access — BT: 9 selectors (powerModule/open/close/powerCycle/coredumpModule/functionReset/SendImage/TimeSync) + 2 IPC selectors (read/write on HCI/ACL/SCO/ISO channels); WiFi: IO80211APIUserClient dispatches 486 IOCTLs; ALL accessible without entitlements
 - [ ] Compare MTK driver attack surface vs BCM (historical CVEs as reference)
 
 ### 5.2 Apple Intelligence IPC Deep Dive

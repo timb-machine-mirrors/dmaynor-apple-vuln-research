@@ -1,0 +1,1856 @@
+init
+AppleSunriseFirmwareLoader.cpp
+ivars->bundle
+LoadFirmware
+ivars
+ivars->resource
+ivars->resource->size() > 0
+ReleaseFirmware
+%s: Start
+btmtk_coredump_do_coredump
+<HOST_DUMP> 
+BTSYS 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; exception type: HOST COREDUMP
+;;[CONNSYS] coredump start ..
+;apply exp_mem_dump_o5
+; [ remaining Target Region ]
+;Total coredump time=0x%X, Total MEM/CR dump size=0x%X
+snprintf failed!
+;coredump end
+kalMemInit
+%s@%d:%s
+kalMemDeinit
+kalSetMaxDMABits
+%s@%d:%s max_bits:%llu
+gl_mem.cpp
+false
+kalGetMaxDMABits
+__kalMemAlloc
+gMemoryInitialized
+(((uint64_t)memory) & (gMemoryAlignment-1)) == 0
+kalMemFreeHW
+kalIOReMap
+gMemory.dma_addr
+%s@%d:kalMemTracker
+kalMemTracker
+%s@%d:MemAlloc func: %s count: %llu
+kalMemTracker_block_invoke
+B16@?0^{OSObject=^^?Aii^{OSMetaClass}^^?(?=^{OSObject_IVars}^{OSObject_LocalIVars})}8
+%s@%d:kalMemTrackerDump
+kalMemTrackerDump
+Memory Allocation Tracker
+%s@%d:MemAlloc func: %s ; count: %llu
+kalMemTrackerDump_block_invoke
+MemAlloc func: %s count: %llu
+%s@%d:%s: usedSize(%zu) > szTotalSize(%zu)
+kalMemDMAFree
+kalMemDMAInit
+kalMemCreateDefaultPools
+kalMemPoolCreate
+%s@%d:%s vm_start:%llu vm_end:%llu pool_size:%zu block_size:%zu actual_block_size:%zu
+vm_end <= gMemory.vm_end
+entry
+%s@%d:%s created pool:%p
+kalMemDestroyPools
+kalMemPoolDestroy
+%s@%d:%s pool:%p
+pool->capacity == pool->free_list.u4NumElem
+kalMemPoolFree
+blockid < pool->capacity
+kalMemCreateDefaultAllocators
+kalMemCreateAllocator
+%s@%d:%s size:%zu
+kalMemDestroyAllocators
+kalMemDestroyAllocator
+%s@%d:%s allocator:%p
+!tlsf_check(allocator->tlsf)
+AppleSunriseBluetooth: %s: %lu
+Failed to init super
+free
+AppleSunriseBluetooth: %s
+kern_return_t AppleSunriseBluetoothIPCClient::Start_Impl(IOService *)
+IOUserClientCreator
+Default
+IOUserClientQueueExternalMethod
+AppleSunriseBluetooth: Started AppleSunriseBluetoothIPCClient with protocol: %d by %s
+kern_return_t AppleSunriseBluetoothIPCClient::Stop_Impl(IOService *)
+%s@%d:%s
+Stop_Impl
+v8@?0
+IOService
+%s@%d:AppleSunriseBluetooth not ready
+read
+%s@%d:Got a null completion.
+%s@%d:invalid ring elem size %zu
+%s@%d:invalid header size %zu
+%s@%d:invalid num of element %zu
+%s@%d:Input: No offset and length provided
+%s@%d:memory mapping is not present bail out
+%s@%d:Total Ring length not provided bail out
+AppleSunriseBluetooth: AppleSunriseBluetoothIPCClient::read client:%s protocol:%d readdatalen %d
+%s@%d:ivars is NULL
+ReadCompletionNotification
+AppleSunriseBluetooth: Ring full read id: %u write id: %u, go to polling mode
+AppleSunriseBluetooth: reached max polling delay of %d, notifiy fatal error
+%s@%d:Did not call Async completion
+%s@%d:AppleSunriseBluetooth: %02x
+AppleSunriseBluetooth: Rx packet drop:
+AppleSunriseBluetooth: %02x
+%s@%d:Failed to write with ret:%x
+write
+Protocol
+rx_list_initialize
+rx_list_destory
+virtual bool AppleSunriseBluetoothClient::init()
+%s@%d:%s:[%llu]: %lu
+kern_return_t AppleSunriseBluetoothClient::Start_Impl(IOService *)
+Start_Impl
+kern_return_t AppleSunriseBluetoothClient::Stop_Impl(IOService *)
+ExternalMethod
+%s@%d:%s selector:%llu: %lu
+static IOReturn AppleSunriseBluetoothClient::powerModule(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+powerModule
+static IOReturn AppleSunriseBluetoothClient::open(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+open
+static IOReturn AppleSunriseBluetoothClient::close(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+close
+static IOReturn AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+powerCycle
+%s@%d:skip SoC Reset req/notification in power off state
+static IOReturn AppleSunriseBluetoothClient::coredumpModule(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+coredumpModule
+static IOReturn AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+functionReset
+%s@%d:skip FLR in power off state
+%s@%d:in SoC Reset wait to finish, skipping FLR
+%s@%d:FLR failed escalate to SoC Reset
+%s@%d:skip sendImage in power off state
+SendImage
+%s@%d:skip sendImage in SoC Reset
+AppleSunriseBluetoothClient.cpp
+arguments->structureInputDescriptor
+static IOReturn AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)
+%s@%d:%s of size %zu
+TimeSync
+UNKNOWN
+READ_EFUSE_EVTREAD_EFUSE_CMD
+READ_EFUSE_EVTREAD_EFUSE_EVT
+HWERR_EVT
+HCI_RESET_CMD
+HCI_RESET_EVT
+STP0_CMD
+STP0_EVT
+STP1_CMD
+STP1_EVT
+WMT_POWER_ON_CMD
+WMT_POWER_ON_EVT
+WMT_POWER_OFF_CMD
+WMT_POWER_OFF_EVT
+PHASE1_WMT_EVT
+VENDOR_EVT
+PICUS_ENABLE_CMD
+PICUS_ENABLE_EVT
+PICUS_DISABLE_CMD
+PICUS_DISABLE_EVT
+WMT_ASSERT_CMD
+FD5B_ASSERT_CMD
+TXPOWER_CMD
+TXPOWER_EVT
+AUDIO_SLAVE_CMD
+AUDIO_SLAVE_EVT
+READ_PINMUX_CMD
+READ_PINMUX_EVT
+WRITE_PINMUX_CMD
+WRITE_PINMUX_EVT
+READ_ADDRESS_CMD
+READ_ADDRESS_EVT
+RES_APCF_CMD
+RES_APCF_EVT
+WOBLE_ENABLE_DEFAULT_CMD
+WOBLE_ENABLE_DEFAULT_EVT
+WOBLE_DISABLE_DEFAULT_CMD
+WOBLE_DISABLE_DEFAULT_EVT
+RADIO_OFF_CMD
+RADIO_OFF_EVT
+RADIO_ON_CMD
+RADIO_ON_EVT
+APCF_FILTER_CMD
+APCF_FILTER_EVT
+WOBLE_APCF_CMD
+WOBLE_APCF_EVT
+APCF_DELETE_CMD
+APCF_DELETE_EVT
+APCF_RESUME_EVT
+CHECK_WOBX_DEBUG_CMD
+CHECK_WOBX_DEBUG_EVT
+NOTIFY_ALT_EVT
+LD_PATCH_CMD
+LD_PATCH_EVT
+LD_PATCH_CMD_USB
+READ_REGISTER_CMD
+READ_REGISTER_EVT
+WRITE_REGISTER_CMD
+WRITE_REGISTER_EVT
+SET_BAUD_CMD_115200
+SET_BAUD_CMD_230400
+SET_BAUD_CMD_921600
+SET_BAUD_CMD_2M
+SET_BAUD_CMD_3M
+SET_BAUD_CMD_4M
+SET_BAUD_EVT
+GET_BAUD_CMD
+GET_BAUD_EVT
+UART_WAKEUP_CMD
+UART_WAKEUP_EVT
+UART_FW_OWN_CMD
+UART_FW_OWN_EVT
+UART_DRIVER_OWN_CMD
+UART_DRIVER_OWN_EVT
+SET_ADDRESS_CMD
+SET_ADDRESS_EVT
+SET_RADIO_CMD
+SET_RADIO_EVT
+SET_GRP_CMD
+SET_GRP_EVT
+SET_PWR_OFFSET_CMD
+SET_PWR_OFFSET_EVT
+AUDIO_PINMUX_NUM
+AUDIO_PINMUX_MODE
+SET_EFEM1_CMD
+SET_EFEM1_EVT
+WIFI_PATCH_QUERY_CMD
+WIFI_PATCH_QUERY_EVT
+WIFI_PATCH_ENABLE_CMD
+WIFI_PATCH_ENBALE_EVT
+SET_RADIO_CMD_6639
+SET_RADIO_EVT_6639
+SET_BT_LOSS_CMD
+SET_BT_LOSSEVT
+SET_COMPENSATION_CMD
+SET_COMPENSATION_EVT
+SET_COMPENSATION_CMD_6639
+SET_COMPENSATION_EVT_6639
+btmtk_cif_chip_7922_register
+%s:kfree %d
+btmtk_free_chip_struct
+%s begin
+btmtk_free_chip_data
+%s: bdev == NULL
+%s: Searchcontent is NULL
+btmtk_load_chip_data_item
+%s%02d:
+%s%03d:
+%s: %s has been ignored
+%s: %s has been found
+%s: search is %ld
+%s: len is %ld
+%s: search_result is NULL
+%s: if NULL means last line
+%s: Search_end is NULL
+%s: Incorrect Format in %s
+%s: %s data over %d
+%s: %s kstrtoul fail: %d
+%s: %s is not found in %d
+%s: %s found & stored in %d
+%s: Allocate memory fail(%d)
+btmtk_load_code_from_setting_files failed!!
+%s: search item %s is invalid!
+btmtk_load_raw_data
+%s: error return %d
+%s: Incorrect bdev
+btmtk_get_cmd_or_event
+%s: type %d is illegal!!!
+%s: type %s no data to send! 
+btmtk_send_cmd_to_fw
+%s enter
+%s: failed, type is %d
+%s: end. ret = %d
+%s: enter
+btmtk_recv_error_handler_common
+btmtk_cif_tx_frame_handler_common
+%s: Ble iso pkt size is %d
+%s btmtk_set_audio_setting failed!!
+%s: Dongle FW Assert Triggered by BT Stack!
+%s: got command: 0x03 0C 00 (HCI_RESET)
+%s: chip power isn't on, ignore this command, state is %d
+btmtk_cif_check_power_status_common
+btmtk_load_rom_patch_common
+%s: btmtk_load_rom_patch_connac3 bt patch failed!
+btmtk_cif_chip_common_register
+Unknown Mediatek device(%04X)
+btmtk_cif_chip_deregister
+%s: Done
+read flavor id failed
+read fw version failed
+%s: Chip ID = 0x%x
+btmtk_cap_init_common
+%s: flavor = 0x%x
+%s: FW Ver = 0x%x
+%s: failed, wrong FW version : 0x%x !
+%s: proj = 0x%x
+%s: flavor1 = 0x%x
+btmtk_set_audio_pin_mux_common
+%s load audio pinmux num from bt.cfg
+%s load default audio pinmux num
+%s: Pin NUM:
+%s load audio pinmux mode from bt.cfg
+%s load default audio pinmux mode
+%s: Pin MODE:
+%s: Send CMD:
+%s: failed(%d)
+%s, confirm pinmux num : 0x%02x, mode :0x%02x
+virtual bool AppleSunriseBluetooth::init()
+%s@%d:%s(): driver state %d
+virtual void AppleSunriseBluetooth::free()
+%s@%d:%s()
+kern_return_t AppleSunriseBluetooth::Start_Impl(IOService *)
+sunrise.bt.fwlogging_en
+sunrise.bt.log_level
+sunrise.bt.oslog_level
+sunrise.bt.hangonstart
+sunrise.bt.jtag_detect_enable
+AppleSunriseBluetooth_default_queue
+AppleSunriseBluetooth_serial_queue_hci
+AppleSunriseBluetooth_serial_queue_acl
+AppleSunriseBluetooth_serial_queue_sco
+AppleSunriseBluetooth_serial_queue_iso
+%s@%d:Successfully created System State Notification Service
+%s@%d:%s: Faild to start
+AppleSunriseHALClient
+%s@%d:(Non-fatal) Failed to create HAL client due to:%x
+driverIntiAsync
+/chosen
+osenvironment
+recovery
+%s@%d:Detected RecoveryOS. Limiting CoreCapture pipe sizes
+%s@%d:Failed to init IPC with ret:0x%x
+HCIInterface
+ACLInterface
+SCOInterface
+ISOInterface
+%s: Failed, bailing out
+AppleSunriseBluetooth.cpp
+ivars->fProvider == provider
+kern_return_t AppleSunriseBluetooth::Stop_Impl(IOService *)
+%s@%d:Failed to create %s: 0x%x
+createIPCInterface
+kern_return_t AppleSunriseBluetooth::NewUserClient_Impl(uint32_t, IOUserClient **)
+NewUserClient_Impl
+UserClientProperties
+%s@%d:Failed to create UserClientProperties with error: 0x%08x.
+%s@%d:Failed to cast new client.
+kern_return_t AppleSunriseBluetooth::SetPowerState_Impl(uint32_t)
+SetPowerState_Impl
+&sem
+rval == kIOReturnSuccess
+%s@%d: powerState %u
+SetPowerStateGated
+%s@%d:Bad Power State %u
+com.apple.KalBluetooth_driver
+SunriseBT_FWlog
+FwLogs
+%s@%d:NULL pipe
+createCCPipesAndFaultReporter
+fwloggerstream
+%s@%d: Failed to create stream
+SunriseBT_DriverLogs
+bt-sunrise
+DriverLogs
+pipe
+bt-logstream-sunrise
+loggerstream
+stream
+SunriseBT_EventLogs
+bt-evt-sunrise
+EventLogs
+eventPipe
+bt-eventstream-sunrise
+eventstream
+eventStream
+SunriseBT_StateSnapshots
+StateSnapshots
+dataPipe
+bt-debugstream-sunrise
+FaultReporter
+%s@%d:prepareFRCallback
+prepareFRCallback
+%s@%d:collectImmediateFaultDataCallback - Reason: %s
+collectImmediateFaultDataCallback
+%s@%d:%s - Error: Debug dump buffer allocation
+FabricDetails.txt
+DebugSOP.txt
+gNoReadBufferMap = %lu
+gReadRequestNoQueue = %lu
+gIPCClientInterface_overFlowCount = %lu
+gIPCClientInterface_clientNotReadyCount = %lu
+gIPCClientInterface_asyncCompletionCallMissingCount = %lu
+gIPCClientInterface_readCount[HCI] = %lu
+gIPCClientInterface_readCount[ACL] = %lu
+gIPCClientInterface_readCount[SCO] = %lu
+gIPCClientInterface_readCompletionCount[HCI] = %lu
+gIPCClientInterface_readCompletionCount[ACL] = %lu
+gIPCClientInterface_readCompletionCount[SCO] = %lu
+gClientExtMethodInitCount[%d] = %lu
+gClientExtMethodFreeCount[%d] = %lu
+gIPCClientInitCount = %lu
+gIPCClientFreeCount = %lu
+KalMemTracker.txt
+MsiTimeStamp.txt
+SunriseBTFWCoredump.bin
+%s@%d:collectDeferredFaultDataCallback
+collectDeferredFaultDataCallback
+createFaultReporter
+getFaultReporter()
+AppleSunriseBluetooth
+%s@%d:notifyError msg:%d
+notifyError
+errorCode
+setCoreDumpReason
+propertyDict
+AppleSunriseFWDumpReason
+%s@%d:Fw Core dump reason %s:
+%s@%d:Invalid Rom Ver = %x
+setRomVersionProperty
+AppleSunriseRomVersion
+%s@%d:Rom ver B%x:
+%s@%d:SoC Reset in progress, wait to finish
+waitForHALStateIdle
+%s@%d:SoC Reset timedout
+%s@%d:AppleSunriseHALClient not present
+clientHalFLR
+%s@%d:In kIOServicePowerCapabilityOff skipping FLR
+clientHalSoCReset
+%s@%d:In kIOServicePowerCapabilityOff skipping SoC Reset
+%s@%d:In kIOServicePowerCapabilityOff skipping handling of SoC Reset notification
+handleSoCResetNotification
+%s@%d:kAppleSunriseHALEventNotifySoCResetStart: Notify  bt
+%s@%d:PROCESS_SOC_RESET_START failed status %d
+%s@%d:PROCESS_SOC_RESET_END failed, status %d
+setFunctionCrashAction
+getLPMSUState
+reportCurrentDextStage
+bt.debug.enable
+com.apple.iokit.pm.sleepdescription
+currentHibernationState
+com.apple.iokit.pm.hibernatestate
+%s@%d:System entering Hibernation %u
+%s@%d:System waking up from Hibernation %u
+Registering PCI driver
+Unregistering PCI driver
+Attaching PCI device
+wlan
+Probing PCI driver
+Detaching PCI device
+Enabling PCI device
+Disabling PCI device
+Enabling bus master
+Disabling bus master
+%s: non-posted transaction still pending after timeout
+pci_core_reset_function
+gl_pci.cpp
+config space read timed out after FLR
+bar%d
+size:%zu
+pci_alloc_consistent
+pci_dma_mapping_error
+dma_addr != 0
+writel-failed
+readl-failed
+Device vendorId: %x deviceId: %x
+Table matched vendorId: %x deviceId: %x
+source:%d
+down_interruptible
+gl_locks.cpp
+sem->count >= 0
+skb_pull_rcsum
+gl_sk_buff.cpp
+__skb_pull
+gl_sk_buff.h
+skb->len >= skb->data_len
+skb_reserve
+!skb->len
+%s enter!
+btmtk_cif_open
+btmtk_cif_close
+%s: skb == NULL
+btmtk_pcie_send_cmd
+%s: halt_trx_enable or in BTMTK_STATE_SUBSYS_RESET, can not send cmd
+%s crAddr=0x%llx crValue=0x%llx
+%s read crAddr=0x%llx crValue=0x%llx
+%s: Enter host sleep
+%s: already in host sleep, skip host sleep cmd
+%s: suspend when coredump in progress, wait coredump done
+%s: wait_coredump_done timeout
+%s: suspend when FLR or FWDL in progress, wait ipc status running
+%s: wait_ipc_state_running timeout
+%s: suspend but check active fail, wait coredump done
+%s: Unable to change host sleep
+%s: Send host sleep event
+%s: current irq count %zu time stamp %zu
+%s: sleep notification= %d
+%s: sleep notification update
+%s: host slp handshake failed
+%s: Send message TR open from hci cmd
+%s: Send message TR close from hci cmd
+%s: Send message TR update from hci cmd
+%s: Print sleep time duration and counts 
+%s: run resume callback
+%s: not in D3 state, ignore resume cmd
+%s trigger codrdump!!
+%s kzalloc fail
+%s: payload cmd:
+%s %d WMT CMD!
+%s %d TCI CMD!
+len = 1
+len = 0
+%s: TX[%d] BTSYS ON, packet_size = 0x%02x 
+%s: hdr = %02x %02x %02x %02x
+%s: Got unknown packet type %d
+%s done then free skb done
+%s: done
+btmtk_cif_recv_evt
+dump data...len = %d
+%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x
+data check...len = %d
+error at idx = %d
+%s: ring_idx = %d, irq_idx = %d
+PCIe_HOST_Packet_RX_Handler
+ring_idx = %d, irq_idx = %d, rx_cpu_idx = %d
+rxd_base = 0x%lx, ddone_rxd_idx = 0x%x
+rxd_ptr done = 0x%x
+RX[%d]: 
+dump data...len = %d
+type = %d
+%s: RCV:
+%s: type = %02x RCV:
+SDP0 = %02x
+PKT_HDR = %02x
+%s: SCO RCV:
+%s: ACL RCV:
+%s: EVT RCV:
+%s: fops is not open yet!
+bdev->rx_cell[%d][%d] == 0
+RX ring [%d] ddone_rxd_idx [%d] packet not ready yet
+%s %d [%x, %x]
+PCIe_HOST_Packet_TX_Handler
+%s Get Tx DONE!
+%s: sleep status= %d
+btmtk_pci_check_active_for_core_dump
+%s: wait_for_completion
+%s: Unable to change active
+btmtk_pci_check_active
+%s: sleep status= %d Unable to change active
+%s: still in d3 skip core dump in host sleep state
+%s: in IPC_SLP_STATE_HOST_SLP_WAIT ring DB
+%s: in INACTIVE state, can't start data transfer
+%s: Get wrong sleep status
+%s: mmio_doorbell == NULL
+btmtk_pci_send_message_all_rings
+%s: type= %d
+%s: Set head index++ done and write doorbell
+btmtk_set_message_para_update
+btmtk_pci_send_message_update
+btmtk_pci_send_message_snapshot_trap
+btmtk_pci_send_message_time_sync
+%s: received spurious timestamp at %lld with ipc state = %d in d3 %d
+%s: Set head index++ done and write doorbell, hia= %d
+%s: Set PMCSR power state to D0
+btmtk_check_d3_conninfra_before_flr
+%s: Already in BTMTK_STATE_SUBSYS_RESET, skip btmtk_pci_set_flr
+btmtk_pci_set_flr
+%s: FLR start
+%s: FLR result : 0x%x
+%s: Fabric addr= 0x00000488, 32 bits value = 0x%08x
+%s: Fabric addr= 0x0000048C, 32 bits value = 0x%08x
+%s: FLR fail (err:%d), trigger reset.
+%s: Not support whole chip reset, reset reset_conti_count to 0
+%s: ring_idx= %d, hia= %d, tia= %d
+btmtk_pci_prepare_td_data
+%s: hia + 1 == tia, no need to prepare new td
+%s: HCI_COMMAND_PKT:
+%s: SCO_OUT_PKT:
+%s: ACL_OUT_PKT:
+%s: ISO_OUT_PKT:
+%s: ring_idx does not exist
+%s: HCI_EVENT_PKT: EventID:0x%02x Status:0x%02x
+btmtk_log_events
+btmtk_pci_prepare_dl_td
+btmtk_pci_force_conninfra_enable
+%s: conninfra hw id = 0x%x
+btmtk_pci_force_conninfra_disable
+%s: Set PMCSR power state to D3
+btmtk_pci_set_d3_state
+btmtk_pci_ring_db
+%s: add doorbell bit for ring_idx[%d]
+%s: send doorbell, doorbell_bit= 0x%lx
+%s: sleep status= %d, sleep control= %d, sleep notification= %d
+btmtk_pci_ipc_sleep_state_machine
+%s in_d3_state = %d
+%s: timed out for d0(%d): current state %d
+%s: sleep status error
+%s: sleep status now= %d
+btmtk_ipc_running_work
+%s, btmtk_pci_send_message_all_rings failed
+%s, btmtk_pci_prepare_dl_td failed
+%s done
+%s: ring_idx= %d, packet_size= %d
+btmtk_pci_dirver_apply_tx
+%s: hdr_buf NULL!!
+%s: TXD[%d] ring full!
+%s: something wrong! %d
+%s: N_TXD[%d] addr = 0x%p!
+%s: txd_ptr NULL!!
+%s: kfree bdev->tx_cell[%d][%d]= 0x%p
+%s: pci_unmap_single bdev->tx_cell_dma[%d][%d]= 0x%llx
+%s: pci_map_single bdev->tx_cell_dma= 0x%llx
+%s: tx packet_ptr = 0x%llx
+%s Enter %d
+btmtk_prepare_rx
+rx packet_ptr = 0x%lx (VA)
+rx packet_ptr = 0x%lx (PA)
+%s: halt_trx_enable or in BTMTK_STATE_SUBSYS_RESET or not in RAM code, don't trigger coredump
+btmtk_pcie_coredump_trigger
+%s: in ROM code, trigger host coredump
+%s: still in d3 state don't trigger coredump
+%s: check fabric 1.1, 1.2 and trigger coredump
+%s: fabric 1.1, 1.2 check fail, don't trigger coredump
+%s: trigger trap bit
+%s: In COREDUMP_TIMER_RUN or dump_debug_sop_enable
+%s: still in d3 state don't trigger host dump
+btmtk_pcie_host_coredump_trigger
+%s: skip host core dump as rx/tx halted
+%s: check fabric 1.1, 1.2 and trigger host dump
+%s: fabric 1.1, 1.2 check fail, don't trigger host dump
+%s: In dump_debug_sop_enable
+btmtk_pcie_coredump_prepare
+%s: bdev->coredump_dma = 0x%llx
+%s: Write image doorbell
+%s: mmio_copy->img_size_mirror = 0x%x
+btmtk_pcie_driver_recv_coredump
+%s: checksum of coredump = 0x%x
+%s: checksum_cr != checksum, trigger host coredump and debug sop
+%s: Reporting fault
+BT_Device_CoreDump
+BT_Manual_Host_CoreDump
+BT_Host_CoreDump
+%s: receive bdev->coredump:
+%s: in d3 state skip debug SOP data
+btmtk_get_debug_SOP_data
+in d3 state skip debug SOP data
+%s: Fabric addr= 0x00000488, 32 bits value = 0x%x
+Fabric addr= 0x00000488, 32 bits value = 0x%x
+%s: ring_idx[%d], tr_tia_pre = %d, tia = %d, hia = %d
+ring_idx[%d], tr_tia_pre = %d, tia = %d, hia = %d
+%s: -debug sop dump start
+-debug sop dump start
+%s: bdev->debug_sop_fabric.num= %d
+bdev->debug_sop_fabric.num= %d
+%s: fw own now, switch to driver own
+fw own now, switch to driver own
+%s: write BGF_ON_BT
+write BGF_ON_BT
+%s: pci_read_config_dword err= 0x%x
+pci_read_config_dword err= 0x%x
+%s: BT CONFIG_SPACE_BAR0 = 0x%x
+BT CONFIG_SPACE_BAR0 = 0x%x
+%s: Fabric addr= 0x0000048C, 32 bits value = 0x%x
+Fabric addr= 0x0000048C, 32 bits value = 0x%x
+%s: Fabric addr= 0x00000204, 32 bits value = 0x%x
+Fabric addr= 0x00000204, 32 bits value = 0x%x
+%s: Fabric addr= 0x00000210, 32 bits value = 0x%x
+Fabric addr= 0x00000210, 32 bits value = 0x%x
+%s: Fabric addr= 0x00000004, 32 bits value = 0x%x
+Fabric addr= 0x00000004, 32 bits value = 0x%x
+%s: Fabric addr= 0x000000FC, 32 bits value = 0x%x
+Fabric addr= 0x000000FC, 32 bits value = 0x%x
+%s: bdev->bar2_virtual, 0x74030150 = 0x%08x
+bdev->bar2_virtual, 0x74030150 = 0x%08x
+%s: bdev->bar2_virtual, 0x74030154 = 0x%08x
+bdev->bar2_virtual, 0x74030154 = 0x%08x
+%s: bdev->bar2_virtual, 0x74030184 = 0x%08x
+bdev->bar2_virtual, 0x74030184 = 0x%08x
+%s: bdev->bar2_virtual, 0x7403002C = 0x%08x
+bdev->bar2_virtual, 0x7403002C = 0x%08x
+%s: bdev->bar2_virtual, 0x740301D4 = 0x%08x
+bdev->bar2_virtual, 0x740301D4 = 0x%08x
+%s: bdev->bar2_virtual, 0x74030D40 = 0x%08x
+bdev->bar2_virtual, 0x74030D40 = 0x%08x
+%s: Fabric addr= 0x%08x, bit[%d]= %d
+Fabric addr= 0x%08x, bit[%d]= %d
+%s: Fabric_dump addr= 0x%08x, bit[%d]= %d
+Fabric_dump addr= 0x%08x, bit[%d]= %d
+%s: skip = 1
+skip = 1
+%s: Fabric check fail for 1.1 or 1.2, skip all debug SOP.
+Fabric check fail for 1.1 or 1.2, skip all debug SOP.
+%s: fw own now, switch to driver own
+fw own now, switch to driver own
+%s: write BGF_ON_BT
+write BGF_ON_BT
+%s: %s
+%s: -debug sop dump end
+Debug sop dump end
+btmtk_pcie_dump_debug_sop
+BT-DumpDebugSOP
+%s: coredump timeout or failed, use MMIO read to collect coredump
+btmtk_pcie_mmio_coredump
+%s: coredump_timer fire
+btmtk_pcie_coredump_timer_cback
+%s: coredump_timer not init yet
+%s: init coredump timer
+btmtk_pcie_init_coredump_timer
+%s: add coredump timer
+btmtk_pcie_add_coredump_timer
+%s: delete coredump timer
+btmtk_pcie_del_coredump_timer
+%s: host_mem_base = 0x%llx, host_mem_tail = 0x%llx, host_mem_limit = 0x%x
+btmtk_ipc_set_host_mem_window
+%s, invalid parameters!
+btmtk_pcie_load_code_from_bin
+%s: request_firmware %d times fail, maybe file not exist, err = %d
+%s: request_firmware fail, maybe file not exist, err = %d, retry = %d
+%s: write CR to enable LTR message
+btmtk_ipc_patch_download
+%s Load bin to DRAM and set MMIO
+%s: fw_version = %s
+%s: bdev->image_addr is NULL, allocate DMA memory fail
+%s: bdev->image_addr = 0x%llx
+%s Get FWDL SEMA
+%s: FWDL SEMA = 0x%lx
+%s: Get FWDL SEMA fail
+%s: Write image doorbell BIT(11)
+btmtk_pcie_subsys_reset
+%s Check MMIO Boot Stage
+%s: mmio_boot_stage = 0x%d
+%s: Check mmio_boot_stage fail
+%s Check BT sw init done
+%s: bt_sw_init_done = 0x%lx
+%s: Check bt_sw_init_done fail
+%s: Set IPC control to INIT
+btmtk_pci_flr_final
+%s end
+btmtk_pcie_chip_reset_notify
+btmtk_reset_prepare
+%s: coredump ongoing, wait coredump finish, retry= %d
+%s: clear image DB status before issuing FLR
+%s: end
+btmtk_reset_done
+%s:no prepare reset
+btpcie
+%s: request_irq  ERROR(%d)
+btmtk_reset_notify
+%s: in prepare
+%s: FLR end, start init and patch download
+%s, event_len (%d) > EVENT_COMPARE_SIZE(%d), error
+btmtk_pcie_send_and_recv
+event_need_compare_len %d, event_compare_status %d
+%s, send, len = %d
+%s btmtk_pcie_send_cmd failed!!
+%s wait expect event timeout!!
+%s: GET BDADDR = %02X:%02X:**:**:**:%02X
+btmtk_pcie_event_filter
+%s: wobx debug log:
+%s, compare success
+%s compare fail
+%s: event_need_compare:
+%s: skb->data:
+%s: pcie
+btmtk_cif_register
+*** PCIE registration fail(%d)! ***
+%s, PCIE registration success!
+btmtk_cif_deregister
+%s: Invalid address 0x%lx: not 4 bytes align
+btmtk_read_mmio_addr
+%s: Invalid MMIO read to address 0x%lx, IPC status is running
+%s: Invalid address %lx: not 4 bytes align
+btmtk_write_mmio_addr
+btmtk_read_mmio_addr_halt
+btmtk_write_mmio_addr_halt
+btmtk_read_mmio_addr_bypass
+%s: send doorbell for ring_idx[%d]
+btmtk_pcie_doorbell_moderation
+%s: in coredump, don't send doorbell for ring_idx[%d]
+%s: alloc_size(%d) > DEBUGDUMP_BUF_SIZE
+btmtk_pcie_check_fabric_11_12
+btmtkpcie.c
+%s: in d3 state skip btmtk_pcie_check_fabric_11_12
+in d3 state skip btmtk_pcie_check_fabric_11_12
+%s: Check fabric 1.1, fabric 1.2 start
+Check fabric 1.1, fabric 1.2 start
+%s: use pre-define debug sop
+use pre-define debug sop
+%s: Fabric_dump check fail
+Fabric_dump check fail
+%s: Fabric check fail
+Fabric check fail
+%s: CONFIG_SPACE_DOORBELL_STATUS= 0x%x
+CONFIG_SPACE_DOORBELL_STATUS= 0x%x
+MMIO sleep control= 0x%x
+%s: Check fabric 1.1, fabric 1.2 end
+Check fabric 1.1, fabric 1.2 end
+%s: release FWDL SEMA
+btmtk_pcie_patch_dl_timer_handler
+%s: fabric 1.1, 1.2 check fail, trigger whole chip reset
+%s: MMIO read img_resp and run handler
+%s: patch_dl_timer not init yet
+%s: patch_dl_timer fire
+btmtk_pcie_patch_dl_timer_cback
+%s: init patch_dl timer
+btmtk_pcie_init_patch_dl_timer
+%s: add patch dl timer, %d ms
+btmtk_pcie_add_patch_dl_timer
+%s: delete patch dl timer
+btmtk_pcie_del_patch_dl_timer
+%s: BGF MCU PC log, common4(coredump length)= 0x%lx
+btmtk_pcie_dump_coredump_debug_cr
+%s: BGF MCU PC log, common5= 0x%lx
+%s: BGF MCU PC log, common6= 0x%lx
+%s: BGF MCU PC log, common7(coredump checksum)= 0x%lx
+%s: peri sleep entry counts= %lld, exit counts= %lld, total duration= %lldms, last duration= %lldms
+btmtk_pci_ipc_slp_print_time
+%s: host sleep entry counts= %lld, exit counts= %lld, total duration= %lldms, last duration= %lldms
+%s: bdev is NULL!
+btmtk_process_L0Reset
+%s: PROCESS_SOC_RESET_START
+%s: PROCESS_SOC_RESET_END
+%s: clear image DB status before issuing L0.5
+btmtk_pci_trigger_L05
+%s: trigger bus timeout
+btmtk_pci_trigger_bus_timeout
+%s: boot_stage= %d
+btmtk_pcie_mtcmos_hw_mode_sol
+%s: write BT_LP_SW_EN_ECO to disable pcie_lp before L0.5 and FLR
+%s: halt_trx_enable, skip reg read
+btmtk_pcie_reg_read_halt
+%s: halt_trx_enable, skip reg write
+btmtk_pcie_reg_write_halt
+%s: ipc_status_timer fire
+btmtk_pcie_ipc_status_timer_cback
+%s: need whole chip reset
+%s: ipc_status_timer not init yet
+%s: init ipc_status timer
+btmtk_pcie_init_ipc_status_timer
+%s: add ipc_status timer, 100ms
+btmtk_pcie_add_ipc_status_timer
+%s: delete ipc_status timer
+btmtk_pcie_del_ipc_status_timer
+%s: Invalid MMIO read to address, IPC status is running
+btmtk_pcie_print_bar2
+CMD length check fail, recv len = 0x%04x, data len = 0x%04x
+%s: length = 0x%04x, data_len = 0x%04x
+btmtk_pci_ipc_data_length_check
+%s: Get Power Tagging: version = 0x%x, length = 0x%x, flag = 0x%x, res_data = 0x%x
+ACL length check fail, recv len = 0x%04x, data len = 0x%04x
+SCO length check fail, recv len = 0x%04x, data len = 0x%04x
+EVENT length check fail, recv len = 0x%04x, data len = 0x%04x
+ISO length check fail, recv len = 0x%04x, data len = 0x%04x
+invalid parameters, return
+%s: addr = 0x%x, value= %ld
+btmtk_pcie_ipc_check_dma_hang
+%s: remaining_length = true
+%s: occur BTDMA hang issue
+%s: ring_idx= %d, type= %d
+btmtk_set_message_para_all_rings
+btmtk_set_message_para_snapshot_trap
+%s: wrong ring_idx[%d]
+ring_idx_to_ring_elems
+btmtk_pci_set_sleep_state
+%s: state: %d
+%s: -dump debug reg, start= %d, end= %d, debug_reg.num= %d
+btmtk_pcie_dump_debug_register
+dump debug reg, start= %d, end= %d, debug_reg.num= %d
+%s %s
+%s R(0x%08X) = 0x%08lX
+R(0x%08X) = 0x%08lX
+%s W(0x%08X) = 0x%08X
+W(0x%08X) = 0x%08X
+%s W(0x%08X) = 0x%08X, R(0x%08X) = 0x%08lX
+W(0x%08X) = 0x%08X, R(0x%08X) = 0x%08lX
+%s: Unknown result: %d
+Unknown result: %d
+btmtk_pcie_dump_debug_register_n
+%s: pdev = 0x%p
+btmtk_ipc_transport_init_flr
+btmtk_transport_init_flr
+Alloc V_Addr = 0x%lx
+TXD[%d]'s start addr = 0x%lx!
+RXD[%d]'s start addr = 0x%lx!
+TXD[%d]'s start addr_PA = 0x%llx!
+RXD[%d]'s start addr_PA = 0x%llx!
+FULL[%d] = 0x%x
+btmtk_pci_set_ipc_control_state
+%s: MSI Status detected JTAG 0x%x!
+btmtk_pcie_interrupt
+%s: halt_trx_enable || mtcmos_hw_mode, skip irq handler
+btmtk_pci_ipc_irq_handler
+irq time: %zu msi %d
+%s: read boot_stage from config space
+%s: Enter coredump before patch DL finish
+%s: img_resp= %d
+%s: boot_stage= %d
+%s: patch download done, release FWDL SEMA and free image_addr_dma
+%s: read ipc_status from MMIO
+%s: ipc_status= %d, boot_stage= %d
+%s: Enter core dump: host init CD in progress (%d)
+%s: core dump flow, get spurious msi, boot_stage= %d, img_resp= %d
+%s: core dump success
+%s: core dump fail, boot_stage= %d, img_resp= %d
+%s core dump fail, get wrong boot_stage value, boot_stage= %d, img_resp = %d
+%s: Set IPC control to running
+%s: ipc_status == IPC_STATE_ERROR, skip following steps
+%s: skip irq ring handle
+%s: ring_idx[%d], tr_tia_pre = %d, tia = %d, hia = %d
+%s: ring_idx[%d] have data to receive, tr_tia_pre = %d, tia = %d, hia = %d
+%s create node fail
+%s: IPC status now = %d, receive IPC status = %d
+btmtk_pci_ipc_state_machine
+%s: IPC status = INIT, set ctx_info_addr and host_mem_window
+%s: IPC status = RUNNING
+%s: Power on and prepare td
+%s: IPC status = ERROR
+%s: IPC status = RECOVERY
+%s: IPC status = INIT
+btmtk_pci_receive_data
+%s: ring_idx = %d, tail idx= %d
+%s: type=%d, address=%lld, tag=%d, idx=%d, remaining=%d, status=%d, size=%d
+%s: DL TD data check fail, trigger doorbell trap bit
+%s: %d byte HCI_EVENT_PKT:
+%s: %d byte SCO_IN_PKT:
+%s: %d byte ACL_IN_PKT:
+%s: %d byte ISO_IN_PKT:
+%s: receive comp descriptor time event:
+%s: seq num= %d, FW timestamp= %llu, Host timestamp= %llu, Time Unit= %d
+%s: free tx cell dma buffer
+btmtk_pci_free_tx_cell_dma_buffer
+%s: free rx cell dma buffer
+btmtk_pci_free_rx_cell_dma_buffer
+%s: free bdev->rx_cell[%d][%d] = 0x%p
+%s: invalid parameters!
+btmtk_pcie_load_fw_patch_using_dma
+%s: %d MASK %x
+%s: sent_len = %d, cur_len = %d
+%s: send patch failed, terminate
+%s: send patch SUCCESS %d
+%s %d: wait IRQ fail!!
+%s %d: wait IRQ SUCCESS!! %d
+%s: send dl cmd - 
+%s: send wmd dl cmd failed, terminate!
+%s: loading rom patch... Done
+%s: MTK BT Driver Version : %s
+btmtk_cif_probe
+8.0.2024081401
+vendor=0x%x, device=0x%x, class=%d
+%s bdev is NULL
+%s priv setting is NULL
+[ERR] bdev is NULL
+Failed to register BT device!
+btpcie_probe
+%s: boot_stage still in RAM code, trigger L0.5 in probe
+[ERR] btmtk_main_cif_initialize failed, do chip reset!!!
+[ERR] btmtk_main_cif_initialize failed!
+%s normal end
+Error: card or function is NULL!
+%s: pci_enable_device failed!
+btmtk_pcie_register_dev
+%s: DMA mask failed, errno=%d
+%s: Request PCI resource failed, errno=%d!
+%s: BAR[0].addr = %lx
+%s: BAR[0].len = %ld %p %p
+%s: BAR[2].addr = %lx
+%s: pci_set_master done
+%s: request_irq done
+%s: failed, ret = %d
+%s: Success
+btmtk_cif_allocate_memory
+btmtk_ipc_transport_init
+bdev->ctx_info addr = 0x%llx
+bdev->ctx_info->tr_hia_addr = 0x%llx
+bdev->ctx_info->tr_tia_addr = 0x%llx
+peri info addr = 0x%llx
+%s: bdev->snapshot_buf_dma = 0x%llx
+&bdev->comp_coredump_done
+&bdev->comp_slp_noti_active
+&bdev->comp_slp_noti_host_slp
+&bdev->comp_ipc_state_running
+bdev->ctx_info->cr_hia_addr = 0x%llx
+bdev->ctx_info->cr_tia_addr = 0x%llx
+btmtk_transport_init
+Alloc Fail at TX %d
+Alloc P_Addr = 0x%llx
+Alloc Fail at RX %d
+btmtk_cif_free_memory
+btmtk_cif_disconnect
+btpcie_disconnect
+%s: cif_dev is NULL!
+%s: Triggering L0.5 reset
+%s: free dma buffer in INIT
+btmtk_pci_free_dma_buffer
+btmtk_pci_free_memory
+btmtk_pcie_unregister_dev
+%s: img_resp= %d
+btmtk_pcie_ipc_img_resp_handler
+%s: MMIO reg image addr is incorrect, img_addr= 0x%llx
+%s: MMIO reg image size is incorrect, rom_patch_len= %d
+%s: image addr and image size check pass
+%s: Got wrong img_resp= %d 
+tlsf_check
+gl_tlsf.cpp
+!sl_map && "second-level map must be null"
+block == &control->block_null && "block list must be null"
+sl_list && "no free blocks in second-level map"
+block != &control->block_null && "block should not be null"
+block_is_free(block) && "block should be free"
+!block_is_prev_free(block) && "blocks should have coalesced"
+!block_is_free(block_next(block)) && "blocks should have coalesced"
+block_is_prev_free(block_next(block)) && "block should be free"
+block_size(block) >= block_size_min && "block not minimum size"
+fli == i && sli == j && "block size indexed in wrong list"
+%s@%d:tlsf_add_pool: Memory must be aligned by %u bytes.
+tlsf_add_pool
+%s@%d:tlsf_add_pool: Memory size must be between 0x%x and 0x%x00 bytes.
+tlsf_remove_pool
+!block_is_free(block_next(block)) && "next block should not be free"
+block_size(block_next(block)) == 0 && "next block size should be zero"
+%s@%d:tlsf_create: Memory must be aligned to %u bytes.
+tlsf_create
+tlsf_memalign
+gap >= gap_minimum && "gap size too small"
+tlsf_free
+!block_is_free(block) && "block already marked as free"
+tlsf_realloc
+block_next
+!block_is_last(block)
+used
+%s@%d:
+%p %s size: %x (%p)
+default_walker
+integrity_walker
+integ->prev_status == this_prev_status && "prev status incorrect"
+size == this_block_size && "block size incorrect"
+0 == (align & (align - 1)) && "must align to a power of two"
+insert_free_block
+current && "free list cannot have a null entry"
+block_to_ptr(block) == align_ptr(block_to_ptr(block), ALIGN_SIZE) && "block not aligned properly"
+remove_free_block
+prev && "prev_free field can not be null"
+next && "next_free field can not be null"
+align_up
+block_locate_free
+block_size(block) >= size
+search_suitable_block
+sl_map && "internal error - second level bitmap is null"
+block_prepare_used
+size && "size must be non-zero"
+block_trim_free
+block_is_free(block) && "block must be free"
+block_split
+block_to_ptr(remaining) == align_ptr(block_to_ptr(remaining), ALIGN_SIZE) && "remaining block not aligned properly"
+block_size(remaining) >= block_size_min && "block split with invalid size"
+align_ptr
+block_merge_prev
+prev && "prev physical block can't be null"
+block_is_free(prev) && "prev block is not free though marked as such"
+block_absorb
+!block_is_last(prev) && "previous block can't be last"
+block_merge_next
+next && "next physical block can't be null"
+%s: create chip_reset timer
+btmtk_reset_timer_add
+%s exit
+btmtk_reset_timer_del
+%s suspend state don't do chip reset!
+btmtk_reset_waker_main
+%s just do whole chip reset in probe stage!
+%s return, chip_reset = %d, subsys_reset = %d!
+%s: Receive WDT interrupt
+%s: subsys reset in progress, return
+subsys reset failed, do whole chip reset!
+btmtk init failed!
+btmtk load rom patch failed!
+%s: Not support subsys chip reset
+%s: chip_reset_flag is %d, subsys_reset_count %d
+btmtk_reset_trigger
+%s: chip_reset not trigger in %d seconds, trigger it directly
+btmtk_reset_timer
+hci_unregister_dev
+gl_hci.cpp
+g_hci_dev == hdev
+IPC client for protocol %d not ready, dropping rx pkt
+hci_ipc_close
+hdev
+hci_ipc_send_frame
+hci_packet_matches_protocol(data[0], protocol)
+%s@%d:IPC is not in ready state:%x
+%s@%d:Failed to send frame due to err:%x
+%s@%d:failed to send host sleep cmd
+hci_ipc_handle_power_state
+tasklet_init
+gl_sched.cpp
+gDefaultQueue != NULL
+__init_work
+action
+work->timer_action
+ret == kIOReturnSuccess
+__schedule_work
+work->timer
+add_timer
+timer->expires && !timer->active
+kthread_storage_init
+!gkThreadStorageInitialized
+&task->start_sem
+&task->stop_sem
+wake_up_process_block_invoke
+%s@%d:Starting
+bluetooth
+%s@%d:Started
+%s@%d:kAppleSunriseHALEventAttached
+HALEventHandler_Impl
+%s@%d:kAppleSunriseHALEventDetached
+%s@%d:SoC Reset is already in progress
+%s@%d:AppleSunriseBluetooth driver is not available
+%s@%d:kAppleSunriseHALEventNotifySoCResetStart
+%s@%d:Ignore kAppleSunriseHALEventNotifySoCResetEnd
+%s@%d:kAppleSunriseHALEventNotifySoCResetEnd
+%s@%d:kAppleSunriseHALEventLinkDown
+%s@%d:kAppleSunriseHALEventAER
+AppleSunriseHALClient_user.cpp
+%s@%d:kAppleSunriseHALEventCplTimeout
+%s@%d:kAppleSunriseHALEventBadRequest
+%s@%d:kAppleSunriseHALEventPortError
+%s@%d:kAppleSunriseHALEventPortUnknown
+%s@%d:kAppleSunriseHALEventInvalidTTBR
+%s@%d:kAppleSunriseHALEventInvalidCTE
+%s@%d:kAppleSunriseHALEventInvalidSTE
+%s@%d:Unknown kext event: %d
+request_firmware
+gl_firmware.cpp
+gCtrlDriver
+Requesting firmware file:%s
+%s: FW image info not valid
+request_irq
+gl_device.cpp
+gProvider != NULL
+gIntAction == NULL
+gIntAction
+Request irq done...
+__func__
+free_irq
+Interrupt dispatch src already freed
+Interrupt cancel handler called
+__driver_log
+%s@%d:: %s
+__event_log
+ %08lx
+report_fault
+/AppleInternal/Library/BuildRoots/4~CG4YugDJhNZY7TeBrDeEOkoWCy5sS3_ebYs0XT8/Library/Caches/com.apple.xbs/Sources/AppleSunriseBluetooth_driverkit/Sunrise/dale/gl_device.cpp
+report fault failed with error %d
+fault reported busy
+no control driver to send time sync info, bailing out
+time sync client not ready
+%s faill to send utc time sync cmd ret %d
+btmtk_intcmd_set_fw_log
+%s Enable FW log with flag[0x%02X]
+%s faill to enable FW logging ret = %d
+Current time stamp = %zu count %
+abstime[%d]= %zu
+%s: usedSize(%zu) > szTotalSize(%zu)
+btmtk_ipc_irq_timestamp_Dump
+btmtk_main.c
+%s g_sbdev null
+btmtk_send_host_sleep_cmd
+%s faill to send
+btmtk_exit_from_host_sleep
+btmtk_efuse_read
+btmtk_main_send_cmd error
+compare rxbuf format ok
+address compare ok
+address in block %d
+address compare fail
+compare rxbuf format fail
+btmtk_free_fw_cfg_struct
+btmtk_free_setting_file
+%s: bdev is NULL
+btmtk_get_chip_state
+INIT
+DISCONNECT
+PROBE
+WORKING
+SUSPEND
+RESUME
+FW_DUMP
+STANDBY
+SUBSYS_RESET
+SEND_ASSERT
+CLOSED
+ERROR
+%s: new_state invalid(%d)
+btmtk_set_chip_state
+%s: %s(%d) -> %s(%d) dongle_index[%d]
+btmtk_fops_get_state
+btmtk_free_debug_reg_struct
+btmtk_clean_debug_reg_file
+btmtk_load_register
+%sNUM:
+%s:regnum Incorrect format
+%s: regnum is NULL
+%s: Allocate memory fail
+%s: kstrtoul fail: %d
+%s: reg num is %d
+%s: %s is not found
+%s: %s has found %d stored , value0 is %08x
+btmtk_get_register_number
+DEBUG_REG_
+DEBUG_REG_NOTE_
+FABRIC_
+FABRIC_REG_
+btmtk_load_all_register
+%s: farbic num is %d
+%s: No farbic support!
+%s: debug reg num is %d
+%s: farbic reg num is %d
+%s: search= %s
+%sEND_%02d
+%s: %s not find, check debug sop file format.
+%s: %s kstrtou8 fail: %d
+%s: skip for comment line.
+%s: NULL for last line, wrong format
+%s: %s%03d has found %d stored , value0 is %08x
+%sNOTE_%03d:
+%s: reg %s kstrtoul fail: %d
+%s: reg %s kstrtou8 fail: %d
+%s: %s%02d has found, %08x[%02x],%x
+Command from stack
+Command to FW
+Event to stack
+Event From FW
+ADV Event to stack
+ADV Event From FW
+NOCP Event to stack
+NOCP Event From FW
+TX ACL from stack
+TX ACL to FW
+RX ACL to stack
+RX ACL From FW
+TX ISO from stack
+TX ISO to FW
+RX ISO to stack
+RX ISO From FW
+HCI %s Dump: Using A5 A5 to separator the head 32 bytes and the tail 32 bytes data
+time(%s)-act_len(%d)-len(%d):
+btmtk_hci_snoop_save
+act_len(%d)-len(%d)-buf(%p):
+btmtk_recv
+%s, bdev is NULL!
+%s: ipc data length check fail, return
+Frame reassembly failed (%d)
+%s, btmtk_sdio_set_audio_slave error(%d)
+btmtk_set_audio_setting
+%s, btmtk_sdio_set_audio_pin_mux error(%d)
+btmtk_recv_sco
+%s, bdev or workqueue is invalid!
+btmtk_recv_acl
+btmtk_recv_event
+%s Drop by driver, don't send to stack
+btmtk_recv_iso
+btmtk_main_send_cmd
+%s: FW dumping ongoing, don't send any cmd to FW!!!
+%s allocate skb failed!!
+%s send_and_recv failed!!
+%s end!!
+btmtk_load_code_from_bin
+%s: load %s
+%s: fw_entry->size = %ld is too large!!!
+%s: kmalloc failed!! error code = %d
+%s: section_num 0x%08x is an error value
+btmtk_load_code_from_bin_check
+%s: rom patch length check fail, data len = 0x%08x, load rom patch len = 0x%08x
+%s reset_stack_flag = %d!!
+btmtk_send_hw_err_to_host
+%s: hw err event:
+%s enter : mode %d expected bin_info = 0x%08x
+btmtk_load_fw_by_bin_info
+%s, fwbuf is NULL!
+%s, download by bin type
+%s, download by bin index
+%s: bin_info 0x%08x is not found
+%s: alloc memory failed
+%s: section_count = %d, section bin_type = 0x%08x, bin_index = %d
+%s: patch_status %d
+%s: patch_status error
+%s: no need to load rom patch section%d
+%s: Hold by another fun more than 2 seconds
+%s: btmtk_load_fw_patch_using_dma!
+%s: btmtk_load_fw_patch_using_dma failed!
+%s: btmtk_load_fw_patch_using_wmt_cmd!
+%s: btmtk_load_fw_patch_using_wmt_cmd failed!
+btmtk_dynamic_load_rom_patch
+BT_RAM_CODE_MT6639_2_1_hdr.bin
+%s: rom patch file name is %s
+%s: please assign a rom patch(/etc/firmware/%s)or(/lib/firmware/%s)
+%s, btmtk_load_rom_patch_connac3 failed!, bin type is 0x%08x
+%s, patch_flag = %d!
+btmtk_load_rom_patch_connac3
+WIFI_MT%04x_patch_mcu_1a_%x_hdr.bin
+WIFI_MT%04x_patch_mcu_1_%x_hdr.bin
+WIFI_MT%04x_PATCH_MCU_%x_%x_hdr.bin
+ZB_RAM_CODE_MT%04x_1a_%x_hdr.bin
+ZB_RAM_CODE_MT%04x_1_%x_hdr.bin
+%s: BT_DOWNLOAD %u
+%s: unknow patch_flag
+%s: rom patch file name is %s, bt_cfg_file_name is %s
+%s: rom patch length check fail, retyrn
+%s, btmtk_send_fw_rom_patch_79xx failed!
+%s failed!, bin type is 0x%08x
+%s, calibration restore failed!
+No bgfsys_bt_patch_dl function
+btmtk_load_rom_patch
+%s: btmtk_load_rom_patch bt patch failed!
+%s: unknown chip id (%d)
+%s: end, err[%d]
+%s use g_bdev[%d]
+btmtk_get_dev
+btmtk_release_dev
+btmtk_allocate_dev_memory
+btmtk_free_dev_memory
+%s: bdev is NULL !
+btmtk_send_wmt_power_on_cmd
+%s: OK
+%s: need to try again
+%s: Unknown result: %02X
+btmtk_send_wmt_power_off_cmd
+%s: power_state already power off
+%s: end of Incorrect state:%d
+btmtk_reset_power_on
+%s: end success
+btmtk_load_fw_cfg_setting
+APCF
+RADIOOFF
+RADIOON
+APCF_RESUME
+VENDOR_CMD
+PHASE1_WMT_CMD
+RADIOOFF_STATUS_EVENT
+RADIOOFF_COMPLETE_EVENT
+RADIOON_STATUS_EVENT
+RADIOON_COMPLETE_EVENT
+%s: g_data is NULL!!
+btmtk_load_code_from_setting_files
+%s: begin setting_file_name = %s
+%s: request_firmware fail, maybe file %s not exist, err = %d, fw_entry = %p
+%s: setting file request_firmware size %zu success
+%s: kzalloc size %zu failed!!
+%s: setting_file len (%d) assign done
+btmtk_usb_load_code_from_setting_files %s failed!!
+bt.cfg
+%s start
+btmtk_cap_init
+read chip id failed
+btmtk_cif_chip_register failed
+%s, btmtk_cap_init error(%d)
+BT_RAM_CODE_MT%04x_%xa_%x_hdr.bin
+%s%x_%xa_%x.%s
+bt_mt
+BT_RAM_CODE_MT%04x_%x_%x_hdr.bin
+%s%x_%x_%x.%s
+btmtk_send_init_cmds
+btmtk_send_deinit_cmds
+Power off failed, reset it
+%s: gsbdev is NULL 
+btmtk_get_core_dump_buffer
+%s: receive_buf is NULL 
+btmtk_get_core_dump_bufSize
+btmtk_hci_ipc_trigger_core_dump
+g_sbdev != NULL
+g_sbdev NULL, bail out
+%s: Not in RESET state, bailout FW download
+btmtk_initiate_fw_download
+btmtk_send_assert_cmd
+%s: FW dumping already or in suspend state don't send assert, state = %d!!!
+%s failed!!
+%s country code is %s
+btmtk_set_country_code_from_wifi
+%s country code is not valid
+bt_open
+%s: bdev is invalid
+%s: fops opened!
+%s: fops open/close is on-going !
+%s: chip_state[%d] is init or disconnect!
+%s: pre_open fail
+%s: not in working state and standby state(%d).
+%s state[%d], fstate[%d]
+%s, cif_open failed
+bt_open_handler fail
+%s Begin
+btmtk_free_hci_device
+%s: fstate = %d , set reset_stack_flag
+%s End
+btmtk_allocate_hci_device
+%s, hdev is NULL!
+&bdev->wait_for_d0
+&bdev->ipc_wait_event_q
+&bdev->coredump_wait_event_q
+BTMTK_RX_WQ
+%s, bdev->workqueue is NULL!
+%s hdev already register.
+btmtk_register_hci_device
+%s can't register
+%s, the bit value returned is %d
+btmtk_deregister_hci_device
+btmtk_main_allocate_memory failed!
+btmtk_allocate_hci_device failed!
+btmtk_cap_init failed, do chip reset!
+btmtk_cap_init failed!
+%s: start
+btmtk_main_cif_disconnect_notify
+main_driver_init
+*** STPBTFWLOG registration failed(%d)! ***
+main_driver_exit
+btmtk_initialize_debug_reg_items
+btmtk_parse_buf
+%s, bdev is invalid
+%s alloc failed!
+%s,skb is invalid, buffer[0] = 0x%02X!
+%s, skb_put failed. Len = %d!
+%s, type is invalid!
+%s, maxlen[%d] skb_tailroom[%d] is not enough, dlen:%d!
+%s, Unsupported variable length!
+btmtk_set_audio_slave
+%s load audio setting from bt.cfg
+%s load default audio cmd
+%s: invalid parameter!
+btmtk_send_wmt_download_cmd
+%s: CMD: len[%d]
+btmtk_load_fw_patch_using_wmt_cmd
+%s: sent_len = %d, cur_len = %d, phase = %d
+[btmtk] =============== Wifi Patch Info ==============
+[btmtk] Built Time = %s
+[btmtk] Hw Ver = 0x%04x
+[btmtk] Sw Ver = 0x%04x
+[btmtk] Magic Number = 0x%08x
+[btmtk] Platform = %c%c%c%c
+[btmtk] Patch Ver = 0x%08x
+[btmtk] Section num = 0x%08x
+[btmtk] =========================================
+btmtk_send_fw_rom_patch_79xx
+%s: section_num = 0x%08x
+%s: loop_count = %d, section_offset = 0x%08x, download patch_len = 0x%08x, dl mode = %d
+t-neptune
+[btmtk] =============== Patch Info ==============
+[btmtk] fw_version = %s
+%s, parameter is invalid!
+btmtk_memstr
+btmtk_parsing_fw_rom_patch
+%s: alloc memory fail (bdev->sectionMap_table)
+%s: loop_count = %d, section_offset = 0x%08x, download patch_len = 0x%08x, dl mode = %d, section bin_type = 0x%08x, bin_index =%d
+SUPPORT_UNIFY_WOBLE
+%s: bt_cfg_content->support_unify_woble = %d
+btmtk_load_bt_cfg_item
+UNIFY_WOBLE_TYPE
+%s: kstrtoul failed %s!
+%s: bt_cfg_content->unify_woble_type = %d
+SUPPORT_WOBLE_BY_EINT
+%s: bt_cfg_content->support_woble_by_eint = %d
+BT_DONGLE_RESET_GPIO_PIN
+%s: bt_cfg_content->dongle_reset_gpio_pin = %d
+SUPPORT_DONGLE_RESET
+%s: bt_cfg_content->support_dongle_reset = %d
+SUPPORT_FULL_FW_DUMP
+%s: bt_cfg_content->support_full_fw_dump = %d
+SUPPORT_WOBLE_WAKELOCK
+%s: bt_cfg_content->support_woble_wakelock = %d
+SUPPORT_WOBLE_FOR_BT_DISABLE
+%s: bt_cfg_content->support_woble_for_bt_disable = %d
+RESET_STACK_AFTER_WOBLE
+%s: bt_cfg_content->reset_stack_after_woble = %d
+SUPPORT_AUTO_PICUS
+%s: bt_cfg_content->support_auto_picus = %d
+PICUS_FILTER_COMMAND
+PICUS_ENABLE_COMMAND
+SUPPORT_PICUS_TO_HOST
+%s: bt_cfg_content->support_picus_to_host = %d
+SUPPORT_BT_SINGLE_SKU
+%s: bt_cfg_content->support_bt_single_sku = %d
+SUPPORT_BT_AUDIO_SETTING
+%s: bt_cfg_content->support_audio_setting = %d
+AUDIO_ENABLE_CMD
+%s: %s default turn on %d!
+%s: text param is invalid!
+btmtk_parse_bt_cfg_file
+%s: Can't find %s
+%s: It's invalid bt cfg item
+%s: item_value is NULL!
+btmtk_bt_cfg_item_value_to_bool
+%s: kstrtoul failed!
+OPENING
+OPENED
+CLOSING
+btmtk_fops_set_state
+%s: FOPS_%s(%d) -> FOPS_%s(%d)
+bt_close
+%s: bdev is invalid!
+%s: fops is not allow close(%d)
+%s, enter, state[%d]
+%s: state[%d], reset_stack_flag[%d]
+bt_send_frame
+%s, bdev is invalid!
+%s: length check fail,return
+%s: fops is not open yet(%d)!
+%s: chip state is not working state[%d]
+%s: dongle state already power off, do not write
+%s: reset_stack_flag (%d)!
+skb_push
+skb->data >= skb->head
+bt_setup
+%s: fail
+bt_wait_for_ipc_ready
+%s Current IPC status %d
+bt_wait_for_coredump
+%s: force %d core dump enable %d host init core dump in progress %d
+btmtk_main_allocate_memory
+%s: alloc memory fail (bdev->rom_patch_bin_file_name)
+%s: alloc memory fail (bdev->io_buf)
+%s: alloc memory fail (bdev->bt_cfg_file_name)
+%s: alloc memory fail (bdev->country_file_name)
+%s Done
+btmtk_initialize_cfg_items
+btmtk_main_free_memory
+main_init
+%s supported intf count <%d>
+%s insufficient memory
+%s releasing intf count <%d>
+main_exit
+%s g_data is NULL
+virtual bool AppleSunriseBluetoothIPC::init()
+virtual void AppleSunriseBluetoothIPC::free()
+kern_return_t AppleSunriseBluetoothIPC::Start_Impl(IOService *)
+kern_return_t AppleSunriseBluetoothIPC::NewUserClient_Impl(uint32_t, IOUserClient **)
+OSAction_AppleSunriseInterruptAction_InterruptOccurred
+OSAction_AppleSunriseHALClient_HALEventHandler
+OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler
+OSAction_AppleSunriseTimerAction_TimeOutOccurred
+AppleSunriseBluetoothIPCClient
+IOUserClient
+IOUserClientQueueExternalMethod
+_ExternalMethod
+AppleSunriseInterruptAction
+OSObject
+OSAction_AppleSunriseInterruptAction_InterruptOccurred
+OSAction
+AppleSunriseHALClient
+IOService
+OSAction_AppleSunriseHALClient_HALEventHandler
+OSAction
+OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler
+OSAction
+AppleSunriseBluetoothIPC
+IOService
+AppleSunriseFirmwareLoader
+OSObject
+AppleSunriseBluetooth
+IOService
+AppleSunriseBluetoothClient
+IOUserClient
+IOUserClientQueueExternalMethod
+_ExternalMethod
+AppleSunriseTimerAction
+OSObject
+OSAction_AppleSunriseTimerAction_TimeOutOccurred
+OSAction
+AppleSunriseBluetooth: %s
+%s@%d:%s
+AppleSunriseBluetooth: %s max_bits:%llu
+%s@%d:%s max_bits:%llu
+AppleSunriseBluetooth: kalMemTracker
+%s@%d:kalMemTracker
+AppleSunriseBluetooth: MemAlloc func: %s count: %llu
+%s@%d:MemAlloc func: %s count: %llu
+AppleSunriseBluetooth: kalMemTrackerDump
+%s@%d:kalMemTrackerDump
+AppleSunriseBluetooth: MemAlloc func: %s ; count: %llu
+%s@%d:MemAlloc func: %s ; count: %llu
+AppleSunriseBluetooth: %s: usedSize(%zu) > szTotalSize(%zu)
+%s@%d:%s: usedSize(%zu) > szTotalSize(%zu)
+AppleSunriseBluetooth: %s vm_start:%llu vm_end:%llu pool_size:%zu block_size:%zu actual_block_size:%zu
+%s@%d:%s vm_start:%llu vm_end:%llu pool_size:%zu block_size:%zu actual_block_size:%zu
+AppleSunriseBluetooth: %s created pool:%p
+%s@%d:%s created pool:%p
+AppleSunriseBluetooth: %s pool:%p
+%s@%d:%s pool:%p
+AppleSunriseBluetooth: %s size:%zu
+%s@%d:%s size:%zu
+AppleSunriseBluetooth: %s allocator:%p
+%s@%d:%s allocator:%p
+AppleSunriseBluetooth: %s
+%s@%d:%s
+AppleSunriseBluetooth: AppleSunriseBluetooth not ready
+%s@%d:AppleSunriseBluetooth not ready
+AppleSunriseBluetooth: Got a null completion.
+%s@%d:Got a null completion.
+AppleSunriseBluetooth: invalid ring elem size %zu
+%s@%d:invalid ring elem size %zu
+AppleSunriseBluetooth: invalid header size %zu
+%s@%d:invalid header size %zu
+AppleSunriseBluetooth: invalid num of element %zu
+%s@%d:invalid num of element %zu
+AppleSunriseBluetooth: Input: No offset and length provided
+%s@%d:Input: No offset and length provided
+AppleSunriseBluetooth: memory mapping is not present bail out
+%s@%d:memory mapping is not present bail out
+AppleSunriseBluetooth: Total Ring length not provided bail out
+%s@%d:Total Ring length not provided bail out
+AppleSunriseBluetooth: ivars is NULL
+%s@%d:ivars is NULL
+AppleSunriseBluetooth: Did not call Async completion
+%s@%d:Did not call Async completion
+AppleSunriseBluetooth: AppleSunriseBluetooth: %02x
+%s@%d:AppleSunriseBluetooth: %02x
+AppleSunriseBluetooth: Failed to write with ret:%x
+%s@%d:Failed to write with ret:%x
+AppleSunriseBluetooth: %s:[%llu]: %lu
+%s@%d:%s:[%llu]: %lu
+AppleSunriseBluetooth: %s selector:%llu: %lu
+%s@%d:%s selector:%llu: %lu
+AppleSunriseBluetooth: skip SoC Reset req/notification in power off state
+%s@%d:skip SoC Reset req/notification in power off state
+AppleSunriseBluetooth: skip FLR in power off state
+%s@%d:skip FLR in power off state
+AppleSunriseBluetooth: in SoC Reset wait to finish, skipping FLR
+%s@%d:in SoC Reset wait to finish, skipping FLR
+AppleSunriseBluetooth: FLR failed escalate to SoC Reset
+%s@%d:FLR failed escalate to SoC Reset
+AppleSunriseBluetooth: skip sendImage in power off state
+%s@%d:skip sendImage in power off state
+AppleSunriseBluetooth: skip sendImage in SoC Reset
+%s@%d:skip sendImage in SoC Reset
+AppleSunriseBluetooth: %s of size %zu
+%s@%d:%s of size %zu
+AppleSunriseBluetooth: %s(): driver state %d
+%s@%d:%s(): driver state %d
+AppleSunriseBluetooth: %s()
+%s@%d:%s()
+%s@%d:Successfully created System State Notification Service
+AppleSunriseBluetooth: %s: Faild to start
+%s@%d:%s: Faild to start
+AppleSunriseBluetooth: (Non-fatal) Failed to create HAL client due to:%x
+%s@%d:(Non-fatal) Failed to create HAL client due to:%x
+AppleSunriseBluetooth: Detected RecoveryOS. Limiting CoreCapture pipe sizes
+%s@%d:Detected RecoveryOS. Limiting CoreCapture pipe sizes
+AppleSunriseBluetooth: Failed to init IPC with ret:0x%x
+%s@%d:Failed to init IPC with ret:0x%x
+AppleSunriseBluetooth: Failed to create %s: 0x%x
+%s@%d:Failed to create %s: 0x%x
+AppleSunriseBluetooth: Failed to create UserClientProperties with error: 0x%08x.
+%s@%d:Failed to create UserClientProperties with error: 0x%08x.
+AppleSunriseBluetooth: Failed to cast new client.
+%s@%d:Failed to cast new client.
+AppleSunriseBluetooth:  powerState %u
+%s@%d: powerState %u
+AppleSunriseBluetooth: Bad Power State %u
+%s@%d:Bad Power State %u
+AppleSunriseBluetooth: NULL pipe
+%s@%d:NULL pipe
+AppleSunriseBluetooth:  Failed to create stream
+%s@%d: Failed to create stream
+AppleSunriseBluetooth: prepareFRCallback
+%s@%d:prepareFRCallback
+AppleSunriseBluetooth: collectImmediateFaultDataCallback - Reason: %s
+%s@%d:collectImmediateFaultDataCallback - Reason: %s
+AppleSunriseBluetooth: %s - Error: Debug dump buffer allocation
+%s@%d:%s - Error: Debug dump buffer allocation
+AppleSunriseBluetooth: collectDeferredFaultDataCallback
+%s@%d:collectDeferredFaultDataCallback
+AppleSunriseBluetooth: notifyError msg:%d
+%s@%d:notifyError msg:%d
+AppleSunriseBluetooth: Fw Core dump reason %s:
+%s@%d:Fw Core dump reason %s:
+AppleSunriseBluetooth: Invalid Rom Ver = %x
+%s@%d:Invalid Rom Ver = %x
+AppleSunriseBluetooth: Rom ver B%x:
+%s@%d:Rom ver B%x:
+AppleSunriseBluetooth: SoC Reset in progress, wait to finish
+%s@%d:SoC Reset in progress, wait to finish
+AppleSunriseBluetooth: SoC Reset timedout
+%s@%d:SoC Reset timedout
+AppleSunriseBluetooth: AppleSunriseHALClient not present
+%s@%d:AppleSunriseHALClient not present
+AppleSunriseBluetooth: In kIOServicePowerCapabilityOff skipping FLR
+%s@%d:In kIOServicePowerCapabilityOff skipping FLR
+AppleSunriseBluetooth: In kIOServicePowerCapabilityOff skipping SoC Reset
+%s@%d:In kIOServicePowerCapabilityOff skipping SoC Reset
+AppleSunriseBluetooth: In kIOServicePowerCapabilityOff skipping handling of SoC Reset notification
+%s@%d:In kIOServicePowerCapabilityOff skipping handling of SoC Reset notification
+AppleSunriseBluetooth: kAppleSunriseHALEventNotifySoCResetStart: Notify  bt
+%s@%d:kAppleSunriseHALEventNotifySoCResetStart: Notify  bt
+AppleSunriseBluetooth: PROCESS_SOC_RESET_START failed status %d
+%s@%d:PROCESS_SOC_RESET_START failed status %d
+AppleSunriseBluetooth: PROCESS_SOC_RESET_END failed, status %d
+%s@%d:PROCESS_SOC_RESET_END failed, status %d
+AppleSunriseBluetooth: System entering Hibernation %u
+%s@%d:System entering Hibernation %u
+AppleSunriseBluetooth: System waking up from Hibernation %u
+%s@%d:System waking up from Hibernation %u
+AppleSunriseBluetooth: tlsf_add_pool: Memory must be aligned by %u bytes.
+%s@%d:tlsf_add_pool: Memory must be aligned by %u bytes.
+AppleSunriseBluetooth: tlsf_add_pool: Memory size must be between 0x%x and 0x%x00 bytes.
+%s@%d:tlsf_add_pool: Memory size must be between 0x%x and 0x%x00 bytes.
+AppleSunriseBluetooth: tlsf_create: Memory must be aligned to %u bytes.
+%s@%d:tlsf_create: Memory must be aligned to %u bytes.
+AppleSunriseBluetooth: 
+%p %s size: %x (%p)
+%s@%d:
+%p %s size: %x (%p)
+AppleSunriseBluetooth: IPC is not in ready state:%x
+%s@%d:IPC is not in ready state:%x
+AppleSunriseBluetooth: Failed to send frame due to err:%x
+%s@%d:Failed to send frame due to err:%x
+AppleSunriseBluetooth: failed to send host sleep cmd
+%s@%d:failed to send host sleep cmd
+AppleSunriseBluetooth: Starting
+%s@%d:Starting
+AppleSunriseBluetooth: Started
+%s@%d:Started
+AppleSunriseBluetooth: kAppleSunriseHALEventAttached
+%s@%d:kAppleSunriseHALEventAttached
+AppleSunriseBluetooth: kAppleSunriseHALEventDetached
+%s@%d:kAppleSunriseHALEventDetached
+AppleSunriseBluetooth: SoC Reset is already in progress
+%s@%d:SoC Reset is already in progress
+AppleSunriseBluetooth: AppleSunriseBluetooth driver is not available
+%s@%d:AppleSunriseBluetooth driver is not available
+AppleSunriseBluetooth: kAppleSunriseHALEventNotifySoCResetStart
+%s@%d:kAppleSunriseHALEventNotifySoCResetStart
+AppleSunriseBluetooth: Ignore kAppleSunriseHALEventNotifySoCResetEnd
+%s@%d:Ignore kAppleSunriseHALEventNotifySoCResetEnd
+AppleSunriseBluetooth: kAppleSunriseHALEventNotifySoCResetEnd
+%s@%d:kAppleSunriseHALEventNotifySoCResetEnd
+AppleSunriseBluetooth: kAppleSunriseHALEventLinkDown
+%s@%d:kAppleSunriseHALEventLinkDown
+AppleSunriseBluetooth: kAppleSunriseHALEventAER
+%s@%d:kAppleSunriseHALEventAER
+AppleSunriseBluetooth: kAppleSunriseHALEventCplTimeout
+%s@%d:kAppleSunriseHALEventCplTimeout
+AppleSunriseBluetooth: kAppleSunriseHALEventBadRequest
+%s@%d:kAppleSunriseHALEventBadRequest
+AppleSunriseBluetooth: kAppleSunriseHALEventPortError
+%s@%d:kAppleSunriseHALEventPortError
+AppleSunriseBluetooth: kAppleSunriseHALEventPortUnknown
+%s@%d:kAppleSunriseHALEventPortUnknown
+AppleSunriseBluetooth: kAppleSunriseHALEventInvalidTTBR
+%s@%d:kAppleSunriseHALEventInvalidTTBR
+AppleSunriseBluetooth: kAppleSunriseHALEventInvalidCTE
+%s@%d:kAppleSunriseHALEventInvalidCTE
+AppleSunriseBluetooth: kAppleSunriseHALEventInvalidSTE
+%s@%d:kAppleSunriseHALEventInvalidSTE
+AppleSunriseBluetooth: Unknown kext event: %d
+%s@%d:Unknown kext event: %d
+%s@%d:: %s
+_DLM
+_DLM
+SRAM
+_DLM
+_DLM
+SRAM
+_DLM
+SRAM
+CRKTM
+conn_infra_systrap_parse
+conn_infra_cfg_clk_parse
+CONN_INFRA (ap2conn remap)
+CONN_INFRA (on domain)
+CONN_INFRA (off domain)
+CONN_INFRA_SYSRAM
+CBTOP
+BTDMA2AP_GALS_SLV_DBG
+PDMA2AP_GALS_SLV_DBG
+BGFSYS bus timeout CR(BGF_host_PCIE)
+BGFSYS status(bgf_bt_debug_log)
+BGFSYS status(bgf_bt_debug_log)
+BTDMA2AP_GALS_SLV_DBG
+PDMA2AP_GALS_SLV_DBG
+PCIe link status
+ADT_WIN0_STATUS
+ADT_SLV0_STATUS
+PCIE_AER_UNCO
+PCIE_AER_CO
+Doorbell
+AXI ERR
+PCIe INT
+Pending Status
+tLMNO,
+debug CR read axi slv
+tSUVW,
+t !"&,
+tXYZ[,
+t\]^_,
+t#$%',
+read adt4
+read q2p
+BGF MCU PC/LR log
+BGF MCU PC/LR log
+BGF MCU PC/LR log
+BGF MCU Current PC log
+N10 inside information
+N10 inside information
+BT MCUSYS HW status
+BT MCUSYS HW status
+IJ ,
+KL ,
+IJ0,
+KL0,
+IJ@,
+KL@,
+IJP,
+KLP,
+IJ`,
+KL`,
+IJp,
+KLp,
+BT MCUSYS BUS status
+g_bt_hif_debug
+g_bt_hif_debug
+connifra sysram
+connifra sysram (Sleep Status)
+Read UID
+Semaphore
+WF MCU PC log
+WF Current PC log
+Key hash 0 DW 0-3
+Key hash 0 DW 4-7
+TXP mcu remain length
+RXP host remain length
+HBIU status
+BTDMA internal status
+BTDMA internal status
+BTDMA internal status
+TX0_CPU_CFG_3
+TX0_HOST_INFO_2
+TX1_HOST_INFO_2
+TX2_HOST_INFO_2
+TX0_PKT_CFG_0
+TX0_PKT_CFG_1
+TX0_PKT_CFG_2
+TX0_PKT_CFG_3
+TX1_PKT_CFG_0
+TX1_PKT_CFG_1
+TX1_PKT_CFG_2
+TX1_PKT_CFG_3
+TX2_PKT_CFG_0
+TX2_PKT_CFG_1
+TX2_PKT_CFG_2
+TX2_PKT_CFG_3
+RX0_PKT_CFG_0
+RX0_PKT_CFG_1
+RX0_PKT_CFG_2
+RX0_PKT_CFG_3
+RX0_MCU_INFO_0
+RX1_PKT_CFG_0
+RX1_PKT_CFG_1
+RX1_PKT_CFG_2
+RX1_PKT_CFG_3
+RX1_MCU_INFO_0
+RX2_PKT_CFG_0
+RX2_PKT_CFG_1
+RX2_PKT_CFG_2
+RX2_PKT_CFG_3
+RX2_MCU_INFO_0

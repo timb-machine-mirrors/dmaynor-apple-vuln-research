@@ -1,0 +1,1357 @@
+00000001000496d8 S _AppleSunriseBluetoothClient_Class
+0000000100048b10 S _AppleSunriseBluetoothIPCClient_Class
+0000000100049300 S _AppleSunriseBluetoothIPC_Class
+0000000100049590 S _AppleSunriseBluetooth_Class
+0000000100049448 S _AppleSunriseFirmwareLoader_Class
+0000000100048f28 S _AppleSunriseHALClient_Class
+0000000100048c78 S _AppleSunriseInterruptAction_Class
+0000000100049840 S _AppleSunriseTimerAction_Class
+000000010003f1d0 s _CR_regions
+                 U _IODelay
+                 U _IOFree
+                 U _IOLog
+                 U _IOMallocTyped
+                 U _IOMallocZeroTyped
+                 U _IOParseBootArgNumber
+                 U _IORPCMessageFromMach
+                 U _IOThreadLocalStorageGet
+                 U _IOThreadLocalStorageKeyCreate
+                 U _IOThreadLocalStorageSet
+                 U _IOVMPageSize
+0000000100073060 S _JTAGDetectEnable
+0000000100048fc8 S _OSAction_AppleSunriseHALClient_HALEventHandler_Class
+0000000100049068 S _OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler_Class
+0000000100048d18 S _OSAction_AppleSunriseInterruptAction_InterruptOccurred_Class
+00000001000498e0 S _OSAction_AppleSunriseTimerAction_TimeOutOccurred_Class
+                 U _OSDictionaryGetUInt64Value
+                 U _OSDictionarySetUInt64Value
+0000000100006a04 t _OUTLINED_FUNCTION_0
+000000010000821c t _OUTLINED_FUNCTION_0
+0000000100008258 t _OUTLINED_FUNCTION_0
+0000000100008264 t _OUTLINED_FUNCTION_0
+0000000100009eb4 t _OUTLINED_FUNCTION_0
+000000010000eef8 t _OUTLINED_FUNCTION_0
+000000010000ef24 t _OUTLINED_FUNCTION_0
+000000010000f914 t _OUTLINED_FUNCTION_0
+000000010001f8a8 t _OUTLINED_FUNCTION_0
+0000000100006a10 t _OUTLINED_FUNCTION_1
+0000000100008234 t _OUTLINED_FUNCTION_1
+0000000100008248 t _OUTLINED_FUNCTION_1
+0000000100008258 t _OUTLINED_FUNCTION_1
+0000000100008258 t _OUTLINED_FUNCTION_1
+000000010000ef58 t _OUTLINED_FUNCTION_1
+0000000100009eb4 t _OUTLINED_FUNCTION_10
+000000010000ef78 t _OUTLINED_FUNCTION_11
+000000010000ef90 t _OUTLINED_FUNCTION_12
+0000000100008248 t _OUTLINED_FUNCTION_2
+000000010000ef04 t _OUTLINED_FUNCTION_2
+0000000100008258 t _OUTLINED_FUNCTION_3
+000000010000ef18 t _OUTLINED_FUNCTION_3
+0000000100008264 t _OUTLINED_FUNCTION_4
+000000010000ef24 t _OUTLINED_FUNCTION_4
+000000010000ef30 t _OUTLINED_FUNCTION_5
+000000010000ef3c t _OUTLINED_FUNCTION_6
+000000010000ef48 t _OUTLINED_FUNCTION_7
+000000010000ef58 t _OUTLINED_FUNCTION_8
+000000010000ef6c t _OUTLINED_FUNCTION_9
+00000001000131f4 T _PCIe_HOST_Packet_RX_Handler
+0000000100013a14 T _PCIe_HOST_Packet_TX_Handler
+                 U _PE_i_can_has_debugger
+                 U __Block_object_assign
+                 U __Block_object_dispose
+0000000100067d08 b __MergedGlobals
+                 U __NSConcreteStackBlock
+00000001000224dc T __event_log(char const*)
+00000001000330e8 t __event_log(char const*) (.cold.1)
+0000000100021e10 T cleanup_irq()
+0000000100022090 T disable_irq(unsigned int)
+00000001000221c8 T __driver_log(char const*)
+0000000100032f88 t __driver_log(char const*) (.cold.1)
+0000000100032fe0 t __driver_log(char const*) (.cold.2)
+0000000100033038 t __driver_log(char const*) (.cold.3)
+0000000100033090 t __driver_log(char const*) (.cold.4)
+000000010000ffa8 T csum_partial(void const*, int, unsigned int)
+000000010001f994 T work_timeout(void*)
+000000010001ffa4 T timer_timeout(work_struct*)
+                 U OSObjectAllocate(OSMetaClass*, OSObject**)
+0000000100020404 T get_current_task()
+000000010001fd74 T ns_to_timespec64(long long)
+0000000100020104 T kthread_storage_init()
+000000010003233c t kthread_storage_init() (.cold.1)
+000000010000f348 T pci_adaptive_poll_ms(pci_dev*, int, unsigned short, int, int)
+000000010000f414 T pci_core_reset_function(pci_dev*)
+000000010003142c t pci_core_reset_function(pci_dev*) (.cold.1)
+0000000100031478 t pci_core_reset_function(pci_dev*) (.cold.2)
+0000000100067d70 b g_pci_info
+000000010001ea04 t block_split(block_header_t*, unsigned long)
+0000000100031e24 t block_split(block_header_t*, unsigned long) (.cold.1)
+0000000100031e50 t block_split(block_header_t*, unsigned long) (.cold.2)
+000000010001eae4 t block_absorb(block_header_t*, block_header_t*)
+0000000100031e7c t block_absorb(block_header_t*, block_header_t*) (.cold.1)
+000000010001df40 t block_insert(control_t*, block_header_t*)
+0000000100031a8c t block_insert(control_t*, block_header_t*) (.cold.1)
+0000000100031ab8 t block_insert(control_t*, block_header_t*) (.cold.2)
+000000010001ea9c t block_remove(control_t*, block_header_t*)
+000000010001d9ec t default_walker(void*, unsigned long, int, void*)
+00000001000318fc t default_walker(void*, unsigned long, int, void*) (.cold.1)
+000000010001e004 t block_link_next(block_header_t*)
+0000000100031744 t block_link_next(block_header_t*) (.cold.1)
+0000000100030fcc t pci_check_match(IOPCIDevice*, pci_device_id const*)
+000000010001e7f8 t block_merge_next(control_t*, block_header_t*)
+0000000100031744 t block_merge_next(control_t*, block_header_t*) (.cold.1)
+0000000100031dcc t block_merge_next(control_t*, block_header_t*) (.cold.2)
+000000010001dc18 t integrity_walker(void*, unsigned long, int, void*)
+0000000100031988 t integrity_walker(void*, unsigned long, int, void*) (.cold.1)
+00000001000319b4 t integrity_walker(void*, unsigned long, int, void*) (.cold.2)
+000000010001e3fc t block_locate_free(control_t*, unsigned long)
+0000000100031c40 t block_locate_free(control_t*, unsigned long) (.cold.1)
+0000000100031c6c t block_locate_free(control_t*, unsigned long) (.cold.2)
+000000010001e0cc t remove_free_block(control_t*, block_header_t*, int, int)
+0000000100031b68 t remove_free_block(control_t*, block_header_t*, int, int) (.cold.1)
+0000000100031b94 t remove_free_block(control_t*, block_header_t*, int, int) (.cold.2)
+000000010001e52c t block_prepare_used(control_t*, block_header_t*, unsigned long)
+0000000100031744 t block_prepare_used(control_t*, block_header_t*, unsigned long) (.cold.1)
+0000000100031c98 t block_prepare_used(control_t*, block_header_t*, unsigned long) (.cold.2)
+0000000100031cc4 t block_prepare_used(control_t*, block_header_t*, unsigned long) (.cold.3)
+000000010004c0f0 d gMaxDMAAddressBits
+00000001000069a8 t kalMemTrackerAlloc(char const*)
+000000010001e3b0 t adjust_request_size(unsigned long, unsigned long)
+0000000100031c14 t adjust_request_size(unsigned long, unsigned long) (.cold.1)
+0000000100067e78 b gkThreadStorageTaskKey
+000000010002ca90 t AppleSunriseBluetooth_New(OSMetaClass*)
+000000010002aec8 t AppleSunriseHALClient_New(OSMetaClass*)
+0000000100067e70 b gkThreadStorageInitialized
+000000010002cf4c t AppleSunriseTimerAction_New(OSMetaClass*)
+000000010002c724 t AppleSunriseBluetoothIPC_New(OSMetaClass*)
+000000010002c930 t AppleSunriseFirmwareLoader_New(OSMetaClass*)
+000000010002cd4c t AppleSunriseBluetoothClient_New(OSMetaClass*)
+000000010002aac0 t AppleSunriseInterruptAction_New(OSMetaClass*)
+000000010002a8c0 t AppleSunriseBluetoothIPCClient_New(OSMetaClass*)
+0000000100040210 s OSClassDescription_AppleSunriseBluetooth
+000000010003fbd0 s OSClassDescription_AppleSunriseHALClient
+00000001000404d0 s OSClassDescription_AppleSunriseTimerAction
+000000010003ff90 s OSClassDescription_AppleSunriseBluetoothIPC
+00000001000400d0 s OSClassDescription_AppleSunriseFirmwareLoader
+0000000100040350 s OSClassDescription_AppleSunriseBluetoothClient
+000000010003f7e0 s OSClassDescription_AppleSunriseInterruptAction
+000000010003f660 s OSClassDescription_AppleSunriseBluetoothIPCClient
+000000010002c44c t OSAction_AppleSunriseHALClient_HALEventHandler_New(OSMetaClass*)
+000000010002d1e8 t OSAction_AppleSunriseTimerAction_TimeOutOccurred_New(OSMetaClass*)
+000000010002ad5c t OSAction_AppleSunriseInterruptAction_InterruptOccurred_New(OSMetaClass*)
+000000010002c5ac t OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler_New(OSMetaClass*)
+000000010003fd10 s OSClassDescription_OSAction_AppleSunriseHALClient_HALEventHandler
+0000000100040610 s OSClassDescription_OSAction_AppleSunriseTimerAction_TimeOutOccurred
+000000010003f920 s OSClassDescription_OSAction_AppleSunriseInterruptAction_InterruptOccurred
+000000010003fe50 s OSClassDescription_OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler
+0000000100067e68 b g_hci_dev
+                 U CCLogStream::logHeaderAndBuf(unsigned char*, unsigned long, unsigned long, unsigned long, void*, unsigned long)
+                 U CCLogStream::logCrit(char const*, ...)
+                 U CCLogStream::logInfo(char const*, ...)
+                 U CCLogStream::logWarn(char const*, ...)
+                 U CCLogStream::logAlert(char const*, ...)
+                 U CCLogStream::logDebug(char const*, ...)
+                 U CCLogStream::shouldLog(CCStreamLogLevel)
+                 U IOMemoryMap::GetAddress()
+                 U IOMemoryMap::GetLength()
+                 U IOPCIDevice::GetBARInfo(unsigned char, unsigned char*, unsigned long long*, unsigned char*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::SaveDeviceState(unsigned int, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::FindPCICapability(unsigned int, unsigned long long, unsigned long long*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::ConfigurationRead8(unsigned long long, unsigned char*)
+                 U IOPCIDevice::RestoreDeviceState(unsigned int, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::ConfigurationRead16(unsigned long long, unsigned short*)
+                 U IOPCIDevice::ConfigurationRead32(unsigned long long, unsigned int*)
+                 U IOPCIDevice::ConfigurationWrite8(unsigned long long, unsigned char)
+                 U IOPCIDevice::ConfigurationWrite16(unsigned long long, unsigned short)
+                 U IOPCIDevice::ConfigurationWrite32(unsigned long long, unsigned int)
+                 U IOPCIDevice::HasPCIPowerManagement(unsigned long long, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::EnablePCIPowerManagement(unsigned long long, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::_CopyDeviceMemoryWithIndex(unsigned long long, IOMemoryDescriptor**, IOService*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOPCIDevice::Open(IOService*, unsigned int)
+                 U IOPCIDevice::Close(IOService*, unsigned int)
+                 U IODMACommand::CompleteDMA(unsigned long long, int (*)(OSMetaClassBase*, IORPC))
+                 U IODMACommand::PrepareForDMA(unsigned long long, IOMemoryDescriptor*, unsigned long long, unsigned long long, unsigned long long*, unsigned int*, IOAddressSegment*, int (*)(OSMetaClassBase*, IORPC))
+                 U IODMACommand::Create(IOService*, unsigned long long, IODMACommandSpecification const*, IODMACommand**)
+                 U IOUserClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)
+                 U IOUserClient::AsyncCompletion(OSAction*, int, unsigned long long const*, unsigned int, int (*)(OSMetaClassBase*, IORPC))
+                 U IOUserClient::CopyClientEntitlements(OSDictionary**, int (*)(OSMetaClassBase*, IORPC))
+                 U IOUserClient::free()
+                 U IOUserClient::init()
+                 U IOUserClient::_Dispatch(IOUserClient*, IORPC)
+                 U OSDictionary::withCapacity(unsigned int)
+                 U OSDictionary::setObject(char const*, OSMetaClassBase const*)
+                 U CCFaultReporter::reportFault(unsigned int, char const*, unsigned int, char const*, OSDictionary*, int, char const*, ...)
+                 U CCFaultReporter::registerCallbacks(register_callback_t*, unsigned int, OSObject*, char const*)
+                 U CCFaultReporter::withStreamDispatchQueue(IOService*, CCDataStream*, IODispatchQueue*)
+                 U CCFaultReporter::isBusy()
+                 U CCFaultReporter::addOwner(char const*)
+                 U IODispatchQueue::DispatchSync(void () block_pointer)
+                 U IODispatchQueue::DispatchAsync(void () block_pointer)
+                 U IODispatchQueue::SleepWithDeadline(void*, unsigned long long, unsigned long long)
+                 U IODispatchQueue::WakeupWithOptions(void*, unsigned long long)
+                 U IODispatchQueue::Sleep(void*, unsigned long long)
+                 U IODispatchQueue::Create(char const*, unsigned long long, unsigned long long, IODispatchQueue**)
+                 U IODispatchQueue::Wakeup(void*)
+                 U IODispatchQueue::OnQueue()
+                 U OSMetaClassBase::safeMetaCast(OSMetaClassBase const*, OSMetaClass const*)
+                 U OSMetaClassBase::Invoke(IORPC)
+                 U OSMetaClassBase::Dispatch(IORPC)
+                 U OSMetaClassBase::IsRemote()
+                 U IODispatchSource::Cancel(void () block_pointer, int (*)(OSMetaClassBase*, IORPC))
+                 U IODispatchSource::SetEnable(bool, int (*)(OSMetaClassBase*, IORPC))
+                 U IOMemoryDescriptor::CreateMapping(unsigned long long, unsigned long long, unsigned long long, unsigned long long, unsigned long long, IOMemoryMap**, int (*)(OSMetaClassBase*, IORPC))
+000000010000b34c T AppleSunriseBluetooth::Start_Impl(IOService*)
+0000000100030024 t AppleSunriseBluetooth::Start_Impl(IOService*) (.cold.1)
+000000010003007c t AppleSunriseBluetooth::Start_Impl(IOService*) (.cold.2)
+00000001000300d0 t AppleSunriseBluetooth::Start_Impl(IOService*) (.cold.3)
+000000010000dabc T AppleSunriseBluetooth::notifyError(unsigned int)
+0000000100030a94 t AppleSunriseBluetooth::notifyError(unsigned int) (.cold.1)
+000000010000ded4 T AppleSunriseBluetooth::clientHalFLR()
+0000000100030b58 t AppleSunriseBluetooth::clientHalFLR() (.cold.1)
+0000000100030ba8 t AppleSunriseBluetooth::clientHalFLR() (.cold.2)
+000000010000cfb0 T AppleSunriseBluetooth::GetPowerState()
+000000010000ea84 T AppleSunriseBluetooth::getLPMSUState()
+0000000100030e20 t AppleSunriseBluetooth::getLPMSUState() (.cold.1)
+000000010002f51c T AppleSunriseBluetooth::driverIntiAsync(IOService*)
+000000010000d0f4 T AppleSunriseBluetooth::getFaultReporter()
+000000010000c820 T AppleSunriseBluetooth::isDriverStopping()
+000000010000cfd4 T AppleSunriseBluetooth::isLoggingEnabled()
+000000010000d100 T AppleSunriseBluetooth::setFaultReporter(CCFaultReporter*)
+000000010000e178 T AppleSunriseBluetooth::clientHalSoCReset()
+0000000100030bf8 t AppleSunriseBluetooth::clientHalSoCReset() (.cold.1)
+0000000100030c48 t AppleSunriseBluetooth::clientHalSoCReset() (.cold.2)
+000000010000e8e4 T AppleSunriseBluetooth::getIPCClientReady(AppleSunriseBluetoothIPCProtocol)
+000000010000d10c T AppleSunriseBluetooth::prepareFRCallback(CCFaultReport const*)
+0000000100030918 t AppleSunriseBluetooth::prepareFRCallback(CCFaultReport const*) (.cold.1)
+000000010000dcc4 T AppleSunriseBluetooth::setCoreDumpReason(char const*)
+0000000100030ae0 t AppleSunriseBluetooth::setCoreDumpReason(char const*) (.cold.1)
+0000000100030b2c t AppleSunriseBluetooth::setCoreDumpReason(char const*) (.cold.2)
+000000010000e8d4 T AppleSunriseBluetooth::setIPCClientReady(AppleSunriseBluetoothIPCProtocol, bool)
+000000010000c834 T AppleSunriseBluetooth::NewUserClient_Impl(unsigned int, IOUserClient**)
+0000000100030494 t AppleSunriseBluetooth::NewUserClient_Impl(unsigned int, IOUserClient**) (.cold.1)
+00000001000304ec t AppleSunriseBluetooth::NewUserClient_Impl(unsigned int, IOUserClient**) (.cold.2)
+0000000100030654 t AppleSunriseBluetooth::NewUserClient_Impl(unsigned int, IOUserClient**) (.cold.3)
+000000010000ccd8 T AppleSunriseBluetooth::SetPowerStateGated(unsigned int)
+0000000100030854 t AppleSunriseBluetooth::SetPowerStateGated(unsigned int) (.cold.1)
+00000001000308a0 t AppleSunriseBluetooth::SetPowerStateGated(unsigned int) (.cold.2)
+000000010000c9e8 T AppleSunriseBluetooth::SetPowerState_Impl(unsigned int)
+00000001000307d0 t AppleSunriseBluetooth::SetPowerState_Impl(unsigned int) (.cold.1)
+0000000100030828 t AppleSunriseBluetooth::SetPowerState_Impl(unsigned int) (.cold.2)
+000000010000c184 T AppleSunriseBluetooth::createIPCInterface(char const*, AppleSunriseBluetoothIPC**)
+0000000100030318 t AppleSunriseBluetooth::createIPCInterface(char const*, AppleSunriseBluetoothIPC**) (.cold.1)
+000000010000d024 T AppleSunriseBluetooth::createFaultReporter()
+00000001000308ec t AppleSunriseBluetooth::createFaultReporter() (.cold.1)
+000000010000dab4 T AppleSunriseBluetooth::induceFaultCallback(int, char const*)
+000000010000cf70 T AppleSunriseBluetooth::isSystemHibernating()
+000000010002fd48 T AppleSunriseBluetooth::waitForHALStateIdle()
+000000010000dea4 T AppleSunriseBluetooth::isHALStateInSoCReset()
+000000010002f9ec T AppleSunriseBluetooth::setRomVersionProperty(IOService*)
+000000010000e8c8 T AppleSunriseBluetooth::getTimeSyncClientReady()
+000000010000b84c T AppleSunriseBluetooth::reportCurrentDextStage(int)
+0000000100030120 t AppleSunriseBluetooth::reportCurrentDextStage(int) (.cold.1)
+000000010000e928 T AppleSunriseBluetooth::setFunctionCrashAction(AppleSunriseHALFunctionCrashAction)
+0000000100030dd0 t AppleSunriseBluetooth::setFunctionCrashAction(AppleSunriseHALFunctionCrashAction) (.cold.1)
+000000010000e8bc T AppleSunriseBluetooth::setTimeSyncClientReady(bool)
+000000010000ebc8 T AppleSunriseBluetooth::currentHibernationState()
+0000000100030e70 t AppleSunriseBluetooth::currentHibernationState() (.cold.1)
+0000000100030ec8 t AppleSunriseBluetooth::currentHibernationState() (.cold.2)
+0000000100030f20 t AppleSunriseBluetooth::currentHibernationState() (.cold.3)
+000000010000e8f4 T AppleSunriseBluetooth::setIPCClientNotReadyAll()
+000000010000e910 T AppleSunriseBluetooth::getIPCSharedRingBufferMap()
+000000010000e91c T AppleSunriseBluetooth::setIPCSharedRingBufferMap(IOMemoryMap*)
+000000010000e43c T AppleSunriseBluetooth::handleSoCResetNotification(int)
+0000000100030c98 t AppleSunriseBluetooth::handleSoCResetNotification(int) (.cold.1)
+0000000100030ce4 t AppleSunriseBluetooth::handleSoCResetNotification(int) (.cold.2)
+0000000100030d34 t AppleSunriseBluetooth::handleSoCResetNotification(int) (.cold.3)
+0000000100030d80 t AppleSunriseBluetooth::handleSoCResetNotification(int) (.cold.4)
+000000010000daac T AppleSunriseBluetooth::completeFaultReportCallback(CCFaultReport const*)
+000000010000cf90 T AppleSunriseBluetooth::isSystemWakeFromHibernation()
+000000010000b9a8 T AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool)
+0000000100030170 t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.1)
+000000010003019c t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.2)
+00000001000301c8 t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.3)
+00000001000301f4 t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.4)
+0000000100030220 t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.5)
+000000010003024c t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.6)
+0000000100030278 t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.7)
+00000001000302c8 t AppleSunriseBluetooth::createCCPipesAndFaultReporter(bool) (.cold.8)
+000000010000c600 T AppleSunriseBluetooth::destroyCCPipesAndFaultReporter()
+000000010000d990 T AppleSunriseBluetooth::collectDeferredFaultDataCallback(CCFaultReport*)
+0000000100030a44 t AppleSunriseBluetooth::collectDeferredFaultDataCallback(CCFaultReport*) (.cold.1)
+000000010000d228 T AppleSunriseBluetooth::collectImmediateFaultDataCallback(CCFaultReport*)
+0000000100030968 t AppleSunriseBluetooth::collectImmediateFaultDataCallback(CCFaultReport*) (.cold.1)
+00000001000309f0 t AppleSunriseBluetooth::collectImmediateFaultDataCallback(CCFaultReport*) (.cold.2)
+000000010000b1b8 T AppleSunriseBluetooth::free()
+000000010002ffcc t AppleSunriseBluetooth::free() (.cold.1)
+000000010002f354 T AppleSunriseBluetooth::init()
+000000010002caf8 T AppleSunriseBluetooth::Dispatch(IORPC)
+000000010000c1d4 T AppleSunriseBluetooth::Stop_Impl(IOService*)
+000000010002cb2c T AppleSunriseBluetooth::_Dispatch(AppleSunriseBluetooth*, IORPC)
+000000010003253c T AppleSunriseHALClient::Start_Impl(IOService*)
+000000010002bb28 T AppleSunriseHALClient::getLPMSUState(int (*)(OSMetaClassBase*, IORPC))
+000000010002bc38 T AppleSunriseHALClient::halGetDTProperty(OSString*, OSString*, OSData**, int (*)(OSMetaClassBase*, IORPC))
+0000000100020808 T AppleSunriseHALClient::getHALClientState()
+0000000100020814 T AppleSunriseHALClient::setHALClientState(AppleSunriseHALState)
+000000010002b5ec T AppleSunriseHALClient::AppleSunrisePCIeFLR(int (*)(OSMetaClassBase*, IORPC))
+000000010002b6fc T AppleSunriseHALClient::AppleSunriseSoCReset(int (*)(OSMetaClassBase*, IORPC))
+0000000100020820 T AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*)
+00000001000328b4 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.1)
+0000000100032b60 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.10)
+0000000100032bac t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.11)
+0000000100032bf8 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.12)
+0000000100032c44 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.13)
+0000000100032c90 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.14)
+0000000100032cdc t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.15)
+0000000100032d28 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.16)
+0000000100032d74 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.17)
+0000000100032dc0 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.18)
+0000000100032900 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.2)
+000000010003294c t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.3)
+0000000100032998 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.4)
+00000001000329e4 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.5)
+0000000100032a30 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.6)
+0000000100032a7c t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.7)
+0000000100032ac8 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.8)
+0000000100032b14 t AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*) (.cold.9)
+000000010002c224 T AppleSunriseHALClient::getLPMSUState_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*))
+000000010002bda0 T AppleSunriseHALClient::reportCurrentDextStage(AppleSunriseHALDextStage, int (*)(OSMetaClassBase*, IORPC))
+000000010002b504 T AppleSunriseHALClient::RegisterHALEventHandler(OSAction*, int (*)(OSMetaClassBase*, IORPC))
+000000010002c2b8 T AppleSunriseHALClient::halGetDTProperty_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSString*, OSString*, OSData**))
+000000010002b368 T AppleSunriseHALClient::InvokeHALEventHandlerType(OSAction*, AppleSunriseHALEventType, OSData*, int (*)(OSMetaClassBase*, IORPC))
+000000010002bf4c T AppleSunriseHALClient::AppleSunrisePCIeFLR_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*))
+000000010002bfe0 T AppleSunriseHALClient::AppleSunriseSoCReset_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*))
+000000010002b450 T AppleSunriseHALClient::CreateActionHALEventHandler(unsigned long, OSAction**)
+0000000100021a0c T AppleSunriseHALClient::TimeSyncGPIOEventHandler_Impl(OSAction*, unsigned char, unsigned long long)
+000000010002c3d0 T AppleSunriseHALClient::reportCurrentDextStage_Invoke(IORPC, OSMetaClassBase*, void (*)(OSMetaClassBase*, AppleSunriseHALDextStage))
+000000010002b80c T AppleSunriseHALClient::InvokeTimeSyncGPIOEventHandler(OSAction*, unsigned char, unsigned long long, int (*)(OSMetaClassBase*, IORPC))
+000000010002be70 T AppleSunriseHALClient::RegisterHALEventHandler_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSAction*))
+000000010002be38 T AppleSunriseHALClient::InvokeHALEventHandlerType_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSAction*, AppleSunriseHALEventType, OSData*))
+000000010002b114 T AppleSunriseHALClient::InvokeHALEventHandlerType_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSAction*, AppleSunriseHALEventType, OSData*), OSMetaClass const*)
+000000010002b994 T AppleSunriseHALClient::RegisterTimeSyncGPIOEventHandler(OSAction*, OSString*, int (*)(OSMetaClassBase*, IORPC))
+000000010002ba90 T AppleSunriseHALClient::AppleSunriseSetFunctionCrashAction(AppleSunriseHALFunctionCrashAction, int (*)(OSMetaClassBase*, IORPC))
+000000010002b8e0 T AppleSunriseHALClient::CreateActionTimeSyncGPIOEventHandler(unsigned long, OSAction**)
+000000010002c074 T AppleSunriseHALClient::InvokeTimeSyncGPIOEventHandler_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSAction*, unsigned char, unsigned long long))
+000000010002b224 T AppleSunriseHALClient::InvokeTimeSyncGPIOEventHandler_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSAction*, unsigned char, unsigned long long), OSMetaClass const*)
+000000010002c0ac T AppleSunriseHALClient::RegisterTimeSyncGPIOEventHandler_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, OSAction*, OSString*))
+000000010002c1a8 T AppleSunriseHALClient::AppleSunriseSetFunctionCrashAction_Invoke(IORPC, OSMetaClassBase*, void (*)(OSMetaClassBase*, AppleSunriseHALFunctionCrashAction))
+000000010002045c T AppleSunriseHALClient::free()
+0000000100032814 t AppleSunriseHALClient::free() (.cold.1)
+0000000100032394 T AppleSunriseHALClient::init()
+000000010002af30 T AppleSunriseHALClient::Dispatch(IORPC)
+00000001000205e0 T AppleSunriseHALClient::Stop_Impl(IOService*)
+0000000100032864 t AppleSunriseHALClient::Stop_Impl(IOService*) (.cold.1)
+000000010002af64 T AppleSunriseHALClient::_Dispatch(AppleSunriseHALClient*, IORPC)
+                 U IOTimerDispatchSource::SetHandler(OSAction*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOTimerDispatchSource::WakeAtTime(unsigned long long, unsigned long long, unsigned long long, int (*)(OSMetaClassBase*, IORPC))
+                 U IOTimerDispatchSource::TimerOccurred_Invoke(IORPC, OSMetaClassBase*, void (*)(OSMetaClassBase*, OSAction*, unsigned long long), OSMetaClass const*)
+                 U IOTimerDispatchSource::Create(IODispatchQueue*, IOTimerDispatchSource**)
+000000010001035c T AppleSunriseTimerAction::getOSAction()
+0000000100010374 T AppleSunriseTimerAction::TimeOutOccurred_Impl(OSAction*, unsigned long long)
+000000010002d134 T AppleSunriseTimerAction::CreateActionTimeOutOccurred(unsigned long, OSAction**)
+00000001000102cc T AppleSunriseTimerAction::free()
+0000000100010228 T AppleSunriseTimerAction::init(IODispatchQueue*, void (*)(void*), void*)
+0000000100010160 T AppleSunriseTimerAction::Create(IODispatchQueue*, void (*)(void*), void*)
+000000010002cfd4 T AppleSunriseTimerAction::Dispatch(IORPC)
+000000010002d008 T AppleSunriseTimerAction::_Dispatch(AppleSunriseTimerAction*, IORPC)
+00000001000333e8 T AppleSunriseBluetoothIPC::Start_Impl(IOService*)
+000000010002a6f8 T AppleSunriseBluetoothIPC::NewUserClient_Impl(unsigned int, IOUserClient**)
+0000000100033614 t AppleSunriseBluetoothIPC::NewUserClient_Impl(unsigned int, IOUserClient**) (.cold.1)
+000000010003366c t AppleSunriseBluetoothIPC::NewUserClient_Impl(unsigned int, IOUserClient**) (.cold.2)
+00000001000337d8 t AppleSunriseBluetoothIPC::NewUserClient_Impl(unsigned int, IOUserClient**) (.cold.3)
+000000010002a570 T AppleSunriseBluetoothIPC::free()
+00000001000335bc t AppleSunriseBluetoothIPC::free() (.cold.1)
+0000000100033240 T AppleSunriseBluetoothIPC::init()
+000000010002c78c T AppleSunriseBluetoothIPC::Dispatch(IORPC)
+000000010002c7c0 T AppleSunriseBluetoothIPC::_Dispatch(AppleSunriseBluetoothIPC*, IORPC)
+                 U IOBufferMemoryDescriptor::Create(unsigned long long, unsigned long long, unsigned long long, IOBufferMemoryDescriptor**)
+                 U IOInterruptDispatchSource::SetHandler(OSAction*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOInterruptDispatchSource::GetInterruptType(IOService*, unsigned int, unsigned long long*)
+                 U IOInterruptDispatchSource::GetLastInterrupt(unsigned long long*, unsigned long long*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOInterruptDispatchSource::InterruptOccurred_Invoke(IORPC, OSMetaClassBase*, void (*)(OSMetaClassBase*, OSAction*, unsigned long long, unsigned long long), OSMetaClass const*)
+                 U IOInterruptDispatchSource::Create(IOService*, unsigned int, IODispatchQueue*, IOInterruptDispatchSource**)
+000000010000416c T AppleSunriseFirmwareLoader::LoadFirmware(char const*, void const**, unsigned long*)
+000000010002d380 t AppleSunriseFirmwareLoader::LoadFirmware(char const*, void const**, unsigned long*) (.cold.1)
+000000010002d3ac t AppleSunriseFirmwareLoader::LoadFirmware(char const*, void const**, unsigned long*) (.cold.2)
+000000010002d3d8 t AppleSunriseFirmwareLoader::LoadFirmware(char const*, void const**, unsigned long*) (.cold.3)
+000000010002d404 t AppleSunriseFirmwareLoader::LoadFirmware(char const*, void const**, unsigned long*) (.cold.4)
+0000000100004214 T AppleSunriseFirmwareLoader::ReleaseFirmware()
+000000010002d430 t AppleSunriseFirmwareLoader::ReleaseFirmware() (.cold.1)
+000000010000411c T AppleSunriseFirmwareLoader::free()
+00000001000040a8 T AppleSunriseFirmwareLoader::init()
+000000010002d354 t AppleSunriseFirmwareLoader::init() (.cold.1)
+0000000100004000 T AppleSunriseFirmwareLoader::Create()
+000000010002c998 T AppleSunriseFirmwareLoader::Dispatch(IORPC)
+000000010002c9e8 T AppleSunriseFirmwareLoader::_Dispatch(AppleSunriseFirmwareLoader*, IORPC)
+000000010002eb38 T AppleSunriseBluetoothClient::Start_Impl(IOService*)
+0000000100008f50 T AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002ef68 t AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002efbc t AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.2)
+0000000100008b48 T AppleSunriseBluetoothClient::powerModule(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002ee6c t AppleSunriseBluetoothClient::powerModule(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+0000000100008910 T AppleSunriseBluetoothClient::getFWImgInfo(void const**, unsigned long*)
+000000010000892c T AppleSunriseBluetoothClient::setFWImgInfo(void const*, unsigned long)
+0000000100009318 T AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002f05c t AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002f0b0 t AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.2)
+000000010002f0fc t AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.3)
+000000010002f148 t AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.4)
+0000000100008940 T AppleSunriseBluetoothClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)
+000000010002ee08 t AppleSunriseBluetoothClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*) (.cold.1)
+00000001000091bc T AppleSunriseBluetoothClient::coredumpModule(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002f008 t AppleSunriseBluetoothClient::coredumpModule(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+0000000100009e3c T AppleSunriseBluetoothClient::TimeSyncNotification(AppleSunriseTimeSyncInfo*)
+0000000100008538 T AppleSunriseBluetoothClient::free()
+000000010002ed50 t AppleSunriseBluetoothClient::free() (.cold.1)
+000000010002e96c T AppleSunriseBluetoothClient::init()
+0000000100008ca0 T AppleSunriseBluetoothClient::open(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002eec0 t AppleSunriseBluetoothClient::open(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+0000000100008df8 T AppleSunriseBluetoothClient::close(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002ef14 t AppleSunriseBluetoothClient::close(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002cdd4 T AppleSunriseBluetoothClient::Dispatch(IORPC)
+0000000100009bc0 T AppleSunriseBluetoothClient::TimeSync(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002f2bc t AppleSunriseBluetoothClient::TimeSync(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002f308 t AppleSunriseBluetoothClient::TimeSync(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.2)
+0000000100009774 T AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*)
+000000010002f194 t AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002f1e0 t AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.2)
+000000010002f22c t AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.3)
+000000010002f290 t AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient*, void*, IOUserClientMethodArguments*) (.cold.4)
+0000000100008728 T AppleSunriseBluetoothClient::Stop_Impl(IOService*)
+000000010002edb4 t AppleSunriseBluetoothClient::Stop_Impl(IOService*) (.cold.1)
+000000010002ce08 T AppleSunriseBluetoothClient::_Dispatch(AppleSunriseBluetoothClient*, IORPC)
+000000010001f204 T AppleSunriseInterruptAction::getOSAction()
+000000010001f21c T AppleSunriseInterruptAction::InterruptOccurred_Impl(OSAction*, unsigned long long, unsigned long long)
+000000010002aca8 T AppleSunriseInterruptAction::CreateActionInterruptOccurred(unsigned long, OSAction**)
+000000010001f174 T AppleSunriseInterruptAction::free()
+000000010001f0d0 T AppleSunriseInterruptAction::init(int (*)(int, void*), int, void*)
+000000010001f008 T AppleSunriseInterruptAction::Create(int (*)(int, void*), int, void*)
+000000010002ab48 T AppleSunriseInterruptAction::Dispatch(IORPC)
+000000010002ab7c T AppleSunriseInterruptAction::_Dispatch(AppleSunriseInterruptAction*, IORPC)
+000000010002defc T AppleSunriseBluetoothIPCClient::Start_Impl(IOService*)
+0000000100006b8c T AppleSunriseBluetoothIPCClient::getProtocol()
+00000001000070a8 T AppleSunriseBluetoothIPCClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)
+0000000100007ad4 T AppleSunriseBluetoothIPCClient::ReadCompletionNotification(unsigned char*, unsigned long)
+000000010002e848 t AppleSunriseBluetoothIPCClient::ReadCompletionNotification(unsigned char*, unsigned long) (.cold.1)
+000000010002e894 t AppleSunriseBluetoothIPCClient::ReadCompletionNotification(unsigned char*, unsigned long) (.cold.2)
+000000010002e8f8 t AppleSunriseBluetoothIPCClient::ReadCompletionNotification(unsigned char*, unsigned long) (.cold.3)
+000000010002e910 t AppleSunriseBluetoothIPCClient::ReadCompletionNotification(unsigned char*, unsigned long) (.cold.4)
+000000010002e920 t AppleSunriseBluetoothIPCClient::ReadCompletionNotification(unsigned char*, unsigned long) (.cold.5)
+0000000100006acc T AppleSunriseBluetoothIPCClient::free()
+0000000100006a24 T AppleSunriseBluetoothIPCClient::init()
+0000000100007160 T AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)
+000000010002e174 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002e2c4 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.2)
+000000010002e414 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.3)
+000000010002e564 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.4)
+000000010002e5b0 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.5)
+000000010002e5fc t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.6)
+000000010002e648 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.7)
+000000010002e694 t AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.8)
+0000000100007900 T AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)
+000000010002e6e0 t AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*) (.cold.1)
+000000010002a948 T AppleSunriseBluetoothIPCClient::Dispatch(IORPC)
+0000000100006d10 T AppleSunriseBluetoothIPCClient::Stop_Impl(IOService*)
+000000010002e11c t AppleSunriseBluetoothIPCClient::Stop_Impl(IOService*) (.cold.1)
+000000010002a97c T AppleSunriseBluetoothIPCClient::_Dispatch(AppleSunriseBluetoothIPCClient*, IORPC)
+000000010002cab4 T AppleSunriseBluetoothMetaClass::New(OSObject*)
+000000010002ccf8 T AppleSunriseBluetoothMetaClass::Dispatch(IORPC)
+000000010002aeec T AppleSunriseHALClientMetaClass::New(OSObject*)
+000000010002b314 T AppleSunriseHALClientMetaClass::Dispatch(IORPC)
+000000010002cf70 T AppleSunriseTimerActionMetaClass::New(OSObject*)
+000000010002d0e0 T AppleSunriseTimerActionMetaClass::Dispatch(IORPC)
+000000010002c748 T AppleSunriseBluetoothIPCMetaClass::New(OSObject*)
+000000010002c8dc T AppleSunriseBluetoothIPCMetaClass::Dispatch(IORPC)
+000000010002c954 T AppleSunriseFirmwareLoaderMetaClass::New(OSObject*)
+000000010002ca3c T AppleSunriseFirmwareLoaderMetaClass::Dispatch(IORPC)
+000000010002cd70 T AppleSunriseBluetoothClientMetaClass::New(OSObject*)
+000000010002cef8 T AppleSunriseBluetoothClientMetaClass::Dispatch(IORPC)
+000000010002aae4 T AppleSunriseInterruptActionMetaClass::New(OSObject*)
+000000010002ac54 T AppleSunriseInterruptActionMetaClass::Dispatch(IORPC)
+000000010002a8e4 T AppleSunriseBluetoothIPCClientMetaClass::New(OSObject*)
+000000010002aa6c T AppleSunriseBluetoothIPCClientMetaClass::Dispatch(IORPC)
+000000010002c4b4 T OSAction_AppleSunriseHALClient_HALEventHandler::Dispatch(IORPC)
+000000010002c504 T OSAction_AppleSunriseHALClient_HALEventHandler::_Dispatch(OSAction_AppleSunriseHALClient_HALEventHandler*, IORPC)
+000000010002d250 T OSAction_AppleSunriseTimerAction_TimeOutOccurred::Dispatch(IORPC)
+000000010002d2a0 T OSAction_AppleSunriseTimerAction_TimeOutOccurred::_Dispatch(OSAction_AppleSunriseTimerAction_TimeOutOccurred*, IORPC)
+000000010002adc4 T OSAction_AppleSunriseInterruptAction_InterruptOccurred::Dispatch(IORPC)
+000000010002ae14 T OSAction_AppleSunriseInterruptAction_InterruptOccurred::_Dispatch(OSAction_AppleSunriseInterruptAction_InterruptOccurred*, IORPC)
+000000010002c470 T OSAction_AppleSunriseHALClient_HALEventHandlerMetaClass::New(OSObject*)
+000000010002c558 T OSAction_AppleSunriseHALClient_HALEventHandlerMetaClass::Dispatch(IORPC)
+000000010002c614 T OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler::Dispatch(IORPC)
+000000010002c664 T OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler::_Dispatch(OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler*, IORPC)
+000000010002d20c T OSAction_AppleSunriseTimerAction_TimeOutOccurredMetaClass::New(OSObject*)
+000000010002d2f4 T OSAction_AppleSunriseTimerAction_TimeOutOccurredMetaClass::Dispatch(IORPC)
+000000010002ad80 T OSAction_AppleSunriseInterruptAction_InterruptOccurredMetaClass::New(OSObject*)
+000000010002ae68 T OSAction_AppleSunriseInterruptAction_InterruptOccurredMetaClass::Dispatch(IORPC)
+000000010002c5d0 T OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandlerMetaClass::New(OSObject*)
+000000010002c6b8 T OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandlerMetaClass::Dispatch(IORPC)
+                 U CCPipe::withOwnerNameCapacity(IOService*, char const*, char const*, CCPipeOptions const*, IODispatchQueue*)
+                 U OSData::withBytesNoCopy(void*, unsigned long)
+                 U OSData::withBytes(void const*, unsigned long)
+                 U CCStream::withPipeAndName(CCPipe*, char const*, CCStreamOptions const*)
+                 U OSAction::CreateWithTypeName(OSObject*, unsigned long long, unsigned long long, unsigned long, OSString*, OSAction**)
+                 U OSAction::free()
+                 U OSAction::_Dispatch(OSAction*, IORPC)
+                 U OSBundle::mainBundle()
+                 U OSBundle::loadResource(char const*, unsigned long long, unsigned long, OSMappedFile**)
+                 U OSNumber::withNumber(unsigned long long, unsigned long)
+                 U OSObject::SetDispatchQueue(char const*, IODispatchQueue*, int (*)(OSMetaClassBase*, IORPC))
+                 U OSObject::free()
+                 U OSObject::init()
+                 U OSObject::_Dispatch(OSObject*, IORPC)
+                 U OSString::withCString(char const*)
+                 U OSString::withCStringNoCopy(char const*)
+                 U IOService::Stop_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, IOService*))
+                 U IOService::Start_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, IOService*))
+                 U IOService::SetPowerState(unsigned int, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::SetProperties(OSDictionary*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::SearchProperty(char const*, char const*, unsigned long long, OSContainer**, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::RegisterService(int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::NewUserClient_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, unsigned int, IOUserClient**))
+                 U IOService::SetPowerState_Invoke(IORPC, OSMetaClassBase*, int (*)(OSMetaClassBase*, unsigned int))
+                 U IOService::StateNotificationItemCopy(OSString*, OSDictionary**, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::CopySystemStateNotificationService(IOService**, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::SendIOMessageServicePropertyChange(int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::Stop(IOService*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::free()
+                 U IOService::init()
+                 U IOService::Start(IOService*, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::Create(IOService*, char const*, IOService**, int (*)(OSMetaClassBase*, IORPC))
+                 U IOService::_Dispatch(IOService*, IORPC)
+                 U OSDictionary::getObject(OSObject const*) const
+                 U OSDictionary::getObject(char const*) const
+                 U OSMappedFile::data() const
+                 U OSMappedFile::size() const
+                 U OSMetaClassBase::getMetaClass() const
+                 U OSMetaClassBase::retain() const
+                 U OSMetaClassBase::release() const
+                 U OSMetaClassBase::isEqualTo(OSMetaClassBase const*) const
+000000010000cfbc T AppleSunriseBluetooth::getFWLogger() const
+000000010000cfc8 T AppleSunriseBluetooth::getEventLogger() const
+000000010000b1ac T AppleSunriseBluetooth::getDriverLogger() const
+000000010002c70c t OSAction_AppleSunriseHALClient_HALEventHandler::getMetaClass() const
+000000010002d348 t OSAction_AppleSunriseTimerAction_TimeOutOccurred::getMetaClass() const
+000000010002aebc t OSAction_AppleSunriseInterruptAction_InterruptOccurred::getMetaClass() const
+000000010002c718 t OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler::getMetaClass() const
+                 U OSData::getBytesNoCopy() const
+                 U OSData::getLength() const
+                 U OSNumber::unsigned64BitValue() const
+                 U OSObject::retain() const
+                 U OSObject::release() const
+                 U OSString::getCStringNoCopy() const
+0000000100049670 S vtable for AppleSunriseBluetooth
+0000000100049148 S vtable for AppleSunriseHALClient
+00000001000499c0 S vtable for AppleSunriseTimerAction
+00000001000493e0 S vtable for AppleSunriseBluetoothIPC
+0000000100049528 S vtable for AppleSunriseFirmwareLoader
+00000001000497b8 S vtable for AppleSunriseBluetoothClient
+0000000100048df8 S vtable for AppleSunriseInterruptAction
+0000000100048bf0 S vtable for AppleSunriseBluetoothIPCClient
+0000000100049630 S vtable for AppleSunriseBluetoothMetaClass
+0000000100049108 S vtable for AppleSunriseHALClientMetaClass
+0000000100049980 S vtable for AppleSunriseTimerActionMetaClass
+00000001000493a0 S vtable for AppleSunriseBluetoothIPCMetaClass
+00000001000494e8 S vtable for AppleSunriseFirmwareLoaderMetaClass
+0000000100049778 S vtable for AppleSunriseBluetoothClientMetaClass
+0000000100048db8 S vtable for AppleSunriseInterruptActionMetaClass
+0000000100048bb0 S vtable for AppleSunriseBluetoothIPCClientMetaClass
+00000001000491f0 S vtable for OSAction_AppleSunriseHALClient_HALEventHandler
+0000000100049a88 S vtable for OSAction_AppleSunriseTimerAction_TimeOutOccurred
+0000000100048ec0 S vtable for OSAction_AppleSunriseInterruptAction_InterruptOccurred
+00000001000491b0 S vtable for OSAction_AppleSunriseHALClient_HALEventHandlerMetaClass
+0000000100049298 S vtable for OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler
+0000000100049a48 S vtable for OSAction_AppleSunriseTimerAction_TimeOutOccurredMetaClass
+0000000100048e80 S vtable for OSAction_AppleSunriseInterruptAction_InterruptOccurredMetaClass
+0000000100049258 S vtable for OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandlerMetaClass
+000000010000b344 T non-virtual thunk to AppleSunriseBluetooth::free()
+000000010002f514 T non-virtual thunk to AppleSunriseBluetooth::init()
+00000001000205d8 T non-virtual thunk to AppleSunriseHALClient::free()
+0000000100032534 T non-virtual thunk to AppleSunriseHALClient::init()
+0000000100010354 T non-virtual thunk to AppleSunriseTimerAction::free()
+000000010002a6f0 T non-virtual thunk to AppleSunriseBluetoothIPC::free()
+00000001000333e0 T non-virtual thunk to AppleSunriseBluetoothIPC::init()
+0000000100004164 T non-virtual thunk to AppleSunriseFirmwareLoader::free()
+0000000100004114 T non-virtual thunk to AppleSunriseFirmwareLoader::init()
+0000000100008720 T non-virtual thunk to AppleSunriseBluetoothClient::free()
+000000010002eb30 T non-virtual thunk to AppleSunriseBluetoothClient::init()
+000000010001f1fc T non-virtual thunk to AppleSunriseInterruptAction::free()
+0000000100006b84 T non-virtual thunk to AppleSunriseBluetoothIPCClient::free()
+0000000100006ac4 T non-virtual thunk to AppleSunriseBluetoothIPCClient::init()
+                 U non-virtual thunk to OSAction::free()
+                 U non-virtual thunk to OSObject::init()
+00000001000102c4 T non-virtual thunk to AppleSunriseTimerAction::init(IODispatchQueue*, void (*)(void*), void*)
+000000010001f16c T non-virtual thunk to AppleSunriseInterruptAction::init(int (*)(int, void*), int, void*)
+0000000100009e34 T non-virtual thunk to AppleSunriseBluetoothClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)
+0000000100007a94 T non-virtual thunk to AppleSunriseBluetoothIPCClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)
+0000000100067d68 b AppleSunriseBluetooth::isLoggingEnabled()::debuggable
+0000000100048648 s AppleSunriseBluetoothClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)::sMethods
+0000000100048588 s AppleSunriseBluetoothIPCClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*, IOUserClientMethodDispatch const*, OSObject*, void*)::sMethods
+000000010000cc74 t ___Block_byref_object_copy_
+000000010001fc1c t ___Block_byref_object_copy_
+0000000100021ff0 t ___Block_byref_object_copy_
+000000010000cc80 t ___Block_byref_object_dispose_
+000000010001fc28 t ___Block_byref_object_dispose_
+0000000100021ffc t ___Block_byref_object_dispose_
+000000010000b840 t invocation function for block in AppleSunriseBluetooth::Start_Impl(IOService*)
+000000010000cc84 t invocation function for block in AppleSunriseBluetooth::SetPowerState_Impl(unsigned int)
+000000010000c5c0 t invocation function for block in AppleSunriseBluetooth::Stop_Impl(IOService*)
+00000001000219d0 t invocation function for block in AppleSunriseHALClient::HALEventHandler_Impl(OSAction*, AppleSunriseHALEventType, OSData*)
+0000000100021b24 t invocation function for block in AppleSunriseHALClient::TimeSyncGPIOEventHandler_Impl(OSAction*, unsigned char, unsigned long long)
+0000000100007a9c t invocation function for block in AppleSunriseBluetoothIPCClient::read(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)
+00000001000081e4 t invocation function for block in AppleSunriseBluetoothIPCClient::write(AppleSunriseBluetoothIPCClient*, void*, IOUserClientMethodArguments*)
+0000000100007054 t invocation function for block in AppleSunriseBluetoothIPCClient::Stop_Impl(IOService*)
+000000010000fa4c t _____wait_event_interruptible_block_invoke
+000000010000fb9c t _____wait_event_interruptible_timeout_block_invoke
+000000010000fd70 t _____wake_up_all_block_invoke
+000000010000fc9c t _____wake_up_interruptible_block_invoke
+                 U ___assert_rtn
+00000001000484f8 s ___block_descriptor_tmp
+0000000100048558 s ___block_descriptor_tmp
+0000000100048788 s ___block_descriptor_tmp
+00000001000487f8 s ___block_descriptor_tmp
+00000001000488a8 s ___block_descriptor_tmp
+0000000100048928 s ___block_descriptor_tmp
+0000000100048988 s ___block_descriptor_tmp
+0000000100048528 s ___block_descriptor_tmp.15
+00000001000488f8 s ___block_descriptor_tmp.15
+00000001000485c8 s ___block_descriptor_tmp.16
+0000000100048958 s ___block_descriptor_tmp.28
+0000000100048828 s ___block_descriptor_tmp.3
+00000001000487a8 s ___block_descriptor_tmp.30
+00000001000485f8 s ___block_descriptor_tmp.35
+00000001000487c8 s ___block_descriptor_tmp.38
+0000000100048858 s ___block_descriptor_tmp.4
+0000000100048878 s ___block_descriptor_tmp.5
+00000001000488c8 s ___block_descriptor_tmp.8
+000000010001fc2c t ___cancel_work_sync_block_invoke
+000000010000708c t ___copy_helper_block_8_32r
+0000000100006234 t ___copy_helper_block_8_32r40r
+00000001000068f8 t ___copy_helper_block_8_32r40r48r
+000000010000709c t ___destroy_helper_block_8_32r
+0000000100006284 t ___destroy_helper_block_8_32r40r
+0000000100006958 t ___destroy_helper_block_8_32r40r48r
+0000000100022000 t ___free_irq_block_invoke
+000000010001fc60 T ___hz
+000000010000fd78 T ___init_completion
+000000010000f944 T ___init_waitqueue_head
+000000010001f9b0 T ___init_work
+00000001000321dc t ___init_work.cold.1
+0000000100032208 t ___init_work.cold.2
+0000000100032234 t ___init_work.cold.3
+0000000100032260 t ___init_work.cold.4
+000000010003228c t ___init_work.cold.5
+000000010001fc5c T ___jiffies
+0000000100005b20 T ___kalMemAlloc
+000000010002db88 t ___kalMemAlloc.cold.1
+000000010002dbb4 t ___kalMemAlloc.cold.2
+0000000100006698 t ___kalMemTrackerDump_block_invoke
+000000010002de74 t ___kalMemTrackerDump_block_invoke.cold.1
+0000000100006034 t ___kalMemTracker_block_invoke
+000000010002dd34 t ___kalMemTracker_block_invoke.cold.1
+                 U ___memcpy_chk
+000000010001fa58 T ___schedule_work
+00000001000322b8 t ___schedule_work.cold.1
+00000001000322e4 t ___schedule_work.cold.2
+000000010000fddc T ___sema_init
+                 U ___stack_chk_fail
+                 U ___stack_chk_guard
+000000010001f970 t ___tasklet_schedule_block_invoke
+000000010000f948 T ___wait_event_interruptible
+000000010000fa80 T ___wait_event_interruptible_timeout
+000000010000fca4 T ___wake_up_all
+000000010000fbd4 T ___wake_up_interruptible
+00000001000202d4 t ___wake_up_process_block_invoke
+0000000100032368 t ___wake_up_process_block_invoke.cold.1
+0000000100000000 T __mh_execute_header
+                 U __os_log_default
+                 U __os_log_impl
+00000001000749a0 S __raw_buf_
+                 U _absolutetime_to_nanoseconds
+000000010001ffd4 T _add_timer
+0000000100032310 t _add_timer.cold.1
+000000010001fc3c T _alloc_workqueue
+000000010004c27d D _apcf_cmd
+000000010004c2af D _apcf_delete_cmd
+000000010004c2b6 D _apcf_delete_evt
+000000010004c2a8 D _apcf_evt
+000000010004c267 D _apcf_filter_cmd
+000000010004c275 D _apcf_filter_evt
+000000010004c2be D _apcf_resume_evt
+                 U _atoi
+000000010004c1c7 D _audio_slave_cmd
+000000010004c1cf D _audio_slave_evt
+0000000100026f14 T _bgfsys_bt_patch_dl
+0000000100029300 t _bt_close
+000000010002953c t _bt_flush
+0000000100028bb0 T _bt_open
+0000000100029558 t _bt_send_frame
+00000001000297f0 t _bt_setup
+00000001000299b8 t _bt_wait_for_coredump
+0000000100029874 t _bt_wait_for_ipc_ready
+0000000100027174 T _btmtk_allocate_dev_memory
+0000000100029124 T _btmtk_allocate_hci_device
+000000010002a4a4 t _btmtk_bt_cfg_item_value_to_bool
+00000001000284b4 T _btmtk_cap_init
+000000010000acc0 t _btmtk_cap_init_common
+0000000100067df0 b _btmtk_check_active_mutex
+0000000100013fa4 T _btmtk_check_d3_conninfra_before_flr
+0000000100072fc8 b _btmtk_chip_state_mutex
+000000010000aabc T _btmtk_cif_check_power_status_common
+0000000100009ec0 T _btmtk_cif_chip_7922_register
+000000010000abd4 T _btmtk_cif_chip_common_register
+000000010000b148 T _btmtk_cif_chip_deregister
+000000010000b0cc T _btmtk_cif_chip_register
+00000001000103dc T _btmtk_cif_close
+000000010001ace0 T _btmtk_cif_deregister
+000000010001d3d0 t _btmtk_cif_disconnect
+0000000100048898 s _btmtk_cif_err_handler
+0000000100010398 T _btmtk_cif_open
+000000010001c2ac t _btmtk_cif_probe
+0000000100010388 T _btmtk_cif_read_register
+000000010001304c T _btmtk_cif_recv_evt
+000000010001a764 T _btmtk_cif_register
+000000010000a854 T _btmtk_cif_rx_packet_handler_common
+0000000100010390 T _btmtk_cif_send_calibration
+0000000100010384 T _btmtk_cif_toggle_rst_pin
+000000010000a8c0 T _btmtk_cif_tx_frame_handler_common
+0000000100023758 T _btmtk_clean_debug_reg_file
+0000000100009f14 T _btmtk_common_data_initialize
+0000000100067e48 b _btmtk_coredump_buffer_mutex
+0000000100004274 T _btmtk_coredump_do_coredump
+00000001000044c8 t _btmtk_coredump_mem_dump_o5
+0000000100028ef0 T _btmtk_data_length_check
+0000000100029b70 T _btmtk_deregister_hci_device
+0000000100026224 T _btmtk_dynamic_load_rom_patch
+0000000100023020 T _btmtk_efuse_read
+0000000100022f44 T _btmtk_exit_from_host_sleep
+000000010002357c T _btmtk_fops_get_state
+0000000100028e18 t _btmtk_fops_set_state
+0000000100048ae0 s _btmtk_fops_set_state.fstate_msg
+0000000100072fd0 b _btmtk_fops_state_mutex
+0000000100009fc0 T _btmtk_free_chip_data
+0000000100009f24 T _btmtk_free_chip_struct
+0000000100023610 T _btmtk_free_debug_reg_struct
+00000001000271e4 T _btmtk_free_dev_memory
+0000000100023708 T _btmtk_free_fabic_struct
+00000001000232d0 T _btmtk_free_fw_cfg_struct
+0000000100029000 T _btmtk_free_hci_device
+000000010002336c T _btmtk_free_setting_file
+000000010002343c T _btmtk_get_chip_state
+000000010000a5cc T _btmtk_get_cmd_or_event
+0000000100028858 T _btmtk_get_core_dump_bufSize
+00000001000287e8 T _btmtk_get_core_dump_buffer
+0000000100022d3c T _btmtk_get_debug_SOP
+0000000100016130 T _btmtk_get_debug_SOP_data
+0000000100027034 T _btmtk_get_dev
+000000010001b220 T _btmtk_get_fabric_details
+0000000100022d28 T _btmtk_get_fabric_info
+00000001000235fc T _btmtk_get_interface_num
+00000001000235f0 T _btmtk_get_main_info
+0000000100023604 T _btmtk_get_pp_bdev
+0000000100023ce8 T _btmtk_get_register_number
+0000000100023004 T _btmtk_hci_ipc_halt_trx
+00000001000288ac T _btmtk_hci_ipc_trigger_core_dump
+00000001000331e8 t _btmtk_hci_ipc_trigger_core_dump.cold.1
+0000000100024b9c T _btmtk_hci_snoop_print
+0000000100024954 T _btmtk_hci_snoop_print_to_log
+0000000100024a54 T _btmtk_hci_snoop_save
+0000000100067e50 b _btmtk_image_buffer_mutex
+0000000100028a7c T _btmtk_initiate_fw_download
+00000001000229d0 T _btmtk_intcmd_set_fw_log
+0000000100022d50 T _btmtk_ipc_irq_timestamp_Dump
+0000000100033198 t _btmtk_ipc_irq_timestamp_Dump.cold.1
+0000000100017d90 T _btmtk_ipc_patch_download
+0000000100014828 T _btmtk_ipc_running_work
+0000000100015ed4 T _btmtk_ipc_set_host_mem_window
+00000001000188fc t _btmtk_ipc_transport_init_flr
+00000001000235e8 T _btmtk_kallsyms_lookup_name
+0000000100023eac T _btmtk_load_all_register
+0000000100027d28 T _btmtk_load_bt_cfg
+000000010000a048 T _btmtk_load_chip_data_item
+0000000100025754 T _btmtk_load_code_from_bin
+00000001000258f4 T _btmtk_load_code_from_bin_check
+0000000100027b94 T _btmtk_load_code_from_setting_files
+00000001000248d8 T _btmtk_load_debug_sop_register
+0000000100025ac4 T _btmtk_load_fw_by_bin_info
+0000000100027530 T _btmtk_load_fw_cfg_setting
+0000000100026024 t _btmtk_load_fw_patch_using_wmt_cmd
+000000010000a4d4 T _btmtk_load_raw_data
+00000001000237dc T _btmtk_load_register
+0000000100026f44 T _btmtk_load_rom_patch
+000000010000ab64 T _btmtk_load_rom_patch_common
+000000010002636c T _btmtk_load_rom_patch_connac3
+00000001000143c8 T _btmtk_log_events
+0000000100067cfc D _btmtk_log_lvl
+0000000100029fd8 T _btmtk_main_cif_disconnect_notify
+0000000100029bf4 T _btmtk_main_cif_initialize
+0000000100029f50 T _btmtk_main_cif_uninitialize
+0000000100029ea4 t _btmtk_main_free_memory
+0000000100022b3c T _btmtk_main_send_cmd
+000000010003316c t _btmtk_main_send_cmd.cold.1
+000000010002a350 t _btmtk_parse_bt_cfg_file
+0000000100026d94 t _btmtk_parsing_fw_rom_patch
+00000001000112e8 T _btmtk_pci_check_active
+0000000100013a90 T _btmtk_pci_check_active_for_core_dump
+0000000100012760 T _btmtk_pci_dirver_apply_tx
+0000000100018a48 T _btmtk_pci_flr_final
+00000001000144e0 T _btmtk_pci_force_conninfra_disable
+0000000100014038 T _btmtk_pci_force_conninfra_enable
+000000010001a1f0 t _btmtk_pci_free_rx_cell_dma_buffer
+000000010001a0c4 t _btmtk_pci_free_tx_cell_dma_buffer
+0000000100018e80 T _btmtk_pci_halt_trx
+000000010001bd64 T _btmtk_pci_ipc_data_length_check
+0000000100015a94 T _btmtk_pci_ipc_free_coredump_dma
+000000010001b6e4 T _btmtk_pci_ipc_free_image_addr_dma
+0000000100011654 T _btmtk_pci_ipc_sleep_state_machine
+000000010001246c T _btmtk_pci_ipc_slp_print_time
+0000000100014824 T _btmtk_pci_ipc_slp_time_cal
+000000010001bf90 t _btmtk_pci_ipc_state_machine
+0000000100011fd0 T _btmtk_pci_prepare_dl_td
+0000000100012b24 T _btmtk_pci_prepare_td_data
+0000000100014548 T _btmtk_pci_ring_db
+0000000100011a50 T _btmtk_pci_send_message_all_rings
+0000000100013cc0 T _btmtk_pci_send_message_snapshot_trap
+0000000100013e50 T _btmtk_pci_send_message_time_sync
+00000001000122e4 T _btmtk_pci_send_message_update
+0000000100011298 T _btmtk_pci_set_d3_state
+0000000100014110 T _btmtk_pci_set_flr
+0000000100018afc t _btmtk_pci_set_ipc_control_state
+000000010001472c t _btmtk_pci_set_sleep_state
+000000010001b8e8 T _btmtk_pci_sys_restart_cb
+000000010001b884 T _btmtk_pci_trigger_L05
+000000010001b92c T _btmtk_pci_trigger_bus_timeout
+00000001000159f0 T _btmtk_pcie_add_coredump_timer
+000000010001bb90 T _btmtk_pcie_add_ipc_status_timer
+0000000100018254 T _btmtk_pcie_add_patch_dl_timer
+0000000100017bc8 T _btmtk_pcie_bgf_to_conn_remap
+0000000100015f44 T _btmtk_pcie_cal_coredump_checksum
+0000000100014b40 T _btmtk_pcie_check_fabric_11_12
+00000001000316c8 t _btmtk_pcie_check_fabric_11_12.cold.1
+0000000100011200 T _btmtk_pcie_check_host_slp_cmd
+0000000100018bf4 T _btmtk_pcie_chip_reset_notify
+000000010001a92c t _btmtk_pcie_cif_mutex_lock
+000000010001a938 t _btmtk_pcie_cif_mutex_unlock
+00000001000178b4 T _btmtk_pcie_conn_to_pcie_remap
+0000000100015cf8 T _btmtk_pcie_coredump_prepare
+000000010001776c T _btmtk_pcie_coredump_timer_cback
+00000001000124f4 T _btmtk_pcie_coredump_trigger
+0000000100015f60 T _btmtk_pcie_del_coredump_timer
+000000010001ba94 T _btmtk_pcie_del_ipc_status_timer
+0000000100018e90 T _btmtk_pcie_del_patch_dl_timer
+0000000100014284 T _btmtk_pcie_doorbell_moderation
+000000010004d750 d _btmtk_pcie_driver
+0000000100015af8 T _btmtk_pcie_driver_recv_coredump
+0000000100015fe8 T _btmtk_pcie_dump_coredump_debug_cr
+0000000100017718 T _btmtk_pcie_dump_debug_sop
+000000010001acd8 t _btmtk_pcie_enter_standby
+000000010001a574 T _btmtk_pcie_event_filter
+0000000100013b64 T _btmtk_pcie_get_mmio_doorbell_addr
+0000000100014904 T _btmtk_pcie_host_coredump_trigger
+0000000100017840 T _btmtk_pcie_init_coredump_timer
+000000010001bb1c T _btmtk_pcie_init_ipc_status_timer
+000000010001b748 T _btmtk_pcie_init_patch_dl_timer
+0000000100019014 t _btmtk_pcie_interrupt
+000000010001b4fc T _btmtk_pcie_ipc_check_dma_hang
+000000010001b9b8 T _btmtk_pcie_ipc_status_timer_cback
+0000000100017c1c T _btmtk_pcie_is_bgf_addr
+0000000100017c90 T _btmtk_pcie_load_code_from_bin
+000000010001a944 t _btmtk_pcie_load_fw_patch_using_dma
+0000000100014a70 T _btmtk_pcie_mmio_coredump
+0000000100018db8 T _btmtk_pcie_mtcmos_hw_mode_sol
+0000000100067e58 b _btmtk_pcie_ops_mutex
+000000010001b678 T _btmtk_pcie_patch_dl_timer_cback
+000000010001b260 T _btmtk_pcie_patch_dl_timer_handler
+000000010001bc34 T _btmtk_pcie_print_bar2
+0000000100014440 T _btmtk_pcie_reg_read_halt
+0000000100013ba8 T _btmtk_pcie_reg_write_halt
+000000010001470c T _btmtk_pcie_ring_to_doorbell_bit
+000000010001a3a8 T _btmtk_pcie_send_and_recv
+0000000100010420 T _btmtk_pcie_send_cmd
+00000001000182fc T _btmtk_pcie_subsys_reset
+000000010003f4c8 s _btmtk_pcie_tabls
+0000000100018c4c T _btmtk_pcie_whole_reset
+0000000100013680 T _btmtk_prepare_rx
+0000000100026b90 t _btmtk_print_bt_patch_info
+000000010001b7bc T _btmtk_process_L0Reset
+0000000100018078 T _btmtk_read_mmio_addr
+000000010001b07c T _btmtk_read_mmio_addr_bypass
+000000010001aed8 T _btmtk_read_mmio_addr_halt
+0000000100024cb4 T _btmtk_recv
+000000010003316c t _btmtk_recv.cold.1
+0000000100025510 T _btmtk_recv_acl
+000000010000a7d8 T _btmtk_recv_error_handler_common
+00000001000255b4 T _btmtk_recv_event
+0000000100025694 T _btmtk_recv_iso
+000000010002546c T _btmtk_recv_sco
+0000000100022994 T _btmtk_reg_hif_chip_hook
+0000000100028eac T _btmtk_reg_hif_hook
+0000000100029a98 T _btmtk_register_hci_device
+00000001000270e0 T _btmtk_release_dev
+0000000100018f18 T _btmtk_reset_done
+000000010001a2f0 T _btmtk_reset_notify
+0000000100027498 T _btmtk_reset_power_on
+0000000100018c6c T _btmtk_reset_prepare
+000000010001eba0 t _btmtk_reset_timer
+000000010001eb30 T _btmtk_reset_timer_add
+000000010001ec44 T _btmtk_reset_timer_del
+000000010001ebfc T _btmtk_reset_timer_update
+000000010001ef74 T _btmtk_reset_trigger
+000000010001ef6c T _btmtk_reset_waker
+000000010001ec9c T _btmtk_reset_waker_main
+00000001000288dc T _btmtk_send_assert_cmd
+000000010000a698 T _btmtk_send_cmd_to_fw
+000000010002871c T _btmtk_send_deinit_cmds
+000000010002684c t _btmtk_send_fw_rom_patch_79xx
+0000000100022e4c T _btmtk_send_host_sleep_cmd
+00000001000259a8 T _btmtk_send_hw_err_to_host
+0000000100028680 T _btmtk_send_init_cmds
+0000000100022fe8 T _btmtk_send_ipc_time_sync_message
+0000000100025e98 t _btmtk_send_wmt_download_cmd
+00000001000273ac T _btmtk_send_wmt_power_off_cmd
+0000000100027258 T _btmtk_send_wmt_power_on_cmd
+000000010000ae2c t _btmtk_set_audio_pin_mux_common
+0000000100025280 T _btmtk_set_audio_setting
+00000001000234a8 T _btmtk_set_chip_state
+00000001000489b8 s _btmtk_set_chip_state.state_msg
+0000000100028b2c T _btmtk_set_country_code_from_wifi
+0000000100013c04 T _btmtk_set_message_para_update
+0000000100026f3c T _btmtk_set_sleep
+0000000100067df8 b _btmtk_sleep_mutex
+000000010001ad44 T _btmtk_write_mmio_addr
+0000000100017580 T _btmtk_write_mmio_addr_halt
+0000000100010418 t _btpcie_close
+00000001000103d4 t _btpcie_open
+                 U _bzero
+000000010001faac T _cancel_work_sync
+000000010004c2c5 D _check_wobx_debug_cmd
+000000010004c2cd D _check_wobx_debug_evt
+                 U _clock_gettime_nsec_np
+000000010004c4e0 D _commands
+000000010000fdd4 T _complete
+000000010000fdd8 T _complete_all
+0000000100013154 T _data_check
+000000010004d790 D _debug_sop_fabric
+000000010002008c T _del_timer_sync
+000000010001fc54 T _destroy_workqueue
+000000010003150c T _dev_alloc_skb
+00000001000220d4 T _disable_irq_nosync
+000000010000fdf8 T _down_interruptible
+00000001000314e0 t _down_interruptible.cold.1
+0000000100021d04 T _driver_log
+00000001000225dc T _driver_log_raw_dump
+0000000100013088 T _dump_buf
+000000010004c0f8 D _efuse_r_cmd
+000000010004c10a D _efuse_r_evt
+000000010002204c T _enable_irq
+0000000100073180 S _err_list
+000000010000fea8 T _eth_type_trans
+0000000100031670 t _eth_type_trans.cold.1
+0000000100067e00 b _event_compare_status
+0000000100022740 T _event_log
+0000000100067e01 b _event_need_compare
+0000000100067e44 b _event_need_compare_len
+000000010004c1a3 D _fd5b_assert_cmd
+0000000100021ea4 T _free_irq
+00000001000228d4 T _fw_img_download
+0000000100022148 T _fw_log
+0000000100074ab8 S _gAppleSunriseBluetoothClientMetaClass
+0000000100049b38 s _gAppleSunriseBluetoothClient_Declaration
+0000000100074a70 S _gAppleSunriseBluetoothIPCClientMetaClass
+0000000100049af0 s _gAppleSunriseBluetoothIPCClient_Declaration
+0000000100074aa0 S _gAppleSunriseBluetoothIPCMetaClass
+0000000100049b20 s _gAppleSunriseBluetoothIPC_Declaration
+0000000100074ab0 S _gAppleSunriseBluetoothMetaClass
+0000000100049b30 s _gAppleSunriseBluetooth_Declaration
+0000000100074aa8 S _gAppleSunriseFirmwareLoaderMetaClass
+0000000100049b28 s _gAppleSunriseFirmwareLoader_Declaration
+0000000100074a88 S _gAppleSunriseHALClientMetaClass
+0000000100049b08 s _gAppleSunriseHALClient_Declaration
+0000000100074a78 S _gAppleSunriseInterruptActionMetaClass
+0000000100049af8 s _gAppleSunriseInterruptAction_Declaration
+0000000100074ac0 S _gAppleSunriseTimerActionMetaClass
+0000000100049b40 s _gAppleSunriseTimerAction_Declaration
+0000000100073058 S _gBootArgHangOnStart
+                 U _gCCDataPipeMetaClass
+                 U _gCCDataStreamMetaClass
+                 U _gCCLogStreamMetaClass
+0000000100073120 S _gClientExtMethodFreeCount
+00000001000730d0 S _gClientExtMethodInitCount
+0000000100073008 S _gCtrlDriver
+0000000100073010 S _gDefaultQueue
+0000000100073048 S _gDriver
+000000010004d748 D _gDriverState
+0000000100073050 S _gFWlogStream
+                 U _gIOPCIDeviceMetaClass
+                 U _gIOUserClientMetaClass
+0000000100072fe8 S _gIPCClient
+0000000100073178 S _gIPCClientFreeCount
+0000000100073170 S _gIPCClientInitCount
+0000000100073088 S _gIPCClientInterface_asyncCompletionCallMissingCount
+0000000100073080 S _gIPCClientInterface_clientNotReadyCount
+0000000100073078 S _gIPCClientInterface_overFlowCount
+0000000100073090 S _gIPCClientInterface_readCompletionCount
+00000001000730b0 S _gIPCClientInterface_readCount
+0000000100073038 S _gIPCSharedRingBufferMap
+0000000100074988 S _gIntAction
+0000000100074990 S _gIntSrc
+000000010004d740 D _gLogLvl
+0000000100072fe0 S _gMemoryTracker
+0000000100073068 S _gNoReadBufferMap
+                 U _gOSActionMetaClass
+0000000100074a90 S _gOSAction_AppleSunriseHALClient_HALEventHandlerMetaClass
+0000000100049b10 s _gOSAction_AppleSunriseHALClient_HALEventHandler_Declaration
+0000000100074a98 S _gOSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandlerMetaClass
+0000000100049b18 s _gOSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler_Declaration
+0000000100074a80 S _gOSAction_AppleSunriseInterruptAction_InterruptOccurredMetaClass
+0000000100049b00 s _gOSAction_AppleSunriseInterruptAction_InterruptOccurred_Declaration
+0000000100074ac8 S _gOSAction_AppleSunriseTimerAction_TimeOutOccurredMetaClass
+0000000100049b48 s _gOSAction_AppleSunriseTimerAction_TimeOutOccurred_Declaration
+                 U _gOSDataMetaClass
+000000010004d744 D _gOSLogLvl
+                 U _gOSStringMetaClass
+0000000100073040 S _gProvider
+0000000100073070 S _gReadRequestNoQueue
+0000000100073020 S _gSerialQueueACL
+0000000100073018 S _gSerialQueueHCI
+0000000100073030 S _gSerialQueueISO
+0000000100073028 S _gSerialQueueSCO
+0000000100072fd8 b _g_bdev
+000000010003f644 s _g_cif_state
+0000000100067e60 b _g_pcie_dev
+0000000100074998 S _g_sbdev
+00000001000227b8 T _getFaultAction
+000000010002297c T _getLPMSUState
+0000000100022118 T _getLastInterruptInfo
+000000010004c387 D _get_baud_cmd
+000000010004c390 D _get_baud_evt
+00000001000228cc T _get_coredump_buf
+00000001000228d0 T _get_coredump_bufSize
+000000010007305c S _gfw_logging_en
+000000010001f234 T _hci_alloc_dev
+000000010001f240 T _hci_free_dev
+000000010001f38c T _hci_ipc_close
+0000000100031f2c t _hci_ipc_close.cold.1
+000000010001f864 T _hci_ipc_get_debug_SOP
+000000010001f860 T _hci_ipc_get_fabric_info
+000000010001f8a4 T _hci_ipc_halt_transfers
+000000010001f69c T _hci_ipc_handle_power_state
+0000000100032164 t _hci_ipc_handle_power_state.cold.1
+000000010001f868 T _hci_ipc_irq_timestamp_Dump
+000000010001f86c T _hci_ipc_notify_error
+0000000100031ea8 T _hci_ipc_open
+000000010001f3c0 T _hci_ipc_send_frame
+0000000100031f58 t _hci_ipc_send_frame.cold.1
+00000001000320dc t _hci_ipc_send_frame.cold.2
+0000000100032138 t _hci_ipc_send_frame.cold.3
+000000010001f888 T _hci_ipc_set_core_dump_reason
+000000010001f85c T _hci_ipc_trigger_core_dump
+0000000100031ee0 T _hci_ipc_wait_for_coredump
+0000000100031ec4 T _hci_ipc_wait_for_ready
+0000000100067ce0 D _hci_pkt2proto
+000000010001f284 T _hci_recv_frame
+000000010001f24c T _hci_register_dev
+000000010004c117 D _hci_reset_cmd
+000000010004c11b D _hci_reset_evt
+000000010001f25c T _hci_unregister_dev
+0000000100031f00 t _hci_unregister_dev.cold.1
+000000010004c113 D _hwerr_evt
+0000000100022138 T _is_fw_logging_enabled
+000000010001fcb4 T _jiffies_to_msecs
+00000001000221b8 T _jtag_detect_enable
+00000001000059cc T _kalGetMaxDMABits
+000000010002db3c t _kalGetMaxDMABits.cold.1
+0000000100005de4 T _kalIOReMap
+000000010002dc90 t _kalIOReMap.cold.1
+000000010002dcbc t _kalIOReMap.cold.2
+0000000100005e30 T _kalIOUnmap
+0000000100004e90 T _kalMemDeinit
+000000010002d7ec t _kalMemDeinit.cold.1
+000000010002d838 t _kalMemDeinit.cold.2
+000000010002d884 t _kalMemDeinit.cold.3
+000000010002d8d0 t _kalMemDeinit.cold.4
+000000010002d92c t _kalMemDeinit.cold.5
+000000010002d958 t _kalMemDeinit.cold.6
+000000010002d9a4 t _kalMemDeinit.cold.7
+000000010002da00 t _kalMemDeinit.cold.8
+0000000100005c4c T _kalMemFree
+0000000100005c5c T _kalMemFreeHW
+000000010002dbe0 t _kalMemFreeHW.cold.1
+000000010002dc0c t _kalMemFreeHW.cold.2
+000000010002dc38 t _kalMemFreeHW.cold.3
+000000010002dc64 t _kalMemFreeHW.cold.4
+00000001000045d8 T _kalMemInit
+000000010002d45c t _kalMemInit.cold.1
+000000010002d73c t _kalMemInit.cold.10
+000000010002d768 t _kalMemInit.cold.11
+000000010002d794 t _kalMemInit.cold.12
+000000010002d7c0 t _kalMemInit.cold.13
+000000010002d4a8 t _kalMemInit.cold.2
+000000010002d50c t _kalMemInit.cold.3
+000000010002d558 t _kalMemInit.cold.4
+000000010002d5d0 t _kalMemInit.cold.5
+000000010002d62c t _kalMemInit.cold.6
+000000010002d678 t _kalMemInit.cold.7
+000000010002d6d4 t _kalMemInit.cold.8
+000000010002d708 t _kalMemInit.cold.9
+0000000100005e34 T _kalMemTracker
+000000010002dce8 t _kalMemTracker.cold.1
+00000001000062c8 T _kalMemTrackerDump
+000000010002ddbc t _kalMemTrackerDump.cold.1
+000000010002de08 t _kalMemTrackerDump.cold.2
+0000000100005c40 T _kalMemZAlloc
+00000001000203c8 T _kalMsleep
+000000010000567c T _kalSetMaxDMABits
+000000010002da2c t _kalSetMaxDMABits.cold.1
+000000010002da88 t _kalSetMaxDMABits.cold.2
+000000010002dad4 t _kalSetMaxDMABits.cold.3
+000000010002db00 t _kalSetMaxDMABits.cold.4
+00000001000203e8 T _kalUsleep_range
+                 U _kdebug_is_enabled
+                 U _kdebug_trace
+000000010000fe5c T _kfree_skb
+000000010002014c T _kthread_create
+0000000100020348 T _kthread_run
+0000000100020440 T _kthread_should_stop
+000000010002037c T _kthread_stop
+000000010001fe00 T _ktime_get_boottime_ts64
+000000010001fec4 T _ktime_get_real_ts64
+000000010004c2d6 D _ld_patch_cmd
+000000010004c2e8 D _ld_patch_cmd_usb
+000000010004c2e0 D _ld_patch_evt
+000000010000fe54 T _lockdep_set_class
+000000010000fe58 T _lockdep_set_subclass
+                 U _mach_absolute_time
+                 U _mach_continuous_time
+000000010002a2f0 T _main_driver_exit
+000000010002a038 T _main_driver_init
+000000010002a200 t _main_exit
+0000000100067e80 b _main_info
+                 U _memcmp
+                 U _memcpy
+000000010004c0a0 d _memory_regions_patch_all
+0000000100067d00 b _memory_regions_patch_bgf
+000000010004c000 d _memory_regions_patch_boot_rom
+000000010004c050 d _memory_regions_patch_both_rom
+0000000100020034 T _mod_timer
+000000010001fcfc T _msecs_to_jiffies
+0000000100048aa0 s _mtk_recv_pkts
+000000010000f938 T _mutex_init
+000000010000f93c T _mutex_lock
+000000010000f940 T _mutex_unlock
+000000010004c2cf D _notify_alt_evt
+                 U _os_log_type_enabled
+                 U _panic
+000000010000f764 T _pci_alloc_consistent
+000000010000f5f8 T _pci_choose_state
+000000010000f138 T _pci_clear_master
+000000010000f52c T _pci_core_reset_function_global
+000000010000f0c4 T _pci_disable_device
+000000010000f868 T _pci_dma_mapping_error
+00000001000314b4 t _pci_dma_mapping_error.cold.1
+000000010000f068 T _pci_enable_device
+000000010000f7fc T _pci_free_consistent
+000000010000efb0 T _pci_get_drvdata
+000000010000f858 T _pci_map_single
+000000010000efa8 T _pci_name
+000000010003109c T _pci_notify_attach
+000000010000efec T _pci_notify_detach
+000000010000f5cc T _pci_notify_soc_reset_event
+000000010000f884 T _pci_read_config_byte
+000000010000f8a8 T _pci_read_config_dword
+000000010000f3f0 T _pci_read_config_word
+0000000100030f4c T _pci_register_driver
+000000010000f1a4 T _pci_release_regions
+000000010000f19c T _pci_request_regions
+000000010000f2b4 T _pci_reset_function
+000000010000f2a8 T _pci_reset_function_global
+0000000100031238 T _pci_resource_alloc
+000000010000f674 T _pci_resource_free
+000000010000f6fc T _pci_resource_len
+000000010000f1f0 T _pci_restore_state
+000000010000f1a8 T _pci_save_state
+000000010000f620 T _pci_set_dma_mask
+000000010000efb8 T _pci_set_drvdata
+000000010000f0d4 T _pci_set_master
+000000010000f24c T _pci_set_power_state
+000000010000f860 T _pci_unmap_single
+000000010000efc0 T _pci_unregister_driver
+000000010000f8cc T _pci_write_config_byte
+000000010000f8f0 T _pci_write_config_dword
+000000010000f508 T _pci_write_config_word
+000000010004c17d D _phase1_wmt_evt
+000000010004c192 D _picus_disable_cmd
+000000010004c19a D _picus_disable_evt
+000000010004c181 D _picus_enable_cmd
+000000010004c189 D _picus_enable_event
+000000010004c24b D _radio_off_cmd
+000000010004c254 D _radio_off_evt
+000000010004c259 D _radio_on_cmd
+000000010004c262 D _radio_on_evt
+000000010004c1f7 D _read_address_cmd
+000000010004c1fb D _read_address_evt
+000000010004c1d6 D _read_pinmux_cmd
+000000010004c1de D _read_pinmux_evt
+000000010004c2f2 D _read_register_cmd
+000000010004c302 D _read_register_evt
+00000001000313b4 T _readl
+0000000100021c14 T _release_firmware
+00000001000227dc T _report_fault
+0000000100033140 t _report_fault.cold.1
+0000000100021b60 T _request_firmware
+0000000100032e1c t _request_firmware.cold.1
+0000000100032e54 t _request_firmware.cold.2
+0000000100021c1c T _request_irq
+0000000100032e80 t _request_irq.cold.1
+0000000100032eac t _request_irq.cold.2
+0000000100032ed8 t _request_irq.cold.3
+0000000100032f04 t _request_irq.cold.4
+0000000100032f30 t _request_irq.cold.5
+0000000100032f5c t _request_irq.cold.6
+000000010004c202 D _res_apcf_cmd
+000000010004c20b D _res_apcf_evt
+0000000100008438 T _rx_free_node
+0000000100008330 T _rx_list_append
+0000000100008480 T _rx_list_destory
+0000000100008270 T _rx_list_initialize
+00000001000082e0 T _rx_list_isempty
+00000001000083ac T _rx_list_remove
+000000010001ff74 T _sched_clock
+00000001000228dc T _send_time_sync_info
+00000001000228d8 T _send_time_sync_message
+000000010004c3c3 D _set_address_cmd
+000000010004c3cd D _set_address_evt
+000000010004c330 D _set_baud_cmd_115200
+000000010004c33d D _set_baud_cmd_230400
+000000010004c357 D _set_baud_cmd_2M
+000000010004c364 D _set_baud_cmd_3M
+000000010004c371 D _set_baud_cmd_4M
+000000010004c34a D _set_baud_cmd_921600
+000000010004c37e D _set_baud_evt
+000000010004c474 D _set_bt_loss_cmd
+000000010004c47c D _set_bt_loss_evt
+000000010004c483 D _set_compensation_cmd
+000000010004c49e D _set_compensation_cmd_6639
+000000010004c497 D _set_compensation_evt
+000000010004c4d3 D _set_compensation_evt_6639
+000000010004c418 D _set_efem1_cmd
+000000010004c427 D _set_efem1_evt
+000000010004c3e7 D _set_grp_cmd
+000000010004c3f4 D _set_grp_evt
+000000010004c3fb D _set_pwr_offset_cmd
+000000010004c409 D _set_pwr_offset_evt
+000000010004c3d4 D _set_radio_cmd
+000000010004c451 D _set_radio_cmd_6639
+000000010004c3e0 D _set_radio_evt
+000000010004c46c D _set_radio_evt_6639
+000000010003159c T _skb_copy
+0000000100012724 t _skb_pull_inline
+0000000100031670 t _skb_pull_inline.cold.1
+00000001000100c8 T _skb_pull_rcsum
+0000000100031670 t _skb_pull_rcsum.cold.1
+000000010003169c t _skb_pull_rcsum.cold.2
+000000010002a538 t _skb_push
+0000000100033214 t _skb_push.cold.1
+                 U _snprintf
+000000010000f930 T _spin_lock_bh
+000000010000f92c T _spin_lock_init
+000000010000f934 T _spin_unlock
+000000010004c122 D _stp0_cmd
+000000010004c12f D _stp0_evt
+000000010004c138 D _stp1_cmd
+000000010004c148 D _stp1_evt
+                 U _strchr
+                 U _strlen
+                 U _strncmp
+                 U _strncpy
+                 U _strstr
+                 U _strtoul
+0000000100021e94 T _synchronize_irq
+000000010001f8b0 T _tasklet_init
+00000001000321b0 t _tasklet_init.cold.1
+000000010001f98c T _tasklet_kill
+000000010001f8d8 T _tasklet_schedule
+0000000100074980 S _test
+00000001000200fc T _timer_pending
+000000010001ffb4 T _timer_setup
+000000010001dc8c T _tlsf_add_pool
+00000001000319e0 t _tlsf_add_pool.cold.1
+0000000100031a34 t _tlsf_add_pool.cold.2
+000000010001dc64 T _tlsf_align_size
+000000010001dc84 T _tlsf_alloc_overhead
+000000010001dbc8 T _tlsf_block_size
+000000010001dc74 T _tlsf_block_size_max
+000000010001dc6c T _tlsf_block_size_min
+000000010001d80c T _tlsf_check
+0000000100031718 t _tlsf_check.cold.1
+00000001000318a4 t _tlsf_check.cold.10
+00000001000318d0 t _tlsf_check.cold.11
+0000000100031744 t _tlsf_check.cold.2
+0000000100031770 t _tlsf_check.cold.3
+000000010003179c t _tlsf_check.cold.4
+00000001000317c8 t _tlsf_check.cold.5
+00000001000317f4 t _tlsf_check.cold.6
+0000000100031820 t _tlsf_check.cold.7
+000000010003184c t _tlsf_check.cold.8
+0000000100031878 t _tlsf_check.cold.9
+000000010001dbd8 T _tlsf_check_pool
+000000010001e150 T _tlsf_create
+0000000100031bc0 t _tlsf_create.cold.1
+000000010001e2e8 T _tlsf_create_with_pool
+000000010001e334 T _tlsf_destroy
+000000010001e728 T _tlsf_free
+0000000100031d48 t _tlsf_free.cold.1
+0000000100031d74 t _tlsf_free.cold.2
+0000000100031da0 t _tlsf_free.cold.3
+000000010001e338 T _tlsf_get_pool
+000000010001e344 T _tlsf_malloc
+000000010001e5e8 T _tlsf_memalign
+0000000100031cf0 t _tlsf_memalign.cold.1
+0000000100031d1c t _tlsf_memalign.cold.2
+000000010001dc7c T _tlsf_pool_overhead
+000000010001e85c T _tlsf_realloc
+0000000100031744 t _tlsf_realloc.cold.1
+0000000100031df8 t _tlsf_realloc.cold.2
+0000000100031744 t _tlsf_realloc.cold.3
+000000010001e034 T _tlsf_remove_pool
+0000000100031744 t _tlsf_remove_pool.cold.1
+0000000100031ae4 t _tlsf_remove_pool.cold.2
+0000000100031b10 t _tlsf_remove_pool.cold.3
+0000000100031b3c t _tlsf_remove_pool.cold.4
+000000010001dc5c T _tlsf_size
+000000010001d950 T _tlsf_walk_pool
+0000000100031744 t _tlsf_walk_pool.cold.1
+000000010004c1b0 D _txpower_cmd
+000000010004c1c0 D _txpower_evt
+000000010004c3b9 D _uart_driver_own_cmd
+000000010004c3ba D _uart_driver_own_evt
+000000010004c3a7 D _uart_fw_own_cmd
+000000010004c3b0 D _uart_fw_own_evt
+000000010004c399 D _uart_wakeup_cmd
+000000010004c39e D _uart_wakeup_evt
+000000010000fde8 T _up
+000000010004c17f D _vendor_evt
+                 U _vsnprintf
+000000010000fd7c T _wait_for_completion_interruptible
+000000010000fd80 T _wait_for_completion_timeout
+00000001000201ec T _wake_up_process
+000000010000f53c T _whole_chip_reset
+000000010000f538 T _whole_chip_reset_global
+000000010004c440 D _wifi_patch_enable_cmd
+000000010004c449 D _wifi_patch_enable_evt
+000000010004c430 D _wifi_patch_query_cmd
+000000010004c439 D _wifi_patch_query_evt
+000000010004c1a7 D _wmt_assert_cmd
+000000010004c16c D _wmt_power_off_cmd
+000000010004c176 D _wmt_power_off_evt
+000000010004c15b D _wmt_power_on_cmd
+000000010004c165 D _wmt_power_on_evt
+000000010004c23d D _woble_disable_default_cmd
+000000010004c246 D _woble_disable_default_evt
+000000010004c210 D _woble_enable_default_cmd
+000000010004c238 D _woble_enable_default_evt
+000000010004c1e4 D _write_pinmux_cmd
+000000010004c1f0 D _write_pinmux_evt
+000000010004c414 D _write_pinmux_pin_md
+000000010004c410 D _write_pinmux_pin_num
+000000010004c30d D _write_register_cmd
+000000010004c325 D _write_register_evt
+0000000100031340 T _writel

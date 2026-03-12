@@ -2,6 +2,39 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.1: MediaTek MT7932 WiFi/BT DEXT Deep Dive
+- Reversed both DriverKit DEXT binaries (WiFi 11.2MB, BT 1.16MB) using nm, otool, strings
+- **WiFi DEXT (AppleSunriseWLAN):**
+  - 22 DriverKit classes, 10,314 symbols (8,031 text)
+  - **486 Apple80211 IOCTL handlers**: 210 InfraInterface + 112 NAN + 72 AWDL + 46 SoftAP + 46 Controller
+  - Debug command subsystem (`apple80211 -dbg=`) with monitor mode, GPIO control, TX power, coex settings
+  - Monitor mode support (`monitorModeSetEnabled`) — unusual for consumer WiFi
+  - Action frame TX control (`setTX_ACTION_FRAME`) — raw frame injection
+  - NAN vendor-specific attributes (`setNAN_VENDOR_SPECIFIC_ATTR`) — arbitrary data injection
+  - Manufacturing ATE test function (`MT_ATEStart`) present
+  - Custom MD5/SHA1 implementations (not using system crypto)
+  - `CUSTOM_IOCTL` and `NanVendorIoctl` passthrough paths
+- **BT DEXT (AppleSunriseBluetooth):**
+  - 8 DriverKit classes, 1,357 symbols (931 text)
+  - **9 ExternalMethod selectors** on main UserClient: powerModule, open, close, powerCycle, **coredumpModule**, **functionReset (PCIe FLR)**, (empty), **SendImage (arbitrary data, 0xFFFFFFFF struct size)**, TimeSync
+  - **2 ExternalMethod selectors** on IPC UserClient: **read** and **write** to HCI/ACL/SCO/ISO channels
+  - `JTAGDetectEnable` exported symbol — JTAG detection in production binary
+  - `PE_i_can_has_debugger` imported — debug hardware check affects code paths
+  - Custom TLSF memory allocator — complex C manual memory management, potential for memory corruption
+  - 20+ firmware loading functions via connac3 protocol (DMA + WMT command paths)
+  - Full firmware coredump infrastructure (11+ functions, MCU dump, HCI snoop, debug registers)
+  - Debug SOP system with register dump capabilities
+  - `btmtk_hci_snoop_save` — HCI traffic capture in driver
+- **Key security findings:**
+  - Any process can trigger BT firmware coredump (selector 4) → info disclosure via `/cores/`
+  - Any process can send firmware images to BT controller (selector 7) → potential firmware replacement
+  - Any process can read/write raw HCI/ACL/SCO/ISO protocol channels → traffic interception/injection
+  - Any process can trigger PCIe FLR (selector 5) → DoS + firmware reload race
+  - 486 WiFi IOCTLs accessible without entitlements → massive fuzzing surface
+  - NAN (112 handlers) is P1 target — complex new protocol, vendor-specific attribute injection
+  - TLSF allocator in BT DEXT is potential memory corruption target
+- Artifacts saved: full symbol listings and strings for both DEXTs
+
 ### 2026-03-12 — Project Setup
 - Created research repository and directory structure
 - Established research methodology: restart-with-state loop
