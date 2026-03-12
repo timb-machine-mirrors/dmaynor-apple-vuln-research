@@ -13,11 +13,11 @@
 - [x] Compare chip-id against known A18 Pro variants (iPhone 16 Pro) — same t8140, different board (J700AP vs D94AP)
 - [x] Identify any Mac-specific silicon features or fuses — SME/SME2 enabled, FPAC enabled, no MTE, no SSBS
 
-### 1.2 Device Tree
-- [~] Dump IODeviceTree plane
-- [~] Extract and analyze device tree properties
-- [~] Identify nodes unique to A18 (not present on M-series)
-- [~] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP)
+### 1.2 Device Tree ✅
+- [x] Dump IODeviceTree plane — 7275 lines, ~130 arm-io nodes, 27 top-level nodes
+- [x] Extract and analyze device tree properties — full chosen node, compatible strings, DART inventory
+- [x] Identify nodes unique to A18 (not present on M-series) — dual AOP, exclaves-test, t8140-specific GPU/USB, Exclave-native ANE
+- [x] Document coprocessor nodes (SEP, ANE, ISP, AOP, DCP) — all 9 major coprocessors documented with MMIO, DART, interrupt details
 
 ### 1.3 Firmware Inventory
 - [ ] iBoot version and stage identification
@@ -108,5 +108,16 @@
 - [ ] Identify unique A18 attack surface
 - [ ] Prioritize targets for deep dive
 
+### 3.4 Apple Neural Engine (ANE) Deep Dive
+- [ ] Enumerate ANE device nodes and MMIO regions from IORegistry
+- [ ] Identify ANE-related private frameworks (ANECompiler, Espresso, AppleNeuralEngine)
+- [ ] Map ANE entitlement requirements — what can access it without platform entitlements?
+- [ ] Investigate _ANEClient / _ANECompiler private API surface (ref: github.com/maderix/ANE)
+- [ ] Compare A18 Pro ANE configuration against M-series ANE (ref: github.com/eiln/ane)
+- [ ] Check if maderix/ANE training code works on A18 Pro — same MIL format?
+- [ ] Enumerate ANE DART/IOMMU configuration — shared memory trust boundaries
+- [ ] Investigate ANE sandbox profile and IPC surface
+- [ ] Document ANE kernel driver (AppleH13CamIn/ANE kexts) attack surface
+
 ## Phase 5: Deep Dives
-(Populated after Phase 4 analysis)
+(Populated after Phase 4 analysis — plus ANE findings from 3.4)
