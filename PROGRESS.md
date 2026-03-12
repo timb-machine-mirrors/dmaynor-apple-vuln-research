@@ -556,6 +556,19 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Findings: `findings/os/network-stack-entry-points.md`
 - Artifacts: `artifacts/network-stack/network-inventory.json`
 
+### 2026-03-12 — Phase 3.4: ANE Deep Dive (First 3 Subtasks)
+- **IORegistry enumeration:** 6 ANE device nodes found — primary `ane@F0000000` (AppleARMIODevice, `ane,t8132exclave`), `H11ANE` (H11ANEIn driver), `dart-ane@F1800000` (DART ID 20), `ANEDriverRoot` (H1xANELoadBalancer), `AppleT8140ANEHAL`, `ANEClientHints`
+- **Hardware specs:** 16 ANE cores, h17 architecture, version 224.17, 48MB total MMIO (32MB main + 16MB firmware/SRAM), firmware pre-loaded in trusted boot chain
+- **DART config:** `dart,t8110` type, 16 SID slots, 9 mapper nubs (1 primary + 7 exclave isolation domains + 1 MPM), **DART bypass on SIDs 10 and 13** (DMA without IOMMU), DAPF address protection filter present
+- **Exclave architecture:** ANE firmware runs in hardware-isolated Exclave domain, kernel driver acts as proxy (IOExclaveProxy), separate exclave register region at 0x000441C00000 (544KB), 7 exclave-specific isolation SIDs
+- **Framework inventory:** 2 public (CoreML, MLCompute) + 12+ private frameworks, 2 daemons (aned as root, aneuserd as _neuralengine), 2 XPC services (ANECompilerService, ANEStorageMaintainer)
+- **Key software findings:** 93 ANE layer compile functions in MLCompute, "Zin" Mach-O compute program format in ANEServices, MilAneflow bridges MIL→ANE, ParavirtualizedANE enables VM access, **Espresso.framework absent** (historically the inference engine)
+- **P0 FINDING — ANE access is WIDE OPEN:** `H11ANEInDirectPathClient` and `H1xANELoadBalancerDirectPathClient` are accessible to ANY sandboxed app — no entitlement, no TCC, no user consent. Granted unconditionally by `ane-client` function in appsandbox-common.sb. This is a direct kernel UserClient bypassing aned daemon.
+- **Access tiers:** Direct IOKit path (any app → DirectPathClient → kernel), indirect path (any app → aned Mach service → kernel), private path (entitlement-gated, camera daemons only)
+- **No TCC for ANE:** Usage is invisible to users — no Privacy & Security toggle, no consent prompt
+- **Attack surface priority:** P0: H11ANEInDirectPathClient (direct kernel, any app), P1: aned Mach service (root daemon, XPC parsing), P1: aneuserd (_neuralengine user), P2: ANE Exclave boundary, P2: ANECompilerService model parsing
+- Findings: `findings/hw/ane-neural-engine.md`, `findings/os/ane-entitlement-map.md`, `findings/os/ane-frameworks-inventory.md`
+
 ## Decisions Log
 | Date | Decision | Reasoning |
 |------|----------|-----------|
