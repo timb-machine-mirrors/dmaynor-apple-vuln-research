@@ -85,7 +85,7 @@
 - [x] USB-C controller and capabilities — 2 USB-C ports (no Thunderbolt!), AppleT8140USBXHCI (Synopsys DWC3), single DART ID 7, SN201202x PD controllers on SPMI, UARP PD daemon in training-wheels sandbox
 - [x] WiFi chipset and driver analysis — MediaTek MT7932 "Sunrise/IZUBA", first MTK in Mac, DriverKit userspace driver, allow-any-userclient-access=true (CRITICAL), DEV+MFG firmware shipped, WiFi 6E, NAN/WiFi Aware interfaces
 - [x] Bluetooth stack analysis (MTK_7932) — PCIe-attached (first Mac!), test-driver entitlement in prod DEXT (CRITICAL), allow-any-userclient-access=true, 6+ UserClients, shared DART with WiFi, BT 5.2+ with ISO/LE Audio
-- [ ] NFC/UWB presence check
+- [~] NFC/UWB presence check
 - [ ] Sensor inventory (accelerometer, gyro, ambient light, etc.)
 
 ### 3.2 Internal Boundaries
