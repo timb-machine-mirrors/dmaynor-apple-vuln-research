@@ -2,6 +2,21 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 5.2: Prompt Injection Vector Analysis (CRITICAL FINDINGS)
+- **10 injection vectors identified, 3 rated CRITICAL:**
+  1. **Screen content injection** — `intelligencecontextd` has `screencapturekit.noprompt` for silent screen capture; on-screen text enters LLM context, any displayed content is an injection surface
+  2. **Email/message injection** — email content enters LLM during summarization; LLM can then execute `send_message`, `ForwardMessageIntent`, `SearchMailIntent` (auto-execute at risk 2)
+  3. **Tool execution without confirmation** — 930 registered tools: 540 auto-execute (risk 2), 305 reduced confirmation (risk 1), 85 require confirmation (risk 0)
+- **Safety model is NOT anti-injection:** CN_Guardrail is China-specific regulatory compliance only
+- **Response validation effectively disabled:** `responseValidationRules: <false/>` in production plist
+- **NLG denylist contains only 20 entries** — all for functionality bugs, NOT safety
+- **No input sanitization or injection detection found** in the pipeline
+- **Safety-disabling preferences:** `disableToolBoxAllowList`, `shouldDisableSearchPlusActConfirmation`, `inputValidation` toggleable
+- **Most dangerous attack chain:** Crafted email → summarization reads injection → SearchMailIntent auto-executes → ForwardMessageIntent exfiltrates sensitive emails
+- **Clipboard injection:** `Pasteboard.background-access` allows reading clipboard without foreground — injected text enters context
+- **Biome data injection:** 37 Biome streams read by intelligenceflowd; app-writable Biome data enters LLM context
+- Finding: `findings/os/apple-intelligence-prompt-injection-vectors.md`
+
 ### 2026-03-12 — Phase 5.2: Apple Intelligence Data Flow Tracing
 - **Complete 7-stage pipeline mapped:** User → Siri.app → assistantd → intelligenceflowd → intelligencecontextd → modelmanagerd → HostInferenceProviderService.appex
 - **4 trust boundary crossings** identified, all via Mach IPC (XPC), no encryption between stages
