@@ -185,9 +185,26 @@ The Neo with 8GB RAM would hit memory pressure ~3x faster, making this chain sig
 4. **No jetsam defense** — kernel-side wired memory is invisible to jetsam accounting
 5. **HW encoder DoS** affects all video-dependent apps system-wide
 
+## Verification Run — Combined Harness (Phase 17.3 completion)
+
+`tools/custom/air-m5-fuzzing/combined_exhaustion.c` — unified 4-vector harness with configurable parameters.
+
+### Run Results (2026-03-13, sequential mode, --skip-aes)
+
+| Intensity | NECP Objects | IOSurface Virtual | AVE2 Conns | Real Memory | Duration | Stable |
+|-----------|-------------|-------------------|-----------|-------------|----------|--------|
+| Moderate | 10,000 | 0.4 GB | 50 | ~0 MB | 0.1s | YES |
+| Heavy | 200,000 | 15.6 GB | 988 (limit) | 203 MB | 2.1s | YES |
+| Extreme | 1,000,000 | 15.6 GB | 988 (limit) | **1,752 MB** | 25.4s | YES |
+
+**AVE2 hard limit confirmed: 988 connections** (kIOReturnNoResources at 988).
+
+**AES fork-hang NOT reproduced in combined harness** — timing-sensitive concurrency bug requires exact conditions of dedicated PoC. The shared Mach port race depends on kernel scheduling that changes under memory pressure.
+
 ## Files
 
-- Tool: `tools/custom/air-m5-resource-exhaustion/combined_exhaustion.c`
+- Tool: `tools/custom/air-m5-resource-exhaustion/combined_exhaustion.c` (loop version)
+- Tool: `tools/custom/air-m5-fuzzing/combined_exhaustion.c` (Phase 17.3 harness)
 - Tool: `tools/custom/air-m5-resource-exhaustion/panic_sysctl_test.c`
 - Tool: `tools/custom/air-m5-resource-exhaustion/responsiveness_test.c`
 - Artifacts: `artifacts/air-m5/resource-exhaustion/`

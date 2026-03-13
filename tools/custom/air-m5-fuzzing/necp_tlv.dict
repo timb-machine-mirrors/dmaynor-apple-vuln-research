@@ -1,0 +1,126 @@
+# necp_tlv.dict — NECP TLV fuzzing dictionary
+# Tokens for coverage-guided fuzzing of XNU NECP client action TLV parser
+# Generated from XNU bsd/net/necp.h definitions
+
+# === NECP Client Parameter TLV Types ===
+# Type byte is first byte of each TLV
+tlv_application="\x01"
+tlv_pid="\x02"
+tlv_real_application="\x03"
+tlv_domain="\x04"
+tlv_account="\x05"
+tlv_traffic_class="\x06"
+tlv_ip_protocol="\x07"
+tlv_local_addr="\x08"
+tlv_remote_addr="\x09"
+tlv_flags="\x0a"
+tlv_require_agent_type="\x0b"
+tlv_prefer_agent_type="\x0c"
+tlv_avoid_agent="\x0d"
+tlv_require_agent="\x0e"
+tlv_bound_interface="\x0f"
+tlv_trigger="\x10"
+tlv_trigger_agent="\x11"
+tlv_flow_ip_proto="\x12"
+tlv_flow_local_addr="\x13"
+tlv_flow_remote_addr="\x14"
+tlv_flow_local_port="\x15"
+tlv_flow_remote_port="\x16"
+tlv_flow_flags="\x17"
+tlv_parent_id="\x18"
+tlv_local_endpoint="\x19"
+tlv_remote_endpoint="\x1a"
+tlv_browse_descriptor="\x1b"
+tlv_resolver_tag="\x1c"
+tlv_group_descriptor="\x1d"
+tlv_attributed_bundle_id="\x1e"
+
+# Extended type range (higher values found in newer XNU)
+tlv_ext_20="\x20"
+tlv_ext_30="\x30"
+tlv_ext_40="\x40"
+tlv_ext_50="\x50"
+tlv_ext_80="\x80"
+tlv_ext_ff="\xff"
+
+# === NECP Client Action Codes ===
+action_add="\x01"
+action_remove="\x02"
+action_copy_params="\x03"
+action_copy_result="\x04"
+action_copy_list="\x05"
+action_agent="\x06"
+action_copy_agent="\x07"
+action_set_disposition="\x08"
+action_copy_interface="\x09"
+action_sign="\x0a"
+action_copy_route_stats="\x0b"
+
+# === Common TLV Length Encodings (little-endian) ===
+len_0="\x00\x00"
+len_1="\x01\x00"
+len_2="\x02\x00"
+len_4="\x04\x00"
+len_8="\x08\x00"
+len_16="\x10\x00"
+len_32="\x20\x00"
+len_64="\x40\x00"
+len_128="\x80\x00"
+len_256="\x00\x01"
+len_512="\x00\x02"
+len_1024="\x00\x04"
+len_max16="\xff\xff"
+
+# === Complete TLV Structures (type + length + value) ===
+# Minimal valid TLVs that pass initial parsing
+tlv_app_4="\x01\x04\x00\x00\x00\x00"
+tlv_pid_4="\x02\x04\x00\x00\x00\x00"
+tlv_domain_8="\x04\x08\x00test.com"
+tlv_proto_tcp="\x07\x01\x00\x06"
+tlv_proto_udp="\x07\x01\x00\x11"
+tlv_flags_4="\x0a\x04\x00\x00\x00\x00\x01"
+
+# === IPv4 Address Structures ===
+# sockaddr_in: family(2) + port(2) + addr(4) + zero(8) = 16 bytes
+sockaddr_in_loopback="\x10\x02\x00\x00\x7f\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00"
+sockaddr_in_any="\x10\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+sockaddr_in_bcast="\x10\x02\xff\xff\xff\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00"
+
+# === IPv6 Address Structures ===
+# sockaddr_in6: len(1) + family(1) + port(2) + flow(4) + addr(16) + scope(4) = 28 bytes
+sockaddr_in6_loopback="\x1c\x1e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00"
+
+# === Address family bytes ===
+af_inet="\x02"
+af_inet6="\x1e"
+af_unix="\x01"
+af_link="\x12"
+
+# === IP Protocol Numbers ===
+ip_tcp="\x06"
+ip_udp="\x11"
+ip_icmp="\x01"
+ip_sctp="\x84"
+
+# === Boundary and Edge Values ===
+zero_1="\x00"
+zero_4="\x00\x00\x00\x00"
+zero_16="\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+max_u8="\xff"
+max_u16="\xff\xff"
+max_u32="\xff\xff\xff\xff"
+one_u32="\x01\x00\x00\x00"
+neg_one="\xff\xff\xff\xff"
+
+# === Nested TLV Sequences ===
+# Two back-to-back TLVs (tests chained parsing)
+double_tlv="\x01\x04\x00\xaa\xbb\xcc\xdd\x02\x04\x00\x11\x22\x33\x44"
+# TLV with zero length (edge case)
+zero_len_tlv="\x01\x00\x00"
+# TLV with length exceeding remaining data (truncation test)
+overlong_tlv="\x01\xff\x00"
+
+# === NECP Agent Types ===
+agent_type_pathcontroller="\x70\x61\x74\x68"
+agent_type_multipath="\x6d\x70\x74\x63"
+agent_type_resolver="\x72\x65\x73\x6c"
