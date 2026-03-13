@@ -292,11 +292,11 @@
 ## Phase 9: Exploitation Primitive Analysis & Chain Development
 
 ### 9.1 AMFI flushAllValidations Race Condition Analysis
-- [~] Analyze what flushAllValidations (sel 4) actually clears — code signing caches, validation state, trust cache lookups
-- [ ] Determine race window — how long between flush and re-validation of a running binary
-- [ ] Test if flush affects already-loaded code or only new executions
-- [ ] Check if flush + rapid exec of modified binary can bypass code signing
-- [ ] Document findings — findings/os/amfi-flush-race-analysis.md
+- [x] Analyze what flushAllValidations (sel 4) actually clears — calls cs_blob_reset_cache() which atomically increments cs_blob_generation_count by 2. Single atomic op, no vnode iteration.
+- [x] Determine race window — TOCTOU infeasible: 5 defense layers (SSV, TXM GL0 hardware validation, permanent blob invalidation on write, page-level hashing, CS_KILL)
+- [x] Test if flush affects already-loaded code or only new executions — already-mapped pages unaffected, only forces re-check on next exec()
+- [x] Check if flush + rapid exec can bypass code signing — NO: SSV seals system binaries, csvnode_invalidate_flags is one-way gate, TXM validates independently
+- [x] Document findings — findings/os/amfi-flush-race-analysis.md. VERDICT: low-severity DoS only, archived as theoretical chain primitive
 
 ### 9.2 Voucher Trap Exploitation Primitives
 - [ ] Analyze voucher recipe key handling in XNU source — which keys create kernel objects, which are no-ops
