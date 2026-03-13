@@ -259,3 +259,32 @@
 - [x] Analyze NECP policy enforcement — 589 policies, which are bypassable? — 621 socket policies (updated), APPLY blocked (EPERM), but ADD/LIST/COPY/REMOVE fully open. IP leak (192.168.0.1), PID impersonation, domain/account string echo, unlimited resource creation
 - [x] Test vsock interface (VM escape vector on other platforms) — socket(AF_VSOCK) returns ENOTSUP (not a VM guest), pcbcount=0, 512KB buffers configured, present in kernel but bare-metal inaccessible
 - [x] Document findings — findings/os/skywalk-syscall-probing.md, artifacts/skywalk-probe/
+
+## Phase 8: Deep Exploitation & Static Analysis
+
+### 8.1 NECP Unprivileged Exploitation Deep Dive
+- [~] Build NECP resource exhaustion PoC — measure max kernel memory consumption rate, test OOM behavior
+- [ ] Exploit NECP info leak — extract full local network topology (all interfaces, IPs, policy IDs)
+- [ ] Test PID impersonation impact — can forged PID affect NECP policy matching/routing decisions?
+- [ ] Probe NECP action 18 (mystery handler) — fuzz inputs to determine functionality
+- [ ] Document findings
+
+### 8.2 Mach Trap & MIG Deep Probe
+- [ ] Build mach_msg2_trap probe — test new IPC fast path from unprivileged process
+- [ ] Probe __crossarch_trap — undocumented trap, determine purpose and reachability
+- [ ] Enumerate accessible MIG routines — test 339 routines across 26 subsystems for unprivileged access
+- [ ] Identify new macOS 26 MIG routines (3 identified) and test their validation
+- [ ] Document findings
+
+### 8.3 BT DEXT Static Reverse Engineering (Ghidra)
+- [ ] Analyze SendImage crash path — trace assertion failure at SendImage+1064, identify root cause
+- [ ] Analyze HCI IPC NULL deref — trace OSData::getLength() at hci_ipc_send_frame+76, find missing validation
+- [ ] Map all ExternalMethod dispatch handlers — full selector→function map for 9+2 selectors
+- [ ] Identify firmware upload validation (or lack thereof) — what checks exist on SendImage data?
+- [ ] Document findings
+
+### 8.4 AMFI UserClient Struct-Aware Probing
+- [ ] Reverse-engineer AMFI UserClient struct formats from amfid/AMFI.kext
+- [ ] Test 7 struct-sensitive selectors with correct formats
+- [ ] Check if any selector can influence code signing decisions
+- [ ] Document findings
