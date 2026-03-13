@@ -246,8 +246,10 @@
 - [x] **Mitigated risks**: APPLY blocked, PID overwritten, privileged actions (20/23/25) properly gated
 - [x] Document findings — findings-air-m5/os/necp-deep-exploitation.md
 
-### 10.3 taskgated Crash PoC & Code Signing DoS
-- [ ] Reproduce taskgated crash with minimal XPC message
-- [ ] Test crash persistence — does taskgated restart? How fast? Rate limit?
-- [ ] Assess impact — what breaks when taskgated is down (app launches, code signing validation)
-- [ ] Document findings — findings-air-m5/os/taskgated-crash-dos.md
+### 10.3 taskgated Crash PoC & Code Signing DoS ✅ COMPLETE
+- [x] **100% reproducible crash** — empty XPC dict to com.apple.taskgated, ~300μs
+- [x] **No launchd throttle** — 20+ rapid crashes succeed, no rate limiting
+- [x] **Infinite crash loop** — launchd restarts → pending connection crashes again
+- [x] **Process launch UNAFFECTED** — /usr/bin/true works fine during crash (1.3-6.4ms)
+- [x] **Low severity** — CVSS 3.3, DoS of taskgated but kernel handles code signing independently
+- [x] Document findings — findings-air-m5/os/taskgated-crash-dos.md
