@@ -253,3 +253,23 @@
 - [x] **Process launch UNAFFECTED** — /usr/bin/true works fine during crash (1.3-6.4ms)
 - [x] **Low severity** — CVSS 3.3, DoS of taskgated but kernel handles code signing independently
 - [x] Document findings — findings-air-m5/os/taskgated-crash-dos.md
+
+## Phase 11: Parser Fuzzing & Kernel Interface Deep Probing
+
+### 11.1 securityd DER Decoder Fuzzing (ops 107-108)
+- [~] Build DER fuzzer targeting ops 107-108 (SOSPeerInfo DER parser reachable from unprivileged)
+- [ ] Craft malformed DER inputs: truncated, oversized, invalid tags, nested overflow, zero-length
+- [ ] Test for crashes, hangs, or differential behavior vs well-formed DER
+- [ ] Document findings — findings-air-m5/os/securityd-der-fuzzing.md
+
+### 11.2 AppleSMC Key Enumeration & Probing
+- [ ] Build SMC key brute-forcer — sel 0 with 4-byte key struct (SMCKeyData_t format)
+- [ ] Enumerate readable keys (temperature, fan, voltage, power sensors)
+- [ ] Test write access to writable keys — assess impact
+- [ ] Document findings — findings-air-m5/hw/smc-key-enumeration.md
+
+### 11.3 securityd SecItem Cross-Access-Group Probing
+- [ ] Enumerate all accessible access groups and their item counts
+- [ ] Test cross-access-group read with known group IDs (apple, com.apple.security, etc.)
+- [ ] Test SecItemAdd to privileged access groups
+- [ ] Document findings — findings-air-m5/os/securityd-secitem-probing.md
