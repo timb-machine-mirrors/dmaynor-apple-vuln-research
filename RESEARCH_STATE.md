@@ -254,8 +254,8 @@
 - [x] Document findings — findings/hw/video-codec-attack-surface.md
 
 ### 7.7 Skywalk Network Syscall Probing
-- [~] Build probe tool for 12 Skywalk syscalls (0x1f7-0x202)
-- [ ] Test each syscall with crafted arguments from unprivileged process
-- [ ] Analyze NECP policy enforcement — 589 policies, which are bypassable?
-- [ ] Test vsock interface (VM escape vector on other platforms)
-- [ ] Document findings — findings/os/skywalk-syscall-probing.md
+- [x] Build probe tool for 12 Skywalk syscalls (0x1f7-0x202) — built skywalk_neo_probe + necp_deep_neo (tools/custom/skywalk-probe/)
+- [x] Test each syscall with crafted arguments from unprivileged process — all 12 Skywalk syscalls blocked (EOPNOTSUPP/EINVAL/ENOTSUP), NECP open+client_action accessible, 72K clients/sec, syscalls 518/519 return EPERM
+- [x] Analyze NECP policy enforcement — 589 policies, which are bypassable? — 621 socket policies (updated), APPLY blocked (EPERM), but ADD/LIST/COPY/REMOVE fully open. IP leak (192.168.0.1), PID impersonation, domain/account string echo, unlimited resource creation
+- [x] Test vsock interface (VM escape vector on other platforms) — socket(AF_VSOCK) returns ENOTSUP (not a VM guest), pcbcount=0, 512KB buffers configured, present in kernel but bare-metal inaccessible
+- [x] Document findings — findings/os/skywalk-syscall-probing.md, artifacts/skywalk-probe/

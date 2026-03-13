@@ -1,0 +1,108 @@
+=== NECP Deep Analysis — MacBook Neo (A18 Pro) ===
+PID: 10275, UID: 501
+
+
+=== Phase 1: Session Open Flags ===
+  Testing necp_session_open with various arg combinations...
+
+
+=== Phase 2: Action 18 Investigation ===
+  Investigating action 18...
+
+  action=18 with client: ret=0 errno=0
+  action=18 with zero cid: ret=0 errno=0
+  action=18 repeat 0: ret=0 errno=0
+  action=18 repeat 1: ret=0 errno=0
+  action=18 repeat 2: ret=0 errno=0
+  action=18 repeat 3: ret=0 errno=0
+  action=18 repeat 4: ret=0 errno=0
+  LIST after action 18: 222 bytes
+
+=== Phase 3: TLV Parameter Fuzzing ===
+  NECP TLV parameter type fuzzing...
+
+  [TLV type sweep 0-31 — ADD with each type]
+    type= 0: ACCEPTED (LIST=222 bytes)
+    type= 1: ACCEPTED (LIST=222 bytes)
+    type= 2: ACCEPTED (LIST=222 bytes)
+    type= 3: ACCEPTED (LIST=222 bytes)
+    type= 4: ACCEPTED (LIST=222 bytes)
+    type= 5: ACCEPTED (LIST=222 bytes)
+    type= 6: ACCEPTED (LIST=222 bytes)
+    type= 7: ACCEPTED (LIST=222 bytes)
+    type= 8: ACCEPTED (LIST=222 bytes)
+    type= 9: ACCEPTED (LIST=222 bytes)
+    type=10: ACCEPTED (LIST=222 bytes)
+    type=11: ACCEPTED (LIST=222 bytes)
+    type=12: ACCEPTED (LIST=222 bytes)
+    type=13: ACCEPTED (LIST=222 bytes)
+    type=14: ACCEPTED (LIST=222 bytes)
+    type=15: ACCEPTED (LIST=222 bytes)
+    type=16: ACCEPTED (LIST=222 bytes)
+    type=17: ACCEPTED (LIST=222 bytes)
+    type=18: ACCEPTED (LIST=222 bytes)
+    type=19: ACCEPTED (LIST=222 bytes)
+    type=20: ACCEPTED (LIST=222 bytes)
+    type=21: ACCEPTED (LIST=222 bytes)
+    type=22: ACCEPTED (LIST=222 bytes)
+    type=23: ACCEPTED (LIST=222 bytes)
+    type=24: ACCEPTED (LIST=222 bytes)
+    type=25: ACCEPTED (LIST=222 bytes)
+    type=26: ACCEPTED (LIST=222 bytes)
+    type=27: ACCEPTED (LIST=222 bytes)
+    type=28: ACCEPTED (LIST=222 bytes)
+    type=29: ACCEPTED (LIST=222 bytes)
+    type=30: ACCEPTED (LIST=222 bytes)
+    type=31: ACCEPTED (LIST=222 bytes)
+
+  [Large TLV value test]
+    size=    0: ACCEPTED
+    size=    4: ACCEPTED
+    size=   64: ACCEPTED
+    size=  256: ACCEPTED
+    size= 1024: Invalid argument
+    size= 4096: Invalid argument
+    size= 8192: Invalid argument
+    size=16384: Invalid argument
+
+  [Multi-TLV chain test]
+    10-TLV chain: ACCEPTED (total 90 bytes)
+    LIST response: 222 bytes
+
+=== Phase 4: Match Policy Deep Probe ===
+  NECP match_policy deep probe...
+
+  type= 1 (APPLICATION): ret=-1 errno=45 (Operation not supported)
+  type= 2 (REAL_APPLICATION): ret=-1 errno=45 (Operation not supported)
+  type= 5 (IF_TYPE): ret=-1 errno=22 (Invalid argument)
+  type= 8 (PID): ret=-1 errno=22 (Invalid argument)
+  type= 9 (UID): ret=-1 errno=22 (Invalid argument)
+  type=11 (TRAFFIC_CLASS): ret=-1 errno=22 (Invalid argument)
+  type=14 (ENTITLEMENT): ret=-1 errno=22 (Invalid argument)
+  type=15 (SIGNING_IDENTIFIER): ret=-1 errno=22 (Invalid argument)
+
+  [Local address match]
+  LOCAL_ADDR(192.168.0.1): ret=-1 errno=45 (Operation not supported)
+  REMOTE_ADDR(8.8.8.8): ret=-1 errno=45 (Operation not supported)
+
+=== Phase 5: NECP with Bound Sockets ===
+  NECP with bound sockets...
+
+  Bound UDP socket on port 57466
+  ADD client: ok
+  LIST: 222 bytes
+    Leaked IP: 192.168.0.1
+
+=== Phase 6: Domain/Account Leak ===
+  NECP domain/account parameter info leak...
+
+  ADD(domain=apple.com, account=test-account): ACCEPTED
+  LIST: 222 bytes
+  COPY: 33 bytes
+  COPY data: 030a0000006170706c652e636f6d00040d000000746573742d6163636f756e7400
+  *** DOMAIN STRING FOUND AT OFFSET 5 ***
+
+=== Phase 7: Memory Pressure ===
+  [CRASHED: signal 5]
+
+=== NECP Deep Analysis Complete ===

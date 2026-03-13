@@ -2,6 +2,27 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 7.7 COMPLETE: Skywalk Network Syscall Probing
+
+**Skywalk Nexus/Channel (12 syscalls):** All properly locked down — `__nexus_open()` returns EOPNOTSUPP (root required). All channel syscalls fail without valid nexus controller. IOSkywalk IOKit services all return NotPrivileged. Skywalk sysctls read-only. `os_nexus_controller_create()` creates userspace object but kernel operations blocked.
+
+**NECP (Network Extension Control Policy):** Significant unprivileged attack surface confirmed:
+- `necp_open` (501): Unlimited, no entitlement, 401K open/close per sec
+- `necp_client_action` (502): ADD/REMOVE/LIST/COPY work. APPLY blocked (EPERM). 72,758 clients/sec
+- **Info leak**: LIST returns 222-byte TLV with local IP (192.168.0.1), 3 interface UUIDs, policy ID
+- **Domain/account echo**: COPY returns raw user-supplied strings from kernel memory
+- **PID impersonation**: Arbitrary PIDs (0=kernel, 1=launchd) accepted in client params
+- **Resource exhaustion**: ~35 MB/sec kernel memory consumption, no rate limiting, no caps
+- **Action 18**: Succeeds silently, no visible effect — mystery handler
+- `necp_match_policy` (503): BLOCKED on Neo (EOPNOTSUPP) — MORE restricted than M5 Air
+- `necp_session_open` (504): BLOCKED on Neo (EINVAL) — MORE restricted than M5 Air
+
+**vsock:** Socket creation blocked (ENOTSUP) — not a VM guest. Present in kernel (512KB buffers configured, pcbcount=0). Only relevant for Virtualization.framework guests.
+
+**Undocumented syscalls 518/519:** Return EPERM (not ENOSYS) — privileged but present. Likely `__os_nexus_flow_add`/`__os_nexus_flow_del`.
+
+**Key differences Neo vs M5 Air:** Neo has stricter NECP access (match_policy and session_open blocked), but core NECP client operations are identical. Client creation rate is higher on Neo (72K vs 56K/sec).
+
 ### 2026-03-13 — Phase 7.6 COMPLETE: Video Codec Attack Surface (AVE2/AVD/JPEG)
 
 **Hardware video codec enumeration and unprivileged access testing:**

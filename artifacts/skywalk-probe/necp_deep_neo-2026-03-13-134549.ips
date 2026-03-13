@@ -1,0 +1,128 @@
+{"app_name":"necp_deep_neo","timestamp":"2026-03-13 13:45:49.00 -0400","app_version":"","sroute_id":3,"slice_uuid":"0cae705b-da1a-3922-86fa-ce6b6e6f4d7b","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"incident_id":"CAF0B894-946C-42F1-A7EE-0B6DB2C00807","name":"necp_deep_neo"}
+{
+  "uptime" : 5700,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 633,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-13 13:45:49.1713 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "CAF0B894-946C-42F1-A7EE-0B6DB2C00807",
+  "pid" : 10284,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-13 13:45:49.1631 -0400",
+  "procStartAbsTime" : 138827455515,
+  "procExitAbsTime" : 138827490347,
+  "procName" : "necp_deep_neo",
+  "procPath" : "\/Users\/USER\/*\/necp_deep_neo",
+  "parentProc" : "necp_deep_neo",
+  "parentPid" : 10275,
+  "coalitionName" : "com.apple.Terminal",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 619,
+  "responsibleProc" : "Terminal",
+  "codeSigningID" : "necp_deep_neo",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"\/XtCqfRPQan\/wwCR\/w9f1n8jA9X9e7+p\/QMAkUAAALAAzC+R\/AEAlA==","atPC":"IAAg1H8jA9X9e7+p\/QMAkUAAALAAMDCR9QEAlCAAINR\/IwPV9le9qQ=="},
+  "bootSessionUUID" : "9E087C45-D01F-405E-B11D-3B503598A6FE",
+  "wakeTime" : 4549,
+  "sleepWakeUUID" : "4C500A89-1EB9-4AE9-8D4A-954E312C1798",
+  "sip" : "enabled",
+  "sroute_id" : 3,
+  "exception" : {"codes":"0x0000000000000001, 0x000000019b1fac10","rawCodes":[1,6897511440],"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},
+  "termination" : {"flags":0,"code":5,"namespace":"SIGNAL","indicator":"Trace\/BPT trap: 5","byProc":"exc handler","byPid":10284},
+  "os_fault" : {"process":"necp_deep_neo"},
+  "asi" : {"libsystem_c.dylib":["detected buffer overflow"]},
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":66032,"threadState":{"x":[{"value":6897548275,"symbolLocation":3836,"symbol":"hexlist"},{"value":0},{"value":128},{"value":123},{"value":0},{"value":0},{"value":0},{"value":0},{"value":8669310976,"symbolLocation":0,"symbol":"lcl_TZname"},{"value":8713431976,"symbolLocation":0,"symbol":"_current_pid"},{"value":0},{"value":122905957920304848},{"value":24000000},{"value":159906},{"value":0},{"value":0},{"value":6897079728,"symbolLocation":0,"symbol":"__memset_chk"},{"value":8736198240},{"value":0},{"value":3},{"value":0},{"value":16},{"value":6100594336},{"value":6100594064},{"value":1},{"value":4},{"value":3},{"value":128},{"value":275}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6897511440},"cpsr":{"value":2147483648},"fp":{"value":6100593968},"sp":{"value":6100593968},"esr":{"value":4060086273,"description":"(Breakpoint) brk 1"},"pc":{"value":6897511440,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.main-thread","frames":[{"imageOffset":490512,"symbol":"__chk_fail_overflow","symbolLocation":24,"imageIndex":1},{"imageOffset":58840,"symbol":"__memset_chk","symbolLocation":40,"imageIndex":1},{"imageOffset":7348,"symbol":"phase_necp_memory","symbolLocation":312,"imageIndex":0},{"imageOffset":1736,"symbol":"run_phase","symbolLocation":228,"imageIndex":0},{"imageOffset":1476,"symbol":"main","symbolLocation":196,"imageIndex":0},{"imageOffset":36180,"symbol":"start","symbolLocation":7184,"imageIndex":2}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4366286848,
+    "size" : 16384,
+    "uuid" : "0cae705b-da1a-3922-86fa-ce6b6e6f4d7b",
+    "path" : "*\/necp_deep_neo",
+    "name" : "necp_deep_neo"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6897020928,
+    "size" : 532552,
+    "uuid" : "eb569350-0696-3397-838e-0344948107c0",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6894538752,
+    "size" : 653076,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6893453312,
+  "size" : 5820792832,
+  "uuid" : "de464d88-406a-33d0-9e2a-6ee09509013e"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=593.3M resident=0K(0%) swapped_out_or_unallocated=593.3M(100%)\nWritable regions: Total=80.9M written=144K(0%) resident=144K(0%) swapped_out=0K(0%) unallocated=80.8M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nKernel Alloc Once                   32K        1 \nMALLOC                            72.8M        9 \nMALLOC guard page                   32K        2 \nSTACK GUARD                       56.0M        1 \nStack                             8176K        1 \n__AUTH                              35K       13 \n__AUTH_CONST                       202K       44 \n__DATA                             155K       33 \n__DATA_CONST                       125K       43 \n__DATA_DIRTY                       152K       36 \n__LINKEDIT                       587.4M        2 \n__OBJC_RO                         78.4M        1 \n__OBJC_RW                         2571K        1 \n__TEXT                            6060K       46 \n__TPRO_CONST                       128K        2 \npage table in kernel               144K        1 \nshared memory                       32K        1 \n===========                     =======  ======= \nTOTAL                            812.0M      237 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "de6af2c9b93c7c8ee7a91cca6b0c93f1127ca77b",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "695fd05d8ca5554688521e5e",
+      "factorPackIds" : [
+        "695fd08781fcd20ded79c1d3",
+        "695fd0d28ca5554688521e5f",
+        "695fd09c8774dc09015a80e9",
+        "695fd0b18774dc09015a80ea"
+      ],
+      "deploymentId" : 3
+    },
+    {
+      "rolloutId" : "64628732bf2f5257dedc8988",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000001
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

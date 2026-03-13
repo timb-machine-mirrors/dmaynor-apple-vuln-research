@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "date": "2026-03-13",
+    "target": "MacBook Neo (Mac17,5), A18 Pro (t8140)",
+    "os_version": "macOS 26.3.2 (25D2140)",
+    "phase": "7.7"
+  },
+  "skywalk_syscalls": {
+    "nexus_open_506": {"accessible": false, "error": "EOPNOTSUPP", "errno": 45},
+    "nexus_register_507": {"accessible": false, "error": "EINVAL", "errno": 22},
+    "nexus_deregister_508": {"accessible": false, "error": "ENOTSUP", "errno": 19},
+    "nexus_create_509": {"accessible": false, "error": "ENOTSUP", "errno": 19},
+    "nexus_destroy_510": {"accessible": false, "error": "EINVAL", "errno": 22},
+    "nexus_get_opt_511": {"accessible": false, "error": "ENOTSUP", "errno": 19},
+    "nexus_set_opt_512": {"accessible": false, "error": "ENOTSUP", "errno": 19},
+    "channel_open_513": {"accessible": false, "error": "EINVAL/ENOTSUP", "errno": 22},
+    "channel_get_info_514": {"accessible": false, "error": "ENOTSUP", "errno": 19},
+    "channel_sync_515": {"accessible": false, "error": "EINVAL", "errno": 22},
+    "channel_get_opt_516": {"accessible": false, "error": "EINVAL", "errno": 22},
+    "channel_set_opt_517": {"accessible": false, "error": "EINVAL", "errno": 22},
+    "unknown_518": {"accessible": false, "error": "EPERM", "errno": 1, "note": "privileged but present"},
+    "unknown_519": {"accessible": false, "error": "EPERM", "errno": 1, "note": "privileged but present"}
+  },
+  "necp_syscalls": {
+    "necp_open_501": {
+      "accessible": true,
+      "rate_per_sec": 401284,
+      "unlimited": true,
+      "no_entitlement_required": true
+    },
+    "necp_client_action_502": {
+      "accessible_actions": {
+        "1_ADD": {"status": "SUCCESS", "rate_per_sec": 72758},
+        "2_REMOVE": {"status": "SUCCESS"},
+        "3_COPY": {"status": "SUCCESS", "returns_raw_params": true},
+        "4_LIST": {"status": "SUCCESS", "response_bytes": 222, "leaks_ip": true},
+        "18_UNKNOWN": {"status": "SUCCESS", "no_visible_effect": true}
+      },
+      "blocked_actions": {
+        "5_APPLY": "EPERM",
+        "20": "EPERM",
+        "23": "EPERM",
+        "25": "EAUTH"
+      }
+    },
+    "necp_match_policy_503": {
+      "accessible": false,
+      "error": "EOPNOTSUPP/EINVAL",
+      "note": "more restricted on Neo than M5 Air"
+    },
+    "necp_session_open_504": {
+      "accessible": false,
+      "error": "EINVAL",
+      "note": "more restricted on Neo than M5 Air"
+    }
+  },
+  "necp_data_leak": {
+    "list_response_bytes": 222,
+    "leaked_data": {
+      "local_ip": "192.168.0.1",
+      "interface_uuids": 3,
+      "policy_id": 4421,
+      "interface_flags": true,
+      "routing_info": true
+    }
+  },
+  "necp_pid_impersonation": {
+    "tested_pids": [0, 1, 2, 100, 999, 65535],
+    "all_accepted": true,
+    "routing_data_differs": false
+  },
+  "necp_tlv_fuzzing": {
+    "all_32_types_accepted": true,
+    "max_single_value_size": 256,
+    "multi_tlv_chains": true,
+    "domain_account_echo": true
+  },
+  "necp_resource_exhaustion": {
+    "client_rate_per_sec": 72758,
+    "estimated_bytes_per_client": 512,
+    "sustained_mb_per_sec": 35.5,
+    "10min_consumption_gb": 21.3,
+    "rate_limiting": false,
+    "per_process_cap": false
+  },
+  "necp_system_state": {
+    "socket_policy_count": 621,
+    "non_app_policy_count": 203,
+    "session_count": 13,
+    "client_fd_count": 119,
+    "client_count": 147,
+    "arena_count": 5,
+    "nexus_flow_count": 29,
+    "socket_flow_count": 2
+  },
+  "vsock": {
+    "present_in_kernel": true,
+    "socket_creation": "ENOTSUP",
+    "pcbcount": 0,
+    "sendspace": 524288,
+    "recvspace": 524288,
+    "note": "not available on bare metal, only in Virtualization.framework guests"
+  },
+  "iokit_skywalk": {
+    "IOSkywalkNetworkBSDClient": {"instances": 4, "access": "BadArgument"},
+    "IOSkywalkEthernetInterface": {"instances": 4, "access": "NotPrivileged"},
+    "IOSkywalkNetworkInterface": {"instances": 4, "access": "NotPrivileged"},
+    "IOSkywalkPacketQueue": {"instances": 0},
+    "IOSkywalkPacketBufferPool": {"instances": 0}
+  },
+  "severity_assessment": {
+    "necp_resource_exhaustion": "HIGH",
+    "necp_info_leak": "HIGH",
+    "necp_pid_impersonation": "MEDIUM",
+    "necp_domain_account_echo": "MEDIUM",
+    "action_18_mystery": "LOW",
+    "syscalls_518_519": "LOW",
+    "skywalk_nexus_channel": "NOT_VULNERABLE",
+    "iokit_skywalk": "NOT_VULNERABLE",
+    "vsock_bare_metal": "NOT_VULNERABLE"
+  }
+}

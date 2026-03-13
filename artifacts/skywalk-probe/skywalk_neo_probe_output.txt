@@ -1,0 +1,192 @@
+=== Skywalk & NECP Comprehensive Probe — MacBook Neo (A18 Pro) ===
+PID: 10150, UID: 501
+Target: MacBook Neo (Mac17,5), A18 Pro (t8140), macOS 26
+
+
+=== Phase 1: Skywalk Nexus Syscalls ===
+  Probing Skywalk nexus syscalls via libsystem_kernel wrappers...
+
+  __nexus_open(): fd=-1 errno=45 (Operation not supported)
+  Nexus controller NOT accessible — testing fallbacks
+  [Raw syscall probe 503-520]
+    syscall(503): ret=-1 errno=22 (Invalid argument)
+    syscall(504): ret=-1 errno=22 (Invalid argument)
+    syscall(505): ret=-1 errno=22 (Invalid argument)
+    syscall(506): ret=-1 errno=22 (Invalid argument)
+    syscall(507): ret=-1 errno=22 (Invalid argument)
+    syscall(508): ret=-1 errno=19 (Operation not supported by device)
+    syscall(509): ret=-1 errno=19 (Operation not supported by device)
+    syscall(510): ret=-1 errno=22 (Invalid argument)
+    syscall(511): ret=-1 errno=19 (Operation not supported by device)
+    syscall(512): ret=-1 errno=19 (Operation not supported by device)
+    syscall(513): ret=-1 errno=19 (Operation not supported by device)
+    syscall(514): ret=-1 errno=19 (Operation not supported by device)
+    syscall(515): ret=-1 errno=22 (Invalid argument)
+    syscall(516): ret=-1 errno=22 (Invalid argument)
+    syscall(517): ret=-1 errno=22 (Invalid argument)
+    syscall(518): ret=-1 errno=1 (Operation not permitted)
+    syscall(519): ret=-1 errno=1 (Operation not permitted)
+    syscall(520): ret=-1 errno=22 (Invalid argument)
+
+=== Phase 2: Skywalk Channel Syscalls ===
+  Probing Skywalk channel syscalls...
+
+  __channel_open(zero_uuid, port=0, flags=0): fd=-1 errno=22 (Invalid argument)
+  __channel_open(random_uuid): fd=-1 errno=22 (Invalid argument)
+  [Channel open flag sweep]
+  [Channel open port sweep]
+    port=0xffff: fd=-1 errno=45 (Operation not supported)
+    port=0xffffffff: fd=-1 errno=45 (Operation not supported)
+  os_nexus_controller_create(): 0x103746e00 errno=0 (Undefined error: 0)
+  os_channel_attr_create(): 0x10374c930 errno=0 (Undefined error: 0)
+
+=== Phase 3: NECP Syscalls (501-505) ===
+  Testing NECP syscalls on A18 Neo...
+
+  necp_open (501): fd=3 errno=0 (Undefined error: 0)
+  Multiple necp_open: 100/100 succeeded
+
+  [necp_client_action sweep — actions 0-30]
+    action=1 (ADD): ret=0 errno=0 client_id=6cbfdbb50521467fa5fed3dddb46d2bc
+    action=4 (LIST): ret=222 errno=0 data(222 bytes)=07040000002400100001100000006cbfdbb50521467fa5fed3dddb46d2bc0204000000000000000504000000050000000a04000000dc050000da0100000064d4
+    action=3 (COPY): ret=9 errno=0 bytes=9
+    action=2: ret=0 errno=0 (Undefined error: 0)
+    action=5: ret=-1 errno=13 (Permission denied)
+    action=6: ret=-1 errno=2 (No such file or directory)
+    action=7: ret=-1 errno=2 (No such file or directory)
+    action=8: ret=-1 errno=2 (No such file or directory)
+    action=10: ret=-1 errno=45 (Operation not supported)
+    action=11: ret=-1 errno=2 (No such file or directory)
+    action=14: ret=-1 errno=2 (No such file or directory)
+    action=16: ret=-1 errno=2 (No such file or directory)
+    action=18: ret=0 errno=0 (Undefined error: 0)
+    action=19: ret=-1 errno=2 (No such file or directory)
+    action=20: ret=-1 errno=1 (Operation not permitted)
+    action=22: ret=-1 errno=2 (No such file or directory)
+    action=23: ret=-1 errno=1 (Operation not permitted)
+    action=25: ret=-1 errno=80 (Authentication error)
+    action=26: ret=-1 errno=2 (No such file or directory)
+    action=27: ret=-1 errno=45 (Operation not supported)
+    action=2 (REMOVE): ret=-1 errno=2
+
+  [necp_match_policy (503)]
+    empty conditions: ret=-1 errno=22 (Invalid argument)
+    PID condition: ret=-1 errno=22
+
+  [necp_session_open (504)]
+    necp_session_open: fd=-1 errno=22 (Invalid argument)
+
+=== Phase 4: NECP Resource Exhaustion ===
+  NECP resource exhaustion test (limited)...
+
+  1000 necp_open+close cycles: 1000 succeeded in 2492 us (401284/sec)
+  5000 client ADD: 5000 succeeded in 68721 us (72758/sec)
+
+  [PID impersonation test]
+    PID      0 (kernel): ACCEPTED
+    PID      1 (launchd): ACCEPTED
+    PID      2 (kextcache): ACCEPTED
+    PID    100 (arbitrary): ACCEPTED
+    PID    999 (arbitrary): ACCEPTED
+    PID  65535 (arbitrary): ACCEPTED
+
+=== Phase 5: NECP Data Leak Analysis ===
+  NECP data leak analysis...
+
+  LIST response: 222 bytes
+  TLV structure:
+    offset=  0 type=  7 len=   4 hex=24001000
+    offset=  9 type=  1 len=  16
+    offset= 30 type=  2 len=   4 hex=00000000
+    offset= 39 type=  5 len=   4 result=5
+    offset= 48 type= 10 len=   4 hex=dc050000
+    offset= 57 type=218 len=   1 hex=64
+    offset= 63 type=212 len=  28 sockaddr_in=192.168.0.1
+    offset= 96 type=  6 len=  20 iface=1C000000-463D-02CB-7CDD-46EE9B8665C4 idx=1071059808
+    offset=121 type=  6 len=  20 iface=F1000000-D3C3-08CF-2251-1A46FBD7253D idx=2463675058
+    offset=146 type=  8 len=   8 hex=2000000005000000
+    offset=159 type= 17 len=   4 policy_id=4421
+    offset=168 type=  6 len=  20 iface=14000000-9BC3-0369-089E-4475B8A78BBD idx=78181503
+    offset=193 type=  9 len=  24
+
+  COPY response: 9 bytes
+  First 128 bytes: 0104000000ac270000
+
+=== Phase 6: vsock Interface ===
+  Testing vsock (AF_VSOCK=40)...
+
+  net.vsock.sendspace            = 524288
+  net.vsock.recvspace            = 524288
+  net.vsock.pcbcount             = 0
+
+  socket(AF_VSOCK, SOCK_STREAM, 0): fd=-1 errno=19 (Operation not supported by device)
+  socket(AF_VSOCK, SOCK_DGRAM, 0): fd=-1 errno=43 (Protocol not supported)
+
+=== Phase 7: IOSkywalk IOKit Services ===
+  Probing IOSkywalk IOKit services...
+
+  IOSkywalkNetworkBSDClient           4 instances
+  IOSkywalkEthernetInterface          4 instances
+    type 0: 0xe00002bc
+    type 1: 0xe00002bc
+    type 2: 0xe00002bc
+    type 3: 0xe00002bc
+    type 4: 0xe00002bc
+    type 5: 0xe00002bc
+  IOSkywalkNetworkInterface           4 instances
+    type 0: 0xe00002bc
+    type 1: 0xe00002bc
+    type 2: 0xe00002bc
+    type 3: 0xe00002bc
+    type 4: 0xe00002bc
+    type 5: 0xe00002bc
+  IOSkywalkPacketQueue                0 instances
+  IOSkywalkPacketBufferPool           0 instances
+
+=== Phase 8: Skywalk sysctl ===
+  Skywalk sysctl enumeration...
+
+  kern.skywalk.verbose                                    = 0
+  kern.skywalk.ring_stat_enable                           = 0
+  kern.skywalk.netif.netif_queue_stat_enable              = 0
+  kern.skywalk.netif.default_drop                         = 0
+  kern.skywalk.flowswitch.rx_agg_tcp                      = 16384
+  kern.skywalk.flowswitch.rx_agg_tcp_host                 = 2
+  kern.skywalk.flowswitch.gso_mtu                         = 16384
+  kern.skywalk.flowswitch.ip_reass                        = 2
+  kern.skywalk.flowswitch.ipfm_frag_ttl                   = 60
+  kern.skywalk.flowswitch.ipfm_timeout_tcall_ival         = 1
+  kern.skywalk.flowswitch.flow_route_expire               = 600
+  net.link.generic.system.ifcount                         = 15
+
+  [Writable sysctl test]
+  set kern.skywalk.verbose=1: ret=-1 errno=1 (Operation not permitted)
+
+  [Per-interface flowswitch IP fragment stats]
+  kern.skywalk.flowswitch.en0.ipfm.frag_count             = 0
+  kern.skywalk.flowswitch.ap1.ipfm.frag_count             = 0
+  kern.skywalk.flowswitch.awdl0.ipfm.frag_count           = 0
+
+=== Phase 9: Raw Syscall Numbers ===
+  Raw Skywalk syscall number probing...
+
+  503 necp_match_policy         ret=-1 errno=22 (Invalid argument)
+  504 necp_session_open         ret=-1 errno=22 (Invalid argument)
+  505 necp_session_action       ret=-1 errno=22 (Invalid argument)
+  506 __nexus_open              ret=-1 errno=22 (Invalid argument)
+  507 __nexus_register          ret=-1 errno=22 (Invalid argument)
+  508 __nexus_deregister        ret=-1 errno=19 (Operation not supported by device)
+  509 __nexus_create            ret=-1 errno=19 (Operation not supported by device)
+  510 __nexus_destroy           ret=-1 errno=22 (Invalid argument)
+  511 __nexus_get_opt           ret=-1 errno=19 (Operation not supported by device)
+  512 __nexus_set_opt           ret=-1 errno=19 (Operation not supported by device)
+  513 __channel_open            ret=-1 errno=19 (Operation not supported by device)
+  514 __channel_get_info        ret=-1 errno=19 (Operation not supported by device)
+  515 __channel_sync            ret=-1 errno=22 (Invalid argument)
+  516 __channel_get_opt         ret=-1 errno=22 (Invalid argument)
+  517 __channel_set_opt         ret=-1 errno=22 (Invalid argument)
+  518 unknown_518               ret=-1 errno=1 (Operation not permitted)
+  519 unknown_519               ret=-1 errno=1 (Operation not permitted)
+  520 unknown_520               ret=-1 errno=22 (Invalid argument)
+
+=== Probe Complete ===
