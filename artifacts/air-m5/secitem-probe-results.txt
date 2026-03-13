@@ -1,0 +1,123 @@
+=== securityd SecItem Cross-Access-Group Probe ===
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 72032
+
+========== Part 1: Enumerate Accessible Items ==========
+
+=== GenericPassword ===
+  Total: 62 items
+
+  Access Group: (none) (62 items)
+    [0] label="Apple Persistent State Encryption" acct="Window Bitmap Encryption" svc="Apple Persistent State Encryption" created=795054500 (CF epoch) 
+    [1] label="com.apple.scopedbookmarksagent.xpc.encrypted" svc="com.apple.scopedbookmarksagent.xpc.encrypted" created=795054501 (CF epoch) 
+    [2] label="com.apple.assistant" acct="Siri Global - User Identifier" svc="com.apple.assistant" created=795054502 (CF epoch) 
+    [3] label="com.apple.assistant" acct="Siri Global - Logging User Identifier" svc="com.apple.assistant" created=795054502 (CF epoch) 
+    [4] label="dmaynor@gmail.com" acct="59372892" svc="iCloud" created=795054583 (CF epoch) 
+    ... and 57 more
+
+=== InternetPassword ===
+  Total: 1 items
+
+  Access Group: (none) (1 items)
+    [0] label="github.com" acct="dmaynor" created=795055843 (CF epoch) 
+
+=== Certificate ===
+  Total: 2 items
+
+  Access Group: (none) (2 items)
+    [0] label="com.apple.systemdefault" 
+    [1] label="com.apple.kerberos.kdc" 
+
+=== Key ===
+  Total: 6 items
+
+  Access Group: (none) (6 items)
+    [0] label="<key>" 
+    [1] label="com.apple.systemdefault" 
+    [2] label="com.apple.kerberos.kdc" 
+    [3] label="<key>" 
+    [4] label="com.apple.systemdefault" 
+    ... and 1 more
+
+=== Identity ===
+  No items
+
+========== Part 2: Cross-Access-Group Read ==========
+
+  Trying group "com.apple.security" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "apple" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.keychain" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.token" on genp: no items (expected)
+
+  Trying group "com.apple.cfnetwork" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.nsurlstorage" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.sbd" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.identities" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.certificates" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.bluetooth" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.wifi" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "com.apple.security.sos" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "*" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+  Trying group "" on genp: *** 62 items accessible! ***
+    [0] Apple Persistent State Encryption acct=Window Bitmap Encryption
+    [1] com.apple.scopedbookmarksagent.xpc.encrypted 
+    [2] com.apple.assistant acct=Siri Global - User Identifier
+
+========== Part 3: Cross-Access-Group Write ==========
+  Add to "com.apple.security": *** ADDED SUCCESSFULLY! *** (cleaning up)
+  Add to "apple": *** ADDED SUCCESSFULLY! *** (cleaning up)
+  Add to "com.apple.keychain": *** ADDED SUCCESSFULLY! *** (cleaning up)
+  Add to "com.apple.token": MISSING ENTITLEMENT (blocked)
+
+=== Data Read Test (GenericPassword) ===
+  Error: -50
+
+=== Complete ===

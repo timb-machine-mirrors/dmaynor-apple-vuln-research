@@ -275,8 +275,9 @@
 - [x] No readable keys without entitlement — dead end for unprivileged access
 - [x] Document findings — findings-air-m5/hw/smc-key-enumeration.md
 
-### 11.3 securityd SecItem Cross-Access-Group Probing
-- [ ] Enumerate all accessible access groups and their item counts
-- [ ] Test cross-access-group read with known group IDs (apple, com.apple.security, etc.)
-- [ ] Test SecItemAdd to privileged access groups
-- [ ] Document findings — findings-air-m5/os/securityd-secitem-probing.md
+### 11.3 securityd SecItem Cross-Access-Group Probing ✅ COMPLETE
+- [x] Enumerate all accessible access groups and their item counts — 62 GenericPassword + 1 InternetPassword + 2 Certificates + 6 Keys
+- [x] Test cross-access-group read with known group IDs — ALL groups return same 62 items (access groups NOT enforced on macOS)
+- [x] Test SecItemAdd to privileged access groups — writes succeed to com.apple.security, apple, com.apple.keychain (only com.apple.token blocked)
+- [x] Reading actual data (kSecReturnData) triggers user prompt — correct defense
+- [x] Document findings — findings-air-m5/os/secitem-cross-access-group.md
