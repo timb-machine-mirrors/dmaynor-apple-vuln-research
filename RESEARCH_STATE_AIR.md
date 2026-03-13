@@ -221,3 +221,25 @@
 - [x] Error messages leak PID, connection#, request#, login factor — connection state tracking
 - [x] securityd.systemkeychain is stricter (ops 4-10 return -909 vs EMPTY_SUCCESS on securityd.xpc)
 - [x] Document findings — findings-air-m5/os/securityd-operation-map.md
+
+## Phase 10: Deep Exploitation of High-Value Findings
+
+### 10.1 securityd Deep Probe — Unauthenticated Operation Exploitation
+- [~] Probe 13 unauth ops (4-8, 19-27, 38) with proper SecItem-style input keys to determine what they do
+- [ ] Map operations 51-200 for additional undocumented endpoints
+- [ ] Test if any unauth op can read/write/delete keychain items with crafted "query" dicts
+- [ ] Build securityd operation fingerprinting tool (connection state side-channel)
+- [ ] Document findings — findings-air-m5/os/securityd-deep-probe.md
+
+### 10.2 NECP Policy Manipulation & Network Hijacking
+- [ ] Test NECP APPLY (action 5) with crafted policy TLVs — can we modify routing from unprivileged?
+- [ ] Test PID impersonation impact — does spoofing PID 1 (launchd) grant elevated policy?
+- [ ] Probe NECP actions 6-30 for undocumented functionality
+- [ ] Test if NECP LIST data changes with network state (WiFi vs Ethernet vs VPN)
+- [ ] Document findings — findings-air-m5/os/necp-deep-exploitation.md
+
+### 10.3 taskgated Crash PoC & Code Signing DoS
+- [ ] Reproduce taskgated crash with minimal XPC message
+- [ ] Test crash persistence — does taskgated restart? How fast? Rate limit?
+- [ ] Assess impact — what breaks when taskgated is down (app launches, code signing validation)
+- [ ] Document findings — findings-air-m5/os/taskgated-crash-dos.md
