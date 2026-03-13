@@ -1,0 +1,368 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-13 16:29:59.303 Df kernel[0:f62] (AppleSunrise) AppleSunriseHALDevice:powerStateWillChangeTo: stateNumber: 2
+2026-03-13 16:29:59.304 Df kernel[0:f62] (AppleSunrise) AppleSunriseHALDevice:powerStateDidChangeTo: stateNumber: 2
+2026-03-13 16:29:59.304 Df kernel[0:f62] (AppleSunrise) AppleSunriseHALDevice:currentHibernationState: hibernateState: 0
+2026-03-13 16:29:59.508 Df kernel[0:fbe] (AppleSunrise) AppleSunriseHALDevice:kOnPowerState: Port enabled with Link speed 2
+2026-03-13 16:30:05.528 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: ::pciDeviceCrashHandler: f#1 fClient 0x59a8eff83ec919e5
+2026-03-13 16:30:05.528 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALClient-kext: ::halCrashHandler Issuing FLR
+2026-03-13 16:30:05.528 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALDevice:::clientPcieFunctionReset: client:0x59a8eff83ec919e5
+2026-03-13 16:30:05.534 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Checking device ready
+2026-03-13 16:30:05.534 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: isDeviceReady: enter
+2026-03-13 16:30:05.536 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: isDeviceReady: vendor id 0x14c3 found
+2026-03-13 16:30:05.540 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: In boot stage OS
+2026-03-13 16:30:05.544 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Saving device state
+2026-03-13 16:30:05.555 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Looking for PCIe Cap
+2026-03-13 16:30:05.556 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Clearing command register
+2026-03-13 16:30:05.556 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Waiting for transactions to clear
+2026-03-13 16:30:05.556 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: ::pciAdaptivePollMS offset:138 mask:32 timeout_ms:1000 mult:5
+2026-03-13 16:30:05.556 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Initiating FLR
+2026-03-13 16:30:05.657 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Checking config access readiness
+2026-03-13 16:30:05.657 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: ::pciAdaptivePollMS offset:4 mask:1024 timeout_ms:60000 mult:10
+2026-03-13 16:30:05.664 Df kernel[0:7e6] (AppleSunrise) AppleSunriseHALFunction: set f# 1 crash action to SoC reset
+2026-03-13 16:30:05.766 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: ::pciDeviceCrashHandler: f#0 fClient 0x5ce8e9952af7fdd5
+2026-03-13 16:30:05.766 Df kernel[0:818] (AppleSunrise) AppleSunriseHALClient-kext: ::halCrashHandler Issuing FLR
+2026-03-13 16:30:05.766 Df kernel[0:818] (AppleSunrise) AppleSunriseHALDevice:::clientPcieFunctionReset: client:0x5ce8e9952af7fdd5
+2026-03-13 16:30:05.769 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Checking device ready
+2026-03-13 16:30:05.769 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: isDeviceReady: enter
+2026-03-13 16:30:05.769 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: isDeviceReady: vendor id 0x14c3 found
+2026-03-13 16:30:05.773 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Saving device state
+2026-03-13 16:30:05.783 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Looking for PCIe Cap
+2026-03-13 16:30:05.784 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Clearing command register
+2026-03-13 16:30:05.784 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Waiting for transactions to clear
+2026-03-13 16:30:05.784 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: ::pciAdaptivePollMS offset:138 mask:32 timeout_ms:1000 mult:5
+2026-03-13 16:30:05.784 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Initiating FLR
+2026-03-13 16:30:05.886 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0xf3b1ecc8ff0db9fb: f#0: Checking config access readiness
+2026-03-13 16:30:05.886 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: ::pciAdaptivePollMS offset:4 mask:1024 timeout_ms:60000 mult:10
+2026-03-13 16:30:05.892 Df kernel[0:818] (AppleSunrise) AppleSunriseHALFunction: set f# 0 crash action to SoC reset
+2026-03-13 16:30:06.028 Df kernel[0:70] (AppleSunrise) AppleSunriseHALClient-kext: Stopping
+2026-03-13 16:30:06.028 Df kernel[0:70] (AppleSunrise) AppleSunriseHALDevice:::setClient: client:0x0
+2026-03-13 16:30:06.028 Df kernel[0:70] (AppleSunrise) AppleSunriseHALFunction: ::setClient
+2026-03-13 16:30:06.029 Df kernel[0:70] (AppleSunrise) AppleSunriseHALClient-kext: Stopping
+2026-03-13 16:30:06.029 Df kernel[0:70] (AppleSunrise) AppleSunriseHALDevice:::setClient: client:0x0
+2026-03-13 16:30:06.029 Df kernel[0:70] (AppleSunrise) AppleSunriseHALFunction: ::setClient
+2026-03-13 16:30:06.050 Df kernel[0:70] (AppleSunrise) AppleSunriseHALClient-kext: ::free
+2026-03-13 16:30:06.050 Df kernel[0:70] (AppleSunrise) AppleSunriseHALClient-kext: ::free
+2026-03-13 12:30:08.492 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no IOCFPlugInTypes for <private>
+2026-03-13 12:30:08.492 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.492 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.492 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.492 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.541 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.541 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.541 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.541 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.541 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.554 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.555 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.556 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.556 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.556 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.556 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.556 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.557 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.558 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.559 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.560 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.561 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.562 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.563 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.564 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.565 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.566 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.567 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.568 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.569 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.570 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.570 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.570 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.570 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.570 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.571 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.572 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:08.573 E  WindowServer[416:11f1] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:09.238 E  launchd[1:1145] [com.apple.driverkit.AppleUserHIDDrivers-0x100000afa:] Unknown key for plist importer (key: _JetsamPropertiesIdentifier type: string)
+2026-03-13 12:30:09.271 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALClient-kext: RegisterHALEventHandler_Impl
+2026-03-13 12:30:09.271 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALClient-kext: RegisterHALEventHandler_Impl: using pci work loop
+2026-03-13 12:30:09.271 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALDevice:::registerClientNotifications: client:0x59a8eff83ec919e5
+2026-03-13 12:30:09.271 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALFunction: ::setClient
+2026-03-13 12:30:09.271 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALDevice:::notifyPCIeAttached: f#1
+2026-03-13 12:30:09.271 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALDevice:Saving device state
+2026-03-13 12:30:09.275 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALDevice:registerDARTErrorHandler: Dart error handler already registered
+2026-03-13 12:30:09.275 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALClient-kext: RegisterTimeSyncGPIOEventHandler_Impl: Registering ARMIODev
+2026-03-13 12:30:09.276 E  WindowServer[416:12f7] [com.apple.iokit.cfplugin:default] io_service_t has no plugin for <private>
+2026-03-13 12:30:09.276 E  WindowServer[416:12f7] [com.apple.iokit.cfplugin:default] onePlugin invalid for pluginType <private>
+2026-03-13 12:30:09.276 E  WindowServer[416:12f7] [com.apple.iokit.cfplugin:default] bundle invalid for pluginType <private>
+2026-03-13 12:30:09.276 E  WindowServer[416:12f7] [com.apple.iokit.cfplugin:default] plist invalid for pluginType <private>
+2026-03-13 12:30:09.276 E  WindowServer[416:12f7] [com.apple.iokit.cfplugin:default] no factories for plugin for <private>, kr = 0x0, factories = 0x0, factoryCount = 0
+2026-03-13 12:30:09.301 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALDevice:Func# 1 dextCrashTS: 051360.100205, spawnDuration: 000003.636662
+2026-03-13 12:30:09.301 Df kernel[0:149d] (AppleSunrise) AppleSunriseHALDevice:Sent Dext crash stats to coreAnalytics
+2026-03-13 12:30:09.308 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALClient-kext: RegisterHALEventHandler_Impl
+2026-03-13 12:30:09.308 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALClient-kext: RegisterHALEventHandler_Impl: using pci work loop
+2026-03-13 12:30:09.308 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALDevice:::registerClientNotifications: client:0xd048b0d9cf1c5af1
+2026-03-13 12:30:09.308 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALFunction: ::setClient
+2026-03-13 12:30:09.308 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALDevice:::notifyPCIeAttached: f#0
+2026-03-13 12:30:09.308 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALDevice:Saving device state
+2026-03-13 12:30:09.312 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALDevice:registerDARTErrorHandler: Dart error handler already registered
+2026-03-13 12:30:09.312 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALClient-kext: RegisterTimeSyncGPIOEventHandler_Impl: Registering ARMIODev
+2026-03-13 12:30:09.312 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALClient-kext: Matched SAC function interface 'function-sac'
+2026-03-13 12:30:09.312 Df kernel[0:14c0] (AppleSunrise) AppleSunriseHALClient-kext: RegisterPropertyHandler_Impl, action: <private>
+2026-03-13 12:30:09.459 Df kernel[0:14db] (AppleSunrise) AppleSunriseHALClient-kext: f#0: set function action of 1
+2026-03-13 12:30:09.459 Df kernel[0:14db] (AppleSunrise) AppleSunriseHALFunction: setFunctionCrashAction:: setting function crash action 1
+2026-03-13 12:30:09.916 Df kernel[0:151e] (AppleSunrise) AppleSunriseHALClient-kext: halGetCalStatus_Impl isCalReady is 1
+2026-03-13 12:30:09.985 Df kernel[0:14db] (AppleSunrise) AppleSunriseHALDevice:Func# 0 dextCrashTS: 051360.328089, spawnDuration: 000004.092876
+2026-03-13 12:30:09.985 Df kernel[0:14db] (AppleSunrise) AppleSunriseHALDevice:Sent Dext crash stats to coreAnalytics
+2026-03-13 12:30:10.092 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALClient-kext: AppleSunrisePCIeFLR_Impl
+2026-03-13 12:30:10.092 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALDevice:::clientPcieFunctionReset: client:0x59a8eff83ec919e5
+2026-03-13 12:30:10.092 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Checking device ready
+2026-03-13 12:30:10.092 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: isDeviceReady: enter
+2026-03-13 12:30:10.092 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: isDeviceReady: vendor id 0x14c3 found
+2026-03-13 12:30:10.095 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Saving device state
+2026-03-13 12:30:10.107 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Looking for PCIe Cap
+2026-03-13 12:30:10.107 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Clearing command register
+2026-03-13 12:30:10.107 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Waiting for transactions to clear
+2026-03-13 12:30:10.107 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: ::pciAdaptivePollMS offset:138 mask:32 timeout_ms:1000 mult:5
+2026-03-13 12:30:10.107 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Initiating FLR
+2026-03-13 12:30:10.208 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: pciFLR::0x693393db4849bfa3: f#1: Checking config access readiness
+2026-03-13 12:30:10.208 Df kernel[0:14c1] (AppleSunrise) AppleSunriseHALFunction: ::pciAdaptivePollMS offset:4 mask:1024 timeout_ms:60000 mult:10
+2026-03-13 12:30:10.355 E  configd[354:1208] [com.apple.iokit.cfplugin:default] start failed ((iokit/common) not permitted) for plugin for <private>
+2026-03-13 12:30:10.359 Df kernel[0:14ae] (AppleSunrise) AppleSunriseHALClient-kext: f#1: set function action of 1
+2026-03-13 12:30:10.359 Df kernel[0:14ae] (AppleSunrise) AppleSunriseHALFunction: setFunctionCrashAction:: setting function crash action 1
+2026-03-13 12:30:10.420 Df kernel[0:13aa] (AppleSunrise) AppleSunriseHALDevice:wifi-ifcal-fdr is populated. calFlag 87
+2026-03-13 12:30:10.420 Df kernel[0:13aa] (AppleSunrise) AppleSunriseHALDevice:wifi-ifcal-disconn is populated. calFlag 87
