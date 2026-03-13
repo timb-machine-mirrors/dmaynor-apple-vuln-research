@@ -187,3 +187,12 @@
 - [x] 256 selectors × 9 input variations = 2,304 probes — ALL return BadArg/Unsupported
 - [x] IOSurfaceRoot type=0 connection has no accessible selectors without framework-created IOSurface handles
 - [x] Attack surface requires IOSurface framework (creates object first, then uses selectors on it)
+
+### 9.8 NSXPC Protocol Confusion Testing ✅ COMPLETE
+- [x] Built nsxpc_confusion.m probe with 7 message formats (empty, NSXPC skeleton, invalid selector, null args, bogus archive, huge proxy, interface name)
+- [x] Tested 29 high-value services (authd, securityd, bluetooth, modelmanager, siriactionsd, Siri crashers, etc.)
+- [x] Result: NO differential behavior — all 29 services return identical responses regardless of NSXPC-formatted keys
+- [x] Services handle messages at raw XPC layer before NSXPC parsing — protocol confusion is NOT viable
+- [x] backupd.xpc generates unique UUID per message (minor: session token generation oracle)
+- [x] Siri crashers (3) confirmed: crash on ALL 7 formats, bug is pre-content (connection/receipt layer)
+- [x] Document findings — findings-air-m5/os/nsxpc-protocol-confusion.md
