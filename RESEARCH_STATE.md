@@ -313,11 +313,11 @@
 - [x] Document findings — findings/os/necp-heap-grooming-primitives.md. HIGH-QUALITY grooming primitive but limited by kalloc_type isolation.
 
 ### 9.4 AVD Video Decoder Exploitation Surface
-- [~] Trace VTDecompressionSession → mediaserverd → kernel IOKit path
-- [ ] Identify which UserClient/selectors mediaserverd uses for AVD
-- [ ] Build crafted video container (H.264/HEVC) with malformed NAL units targeting AVD
-- [ ] Test if malformed video reaches AVD hardware without pre-validation
-- [ ] Document findings — findings/hw/avd-exploitation-surface.md
+- [x] Trace VTDecompressionSession → mediaserverd → kernel IOKit path — KEY: mediaserverd ELIMINATED in macOS 26. Replaced by VTDecoderXPCService (per-app XPC). Path: VTDecompressionSession → VTDecoderXPCService → AppleVideoDecoder.bundle → AppleAVDUserClient (10 selectors, ExclusiveAccess-gated)
+- [x] Identify which UserClient/selectors mediaserverd uses for AVD — 10 selectors: createDecoder(0), destroyDecoder(1), submitDecodeCMD(2), mapMemory(3), unmapMemory(4), dumpDecoderState(5), setCryptSession(6), getDeviceType(7), setCallback(8), getClientInfo(9). All struct-in/struct-out. Notable: corruptSIODecryptDataBuffer + setupTestAppDecryption in prod kext
+- [x] Build crafted video container (H.264/HEVC) with malformed NAL units targeting AVD — built avd_nal_probe tool (tools/custom/avd-probe/), 10 test categories, 18 total test cases: valid/oversized/invalid-profile/truncated/huge-dims/corrupt/malformed-SEI/overflow-POC/max-refs/fuzz-SPS
+- [x] Test if malformed video reaches AVD hardware without pre-validation — ALL 18 tests reached kernel (DecodeFrame=noErr). VideoToolbox does NO pre-validation. 16x16 decoded successfully. 134MP (16384x8192) accepted with 25ms kernel alloc. 3-byte truncated slice forwarded. Invalid profile 255 forwarded. Two distinct error codes: -12909 (bad data) vs -8969 (malfunction)
+- [x] Document findings — findings/hw/avd-exploitation-surface.md, artifacts/avd-exploitation/
 
 ### 9.5 Combined Primitive Chain Analysis
 - [x] Map all confirmed unprivileged primitives — 31 primitives in 6 categories: 9 DoS, 4 info leak, 7 heap manipulation, 3 code signing/policy, 5 Apple Intelligence, 6 hardware/coprocessor
