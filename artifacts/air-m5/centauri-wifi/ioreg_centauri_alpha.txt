@@ -1,0 +1,213 @@
++-o CentauriAlpha  <class IOUserService, id 0x10000106a, registered, matched, active, busy 0 (242 ms), retain 25>
+  | {
+  |   "IOClass" = "IOUserService"
+  |   "kOSBundleDextUniqueIdentifier" = <bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>
+  |   "IOUserClass" = "CentauriAlpha"
+  |   "IOUserServerName" = "com.apple.driver.AppleCentauriAlpha"
+  |   "IOPMSystemOffPhase2Allow" = Yes
+  |   "PTM" = Yes
+  |   "TargetName" = "J813AP"
+  |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+  |   "IOPowerManagement" = {"ChildrenPowerState"=3,"DevicePowerState"=3,"CurrentPowerState"=3,"CapabilityFlags"=2,"MaxPowerState"=3,"PowerOverrideOn"=Yes}
+  |   "IOProviderClass" = "IOPCIDevice"
+  |   "LoggingProperties" = {"DirectoryName"="WiFi","LogIdentifier"="CentauriAlpha","LogFileName"="CentauriAlphaLogs","Owner"="com.apple.driver.AppleCentauriAlpha"}
+  |   "IOProbeScore" = 1000
+  |   "IOUserServerCDHash" = "58167803f9036e422cfaf02c2a21b66f11cbf382"
+  |   "UnexpectedDextTermination" = No
+  |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","NumMSIs"=10,"CentauriUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CentauriAlphaUserClient"},"IOProviderClass"="IOPCIDevice","IOPCITunnelCompatible"=Yes,"IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","LoggingProperties"={"DirectoryName"="WiFi","LogIdentifier"="CentauriAlpha","LogFileName"="CentauriAlphaLogs","Owner"="com.apple.driver.AppleCentauriAlpha"},"IOPCIMatch"="0x1902106b","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOUserServerName"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="com.apple.driver.AppleCentauriAlpha","IOPMSystemOffPhase2Allow"=Yes,"kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="CentauriAlpha"}
+  |   "IOUserClasses" = ("CentauriAlpha","CentauriSubsystem","IOService","OSObject")
+  |   "CFBundleIdentifierKernel" = "com.apple.kpi.iokit"
+  |   "IODEXTMatchCount" = 2
+  |   "IOMatchCategory" = "com.apple.driver.AppleCentauriAlpha"
+  |   "CFBundleIdentifier" = "com.apple.driver.AppleCentauriAlpha"
+  |   "NumMSIs" = 10
+  |   "IOUserServerOneProcess" = Yes
+  |   "AirshipDriverConfigName" = "t2026-CentauriAlpha"
+  |   "IOPCITunnelCompatible" = Yes
+  |   "CentauriUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CentauriAlphaUserClient"}
+  |   "BootComplete" = Yes
+  |   "IOPCIMatch" = "0x1902106b"
+  | }
+  | 
+  +-o CCPipe  <class CCIOService, id 0x10000106e, registered, matched, active, busy 0 (3 ms), retain 10>
+  | +-o CCLogStream  <class CCIOService, id 0x100001070, registered, matched, active, busy 0 (0 ms), retain 8>
+  +-o CCPipe  <class CCIOService, id 0x100001071, registered, matched, active, busy 0 (2 ms), retain 10>
+  | +-o CCDataStream  <class CCIOService, id 0x100001073, registered, matched, active, busy 0 (0 ms), retain 8>
+  +-o CCFaultReporter  <class CCIOService, id 0x100001074, registered, matched, active, busy 0 (0 ms), retain 7>
+  +-o AirshipDriverDKAlpha  <class IOUserService, id 0x100001083, registered, matched, active, busy 0 (223 ms), retain 14>
+  | +-o CentauriDebug  <class IOUserService, id 0x10000108c, registered, matched, active, busy 0 (42 ms), retain 11>
+  | | +-o CCPipe  <class CCIOService, id 0x10000108e, registered, matched, active, busy 0 (2 ms), retain 10>
+  | | | +-o CCLogStream  <class CCIOService, id 0x100001091, registered, matched, active, busy 0 (1 ms), retain 8>
+  | | +-o CCPluginNubAlpha  <class IOUserService, id 0x100001098, registered, matched, active, busy 0 (41 ms), retain 8>
+  | |   +-o CentauriDebugPluginCC  <class IOUserService, id 0x10000109d, registered, matched, active, busy 0 (4 ms), retain 10>
+  | |     +-o CCPipe  <class CCIOService, id 0x1000010f4, registered, matched, active, busy 0 (3 ms), retain 10>
+  | |     | +-o CCLogStream  <class CCIOService, id 0x1000010f5, registered, matched, active, busy 0 (0 ms), retain 8>
+  | |     +-o CCPipe  <class CCIOService, id 0x1000010f6, registered, matched, active, busy 0 (3 ms), retain 10>
+  | |       +-o CCLogStream  <class CCIOService, id 0x1000010f7, registered, matched, active, busy 0 (0 ms), retain 8>
+  | +-o AppleWLANDriver  <class IOUserService, id 0x10000108d, registered, matched, active, busy 0 (178 ms), retain 90>
+  |   +-o IO80211ReporterProxy  <class IOUserService, id 0x1000010a1, registered, matched, active, busy 0 (0 ms), retain 7>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010a8, registered, matched, active, busy 0 (5 ms), retain 16>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010b2, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010d9, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010e9, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001162, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010ac, registered, matched, active, busy 0 (5 ms), retain 12>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010b6, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010b9, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010ad, registered, matched, active, busy 0 (9 ms), retain 40>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010bf, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010da, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010db, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010dd, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010de, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010e0, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010ea, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010ec, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010ed, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010ef, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010f1, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001164, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001167, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001169, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x10000116a, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x10000116c, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010c2, registered, matched, active, busy 0 (3 ms), retain 12>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010c3, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010c5, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010c8, registered, matched, active, busy 0 (3 ms), retain 10>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010cb, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   +-o AppleWLANInterfaceSTA  <class IOUserNetworkWLAN, id 0x1000010d8, registered, matched, active, busy 0 (92 ms), retain 40>
+  |   | +-o IOSkywalkLegacyEthernet  <class IOSkywalkLegacyEthernet, id 0x10000114a, !registered, !matched, active, busy 0 (0 ms), retain 8>
+  |   | | +-o en0  <class IOSkywalkLegacyEthernetInterface, id 0x10000114f, registered, matched, active, busy 0 (1 ms), retain 13>
+  |   | |   +-o IONetworkStack  <class IONetworkStack, id 0x1000006ce, registered, matched, active, busy 0 (15 ms), retain 20>
+  |   | |     +-o IONetworkStackUserClient  <class IONetworkStackUserClient, id 0x100000e7a, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IOSkywalkNetworkBSDClient  <class IOSkywalkNetworkBSDClient, id 0x100001151, registered, matched, active, busy 0 (2 ms), retain 9>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001153, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001154, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001155, !registered, !matched, active, busy 0, retain 7>
+  |   | +-o TSNUserWiFiControlInterface  <class TSNUserWiFiControlInterface, id 0x100001158, !registered, !matched, active, busy 0 (1 ms), retain 7>
+  |   | | +-o TSNWiFiInterface  <class TSNWiFiInterface, id 0x100001159, registered, matched, active, busy 0 (1 ms), retain 6>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10000115c, !registered, !matched, active, busy 0, retain 7>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10000115d, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001186, !registered, !matched, active, busy 0, retain 7>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001216, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b2f, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b30, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b31, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b32, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10001574c, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10001574d, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10001574e, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10001574f, !registered, !matched, active, busy 0, retain 5>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010e3, registered, matched, active, busy 0 (3 ms), retain 10>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010e4, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   +-o AppleWLANInterfaceHotspot  <class IOUserNetworkWLAN, id 0x1000010e6, registered, matched, active, busy 0 (42 ms), retain 27>
+  |   | +-o IOSkywalkNetworkBSDClient  <class IOSkywalkNetworkBSDClient, id 0x10000114c, registered, matched, active, busy 0 (7 ms), retain 9>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001150, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10000115e, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10000117d, !registered, !matched, active, busy 0, retain 7>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b33, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b34, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b35, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b36, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015750, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015751, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015752, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015753, !registered, !matched, active, busy 0, retain 5>
+  |   +-o CCPipe  <class CCIOService, id 0x1000010e7, registered, matched, active, busy 0 (3 ms), retain 10>
+  |   | +-o CCLogStream  <class CCIOService, id 0x1000010e8, registered, matched, active, busy 0 (0 ms), retain 8>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x10000115a, !registered, !matched, active, busy 0, retain 8>
+  |   +-o AppleWLANInterfaceAWDL  <class IOUserNetworkWLAN, id 0x10000115f, registered, matched, active, busy 0 (13 ms), retain 30>
+  |   | +-o IOSkywalkNetworkBSDClient  <class IOSkywalkNetworkBSDClient, id 0x100001176, registered, matched, active, busy 0 (0 ms), retain 9>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100001179, !registered, !matched, active, busy 0, retain 8>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10000117c, !registered, !matched, active, busy 0, retain 7>
+  |   | +-o AppleWLANLowLatencyInterface  <class IOUserNetworkWLAN, id 0x10000117e, registered, matched, active, busy 0 (8 ms), retain 19>
+  |   | | +-o IOSkywalkNetworkBSDClient  <class IOSkywalkNetworkBSDClient, id 0x100001183, registered, matched, active, busy 0 (2 ms), retain 8>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b3b, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b3c, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b3d, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b3e, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015758, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015759, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10001575a, !registered, !matched, active, busy 0, retain 5>
+  |   | | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x10001575b, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o TSNUserWiFiControlInterface  <class TSNUserWiFiControlInterface, id 0x10000118d, !registered, !matched, active, busy 0 (3 ms), retain 7>
+  |   | | +-o TSNWiFiInterface  <class TSNWiFiInterface, id 0x10000118e, registered, matched, active, busy 0 (4 ms), retain 6>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b37, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b38, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b39, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100014b3a, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015754, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015755, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015756, !registered, !matched, active, busy 0, retain 5>
+  |   | +-o IO80211APIUserClient  <class IOUserUserClient, id 0x100015757, !registered, !matched, active, busy 0, retain 5>
+  |   +-o CCPipe  <class CCIOService, id 0x100001160, registered, matched, active, busy 0 (2 ms), retain 10>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001161, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   +-o CCPipe  <class CCIOService, id 0x100001170, registered, matched, active, busy 0 (2 ms), retain 10>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001172, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   +-o CCPipe  <class CCIOService, id 0x10000117f, registered, matched, active, busy 0 (3 ms), retain 10>
+  |   | +-o CCLogStream  <class CCIOService, id 0x100001180, registered, matched, active, busy 0 (1 ms), retain 8>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10000a037, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x10000a038, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10000a041, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10000a049, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10000a07f, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x10000a080, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10000a089, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10000a091, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000157d4, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x1000157d5, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000157d6, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000157fb, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x1000157fc, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000157fd, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015826, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015827, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015828, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015851, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015852, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015853, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10001587c, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x10001587d, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10001587e, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000158a7, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x1000158a8, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000158a9, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000158d2, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x1000158d3, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000158d4, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000158ff, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015900, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015901, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10001592a, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x10001592b, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x10001592c, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015955, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015956, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015957, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015980, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015981, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015982, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000159ab, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x1000159ac, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000159ad, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000159d6, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x1000159d7, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x1000159d8, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a01, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015a02, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a03, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a2c, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015a2d, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a2e, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a57, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015a58, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a59, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a82, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015a83, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015a84, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015aad, !registered, !matched, active, busy 0, retain 5>
+  |   +-o AppleWLANWDUserClient  <class IOUserUserClient, id 0x100015aae, !registered, !matched, active, busy 0, retain 6>
+  |   +-o AppleWLANCLIUserClient  <class IOUserUserClient, id 0x100015aaf, !registered, !matched, active, busy 0, retain 5>
+  +-o CentauriSubsystemPCI  <class IOUserService, id 0x100001084, registered, matched, active, busy 0 (0 ms), retain 9>
+

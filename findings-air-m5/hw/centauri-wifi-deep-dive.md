@@ -239,6 +239,210 @@ CentauriAlphaController::addSacFreq(uint64, uint, uint)
 CentauriAlphaController::removeSacFreq(uint64, uint, uint)
 ```
 
+## WiFi 7 (802.11be) Implementation
+
+### Confirmed WiFi 7 Support
+
+System profiler confirms: `Supported PHY Modes: 802.11 a/b/g/n/ac/ax/be`
+- Full 6GHz band support: 97 channels (1-233 in 6GHz)
+- Currently connected via 802.11ax (WiFi 7 available but AP-dependent)
+- Target board: J813AP (MacBook Air M5)
+
+### MLO (Multi-Link Operation) Implementation
+
+MLO is Apple's first multi-link WiFi implementation. Key symbols found:
+
+```cpp
+// MLO Core Functions
+IO80211BSSBeacon::parseMloIe(IEEEExtensionIEHeader*)     // Parse MLO IE from beacons
+IO80211BssManager::setMloContext(apple_mlo_context&)      // Set MLO connection context
+IO80211BssManager::isMloConnection()                       // Check if current connection is MLO
+ACIConnectionAdapter::getMloInfo(IO80211BufferCursor&, apple_mlo_context*) // Get MLO info from firmware
+ACIConnectionAdapter::initMldGlobalConfiguration()         // Initialize MLD (Multi-Link Device) config
+ACIStationAdapter::startInterface(mloAddrArray&)           // Start interface with MLO addresses
+ACIStationAdapter::reconfigureInterface(mloAddrArray&)     // Reconfigure for MLO changes
+
+// MLD (Multi-Link Device) Support
+IO80211BSSBeacon::isMld()                                  // Is this an MLD beacon?
+IO80211BSSBeacon::getMldAddress()                          // Get MLD MAC address
+IO80211BSSBeacon::mldAddressMatches(ether_addr)            // Match MLD addresses
+WCLDeviceConfiguration::isMldEnabled()                     // Is MLD enabled in config?
+WCLDeviceConfiguration::setMldAllow(bool)                  // Enable/disable MLD
+WCLDeviceConfiguration::isAvoid2gMldLink()                 // Avoid 2.4GHz for MLO links
+WCLJoinRequest::setMldEnabled(bool)                        // Enable MLD for join
+
+// MLO Statistics
+IO80211LQMData::setMLOTrafficSwitchState(uint)            // Track MLO traffic switches
+ACIStatisticsAdapter::printMloInfoStats(...)               // Print MLO statistics
+ACIStatisticsAdapter::convertMloInfoReport(...)            // Convert MLO stats from firmware
+// Debug strings show: mloLinkAddCnt, mloLinkDeleteCnt, mloPrefBandChangeCnt, numOfMloLinks
+
+// MLO Debug
+ACIDebugAdapter::dumpMloStatus(char*, uint, uint)          // Dump MLO status
+WCLCoreDbg::cmdWCLSetMloEnabled(apple80211_debug_command*, WCLController*) // Debug: toggle MLO
+```
+
+**Security note**: `cmdWCLSetMloEnabled` is a debug command that can toggle MLO. If the debug interface is reachable, this could force link reconfiguration. The `mlo-enable` string suggests this is also a configurable property.
+
+### EHT (Extremely High Throughput) Support
+
+```cpp
+IO80211BSSBeacon::parseEhtOp(io80211EhtOperationIe*, overrideChannelContext&)  // Parse EHT Operation IE
+IO80211BSSBeacon::isEhtEnabled()                           // Check EHT capability
+IO80211BSSBeacon::overrideChannel(io80211EhtOperationIe*, io80211HeOperationIe*,
+    io80211VhtOperationIe*, io80211HtInfo*, io80211DsParams*)  // Channel override chain (EHT→HE→VHT→HT)
+WCLDeviceConfiguration::isEhtSupported()                   // Is EHT supported?
+```
+
+The `overrideChannel` function is the **channel negotiation chain** — it processes EHT, HE, VHT, and HT operations in priority order. This is complex parsing of untrusted beacon data.
+
+**Security note**: The `txRatePreambleEnable=eht` debug string confirms EHT preamble support. The EHT Operation IE parsing handles bandwidth negotiation, which is a classic attack surface in WiFi drivers.
+
+### ACI Adapter Architecture (29 Hardware Abstraction Classes)
+
+The Apple Centauri Interface (ACI) layer provides 29 adapter classes (960 total symbols):
+
+| Adapter | Function | Security Relevance |
+|---------|----------|-------------------|
+| ACIStationAdapter | STA management, MLO | MLO address arrays, join logic |
+| ACIConnectionAdapter | Connection lifecycle, MLO | MLD config, association |
+| ACIAxAdapter | 802.11ax/be features | MIMO config, UL-OFDMA, channel width |
+| ACIScanAdapter | Scanning | Untrusted beacon parsing |
+| ACIRoamAdapter | Roaming | Roam triggers, candidate evaluation |
+| ACIAwdlAdapter | AWDL/AirDrop | Peer management, LLW sessions |
+| ACINanAdapter | NAN (WiFi-Aware) | Discovery, publish/subscribe |
+| ACINanDataAdapter | NAN data path | NDP, data transfer |
+| ACIIPCAdapter | Firmware IPC | Ring management, packet allocation |
+| ACICommanderAdapter | Command queue | Sync/async commands to firmware |
+| ACIDebugAdapter | Debug | MLO status dump, debug commands |
+| ACIGASAdapter | GAS (ANQP) | Hotspot 2.0 queries |
+| ACIHotspotAdapter | SoftAP | Hotspot configuration |
+| ACIRegulatoryAdapter | Regulatory/DFS | Country codes, channel restrictions |
+| ACIEventAdapter (4 variants) | Events | STA, AWDL, Hotspot, NAN event handlers |
+| ACIRXPktFilterAdapter | RX filtering | Packet filter rules |
+| ACIStatisticsAdapter | Stats/counters | MLO info reports |
+| ACIBGScanAdapter | Background scan | Scan scheduling |
+| ACIChanSpecAdapter | Channel spec | Channel management |
+| ACILoggerAdapter | Logging | Debug logging |
+| ACIMgmtAdapter | Management | Management frame handling |
+| ACINetAdapter | Network | Network interface |
+| ACISystemAdapter | System | Power, lifecycle |
+| ACIWnmAdapter | WNM | 802.11v WNM operations |
+| ACICrashLog | Crash handling | Firmware crash log parsing |
+
+## IOCTL Handler Enumeration
+
+### APPLE80211_IOC_ Count: 578
+
+578 unique APPLE80211_IOC_ IOCTL identifiers found in the DriverKit shared cache. For comparison, Neo's MediaTek MT7932 Sunrise driver had 486 WiFi IOCTLs — CentauriAlpha has **19% more** (92 additional).
+
+### IOCTL Breakdown by Category
+
+| Category | Count | Notes |
+|----------|-------|-------|
+| NAN (WiFi-Aware) | 89 | Largest category |
+| AWDL (AirDrop) | 82 | Substantial |
+| STATS | 57 | Telemetry/monitoring |
+| **WCL (new)** | **41** | WiFi Controller Layer — new to Centauri |
+| SCAN | 28 | Scan control |
+| P2P | 13 | Peer-to-peer |
+| ROAM | 13 | Roaming |
+| Other | 255 | Core WiFi, PHY, security, etc. |
+
+### WCL IOCTLs (New to Centauri — 41 commands)
+
+The WCL (WiFi Controller Layer) is Apple's new WiFi management layer, unique to CentauriAlpha. These 41 IOCTLs control join/leave, scanning, roaming, QoS, and link management:
+
+Key WCL IOCTLs of security interest:
+- `WCL_ASSOCIATE` / `WCL_REASSOC` — connection management
+- `WCL_ACTION_FRAME` — arbitrary action frame transmission
+- `WCL_BSS_INFO` / `WCL_EXTENDED_BSS_INFO` — BSS information (parsing untrusted data)
+- `WCL_LINK_STATE_UPDATE` / `WCL_LINK_UP_DONE` — link state machine
+- `WCL_ULOFDMA_STATE` — UL-OFDMA (WiFi 6/7 feature)
+- `WCL_TX_RX_LATENCY` — latency measurement
+- `WCL_SET_ROAM_LOCK` — roam locking (ties into MLO)
+- `WCL_WNM_OFFLOAD` / `WCL_WNM_OPS` — WNM operations
+
+### IOCTL vs IOUC Transition
+
+CentauriAlpha supports both legacy IOCTL and the new IOUC (IO UserClient) path:
+- `wlan.disableIOCTL` boot-arg disables legacy path
+- `wlan.useIOUCWhenPossible` boot-arg prefers IOUC path
+- `shouldPanicOnIOCTL` — debug: panic on IOCTL (testing IOUC migration)
+- The IOUC path uses `IO80211APIUserClient::ExternalMethod` dispatch with methods:
+  - `extRunDriverCommand` — run arbitrary driver command
+  - `extRunLargeBufferCommand` — large buffer variant
+  - `extMapUserBuffer` — map user buffer into driver
+  - `extSubscribeEvent` — subscribe to WiFi events
+  - `extEventMonitorInit/Exit` — event monitoring
+  - `extQueryIsDKSupported` — check DriverKit support
+  - `extQueryUseIOUCEventPipe` — query IOUC event pipe usage
+  - `extQueryUseIOUCWhenPossible` — query IOUC preference
+
+### IO80211APIUserClient ExternalMethod Table
+
+8 external methods in IO80211APIUserClient — this is the primary API surface:
+
+| # | Method | Purpose | Security Note |
+|---|--------|---------|---------------|
+| 0 | extRunDriverCommand | Execute any driver command | Main dispatch — routes to all IOCTLs |
+| 1 | extRunLargeBufferCommand | Large buffer command | Potential for large allocation abuse |
+| 2 | extMapUserBuffer | Map user buffer | Memory mapping into driver space |
+| 3 | extSubscribeEvent | Subscribe to events | Event notification |
+| 4 | extEventMonitorInit | Initialize event monitor | Event pipe setup |
+| 5 | extEventMonitorExit | Cleanup event monitor | Cleanup path |
+| 6 | extQueryIsDKSupported | Query DriverKit support | Info leak |
+| 7 | extQueryUseIOUCWhenPossible | Query IOUC preference | Info leak |
+
+### WCL Debug Commands (20 commands, potentially reachable)
+
+```
+cmdWCLStart / cmdWCLStop / cmdWCLTerminate    — WiFi controller lifecycle
+cmdWCLSetMloEnabled                            — Toggle MLO (WiFi 7)
+cmdWCLGetOmiStatus                             — OMI (Operating Mode Indication)
+cmdWCLDebbounceTest                            — Debounce testing
+cmdWCRoamProfileTest                           — Roam profile testing
+cmdWCPnoTest / cmdWCForcePnoTest               — PNO (Preferred Network Offload) test
+cmdScanCache / cmdScanDwellTime                — Scan parameters
+cmdSoiConfig                                    — SOI configuration
+cmdSISOMode                                     — SISO (Single-Input Single-Output) mode
+cmdForceTdRec                                   — Force TD recommendation
+cmdAllowPscScan                                 — Allow PSC (Preferred Scanning Channel) scan
+cmdWD                                           — WiFi diagnostics
+cmdLastRomStatus                                — Last ROM status
+```
+
+## Unprivileged IOServiceOpen Probe Results
+
+### All WiFi UserClients BLOCKED
+
+Probe tested all CentauriAlpha-related IOKit services with IOServiceOpen types 0-3 from unprivileged (UID 501):
+
+| Service Class | IOUserClass | Result |
+|---------------|-------------|--------|
+| IOUserNetworkWLAN | AppleWLANInterfaceSTA | **kIOReturnNotPrivileged** |
+| IOUserNetworkWLAN | AppleWLANInterfaceHotspot | **kIOReturnNotPrivileged** |
+| IOUserNetworkWLAN | AppleWLANInterfaceAWDL | **kIOReturnNotPrivileged** |
+| IOUserNetworkWLAN | AppleWLANLowLatencyInterface | **kIOReturnNotPrivileged** |
+| CCIOService (all instances) | Various | **kIOReturnNotPrivileged** or 0xe00002e2 |
+| IOUserService (all instances) | Various | **kIOReturnNotPrivileged** or kIOReturnExclusiveAccess |
+
+**Zero services accessible from unprivileged.** `IOUserNetworkWLAN` class provides kernel-level gating identical to Neo's WiFi behavior.
+
+The `AppleWLANCLIUserClient` has explicit entitlement checks: "failed in entitlement check" error string confirms runtime entitlement validation beyond IOKit class gating.
+
+### Comparison vs Neo (MT7932 Sunrise)
+
+| Aspect | Neo (MT7932 Sunrise) | Air (Centauri Alpha) |
+|--------|---------------------|---------------------|
+| WiFi UserClient access | kIOReturnNotPrivileged | kIOReturnNotPrivileged |
+| Gating mechanism | IOUserNetworkWLAN class | IOUserNetworkWLAN class |
+| allow-any-userclient | YES (but irrelevant for WiFi) | NO |
+| Additional entitlement checks | No | Yes (AppleWLANCLIUserClient) |
+| BT UserClient access | OPEN (allow-any) | BLOCKED (no allow-any) |
+
+WiFi security is identical on both platforms. The critical difference remains BT — Neo's Sunrise BT has `allow-any-userclient-access` while CentauriBeta does not.
+
 ## Security Analysis
 
 ### UserClient Attack Surface (Largest of the Three)
@@ -290,11 +494,28 @@ The `AddSACFrequency/RemoveSACFrequency/ClearSACFrequency` methods handle RF spe
 6. Pure Apple code (no third-party WiFi firmware handler like bcmwl/iwl)
 7. Structured ACIPC protocol with ring constraints
 
-### Recommended Fuzzing Targets
+### Over-the-Air Attack Surface (No IOServiceOpen needed)
 
-1. **IO80211APIUserClient ExternalMethod dispatch** - Largest external API surface
-2. **EAPOL ring** - Pre-authentication attack vector
-3. **Monitor ring** - Raw frame processing
-4. **cmd-request ring** - Command injection into firmware
-5. **data-tx ring with multi-count 166** - Ring selection/routing logic
-6. **AppleWLANCLIUserClient** - CLI command parsing
+The most promising attack vector is **over-the-air** — crafted WiFi frames processed by the firmware and driver without any IOKit access:
+
+1. **EHT Operation IE parsing** (`parseEhtOp`) — processes untrusted beacon data with complex bandwidth negotiation
+2. **MLO IE parsing** (`parseMloIe`) — processes Multi-Link element from beacons, new and complex
+3. **MLD address matching** — `mldAddressMatches` compares addresses from untrusted beacons
+4. **Channel override chain** — `overrideChannel` processes EHT→HE→VHT→HT in priority order from untrusted data
+5. **EAPOL ring** — pre-authentication frames processed before any auth completes
+6. **WNM operations** — 802.11v management frames (BSS transition, sleep mode, etc.)
+7. **NAN discovery** — WiFi-Aware frames processed during peer discovery (89 NAN IOCTLs)
+8. **AWDL peer management** — AirDrop frames (82 AWDL IOCTLs)
+9. **GAS/ANQP** — Hotspot 2.0 query frames
+
+### Recommended Fuzzing Targets (Prioritized)
+
+1. **OTA beacon parsing** (EHT/MLO IEs) — Zero-click, untrusted input, new protocol
+2. **IO80211APIUserClient ExternalMethod dispatch** — 8 methods routing to 578 IOCTLs
+3. **EAPOL ring** — Pre-authentication attack vector
+4. **WCL IOCTLs** (41 new commands) — New, untested code paths
+5. **Monitor ring** — Raw frame processing
+6. **cmd-request ring** — Command injection into firmware
+7. **data-tx ring with multi-count 166** — Ring selection/routing logic
+8. **AppleWLANCLIUserClient** — CLI command parsing (entitlement-gated but rich surface)
+9. **MLO link reconfiguration** — `reconfigureInterface(mloAddrArray&)` — dynamic link changes
