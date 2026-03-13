@@ -359,3 +359,24 @@
 - [x] Probe AVD DRM selectors (setCryptSession, corruptSIODecryptDataBuffer) for reachability — setCryptSession reachable only via legitimate DRM playback (FairPlay entitlement required). corruptSIODecryptDataBuffer is internal kernel method, NOT a UserClient selector. setupTestAppDecryption gated by internal build check. Public CryptorSubsampleAuxiliaryData API exists but DRM path skipped without valid cryptor.
 - [x] Monitor for kernel panics/crashes during AVD stress testing — No panics or crashes triggered. All dimension tests and DRM analysis completed safely.
 - [x] Document findings — findings/hw/avd-crash-hunting.md + findings/hw/avd-drm-reachability-analysis.md
+
+## Phase 11: Second-Order Service & XPC Attack Surface
+
+### 11.1 ANE XPC (aned) Unprivileged Attack Surface
+- [~] Enumerate aned XPC protocol methods via class-dump / nm of AppleNeuralEngine.framework
+- [ ] Build XPC client to connect to com.apple.appleneuralengine and probe available methods
+- [ ] Test model submission via XPC path — can unprivileged app submit crafted ANE model?
+- [ ] Analyze aned sandbox profile — what resources can aned access if compromised?
+- [ ] Document findings
+
+### 11.2 AVD Multi-Frame Temporal Fuzzing
+- [ ] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists
+- [ ] Test temporal prediction bugs — invalid POC values, ref pic list reordering, MMCO corruption
+- [ ] Test HEVC decode path with same mutation strategies (different NAL types, tile boundaries)
+- [ ] Document findings
+
+### 11.3 AppleKeyStore MobileKeyBag XPC Path
+- [ ] Enumerate MobileKeyBag.framework exports and XPC services (MKB* functions)
+- [ ] Test if MKB functions route through different authorization than IOKit selectors
+- [ ] Probe keybag operations accessible without entitlements via MKB API
+- [ ] Document findings
