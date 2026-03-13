@@ -2,6 +2,23 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 10.5 PARTIAL: AVD Crash Hunting (dims + DRM done, fuzzer deferred)
+
+**Dimension boundary testing:**
+- 3 distinct validation layers found: FormatDesc (131K px/axis), Session (1 GigaPixel = 2^22 MBs), Hardware (dual error modes)
+- Hardware dual error mode: -8969 fast-reject (dims <64 or >4096), -12909 deep decode (64-4096px range)
+- 1GP sessions allocate ~1GB DMA buffers proportionally with NO DAPF — timing confirms (150ms for 1GP)
+- No crashes or panics from any dimension testing
+
+**DRM selector reachability analysis:**
+- `setCryptSession` (sel 6): reachable only via legitimate FairPlay DRM content — requires FairPlayIOKit entitlement chain
+- `corruptSIODecryptDataBuffer`: internal kernel method, NOT a UserClient selector — only triggered in SIO DRM error paths
+- `setupTestAppDecryption`: gated by `"internal build"` check, not in production
+- Public `CryptorSubsampleAuxiliaryData` API can be set from unprivileged but DRM path skipped without valid cryptor
+- Full DRM architecture documented: FairPlay → CoreMedia → VTDecoderXPC → AppleVideoDecoder.bundle → AppleAVD
+
+**Remaining:** Structure-aware H.264 fuzzer (deferred to future iteration — target the 64px-4096px deep decode range)
+
 ### 2026-03-13 — Phase 10.4 COMPLETE: ANE VirtANEModel Struct Reverse Engineering
 
 **VirtANEModel struct fully reversed from AppleNeuralEngine.framework:**
