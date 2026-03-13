@@ -1,0 +1,1462 @@
+=== XPC Reply Data Extraction ===
+Platform: MacBook Air M5 (T8142)
+Targeting security-sensitive services that returned data
+
+--- PRIORITY 1: Security-Critical ---
+
+=== com.apple.authd ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"_status" => <int64: 0x839c17a25bb4b46f>: -60005
+}
+
+=== com.apple.securityd.systemkeychain ===
+  empty → <dictionary: 0x101140f60> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x101141500> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101140920>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x1011415f0> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  op=status → <dictionary: 0x101141020> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x1011415b0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141520>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141650> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x101141240> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1011412a0>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141320> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x101141460> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1011414c0>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141500> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1011414e0>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141520> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141450>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141490> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141510>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141b80> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141840>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141880> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+
+=== com.apple.securityd.xpc ===
+  empty → <dictionary: 0x101140f60> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x101141500> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101140920>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x1011415f0> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  op=status → <dictionary: 0x101141020> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x1011415b0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141520>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141650> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x101141240> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1011412a0>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141320> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x101141460> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1011414c0>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141500> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1011414e0>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141520> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141450>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141490> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141510>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141b80> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x101141840>: { length = 69 bytes, contents = 0x314330170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0x839c17a25bb3e6c7>: -50
+		"domain" => <string: 0x101141880> { string cache = 0x0, length = 21, contents = "NSOSStatusErrorDomain" }
+	}
+}
+
+=== com.apple.security.syspolicy ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x839c17a25bbbc877>: -67048
+}
+
+=== com.apple.security.translocation ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x83e3e85da44c1807>: 22
+}
+
+=== com.apple.fairplaydeviceidentityd ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb694af>: -44669
+}
+
+=== com.apple.containermanagerd ===
+  empty → <dictionary: 0x101140f60> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141500> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  op=status → <dictionary: 0x101141020> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141520> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141640> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141860> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+
+=== com.apple.containermanagerd.system ===
+  empty → <dictionary: 0x101140f60> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141500> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  op=status → <dictionary: 0x101141020> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141520> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141640> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x101141860> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"ReplyErrorExtended" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"ErrorType" => <uint64: 0x8363e85da44c1af7>: 72
+		"ErrorCategory" => <uint64: 0x8363e85da44c18af>: 3
+		"ErrorPOSIXErrno" => <uint64: 0x8363e85da44c18b7>: 0
+	}
+	"ReplyCacheable" => <bool: 0x20bc281f0>: true
+}
+
+=== com.apple.logd.admin ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  op=status → <dictionary: 0x101140fb0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorcode" => <uint64: 0x8363e85da44c18bf>: 1
+}
+
+=== com.apple.tailspind ===
+  empty → <dictionary: 0x101140ee0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"tailspin_succeeded" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.ecosystem.processreporter ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18f7>: 8
+}
+
+=== com.apple.nehelper ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  op=status → <dictionary: 0x101140fb0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result-code" => <int64: 0x83e3e85da44c1807>: 22
+}
+
+=== com.apple.pcapd-local ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  command=status → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"command" => <string: 0x1011417b0> { string cache = 0x0, length = 6, contents = "status" }
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+
+--- PRIORITY 2: Data-Rich ---
+
+=== com.apple.bluetooth.xpc ===
+  empty → <dictionary: 0x101140f20> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x1011414c0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x101140920> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x101141520> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  op=status → <dictionary: 0x101140fe0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x1011414e0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x101141540> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x101141570> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x1011414b0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x101141510> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x101141540> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x101141590> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x1011415f0> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x101141620> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x101141610> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x101141640> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x101141710> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x101141740> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x9dcc20030> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x9dcc20060> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errO" => <dictionary: 0x9dcc1c060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"errC" => <int64: 0x839c17a25bb336cf>: -6705
+		"errD" => <string: 0x9dcc20030> { string cache = 0x0, length = 13, contents = "CBErrorDomain" }
+		"errM" => <string: 0x9dcc20060> { string cache = 0x0, length = 15, contents = "No message type" }
+	}
+}
+
+=== com.apple.bluetooth.BTPacketLogger ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"RequiresAuth" => <bool: 0x20bc281f0>: true
+}
+
+=== com.apple.mDNSResponder.control ===
+  empty → <dictionary: 0x101140ee0> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  op=status → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  op=list → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  op=info → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  command=status → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  type=query → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  action=get → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+  request=version → <dictionary: 0x9dcc18100> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"id" => <uint64: 0x8363e85da44c18b7>: 0
+	"error" => <int64: 0x839c17a25bb336df>: -6707
+}
+
+=== com.apple.mDNSResponder.log_utility ===
+  empty → <dictionary: 0x101140f20> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x1011414c0> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  op=status → <dictionary: 0x101140fe0> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x101141510> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x1011414e0> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x1011415c0> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x1011416a0> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x101141780> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x101141800> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"DaemonReplyStatusToClient" => <uint64: 0x8363e85da44c18af>: 3
+	"ErrorDescription" => <string: 0x101141500> { string cache = 0x0, length = 33, contents = "Client is missing the entitlement" }
+}
+
+=== com.apple.cfprefsd.daemon ===
+  empty → <dictionary: 0x101140f20> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x1011414c0> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  op=status → <dictionary: 0x101140fe0> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x101141510> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x1011414e0> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x1011415c0> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x1011416a0> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x101141780> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x101141800> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"CFPreferencesErrorType" => <int64: 0x83e3e85da44c18bf>: 1
+	"CFPreferencesErrorDescription" => <string: 0x101141500> { string cache = 0x0, length = 42, contents = "Unsupported CFPreferences Daemon Operation" }
+}
+
+=== com.apple.modelmanager ===
+  empty → <dictionary: 0x1011410e0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141850> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141880> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x101140d50> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140fd0>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141010> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141040> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141010>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141050> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141080> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011416e0>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141720> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141750> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011417c0>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140fd0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141000> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f20>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140f60> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140f90> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f30>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141000>: { length = 297 bytes, contents = 0x130b02140000000015130a11080000000000000069706345... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.mobileassetd.v2 ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"Result" => <int64: 0x83e3e85da44c18af>: 3
+}
+
+=== com.apple.siriactionsd.xpc ===
+  empty → <dictionary: 0x101141060> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141790> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011417c0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x101141120> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141620>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141660> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141690> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141790>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x1011417d0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141800> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141420>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141460> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141490> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141500>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141540> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141570> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141350>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141390> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011413c0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011413a0>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141470>: { length = 212 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.analyticsd ===
+  empty → <dictionary: 0x101140ee0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x101140920> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  op=status → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x1011412e0> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  op=list → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x101140fe0> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  op=info → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x101141230> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  command=status → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x101141300> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  type=query → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x101141970> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  action=get → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x1011415c0> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+  request=version → <dictionary: 0x9dcc18100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <string: 0x9dcc20030> { string cache = 0x0, length = 12, contents = "not entitled" }
+}
+
+=== com.apple.diagnosticpipeline.tasking.service ===
+  empty → <dictionary: 0x101140f60> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x101141500> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  op=status → <dictionary: 0x101141020> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x101141560> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x101141680> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x1011418a0> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x101141980> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x101141a60> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x101141ae0> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 2, transaction: 0, voucher = 0x0, contents =
+	"TaskingServiceReplyType" => <uint64: 0x8363e85da44c18b7>: 0
+	"TaskingAdminRequest_RejectionReason" => <string: 0x1011417e0> { string cache = 0x0, length = 48, contents = "Unknown, missing, or invalid client message type" }
+}
+
+=== com.apple.diagnosticservicesd ===
+  empty → <dictionary: 0x101140fa0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141590> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011415c0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x1011410e0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f20>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140f60> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011411e0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f30>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x1011412f0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141320> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011414c0>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141500> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141990> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011413d0>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141410> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141440> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011414b0>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x1011414f0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141b50> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141500>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011417f0>: { length = 68 bytes, contents = 0x130a1107000000000000006661696c757265001400000000... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.ecosystem.rosetta ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"result" => <int64: 0x83e3e85da44c18bf>: 1
+}
+
+--- PRIORITY 3: AI / Intelligence ---
+
+=== com.apple.ProactiveSummarization.server ===
+  empty → <dictionary: 0x101140fe0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141690> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011416c0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x1011410a0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011415a0>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x1011415e0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141750> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141380>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x1011413c0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011413f0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011415a0>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x1011415e0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141a90> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011415c0>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141600> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141b50> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141550>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141590> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011415c0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011415a0>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011415b0>: { length = 97 bytes, contents = 0x130a1105000000000000006572726f720014000000001513... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.omniSearch.search ===
+  empty → <dictionary: 0x101140fa0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141600> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141630> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x101140c20> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141550>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140d20> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140d50> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140de0>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140e20> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140e50> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141030>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141a00> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141a30> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f20>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140f60> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140f90> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141000>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141040> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141bc0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141050>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dc804030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dc804060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141810>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dc804030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dc804060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.omniSearch.personalSearch ===
+  empty → <dictionary: 0x101140fa0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141600> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141630> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x101140c20> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141550>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140d20> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140d50> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140de0>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140e20> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140e50> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141030>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141a00> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141a30> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f20>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101140f60> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101140f90> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141000>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141040> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141bc0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141050>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141810>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.omniSearch.answerSynthesis ===
+  empty → <dictionary: 0x101140fa0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141600> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141630> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x1011410e0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011411e0>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141220> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141250> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140f30>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141360> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141390> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141530>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141570> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141a00> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141440>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141480> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011414b0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141520>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141560> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141bc0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141570>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dc804030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dc804060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141810>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dc804030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dc804060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.omniSearch.echo ===
+  empty → <dictionary: 0x101140fa0> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101140920>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141600> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141630> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=status → <dictionary: 0x101141060> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141560>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141670> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x1011416a0> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x1011412f0>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141330> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141360> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141510>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141550> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141a00> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141420>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141460> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141490> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141500>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x101141540> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x101141570> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141550>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 5, transaction: 0, voucher = 0x0, contents =
+	"_CodableBody" => <data: 0x101141570>: { length = 34 bytes, contents = 0x130a110e00000000000000696e76616c6964526571756573... }
+	"_CodableOutOfLine4CodableObject" => <array: 0x9dcc20030> { count = 0, capacity = 0, contents =
+	}
+	"_CodableOutOfLine" => <array: 0x9dcc20060> { count = 0, capacity = 0, contents =
+	}
+	"_CodableCoderVersion" => <int64: 0x83e3e85da44c18bf>: 1
+	"_CodableIsSync" => <bool: 0x20bc28210>: false
+}
+
+=== com.apple.spotlight.SearchAgent ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+
+=== com.apple.spotlight.ImportAgent ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+
+=== com.apple.spotlight.IndexAgent ===
+  empty → <dictionary: 0x101140ec0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=status → <dictionary: 0x101140f80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=list → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  op=info → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  command=status → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  type=query → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  action=get → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+  request=version → <dictionary: 0x9dcc18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"status" => <int64: 0x839c17a25bb3e74f>: -1
+}
+
+=== Extraction complete ===

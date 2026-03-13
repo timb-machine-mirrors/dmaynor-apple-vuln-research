@@ -1,0 +1,21 @@
+  [sel 31/256] success=0 interesting=0 hang=0 crash=0
+  [sel 63/256] success=0 interesting=0 hang=0 crash=0
+  [sel 95/256] success=0 interesting=0 hang=0 crash=0
+  [sel 127/256] success=0 interesting=0 hang=0 crash=0
+  [sel 159/256] success=0 interesting=0 hang=0 crash=0
+  [sel 191/256] success=0 interesting=0 hang=0 crash=0
+  [sel 223/256] success=0 interesting=0 hang=0 crash=0
+  [sel 255/256] success=0 interesting=0 hang=0 crash=0
+=== IOSurface Systematic Selector Fuzzer ===
+Platform: MacBook Air M5 (T8142)
+Testing selectors 0-255 with 9 input variations each
+
+Opened IOSurfaceRoot connection
+
+
+=== SUMMARY ===
+Selectors tested: 256 × 9 = 2304 probes
+SUCCESS:     0
+INTERESTING: 0
+HANG:        0
+CRASH:       0  *** SECURITY RELEVANT ***
