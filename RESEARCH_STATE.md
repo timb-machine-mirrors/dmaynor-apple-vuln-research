@@ -354,7 +354,7 @@
 - [x] Document findings — findings/os/ane-virtanemodel-struct-layout.md — Complete struct layout (2640B), C header, selector map, calling convention analysis, access control assessment, probe tools
 
 ### 10.5 AVD Malformed NAL Crash Hunting
-- [ ] Build structure-aware AVD fuzzer — valid H.264 bitstream with targeted corruptions in slice data (target 64px-4096px "deep decode" range where hardware processes data)
+- [~] Build structure-aware AVD fuzzer — valid H.264 bitstream with targeted corruptions in slice data (target 64px-4096px "deep decode" range where hardware processes data)
 - [x] Test dimension boundary conditions — 3 layers found: FormatDesc 131K px/axis, Session 1 GigaPixel (2^22 MBs), Hardware dual error (-8969 fast-reject vs -12909 deep decode). No crashes. Tool: avd_dim_probe.m
 - [x] Probe AVD DRM selectors (setCryptSession, corruptSIODecryptDataBuffer) for reachability — setCryptSession reachable only via legitimate DRM playback (FairPlay entitlement required). corruptSIODecryptDataBuffer is internal kernel method, NOT a UserClient selector. setupTestAppDecryption gated by internal build check. Public CryptorSubsampleAuxiliaryData API exists but DRM path skipped without valid cryptor.
 - [x] Monitor for kernel panics/crashes during AVD stress testing — No panics or crashes triggered. All dimension tests and DRM analysis completed safely.
