@@ -320,8 +320,8 @@
 - [ ] Document findings — findings/hw/avd-exploitation-surface.md
 
 ### 9.5 Combined Primitive Chain Analysis
-- [ ] Map all confirmed unprivileged primitives — AMFI flush, NECP alloc, IOSurface jetsam, voucher creation, BT coredump/reset
-- [ ] Analyze which primitives can be combined for escalation chains
-- [ ] Test IOSurface jetsam (kill secinitd/cryptexd) + AMFI flush timing
-- [ ] Test NECP heap grooming + voucher UAF potential
-- [ ] Document findings — findings/analysis/combined-primitive-chains.md
+- [x] Map all confirmed unprivileged primitives — 31 primitives in 6 categories: 9 DoS, 4 info leak, 7 heap manipulation, 3 code signing/policy, 5 Apple Intelligence, 6 hardware/coprocessor
+- [x] Analyze which primitives can be combined for escalation chains — 8 chains analyzed: Chain E (NECP+IOSurface DoS) HIGH feasibility, Chain D (Intelligence pref injection) MEDIUM, all others LOW or BLOCKED
+- [x] Test IOSurface jetsam + AMFI flush timing — LOW feasibility: TXM/SSV/CS_KILL prevent code signing bypass even with daemon kill + cache flush
+- [x] Test NECP heap grooming + voucher UAF potential — BLOCKED: 6 independent mitigations (zone isolation, task_swap removed, SET_VALUE_HANDLE blocked, zone_require, content extraction empty, deduplication)
+- [x] Document findings — findings/analysis/combined-primitive-chains.md. Top 5 directions: (1) Intelligence E2E validation, (2) BT SendImage state machine RE, (3) NECP same-zone type search, (4) AMFI sel 16 boot state RE, (5) ANE VirtANEModel RE

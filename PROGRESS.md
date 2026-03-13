@@ -2,6 +2,40 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 9.5 COMPLETE: Combined Primitive Chain Analysis
+
+**31 confirmed unprivileged primitives mapped across 6 categories, 8 attack chains analyzed:**
+- **Chain E (NECP exhaust + IOSurface jetsam): HIGH** — fully confirmed dual-vector security daemon kill. NECP floods kernel wired memory (225MB/sec), IOSurface kills specific daemons (cryptexd, secinitd) via jetsam. Creates sandbox initialization gap.
+- **Chain D (Apple Intelligence pref injection): MEDIUM** — setup confirmed (pref injection persists, content delivery via Reminders), needs manual Siri UI query to trigger tool execution. 540 tools auto-execute at risk level 2.
+- **All kernel exploitation chains: LOW or BLOCKED** — `kalloc_type` isolation, `zone_require`, TXM hardware validation, SSV, and voucher hardening collectively prevent cross-zone UAF and code signing bypass.
+- **Top 5 future directions:** (1) Intelligence E2E manual validation, (2) BT SendImage assertion bypass via Ghidra RE, (3) NECP same-zone compatible-type search, (4) AMFI sel 16 TXM binary RE, (5) ANE VirtANEModel struct RE.
+
+### 2026-03-13 — Phase 9.3 COMPLETE: NECP Kernel Heap Grooming
+
+**High-quality kernel heap grooming primitive characterized:**
+- ~2KB per client in `kalloc.2048`, 13.4us/alloc (6.7% CoV), 0.6us/free (10.4% CoV)
+- Hole filling confirmed: freed slots reused (0 additional wired pages on refill)
+- 96% content-controlled (510 of 531 bytes), all byte values stored faithfully
+- Individual UUID-based deallocation for surgical hole creation
+- Main limitation: `kalloc_type` isolation (18 NECP `site.struct` tags) prevents cross-type confusion
+- No per-process limits, no rate limiting, no jetsam visibility, no entitlement required
+
+### 2026-03-13 — Phase 9.2 COMPLETE: Voucher Trap Exploitation Primitives
+
+**Voucher subsystem substantially hardened post-CVE-2019-6225 (6 major mitigations):**
+- `task_swap_mach_voucher` REMOVED (KERN_NOT_SUPPORTED)
+- `SET_VALUE_HANDLE` blocked for ALL keys (KERN_INVALID_CAPABILITY)
+- Dedicated 56-byte `ipc_vouchers` zone with `zone_require` enforcement
+- Content extraction returns sz=0 for all keys
+- Remaining surface: `thread_set_mach_voucher` race potential, BANK key AUTO_REDEEM/SEND_PREPROCESS
+
+### 2026-03-13 — Phase 9.1 COMPLETE: AMFI flushAllValidations Race Analysis
+
+**TOCTOU race NOT exploitable -- 5 defense layers:**
+- `cs_blob_reset_cache()` is single atomic increment of `cs_blob_generation_count`
+- SSV, TXM GL0, permanent blob invalidation on write, page-level hashing, CS_KILL
+- Residual value: low-severity DoS (forced revalidation) and theoretical chain primitive
+
 ### 2026-03-13 — Phase 8.4 COMPLETE: AMFI UserClient Struct-Aware Static Analysis
 
 **18 selectors mapped (0-17)** via dual static RE approach: AMFI private framework disassembly (24 exported functions, AMFIConnection class) + Phase 5.4 IOKit scan cross-reference. Dual IPC architecture: IOKit UserClient (18 sel, kernel-direct) + XPC (11 methods to amfid, profile mgmt/SEP/MDM).
