@@ -7,7 +7,15 @@
 
 set -euo pipefail
 
-REPO_DIR="$HOME/apple-vuln-research"
+# Auto-detect repo dir — try both common locations
+if [ -d "$HOME/code/apple-vuln-research/.git" ]; then
+    REPO_DIR="$HOME/code/apple-vuln-research"
+elif [ -d "$HOME/apple-vuln-research/.git" ]; then
+    REPO_DIR="$HOME/apple-vuln-research"
+else
+    echo "ERROR: Cannot find apple-vuln-research repo. Clone it first."
+    exit 1
+fi
 PROMPT_FILE="$REPO_DIR/RESEARCH_PROMPT_AIR.md"
 STATE_FILE="$REPO_DIR/RESEARCH_STATE_AIR.md"
 LOG_DIR="$REPO_DIR/logs"
