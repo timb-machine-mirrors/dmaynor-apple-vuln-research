@@ -1,0 +1,731 @@
+=== keybagd entitlements ===
+Executable=/usr/libexec/keybagd
+[Dict]
+	[Key] com.apple.apfs.wvek
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.config.bind_kek_to_kb
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.config.set.user_uuid
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.device
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.device.verify
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.escrow.create
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.filevault
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.stash.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.hwmanager
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.seshat
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.CacheDelete
+	[Value]
+		[Array]
+			[String] CLIENT_ENTITLEMENT
+			[String] PURGE_ENTITLEMENT
+	[Key] com.apple.private.WebClips.read-write
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.migrate-musr-system-keychain
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.persona-mgmt
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.persona.modify
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.container-manager
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.datavault.controller
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.disk-device-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.syncbubble-keychain
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.usermanagerhelper
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.vfs.dataless-manipulation
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.vfs.dataless-resolver
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.xpc.launchd.userspace-reboot
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.xpc.launchd.userspace-reboot-now
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.xpc.persona-creator
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.xpc.persona-manager
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.enterprise-volume-access
+	[Value]
+		[Bool] true
+
+=== keybagd launch plist ===
+{
+  "EnablePressuredExit" => true
+  "EnvironmentVariables" => {
+    "__CF_USER_TEXT_ENCODING" => "0x0:0:0"
+    "__CFPREFERENCES_AVOID_DAEMON" => "1"
+  }
+  "Label" => "com.apple.mobile.keybagd"
+  "LaunchEvents" => {
+    "com.apple.notifyd.matching" => {
+      "com.apple.mobile.keybagd.first_unlock" => {
+        "Notification" => "com.apple.mobile.keybagd.first_unlock"
+      }
+    }
+  }
+  "MachServices" => {
+    "com.apple.mobile.keybagd.mach" => true
+    "com.apple.mobile.keybagd.xpc" => true
+  }
+  "OnDemand" => true
+  "POSIXSpawnType" => "Interactive"
+  "ProgramArguments" => [
+    0 => "/usr/libexec/keybagd"
+    1 => "-t"
+    2 => "15"
+  ]
+  "RunAtLoad" => true
+}
+
+=== keybagd launchctl info ===
+system/com.apple.mobile.keybagd = {
+	active count = 4
+	path = /System/Library/LaunchDaemons/com.apple.mobile.keybagd.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /usr/libexec/keybagd
+	arguments = {
+		/usr/libexec/keybagd
+		-t
+		15
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		MallocSpaceEfficient => 1
+		__CF_USER_TEXT_ENCODING => 0x0:0:0
+		__CFPREFERENCES_AVOID_DAEMON => 1
+		XPC_SERVICE_NAME => com.apple.mobile.keybagd
+	}
+
+	domain = system
+	minimum runtime = 10
+	base minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 340
+	immediate reason = speculative
+	forks = 0
+	execs = 1
+	initialized = 1
+	trampolined = 1
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 1)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = (never exited)
+
+	event triggers = {
+		com.apple.mobile.keybagd.space_repetition => {
+			keepalive = 0
+			service = com.apple.mobile.keybagd
+			stream = com.apple.xpc.activity
+			monitor = com.apple.UserEventAgent-System
+			descriptor = {
+				"_SequenceNumber" => 2
+				"Interval" => 3600
+				"AllowBattery" => true
+				"Priority" => "Maintenance"
+			}
+		}
+		com.apple.mobile.keybagd.data-analytics => {
+			keepalive = 0
+			service = com.apple.mobile.keybagd
+			stream = com.apple.xpc.activity
+			monitor = com.apple.UserEventAgent-System
+			descriptor = {
+				"_SequenceNumber" => 2
+				"Interval" => 86400
+				"AllowBattery" => true
+				"Priority" => "Maintenance"
+			}
+		}
+		com.apple.mobile.keybagd.first_unlock => {
+			keepalive = 0
+			service = com.apple.mobile.keybagd
+			stream = com.apple.notifyd.matching
+			monitor = com.apple.notifyd
+			descriptor = {
+				"Notification" => "com.apple.mobile.keybagd.first_unlock"
+			}
+		}
+	}
+
+	endpoints = {
+		"com.apple.mobile.keybagd.xpc" = {
+			port = 0x6003
+			active = 1
+			managed = 1
+			reset = 0
+			hide = 0
+			watching = 0
+		}
+		"com.apple.mobile.keybagd.mach" = {
+			port = 0x7403
+			active = 0
+			managed = 1
+			reset = 0
+			hide = 0
+			watching = 0
+		}
+	}
+
+	event channels = {
+		"com.apple.xpc.activity" = {
+			port = 0x1c003
+			active = 1
+			managed = 1
+			reset = 0
+			hide = 0
+			watching = 0
+		}
+		"com.apple.notifyd.matching" = {
+			port = 0x6103
+			active = 1
+			managed = 1
+			reset = 0
+			hide = 0
+			watching = 0
+		}
+	}
+
+	resource coalition = {
+		ID = 247
+		type = resource
+		state = active
+		active count = 1
+		name = com.apple.mobile.keybagd
+	}
+
+	jetsam coalition = {
+		ID = 248
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.apple.mobile.keybagd
+	}
+
+	spawn type = interactive (4)
+	jetsam priority = 180
+	jetsam memory limit (active, soft) = 15 MB
+	jetsam memory limit (inactive, soft) = 15 MB
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	exponential throttling grace limit = 10
+
+	properties = runatload | supports transactions | supports pressured exit | inferred program | system service | exponential throttling | tle system
+}
+
+=== applekeystored entitlements ===
+Executable=/usr/libexec/applekeystored
+[Dict]
+	[Key] com.apple.apfs.wvek
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.config.bind_kek_to_kb
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.config.set.user_uuid
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.device
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.domain.select
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.filevault
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.stash.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.mobileactivationd.spi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.install
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.OpenDirectory
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.Preboot
+	[Value]
+		[Bool] true
+
+=== applekeystored launch plist ===
+{
+  "EnablePressuredExit" => true
+  "EnableTransactions" => true
+  "Label" => "com.apple.applekeystored"
+  "MachServices" => {
+    "com.apple.applekeystored" => true
+    "com.apple.applekeystored.notification" => true
+  }
+  "ProcessType" => "Adaptive"
+  "Program" => "/usr/libexec/applekeystored"
+}
+
+=== applekeystored launchctl info ===
+system/com.apple.applekeystored = {
+	active count = 0
+	path = /System/Library/LaunchDaemons/com.apple.applekeystored.plist
+	type = LaunchDaemon
+	state = not running
+
+	program = /usr/libexec/applekeystored
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		MallocSpaceEfficient => 1
+		XPC_SERVICE_NAME => com.apple.applekeystored
+	}
+
+	domain = system
+	minimum runtime = 10
+	base minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit reason = JETSAM_REASON_MEMORY_IDLE_EXIT
+	last jetsam exit details = JETSAM_REASON_MEMORY_IDLE_EXIT
+
+	endpoints = {
+		"com.apple.applekeystored" = {
+			port = 0x2f71f
+			active = 0
+			managed = 1
+			reset = 0
+			hide = 0
+			watching = 1
+		}
+		"com.apple.applekeystored.notification" = {
+			port = 0x2f6ab
+			active = 0
+			managed = 1
+			reset = 0
+			hide = 0
+			watching = 1
+		}
+	}
+
+	resource coalition = {
+		ID = 553
+		type = resource
+		state = active
+		active count = 1
+		name = com.apple.applekeystored
+	}
+
+	jetsam coalition = {
+		ID = 554
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.apple.applekeystored
+	}
+
+	spawn type = adaptive (6)
+	jetsam priority = 40
+	jetsam memory limit (active, soft) = 15 MB
+	jetsam memory limit (inactive, hard) = 15 MB
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	exponential throttling grace limit = 10
+
+	properties = supports transactions | supports pressured exit | system service | exponential throttling | tle system
+}
+
+=== applekeystored sandbox profile ===
+(version 1)
+
+(deny default)
+
+(import "system.sb")
+
+(allow file-read*)
+
+(allow file-read*
+        (literal "/usr/libexec")
+        (literal "/usr/libexec/applekeystored")
+        (literal "/usr/sbin")
+        (literal "/usr/sbin/securityd"))
+
+(allow file-read* file-write*
+       (subpath "/System/Volumes/Preboot")
+       (mount-relative-subpath "/private/var/keybags")
+       (regex #"/Keychains($|/)")
+       (subpath "/private/var/db/mds"))
+
+(allow file-write*
+       (mount-relative-subpath "/private/var/db/dslocal/nodes/Default")
+       (subpath                "/private/var/db/dslocal/nodes/Default"))
+
+(allow mach-lookup
+       (global-name "com.apple.mobileactivationd")
+       (global-name "com.apple.SecurityServer")
+       (global-name "com.apple.ocspd")
+       (global-name "com.apple.mobile.keybagd.xpc"))
+
+(allow iokit-open
+       (iokit-user-client-class "AppleAPFSUserClient")
+       (iokit-user-client-class "AppleCredentialManagerUserClient")
+       (iokit-user-client-class "AppleKeyStoreUserClient"))
+
+(allow ipc-posix-shm
+       (ipc-posix-name "apple.shm.notification_center")
+       (ipc-posix-name "com.apple.AppleDatabaseChanged"))
+
+(allow system-audit)
+
+=== securityd launchctl info ===
+system/com.apple.securityd = {
+	active count = 2
+	path = /System/Library/LaunchDaemons/com.apple.securityd.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /usr/sbin/securityd
+	arguments = {
+		/usr/sbin/securityd
+		-i
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		MallocSpaceEfficient => 1
+		__CF_USER_TEXT_ENCODING => 0x0:0:0
+		__CFPREFERENCES_AVOID_DAEMON => 1
+		XPC_SERVICE_NAME => com.apple.securityd
+	}
+
+	domain = system
+	minimum runtime = 10
+	base minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 366
+	immediate reason = speculative
+	forks = 0
+	execs = 1
+	initialized = 1
+	trampolined = 1
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 1)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = (never exited)
+
+	endpoints = {
+		"com.apple.SecurityServer" = {
+			port = 0x9903
+			active = 1
+			managed = 1
+			reset = 1
+			hide = 0
+			watching = 0
+		}
+	}
+
+	resource coalition = {
+		ID = 299
+		type = resource
+		state = active
+		active count = 1
+		name = com.apple.securityd
+	}
+
+	jetsam coalition = {
+		ID = 300
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.apple.securityd
+	}
+
+	spawn type = interactive (4)
+	jetsam priority = 140
+	jetsam memory limit (active, soft) = 60 MB
+	jetsam memory limit (inactive, soft) = 60 MB
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	resource limits = {
+		maxfiles (soft) => 2000
+	}
+
+	exponential throttling grace limit = 10
+
+	properties = runatload | supports transactions | inferred program | system service | exponential throttling | tle system
+}
+
+=== AppleSEPKeyStore kext Info.plist ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "English"
+  "CFBundleExecutable" => "AppleSEPKeyStore"
+  "CFBundleIdentifier" => "com.apple.driver.AppleSEPKeyStore"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "AppleSEPKeyStore"
+  "CFBundlePackageType" => "KEXT"
+  "CFBundleShortVersionString" => "2"
+  "CFBundleSignature" => "????"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "2"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2118"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2118"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "IOKitPersonalities" => {
+    "AppleKeyStore" => {
+      "IOClass" => "AppleKeyStore"
+      "IOMatchCategory" => "AppleKeyStore"
+      "IOPlatformWakeAction" => 1000
+      "IOProviderClass" => "IOResources"
+      "IOResourceMatch" => "IOKit"
+      "IOUserClientClass" => "AppleKeyStoreUserClient"
+    }
+    "AppleKeyStoreTest" => {
+      "IOClass" => "AppleKeyStoreTest"
+      "IOMatchCategory" => "AppleKeyStoreTest"
+      "IOPlatformWakeAction" => 1000
+      "IOProviderClass" => "IOResources"
+      "IOResourceMatch" => "IOKit"
+      "IOUserClientClass" => "AppleKeyStoreTestUserClient"
+    }
+  }
+  "LSMinimumSystemVersion" => "26.3"
+  "NSHumanReadableCopyright" => "Copyright © 2009-2016 Apple Inc. All rights reserved."
+  "OSBundleCompatibleVersion" => "1.0"
+  "OSBundleLibraries" => {
+    "com.apple.driver.AppleCredentialManager" => "1.0"
+    "com.apple.driver.AppleEffaceableStorage" => "1.0.0"
+    "com.apple.driver.AppleMobileFileIntegrity" => "1.0.2"
+    "com.apple.driver.AppleSEPManager" => "1.0.0"
+    "com.apple.driver.AppleUSBTDM" => "1.0.0"
+    "com.apple.driver.IOSlaveProcessor" => "1.0.0"
+    "com.apple.iokit.IOCryptoAcceleratorFamily" => "1.0.0"
+    "com.apple.kec.corecrypto" => "1.0"
+    "com.apple.kpi.bsd" => "8.0"
+    "com.apple.kpi.iokit" => "8.0"
+    "com.apple.kpi.libkern" => "8.0"
+    "com.apple.kpi.mach" => "8.0"
+    "com.apple.kpi.private" => "8.0"
+    "com.apple.kpi.unsupported" => "8.0"
+  }
+  "OSBundleRequired" => "Root"
+}
+
+=== AppleKeyStore IOKit registry ===
++-o AppleKeyStore  <class AppleKeyStore, id 0x100000281, registered, matched, active, busy 0 (1955 ms), retain 102>
+    {
+      "IOClass" = "AppleKeyStore"
+      "CFBundleIdentifier" = "com.apple.driver.AppleSEPKeyStore"
+      "IOProviderClass" = "IOResources"
+      "IOPlatformWakeAction" = 1000
+      "IOUserClientClass" = "AppleKeyStoreUserClient"
+      "IOPowerManagement" = {"CapabilityFlags"=2,"MaxPowerState"=1,"CurrentPowerState"=1}
+      "IOResourceMatch" = "IOKit"
+      "IOProbeScore" = 0
+      "IOMatchedAtBoot" = Yes
+      "IOMatchCategory" = "AppleKeyStore"
+      "IOGeneralInterest" = "IOCommand is not serializable"
+      "IOPersonalityPublisher" = "com.apple.driver.AppleSEPKeyStore"
+      "CFBundleIdentifierKernel" = "com.apple.driver.AppleSEPKeyStore"
+    }
+    
+
+
+=== AppleKeyStoreTest IOKit registry ===
++-o AppleKeyStoreTest  <class AppleKeyStoreTest, id 0x100000282, !registered, !matched, active, busy 0, retain 4>
+    {
+      "IOProbeScore" = 0
+      "CFBundleIdentifier" = "com.apple.driver.AppleSEPKeyStore"
+      "IOMatchCategory" = "AppleKeyStoreTest"
+      "IOClass" = "AppleKeyStoreTest"
+      "IOPersonalityPublisher" = "com.apple.driver.AppleSEPKeyStore"
+      "IOPlatformWakeAction" = 1000
+      "IOProviderClass" = "IOResources"
+      "CFBundleIdentifierKernel" = "com.apple.driver.AppleSEPKeyStore"
+      "IOUserClientClass" = "AppleKeyStoreTestUserClient"
+      "IOMatchedAtBoot" = Yes
+      "IOResourceMatch" = "IOKit"
+    }
+    
+
+
+=== AppleKeyStoreUserClient count ===
+Active UserClient instances: 94
+
+=== AppleFDEKeyStore kext ===
+   48    0 0xfffffe0007391f50 0xade      0xade      com.apple.driver.AppleFDEKeyStore (28.30) 201A7B4B-51C8-3020-A93B-003F6C4C34B8 <47 10 9 8 7 6 5 3>
+   73    0 0xfffffe0007586650 0x55d4     0x55d4     com.apple.driver.AppleSEPKeyStore (2) 3FCD0FC4-F0A3-3891-B0F0-5E4B755A4ADC <72 47 45 44 41 21 17 10 9 8 7 6 5 3>
+=== Processes with AppleKeyStoreUserClient open ===
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000984, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000997, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x1000009a4, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x1000009ed, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x1000009f2, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x1000009f6, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x1000009fe, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000a09, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000a0e, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000a10, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000a24, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000a2d, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000a7d, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000aba, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000abc, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000ae5, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b1c, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b2a, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b3e, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b69, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b6c, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b6f, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b70, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b75, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000b83, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bb6, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bbd, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bc0, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bc6, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bca, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bd4, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000bdb, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c06, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c08, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c18, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c1b, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c1c, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c21, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c24, !registered, !matched, active, busy 0, retain 6>
+  +-o AppleKeyStoreUserClient  <class AppleKeyStoreUserClient, id 0x100000c27, !registered, !matched, active, busy 0, retain 6>
+
+=== Check if unprivileged open works ===
+(Cannot test directly - would need C program)
+
+=== keybagd binary info ===
+/usr/libexec/keybagd: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
+/usr/libexec/keybagd (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/usr/libexec/keybagd (for architecture arm64e):	Mach-O 64-bit executable arm64e
+Executable=/usr/libexec/keybagd
+Identifier=com.apple.keybagd
+Format=Mach-O universal (x86_64 arm64e)
+CodeDirectory v=20400 size=1642 flags=0x2000(library-validation) hashes=41+7 location=embedded
+Platform identifier=26
+Hash type=sha256 size=32
+CandidateCDHash sha256=e179c20a87c12e90449e3f042f2327603306147b
+CandidateCDHashFull sha256=e179c20a87c12e90449e3f042f2327603306147be6508866c7673ac6fdc9dedf
+Hash choices=sha256
+CMSDigest=e179c20a87c12e90449e3f042f2327603306147be6508866c7673ac6fdc9dedf
+CMSDigestType=2
+CDHash=e179c20a87c12e90449e3f042f2327603306147b
+Signature size=4442
+Authority=Software Signing
+Authority=Apple Code Signing Certification Authority
+Authority=Apple Root CA
+Signed Time=Jan 16, 2026 at 10:15:47 AM
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements count=1 size=68
+
+=== applekeystored binary info ===
+/usr/libexec/applekeystored: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
+/usr/libexec/applekeystored (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/usr/libexec/applekeystored (for architecture arm64e):	Mach-O 64-bit executable arm64e
+Executable=/usr/libexec/applekeystored
+Identifier=com.apple.applekeystored
+Format=Mach-O universal (x86_64 arm64e)
+CodeDirectory v=20400 size=2929 flags=0x0(none) hashes=81+7 location=embedded
+Platform identifier=26
+Hash type=sha256 size=32
+CandidateCDHash sha256=f9ffdd83cfd10cf66b5409afc5b5d6ba17c263ce
+CandidateCDHashFull sha256=f9ffdd83cfd10cf66b5409afc5b5d6ba17c263ce08827deb93d79e48d84cde42
+Hash choices=sha256
+CMSDigest=f9ffdd83cfd10cf66b5409afc5b5d6ba17c263ce08827deb93d79e48d84cde42
+CMSDigestType=2
+CDHash=f9ffdd83cfd10cf66b5409afc5b5d6ba17c263ce
+Signature size=4442
+Authority=Software Signing
+Authority=Apple Code Signing Certification Authority
+Authority=Apple Root CA
+Signed Time=Jan 28, 2026 at 11:48:08 PM
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements count=1 size=72
+=== XPC Service Accessibility (unprivileged) ===
+com.apple.mobile.keybagd.xpc: connection interrupted (accepted then dropped - may check entitlements on message)
+com.apple.mobile.keybagd.mach: no reply (Mach service, different protocol)
+com.apple.applekeystored: connection interrupted (accepted then dropped)
+com.apple.SecurityServer: connection interrupted (accepted then dropped)
+
+All 4 services ACCEPT the initial connection but interrupt/drop on message.
+This suggests entitlement checks happen at the message handler level, not connection level.
+This is an attack surface — the XPC message parsing code runs before entitlement rejection.

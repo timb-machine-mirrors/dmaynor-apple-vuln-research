@@ -1,0 +1,191 @@
+=== AppleKeyStoreUserClient External Method Probing ===
+Opened WITHOUT entitlements from unprivileged process
+
+Return code legend:
+  0x00000000 = SUCCESS
+  0xe00002c2 = kIOReturnBadArgument (selector exists, needs args)
+  0xe00002c1 = kIOReturnNotPermitted (entitlement required)
+  0xe00002bc = kIOReturnUnsupported (selector doesn't exist)
+  0xe00002e2 = kIOReturnNotReadable
+  0xe00002f0 = kIOReturnNoMemory
+
+AppleKeyStoreUserClient opened successfully.
+Probing external method selectors 0-50...
+
+  selector  0: SUCCESS (no args needed, outputCnt=16)
+  selector  1: SUCCESS (no args needed, outputCnt=16)
+  selector  2: EXISTS (needs args, ret=0xe00002c2)
+  selector  3: EXISTS (needs args, ret=0xe00002c2)
+  selector  4: EXISTS (needs args, ret=0xe00002c2)
+  selector  5: ret=0xe00002c1 (outputCnt=16)
+  selector  6: EXISTS (needs args, ret=0xe00002c2)
+  selector  7: EXISTS (needs args, ret=0xe00002c2)
+  selector  8: EXISTS (needs args, ret=0xe00002c2)
+  selector  9: EXISTS (needs args, ret=0xe00002c2)
+  selector 10: EXISTS (needs args, ret=0xe00002c2)
+  selector 11: EXISTS (needs args, ret=0xe00002c2)
+  selector 12: EXISTS (needs args, ret=0xe00002c2)
+  selector 13: EXISTS (needs args, ret=0xe00002c2)
+  selector 14: EXISTS (needs args, ret=0xe00002c2)
+  selector 15: EXISTS (needs args, ret=0xe00002c2)
+  selector 16: SUCCESS (no args needed, outputCnt=16)
+  selector 17: EXISTS (needs args, ret=0xe00002c2)
+  selector 18: EXISTS (needs args, ret=0xe00002c2)
+  selector 19: ret=0xe00002e2 (outputCnt=16)
+  selector 20: ret=0xe00002c1 (outputCnt=16)
+  selector 21: ret=0xe00002c1 (outputCnt=16)
+  selector 22: ret=0xe00002c1 (outputCnt=16)
+  selector 23: EXISTS (needs args, ret=0xe00002c2)
+  selector 24: EXISTS (needs args, ret=0xe00002c2)
+  selector 25: EXISTS (needs args, ret=0xe00002c2)
+  selector 26: EXISTS (needs args, ret=0xe00002c2)
+  selector 27: EXISTS (needs args, ret=0xe00002c2)
+  selector 28: EXISTS (needs args, ret=0xe00002c2)
+  selector 29: EXISTS (needs args, ret=0xe00002c2)
+  selector 30: EXISTS (needs args, ret=0xe00002c2)
+  selector 31: EXISTS (needs args, ret=0xe00002c2)
+  selector 32: EXISTS (needs args, ret=0xe00002c2)
+  selector 33: ret=0xe00002c1 (outputCnt=16)
+  selector 34: ret=0xe00002c1 (outputCnt=16)
+  selector 35: EXISTS (needs args, ret=0xe00002c2)
+  selector 36: ret=0xe00002c1 (outputCnt=16)
+  selector 37: ret=0xe00002c1 (outputCnt=16)
+  selector 38: ret=0xe00002c1 (outputCnt=16)
+  selector 39: ret=0xe00002c1 (outputCnt=16)
+  selector 40: EXISTS (needs args, ret=0xe00002c2)
+  selector 41: ret=0xe00002c1 (outputCnt=16)
+  selector 42: EXISTS (needs args, ret=0xe00002c2)
+  selector 43: EXISTS (needs args, ret=0xe00002c2)
+  selector 44: EXISTS (needs args, ret=0xe00002c2)
+  selector 45: EXISTS (needs args, ret=0xe00002c2)
+  selector 46: EXISTS (needs args, ret=0xe00002c2)
+  selector 47: EXISTS (needs args, ret=0xe00002c2)
+  selector 48: EXISTS (needs args, ret=0xe00002c2)
+  selector 49: EXISTS (needs args, ret=0xe00002c2)
+  selector 50: EXISTS (needs args, ret=0xe00002c2)
+
+Probing struct method selectors 0-50...
+
+  selector  0: SUCCESS (struct, outsize=4096)
+  selector  1: SUCCESS (struct, outsize=4096)
+  selector  2: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector  3: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector  4: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector  5: ret=0xe00002c1 (struct, outsize=4096)
+  selector  6: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector  7: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector  8: ret=0xe00002e2 (struct, outsize=4096)
+  selector  9: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 10: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 11: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 12: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 13: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 14: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 15: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 16: SUCCESS (struct, outsize=4096)
+  selector 17: ret=0xe00002f0 (struct, outsize=4096)
+  selector 18: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 19: ret=0xe00002e2 (struct, outsize=4096)
+  selector 20: ret=0xe00002c1 (struct, outsize=4096)
+  selector 21: ret=0xe00002c1 (struct, outsize=4096)
+  selector 22: ret=0xe00002c1 (struct, outsize=4096)
+  selector 23: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 24: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 25: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 26: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 27: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 28: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 29: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 30: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 31: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 32: ret=0xe00002e2 (struct, outsize=4096)
+  selector 33: ret=0xe00002c1 (struct, outsize=4096)
+  selector 34: ret=0xe00002c1 (struct, outsize=4096)
+  selector 35: ret=0xe00002f0 (struct, outsize=4096)
+  selector 36: ret=0xe00002c1 (struct, outsize=4096)
+  selector 37: ret=0xe00002c1 (struct, outsize=4096)
+  selector 38: ret=0xe00002c1 (struct, outsize=4096)
+  selector 39: ret=0xe00002c1 (struct, outsize=4096)
+  selector 40: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 41: ret=0xe00002c1 (struct, outsize=4096)
+  selector 42: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 43: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 44: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 45: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 46: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 47: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 48: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 49: EXISTS (struct, needs proper args, ret=0xe00002c2)
+  selector 50: EXISTS (struct, needs proper args, ret=0xe00002c2)
+
+--- Selectors 51-120 ---
+  selector  51: ret=0xe00002c1
+  selector  52: EXISTS (needs args)
+  selector  53: ret=0xe00002c1
+  selector  54: ret=0xe00002c1
+  selector  55: EXISTS (needs args)
+  selector  56: EXISTS (needs args)
+  selector  57: EXISTS (needs args)
+  selector  58: EXISTS (needs args)
+  selector  59: ret=0xe00002c1
+  selector  60: ret=0xe00002c1
+  selector  61: ret=0xe00002c1
+  selector  62: ret=0xe00002c1
+  selector  63: EXISTS (needs args)
+  selector  64: EXISTS (needs args)
+  selector  65: ret=0xe00002c1
+  selector  66: ret=0xe00002c1
+  selector  67: ret=0xe00002c1
+  selector  68: EXISTS (needs args)
+  selector  69: EXISTS (needs args)
+  selector  70: EXISTS (needs args)
+  selector  71: EXISTS (needs args)
+  selector  72: EXISTS (needs args)
+  selector  73: EXISTS (needs args)
+  selector  74: ret=0xe00002c1
+  selector  75: ret=0xe00002c1
+  selector  76: ret=0xe00002c1
+  selector  77: ret=0xe00002c1
+  selector  78: ret=0xe00002c1
+  selector  79: ret=0xe00002c1
+  selector  80: ret=0xe00002c1
+  selector  81: ret=0xe00002c1
+  selector  82: EXISTS (needs args)
+  selector  83: ret=0xe00002c1
+  selector  84: ret=0xe00002c1
+  selector  85: ret=0xe00002c1
+  selector  86: ret=0xe00002c1
+  selector  87: ret=0xe00002c1
+  selector  88: EXISTS (needs args)
+  selector  89: EXISTS (needs args)
+  selector  90: EXISTS (needs args)
+  selector  91: EXISTS (needs args)
+  selector  92: EXISTS (needs args)
+  selector  93: ret=0xe00002c1
+  selector  94: EXISTS (needs args)
+  selector  95: EXISTS (needs args)
+  selector  96: EXISTS (needs args)
+  selector  97: EXISTS (needs args)
+  selector  98: EXISTS (needs args)
+  selector  99: ret=0xe00002c1
+  selector 100: EXISTS (needs args)
+  selector 101: EXISTS (needs args)
+  selector 102: EXISTS (needs args)
+  selector 103: EXISTS (needs args)
+  selector 104: ret=0xe00002c1
+  selector 105: ret=0xe00002c1
+  selector 106: EXISTS (needs args)
+  selector 107: EXISTS (needs args)
+  selector 108: ret=0xe00002c1
+  selector 109: EXISTS (needs args)
+  selector 110: ret=0xe00002c1
+  selector 111: ret=0xe00002c1
+  selector 112: EXISTS (needs args)
+  selector 113: EXISTS (needs args)
+  selector 114: ret=0xe00002c1
+  selector 115: ret=0xe00002c1
+  selector 116: EXISTS (needs args)
+  selector 117: EXISTS (needs args)
+  selector 118: ret=0xe00002c1
+  selector 119: ret=0xe00002c1
+  selector 120: ret=0xe00002c1

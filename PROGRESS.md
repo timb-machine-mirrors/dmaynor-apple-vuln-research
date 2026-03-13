@@ -2,6 +2,30 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 11.3 COMPLETE: MobileKeyBag Unprivileged Information Disclosure
+
+**MKB framework C API accessible without entitlements:**
+
+**Passcode policy disclosure (MKBGetDeviceConfigurations):**
+- MaxUnlockAttempts = 10 (wipe threshold)
+- GracePeriod = 300 (5 min auto-lock grace)
+- BackOffDelay = 5 (no exponential backoff)
+- EscrowPasscodePeriod = 604800 (7 days)
+- GroupUUID + UserUUID leaked
+- InactivityRebootEnabled = 0
+
+**Lock state + failed attempt counter (MKBGetDeviceLockStateInfo):**
+- fa = 0 (failed attempts — attacker knows remaining tries)
+- ls = 0 (lock state — 0=unlocked)
+- boff = 0 (backoff timer)
+- state = 0x6000014 (keybag FSM state)
+
+**8 additional info queries all work from unprivileged:**
+Lock state, content protection, unlock history, screen lock, key stash support
+
+**Darwin notify tokens for real-time monitoring:**
+com.apple.mobile.keybagd.lock_status, passcode_threshold, user_changed, user_started
+
 ### 2026-03-13 — Phase 11.1 COMPLETE: ANE XPC Attack Surface — 3 Vulnerabilities Found
 
 **13 XPC methods reachable without entitlements via com.apple.appleneuralengine:**

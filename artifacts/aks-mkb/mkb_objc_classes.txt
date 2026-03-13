@@ -1,0 +1,193 @@
+=== MobileKeyBag.framework ObjC/Class analysis ===
+
+Note: dyld_info -objc cannot read live objc info from shared cache.
+Extracting class information from exports and strings instead.
+
+=== MKB Exported Functions (C API) ===
+        0x000053D8  _MKBDeviceFormattedForContentProtection
+        0x00001130  _MKBDeviceGetGracePeriod
+        0x00004AB4  _MKBDeviceLockAssertion
+        0x00004E80  _MKBDeviceLockAssertionConsume
+        0x00004DDC  _MKBDeviceLockAssertionPromote
+        0x00005490  _MKBDeviceObliterateClassDKey
+        0x000041DC  _MKBDeviceSetGracePeriod
+        0x00004330  _MKBDeviceSetGracePeriodWithACM
+        0x0000D980  _MKBDeviceSupportsContentProtection
+        0x000044F0  _MKBDeviceUnlockedSinceBoot
+        0x0000BCD8  _MKBEventsRegister
+        0x0000BF84  _MKBEventsUnregister
+        0x00004784  _MKBFilevaultStashKek
+        0x000047D0  _MKBFilevaultStashKekCommit
+        0x00004828  _MKBFilevaultStashKekDestroy
+        0x0000E878  _MKBFilevaultStashKekWithACM
+        0x00004880  _MKBFilevaultSystemHasOwners
+        0x0000559C  _MKBForgottenPasscodeEvent
+        0x000011C0  _MKBGetDeviceConfigurations
+        0x00001698  _MKBGetDeviceLockState
+        0x00004090  _MKBGetDeviceLockStateIndirect
+        0x0000DBAC  _MKBGetDeviceLockStateInfo
+        0x0000DC90  _MKBGetPolicyStatus
+        0x0000E294  _MKBKeyBagBindKEK
+        0x0000E29C  _MKBKeyBagBindKEKWithACM
+        0x000048AC  _MKBKeyBagChangeSystemSecret
+        0x00004918  _MKBKeyBagChangeSystemSecretOpts
+        0x0000EB14  _MKBKeyBagChangeSystemSecretWithACM
+        0x000049B4  _MKBKeyBagCleanupAfterMigration
+        0x00004984  _MKBKeyBagCopySystemOpaqueBlob
+        0x00004928  _MKBKeyBagCopySytemSecretBlob
+        0x000052E4  _MKBKeyBagCreateWithData
+        0x0000EB24  _MKBKeyBagEffaceMementoBlob
+        0x0000500C  _MKBKeyBagGetAKSHandle
+        0x0000E5EC  _MKBKeyBagKeyStashCommit
+        0x0000E550  _MKBKeyBagKeyStashCommitWithOpts
+        0x0000E0A8  _MKBKeyBagKeyStashCreate
+        0x0000E2A4  _MKBKeyBagKeyStashCreateWithManifest
+        0x0000E098  _MKBKeyBagKeyStashCreateWithMode
+        0x0000DE00  _MKBKeyBagKeyStashCreateWithOpts
+        0x0000471C  _MKBKeyBagKeyStashDestroy
+        0x0000E548  _MKBKeyBagKeyStashEnable
+        0x0000E434  _MKBKeyBagKeyStashEnableWithManifest
+        0x0000E4B4  _MKBKeyBagKeyStashEnableWithOpts
+        0x0000E870  _MKBKeyBagKeyStashLoad
+        0x0000E7AC  _MKBKeyBagKeyStashLoadWithOpts
+        0x0000E65C  _MKBKeyBagKeyStashPersist
+        0x0000E5F4  _MKBKeyBagKeyStashPersistWithOpts
+        0x0000E42C  _MKBKeyBagKeyStashSetManifest
+        0x00004584  _MKBKeyBagKeyStashSupport
+        0x0000E7A4  _MKBKeyBagKeyStashVerify
+        0x0000E664  _MKBKeyBagKeyStashVerifyWithOpts
+        0x0000EBEC  _MKBKeyBagMementoGetBlobState
+        0x0000EB60  _MKBKeyBagMementoIsSupported
+        0x00004A04  _MKBKeyBagSetSystemSecretBlob
+        0x00004714  _MKBKeyBagSetUserUUID
+        0x0000E1F8  _MKBKeyBagSetUserUUIDWithACM
+        0x00004FE0  _MKBKeyBagUnload
+        0x00005130  _MKBKeyBagUnlock
+        0x00005258  _MKBKeyBagUnlockWithACM
+        0x00003DA4  _MKBLockDevice
+        0x00003E64  _MKBLockDeviceNow
+        0x00005544  _MKBPrewarmSPS
+        0x0000446C  _MKBScreenLockEnabled
+        0x00003EA8  _MKBSeshatDebug
+        0x0000433C  _MKBSetDeviceConfigurations
+        0x000043D4  _MKBSetDeviceConfigurationsWithACM
+        0x00003D88  _MKBSetLogFunction
+        0x00003EB0  _MKBUnlockDevice
+        0x0000DB98  _MKBUnlockDeviceWithACM
+        0x00005794  _MKBUserSessionCreatePersonaKeyForUser
+        0x00005810  _MKBUserSessionCreatePersonaKeyForUserWithACM
+        0x0000588C  _MKBUserSessionRemovePersonaKeyForUser
+        0x000054B8  _MKBUserUnlockedSinceBoot
+        0x0000407C  _MKBVerifyACMPasswordWithContext
+        0x00003EC4  _MKBVerifyPasswordWithContext
+        0x0000508C  _MKBVolumeBagLock
+        0x0000ED70  _MKBVolumeBagUnlockWithACM
+
+=== MKB Constants ===
+        0x573A4218  _kMKBConfigBackOffDelay
+        0x573A4220  _kMKBConfigFlags
+        0x573A4208  _kMKBConfigGracePeriod
+        0x573A4210  _kMKBConfigMaxUnlockAttempts
+        0x573A41D8  _kMKBInfoBackOff
+        0x573A41E8  _kMKBInfoBagState
+        0x573A41E0  _kMKBInfoFailedAttempts
+        0x573A41D0  _kMKBInfoLockState
+        0x573A41F8  _kMKBInfoPermanentlyBlocked
+        0x573A41F0  _kMKBInfoRecoveryCountdown
+        0x573A4200  _kMKBInfoShouldWipe
+        0x573A4290  _kMKBPolicyAuditToken
+        0x573A42A0  _kMKBPolicyBackOffDelay
+        0x573A4298  _kMKBPolicyFailedUnlockAttempts
+        0x573A42B0  _kMKBPolicyIndex
+        0x573A42A8  _kMKBPolicyMaxUnlockAttempts
+        0x573A4288  _kMKBPolicyUID
+        0x5AF3A218  _kMKBUserSessionCachedLoginEndTimeKey
+        0x5AF3A210  _kMKBUserSessionCachedLoginStartTimeKey
+        0x5AF3A1C8  _kMKBUserSessionCreateTimeStampKey
+        0x5AF3A208  _kMKBUserSessionFirstLoginEndTimeKey
+        0x5AF3A200  _kMKBUserSessionFirstLoginStartTimeKey
+        0x5AF3A148  _kMKBUserSessionForegroundKey
+        0x5AF3A128  _kMKBUserSessionGroupIDKey
+        0x5AF3A138  _kMKBUserSessionHomeDirKey
+        0x5AF3A120  _kMKBUserSessionIDKey
+        0x5AF3A1C0  _kMKBUserSessionLoginTimeStampKey
+        0x5AF3A110  _kMKBUserSessionManagedDevice
+        0x5AF3A130  _kMKBUserSessionNameKey
+        0x5AF3A118  _kMKBUserSessionOther
+        0x5AF3A108  _kMKBUserSessionTypeKey
+        0x5AF3A180  _kMKBUserSessionUUIDKey
+        0x5AF3A2E0  _kMKBUserSessionVolumeDeviceNodeKey
+        0x5AF3A2F0  _kMKBUserSessionVolumeMountedKey
+        0x5AF3A2E8  _kMKBUserSessionVolumeUUIDKey
+        0x573A42B8  _kMobileKeyBagLockStatusNotification
+        0x573A42C0  _kMobileKeyBagLockStatusNotifyToken
+        0x573A42C8  _kMobileKeyBagPasscodeThresholdNotifyToken
+        0x573A42D8  _kMobileKeyBagUserChangedNotificationToken
+        0x573A42E8  _kMobileKeyBagUserStartedNotificationToken
+        0x573A42E0  _kUMForegroundUserChangedNotificationToken
+
+=== AppleKeyStore Swift Classes (demangled) ===
+AKSRefKey - ref key operations (sign, encrypt, decrypt, wrap, unwrap, attest, ECIES, KEM)
+AKSRefKeyParams - parameter container (set_bool, set_number, set_data, get_bool, get_number, get_data)
+AKSRefKeyType - key type enum (sym, ecP256, ecP384, ed25519, curve25519, curve25519Wrap, attestation, kyber768, kyber1024, pkaP256, pkaP384)
+AKSRefKeyParam - param enum (accessGroups, externalData, nonce, img4m, ecdhSeed, ecdhIV, sharedInfo, sharedInfo2, transcodeSharedInfo, transcodeSharedInfo2, transcodeECDHSeed, personaUUID, subKeyType, systemKeyClientSeed, systemKeyOptions, no_img4m, remoteSessionSigningKeyType, remoteSessionSigningKeyCertificate, gidRefKeyOptions, pkaFlags, seed, volumeUUID, testFlags)
+AKSRefKeyOptions - option set (none, osBound, userclient, intermediate, satori, ecCompactable, nonce, anonymous, trng, sealedHashesBound, completeSeed, forceEffective, pkaSkipPubGen, pkaUpdatedSeed, systemKey, uidProtection, sealData)
+AKSKeyClass - key class enum
+AKSHandle - handle value type
+AKSRefKeyKemOutput - KEM output value type
+AKSSystemKey - system key operations (Sign, Attest, GetPublicKey, ComputeKey, Operate, Collection)
+AKSSystemKeyType - type enum (gid, sik, uik, aik, cik, oik, haven, cs, dak, sdak, gbak, bak, exi, dcik, sek)
+AKSSystemKeyGeneration - generation enum (none, committed, proposed)
+AKSSystemKeyOperation - operation enum (bump, commit, obliterate)
+=== XPC Services ===
+com.apple.mobile.keybagd.mach - Mach service
+com.apple.mobile.keybagd.xpc - XPC service
+com.apple.applekeystored - XPC service
+com.apple.applekeystored.notification - XPC notification service
+com.apple.SecurityServer - Mach service (securityd)
+
+=== IOKit UserClients ===
+AppleKeyStoreUserClient (via com.apple.driver.AppleSEPKeyStore)
+AppleKeyStoreTestUserClient (via com.apple.driver.AppleSEPKeyStore - TEST personality)
+
+=== Entitlement-Gated vs Ungated MKB Functions ===
+
+--- Potentially ungated (information query) ---
+MKBDeviceFormattedForContentProtection
+MKBDeviceGetGracePeriod
+MKBDeviceSupportsContentProtection
+MKBDeviceUnlockedSinceBoot
+MKBGetDeviceConfigurations
+MKBGetDeviceLockState
+MKBGetDeviceLockStateIndirect
+MKBGetDeviceLockStateInfo
+MKBGetPolicyStatus
+MKBScreenLockEnabled
+MKBUserUnlockedSinceBoot
+MKBSetLogFunction
+MKBEventsRegister
+MKBEventsUnregister
+MKBKeyBagGetAKSHandle
+MKBKeyBagKeyStashSupport
+MKBKeyBagMementoIsSupported
+MKBKeyBagMementoGetBlobState
+
+--- Likely entitlement-gated (mutating/sensitive) ---
+MKBLockDevice / MKBLockDeviceNow
+MKBUnlockDevice / MKBUnlockDeviceWithACM
+MKBVerifyPasswordWithContext / MKBVerifyACMPasswordWithContext
+MKBKeyBagUnlock / MKBKeyBagUnlockWithACM
+MKBKeyBagChangeSystemSecret*
+MKBKeyBagKeyStash* (Create/Enable/Commit/Persist/Load/Verify/Destroy)
+MKBFilevaultStashKek*
+MKBDeviceSetGracePeriod*
+MKBSetDeviceConfigurations*
+MKBDeviceObliterateClassDKey
+MKBDeviceLockAssertion*
+MKBForgottenPasscodeEvent
+MKBSeshatDebug
+MKBPrewarmSPS
+MKBKeyBagBindKEK*
+MKBKeyBagEffaceMementoBlob
+MKBUserSession*
+MKBVolumeBag*

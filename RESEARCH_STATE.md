@@ -376,7 +376,7 @@
 - [ ] Document findings
 
 ### 11.3 AppleKeyStore MobileKeyBag XPC Path
-- [ ] Enumerate MobileKeyBag.framework exports and XPC services (MKB* functions)
-- [ ] Test if MKB functions route through different authorization than IOKit selectors
-- [ ] Probe keybag operations accessible without entitlements via MKB API
-- [ ] Document findings
+- [x] Enumerate MobileKeyBag.framework exports and XPC services (MKB* functions) — 80+ MKB* C exports, 877 AKS Swift exports, 5 XPC services (keybagd.xpc, keybagd.mach, applekeystored, SecurityServer, applekeystored.notification)
+- [x] Test if MKB functions route through different authorization than IOKit selectors — YES: MKB info queries bypass IOKit entitlement checks entirely. MKBGetDeviceConfigurations/MKBGetDeviceLockStateInfo return full policy+state from unprivileged
+- [x] Probe keybag operations accessible without entitlements via MKB API — 8 info queries work: lock state, content protection, unlock history, screen lock. 2 dict queries return FULL passcode policy (MaxUnlockAttempts=10, GracePeriod=300, UUIDs, BackOffDelay=5) and keybag state (failed attempts counter, backoff, lock state, FSM state). MKBGetPolicyStatus properly denied (-17)
+- [x] Document findings — findings/os/mobilekeybag-unprivileged-access.md
