@@ -1,0 +1,84 @@
+{
+  "target": "intelligenceflowd",
+  "sandbox_profile": "/System/Library/Sandbox/Profiles/com.apple.intelligenceflow.intelligenceflowd.sb",
+  "writable_preference_domains": [
+    {
+      "domain": "com.apple.intelligenceflow",
+      "access": "read/write",
+      "injectable_by_unprivileged": true,
+      "security_critical_keys": [
+        "disableToolBoxAllowList",
+        "shouldDisableSearchPlusActConfirmation",
+        "inputValidation",
+        "bypassTranscriptWriteRedaction",
+        "plannerType",
+        "shouldWriteToShortcutsDatabase"
+      ]
+    },
+    {
+      "domain": "com.apple.siri.DialogEngine",
+      "access": "read/write",
+      "injectable_by_unprivileged": true,
+      "existing_keys_count": 38
+    },
+    {
+      "domain": "com.apple.humanunderstanding",
+      "access": "read/write",
+      "injectable_by_unprivileged": true,
+      "existing_keys_count": 0
+    }
+  ],
+  "readable_preference_domains": [
+    "kCFPreferencesAnyApplication",
+    "com.apple.assistant",
+    "com.apple.GenerativeFunctions.GenerativeFunctionsInstrumentation",
+    "com.apple.gms.availability",
+    "com.apple.assistant.backedup",
+    "com.apple.siri.generativeassistantsettings",
+    "com.apple.UnifiedAssetFramework",
+    "com.apple.modelcatalog.ajax"
+  ],
+  "mach_services": [
+    "com.apple.siriknowledged.koa.donate",
+    "com.apple.biome.access.user",
+    "com.apple.biome.access.system",
+    "com.apple.linkd.transcript",
+    "com.apple.linkd.registry",
+    "com.apple.appleneuralengine",
+    "com.apple.remindd",
+    "com.apple.intelligenceflow.context",
+    "com.apple.modelmanager",
+    "com.apple.modelcatalog.catalog",
+    "com.apple.searchd",
+    "com.apple.generativeexperiences.availabilityService",
+    "com.apple.containermanagerd"
+  ],
+  "xpc_endpoints": [
+    "com.apple.intelligenceflow.orchestrator",
+    "com.apple.intelligenceflow.internal",
+    "com.apple.intelligenceflow.toolbox",
+    "com.apple.intelligenceflow.querydecoration",
+    "com.apple.intelligenceflow.transcript-entity-querying",
+    "com.apple.intelligenceflow.snippet-streaming"
+  ],
+  "iokit_access": [
+    "AppleKeyStoreUserClient",
+    "AGXDeviceUserClient",
+    "AGXCommandQueue",
+    "AGXSharedUserClient",
+    "IOSurfaceRootUserClient",
+    "H11ANEInDirectPathClient",
+    "AppleVirtIONeuralEngineDeviceUserClient"
+  ],
+  "network": {
+    "outbound_tcp": true,
+    "dns": true
+  },
+  "file_access": {
+    "contacts_db": true,
+    "shortcuts": true,
+    "intelligence_flow_data": true,
+    "siri_vocabulary": true,
+    "model_sideload": true
+  }
+}

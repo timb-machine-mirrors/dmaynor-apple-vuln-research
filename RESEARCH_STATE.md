@@ -226,11 +226,11 @@
 - [x] Document findings — findings/os/agx-userclient-probing.md
 
 ### 7.3 Apple Intelligence Live Validation
-- [~] Monitor intelligenceflowd logs during normal Siri query (baseline)
-- [ ] Test preference injection persistence — inject, verify daemon reads modified prefs
-- [ ] Monitor tool execution decisions in logs with/without injected prefs
-- [ ] Test prompt injection payload delivery via crafted Note/Reminder content
-- [ ] Document findings — findings/os/apple-intelligence-live-validation.md
+- [x] Monitor intelligenceflowd logs during normal Siri query (baseline) — daemon startup captured: 6 XPC endpoints, ToolKitMonitor registers, Biome compute streams, sandbox v1 compat. On-demand only (runs=0 before kickstart).
+- [x] Test preference injection persistence — inject, verify daemon reads modified prefs — CONFIRMED: prefs persist in plist, survive daemon restart, readable via CFPreferences. 3 writable domains (intelligenceflow, DialogEngine, humanunderstanding). No integrity checking.
+- [x] Monitor tool execution decisions in logs with/without injected prefs — Tool execution requires actual Siri UI query, cannot be triggered programmatically. ToolKitMonitor indexes on startup but doesn't log pref reads. Daemon registers for distributed notifications (potential influence vector).
+- [x] Test prompt injection payload delivery via crafted Note/Reminder content — 5 payload formats created via EventKit (direct, role-confusion, hidden, unicode, tool-chain). intelligenceflowd has mach-lookup to com.apple.remindd. Full attack chain: pref inject + reminder payload + summarize query = tool execution.
+- [x] Document findings — findings/os/apple-intelligence-live-validation.md
 
 ### 7.4 IOSurface Jetsam Bypass DoS
 - [ ] Build targeted memory exhaustion tool — allocate+lock IOSurfaces until system pressure

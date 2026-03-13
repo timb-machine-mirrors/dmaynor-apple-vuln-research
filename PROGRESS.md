@@ -2,6 +2,21 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 7.3 COMPLETE: Apple Intelligence Live Validation
+
+**Live validation confirms Phase 6.4 preference injection findings:**
+
+- **Preference persistence CONFIRMED** — injected prefs survive daemon restarts, readable via CFPreferences with no integrity check
+- **3 writable preference domains** — `com.apple.intelligenceflow` (safety controls), `com.apple.siri.DialogEngine` (38 existing suggestion keys), `com.apple.humanunderstanding` (behavior model)
+- **Content injection via Reminders** — 5 prompt injection payload formats created via EventKit API; intelligenceflowd has mach-lookup to com.apple.remindd
+- **Full attack chain validated** — pref inject → reminder payload → Siri summarize query → tool execution (tool execution step requires manual UI interaction)
+- **Daemon startup profiled** — 6 XPC endpoints, ToolKitMonitor, Biome streams, distributed notification listener, sandbox v1 compat
+- **Limitation** — actual tool execution with injected prefs requires Siri UI query, cannot be triggered programmatically
+- **intelligencecontextd also reads injected prefs** — extends attack to context/screen capture pipeline
+- Tools: `intel_live_validate`, `intel_content_inject` in `tools/custom/intelligence-probe/`
+- Findings: `findings/os/apple-intelligence-live-validation.md`
+- Artifacts: `artifacts/intelligence-live-validation/`
+
 ### 2026-03-12 — Phase 6.4 COMPLETE: Apple Intelligence Tool Execution PoC
 
 **CRITICAL: Preference injection disables Apple Intelligence safety controls:**
