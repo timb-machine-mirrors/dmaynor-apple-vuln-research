@@ -2,6 +2,35 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 6.2 COMPLETE: MT7932 WiFi IOCTL Active Probing
+
+**WiFi IOCTL surface is properly kernel-gated — major contrast with BT:**
+
+- ALL WiFi interfaces (Infra/AWDL/SoftAP/LLW) return kIOReturnError for IOServiceOpen
+- Root cause: kernel-side `IOUserNetworkWLAN` class enforces client entitlements
+- airportd has required entitlements: `com.apple.security.iokit-user-client-class: IO80211APIUserClient`
+- BT uses plain `IOUserService` which performs no client entitlement check
+- Same `allow-any-userclient-access` entitlement on both DEXTs → vastly different security
+
+**CoreWLAN framework findings:**
+- WiFi scan works unprivileged (24 networks, channels 2.4/5/6 GHz)
+- SSID/BSSID **redacted** in macOS 26 (privacy improvement)
+- 331 supported channels (WiFi 6E confirmed: 229 on 6 GHz)
+- WiFiAware (NAN) runtime class not available at app level
+- Monitor mode not settable through public APIs
+
+**Apple80211 private framework findings:**
+- `Apple80211Open` succeeds, `Apple80211GetIfListCopy` returns en0
+- `Apple80211BindToInterface` fails (err=-1) — UserClient open blocked internally
+- All GET/SET IOCTLs unreachable from unprivileged
+
+**Architectural finding:** BT should use IOUserNetworkBluetooth (or equivalent) to match WiFi's
+kernel-side gating. Current IOUserService registration is the root cause of BT's unprivileged
+attack surface.
+
+**Built:** `wifi_probe` (IOKit), `wifi_apple80211_probe` (Apple80211 framework)
+**Findings:** `findings/hw/wifi-ioctl-active-probing.md`
+
 ### 2026-03-12 — Phase 6.1 COMPLETE: MT7932 BT UserClient Active Probing
 
 **3 bugs discovered, 2 crash vectors, all unprivileged (no entitlements needed):**

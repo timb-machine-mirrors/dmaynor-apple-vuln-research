@@ -190,12 +190,12 @@
 - [x] Document findings with security implications — findings/hw/bt-userclient-active-probing.md, 3 bugs documented (2 crash, 1 unprotected control)
 
 ### 6.2 MT7932 WiFi IOCTL Active Probing
-- [~] Build WiFi IOCTL probe tool via IO80211 framework
-- [~] Test monitor mode enablement (setMONITOR_MODE)
-- [~] Test action frame TX (setTX_ACTION_FRAME, setACTION_FRAME_PARAMS)
-- [~] Test NAN vendor-specific attribute injection
-- [~] Test debug command subsystem access
-- [~] Document findings
+- [x] Build WiFi IOCTL probe tool via IO80211 framework — built wifi_probe + wifi_apple80211_probe tools
+- [x] Test monitor mode enablement (setMONITOR_MODE) — BLOCKED: kernel IOUserNetworkWLAN class enforces client entitlements, IOServiceOpen returns kIOReturnError for all WiFi interfaces from unprivileged
+- [x] Test action frame TX (setTX_ACTION_FRAME, setACTION_FRAME_PARAMS) — BLOCKED: same reason, no IOCTL access
+- [x] Test NAN vendor-specific attribute injection — BLOCKED: WiFiAware runtime class not available at app level
+- [x] Test debug command subsystem access — BLOCKED: requires airportd entitlements (com.apple.security.iokit-user-client-class: IO80211APIUserClient)
+- [x] Document findings — findings/hw/wifi-ioctl-active-probing.md: KEY FINDING: WiFi properly gated by IOUserNetworkWLAN kernel class despite allow-any-userclient-access. BT uses IOUserService which lacks this gating. Same DEXT team, different security posture.
 
 ### 6.3 ANE DirectPathClient Probing
 - [ ] Build ANE DirectPath probe — open client, enumerate methods
