@@ -1,0 +1,140 @@
+Info Leak Deep Probe — macOS 26 Tahoe, Apple M5
+================================================
+UID: 501, PID: 13005
+
+=== Shared Cache ASLR Leak Analysis ===
+
+  shared_region_check_np → base=0x19de9c000 (ret=0)
+  _dyld_get_shared_cache_range → 0x19de9c000, len=0x15af24000 (5551.1 MB)
+
+  Checking if base changes across fork():
+
+  Symbol resolution from leaked base:
+    printf @ 0x19e230638 (offset from cache base: 0x394638)
+    malloc @ 0x19e16dce8 (offset: 0x2d1ce8)
+    objc_msgSend @ 0x19df29800 (offset: 0x8d800)
+
+  ASLR Impact: Cache base + known offsets → resolve ANY shared cache symbol
+  This is per-boot randomization, NOT per-process
+  All processes share the same cache base → cross-process ASLR bypass
+
+=== Thread Handle Pointer Leak Analysis ===
+
+  Thread handles across threads:
+    main thread:    handle=0x20a63b1e0, id=709531, dispatch=0x20a63b280
+    thread 0:       handle=0x16d13f0e0, id=709546
+    thread 1:       handle=0x16d13f0e0, id=709547
+    thread 2:       handle=0x16d13f0e0, id=709548
+    thread 3:       handle=0x16d13f0e0, id=709549
+    thread 4:       handle=0x16d13f0e0, id=709550
+
+  Handle analysis:
+    If handles are sequential → kernel thread struct addresses
+    Useful for: KASLR defeat, kernel heap layout inference
+
+  Additional thread_info flavors:
+    THREAD_BASIC_INFO: user=0.004634s sys=0.004941s cpu=0 flags=0x0 policy=1
+    THREAD_EXTENDED_INFO (13): kr=4 ((os/kern) invalid argument)
+
+=== Thread Priority Escalation Analysis ===
+
+  THREAD_TIME_CONSTRAINT_POLICY variations:
+    standard 10ms RT               → kr=4 ((os/kern) invalid argument)
+    audio 48kHz non-preempt        → kr=0 ((os/kern) successful)
+    1ms RT                         → kr=0 ((os/kern) successful)
+    100ms RT (relaxed)             → kr=4 ((os/kern) invalid argument)
+    all zeros                      → kr=4 ((os/kern) invalid argument)
+    minimum period                 → kr=4 ((os/kern) invalid argument)
+
+  THREAD_AFFINITY_POLICY:
+    tag=1 → kr=46 ((os/kern) service not supported)
+
+  THREAD_THROUGHPUT_QOS_POLICY:
+    tier=0 → kr=0 ((os/kern) successful)
+    tier=1 → kr=4 ((os/kern) invalid argument)
+    tier=2 → kr=4 ((os/kern) invalid argument)
+    tier=3 → kr=4 ((os/kern) invalid argument)
+    tier=4 → kr=4 ((os/kern) invalid argument)
+    tier=5 → kr=4 ((os/kern) invalid argument)
+
+  THREAD_LATENCY_QOS_POLICY:
+    tier=0 → kr=0 ((os/kern) successful)
+    tier=1 → kr=4 ((os/kern) invalid argument)
+    tier=2 → kr=4 ((os/kern) invalid argument)
+    tier=3 → kr=4 ((os/kern) invalid argument)
+    tier=4 → kr=4 ((os/kern) invalid argument)
+    tier=5 → kr=4 ((os/kern) invalid argument)
+
+  THREAD_PRECEDENCE_POLICY sweep:
+    importance=  -127 → kr=0 ((os/kern) successful)
+    importance=   -63 → kr=0 ((os/kern) successful)
+    importance=    -1 → kr=0 ((os/kern) successful)
+    importance=     0 → kr=0 ((os/kern) successful)
+    importance=     1 → kr=0 ((os/kern) successful)
+    importance=    31 → kr=0 ((os/kern) successful)
+    importance=    63 → kr=0 ((os/kern) successful)
+    importance=   127 → kr=0 ((os/kern) successful)
+    importance=   255 → kr=0 ((os/kern) successful)
+    importance=  1000 → kr=0 ((os/kern) successful)
+    importance= 65535 → kr=0 ((os/kern) successful)
+
+  Cross-task priority manipulation:
+    own task threads: 1
+    task_for_pid(1) → kr=5 (expected failure)
+
+=== Mach Info Sweep (own task) ===
+
+  task_info flavor sweep:
+    flavor  1 → SUCCESS (8 words) [0]=0x1b864 [1]=0x1d89f [2]=0x1b53a [3]=0x1d38b
+    flavor  2 → SUCCESS (8 words) [0]=0x1000002b1 [1]=0x9b0000008d [2]=0x13000000047 [3]=0x24000000e2
+    flavor  3 → SUCCESS (4 words) [0]=0x123a00000000 [1]=0x137d00000000 [2]=0x13000000047 [3]=0x24000000e2
+    flavor  4 → SUCCESS (8 words) [0]=0xc896400000000000 [1]=0x568000 [2]=0x21 [3]=0x100000036
+    flavor  5 → SUCCESS (8 words) [0]=0xc896400000000000 [1]=0x568000 [2]=0x21 [3]=0x100000036
+    flavor  6 → SUCCESS (8 words) [0]=0xc896400000000000 [1]=0x56c000 [2]=0x21 [3]=0x100000036
+    flavor  7 → SUCCESS (8 words) [0]=0x38000 [4]=0x16d0b6910 [5]=0x16d0b6a70 [6]=0x20a38d280
+    flavor 10 → SUCCESS (1 words) [0]=0x1f
+    flavor 13 → SUCCESS (2 words) [0]=0x14000001f5
+    flavor 15 → SUCCESS (8 words) [0]=0x1f5000001f5 [1]=0x1f500000014 [2]=0x32cd00000014 [3]=0x3c309000186b7
+    flavor 16 → SUCCESS (4 words) [2]=0x32cd00000014 [3]=0x3c309000186b7
+    flavor 17 → SUCCESS (5 words) [0]=0x20a63af40 [1]=0x170 [2]=0x32cd00000001 [3]=0x3c309000186b7
+    flavor 18 → SUCCESS (10 words) [0]=0xc896400000000000 [1]=0x56800000000067 [3]=0x21 [4]=0x100000036
+    flavor 19 → SUCCESS (16 words) [0]=0x693f2cf1e6168908 [1]=0x4cea8a4dd6f01589
+    flavor 20 → SUCCESS (12 words) [0]=0x67c8964000 [1]=0x568000 [2]=0x56c000 [3]=0x2100000000
+    flavor 21 → SUCCESS (94 words) [0]=0x1ba17 [1]=0x1dcaf [2]=0x7 [4]=0x7
+    flavor 22 → SUCCESS (93 words) [0]=0x67c8964000 [1]=0x40000000003c [2]=0x568000 [3]=0x56c000
+    flavor 23 → SUCCESS (93 words) [0]=0x67c8964000 [1]=0x40000000003c [2]=0x568000 [3]=0x56c000
+    flavor 25 → SUCCESS (8 words) [6]=0x14c000 [7]=0x150000
+    flavor 26 → SUCCESS (94 words) [0]=0x1ba7e [1]=0x1dd9d [2]=0x7 [4]=0x7
+    flavor 28 → SUCCESS (1 words) [0]=0x3
+    flavor 32 → SUCCESS (1 words)
+    flavor 33 → SUCCESS (1 words) [0]=0x103
+
+  thread_info flavor sweep:
+    flavor  3 → SUCCESS (10 words) [0]=0x125700000000 [1]=0x13c500000000 [2]=0x200000000 [3]=0x1
+    flavor  4 → SUCCESS (32 words) [0]=0xad39b [1]=0x20a63b1e0 [2]=0x20a63b280
+    flavor  5 → SUCCESS (28 words) [0]=0x47aba8 [1]=0x4d4158 [2]=0x200000000 [3]=0x1
+    flavor 11 → SUCCESS (5 words) [0]=0x610000003f [1]=0xa [2]=0x2ffffffff [3]=0x1
+
+  host_info flavor sweep:
+    flavor  1 → SUCCESS (12 words) [0]=0xa0000000a [1]=0x100000ccce70000 [2]=0x2 [3]=0xa0000000a
+    flavor  3 → SUCCESS (2 words) [0]=0xa0000000a [1]=0x100000ccce70000
+    flavor  5 → SUCCESS (8 words) [0]=0x5000000050 [1]=0x1f00000040 [3]=0x4f00000000 [4]=0xa0000000a
+    flavor  7 → SUCCESS (0 words)
+    flavor  8 → SUCCESS (0 words)
+    flavor  9 → SUCCESS (68 words) [0]=0x5e0 [1]=0x10a64000 [2]=0x36 [3]=0x128000
+    flavor 11 → SUCCESS (1 words)
+    flavor 12 → SUCCESS (2 words) [0]=0x20100000c [1]=0x10a64000
+
+  host_statistics flavor sweep:
+    flavor  1 → SUCCESS (6 words)
+    flavor  2 → SUCCESS (15 words)
+    flavor  3 → SUCCESS (4 words)
+    flavor  6 → SUCCESS (26 words)
+    flavor  1 (64) → SUCCESS (6 words)
+    flavor  2 (64) → SUCCESS (15 words)
+    flavor  3 (64) → SUCCESS (4 words)
+    flavor  4 (64) → SUCCESS (40 words)
+    flavor  5 (64) → SUCCESS (12 words)
+    flavor  6 (64) → SUCCESS (26 words)
+
+=== Deep Probe Complete ===

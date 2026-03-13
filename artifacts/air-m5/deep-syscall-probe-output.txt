@@ -1,0 +1,144 @@
+Exotic Syscall Deep Probe — macOS 26 Tahoe, Apple M5
+====================================================
+UID: 501, PID: 12743
+
+=== shared_region_map_and_slide_2_np Deep Probe ===
+
+
+  shared_region_check_np (294):
+    → ret=0, base=0x19de9c000 (errno=1: Operation not permitted)
+    *** SHARED CACHE BASE ADDRESS: 0x19de9c000 ***
+
+  Checking shared cache via dlsym:
+    dyld shared cache: 0x19de9c000, length=0x15af24000 (5551.1 MB)
+    _dyld_shared_cache_some_image_overridden: 0x0
+
+=== memorystatus Deep Probe ===
+
+  Memory pressure level polling (10 samples, 100ms apart):
+    sample 0: level=77
+    sample 1: level=77
+    sample 2: level=77
+    sample 3: level=77
+    sample 4: level=77
+    sample 5: level=77
+    sample 6: level=77
+    sample 7: level=77
+    sample 8: level=77
+    sample 9: level=77
+
+  memorystatus_available_memory (534) — arg format testing:
+    no args → ret=0 (0x0)
+    &uint64 → ret=0, mem=0xdeadbeef
+    pid,&uint64 → ret=0, mem=0x0
+
+  Extended memorystatus_control command sweep (25-50):
+
+  vm_pressure_monitor via mach:
+    VM Stats:
+      free:        146766 pages (2293.2 MB)
+      active:      526683 pages (8229.4 MB)
+      inactive:    512868 pages (8013.6 MB)
+      wired:       287885 pages (4498.2 MB)
+      compressed:  43567 pages (680.7 MB)
+      throttled:   0 pages
+      speculative: 13336 pages
+      purgeable:   15183 pages (237.2 MB)
+      external:    456805 pages
+      internal:    596082 pages
+      zero_fill:   27371385
+      reactivated: 293334
+      pageins:     1063912
+      pageouts:    26217
+      swapins:     0
+      swapouts:    0
+      cow_faults:  10829310
+      decompressions: 21754
+      compressions:   175413
+
+    CPU Load:
+      user:   673608 ticks
+      system: 319543 ticks
+      idle:   14065200 ticks
+      nice:   0 ticks
+
+    Per-CPU Load (all cores):
+      10 CPUs:
+      CPU  0: user=173209 sys=79062 idle=1248385 (16.8% used)
+      CPU  1: user=140035 sys=61820 idle=1300197 (13.4% used)
+      CPU  2: user=95014 sys=43965 idle=1365240 (9.2% used)
+      CPU  3: user=59765 sys=27317 idle=1418693 (5.8% used)
+      CPU  4: user=38843 sys=17208 idle=1450809 (3.7% used)
+      CPU  5: user=29958 sys=12022 idle=1465585 (2.8% used)
+      CPU  6: user=40592 sys=22249 idle=1444868 (4.2% used)
+      CPU  7: user=35567 sys=20717 idle=1451453 (3.7% used)
+      CPU  8: user=31172 sys=18302 idle=1458363 (3.3% used)
+      CPU  9: user=29453 sys=16881 idle=1461607 (3.1% used)
+
+=== persona Deep Probe ===
+
+  Scanning persona IDs 0-500 (INFO op):
+  Found 0 valid personas
+
+  PIDINFO on system PIDs:
+    pid=0 (kernel) → ret=-1 errno=3 (No such process)
+    pid=1 (launchd) → ret=-1 errno=3 (No such process)
+    pid=12743 (self) → ret=-1 errno=3 (No such process)
+    pid=12741 (parent) → ret=-1 errno=3 (No such process)
+
+  FIND_BY_TYPE for types 0-5:
+    type=0 → ret=-1, count=64, errno=14 (Bad address)
+    type=1 → ret=-1, count=64, errno=14 (Bad address)
+    type=2 → ret=-1, count=64, errno=14 (Bad address)
+    type=3 → ret=-1, count=64, errno=14 (Bad address)
+    type=4 → ret=-1, count=64, errno=14 (Bad address)
+    type=5 → ret=-1, count=64, errno=14 (Bad address)
+
+=== work_interval Deep Probe ===
+
+  work_interval API availability:
+    work_interval_create:    0x19e33db00
+    work_interval_notify:    0x19e350e0c
+    work_interval_destroy:   0x19e35110c
+    work_interval_join:      0x19e351278
+    work_interval_copy_port: 0x19e351324
+
+  Attempting work_interval_create via C API:
+    flags=0 → ret=-1, wi=0x0, errno=1 (Operation not permitted)
+    flags=0x01 → ret=-1 errno=1 (Operation not permitted)
+    flags=0x02 → ret=-1 errno=1 (Operation not permitted)
+    flags=0x04 → ret=-1 errno=22 (Invalid argument)
+    flags=0x08 → ret=-1 errno=1 (Operation not permitted)
+    flags=0x10 → ret=-1 errno=1 (Operation not permitted)
+    flags=0x20 → ret=-1 errno=1 (Operation not permitted)
+    flags=0x40 → ret=-1 errno=1 (Operation not permitted)
+    flags=0x80 → ret=-1 errno=1 (Operation not permitted)
+
+  Thread RT scheduling:
+    THREAD_TIME_CONSTRAINT_POLICY → kr=4 ((os/kern) invalid argument)
+    THREAD_PRECEDENCE_POLICY(63) → kr=0 ((os/kern) successful)
+
+=== Additional Info Leak Probes ===
+
+  TASK_BASIC_INFO_64:
+    virtual_size:  445748051968 (425098.5 MB)
+    resident_size: 5685248 (5.4 MB)
+    suspend_count: 0
+  TASK_VM_INFO:
+    virtual_size:    445748051968
+    region_count:    60
+    page_size:       16384
+    phys_footprint:  1622352 (1.5 MB)
+    min_address:     0x1002cc000
+    max_address:     0x7ffffe000000
+  TASK_ABSOLUTETIME_INFO:
+    total_user:      145196
+    total_system:    142669
+    threads_user:    145196
+    threads_system:  142669
+  THREAD_IDENTIFIER_INFO:
+    thread_id:       706342
+    thread_handle:   0x20a63b1e0
+    dispatch_qaddr:  0x20a63b280
+
+=== Deep Probe Complete ===

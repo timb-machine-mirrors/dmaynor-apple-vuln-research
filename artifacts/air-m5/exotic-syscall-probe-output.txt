@@ -1,0 +1,69 @@
+Exotic Syscall Probe — macOS 26 Tahoe, Apple M5
+================================================
+UID: 501, PID: 12227
+
+=== memorystatus_control (syscall 440) ===
+UID: 501, PID: 12227
+
+  CMD  1 GET_PRIORITY_LIST                             → FAILED (errno=1: Operation not permitted)
+  CMD  3 GET_JETSAM_SNAPSHOT                           → FAILED (errno=1: Operation not permitted)
+  CMD  4 GET_PRESSURE_STATUS                           → FAILED (errno=1: Operation not permitted)
+  CMD  8 GET_MEMLIMIT_PROPERTIES (self)                → FAILED (errno=1: Operation not permitted)
+  CMD 11 GET_MEMLIMIT_EXCESS                           → FAILED (errno=1: Operation not permitted)
+  CMD 15 GET_PROCESS_IS_MANAGED (self)                 → FAILED (errno=1: Operation not permitted)
+  CMD 19 GET_PROCESS_IS_FREEZABLE (self)               → FAILED (errno=22: Invalid argument)
+  CMD 23 GET_AGGRESSIVE_JETSAM_LENIENT_MODE            → FAILED (errno=1: Operation not permitted)
+  CMD  8 GET_MEMLIMIT_PROPERTIES (launchd)             → FAILED (errno=1: Operation not permitted)
+  CMD 15 GET_PROCESS_IS_MANAGED (launchd)              → FAILED (errno=1: Operation not permitted)
+  CMD  5 SET_JETSAM_HIGH_WATER_MARK (self)             → FAILED (errno=1: Operation not permitted)
+  CMD  6 SET_JETSAM_TASK_LIMIT (self 512MB)            → FAILED (errno=1: Operation not permitted)
+  CMD 14 SET_PROCESS_IS_MANAGED (self)                 → FAILED (errno=1: Operation not permitted)
+  CMD 18 SET_PROCESS_IS_FREEZABLE (self)               → FAILED (errno=22: Invalid argument)
+  CMD  9 PRIVILEGED_LISTENER_ENABLE                    → FAILED (errno=1: Operation not permitted)
+  CMD 12 ELEVATED_INACTIVEJETSAM                       → FAILED (errno=1: Operation not permitted)
+  CMD 24 SET_AGGRESSIVE_JETSAM_LENIENT_MODE            → FAILED (errno=22: Invalid argument)
+  CMD 22 MARK_COALITION_SWAPPABLE                      → FAILED (errno=1: Operation not permitted)
+  CMD  5 SET_JETSAM_HWM (launchd)                      → FAILED (errno=1: Operation not permitted)
+  CMD  2 SET_PRIORITY_PROPERTIES (launchd)             → FAILED (errno=1: Operation not permitted)
+
+  --- memorystatus_get_level (syscall 453) ---
+  memorystatus_get_level → SUCCESS, level=77
+
+  --- memorystatus_available_memory (syscall 534) ---
+  memorystatus_available_memory → SUCCESS: 0 bytes (0.0 MB)
+
+=== kas_info (syscall 439) ===
+Testing KASLR slide leak potential...
+
+  selector 0 → FAILED (errno=1: Operation not permitted)
+  selector 1 → FAILED (errno=1: Operation not permitted)
+  selector 2 → FAILED (errno=1: Operation not permitted)
+  selector 3 → FAILED (errno=1: Operation not permitted)
+
+=== persona (syscall 494) ===
+Testing persona operations...
+
+  OP 3 GET (current persona)     → ret=-1 (errno=1: Operation not permitted)
+  OP 4 INFO                      → ret=-1 (errno=3: No such process)
+  OP 5 PIDINFO (self)            → ret=-1 (errno=3: No such process)
+  OP 6 FIND                      → ret=-1 (errno=1: Operation not permitted)
+  OP 8 FIND_BY_TYPE              → ret=-1 (errno=14: Bad address)
+  OP 7 GETPATH                   → ret=-1 (errno=14: Bad address)
+  OP 0 ALLOC (create)            → ret=-1 (errno=78: Function not implemented)
+  OP 1 PALLOC (priv create)      → ret=-1 (errno=1: Operation not permitted)
+  OP 2 DEALLOC                   → ret=-1 (errno=1: Operation not permitted)
+
+=== work_interval_ctl (syscall 499) ===
+Testing real-time scheduling from unprivileged...
+
+  CREATE (flags=0x0)   → FAILED (errno=45: Operation not supported)
+  CREATE (joinable)    → FAILED (errno=45: Operation not supported)
+
+  Flag sweep:
+    flags=0x000 → FAILED (errno=45: Operation not supported)
+    flags=0x001 → FAILED (errno=45: Operation not supported)
+    flags=0x002 → FAILED (errno=45: Operation not supported)
+    flags=0x004 → FAILED (errno=45: Operation not supported)
+    flags=0x008 → FAILED (errno=45: Operation not supported)
+    flags=0x010 → FAILED (errno=45: Operation not supported)
+    flags=0x020 → FAILED 

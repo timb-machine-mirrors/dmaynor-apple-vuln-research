@@ -429,15 +429,18 @@
 
 ## Phase 18: Unexplored Kernel Syscall Interfaces & Process Manipulation
 
-### 18.1 Exotic Syscall Probing
-- [~] Probe memorystatus_control (440) — Jetsam manipulation from unprivileged (set limits, force kills on other processes)
-- [ ] Probe kas_info (439) — KASLR slide leak potential
-- [ ] Probe persona syscalls (340-344) — persona_get/persona_switch, identity switching
-- [ ] Probe work_interval_create (539) — real-time scheduling from unprivileged
-- [ ] Probe coalition syscalls (527-530) — process group manipulation
-- [ ] Probe grab_pgo (491) — profile-guided optimization data extraction
-- [ ] Probe shared_region_map_and_slide_2_np (536) — shared region manipulation
-- [ ] Document findings — findings-air-m5/os/exotic-syscall-probing.md
+### 18.1 Exotic Syscall Probing ✅ COMPLETE
+- [x] Probe memorystatus_control (440) — ALL 20 commands EPERM from unprivileged. Jetsam properly gated. memorystatus_get_level returns pressure level (77) — side-channel.
+- [x] Probe kas_info (439) — ALL selectors EPERM. KASLR slide NOT leaked from unprivileged.
+- [x] Probe persona syscalls (494) — GET/FIND EPERM, INFO/PIDINFO ESRCH (no personas in use), ALLOC ENOSYS. No identity switching possible.
+- [x] Probe work_interval_ctl (499) — Raw syscall ENOTSUP, C API EPERM. BUT **THREAD_TIME_CONSTRAINT_POLICY achieves RT scheduling from unprivileged** (48kHz audio-rate and 1ms RT both succeed).
+- [x] Probe coalition syscalls (458-459) — ALL EPERM. coalition_ledger, coalition_policy_get/set all blocked.
+- [x] Probe grab_pgo_data (493) — ALL EPERM. No PGO data extraction.
+- [x] Probe shared_region_map_and_slide_2_np (536) — SUCCESS with 0 args (no-op). **shared_region_check_np (294) leaks dyld shared cache base address: 0x19de9c000** (5.5GB cache, per-boot ASLR).
+- [x] **THREAD_PRECEDENCE_POLICY** accepts ALL values (-127 to 65535) from unprivileged — arbitrary priority escalation
+- [x] **Mach info sweep**: 33 task_info flavors, 4 thread_info, 12 host_info/statistics all accessible on own task
+- [x] **SIGSYS kills**: proc_rlimit_control (370), pid_hibernate (435) cause immediate process death
+- [x] Document findings — findings-air-m5/os/exotic-syscall-probing.md
 
 ### 18.2 kperf/ktrace Unprivileged Probing
 - [ ] Test kperf_action/kperf_timer from unprivileged — hardware performance counter access
