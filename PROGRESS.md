@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 10.5 COMPLETE: AVD Crash Hunting (dims + DRM + slice fuzzer)
+
+**Structure-aware slice fuzzer (avd_slice_fuzz.m):**
+- 10 mutation strategies: slice header fields, bitflip mutations, truncation, NAL type confusion, multi-slice overlap, entropy mismatch, extreme exp-golomb, deblock param corruption, ref pic list manipulation, weighted prediction corruption
+- 1700 test cases across 3 seeds (12345, 77777, 99999)
+- **100% kernel reach rate** — VideoToolbox does NOT validate slice data, all corruptions forwarded to kernel/hardware
+- **0 crashes, 0 panics, 0 hangs** — AVD hardware error handling robust for shallow corruptions
+- Key finding: sole validation for slice data is the hardware itself; no userspace filtering
+- Recommended next: multi-frame sequence fuzzing (temporal/reference bugs), HEVC/AV1 variants, coverage-guided approach
+
 ### 2026-03-13 — Phase 10.5 PARTIAL: AVD Crash Hunting (dims + DRM done, fuzzer deferred)
 
 **Dimension boundary testing:**
