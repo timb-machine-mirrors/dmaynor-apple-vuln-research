@@ -1,0 +1,41 @@
+=== IOSurface-AVE2 Cross-Process Injection Probe ===
+PID: 95823  UID: 501
+
+=== Test 1: IOSurface Cross-Process Accessibility ===
+  Created IOSurface ID=19, size=3114784
+  [PARENT] Child's write NOT visible (separate mapping or COW)
+
+=== Test 2: IOSurface Race During Hardware Encoding ===
+  [+] Hardware encoder created
+  Round 0: submit status=0 (surface ID=19)
+  [RACE] Writer did 193967 writes during encoding
+  Round 1: submit status=0 (surface ID=19)
+  [RACE] Writer did 147915 writes during encoding
+  Round 2: submit status=0 (surface ID=19)
+  [RACE] Writer did 144025 writes during encoding
+  Encoded: 3 frames, errors: 0
+
+=== Test 3: Concurrent Encoder Session Exhaustion ===
+  Session 32 failed: status=-12903
+  [+] Created 32 concurrent H264 HW encoder sessions
+  Encoded on 16/16 sessions, callbacks: 16, errors: 0
+
+=== Test 4: Extreme Resolution & Format Edge Cases ===
+  minimum 16x16 (16x16): create=0 hw=YES iosurface=19(2112 bytes) encode=0 frames=1
+  pathological 1x1 (1x1): create=0 hw=YES iosurface=19(1344 bytes) encode=0 frames=0  [!] Encode error on frame 18: status=-12912
+
+  8K UHD (8192x4320): create=0 iosurface=19(53101504 bytes) encode=0 frames=1
+  16K (extreme) (15360x8640): create=0 iosurface=19(199100224 bytes)  [!] Encode error on frame 20: status=-10279
+ encode=0 frames=1
+  odd 3x3 (3x3): create=0 hw=YES iosurface=19(1348 bytes) encode=0 frames=1
+  extreme aspect 1920x1 (1920x1): create=0 hw=YES iosurface=19(23616 bytes) encode=0 frames=0  [!] Encode error on frame 22: status=-12912
+
+  extreme aspect 1x1080 (1x1080): create=0 hw=YES iosurface=19(108064 bytes) encode=0 frames=0  [!] Encode error on frame 23: status=-12912
+
+  4K DCI (4096x2160): create=0 hw=YES iosurface=19(13279744 bytes) encode=0 frames=1
+
+=== Test 5: IOSurface Global ID Enumeration ===
+  Scanning IOSurface IDs 1-100...
+  Found 0/100 IOSurfaces accessible
+
+=== All tests complete ===

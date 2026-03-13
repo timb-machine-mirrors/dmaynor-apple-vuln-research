@@ -1,0 +1,451 @@
+=== VideoToolbox-Mediated AVE2 Attack Surface Probe ===
+Target: AppleAVE2Driver + AppleSPUProfileDriver
+PID: 95557  UID: 501
+
+
+=== Phase 1: Direct IOKit AVE2 probe (no framework) ===
+  [+] AppleAVE2Driver service: 0x1203
+  [+] IOServiceOpen type=0: kr=0x0 conn=0xf1b
+
+  --- Scalar selector probe ---
+  sel  0: kr=0xe00002c7 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  1: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  2: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  3: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  4: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  5: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  6: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  7: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  8: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel  9: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel 10: kr=0xe00002c2 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel 11: kr=0xe00002c7 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel 12: kr=0xe00002c7 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel 13: kr=0xe00002c7 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel 14: kr=0xe00002c7 outCnt=4 out=[0x0,0x0,0x0,0x0]
+  sel 15: kr=0xe00002c7 outCnt=4 out=[0x0,0x0,0x0,0x0]
+
+  --- Struct selector probe (sizes 8-64) ---
+  sel  1 size= 8: kr=0xe00002c2 outsize=4096
+  sel  1 size=16: kr=0xe00002c2 outsize=4096
+  sel  1 size=32: kr=0xe00002c2 outsize=4096
+  sel  1 size=48: kr=0xe00002c2 outsize=4096
+  sel  1 size=64: kr=0xe00002c2 outsize=4096
+  sel  2 size= 8: kr=0xe00002c2 outsize=4096
+  sel  2 size=16: kr=0xe00002c2 outsize=4096
+  sel  2 size=32: kr=0xe00002c2 outsize=4096
+  sel  2 size=48: kr=0xe00002c2 outsize=4096
+  sel  2 size=64: kr=0xe00002c2 outsize=4096
+  sel  3 size= 8: kr=0xe00002c2 outsize=4096
+  sel  3 size=16: kr=0xe00002c2 outsize=4096
+  sel  3 size=32: kr=0xe00002c2 outsize=4096
+  sel  3 size=48: kr=0xe00002c2 outsize=4096
+  sel  3 size=64: kr=0xe00002c2 outsize=4096
+  sel  4 size= 8: kr=0xe00002c2 outsize=4096
+  sel  4 size=16: kr=0xe00002c2 outsize=4096
+  sel  4 size=32: kr=0xe00002c2 outsize=4096
+  sel  4 size=48: kr=0xe00002c2 outsize=4096
+  sel  4 size=64: kr=0xe00002c2 outsize=4096
+  sel  5 size= 8: kr=0xe00002c2 outsize=4096
+  sel  5 size=16: kr=0xe00002c2 outsize=4096
+  sel  5 size=32: kr=0xe00002c2 outsize=4096
+  sel  5 size=48: kr=0xe00002c2 outsize=4096
+  sel  5 size=64: kr=0xe00002c2 outsize=4096
+  sel  6 size= 8: kr=0xe00002c2 outsize=4096
+  sel  6 size=16: kr=0xe00002c2 outsize=4096
+  sel  6 size=32: kr=0xe00002c2 outsize=4096
+  sel  6 size=48: kr=0xe00002c2 outsize=4096
+  sel  6 size=64: kr=0xe00002c2 outsize=4096
+  sel  7 size= 8: kr=0xe00002c2 outsize=4096
+  sel  7 size=16: kr=0xe00002c2 outsize=4096
+  sel  7 size=32: kr=0xe00002c2 outsize=4096
+  sel  7 size=48: kr=0xe00002c2 outsize=4096
+  sel  7 size=64: kr=0xe00002c2 outsize=4096
+  sel  8 size= 8: kr=0xe00002c2 outsize=4096
+  sel  8 size=16: kr=0xe00002c2 outsize=4096
+  sel  8 size=32: kr=0xe00002c2 outsize=4096
+  sel  8 size=48: kr=0xe00002c2 outsize=4096
+  sel  8 size=64: kr=0xe00002c2 outsize=4096
+  sel  9 size= 8: kr=0xe00002c2 outsize=4096
+  sel  9 size=16: kr=0xe00002c2 outsize=4096
+  sel  9 size=32: kr=0xe00002c2 outsize=4096
+  sel  9 size=48: kr=0xe00002c2 outsize=4096
+  sel  9 size=64: kr=0xe00002c2 outsize=4096
+  sel 10 size= 8: kr=0xe00002c2 outsize=4096
+  sel 10 size=16: kr=0xe00002c2 outsize=4096
+  sel 10 size=32: kr=0xe00002c2 outsize=4096
+  sel 10 size=48: kr=0xe00002c2 outsize=4096
+  sel 10 size=64: kr=0xe00002c2 outsize=4096
+
+  --- Memory mapping probe ---
+
+  --- Notification port probe ---
+
+=== Phase 2: Creating VideoToolbox H264 encoder ===
+  VTCompressionSessionCreate: status=0 session=0x10075be30
+  EncoderID: com.apple.videotoolbox.videoencoder.ave.avc
+  Hardware accelerated: YES
+
+=== Phase 2: AVE2 probing DURING active encoding session ===
+  AVE2 instance 0 (AppleAVE2Driver): 19 properties
+
+=== Phase 3: Encoding test frames ===
+
+=== Phase 3: IOSurface-AVE2 interaction probe ===
+  IOSurface ID: 26
+  IOSurface alloc size: 3114784
+  IOSurface plane count: 2
+  IOSurface width: 1920 height: 1080
+  IOSurface pixel format: 0x34323076
+  IOSurface seed: 1
+  IOSurface is in use: 1
+  [+] IOSurface globally lookupable (cross-process accessible)
+  Plane 0: offset=0 size=2073600 stride=1920
+  Plane 1: offset=0 size=1036800 stride=1920
+  [callback] Frame 1 encoded, status=0 flags=0x1
+           codec='1cva' dim=1920x1080
+           encoded size=478 bytes
+  Frame 0 encode submit: status=0
+  Frame 1 encode submit: status=0
+  Frame 2 encode submit: status=0
+  [callback] Frame 2 encoded, status=0 flags=0x1
+           codec='1cva' dim=1920x1080
+           encoded size=83 bytes
+  [callback] Frame 3 encoded, status=0 flags=0x1
+           codec='1cva' dim=1920x1080
+           encoded size=84 bytes
+  Flushed encoder, 3 frames callback'd
+
+=== Phase 4: IOKit probe with ACTIVE VT session ===
+
+  --- Type 0 connection, probing with session active ---
+  sel  0: kr=0xe00002c7 outCnt=4
+  sel  1: kr=0xe00002c2 outCnt=4
+  sel  2: kr=0xe00002c2 outCnt=4
+  sel  3: kr=0xe00002c2 outCnt=4
+  sel  4: kr=0xe00002c2 outCnt=4
+  sel  5: kr=0xe00002c2 outCnt=4
+  sel  6: kr=0xe00002c2 outCnt=4
+  sel  7: kr=0xe00002c2 outCnt=4
+  sel  8: kr=0xe00002c2 outCnt=4
+  sel  9: kr=0xe00002c2 outCnt=4
+  sel 10: kr=0xe00002c2 outCnt=4
+  sel 11: kr=0xe00002c7 outCnt=4
+  sel 12: kr=0xe00002c7 outCnt=4
+  sel 13: kr=0xe00002c7 outCnt=4
+  sel 14: kr=0xe00002c7 outCnt=4
+  sel 15: kr=0xe00002c7 outCnt=4
+  --- Struct probes with output ---
+  sel  1 in=8: kr=0xe00002c2 out=4096
+  sel  2 in=8: kr=0xe00002c2 out=4096
+  sel  3 in=8: kr=0xe00002c2 out=4096
+  sel  4 in=8: kr=0xe00002c2 out=4096
+  sel  5 in=8: kr=0xe00002c2 out=4096
+  sel  6 in=8: kr=0xe00002c2 out=4096
+  sel  7 in=8: kr=0xe00002c2 out=4096
+  sel  8 in=8: kr=0xe00002c2 out=4096
+  sel  9 in=8: kr=0xe00002c2 out=4096
+  sel 10 in=8: kr=0xe00002c2 out=4096
+
+  --- Type 1 connection, probing with session active ---
+  sel  0: kr=0xe00002c7 outCnt=4
+  sel  1: kr=0xe00002c2 outCnt=4
+  sel  2: kr=0xe00002c2 outCnt=4
+  sel  3: kr=0xe00002c2 outCnt=4
+  sel  4: kr=0xe00002c2 outCnt=4
+  sel  5: kr=0xe00002c2 outCnt=4
+  sel  6: kr=0xe00002c2 outCnt=4
+  sel  7: kr=0xe00002c2 outCnt=4
+  sel  8: kr=0xe00002c2 outCnt=4
+  sel  9: kr=0xe00002c2 outCnt=4
+  sel 10: kr=0xe00002c2 outCnt=4
+  sel 11: kr=0xe00002c7 outCnt=4
+  sel 12: kr=0xe00002c7 outCnt=4
+  sel 13: kr=0xe00002c7 outCnt=4
+  sel 14: kr=0xe00002c7 outCnt=4
+  sel 15: kr=0xe00002c7 outCnt=4
+  --- Struct probes with output ---
+  sel  1 in=8: kr=0xe00002c2 out=4096
+  sel  2 in=8: kr=0xe00002c2 out=4096
+  sel  3 in=8: kr=0xe00002c2 out=4096
+  sel  4 in=8: kr=0xe00002c2 out=4096
+  sel  5 in=8: kr=0xe00002c2 out=4096
+  sel  6 in=8: kr=0xe00002c2 out=4096
+  sel  7 in=8: kr=0xe00002c2 out=4096
+  sel  8 in=8: kr=0xe00002c2 out=4096
+  sel  9 in=8: kr=0xe00002c2 out=4096
+  sel 10 in=8: kr=0xe00002c2 out=4096
+
+  --- Type 2 connection, probing with session active ---
+  sel  0: kr=0xe00002c7 outCnt=4
+  sel  1: kr=0xe00002c2 outCnt=4
+  sel  2: kr=0xe00002c2 outCnt=4
+  sel  3: kr=0xe00002c2 outCnt=4
+  sel  4: kr=0xe00002c2 outCnt=4
+  sel  5: kr=0xe00002c2 outCnt=4
+  sel  6: kr=0xe00002c2 outCnt=4
+  sel  7: kr=0xe00002c2 outCnt=4
+  sel  8: kr=0xe00002c2 outCnt=4
+  sel  9: kr=0xe00002c2 outCnt=4
+  sel 10: kr=0xe00002c2 outCnt=4
+  sel 11: kr=0xe00002c7 outCnt=4
+  sel 12: kr=0xe00002c7 outCnt=4
+  sel 13: kr=0xe00002c7 outCnt=4
+  sel 14: kr=0xe00002c7 outCnt=4
+  sel 15: kr=0xe00002c7 outCnt=4
+  --- Struct probes with output ---
+  sel  1 in=8: kr=0xe00002c2 out=4096
+  sel  2 in=8: kr=0xe00002c2 out=4096
+  sel  3 in=8: kr=0xe00002c2 out=4096
+  sel  4 in=8: kr=0xe00002c2 out=4096
+  sel  5 in=8: kr=0xe00002c2 out=4096
+  sel  6 in=8: kr=0xe00002c2 out=4096
+  sel  7 in=8: kr=0xe00002c2 out=4096
+  sel  8 in=8: kr=0xe00002c2 out=4096
+  sel  9 in=8: kr=0xe00002c2 out=4096
+  sel 10 in=8: kr=0xe00002c2 out=4096
+
+  --- Type 3 connection, probing with session active ---
+  sel  0: kr=0xe00002c7 outCnt=4
+  sel  1: kr=0xe00002c2 outCnt=4
+  sel  2: kr=0xe00002c2 outCnt=4
+  sel  3: kr=0xe00002c2 outCnt=4
+  sel  4: kr=0xe00002c2 outCnt=4
+  sel  5: kr=0xe00002c2 outCnt=4
+  sel  6: kr=0xe00002c2 outCnt=4
+  sel  7: kr=0xe00002c2 outCnt=4
+  sel  8: kr=0xe00002c2 outCnt=4
+  sel  9: kr=0xe00002c2 outCnt=4
+  sel 10: kr=0xe00002c2 outCnt=4
+  sel 11: kr=0xe00002c7 outCnt=4
+  sel 12: kr=0xe00002c7 outCnt=4
+  sel 13: kr=0xe00002c7 outCnt=4
+  sel 14: kr=0xe00002c7 outCnt=4
+  sel 15: kr=0xe00002c7 outCnt=4
+  --- Struct probes with output ---
+  sel  1 in=8: kr=0xe00002c2 out=4096
+  sel  2 in=8: kr=0xe00002c2 out=4096
+  sel  3 in=8: kr=0xe00002c2 out=4096
+  sel  4 in=8: kr=0xe00002c2 out=4096
+  sel  5 in=8: kr=0xe00002c2 out=4096
+  sel  6 in=8: kr=0xe00002c2 out=4096
+  sel  7 in=8: kr=0xe00002c2 out=4096
+  sel  8 in=8: kr=0xe00002c2 out=4096
+  sel  9 in=8: kr=0xe00002c2 out=4096
+  sel 10 in=8: kr=0xe00002c2 out=4096
+
+=== Phase 2b: Creating HEVC encoder ===
+  VTCompressionSessionCreate: status=0 session=0x10076e120
+  EncoderID: com.apple.videotoolbox.videoencoder.ave.hevc
+  Hardware accelerated: YES
+  [+] HEVC encoder also created (2 concurrent sessions)
+  [callback] Frame 4 encoded, status=0 flags=0x1
+           codec='1cvh' dim=1920x1080
+           encoded size=830 bytes
+
+=== Phase 5: AppleSPUProfileDriver struct-aware probing ===
+  IOServiceOpen: kr=0x0 conn=0x2c13
+
+  --- Struct probes on interesting selectors ---
+
+  Selector 0:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 1:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 2:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 3:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 4:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 5:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 6:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 7:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 8:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 9:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 10:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  Selector 11:
+    struct in=   4: kr=0xe00002c2 out=4096
+    struct in=   8: kr=0xe00002c2 out=4096
+    struct in=  12: kr=0xe00002c2 out=4096
+    struct in=  16: kr=0xe00002c2 out=4096
+    struct in=  24: kr=0xe00002c2 out=4096
+    struct in=  32: kr=0xe00002c2 out=4096
+    struct in=  48: kr=0xe00002c2 out=4096
+    struct in=  64: kr=0xe00002c2 out=4096
+    struct in= 128: kr=0xe00002c2 out=4096
+    struct in= 256: kr=0xe00002c2 out=4096
+    struct in= 512: kr=0xe00002c2 out=4096
+    struct in=1024: kr=0xe00002c2 out=4096
+    scalar in=4: kr=0xe00002c2 outCnt=4
+    method scal→struct: kr=0xe00002c2 outsize=4096
+
+  --- Notification ports ---
+  Notification type 0: kr=0xe00002e2
+  Notification type 1: kr=0xe00002c2
+  Notification type 2: kr=0xe00002c2
+  Notification type 3: kr=0xe00002c2
+
+  --- Memory mapping ---
+
+=== Probe complete ===

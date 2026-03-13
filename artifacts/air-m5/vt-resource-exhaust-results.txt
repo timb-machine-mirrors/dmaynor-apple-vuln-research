@@ -1,0 +1,35 @@
+=== AVE2 + IOSurface Resource Exhaustion Probe ===
+PID: 96045  UID: 501
+
+=== Test 2: AVE2 IOKit Connection Limit ===
+  Connection failed at 1020: kr=0xe00002bc
+  [+] Opened 1020 concurrent AVE2 IOKit connections
+
+=== Test 3: Per-Codec HW Session Limits ===
+  H264: session 32 failed (status=-12903)
+  [+] H264: 32 concurrent HW sessions
+  HEVC: session 32 failed (status=-12903)
+  [+] HEVC: 32 concurrent HW sessions
+
+  --- Mixed codec test ---
+  Mixed: 32 H264 + 0 HEVC = 32 total HW sessions
+
+=== Test 1: IOSurface Memory Pressure ===
+  System: total=24576 MB, free=11692 MB
+  50 surfaces: allocated=1687 MB, free=11693 MB (delta=0 MB)
+  100 surfaces: allocated=3375 MB, free=11691 MB (delta=1 MB)
+  150 surfaces: allocated=5062 MB, free=11691 MB (delta=1 MB)
+  200 surfaces: allocated=6750 MB, free=11689 MB (delta=3 MB)
+  250 surfaces: allocated=8437 MB, free=11689 MB (delta=3 MB)
+  [+] Created 256 IOSurfaces, total=8640 MB
+  Memory delta: 3 MB
+
+=== Test 4: Large Format DMA Stress ===
+  4K rapid-fire: 30 success, 0 fail (30 frames)
+
+=== Test 5: Video Decoder (AVD) Access via VTDecompression ===
+  Format description from H264 params: status=0
+  VTDecompressionSessionCreate: status=0 decoder=0xb73010fc0
+  Hardware decoder: YES
+
+=== All tests complete ===

@@ -299,13 +299,19 @@
 
 ## Phase 13: Framework-Mediated Attack Surface Exploitation
 
-### 13.1 VideoToolbox-Mediated AVE2 Probing
-- [~] Use VideoToolbox framework to create VTCompressionSession, then probe IOKit selectors with state established
-- [ ] Test if framework-established session enables selector data extraction
-- [ ] Probe AVE2 memory mapping and shared buffers after session creation
-- [ ] Document findings
+### 13.1 VideoToolbox-Mediated AVE2 Probing ✅ COMPLETE
+- [x] Use VideoToolbox framework to create VTCompressionSession, then probe IOKit selectors with state established — per-connection state isolation, second connection gets Unsupported
+- [x] Test if framework-established session enables selector data extraction — NO, state is per-connection
+- [x] Probe AVE2 memory mapping and shared buffers after session creation — no mappable memory on any type (0-31)
+- [x] **32 HW encoder sessions** from unprivileged exhaust global pool (shared H264/HEVC), DoS to system encoding
+- [x] **1,020 concurrent IOKit connections** before limit hit
+- [x] **HW decoder (AppleAVD) accessible via VTDecompressionSession** despite IOServiceOpen being blocked
+- [x] IOSurface cross-process lookupable but race during encoding causes 0 crashes (encoder resilient)
+- [x] 8.6GB IOSurface virtual allocation (lazy-backed, 3MB physical)
+- [x] Extreme resolutions (1x1, 16K) handled without crashes
+- [x] Document findings — findings-air-m5/os/videotoolbox-ave2-framework-probe.md
 
-### 13.2 AppleSPUProfileDriver Struct-Aware Probing
-- [ ] Probe sels 3/8/9 with various struct formats (they return different error vs scalar)
-- [ ] Enumerate all 12 selectors with struct input variations
-- [ ] Document findings
+### 13.2 AppleSPUProfileDriver Struct-Aware Probing ✅ COMPLETE (DEAD END)
+- [x] Probed all 12 selectors (0-11) with struct sizes 4-1024, scalar, mixed method — ALL return kIOReturnUnsupported
+- [x] No differential behavior between sels 3/8/9 and others (Phase 12.1 observation was transient)
+- [x] Dead end — no exploitable behavior from unprivileged
