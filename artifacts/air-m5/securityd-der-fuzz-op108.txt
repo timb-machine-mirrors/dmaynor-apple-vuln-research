@@ -1,0 +1,56 @@
+=== securityd DER Decoder Fuzzer ===
+Target: ops 107-108 (SOSPeerInfo DER parser)
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 23753
+
+[*] Generated 119 test cases
+
+=== Testing op 108 with 119 cases (timeout=5000ms) ===
+
+[4/119] op=108 empty-SEQUENCE                           len=2         0.2ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:2]: 3000
+[51/119] op=108 long-form-zero-len                       len=6         0.2ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:6]: 308400000000
+[71/119] op=108 len-lt-content                           len=8         0.2ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:8]: 3001020100020100
+[72/119] op=108 inner-extends-past-outer                 len=5         0.2ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:5]: 3003041041
+[73/119] op=108 SOSPeerInfo-minimal-skeleton             len=17        0.3ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:17]: 300f0201010c0474657374300004000400
+[74/119] op=108 SOSPeerInfo-fake-pubkey-256              len=281       0.3ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:32]: 308201150201020c086465616462656566300004820100414141414141414141
+[75/119] op=108 SOSPeerInfo-huge-version                 len=23        0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:23]: 30150208ffffffffffffffff0c01413000040100040100
+[76/119] op=108 SOSPeerInfo-negative-version             len=16        0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:16]: 300e0201800c01413000040100040100
+[77/119] op=108 SOSPeerInfo-large-gestalt-50kv           len=723       0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:32]: 308202cf0201010c0466757a7a308202bc300c0c046b3030300c047630303030
+[97/119] op=108 SOSPeerInfo-duplicate-version            len=19        0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:19]: 30110201010201020c01413000040100040100
+[99/119] op=108 random-in-SEQ-16                         len=18        0.4ms [DIFF-ERROR] err=-2 dom=com.apple.security.cfder.error
+  input[0:18]: 30106ea98d1316fd5510860f9e567a260bc3
+[101/119] op=108 random-in-SEQ-64                         len=66        0.4ms [DIFF-ERROR] err=-2 dom=com.apple.security.cfder.error
+  input[0:32]: 30400ec3e7ff5927a04b63bd7211abd3776671d1fcb89b3bdf1bb632e4592bc4
+[103/119] op=108 random-in-SEQ-256                        len=260       0.4ms [DIFF-ERROR] err=-2 dom=com.apple.security.cfder.error
+  input[0:32]: 3082010067dabd86b820125118705a310e11ec7b2570396c521ff24d3e78073d
+[105/119] op=108 random-in-SEQ-1024                       len=1028      0.4ms [DIFF-ERROR] err=-2 dom=com.apple.security.cfder.error
+  input[0:32]: 30820400bc71f96a215c7f24e6e0d13eac9a80ac7cc302a5c35e8f2dbf537877
+[107/119] op=108 random-in-SEQ-4096                       len=4100      0.5ms [DIFF-ERROR] err=-2 dom=com.apple.security.cfder.error
+  input[0:32]: 308210000950eea499c45cc9463fead544dfc85ba04cbebd6794314985b6e194
+[109/119] op=108 random-in-SEQ-16384                      len=16388     0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:32]: 30824000d182aa07889abffa4e68e9a2d766f3d581c679bf8539ec9501eb5f52
+[113/119] op=108 non-minimal-len-81-00                    len=3         0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:3]: 308100
+[114/119] op=108 non-minimal-len-82-0000                  len=4         0.4ms [DIFF-ERROR] err=-1 dom=com.apple.security.cfder.error
+  input[0:4]: 30820000
+[115/119] op=108 SEQ-127-zeros                            len=129       0.4ms [DIFF-ERROR] err=-2 dom=com.apple.security.cfder.error
+  input[0:32]: 307f000000000000000000000000000000000000000000000000000000000000
+
+=== Summary ===
+Tested:      119 cases
+Timeouts:    0
+Crashes:     0
+Interesting: 19 (non-baseline responses)
+Baseline:    domain=com.apple.security.cfder.error code=-6
+
+!!! INTERESTING: 19 cases produced non-baseline responses — investigate !!!

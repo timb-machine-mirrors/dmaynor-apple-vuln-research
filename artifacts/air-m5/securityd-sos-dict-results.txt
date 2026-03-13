@@ -1,0 +1,83 @@
+=== securityd SOS Dictionary Format Probe ===
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 24923
+
+
+--- A: SEQ{SEQ(dict), OCTET(sig)} (op=107, 128 bytes, 0.4ms) ---
+  "error": {
+    "userinfo": <data: 77 bytes> 314b30170c126e756d6265724f664572726f72734465657002010030300c0d4e534465736372697074696f6e0c1f45787065637465642064696374696f6e6172...
+    "code": 1040
+    "domain": "com.apple.security.sos.error"
+  }
+
+--- B: SEQ{SEQ(dict), SEQ(ecdsa_sig)} (op=107, 133 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 67 bytes> 314130170c126e756d6265724f664572726f72734465657002010030260c0d4e534465736372697074696f6e0c15556e6b6e6f776e206461746120656e636f64...
+    "code": -1
+    "domain": "com.apple.security.cfder.error"
+  }
+
+--- C: raw dict SEQUENCE (op=107, 60 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 67 bytes> 314130170c126e756d6265724f664572726f72734465657002010030260c0d4e534465736372697074696f6e0c15556e6b6e6f776e206461746120656e636f64...
+    "code": -1
+    "domain": "com.apple.security.cfder.error"
+  }
+
+--- D: OCTET(dict) (op=107, 62 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 56 bytes> 313630170c126e756d6265724f664572726f727344656570020100301b0c0d4e534465736372697074696f6e0c0a6e756c6c20696e707574
+    "code": -6
+    "domain": "com.apple.security.cfder.error"
+  }
+
+--- E: raw key-value pairs (no SEQ) (op=107, 58 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 56 bytes> 313630170c126e756d6265724f664572726f727344656570020100301b0c0d4e534465736372697074696f6e0c0a6e756c6c20696e707574
+    "code": -6
+    "domain": "com.apple.security.cfder.error"
+  }
+
+--- F: peer-info as XPC dict (op=107) ---
+  "error": {
+    "userinfo": <data: 71 bytes> 314530170c126e756d6265724f664572726f727344656570020100302a0c0d4e534465736372697074696f6e0c194e6f206461746120666f72206b6579207065...
+    "code": -50
+    "domain": "NSOSStatusErrorDomain"
+  }
+
+--- G: SEQ{rich_dict, OCTET(sig)} (op=107, 260 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 77 bytes> 314b30170c126e756d6265724f664572726f72734465657002010030300c0d4e534465736372697074696f6e0c1f45787065637465642064696374696f6e6172...
+    "code": 1040
+    "domain": "com.apple.security.sos.error"
+  }
+
+--- G2: raw rich_dict (op=107, 190 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 67 bytes> 314130170c126e756d6265724f664572726f72734465657002010030260c0d4e534465736372697074696f6e0c15556e6b6e6f776e206461746120656e636f64...
+    "code": -1
+    "domain": "com.apple.security.cfder.error"
+  }
+
+--- H: peer-info as dict containing SOSPeerInfoData (op=107) ---
+  "error": {
+    "userinfo": <data: 71 bytes> 314530170c126e756d6265724f664572726f727344656570020100302a0c0d4e534465736372697074696f6e0c194e6f206461746120666f72206b6579207065...
+    "code": -50
+    "domain": "NSOSStatusErrorDomain"
+  }
+
+--- I: peer-info as XPC array of DER blobs (op=107) ---
+  "error": {
+    "userinfo": <data: 71 bytes> 314530170c126e756d6265724f664572726f727344656570020100302a0c0d4e534465736372697074696f6e0c194e6f206461746120666f72206b6579207065...
+    "code": -50
+    "domain": "NSOSStatusErrorDomain"
+  }
+
+--- J: op108 SEQ{SEQ(dict), OCTET(sig)} (op=108, 128 bytes, 0.2ms) ---
+  "error": {
+    "userinfo": <data: 77 bytes> 314b30170c126e756d6265724f664572726f72734465657002010030300c0d4e534465736372697074696f6e0c1f45787065637465642064696374696f6e6172...
+    "code": 1040
+    "domain": "com.apple.security.sos.error"
+  }
+
+=== Complete ===

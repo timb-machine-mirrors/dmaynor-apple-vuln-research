@@ -1,0 +1,104 @@
+=== securityd SOS Deep Probe ===
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 24703
+
+=== Part 1: Decode SOS error userinfo ===
+
+  userinfo DER (76 bytes):
+    SET (74 bytes) — recurse:
+    SEQ (23 bytes) — recurse:
+    UTF8: "numberOfErrorsDeep"
+    INT: 0 (0x0)
+    SEQ (47 bytes) — recurse:
+    UTF8: "NSDescription"
+    UTF8: "Expected dictionary got CFData"
+
+=== Part 2: SOS ops with valid envelope ===
+
+  op=44  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=45  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=46  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=47  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=48  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=49  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=50  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=51  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=52  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=53  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=54  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=56  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=57  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=59  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=61  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=62  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=63  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=64  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=65  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=66  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=67  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=68  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=69  envelope-peerid-v2                     0.2ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=70  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=71  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=72  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=73  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=74  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=75  envelope-peerid-v2                     0.3ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=76  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=81  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=82  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=83  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=84  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=85  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=107 envelope-peerid-v2                     0.4ms err=1040   dom=com.apple.security.sos.error       
+  userinfo DER (76 bytes):
+    SET (74 bytes) — recurse:
+    SEQ (23 bytes) — recurse:
+    UTF8: "numberOfErrorsDeep"
+    INT: 0 (0x0)
+    SEQ (47 bytes) — recurse:
+    UTF8: "NSDescription"
+    UTF8: "Expected dictionary got CFData"
+  op=108 envelope-peerid-v2                     0.4ms err=1040   dom=com.apple.security.sos.error       
+  userinfo DER (76 bytes):
+    SET (74 bytes) — recurse:
+    SEQ (23 bytes) — recurse:
+    UTF8: "numberOfErrorsDeep"
+    INT: 0 (0x0)
+    SEQ (47 bytes) — recurse:
+    UTF8: "NSDescription"
+    UTF8: "Expected dictionary got CFData"
+  op=89  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=93  envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=105 envelope-peerid-v2                     0.4ms err=-50    dom=NSOSStatusErrorDomain              
+  op=106 envelope-peerid-v2                     0.4ms err=-34018 dom=NSOSStatusErrorDomain              
+  op=60  envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+  op=80  envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+  op=86  envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+  op=91  envelope-peerid-v2                     0.6ms err=0      dom=(none)                              *** INTERESTING ***
+  op=100 envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+  op=101 envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+  op=102 envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+  op=113 envelope-peerid-v2                     0.3ms err=0      dom=(none)                              *** INTERESTING ***
+
+=== Part 3: Alternate key names on SOS ops ===
+
+  op=62 key=application               err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=applicant                 err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=applicant-peer-info       err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=peer                      err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=peers                     err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=retirement-peer-info      err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=peer-info-array           err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=circle                    err=-34018 dom=NSOSStatusErrorDomain
+  op=62 key=circle-info               err=-34018 dom=NSOSStatusErrorDomain
+
+=== Part 4: Combined keys (peer-info + operation hints) ===
+
+  op=107 + circle-name + flags: err=1040 dom=com.apple.security.sos.error
+  op=107 + user-label: err=1040 dom=com.apple.security.sos.error
+
+=== Part 5: Rapid-fire stress test (100 iterations) ===
+  100 mutations: 0 crashes, 0 timeouts
+
+=== Complete ===

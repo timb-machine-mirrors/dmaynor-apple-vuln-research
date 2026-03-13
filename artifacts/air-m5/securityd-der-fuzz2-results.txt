@@ -1,0 +1,115 @@
+=== securityd DER Fuzzer Round 2 ===
+Target: ops 107-108 deep SOSPeerInfo structure probing
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 24090
+
+[*] Generated 41 test cases
+
+=== Op 107: 41 test cases ===
+
+[1] op=107 spi-v0-minimal                      len=17       0.7ms err=-1 [PARSED-SEQ]
+[2] op=107 spi-v1-minimal                      len=17       0.2ms err=-1 [PARSED-SEQ]
+[3] op=107 spi-v2-minimal                      len=17       0.2ms err=-1 [PARSED-SEQ]
+[4] op=107 spi-v3-minimal                      len=17       0.2ms err=-1 [PARSED-SEQ]
+[5] op=107 spi-v4-minimal                      len=17       0.2ms err=-1 [PARSED-SEQ]
+[6] op=107 spi-v5-minimal                      len=17       0.2ms err=-1 [PARSED-SEQ]
+[7] op=107 spi-empty-peerid                    len=13       0.2ms err=-1 [PARSED-SEQ]
+[8] op=107 spi-1byte-peerid                    len=14       0.2ms err=-1 [PARSED-SEQ]
+[9] op=107 spi-255byte-peerid                  len=271      0.2ms err=-1 [PARSED-SEQ]
+[10] op=107 spi-1000byte-peerid                 len=1017     0.2ms err=-1 [PARSED-SEQ]
+[11] op=107 spi-uuid-peerid                     len=49       0.2ms err=-1 [PARSED-SEQ]
+[12] op=107 spi-gestalt-1kv                     len=44       0.2ms err=-1 [PARSED-SEQ]
+[13] op=107 spi-gestalt-nullbyte                len=33       0.2ms err=-1 [PARSED-SEQ]
+[14] op=107 spi-ec-pubkey-65b                   len=86       0.2ms err=-1 [PARSED-SEQ]
+[15] op=107 spi-ec-pubkey-compressed            len=55       0.2ms err=-1 [PARSED-SEQ]
+[16] op=107 spi-spki-ec-p256                    len=113      0.2ms err=-1 [PARSED-SEQ]
+[17] op=107 spi-bigkey-4096                     len=4119     0.2ms err=-1 [PARSED-SEQ]
+[18] op=107 spi-full-ec-sig                     len=157      0.2ms err=-1 [PARSED-SEQ]
+[19] op=107 spi-sig-r-zero                      len=155      0.2ms err=-1 [PARSED-SEQ]
+[20] op=107 spi-double-wrapped                  len=25       0.2ms err=-1 [PARSED-SEQ]
+[21] op=107 spi-octet-wrapped                   len=25       0.2ms err=-6 []
+[22] op=107 spi-v2-with-ctx0                    len=27       0.2ms err=-1 [PARSED-SEQ]
+[23] op=107 spi-v2-with-ctx1                    len=30       0.2ms err=-1 [PARSED-SEQ]
+[24] op=107 spi-peerid-len-126                  len=140      0.2ms err=-1 [PARSED-SEQ]
+[25] op=107 spi-peerid-len-127                  len=141      0.2ms err=-1 [PARSED-SEQ]
+[26] op=107 spi-peerid-len-128                  len=143      0.2ms err=-1 [PARSED-SEQ]
+[27] op=107 spi-peerid-len-129                  len=144      0.2ms err=-1 [PARSED-SEQ]
+[28] op=107 spi-peerid-len-254                  len=270      0.2ms err=-1 [PARSED-SEQ]
+[29] op=107 spi-peerid-len-255                  len=271      0.2ms err=-1 [PARSED-SEQ]
+[30] op=107 spi-peerid-len-256                  len=273      0.2ms err=-1 [PARSED-SEQ]
+[31] op=107 spi-peerid-len-257                  len=274      0.2ms err=-1 [PARSED-SEQ]
+[32] op=107 spi-version-only                    len=5        0.2ms err=-1 [PARSED-SEQ]
+[33] op=107 spi-version-peerid-only             len=9        0.2ms err=-1 [PARSED-SEQ]
+[34] op=107 spi-no-key-no-sig                   len=11       0.3ms err=-1 [PARSED-SEQ]
+[35] op=107 spi-no-sig                          len=16       0.3ms err=-1 [PARSED-SEQ]
+[36] op=107 spi-peerid-as-integer               len=14       0.4ms err=-1 [PARSED-SEQ]
+[37] op=107 spi-version-as-utf8                 len=15       0.4ms err=-1 [PARSED-SEQ]
+[38] op=107 spi-gestalt-as-octet                len=16       0.4ms err=-1 [PARSED-SEQ]
+[39] op=107 spi-pubkey-as-sequence              len=15       0.4ms err=-1 [PARSED-SEQ]
+[40] op=107 spi-trailing-garbage                len=50       0.4ms err=-1 [PARSED-SEQ]
+[41] op=107 spi-trailing-sequence               len=23       0.4ms err=-1 [PARSED-SEQ]
+
+=== Op 108: 41 test cases ===
+
+[1] op=108 spi-v0-minimal                      len=17       0.4ms err=-1 [PARSED-SEQ]
+[2] op=108 spi-v1-minimal                      len=17       0.4ms err=-1 [PARSED-SEQ]
+[3] op=108 spi-v2-minimal                      len=17       0.4ms err=-1 [PARSED-SEQ]
+[4] op=108 spi-v3-minimal                      len=17       0.4ms err=-1 [PARSED-SEQ]
+[5] op=108 spi-v4-minimal                      len=17       0.4ms err=-1 [PARSED-SEQ]
+[6] op=108 spi-v5-minimal                      len=17       0.4ms err=-1 [PARSED-SEQ]
+[7] op=108 spi-empty-peerid                    len=13       0.5ms err=-1 [PARSED-SEQ]
+[8] op=108 spi-1byte-peerid                    len=14       0.4ms err=-1 [PARSED-SEQ]
+[9] op=108 spi-255byte-peerid                  len=271      0.4ms err=-1 [PARSED-SEQ]
+[10] op=108 spi-1000byte-peerid                 len=1017     0.4ms err=-1 [PARSED-SEQ]
+[11] op=108 spi-uuid-peerid                     len=49       0.4ms err=-1 [PARSED-SEQ]
+[12] op=108 spi-gestalt-1kv                     len=44       0.4ms err=-1 [PARSED-SEQ]
+[13] op=108 spi-gestalt-nullbyte                len=33       0.4ms err=-1 [PARSED-SEQ]
+[14] op=108 spi-ec-pubkey-65b                   len=86       0.4ms err=-1 [PARSED-SEQ]
+[15] op=108 spi-ec-pubkey-compressed            len=55       0.4ms err=-1 [PARSED-SEQ]
+[16] op=108 spi-spki-ec-p256                    len=113      0.4ms err=-1 [PARSED-SEQ]
+[17] op=108 spi-bigkey-4096                     len=4119     0.4ms err=-1 [PARSED-SEQ]
+[18] op=108 spi-full-ec-sig                     len=157      0.4ms err=-1 [PARSED-SEQ]
+[19] op=108 spi-sig-r-zero                      len=155      0.4ms err=-1 [PARSED-SEQ]
+[20] op=108 spi-double-wrapped                  len=25       0.4ms err=-1 [PARSED-SEQ]
+[21] op=108 spi-octet-wrapped                   len=25       0.4ms err=-6 []
+[22] op=108 spi-v2-with-ctx0                    len=27       0.4ms err=-1 [PARSED-SEQ]
+[23] op=108 spi-v2-with-ctx1                    len=30       0.4ms err=-1 [PARSED-SEQ]
+[24] op=108 spi-peerid-len-126                  len=140      0.4ms err=-1 [PARSED-SEQ]
+[25] op=108 spi-peerid-len-127                  len=141      0.2ms err=-1 [PARSED-SEQ]
+[26] op=108 spi-peerid-len-128                  len=143      0.2ms err=-1 [PARSED-SEQ]
+[27] op=108 spi-peerid-len-129                  len=144      0.2ms err=-1 [PARSED-SEQ]
+[28] op=108 spi-peerid-len-254                  len=270      0.2ms err=-1 [PARSED-SEQ]
+[29] op=108 spi-peerid-len-255                  len=271      0.2ms err=-1 [PARSED-SEQ]
+[30] op=108 spi-peerid-len-256                  len=273      0.3ms err=-1 [PARSED-SEQ]
+[31] op=108 spi-peerid-len-257                  len=274      0.3ms err=-1 [PARSED-SEQ]
+[32] op=108 spi-version-only                    len=5        0.3ms err=-1 [PARSED-SEQ]
+[33] op=108 spi-version-peerid-only             len=9        0.4ms err=-1 [PARSED-SEQ]
+[34] op=108 spi-no-key-no-sig                   len=11       0.4ms err=-1 [PARSED-SEQ]
+[35] op=108 spi-no-sig                          len=16       0.4ms err=-1 [PARSED-SEQ]
+[36] op=108 spi-peerid-as-integer               len=14       0.4ms err=-1 [PARSED-SEQ]
+[37] op=108 spi-version-as-utf8                 len=15       0.4ms err=-1 [PARSED-SEQ]
+[38] op=108 spi-gestalt-as-octet                len=16       0.4ms err=-1 [PARSED-SEQ]
+[39] op=108 spi-pubkey-as-sequence              len=15       0.4ms err=-1 [PARSED-SEQ]
+[40] op=108 spi-trailing-garbage                len=50       0.4ms err=-1 [PARSED-SEQ]
+[41] op=108 spi-trailing-sequence               len=23       0.4ms err=-1 [PARSED-SEQ]
+
+=== Testing alternate key names (op 107) ===
+
+  key=peer-info            err=-1 dom=com.apple.security.cfder.error desc=""
+  key=peerinfo             err=-50 dom=NSOSStatusErrorDomain desc=""
+  key=peer_info            err=-50 dom=NSOSStatusErrorDomain desc=""
+  key=application          err=-50 dom=NSOSStatusErrorDomain desc=""
+  key=applicant            err=-50 dom=NSOSStatusErrorDomain desc=""
+  key=data                 err=-50 dom=NSOSStatusErrorDomain desc=""
+  key=cfdata               err=-50 dom=NSOSStatusErrorDomain desc=""
+  key=cfobject             err=-50 dom=NSOSStatusErrorDomain desc=""
+
+=== Error Code Distribution ===
+  -1: 80 times
+  -6: 2 times
+
+=== Summary ===
+Tested:      90
+Timeouts:    0
+No-reply:    0
+Interesting: 0 (new error codes, success, slow)

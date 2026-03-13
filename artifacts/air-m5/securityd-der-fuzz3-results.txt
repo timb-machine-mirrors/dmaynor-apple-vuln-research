@@ -1,0 +1,92 @@
+=== securityd DER Fuzzer Round 3 — ccder plist format ===
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 24329
+
+=== Format 1: SEQUENCE { OCTET(dict_der), OCTET(sig) } ===
+
+  envelope-empty-desc-empty-sig                 len=8        1.5ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x103684d80> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x1036857d0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x103685830>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x1036858e0> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+  envelope-dict-peerid-version-str              len=45       0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x1036854b0> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x103685230> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1036859b0>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x103685b10> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+  envelope-dict-version-as-int                  len=38       0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x85ac18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x103685bb0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1036856d0>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x103685c10> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+  envelope-full-sos-dict-gestalt                len=272      0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x85ac18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x85ac20060> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x1036857a0>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x1036857e0> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+
+=== Format 2: Direct ccder plist dictionary (no envelope) ===
+
+  direct-dict-peerid-version                    len=39       0.2ms err=-1   decode-fail 
+  direct-dict-with-pubkey                       len=117      0.2ms err=-1   decode-fail 
+
+=== Format 3: CFPropertyList DER (different from ccder) ===
+
+  dict-just-peerid                              len=48       0.2ms err=-1   decode-fail 
+
+=== Format 4: Try on op 108 (may differ from 107) ===
+
+  108-envelope-dict                             len=38       0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x85ac18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x85ac200c0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x85b0340c0>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x103685b10> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+  108-direct-dict                               len=39       0.2ms err=-1   decode-fail 
+
+=== Format 5: Stress test — large values ===
+
+  envelope-8k-peerid                            len=8217     0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x85ac18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x85ac200c0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x85b034080>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x85ac44030> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+  envelope-100-kv-pairs                         len=1614     0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x85ac18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x85ac200c0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x85b0340c0>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x85ac44030> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+  envelope-32k-signature                        len=32796    0.2ms err=1040 NEW-ERR      *** INVESTIGATE ***
+    <dictionary: 0x85ac18000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <dictionary: 0x85ac200c0> { count = 3, transaction: 0, voucher = 0x0, contents =
+		"userinfo" => <data: 0x85b034100>: { length = 76 bytes, contents = 0x314a30170c126e756d6265724f664572726f727344656570... }
+		"code" => <int64: 0xa1caa0bcf6400597>: 1040
+		"domain" => <string: 0x85ac44030> { string cache = 0x0, length = 28, contents = "com.apple.security.sos.error" }
+	}
+}
+
+=== Format 6: Binary plist wrapping ===
+
+  bplist-wrapping-der                           len=13       0.2ms err=-6   null-input  
+
+=== Complete ===
