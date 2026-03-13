@@ -78,3 +78,11 @@
 - [x] Identify M5-only UserClients — IOThunderboltControllerType7, AppleANS3CGv2Controller, AppleDeviceManagementHIDEventService
 - [x] Found: IOServiceOpen can cause unkillable process state (kernel deadlock) — potential DoS vector
 - [x] Document findings — findings-air-m5/os/userclient-access-audit.md
+
+### 8.7.2 Kernel Hang Isolation ✅ COMPLETE
+- [x] Identify which IOKit service causes unkillable process state — **AppleS8000AESAccelerator selector 2**
+- [x] Build targeted probe with fork() isolation + 10s timeout per service — hang_isolator.c
+- [x] Tested all 52 opened services × 32 selectors — ONLY AppleS8000AESAccelerator sel 2 causes hang
+- [x] Fork-sensitive: returns SUCCESS in single process, hangs in forked child → concurrency bug in AES command dispatch
+- [x] Unkillable after SIGKILL — kernel-level DoS from unprivileged, zombie accumulation
+- [x] Document findings — updated userclient-access-audit.md

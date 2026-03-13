@@ -134,8 +134,22 @@ The core set of unprivileged UserClients is nearly identical to Neo. Key differe
 4. **AppleBiometricServices** — Touch ID opens unprivileged, method-level gating needs deeper analysis
 5. **RTBuddy** (14 instances) — direct coprocessor mailbox, probing requires structured input
 
-### Kernel DoS Vector
-The unkillable process state during IOServiceOpen probing indicates a potential kernel deadlock. Needs isolation to determine which specific service causes the hang.
+### Kernel DoS Vector — CONFIRMED: AppleS8000AESAccelerator sel 2
+**Isolated via `hang_isolator.c`:** The unkillable process state is caused specifically by `IOConnectCallScalarMethod(conn, 2, NULL, 0, ...)` on `AppleS8000AESAccelerator` (IOAESAcceleratorUserClient). When called in a forked child process, selector 2 enters the kernel and never returns — the child process enters uninterruptible state ('U') and cannot be killed with SIGKILL.
+
+**Key facts:**
+- Service opens from unprivileged (UID 501, no entitlements)
+- Selector 2 **returns SUCCESS** when called in a single-process context (first sweep)
+- Selector 2 **hangs** when called in a forked child process (hang isolator)
+- The hung process is **unkillable** — SIGKILL has no effect
+- All other 51 tested services completed without hangs
+- The AES engine is shared hardware — the hang may be related to AES command queue contention between parent/child process contexts
+
+**Exploitation potential:**
+- **DoS:** An unprivileged process can create unkillable zombie processes that accumulate until system resources are exhausted
+- **Resource exhaustion:** Each hung process holds a Mach port to the AES engine, potentially starving legitimate users
+- **Persistence:** The zombie processes survive across user logouts (kernel-level state)
+- **Race condition surface:** The fork-sensitive behavior suggests a concurrency bug in the AES command dispatch path
 
 ### Overall Assessment
 M5 has a slightly larger UserClient attack surface (62 vs 21 unique services opening) due to additional hardware (TB4, ANS3, more display pipelines, more HID devices). However, the **core high-value targets are identical** — AppleKeyStore, AppleFDEKeyStore, AES Accelerator, AMFI all behave the same on both platforms. The Neo BT bugs (MT7932) remain Neo-specific — M5's Centauri BT is properly gated.

@@ -1,0 +1,62 @@
+=== M5 Kernel Hang Isolator ===
+Testing IOServiceOpen + selector calls with 10s timeout per test
+Each test runs in a forked child process
+
+--- Phase 1: Selector isolation on opened services ---
+[OK] IOPMrootDomain — completed
+[OK] AUC — completed
+[OK] AppleFDEKeyStore — completed
+[OK] AppleKeyStore — completed
+[OK] IOReportHub — completed
+[OK] EXBrightPILKext — completed
+[OK] AppleDockChannel — completed
+[OK] AIDImageDownloader — completed
+[OK] RTBuddy — completed
+[OK] AppleHIDTransportManagement — completed
+[OK] AppleHIDTransportInterface — completed
+[OK] AppleDPTXController — completed
+[OK] IOTimeSyncTranslationMach — completed
+[OK] IOTimeSyncDomain — completed
+[OK] AppleMobileFileIntegrity — completed
+[OK] DCPAVDeviceProxy — completed
+[OK] DCPAVServiceProxy — completed
+[OK] DCPDPControllerProxy — completed
+[OK] DCPDPServiceProxy — completed
+[OK] DCPDPDeviceProxy — completed
+[OK] DCPAVControllerProxy — completed
+[OK] DCPAVVideoInterfaceProxy — completed
+[OK] AppleCLPC — completed
+[OK] com_apple_filesystems_lifs — completed
+[OK] ApplePMPv2 — completed
+[OK] AppleAPFSContainer — completed
+[OK] AppleHPMInterfaceType11 — completed
+[OK] AppleHPMInterfaceType10 — completed
+[OK] IOPortTransportStateCC — completed
+[OK] AppleAuthCPRelay — completed
+[OK] IODPPortService — completed
+[OK] IOUSBDeviceInterface — completed
+[OK] IOThunderboltControllerType7 — completed
+[OK] AppleSMCKeysEndpoint — completed
+[OK] AppleBTM — completed
+[OK] AppleSPUHIDDevice — completed
+[OK] AppleCS42L84Mikey — completed
+[OK] IOHIDUserDevice — completed
+[OK] AppleStockholmControl — completed
+[OK] AppleBiometricServices — completed
+[OK] AppleMobileApNonce — completed
+[OK] AppleMultitouchDevice — completed
+[UNKILLABLE] AppleS8000AESAccelerator type=0 sel=2 — process stuck in kernel after SIGKILL
+[OK] AppleS8000AESAccelerator — completed
+[OK] AppleSCSISubsystemGlobals — completed
+[OK] AppleSPUAppDriver — completed
+[OK] AppleSPUProfileDriver — completed
+[OK] IOAVBValidate — completed
+[OK] IOTimeSyncClockManager — completed
+[OK] IOTimeSyncgPTPManager — completed
+[OK] AppleANS3CGv2Controller — completed
+[OK] AppleDeviceManagementHIDEventService — completed
+[OK] IOUSBMassStorageResource — completed
+
+=== RESULTS ===
+Total hangs: 1
+Unkillable processes: 1
