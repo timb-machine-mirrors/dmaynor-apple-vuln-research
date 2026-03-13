@@ -224,12 +224,17 @@
 
 ## Phase 10: Deep Exploitation of High-Value Findings
 
-### 10.1 securityd Deep Probe — Unauthenticated Operation Exploitation
-- [~] Probe 13 unauth ops (4-8, 19-27, 38) with proper SecItem-style input keys to determine what they do
-- [ ] Map operations 51-200 for additional undocumented endpoints
-- [ ] Test if any unauth op can read/write/delete keychain items with crafted "query" dicts
-- [ ] Build securityd operation fingerprinting tool (connection state side-channel)
-- [ ] Document findings — findings-air-m5/os/securityd-deep-probe.md
+### 10.1 securityd Deep Probe — Unauthenticated Operation Exploitation ✅ COMPLETE
+- [x] Probe 13 unauth ops with input keys — 21 key variations tested across all 13 ops, most remain EMPTY_SUCCESS regardless of input
+- [x] Map operations 51-200 — **136 total ops with handlers**, 80+ new EMPTY_SUCCESS, ops 136-200 are past dispatch table (no-op)
+- [x] **8 new private entitlements discovered** (circle.join, syncbubble-keychain, migrate-musr, allow-update-tokens, certificates, backuptableops, keychaincontrol, allow-delete-on-sign-out)
+- [x] **35+ internal function names leaked** — full iCloud Keychain circle API: RequestToJoinAfterRestore, ResetToOffering, RemoveThisDeviceFromCircle, CopyPeerPeerInfo, etc.
+- [x] **Ops 107-108 reach DER decoder from unprivileged** — com.apple.security.cfder.error domain, expects DER-encoded SOSPeerInfo
+- [x] **Op 94 returns capability data** — {system-keychain:false, status:true, network-extension:false}
+- [x] **Op 90 returns status:true** (most return false — active security state indicator)
+- [x] SecItem CRUD (ops 0-3) needs plist-encoded query — Security.framework works: 62 genp + 1 inet + 2 cert + 6 keys readable (access-group-scoped)
+- [x] Built securityd_deep_probe + securityd_targeted tools
+- [x] Document findings — findings-air-m5/os/securityd-deep-probe.md
 
 ### 10.2 NECP Policy Manipulation & Network Hijacking
 - [ ] Test NECP APPLY (action 5) with crafted policy TLVs — can we modify routing from unprivileged?
