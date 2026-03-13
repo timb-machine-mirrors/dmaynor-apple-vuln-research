@@ -116,12 +116,13 @@
 
 ## Phase 8.10: DCP Display Coprocessor Deep Probe
 ### 8.10.1 DCP Service Enumeration & Access Testing
-- [~] Enumerate all DCP-related IOKit services and their relationships
-- [ ] Test DCP proxy UserClient methods with structured inputs (not just scalar selectors)
-- [ ] Probe DCPAVControllerProxy for display configuration manipulation
-- [ ] Map DCP firmware communication path (RTBuddy(DCP) → DART → coprocessor)
-- [ ] Test dcpext1 (Air-only third display pipeline) accessibility
-- [ ] Document findings — findings-air-m5/hw/dcp-display-deep-probe.md
+- [x] Enumerate all DCP-related IOKit services and their relationships — 3 pipelines, 10 proxy classes, all open unprivileged, 256 catch-all selectors, WindowServer panic from notification port starvation (CVSS 7.1)
+- [x] Test DCP proxy UserClient methods with structured inputs (not just scalar selectors) — 256 selectors all BadArg (check exact EPIC struct format needed)
+- [x] Probe DCPAVControllerProxy for display configuration manipulation — all open, 256 catch-all, BadArg on all input formats
+- [x] Map DCP firmware communication path (RTBuddy(DCP) → DART → coprocessor) — 9 DARTs, 3 RTBuddy instances, 42 AFK endpoints
+- [x] Test dcpext1 (Air-only third display pipeline) accessibility — all 3 pipelines accessible, IOMobileFramebufferShim 6 client types open
+- [x] Document findings — findings-air-m5/hw/dcp-display-deep-probe.md
+- [x] **PANIC FINDING**: WindowServer kernel panic from DCP notification port interference — unprivileged DoS, CVSS 7.1 — findings-air-m5/hw/windowserver-panic-dcp-probe.md
 
 ### 8.10.2 IOTimeSync Cross-Device Analysis
 - [ ] Extract data from working selectors (5, 6, 8, 9, 15) — what information is returned?
@@ -134,3 +135,25 @@
 - [ ] Test channel creation and packet injection capabilities
 - [ ] Map nexus providers and flowswitch architecture
 - [ ] Document findings — findings-air-m5/os/skywalk-network-probe.md
+
+## Phase 9: Edge Case & XPC Fuzzing (Interactive Session)
+
+### 9.1 XPC Service Crash Bugs ✅ COMPLETE
+- [x] Probed 24 Apple Intelligence/Siri XPC services — 21 properly gated, 3 crash
+- [x] siriinferenced, siri.context.service, siriknowledged — 100% crash on ANY XPC message (25/25 repeated, 60/60 rapid-fire)
+- [x] No message format prevents crash — empty dict, keyed dicts all trigger
+- [x] Document findings — findings-air-m5/os/siri-xpc-crash-bugs.md
+
+### 9.2 IOKit Scanner & Fuzzing Results ✅ COMPLETE
+- [x] Ran uc_scanner on AppleKeyStore, AppleFDEKeyStore, AMFI, IOAESAccelerator, IOSurfaceRoot, AppleAPFSContainer, AppleSMC
+- [x] IOAESAccelerator sel 2: 34s unprivileged crypto op, 100 simultaneous connections (no limit)
+- [x] AppleKeyStore confused deputy: struct input reaches key lookup on sel 17/35 (NotFound) before auth — info leak
+- [x] DART/RTBuddy/SPMI infrastructure: all 152 instances properly gated
+- [x] AppleHPM: 3 instances × 8 types all open (24 connections), but all selectors state-gated (NotReady)
+- [x] Document findings — findings-air-m5/os/iokit-uc-scanner-results.md
+
+### 9.3 XPC Service Edge Case Hunting
+- [ ] Broad XPC service crash sweep — test all launchd-registered Mach services for crash-on-empty-message
+- [ ] Identify services with reply data (info disclosure)
+- [ ] Test NSXPC protocol confusion — send raw XPC to services expecting NSXPCConnection
+- [ ] Document findings
