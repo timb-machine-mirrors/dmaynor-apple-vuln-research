@@ -399,11 +399,12 @@
 
 ## Phase 17: Unexplored Kernel Interfaces & Vulnerability Synthesis
 
-### 17.1 Kernel Sysctl Write Surface Probing
-- [~] Enumerate security-relevant writable sysctls from unprivileged (kern.*, security.*, net.*, hw.*)
-- [ ] Test writing security-critical values (kern.securelevel, kern.maxproc, net.inet.ip.forwarding, etc.)
-- [ ] Test debug/development sysctls (kern.exclaves_relaxed_requirements, debug.*, etc.)
-- [ ] Document findings
+### 17.1 Kernel Sysctl Write Surface Probing ✅ COMPLETE
+- [x] Enumerate security-relevant writable sysctls from unprivileged — 1,805 scanned, **15 writable** from UID 501
+- [x] Test writing security-critical values — 63 security sysctls ALL properly EPERM-gated (securelevel, maxproc, mac enforcement, etc.)
+- [x] Test debug/development sysctls — **vm.panic_ws_crash writable** (potential unprivileged kernel panic), **security.mac.sandbox.audio_active** writable (sandbox flag confusion, ANY int accepted), **debug.toggle_address_reuse** writable (heap layout determinism)
+- [x] Deep impact analysis: address_reuse changes mmap behavior (0x8000 stride), monotoniclock_offset doesn't affect CLOCK_MONOTONIC, vfs.nspace.prevent_materialization is global iCloud DoS
+- [x] Document findings — findings-air-m5/os/sysctl-write-surface.md
 
 ### 17.2 APFS Container Struct-Aware Deep Probing
 - [ ] Probe AppleAPFSContainer's 73 reachable selectors with structured inputs
