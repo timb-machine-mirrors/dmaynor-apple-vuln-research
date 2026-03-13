@@ -392,10 +392,10 @@
 - [x] Document findings — findings/os/ane-aned-sidechannel-analysis.md
 
 ### 12.2 Unsandboxed Root Daemon XPC Probing
-- [ ] Enumerate all unsandboxed root daemons with accessible XPC services
-- [ ] Probe alwaysonexclavesd XPC interface — what methods are exposed, what can unprivileged callers invoke?
-- [ ] Probe other high-value unsandboxed daemons identified in enumeration
-- [ ] Document findings
+- [x] Enumerate all unsandboxed root daemons with accessible XPC services — 48 unsandboxed (38 root), all 26 tier-1 services accept XPC connections from UID 501
+- [x] Probe alwaysonexclavesd XPC interface — NOT RUNNING at time of check, aonsensed also not running
+- [x] Probe other high-value unsandboxed daemons — remoted is ONLY daemon that returns structured XPC reply ({"result":"ERROR"}) to unprivileged. WirelessRadioManager + liquiddetectiond accept silently (TIMEOUT). All others reject (INTERRUPTED).
+- [x] Document findings — findings/os/unsandboxed-root-daemons.md
 
 ### 12.3 ANECompilerService Crash Analysis
 - [ ] Reproduce ANECompilerService crash with rapid compilation requests
