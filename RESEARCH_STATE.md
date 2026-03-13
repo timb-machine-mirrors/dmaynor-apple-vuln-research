@@ -348,7 +348,7 @@
 - [x] Document findings — findings/os/amfi-boot-state-transition.md — Full boot state analysis, AMFI interface table, undocumented security modes
 
 ### 10.4 ANE VirtANEModel Struct Reverse Engineering
-- [ ] Reverse-engineer VirtANEModel struct format from AppleNeuralEngine.framework and ANECompiler
+- [~] Reverse-engineer VirtANEModel struct format from AppleNeuralEngine.framework and ANECompiler
 - [ ] Identify minimum valid model submission format for DirectPath sel dispatch
 - [ ] Test if crafted model struct can reach ANE hardware execution path
 - [ ] Document findings — findings/os/ane-virtanemodel-struct-re.md
