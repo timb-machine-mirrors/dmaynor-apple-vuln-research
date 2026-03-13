@@ -76,8 +76,8 @@ while true; do
         git commit -m "[$MACHINE] Auto-commit: uncommitted changes before iteration $iteration" || true
     fi
 
-    # Launch Claude Code with Air-specific prompt
-    cat "$PROMPT_FILE" | claude --print \
+    # Launch Claude Code (unset CLAUDECODE to allow running from within another session)
+    cat "$PROMPT_FILE" | env -u CLAUDECODE claude --print \
         --dangerously-skip-permissions \
         --verbose \
         2>&1 | tee "$LOG_FILE"
