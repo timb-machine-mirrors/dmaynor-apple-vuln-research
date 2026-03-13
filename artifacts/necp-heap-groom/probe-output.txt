@@ -1,0 +1,236 @@
+=== MODE 0 ===
+=== NECP Heap Grooming Probe ===
+Target: MacBook Neo (A18 Pro), macOS 26
+PID: 4822, UID: 501
+  [baseline] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Mode 0: Zone Characterization ===
+
+  test                                           param_sz  wired_delta  bytes/client  implied_bucket
+  ----                                           --------  -----------  ------------  --------------
+  minimal (PID only, ~9 bytes params)               9         531 pg        1740      kalloc.2048
+  small domain (16 bytes)                          30           0 pg           0      kalloc.96 or less
+  domain 32                                        46           0 pg           0      kalloc.96 or less
+  domain 64                                        78           0 pg           0      kalloc.96 or less
+  domain 128                                      142           0 pg           0      kalloc.96 or less
+  domain 256 (max)                                270           0 pg           0      kalloc.96 or less
+  domain 128 + account 128                        275           0 pg           0      kalloc.96 or less
+  domain 256 + account 256 (max both)             531           6 pg          20      kalloc.96 or less
+
+  Note: bytes/client includes struct necp_client + param TLVs + hash entry + flow table.
+  Multiple allocations per client are likely (struct + params stored separately).
+  [final] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Done ===
+
+=== MODE 1 ===
+=== NECP Heap Grooming Probe ===
+Target: MacBook Neo (A18 Pro), macOS 26
+PID: 4824, UID: 501
+  [baseline] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Mode 1: Hole-Filling Test ===
+
+  Phase 1: Creating 10000 clients...
+  Created 10000 clients, wired delta: 0 pages (0.0 MB)
+  Phase 2: Freeing even-indexed clients (5000 holes)...
+  Freed 5000 clients in 2.6 ms, wired delta: 0 pages
+  (Negative = memory recovered, 0 = deferred GC)
+  Phase 3: Creating 5000 new clients to fill holes...
+  Refilled 5000 clients in 43.2 ms
+  Wired delta for refill: 0 pages (0.0 MB)
+  Original bytes/client: 0
+  Refill bytes/client:   0
+  >>> NO HOLE FILLING: New allocs go to fresh pages
+      This may indicate type-segregated zones preventing reuse
+  [final] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Done ===
+
+=== MODE 2 ===
+=== NECP Heap Grooming Probe ===
+Target: MacBook Neo (A18 Pro), macOS 26
+PID: 4825, UID: 501
+  [baseline] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Mode 2: Timing Precision ===
+
+  Measuring 1000 alloc/free cycles...
+
+  Allocation timing (ns):
+    min=8291  p50=8542  p95=8792  p99=8959  max=22042
+    avg=8588  stddev=459  CoV=5.34%
+  Deallocation timing (ns):
+    min=333  p50=417  p95=459  p99=500  max=1125
+    avg=424  stddev=39  CoV=9.30%
+
+  Batch alloc/free timing:
+    batch=100: alloc=8.6us/op free=0.4us/op total=0.9ms
+    batch=500: alloc=8.7us/op free=0.4us/op total=4.6ms
+    batch=1000: alloc=8.5us/op free=0.4us/op total=8.9ms
+    batch=5000: alloc=8.7us/op free=0.4us/op total=45.6ms
+  [final] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Done ===
+
+=== MODE 3 ===
+=== NECP Heap Grooming Probe ===
+Target: MacBook Neo (A18 Pro), macOS 26
+PID: 4826, UID: 501
+  [baseline] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Mode 3: Content Control Analysis ===
+
+  Test 1: Fill pattern echo via COPY
+    fill=0x41: COPY returned 531 bytes, domain_fill=255, account_fill=255
+    hex: 01040000 00da1200 00030001 00004141 41414141 41414141 41414141 41414141
+         41414141 41414141 41414141 41414141 41414141 41414141 41414141 41414141
+         41414141 41414141 41414141 41414141 41414141 41414141 41414141 41414141
+         41414141 41414141 41414141 41414141 41414141 41414141 41414141 41414141
+         
+    fill=0x42: COPY returned 531 bytes, domain_fill=255, account_fill=255
+    hex: 01040000 00da1200 00030001 00004242 42424242 42424242 42424242 42424242
+         42424242 42424242 42424242 42424242 42424242 42424242 42424242 42424242
+         42424242 42424242 42424242 42424242 42424242 42424242 42424242 42424242
+         42424242 42424242 42424242 42424242 42424242 42424242 42424242 42424242
+         
+    fill=0xDE: COPY returned 531 bytes, domain_fill=255, account_fill=255
+    hex: 01040000 00da1200 00030001 0000dede dededede dededede dededede dededede
+         dededede dededede dededede dededede dededede dededede dededede dededede
+         dededede dededede dededede dededede dededede dededede dededede dededede
+         dededede dededede dededede dededede dededede dededede dededede dededede
+         
+    fill=0xAD: COPY returned 531 bytes, domain_fill=255, account_fill=255
+    hex: 01040000 00da1200 00030001 0000adad adadadad adadadad adadadad adadadad
+         adadadad adadadad adadadad adadadad adadadad adadadad adadadad adadadad
+         adadadad adadadad adadadad adadadad adadadad adadadad adadadad adadadad
+         adadadad adadadad adadadad adadadad adadadad adadadad adadadad adadadad
+         
+    fill=0x00: COPY returned 531 bytes, domain_fill=268, account_fill=255
+    hex: 01040000 00da1200 00030001 00000000 00000000 00000000 00000000 00000000
+         00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+         00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+         00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+         
+    fill=0xFF: COPY returned 531 bytes, domain_fill=255, account_fill=268
+    hex: 01040000 00da1200 00030001 0000ffff ffffffff ffffffff ffffffff ffffffff
+         ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff
+         ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff
+         ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff
+         
+
+  Test 2: Multi-TLV packing test
+    Packed 10 TLV types, total 219 bytes: ACCEPTED
+    COPY returned 219 bytes
+    TLV type=1 len=4: da120000
+    TLV type=3 len=16: 000102030405060708090a0b0c0d0e00
+    TLV type=4 len=16: 101112131415161718191a1b1c1d1e00
+    TLV type=5 len=16: 202122232425262728292a2b2c2d2e2f
+    TLV type=6 len=16: 303132333435363738393a3b3c3d3e3f
+    TLV type=22 len=16: 404142434445464748494a4b4c4d4e4f
+    TLV type=7 len=16: 505152535455565758595a5b5c5d5e5f
+    TLV type=8 len=16: 606162636465666768696a6b6c6d6e6f
+    TLV type=9 len=16: 707172737475767778797a7b7c7d7e7f
+    TLV type=10 len=16: 808182838485868788898a8b8c8d8e8f
+    TLV type=11 len=16: 909192939495969798999a9b9c9d9e9f
+
+  Test 3: Controllable allocation content
+    Minimal client COPY: 9 bytes
+    0xDEADBEEF found 1 times in response
+    Max-size client COPY: 531 bytes
+    Attacker-controlled bytes (0xBB/0x44): 510 of 531 (96%)
+  [final] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Done ===
+
+=== MODE 5 ===
+=== NECP Heap Grooming Probe ===
+Target: MacBook Neo (A18 Pro), macOS 26
+PID: 4827, UID: 501
+  [baseline] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Mode 5: Size Sweep — Reachable Kalloc Buckets ===
+
+  domain_len   plen     wired_delta  bytes/client likely_bucket   
+  ----------   ----     -----------  ------------ ------------    
+  1            15       0            0             small (<256)
+  4            18       0            0             small (<256)
+  8            22       0            0             small (<256)
+  16           30       -4005        -21873        small (<256)
+  32           46       0            0             small (<256)
+  48           62       0            0             small (<256)
+  64           78       0            0             small (<256)
+  80           94       0            0             small (<256)
+  96           110      0            0             small (<256)
+  112          126      20           109           small (<256)
+  128          142      0            0             small (<256)
+  160          174      0            0             small (<256)
+  192          206      0            0             small (<256)
+  224          238      0            0             small (<256)
+  256          270      0            0             small (<256)
+
+  With domain + account:
+  sizes                plen     wired_delta  bytes/client
+  d=64 a=64            147      0            0           
+  d=128 a=64           211      0            0           
+  d=128 a=128          275      0            0           
+  d=256 a=128          403      0            0           
+  d=256 a=256          531      0            0           
+  [final] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Done ===
+
+=== MODE 6 ===
+=== NECP Heap Grooming Probe ===
+Target: MacBook Neo (A18 Pro), macOS 26
+PID: 4839, UID: 501
+  [baseline] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Mode 6: Per-Process Limit & Mitigation Check ===
+
+  Test 1: Maximum NECP file descriptors
+    Opened 4096 NECP fds (limited by process fd limit, not NECP)
+    RLIMIT_NOFILE: cur=9223372036854775807 max=9223372036854775807
+
+  Test 2: Maximum clients per FD
+    50000 clients, free=67 MB, elapsed=0.5 s
+    Safety stop: <200MB free
+    Created 50000 clients total (stopped at limit or safety)
+
+  Test 3: Zone protection indicators
+    kalloc_type site tags found in kernel:
+      site.struct necp_client
+      site.struct necp_client_flow
+      site.struct necp_client_flow_registration
+      site.struct necp_fd_data
+      site.struct necp_client_update
+      site.struct necp_arena_info
+      site.struct necp_session
+    These indicate kalloc_type() is used (type-segregated zones).
+    This is a STRONG mitigation against cross-type confusion.
+
+  Test 4: NECP sysctl limits
+    net.necp.client_count = 126
+    net.necp.client_fd_count = 104
+    net.necp.session_count = 13
+    net.necp.arena_count = 4
+    net.necp.nexus_flow_count = 32
+    net.necp.socket_flow_count = 0
+    net.necp.socket_policy_count = 621
+    net.necp.if_policy_count = (unavailable: No such file or directory)
+    net.necp.observer_fd_count = 0
+    net.necp.observer_message_limit = 256
+    net.necp.sysctl_arena_count = 37
+    net.necp.drop_all_level = 0
+    net.necp.pass_loopback = 1
+    net.necp.pass_keepalives = 1
+    net.necp.debug = 0
+
+  Test 5: Jetsam visibility
+    NECP kernel memory is wired (not jetsam-managed).
+    No jetsam footprint attribution to the creating process.
+    The kernel memory is invisible to memorystatus/jetsam.
+  [final] NECP: client_count=126 client_fd_count=104 arena_count=4 nexus_flow_count=32
+
+=== Done ===
+
