@@ -247,7 +247,7 @@
 - [x] Document findings — findings/hw/dart-bypass-sid-analysis.md, artifacts/dart-iommu/dart-bypass-sid-corrected.json
 
 ### 7.6 Video Codec Attack Surface (AVE2/AVD)
-- [ ] Enumerate AVE2/AVD IOKit nodes and UserClients
+- [~] Enumerate AVE2/AVD IOKit nodes and UserClients
 - [ ] Test unprivileged access to video codec UserClients
 - [ ] Map codec MMIO regions and DART assignments (1.6MB combined per Phase 3)
 - [ ] Compare against historical CVEs (Natalie Silvanovich, Ian Beer)
