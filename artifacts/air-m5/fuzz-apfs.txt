@@ -1,0 +1,53 @@
+  [1000/3000] interesting=0 timing_anomalies=0
+  [2000/3000] interesting=0 timing_anomalies=0
+  [3000/3000] interesting=0 timing_anomalies=0
+=== IOKit UserClient Fuzzer (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Target: AppleAPFSContainer sel 0-30
+Iterations: 3000, Struct size: 256, Seed: 44
+Mutations: zero, max, random, boundary, bit-flip, byte-set, truncate, extend
+Anomaly threshold: >10x average timing
+Press Ctrl-C to stop
+
+
+=== Per-Selector Summary ===
+Sel      Calls    AvgUs    MinUs    MaxUs  Anomaly ReturnCodes
+0          103        5        2       16        0  BadArg
+1           95        5        2        8        0  BadArg
+2          112        5        2        8        0  BadArg
+3           95        5        2        9        0  BadArg
+4           85        5        2        9        0  BadArg
+5           91        5        2        9        0  BadArg
+6          100        5        2        8        0  BadArg
+7           88        5        2        9        0  BadArg
+8          104        5        2       15        0  BadArg
+9          103        5        2       32        0  BadArg
+10          92        5        2        8        0  BadArg
+11          88        5        2        9        0  BadArg
+12         106        5        2        9        0  BadArg
+13          81        5        2       31        0  BadArg
+14         102        5        2        8        0  BadArg
+15         104        5        2        9        0  BadArg
+16         106        5        2        9        0  BadArg
+17          86        5        2        8        0  BadArg
+18          92        5        2       18        0  BadArg
+19         106        5        2        9        0  BadArg
+20         108        5        2        8        0  BadArg
+21         123        5        2        8        0  BadArg
+22         101        5        2       16        0  BadArg
+23          82        5        2        8        0  BadArg
+24          99        5        1       17        0  BadArg
+25         100        5        2       23        0  BadArg
+26          81        5        2       14        0  BadArg
+27          94        5        2        8        0  BadArg
+28          83        5        2        8        0  BadArg
+29          96        5        2        8        0  BadArg
+30          94        5        1        8        0  BadArg
+
+=== Final Summary ===
+Service: AppleAPFSContainer
+Selectors: 0-30
+Total iterations: 3000
+Interesting findings: 0
+Timing anomalies: 0
+Seed: 44 (reproduce with --seed 44)

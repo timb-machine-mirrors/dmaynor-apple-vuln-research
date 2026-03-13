@@ -1,0 +1,100 @@
+dtrace: system integrity protection is on, some features will not be available
+   ID   PROVIDER            MODULE                          FUNCTION NAME
+    1     dtrace                                                     BEGIN
+    2     dtrace                                                     END
+    3     dtrace                                                     ERROR
+   31    profile                                                     profile-97
+   32    profile                                                     profile-199
+   33    profile                                                     profile-499
+   34    profile                                                     profile-997
+   35    profile                                                     profile-1999
+   36    profile                                                     profile-4001
+   37    profile                                                     profile-4999
+   38    profile                                                     tick-1
+   39    profile                                                     tick-10
+   40    profile                                                     tick-100
+   41    profile                                                     tick-500
+   42    profile                                                     tick-1000
+   43    profile                                                     tick-5000
+   44 NSAppNap30364    CoreFoundation       __CFRunLoopSetOptionsReason condition_changed
+   45 NSAppNap30364    CoreFoundation       __CFRunLoopSetOptionsReason debug_info
+   46 NSAppNap30364    CoreFoundation       __CFRunLoopSetOptionsReason debug_note
+   47 NSAppNap30364    CoreFoundation ____CFRunLoopSetOptionsReason_block_invoke_3.125 policy_set
+   48 NSAppNap30364    CoreFoundation       __CFRunLoopSetOptionsReason update
+   49 CFRunLoop30364    CoreFoundation            __CFArmNextTimerInMode next_timer_armed
+   50 CFRunLoop30364    CoreFoundation        __CFRunLoopServiceMachPort poll
+   51 CFRunLoop30364    CoreFoundation        __CFRunLoopServiceMachPort sleep
+   52 CFRunLoop30364    CoreFoundation              __CFRunLoopDoSource1 source_fired
+   53 CFRunLoop30364    CoreFoundation              CFRunLoopTimerCreate timer_created
+   54 CFRunLoop30364    CoreFoundation                __CFRunLoopDoTimer timer_fired
+   55 CFRunLoop30364    CoreFoundation     CFRunLoopTimerSetNextFireDate timer_rescheduled
+   56 CFRunLoop30364    CoreFoundation        __CFRunLoopServiceMachPort wakeup
+   57 CFRunLoop30364    CoreFoundation                    __CFRunLoopRun wakeup_for_dispatch
+   58 CFRunLoop30364    CoreFoundation                    __CFRunLoopRun wakeup_for_nothing
+   59 CFRunLoop30364    CoreFoundation                    __CFRunLoopRun wakeup_for_source
+   60 CFRunLoop30364    CoreFoundation     ____CFRunLoopRun_block_invoke wakeup_for_timeout
+   61 CFRunLoop30364    CoreFoundation                    __CFRunLoopRun wakeup_for_timer
+   62 CFRunLoop30364    CoreFoundation                    __CFRunLoopRun wakeup_for_wakeup
+   63 Cocoa_Autorelease30364    CoreFoundation       _CFAutoreleasePoolAddObject autorelease
+   64 Cocoa_Autorelease30364    CoreFoundation             _CFAutoreleasePoolPop pool_pop_end
+   65 Cocoa_Autorelease30364    CoreFoundation             _CFAutoreleasePoolPop pool_pop_start
+   66 Cocoa_Autorelease30364    CoreFoundation -[NSObject(NSObject) _copyDescription] pool_push
+   67 Cocoa_Autorelease30364    CoreFoundation            _CFAutoreleasePoolPush pool_push
+   68 Cocoa_Autorelease30364    CoreFoundation +[NSObject(NSObject) _copyDescription] pool_push
+   69 objc_runtime30364   libobjc.A.dylib _ZN19AutoreleasePoolPage17autoreleaseNoPageEP11objc_object [AutoreleasePoolPage::autoreleaseNoPage(objc_object*)] autorelease_pool-grow
+   70 objc_runtime30364   libobjc.A.dylib _ZN19AutoreleasePoolPage19autoreleaseFullPageEP11objc_objectPS_ [AutoreleasePoolPage::autoreleaseFullPage(objc_object*, AutoreleasePoolPage*)] autorelease_pool-grow
+   71 objc_runtime30364   libobjc.A.dylib           objc_autoreleasePoolPop autorelease_pool-pop
+   72 objc_runtime30364   libobjc.A.dylib          objc_autoreleasePoolPush autorelease_pool-push
+   73 objc_runtime30364   libobjc.A.dylib _ZL11flushCachesP10objc_classPKcU13block_pointerFbS0_E [flushCaches(objc_class*, char const*, bool (objc_class*) block_pointer)] cache_flush
+   74 objc_runtime30364   libobjc.A.dylib   lookupMethodInClassAndLoadCache cache_miss
+   75 objc_runtime30364   libobjc.A.dylib            lookUpImpOrNilTryCache cache_miss
+   76 objc_runtime30364   libobjc.A.dylib        lookUpImpOrForwardTryCache cache_miss
+   77 objc_runtime30364   libobjc.A.dylib                class_lookupMethod cache_miss
+   78 objc_runtime30364   libobjc.A.dylib     class_respondsToSelector_inst cache_miss
+   79 objc_runtime30364   libobjc.A.dylib     class_getMethodImplementation cache_miss
+   80 objc_runtime30364   libobjc.A.dylib    object_getMethodImplementation cache_miss
+   81 objc_runtime30364   libobjc.A.dylib                 map_images_nolock discover_categories-end
+   82 objc_runtime30364   libobjc.A.dylib                 map_images_nolock discover_categories-start
+   83 objc_runtime30364   libobjc.A.dylib                 map_images_nolock discover_classes-end
+   84 objc_runtime30364   libobjc.A.dylib                 map_images_nolock discover_classes-start
+   85 objc_runtime30364   libobjc.A.dylib                 map_images_nolock discover_protocols-end
+   86 objc_runtime30364   libobjc.A.dylib                 map_images_nolock discover_protocols-start
+   87 objc_runtime30364   libobjc.A.dylib                 map_images_nolock first_time-end
+   88 objc_runtime30364   libobjc.A.dylib                 map_images_nolock first_time-start
+   89 objc_runtime30364   libobjc.A.dylib                 map_images_nolock fixup_protocols-end
+   90 objc_runtime30364   libobjc.A.dylib                 map_images_nolock fixup_protocols-start
+   91 objc_runtime30364   libobjc.A.dylib                 map_images_nolock fixup_selectors-end
+   92 objc_runtime30364   libobjc.A.dylib                 map_images_nolock fixup_selectors-start
+   93 objc_runtime30364   libobjc.A.dylib                 map_images_nolock load_image
+   94 objc_runtime30364   libobjc.A.dylib            objc_exception_rethrow objc_exception_rethrow
+   95 objc_runtime30364   libobjc.A.dylib              objc_exception_throw objc_exception_throw
+   96 objc_runtime30364   libobjc.A.dylib                 map_images_nolock realize_future_classes-end
+   97 objc_runtime30364   libobjc.A.dylib                 map_images_nolock realize_future_classes-start
+   98 objc_runtime30364   libobjc.A.dylib                 map_images_nolock realize_non_lazy_classes-end
+   99 objc_runtime30364   libobjc.A.dylib                 map_images_nolock realize_non_lazy_classes-start
+  100 objc_runtime30364   libobjc.A.dylib                 map_images_nolock remap_classes-end
+  101 objc_runtime30364   libobjc.A.dylib                 map_images_nolock remap_classes-start
+  102 cache30364    libcache.dylib                      cache_create CreateBegin
+  103 cache30364    libcache.dylib                      cache_create CreateEnd
+  104 cache30364    libcache.dylib                     cache_release DestroyBegin
+  105 cache30364    libcache.dylib                     cache_release DestroyEnd
+  106 cache30364    libcache.dylib               _entry_table_resize EntryTableResizeBegin
+  107 cache30364    libcache.dylib               _entry_table_resize EntryTableResizeEnd
+  108 cache30364    libcache.dylib               _value_entry_remove EvictBegin
+  109 cache30364    libcache.dylib               _value_entry_remove EvictEnd
+  110 cache30364    libcache.dylib              cache_get_and_retain GetBegin
+  111 cache30364    libcache.dylib                         cache_get GetBegin
+  112 cache30364    libcache.dylib              cache_get_and_retain GetEnd
+  113 cache30364    libcache.dylib                         cache_get GetEnd
+  114 cache30364    libcache.dylib              cache_get_and_retain HitRatio
+  115 cache30364    libcache.dylib                         cache_get HitRatio
+  116 cache30364    libcache.dylib              cache_set_and_retain NumberEntries
+  117 cache30364    libcache.dylib                     _entry_remove NumberEntries
+  118 cache30364    libcache.dylib                      cache_create NumberEntries
+  119 cache30364    libcache.dylib                      _entry_evict NumberEvictions
+  120 cache30364    libcache.dylib                      cache_create NumberEvictions
+  121 cache30364    libcache.dylib              cache_get_and_retain NumberHits
+  122 cache30364    libcache.dylib                         cache_get NumberHits
+  123 cache30364    libcache.dylib                      cache_create NumberHits
+  124 cache30364    libcache.dylib              cache_get_and_retain NumberLookups
+  125 cache30364    libcache.dylib                         cache_get NumberLookups
