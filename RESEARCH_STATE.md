@@ -329,10 +329,10 @@
 ## Phase 10: Deep Exploitation Surface Refinement
 
 ### 10.1 BT SendImage Firmware Upload State Machine RE (Static Only)
-- [~] Ghidra RE: map _fw_img_download() internal state machine — what format/header does it expect before the assertion fires?
-- [ ] Identify if valid firmware header can bypass assertion and reach DMA path
-- [ ] Map all assertion/abort paths in SendImage flow — which checks can be satisfied from userspace?
-- [ ] Document findings — findings/hw/bt-sendimage-state-machine-re.md
+- [x] Ghidra RE: map _fw_img_download() internal state machine — what format/header does it expect before the assertion fires? — COMPLETE: _fw_img_download is trampoline to _btmtk_initiate_fw_download, which checks chip_state==0x9 (RESET), then calls btmtk_reset_waker_main→btmtk_load_rom_patch_connac3. Connac3 header: 0x60-byte header + 64-byte section entries. Only validation: section_num < 0xB and size consistency. NO signature, NO magic check, NO hash.
+- [x] Identify if valid firmware header can bypass assertion and reach DMA path — YES theoretically: crafted header with section_num=1 + consistent sizes passes all checks. Real barrier is chip_state must be 0x9 (RESET). Potential bypass: functionReset (sel 4) → rapid SendImage before DEXT re-init. MT7932 uses btmtk_ipc_patch_download (separate path from connac3).
+- [x] Map all assertion/abort paths in SendImage flow — which checks can be satisfied from userspace? — 4 cold paths (cold.1-4), all __assert_rtn→abort(). Most likely trigger: powerCycle/functionReset + immediate SendImage = transitional state. 3 pre-DMA gates (NULL driver, power off, SoC reset) all bypassable when chip is powered and running.
+- [x] Document findings — findings/hw/bt-sendimage-state-machine-re.md — full state machine, header format, validation gaps, bypass analysis
 
 ### 10.2 NECP Same-Zone Type Confusion Search
 - [ ] Enumerate all kernel objects allocated in kalloc.2048 zone — which types coexist with NECP clients?
