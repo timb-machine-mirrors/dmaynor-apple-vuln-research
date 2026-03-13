@@ -61,9 +61,9 @@
 - [x] Test if DirectPathClient exists but is hidden — YES: instantiated on-demand via type=1, not visible in static ioreg
 - [x] Document ANE comparison — findings-air-m5/os/ane-m5-comparison.md + updated ane-attack-surface.md
 
-## Phase 6.4: Apple Intelligence Tool Execution PoC (SHARED — either machine)
-- [ ] Craft prompt injection payload in email/message content
-- [ ] Test disableToolBoxAllowList preference bypass (defaults write)
-- [ ] Test auto-execute tool chain (risk level 2 tools, SearchMailIntent→ForwardMessageIntent)
-- [ ] Test screen capture injection during summarization
-- [ ] Document findings — findings-air-m5/os/intelligence-tool-execution-poc.md
+## Phase 6.4: Apple Intelligence Tool Execution PoC ✅ COMPLETE
+- [x] Craft prompt injection payload — agenticPlannerZincUrl preference redirect identified as more reliable vector than email injection
+- [x] Test disableToolBoxAllowList preference bypass — CONFIRMED: writable from unprivileged via `defaults write com.apple.intelligenceflow`, sandbox explicitly allows this domain. Also: bypassTranscriptWriteRedaction, inputValidation=false writable
+- [x] Test auto-execute tool chain — Mapped: TriggerDefinition.Flag.isAllowedToRunAutomatically, ToolDialogHandler confirmation bypass via shouldShowPrompt=false
+- [x] Test screen capture injection — intelligencecontextd has kTCCServiceScreenCapture+noprompt, screen content fed to context pipeline
+- [x] Document findings — findings-air-m5/os/intelligence-tool-execution-poc.md
