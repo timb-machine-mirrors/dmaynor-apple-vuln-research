@@ -339,8 +339,10 @@
 - [x] task_for_pid denied for all targets, /dev/kmem /dev/mem denied, host special ports denied
 - [x] Document findings — findings-air-m5/os/kernel-info-leaks.md
 
-### 14.3 IOSurface Cross-Process Attack Primitives
-- [ ] Create IOSurface, share via Mach port, test GPU read from receiver
-- [ ] Test IOSurface global lookup (IOSurfaceLookup by ID) — can we access other processes' surfaces?
-- [ ] Test stale IOSurface data after creator process exits
-- [ ] Document findings — findings-air-m5/os/iosurface-cross-process.md
+### 14.3 IOSurface Cross-Process Attack Primitives ✅ COMPLETE (DEAD END)
+- [x] Create IOSurface, share via Mach port — works within process, XPC creates Mach send right
+- [x] Test IOSurface global lookup (IOSurfaceLookup by ID) — **process-scoped**, 0/2000 system surfaces accessible, IDs non-sequential
+- [x] Test stale IOSurface data after creator process exits — **properly cleaned up**
+- [x] IOSurfaceRoot IOKit UserClient: opens type=0, but ALL selectors Unsupported (fully framework-mediated)
+- [x] Resource exhaustion: 10,000 surfaces + 2GB single surface from unprivileged (no limit)
+- [x] Document findings — findings-air-m5/os/iosurface-cross-process.md
