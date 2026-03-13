@@ -1,0 +1,267 @@
+========================================
+Voucher Exploitation Probe
+Target: MacBook Neo (A18 Pro / t8140)
+macOS 26 Tahoe
+========================================
+PID: 4047, UID: 501
+task_self: 0x203
+
+========================================
+Test 1: Voucher attribute key enumeration
+========================================
+
+  Key 0x00000000 (NONE):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1113
+    cmd=REMOVE              : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x00000001 (ATM):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1123
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x1133
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x00000002 (IMPORTANCE):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1143
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x1153
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) successful (0x0) voucher=0x1163
+
+  Key 0x00000003 (BANK):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1173
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x1183
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) successful (0x0) voucher=0x1193
+    cmd=SEND_PREPROCESS     : (os/kern) successful (0x0) voucher=0x11a3
+    cmd=REDEEM              : (os/kern) successful (0x0) voucher=0x11b3
+
+  Key 0x00000004 (PTHPRIORITY):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x11c3
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x11d3
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x00000005 (KEY_5(removed?)):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x11e3
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x11f3
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x00000006 (KEY_6):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1103
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x110b
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x00000007 (USER_DATA):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1113
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x111b
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) successful (0x0) voucher=0x1123
+
+  Key 0x00000008 (TEST):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x112b
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x1133
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) successful (0x0) voucher=0x113b
+
+  Key 0x00000009 (KEY_9):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1143
+    cmd=REMOVE              : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x0000000a (KEY_10):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x114b
+    cmd=REMOVE              : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x000000ff (KEY_0xFF):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1153
+    cmd=REMOVE              : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0x0000ffff (KEY_0xFFFF):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x115b
+    cmd=REMOVE              : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+  Key 0xffffffff (KEY_ALL):
+    cmd=NOOP                : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=COPY                : (os/kern) successful (0x0) voucher=0x1163
+    cmd=REMOVE              : (os/kern) successful (0x0) voucher=0x116b
+    cmd=SET_VALUE_HANDLE    : (os/kern) invalid capability (0x14) voucher=0x0
+    cmd=AUTO_REDEEM         : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=SEND_PREPROCESS     : (os/kern) invalid argument (0x4) voucher=0x0
+    cmd=REDEEM              : (os/kern) invalid argument (0x4) voucher=0x0
+
+========================================
+Test 2: USER_DATA controlled kernel content
+========================================
+  USER_DATA sz=    0 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=    0 cmd=REDEEM      : (os/kern) successful voucher=0x1173
+  USER_DATA sz=    1 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=    1 cmd=REDEEM      : (os/kern) successful voucher=0x117b
+  USER_DATA sz=    4 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=    4 cmd=REDEEM      : (os/kern) successful voucher=0x1183
+  USER_DATA sz=    8 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=    8 cmd=REDEEM      : (os/kern) successful voucher=0x118b
+  USER_DATA sz=   16 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=   16 cmd=REDEEM      : (os/kern) successful voucher=0x1193
+  USER_DATA sz=   32 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=   32 cmd=REDEEM      : (os/kern) successful voucher=0x119b
+  USER_DATA sz=   64 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=   64 cmd=REDEEM      : (os/kern) successful voucher=0x11a3
+  USER_DATA sz=  128 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=  128 cmd=REDEEM      : (os/kern) successful voucher=0x11ab
+  USER_DATA sz=  256 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=  256 cmd=REDEEM      : (os/kern) successful voucher=0x11b3
+  USER_DATA sz=  512 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz=  512 cmd=REDEEM      : (os/kern) successful voucher=0x11bb
+  USER_DATA sz= 1024 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz= 1024 cmd=REDEEM      : (os/kern) successful voucher=0x11c3
+  USER_DATA sz= 2048 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz= 2048 cmd=REDEEM      : (os/kern) successful voucher=0x11cb
+  USER_DATA sz= 4096 cmd=SET_VALUE   : (os/kern) invalid capability voucher=0x0
+  USER_DATA sz= 4096 cmd=REDEEM      : (os/kern) successful voucher=0x11d3
+  USER_DATA sz= 8192 cmd=SET_VALUE   : (ipc/mig) array not large enough voucher=0x0
+
+  --- Read-back test ---
+  Create with 64B content: (os/kern) successful voucher=0x11db
+  Extract recipe: (os/kern) successful (out_sz=0)
+  Extract (trap): (os/kern) successful (out_sz=0)
+
+========================================
+Test 3: Voucher IPC transfer
+========================================
+  Create voucher: (os/kern) successful (0x11e3)
+  Send with voucher (COPY_SEND): (os/kern) successful
+  Receive: (os/kern) successful
+  Received voucher port: 0x11e3 (sent: 0x11e3)
+  Same voucher? YES (same name)
+  Extract from received: (os/kern) successful (sz=0)
+
+  --- MOVE_SEND test ---
+
+========================================
+Test 4: Thread voucher operations (CVE-2019-6225 vector)
+========================================
+  thread_get_mach_voucher(CURRENT): (os/kern) successful voucher=0x0
+  Create test voucher: (os/kern) successful (0x11e3)
+  thread_set_mach_voucher: (os/kern) successful
+  thread_get_mach_voucher: (os/kern) successful voucher=0x11e3 (expected=0x11e3)
+
+  --- Rapid set/get cycle (ref count stress) ---
+  1000 set/clear cycles: 1000 success, 0 fail
+
+  --- task_swap_mach_voucher ---
+  task_swap_mach_voucher: (os/kern) service not supported (old=0x0)
+  task_swap_mach_voucher(NULL): (os/kern) service not supported (old=0x0)
+
+========================================
+Test 5: Voucher port name reuse
+========================================
+  Created 20 vouchers
+  Port names: 0x11e3 0x11e3 0x11e3 0x11e3 0x11e3 0x11e3 0x11e3 0x11e3 0x11e3 0x11e3 ...
+
+  --- Deduplication test ---
+  Same content as [0]: voucher=0x11e3 (original=0x11e3) DEDUPLICATED
+
+  --- Name reuse after deallocation ---
+  0/10 new port names reuse former voucher names
+
+========================================
+Test 6: Voucher resource exhaustion
+========================================
+  Creating vouchers until failure (unique content)...
+  10000 vouchers created (1832509/sec)
+  20000 vouchers created (1883949/sec)
+  30000 vouchers created (1944390/sec)
+  40000 vouchers created (2001401/sec)
+  50000 vouchers created (2049600/sec)
+  Total: 50000 vouchers in 24.4 ms (2048760/sec)
+  Reached safety limit (50000) — no per-task limit detected
+  Task memory: vsize=425096 MB, rsize=5 MB
+
+  --- Empty voucher deduplication test ---
+  100 empty vouchers -> 1 unique port names (DEDUPLICATED)
+  Cleaning up 50000 vouchers...
+
+========================================
+Test 7: Create/destroy race detection
+========================================
+  4 threads, 2.0 sec, 0 errors
+  Result: No errors detected (race mitigated or not triggerable)
+
+========================================
+Test 8: Voucher extraction primitives
+========================================
+  Create voucher: (os/kern) successful (0x11e3)
+  Extract key=ATM         : (os/kern) successful (sz=0)
+  Extract key=IMPORTANCE  : (os/kern) successful (sz=0)
+  Extract key=BANK        : (os/kern) successful (sz=0)
+  Extract key=PTHPRIORITY : (os/kern) successful (sz=0)
+  Extract key=USER_DATA   : (os/kern) successful (sz=0)
+  Extract key=TEST        : (os/kern) successful (sz=0)
+  Extract key=NONE        : (os/kern) successful (sz=0)
+  Extract key=ALL         : (os/kern) successful (sz=0)
+
+  --- Extract all content ---
+  extract_all: (os/kern) successful (total_sz=0)
+
+========================================
+Test 9: Zone and mitigation checks
+========================================
+  kern.ipc_voucher_trace_contents = 0
+  Cannot enable voucher tracing: Operation not permitted (expected)
+
+  --- Zone enumeration (may require privilege) ---
+  295 zones found. Searching for voucher zones...
+    Zone 'ipc vouchers': cur=0, peak=0, elem_sz=56
+
+  --- Voucher port type check ---
+
+========================================
+All tests complete.
+========================================
