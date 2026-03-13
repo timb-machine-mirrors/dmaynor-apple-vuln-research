@@ -2,6 +2,30 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 10.1-10.3 COMPLETE: Deep Exploitation Surface Refinement
+
+**Three deep-dive research tracks completed:**
+
+**10.1 BT SendImage Firmware State Machine RE (static only):**
+- Full firmware upload path mapped: SendImage → _fw_img_download → _btmtk_initiate_fw_download → btmtk_reset_waker_main → btmtk_load_rom_patch_connac3
+- Connac3 firmware header format reversed: 0x60-byte header + 64-byte section entries, section_num < 0xB
+- **ZERO firmware signature validation** — only size consistency check. No magic check, no hash, no RSA/ECDSA
+- chip_state must be 0x9 (RESET) to reach DMA path — primary barrier. Potential bypass via functionReset (sel 4) + rapid SendImage race
+- MT7932 uses btmtk_ipc_patch_download (separate path from connac3)
+
+**10.2 NECP Same-Zone Type Confusion Search:**
+- 295 kernel zones enumerated via mach_zone_info()
+- 5 separate 2048-byte zones exist (kalloc.2048, data.kalloc.2048, data_shared.kalloc.2048, early.kalloc.2048, data.mbuf.cluster.2k)
+- **Type confusion NOT viable**: kalloc_type() segregation, dedicated zones for high-value targets, zone_require() enforcement
+- All security-relevant objects (threads, proc_task, sockets, IOKit) in their own zones, never in kalloc
+
+**10.3 AMFI Boot State Transition Analysis:**
+- Discovered `security.codesigning.security_boot_mode_complete = 0` sysctl — directly reflects TXM boot state
+- AMFI sel 16 maps to `_complete_security_boot_mode` kernel function pointer — intended to set boot mode complete
+- TXM panics because boot state machine has progressed past valid completion window (boot-time-only operation)
+- 7 AMFI interface function pointers mapped in kernel BSS
+- **4 undocumented kernel security modes found**: research_mode, extended_research_mode, restricted_execution_mode_enable, restricted_execution_mode_state
+
 ### 2026-03-13 — Phase 9.4 COMPLETE: AVD Video Decoder Exploitation Surface
 
 **Complete video decode path traced — VideoToolbox performs NO pre-validation:**

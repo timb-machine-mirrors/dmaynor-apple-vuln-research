@@ -341,11 +341,11 @@
 - [x] Document findings — findings/os/necp-same-zone-type-search.md. VERDICT: NECP type confusion NOT viable on macOS 26 — 3 independent mitigations (kalloc_type, dedicated zones, zone_require)
 
 ### 10.3 AMFI Sel 16 Boot State Transition Analysis
-- [~] Reverse-engineer what completeSecurityBootMode actually does in TXM — state machine transitions, side effects
-- [ ] Determine if sel 16 success changes enforcement policy for subsequent code signing checks
-- [ ] Check if sel 17 (updateDeviceState) combined with sel 16 produces observable security policy changes
-- [ ] Test: does sel 16 call affect amfid trust cache or developer mode state? (observe via sysctl/defaults, NOT active IOKit)
-- [ ] Document findings — findings/os/amfi-boot-state-transition.md
+- [x] Reverse-engineer what completeSecurityBootMode actually does in TXM — state machine transitions, side effects — Maps to _complete_security_boot_mode kernel data symbol. Sysctl security.codesigning.security_boot_mode_complete=0 confirms boot never finalized. TXM panics because boot state machine progressed past valid completion window. 7 AMFI interface function pointers mapped.
+- [x] Determine if sel 16 success changes enforcement policy for subsequent code signing checks — NO direct policy change: sel 16 triggers TXM panic before completing. If it succeeded, would set security_boot_mode_complete=1 and launch developer mode daemons (dir doesn't exist). Boot-time-only operation.
+- [x] Check if sel 17 (updateDeviceState) combined with sel 16 produces observable security policy changes — Sel 17 maps to _update_csm_device_state. Succeeds but no observable sysctl changes. Unlikely to rewind TXM state machine to allow sel 16. Active testing BLOCKED.
+- [x] Test: does sel 16 call affect amfid trust cache or developer mode state? (observe via sysctl/defaults, NOT active IOKit) — Cannot test (sel 16 = TXM panic). Baseline captured: developer_mode_status=1, security_boot_mode_complete=0, 2 static + 2 loadable trust caches. 4 undocumented kernel security modes found (research_mode, extended_research_mode, restricted_execution_mode).
+- [x] Document findings — findings/os/amfi-boot-state-transition.md — Full boot state analysis, AMFI interface table, undocumented security modes
 
 ### 10.4 ANE VirtANEModel Struct Reverse Engineering
 - [ ] Reverse-engineer VirtANEModel struct format from AppleNeuralEngine.framework and ANECompiler
