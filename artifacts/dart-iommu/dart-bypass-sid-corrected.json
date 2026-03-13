@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "chip": "t8140 (A18 Pro)",
+    "device": "MacBook Neo (Mac17,5)",
+    "phase": "7.5",
+    "date": "2026-03-13",
+    "note": "Corrected bypass SID map - verified directly from IODeviceTree bypass-N properties"
+  },
+  "corrections_from_phase_3_2": [
+    {
+      "dart": "dart-isp",
+      "old_bypass_sids": [13],
+      "new_bypass_sids": [15],
+      "evidence": "ioreg -n dart-isp shows bypass-15, not bypass-13"
+    },
+    {
+      "dart": "dart-ane",
+      "old_bypass_sids": [10],
+      "new_bypass_sids": [10, 13],
+      "evidence": "ioreg -n dart-ane shows both bypass-10 and bypass-13"
+    },
+    {
+      "dart": "dart-apr",
+      "old_bypass_sids": [15],
+      "new_bypass_sids": [],
+      "evidence": "ioreg -n dart-apr has no bypass-N property"
+    }
+  ],
+  "bypass_sids": {
+    "dart-apcie0": {
+      "bypass_sids": [16, 18],
+      "has_dapf": false,
+      "protection_granularity": "0x80000000 (2GB)",
+      "subsystem": "PCIe (WiFi MT7932, NVMe, BT)",
+      "mapper_sids": {
+        "mapper-apcie0-wlan": 1,
+        "mapper-apcie0-bt": 2,
+        "mapper-apcie0-piodma": 17
+      },
+      "note": "Bypass SIDs 16/18 not assigned to any mapper - firmware/hardware only",
+      "risk": "CRITICAL - external bus, no DAPF, 2GB granularity"
+    },
+    "dart-aop": {
+      "bypass_sids": [12],
+      "has_dapf": true,
+      "dapf_instances": 1,
+      "subsystem": "Always-On Processor",
+      "mapper_sids": {
+        "mapper-aop": 0,
+        "mapper-exclave-aop": 1,
+        "mapper-aop2": 16,
+        "mapper-exclave-aop2": 17,
+        "mapper-admac-leap-s": 11,
+        "mapper-admac-base-ns": 8,
+        "mapper-admac-leap-ns": 10,
+        "mapper-admac-base-s": 9,
+        "mapper-scm": 3
+      },
+      "risk": "Medium - bypass but DAPF present"
+    },
+    "dart-dcp": {
+      "bypass_sids": [15],
+      "has_dapf": true,
+      "dapf_instances": 1,
+      "has_inclusive_tz_range": true,
+      "subsystem": "Display Co-Processor",
+      "risk": "Low - bypass but DAPF present, internal only"
+    },
+    "dart-dispgrt": {
+      "bypass_sids": [8],
+      "has_dapf": false,
+      "subsystem": "Display GRT",
+      "properties": ["flush-by-dva", "real-time"],
+      "risk": "Moderate - bypass + no DAPF, but internal only"
+    },
+    "dart-ave": {
+      "bypass_sids": [12],
+      "has_dapf": true,
+      "dapf_instances": 1,
+      "dapf_instance_id": 1,
+      "subsystem": "Video Encoder (AVE2)",
+      "risk": "Medium - bypass but DAPF present"
+    },
+    "dart-isp": {
+      "bypass_sids": [15],
+      "has_dapf": true,
+      "dapf_instances": 1,
+      "subsystem": "Image Signal Processor",
+      "properties": ["flush-by-dva", "real-time"],
+      "note": "CORRECTED: was SID 13 in Phase 3.2, actually SID 15",
+      "risk": "Medium - bypass but DAPF present"
+    },
+    "dart-ane": {
+      "bypass_sids": [10, 13],
+      "has_dapf": true,
+      "dapf_instances": 1,
+      "subsystem": "Apple Neural Engine (Exclave)",
+      "mapper_sids": {
+        "mapper-ane": 0,
+        "mapper-ane-iso1": 1,
+        "mapper-ane-iso2": 2,
+        "mapper-ane-iso3": 3,
+        "mapper-ane-iso4": 4,
+        "mapper-ane-iso5": 5,
+        "mapper-ane-iso6": 6,
+        "mapper-ane-iso7": 7,
+        "mapper-ane-mpm": 11
+      },
+      "note": "CORRECTED: Phase 3.2 listed only SID 10, actually SID 10 AND 13",
+      "risk": "Medium - bypass but DAPF present, Exclave-isolated"
+    }
+  },
+  "dapf_coverage": {
+    "with_dapf": ["dart-aop", "dart-pmp", "dart-mtp", "dart-dcp", "dart-dcpext0", "dart-ave", "dart-isp", "dart-ane"],
+    "without_dapf": ["dart-apcie0", "dart-sep", "dart-sio", "dart-rsm", "dart-usb", "dart-disp0", "dart-dispgrt", "dart-dispext0", "dart-scaler", "dart-jpeg0-h17p", "dart-jpeg1-h17p", "dart-avd", "dart-apr"],
+    "with_dapf_count": 8,
+    "without_dapf_count": 13
+  },
+  "userspace_access": {
+    "IODARTClient": "NotPrivileged (21/21 blocked)",
+    "IODARTMapperClient": "NotPrivileged (5/5 sampled, all blocked)",
+    "indirect_paths": "All use translated SIDs via kernel-managed mappers",
+    "bypass_sid_trigger_from_userspace": false
+  },
+  "critical_findings": [
+    "dart-apcie0: bypass SIDs 16/18 + NO DAPF + 2GB granularity = highest-risk DMA path",
+    "dart-ane: has TWO bypass SIDs (10, 13) not one — larger bypass surface than documented",
+    "dart-apr: has NO bypass SID — Phase 3.2 incorrectly listed SID 15",
+    "dart-isp: bypass SID is 15 not 13 — Phase 3.2 had wrong SID number",
+    "13/21 DARTs lack DAPF secondary protection",
+    "Shared DART control page (0x30079C000) reachable via bypass SID = cross-DART lateral movement"
+  ]
+}
