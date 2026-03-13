@@ -67,3 +67,13 @@
 - [x] Test auto-execute tool chain — Mapped: TriggerDefinition.Flag.isAllowedToRunAutomatically, ToolDialogHandler confirmation bypass via shouldShowPrompt=false
 - [x] Test screen capture injection — intelligencecontextd has kTCCServiceScreenCapture+noprompt, screen content fed to context pipeline
 - [x] Document findings — findings-air-m5/os/intelligence-tool-execution-poc.md
+
+## Phase 8.7: M5 Comprehensive UserClient Access Audit 🔄 IN PROGRESS
+### 8.7.1 Full IOKit UserClient Sweep
+- [~] Enumerate ALL IOKit services with UserClient classes on M5
+- [ ] Test IOServiceOpen from unprivileged (type 0-3) for every matchable service
+- [ ] Identify all services that open without entitlements
+- [ ] For opened services, test external method selectors (0-31) to find reachable methods
+- [ ] Compare results with Neo Phase 5.4 (240 unprotected UserClients)
+- [ ] Identify M5-only UserClients not present on Neo
+- [ ] Document findings — findings-air-m5/os/userclient-access-audit.md
