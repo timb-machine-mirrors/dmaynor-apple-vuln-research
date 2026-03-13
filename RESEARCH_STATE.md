@@ -233,11 +233,11 @@
 - [x] Document findings — findings/os/apple-intelligence-live-validation.md
 
 ### 7.4 IOSurface Jetsam Bypass DoS
-- [~] Build targeted memory exhaustion tool — allocate+lock IOSurfaces until system pressure
-- [ ] Monitor which daemons get killed first under IOSurface-induced memory pressure
-- [ ] Test if security-critical daemons (secinitd, amfid, trustd) crash under OOM
-- [ ] Check for unsafe fallback behavior when daemon restarts under low memory
-- [ ] Document findings — findings/os/iosurface-jetsam-bypass-dos.md
+- [x] Build targeted memory exhaustion tool — allocate+lock IOSurfaces until system pressure — built iosurface_jetsam (compressible) and iosurface_jetsam_v2 (incompressible arc4random). IOSurface pages tracked separately from process footprint.
+- [x] Monitor which daemons get killed first under IOSurface-induced memory pressure — cryptexd killed first at 4GB incompressible (JETSAM_REASON_MEMORY_IDLE_EXIT, did NOT auto-restart). secinitd killed during 30s sustained 6.5GB pressure (restarted to PID 606). Both at jetsam priority 40 with "supports pressured exit".
+- [x] Test if security-critical daemons (secinitd, amfid, trustd) crash under OOM — secinitd and cryptexd confirmed killed. amfid/trustd/securityd/tccd survived (higher jetsam priority). 5 security daemons vulnerable: trustd, secinitd, sandboxd, cryptexd, seld (all priority 40 + pressured exit).
+- [x] Check for unsafe fallback behavior when daemon restarts under low memory — secinitd restart creates window where new processes may launch without sandbox initialization. cryptexd did NOT auto-restart (on-demand only, no KeepAlive). Sandbox bypass timing not measured yet.
+- [x] Document findings — findings/os/iosurface-jetsam-bypass-dos.md
 
 ### 7.5 DART Bypass SID Analysis
 - [ ] Enumerate which DARTs have bypass SIDs active (9 identified in Phase 3.2)

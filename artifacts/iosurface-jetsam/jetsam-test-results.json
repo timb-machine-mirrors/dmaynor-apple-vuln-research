@@ -1,0 +1,93 @@
+{
+  "test_date": "2026-03-13",
+  "target": "MacBook Neo (A18 Pro / t8140), macOS 26 Tahoe (25D2140), 8GB RAM",
+  "tests": [
+    {
+      "name": "gradual_compressible_4GB",
+      "allocation_mb": 4096,
+      "chunk_mb": 128,
+      "data_type": "single byte per page (compressible)",
+      "duration_sec": "~5",
+      "min_free_mb": 18,
+      "compressor_peak_mb": 1291,
+      "daemon_deaths": 0,
+      "daemons_affected": []
+    },
+    {
+      "name": "burst_compressible_6GB",
+      "allocation_mb": 6144,
+      "chunk_mb": 64,
+      "data_type": "single byte per page (compressible)",
+      "duration_sec": 0.58,
+      "min_free_mb": 15,
+      "compressor_peak_mb": 3426,
+      "daemon_deaths": 0,
+      "daemons_affected": []
+    },
+    {
+      "name": "incompressible_6GB",
+      "allocation_mb": 6144,
+      "chunk_mb": 64,
+      "data_type": "arc4random (incompressible)",
+      "duration_sec": 4.37,
+      "min_free_mb": 19,
+      "compressor_peak_mb": 4187,
+      "daemon_deaths": 1,
+      "daemons_affected": [
+        {
+          "name": "cryptexd",
+          "exit_reason": "JETSAM_REASON_MEMORY_IDLE_EXIT",
+          "auto_restarted": false,
+          "security_impact": "trust cache management unavailable until manual restart"
+        }
+      ]
+    },
+    {
+      "name": "incompressible_7GB",
+      "allocation_mb": 7168,
+      "chunk_mb": 64,
+      "data_type": "arc4random (incompressible)",
+      "duration_sec": 5.04,
+      "min_free_mb": 19,
+      "compressor_peak_mb": 4762,
+      "daemon_deaths": 0,
+      "daemons_affected": [],
+      "note": "system had more free memory at baseline (4192MB vs 1547MB)"
+    },
+    {
+      "name": "sustained_incompressible_6.5GB_30s",
+      "allocation_mb": 6656,
+      "chunk_mb": 64,
+      "data_type": "arc4random (incompressible)",
+      "hold_seconds": 30,
+      "min_free_mb": 35,
+      "compressor_peak_mb": 4762,
+      "daemon_deaths": 2,
+      "daemons_affected": [
+        {
+          "name": "cryptexd",
+          "exit_reason": "JETSAM_REASON_MEMORY_IDLE_EXIT",
+          "auto_restarted": true,
+          "runs_count": 2,
+          "security_impact": "trust cache/cryptex mount operations interrupted"
+        },
+        {
+          "name": "secinitd",
+          "exit_reason": "JETSAM_REASON_MEMORY_IDLE_EXIT",
+          "auto_restarted": true,
+          "new_pid": 606,
+          "security_impact": "sandbox initialization for new processes interrupted during restart window"
+        }
+      ]
+    }
+  ],
+  "vulnerable_daemons": {
+    "jetsam_priority_40_with_pressured_exit": [
+      {"name": "trustd", "jetsam_limit": "50MB soft", "role": "certificate trust evaluation"},
+      {"name": "secinitd", "jetsam_limit": "70MB soft", "role": "sandbox/security context initialization"},
+      {"name": "sandboxd", "jetsam_limit": "150MB soft", "role": "sandbox profile compilation"},
+      {"name": "cryptexd", "jetsam_limit": "unlimited", "role": "trust cache and cryptex management"},
+      {"name": "seld", "jetsam_limit": "unlimited", "role": "secure element daemon"}
+    ]
+  }
+}

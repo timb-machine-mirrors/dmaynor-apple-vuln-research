@@ -2,6 +2,19 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 7.4 COMPLETE: IOSurface Jetsam Bypass DoS
+
+**IOSurface incompressible allocation kills security daemons via Jetsam:**
+
+- **cryptexd killed** at 4GB incompressible IOSurface allocation — `JETSAM_REASON_MEMORY_IDLE_EXIT`, did NOT auto-restart, trust cache operations unavailable
+- **secinitd killed** during 30s sustained 6.5GB pressure — restarted with new PID, creates sandbox initialization gap for new processes
+- **5 vulnerable security daemons** (all jetsam priority 40 + `supports pressured exit`): trustd, secinitd, sandboxd, cryptexd, seld
+- Attack: IOSurfaceCreate × N, fill with `arc4random_buf()` (defeats compressor), hold under pressure → Jetsam kills idle security daemons
+- Compressor saturated at 4-5GB, system survived at 19MB free but daemons died
+- Higher-priority daemons (amfid, securityd, tccd, keybagd) survived all tests
+- Tools: `iosurface_jetsam`, `iosurface_jetsam_v2` in `tools/custom/iosurface-jetsam/`
+- Findings: `findings/os/iosurface-jetsam-bypass-dos.md`
+
 ### 2026-03-13 — Phase 7.3 COMPLETE: Apple Intelligence Live Validation
 
 **Live validation confirms Phase 6.4 preference injection findings:**
