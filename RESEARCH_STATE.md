@@ -208,3 +208,54 @@
 - [x] Test disableToolBoxAllowList preference bypass — CRITICAL: any non-sandboxed app can write to com.apple.intelligenceflow prefs domain, disabling tool allowlist (930 tools exposed), confirmation dialogs, input validation, and PII redaction. Sandbox profile confirms daemon reads this domain. 25 injectable keys, 6 security-critical. PoC tool built.
 - [x] Test auto-execute tool chain (risk level 2 tools) — 540/930 tools auto-execute (risk 2). Full chains with 0 confirmations: email search→compose→save draft, browser URL load→search, contact read→shortcut creation. Response validation EMPTY. NLG denylist has 20 bug entries, 0 safety. CN_Guardrail is China-regulatory only.
 - [x] Document findings — findings/os/apple-intelligence-tool-execution-poc.md, artifacts/intelligence-poc/ (risk_analysis.json, preference_keys.json), tools/custom/intelligence-probe/ (3 tools + 5 payloads)
+
+## Phase 7: Second-Order Attack Surface Probing
+
+### 7.1 MT7932 BT IPC Channel Deep Probe
+- [~] Test ACL/SCO/ISO IPC channels individually (HCI crashed before these were tested)
+- [ ] Find valid HCI packet format to test actual command injection (not just crash)
+- [ ] Determine coredump file location (sel 4 triggers dump but destination unknown)
+- [ ] Confirm exact DEXT crash→kernel panic threshold
+- [ ] Document findings — findings/hw/bt-ipc-deep-probe.md
+
+### 7.2 AGXDeviceUserClient Probing
+- [ ] Open AGXDeviceUserClient from unprivileged process
+- [ ] Enumerate external methods — selector count, input/output formats
+- [ ] Test GPU shared memory region access (128MB carveout, enforcement disabled per 3.2)
+- [ ] Identify high-value selectors (memory allocation, shader compilation, DMA setup)
+- [ ] Document findings — findings/os/agx-userclient-probing.md
+
+### 7.3 Apple Intelligence Live Validation
+- [ ] Monitor intelligenceflowd logs during normal Siri query (baseline)
+- [ ] Test preference injection persistence — inject, verify daemon reads modified prefs
+- [ ] Monitor tool execution decisions in logs with/without injected prefs
+- [ ] Test prompt injection payload delivery via crafted Note/Reminder content
+- [ ] Document findings — findings/os/apple-intelligence-live-validation.md
+
+### 7.4 IOSurface Jetsam Bypass DoS
+- [ ] Build targeted memory exhaustion tool — allocate+lock IOSurfaces until system pressure
+- [ ] Monitor which daemons get killed first under IOSurface-induced memory pressure
+- [ ] Test if security-critical daemons (secinitd, amfid, trustd) crash under OOM
+- [ ] Check for unsafe fallback behavior when daemon restarts under low memory
+- [ ] Document findings — findings/os/iosurface-jetsam-bypass-dos.md
+
+### 7.5 DART Bypass SID Analysis
+- [ ] Enumerate which DARTs have bypass SIDs active (9 identified in Phase 3.2)
+- [ ] Analyze PCIe DART bypass SID 16/18 — what devices use them, what DMA access they grant
+- [ ] Check if any userspace-reachable path can trigger bypass SID DMA
+- [ ] Map DAPF (hardware filter) coverage gaps — 13 DARTs without DAPF identified
+- [ ] Document findings — findings/hw/dart-bypass-sid-analysis.md
+
+### 7.6 Video Codec Attack Surface (AVE2/AVD)
+- [ ] Enumerate AVE2/AVD IOKit nodes and UserClients
+- [ ] Test unprivileged access to video codec UserClients
+- [ ] Map codec MMIO regions and DART assignments (1.6MB combined per Phase 3)
+- [ ] Compare against historical CVEs (Natalie Silvanovich, Ian Beer)
+- [ ] Document findings — findings/hw/video-codec-attack-surface.md
+
+### 7.7 Skywalk Network Syscall Probing
+- [ ] Build probe tool for 12 Skywalk syscalls (0x1f7-0x202)
+- [ ] Test each syscall with crafted arguments from unprivileged process
+- [ ] Analyze NECP policy enforcement — 589 policies, which are bypassable?
+- [ ] Test vsock interface (VM escape vector on other platforms)
+- [ ] Document findings — findings/os/skywalk-syscall-probing.md
