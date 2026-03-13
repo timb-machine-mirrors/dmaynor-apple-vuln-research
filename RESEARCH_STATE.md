@@ -325,3 +325,37 @@
 - [x] Test IOSurface jetsam + AMFI flush timing — LOW feasibility: TXM/SSV/CS_KILL prevent code signing bypass even with daemon kill + cache flush
 - [x] Test NECP heap grooming + voucher UAF potential — BLOCKED: 6 independent mitigations (zone isolation, task_swap removed, SET_VALUE_HANDLE blocked, zone_require, content extraction empty, deduplication)
 - [x] Document findings — findings/analysis/combined-primitive-chains.md. Top 5 directions: (1) Intelligence E2E validation, (2) BT SendImage state machine RE, (3) NECP same-zone type search, (4) AMFI sel 16 boot state RE, (5) ANE VirtANEModel RE
+
+## Phase 10: Deep Exploitation Surface Refinement
+
+### 10.1 BT SendImage Firmware Upload State Machine RE (Static Only)
+- [~] Ghidra RE: map _fw_img_download() internal state machine — what format/header does it expect before the assertion fires?
+- [ ] Identify if valid firmware header can bypass assertion and reach DMA path
+- [ ] Map all assertion/abort paths in SendImage flow — which checks can be satisfied from userspace?
+- [ ] Document findings — findings/hw/bt-sendimage-state-machine-re.md
+
+### 10.2 NECP Same-Zone Type Confusion Search
+- [ ] Enumerate all kernel objects allocated in kalloc.2048 zone — which types coexist with NECP clients?
+- [ ] Identify objects with function pointers or vtables in kalloc.2048 that could be corrupted via type confusion
+- [ ] Analyze if any NECP field can influence allocation into adjacent type buckets
+- [ ] Document findings — findings/os/necp-same-zone-type-search.md
+
+### 10.3 AMFI Sel 16 Boot State Transition Analysis
+- [ ] Reverse-engineer what completeSecurityBootMode actually does in TXM — state machine transitions, side effects
+- [ ] Determine if sel 16 success changes enforcement policy for subsequent code signing checks
+- [ ] Check if sel 17 (updateDeviceState) combined with sel 16 produces observable security policy changes
+- [ ] Test: does sel 16 call affect amfid trust cache or developer mode state? (observe via sysctl/defaults, NOT active IOKit)
+- [ ] Document findings — findings/os/amfi-boot-state-transition.md
+
+### 10.4 ANE VirtANEModel Struct Reverse Engineering
+- [ ] Reverse-engineer VirtANEModel struct format from AppleNeuralEngine.framework and ANECompiler
+- [ ] Identify minimum valid model submission format for DirectPath sel dispatch
+- [ ] Test if crafted model struct can reach ANE hardware execution path
+- [ ] Document findings — findings/os/ane-virtanemodel-struct-re.md
+
+### 10.5 AVD Malformed NAL Crash Hunting
+- [ ] Build structure-aware AVD fuzzer — valid H.264 bitstream with targeted corruptions in slice data
+- [ ] Test dimension boundary conditions — max width/height that AVD hardware accepts before error vs crash
+- [ ] Probe AVD DRM selectors (setCryptSession, corruptSIODecryptDataBuffer) for reachability
+- [ ] Monitor for kernel panics/crashes during AVD stress testing
+- [ ] Document findings — findings/hw/avd-crash-hunting.md
