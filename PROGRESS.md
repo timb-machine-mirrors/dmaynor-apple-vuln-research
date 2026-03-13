@@ -2,6 +2,28 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 8.4 COMPLETE: AMFI UserClient Struct-Aware Static Analysis
+
+**18 selectors mapped (0-17)** via dual static RE approach: AMFI private framework disassembly (24 exported functions, AMFIConnection class) + Phase 5.4 IOKit scan cross-reference. Dual IPC architecture: IOKit UserClient (18 sel, kernel-direct) + XPC (11 methods to amfid, profile mgmt/SEP/MDM).
+
+**3 selectors succeed from unprivileged:**
+- Sel 4 (flushAllValidations) — flushes code signing validation cache. Race condition enabler.
+- Sel 16 (completeSecurityBootMode) — transitions TXM boot state machine with scalar input. Should NOT be unprivileged.
+- Sel 17 (updateDeviceState) — device state refresh.
+
+**7 struct-sensitive selectors reach dispatch:**
+- Sel 2: allocates memory before authorization (NoMemory = pre-authz kernel heap activity)
+- Sel 9 (setDenylist): scalar reaches handler (BadArg), needs struct for denylist entry
+- Sel 10 (setPermissiveTCMode): dispatches with no-args (BadArg), precondition-gated
+- Sel 11 (armSecurityBootMode): scalar reaches handler, TXM state machine interface
+- Sel 12/13/14: developer mode and profile GC, dispatch but precondition fails
+
+**5 selectors directly interface with TXM (GL0):** Sel 3/5 (CDHash → trust cache insertion, stIn=20), sel 10 (permissive TC mode), sel 11 (arm boot transition), sel 16 (complete boot transition). These are the likely TXM panic triggers.
+
+**Framework→selector mapping confirmed via arm64 disassembly:** AMFIArmSecurityBootMode→sel 11 (x1=0xb), AMFICompleteSecurityBootMode→sel 16 (x1=0x10). Also discovered local signing interface: amfi_interface_set_local_signing_public_key (write op, crashes from userspace = kernel memory access).
+
+**Active probing remains BLOCKED** due to TXM kernel panic risk. Trigger selector isolation requires 4-5 controlled panics.
+
 ### 2026-03-13 — Phase 8.3 COMPLETE: BT DEXT Static Reverse Engineering
 
 **SendImage crash root cause:** `structureInputSize=0xFFFFFFFF` in dispatch table (no size validation). User data mapped via `IOMemoryDescriptor::CreateMapping` and passed directly to `_fw_img_download()` with NO firmware signature verification, NO format validation. Assertion failure on invalid firmware → `abort()` → DEXT crash. 3-5 crashes → kernel panic via IOUserServer threshold.

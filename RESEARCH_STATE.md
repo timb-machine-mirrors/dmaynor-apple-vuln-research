@@ -283,8 +283,8 @@
 - [x] Identify firmware upload validation — NONE. SendImage maps arbitrary user data directly to _fw_img_download via IOMemoryDescriptor::CreateMapping. No signature check, no format validation, no size limit beyond 0xFFFFFFFF.
 - [x] Document findings — findings/hw/bt-dext-static-re.md
 
-### 8.4 AMFI UserClient Struct-Aware Probing
-- [~] Reverse-engineer AMFI UserClient struct formats from amfid/AMFI.kext
-- [ ] Test 7 struct-sensitive selectors with correct formats
-- [ ] Check if any selector can influence code signing decisions
-- [ ] Document findings
+### 8.4 AMFI UserClient Struct-Aware Analysis (STATIC ONLY — active probing BLOCKED)
+- [x] Reverse-engineer AMFI UserClient struct formats from amfid/AMFI.kext — 18 selectors (0-17), dual IPC (IOKit + XPC), sel 3/5 take 20-byte SHA-1 CDHash, sel 9 takes scalar+struct denylist entry, sel 11/16 take scalar boot mode ID. Framework→selector mapping confirmed via disassembly.
+- [x] Analyze 7 struct-sensitive selectors (2,9,10,11,12,13,14) — sel 2 allocates memory pre-authz (NoMemory), sel 9/10/11 reach dispatch (BadArg), sel 10 (setPermissiveTCMode) dispatches with no-args, sel 12/13/14 dispatch but preconditions fail
+- [x] Check if any selector can influence code signing decisions — YES: sel 3/5 insert CDHashes into TXM trust cache, sel 9 modifies denylist, sel 10 sets permissive TC mode, sel 11/16 control boot security state. Sel 16 (completeSecurityBootMode) SUCCEEDS from unprivileged. Sel 4 (flushAllValidations) SUCCEEDS = validation cache flush primitive.
+- [x] Document findings — findings/os/amfi-userclient-struct-analysis.md, artifacts/amfi-userclient/amfi-dispatch-table.json

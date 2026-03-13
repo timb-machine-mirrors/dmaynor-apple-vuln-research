@@ -1,0 +1,292 @@
+{
+  "target": "MacBook Neo (Mac17,5) — Apple A18 Pro (t8140), macOS 26.3.2 (25D2140)",
+  "component": "AppleMobileFileIntegrityUserClient",
+  "kext_version": "1.0.5",
+  "kext_size": "124KB (~0x1e8ca)",
+  "dependencies": ["CoreAnalytics", "corecrypto", "CoreTrust", "AppleImage4"],
+  "access_control": "NONE — opens from any unprivileged process without entitlements",
+  "note": "amfid has com.apple.security.exception.iokit-user-client-class entitlement but kext does not require it for IOServiceOpen",
+  "dispatch_table": [
+    {
+      "selector": 0,
+      "name": "(undocumented)",
+      "args": "unknown",
+      "phase54_result": "not_in_active_scan",
+      "framework_wrapper": null,
+      "security_impact": "unknown"
+    },
+    {
+      "selector": 1,
+      "name": "(undocumented)",
+      "args": "unknown",
+      "phase54_result": "not_in_active_scan",
+      "framework_wrapper": null,
+      "security_impact": "unknown"
+    },
+    {
+      "selector": 2,
+      "name": "(undocumented — struct-sensitive)",
+      "args": "struct_in (size unknown)",
+      "phase54_result": {
+        "no_args": "NotPermitted",
+        "scalar1": "NotPermitted",
+        "scalar_out": "NotPermitted",
+        "struct_in": "NoMemory (0xe00002f0)",
+        "struct_out": "NotPermitted",
+        "inout": "NotPermitted"
+      },
+      "framework_wrapper": null,
+      "security_impact": "struct input accepted but fails with NoMemory — may allocate memory before permission check",
+      "struct_sensitive": true
+    },
+    {
+      "selector": 3,
+      "name": "loadJitCodeDirectoryHash",
+      "args": "struct_in=20 (SHA-1 CDHash)",
+      "phase54_result": {
+        "all_probes": "NotPermitted (0xe00002c2)"
+      },
+      "framework_wrapper": null,
+      "amfid_direct": true,
+      "security_impact": "CRITICAL — loads CDHash into TXM trust cache. Forwards user data to GL0 trust boundary. Likely TXM panic trigger.",
+      "txm_interface": true,
+      "struct_format": {
+        "size": 20,
+        "type": "SHA-1 code directory hash",
+        "description": "Raw 20-byte SHA-1 hash of a Mach-O code directory. TXM uses this to add entries to its trust cache."
+      }
+    },
+    {
+      "selector": 4,
+      "name": "flushAllValidations",
+      "args": "none",
+      "phase54_result": {
+        "no_args": "SUCCESS (0x0)",
+        "all_with_args": "NotPermitted"
+      },
+      "framework_wrapper": null,
+      "amfid_direct": true,
+      "security_impact": "MEDIUM — flushes code signing validation cache from unprivileged. Forces re-validation of all running code. Potential race condition enabler.",
+      "succeeds_unprivileged": true
+    },
+    {
+      "selector": 5,
+      "name": "loadCompilationServiceCodeDirectoryHash",
+      "args": "struct_in=20 (SHA-1 CDHash)",
+      "phase54_result": {
+        "all_probes": "NotPermitted (0xe00002c2)"
+      },
+      "framework_wrapper": null,
+      "amfid_direct": true,
+      "security_impact": "CRITICAL — loads compilation service CDHash into TXM. Same trust cache insertion path as sel 3. Likely TXM panic trigger.",
+      "txm_interface": true,
+      "struct_format": {
+        "size": 20,
+        "type": "SHA-1 code directory hash",
+        "description": "CDHash for Swift Playgrounds / compilation service JIT. Same format as sel 3."
+      }
+    },
+    {
+      "selector": 6,
+      "name": "(unknown)",
+      "args": "unknown",
+      "phase54_result": {
+        "all_probes": "NotPermitted (0xe00002c2)"
+      },
+      "framework_wrapper": null,
+      "security_impact": "unknown — all probes return NotPermitted"
+    },
+    {
+      "selector": 7,
+      "name": "(unknown)",
+      "args": "unknown",
+      "phase54_result": {
+        "all_probes": "NotPermitted (0xe00002c2)"
+      },
+      "framework_wrapper": null,
+      "security_impact": "unknown — all probes return NotPermitted"
+    },
+    {
+      "selector": 8,
+      "name": "(not probed)",
+      "args": "unknown",
+      "phase54_result": "not_in_active_scan",
+      "framework_wrapper": null,
+      "security_impact": "unknown"
+    },
+    {
+      "selector": 9,
+      "name": "setDenylist",
+      "args": "scalar_in=1 + struct_in=ANY",
+      "phase54_result": {
+        "no_args": "NotPermitted",
+        "scalar1": "BadArgument (0xe00002c1)",
+        "scalar_out": "NotPermitted",
+        "struct_in": "NotPermitted",
+        "struct_out": "NotPermitted",
+        "inout": "NotPermitted"
+      },
+      "framework_wrapper": null,
+      "amfid_direct": true,
+      "security_impact": "HIGH — modifies AMFI denylist. Scalar input reaches dispatch (BadArg = method exists, checks args). Struct input needed.",
+      "struct_sensitive": true,
+      "struct_format": {
+        "scalar_count": 1,
+        "struct_size": "variable",
+        "description": "First scalar is likely a command/operation type. Struct data is the denylist entry (possibly CDHash, path, or plist). Exact format unknown — requires kernel RE."
+      }
+    },
+    {
+      "selector": 10,
+      "name": "setPermissiveTCMode",
+      "args": "none (no-args returns BadArg)",
+      "phase54_result": {
+        "no_args": "BadArgument (0xe00002c1)",
+        "all_with_args": "NotPermitted"
+      },
+      "framework_wrapper": null,
+      "amfid_direct": true,
+      "security_impact": "CRITICAL — sets permissive trust cache mode. BadArg with no-args = method exists and dispatches. May need specific struct/scalar combo. Could weaken all code signing.",
+      "struct_sensitive": true,
+      "txm_interface": true
+    },
+    {
+      "selector": 11,
+      "name": "armSecurityBootMode",
+      "args": "scalar_in=1",
+      "phase54_result": {
+        "no_args": "NotPermitted",
+        "scalar1": "BadArgument (0xe00002c1)",
+        "scalar_out": "NotPermitted",
+        "struct_in": "NotPermitted",
+        "struct_out": "NotPermitted",
+        "inout": "NotPermitted"
+      },
+      "framework_wrapper": "AMFIArmSecurityBootMode",
+      "security_impact": "CRITICAL — arms security boot mode transition. Scalar reaches dispatch. Likely TXM panic trigger (state machine).",
+      "struct_sensitive": true,
+      "txm_interface": true,
+      "disasm_notes": "x1=0xb, x3=1 scalar, x4=0 struct, x5=0 size. Calls __AMFIGetSecurityBootModeWithPath internally."
+    },
+    {
+      "selector": 12,
+      "name": "turnOffDeveloperMode",
+      "args": "none",
+      "phase54_result": {
+        "no_args": "BadArgument (0xe00002c1)",
+        "all_with_args": "NotPermitted"
+      },
+      "framework_wrapper": "AMFIDeveloperModeCommit (partial)",
+      "security_impact": "MEDIUM — developer mode control. BadArg = method dispatches with no args but expects specific internal state.",
+      "struct_sensitive": true
+    },
+    {
+      "selector": 13,
+      "name": "garbageCollectXNUProfiles",
+      "args": "none",
+      "phase54_result": {
+        "no_args": "BadArgument (0xe00002c1)",
+        "all_with_args": "NotPermitted"
+      },
+      "framework_wrapper": null,
+      "amfid_direct": true,
+      "security_impact": "LOW-MEDIUM — XNU profile garbage collection. BadArg suggests internal precondition not met.",
+      "struct_sensitive": true
+    },
+    {
+      "selector": 14,
+      "name": "turnOnDeveloperMode",
+      "args": "none",
+      "phase54_result": {
+        "no_args": "BadArgument (0xe00002c1)",
+        "all_with_args": "NotPermitted"
+      },
+      "framework_wrapper": "AMFIDeveloperModeCommit (partial)",
+      "security_impact": "MEDIUM — developer mode control. Same pattern as sel 12.",
+      "struct_sensitive": true
+    },
+    {
+      "selector": 15,
+      "name": "isDeveloperModeWritable",
+      "args": "scalar_out=1 (query)",
+      "phase54_result": {
+        "all_probes": "NotPermitted (0xe00002c2)"
+      },
+      "framework_wrapper": "AMFIIsDeveloperModeEnabled",
+      "security_impact": "LOW — read-only query. All probes return NotPermitted. Framework uses sysctl instead."
+    },
+    {
+      "selector": 16,
+      "name": "completeSecurityBootMode",
+      "args": "scalar_in=1",
+      "phase54_result": {
+        "no_args": "NotPermitted",
+        "scalar1": "SUCCESS (0x0)",
+        "scalar_out": "NotPermitted",
+        "struct_in": "NotPermitted",
+        "struct_out": "NotPermitted",
+        "inout": "NotPermitted"
+      },
+      "framework_wrapper": "AMFICompleteSecurityBootMode",
+      "security_impact": "CRITICAL — completes security boot mode transition FROM UNPRIVILEGED with scalar input. Likely TXM panic trigger. Post-call initiates developer mode daemons.",
+      "succeeds_unprivileged": true,
+      "txm_interface": true,
+      "disasm_notes": "x1=0x10, x3=1 scalar. On success, calls objc_msgSend$newConnection then objc_msgSend$initiateDeveloperModeDaemons."
+    },
+    {
+      "selector": 17,
+      "name": "updateDeviceState",
+      "args": "none",
+      "phase54_result": {
+        "no_args": "SUCCESS (0x0)",
+        "all_with_args": "NotPermitted"
+      },
+      "framework_wrapper": "AMFIGetSEPDeviceState (partial)",
+      "security_impact": "MEDIUM — updates device state from unprivileged. May trigger SEP communication.",
+      "succeeds_unprivileged": true
+    }
+  ],
+  "summary": {
+    "total_selectors": 18,
+    "active_selectors": 15,
+    "succeeding_unprivileged": 3,
+    "struct_sensitive": 7,
+    "txm_interface": 5,
+    "framework_wrappers": 7,
+    "amfid_direct_only": 6,
+    "critical_selectors": [3, 5, 10, 11, 16]
+  },
+  "framework_api": {
+    "iokit_functions": [
+      "AMFIArmSecurityBootMode → sel 11",
+      "AMFICompleteSecurityBootMode → sel 16",
+      "AMFIGetSecurityBootMode → __AMFIGetSecurityBootModeWithPath",
+      "AMFIGetSecurityBootModeArmed → __AMFIGetSecurityBootModeWithPath",
+      "AMFIDeveloperModeCommit → sel 12/14 + XPC"
+    ],
+    "xpc_functions": [
+      "AMFIGetSEPDeviceState → getSEPStateWithReply:",
+      "AMFIInitiateDataMigration → initiateDataMigrationWithReply:",
+      "AMFIProfileCommitProfile → commitProfileForUuid:withReply:",
+      "AMFIProfileScheduleTrust → stageProfileForUuid:withReply:",
+      "AMFIProfileGetScheduledProfile → getStagedProfileWithReply:",
+      "AMFIProfileSetTrust → setTrustForTeamID:withSignature:withSignType:withReply:",
+      "AMFIProfileRemoveTrust → removeTrustforTeamID:withReply:",
+      "AMFISupervisedModeSetState → setSupervisedState:withReply:",
+      "AMFIDemoModeSetState → setDemoState:withReply:",
+      "AMFIMDMModeEnroll → setManagedState:withReply:",
+      "AMFIMDMModeRemove → removeManagedStateWithReply:"
+    ],
+    "kernel_interface_functions": [
+      "amfi_interface_cdhash_in_trustcache",
+      "amfi_interface_authorize_local_signing",
+      "amfi_interface_get_local_signing_private_key",
+      "amfi_interface_get_local_signing_public_key",
+      "amfi_interface_set_local_signing_public_key",
+      "amfi_interface_query_bootarg_state",
+      "amfi_restricted_execution_mode_enable",
+      "amfi_restricted_execution_mode_status",
+      "amfi_launch_constraint_matches_process"
+    ]
+  }
+}
