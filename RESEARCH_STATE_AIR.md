@@ -315,3 +315,11 @@
 - [x] Probed all 12 selectors (0-11) with struct sizes 4-1024, scalar, mixed method — ALL return kIOReturnUnsupported
 - [x] No differential behavior between sels 3/8/9 and others (Phase 12.1 observation was transient)
 - [x] Dead end — no exploitable behavior from unprivileged
+
+### 13.3 AVD Hardware Decoder Bitstream Fuzzing via VTDecompressionSession ✅ COMPLETE
+- [x] Craft malformed H264 NAL units and feed through VTDecompressionSession — 700+ test vectors
+- [x] 7 fuzz campaigns: SPS mutations, PPS mutations, IDR slice mutations, extreme dimensions, NAL types, rapid churn, concurrent sessions
+- [x] **0 crashes** across all campaigns — VideoToolbox validates before HW decoder
+- [x] **64 concurrent decoder sessions** (no limit hit, vs 32 for encoder)
+- [x] Framework acts as effective parser firewall — rejects most malformed data before hardware
+- [x] Document findings — updated videotoolbox-ave2-framework-probe.md

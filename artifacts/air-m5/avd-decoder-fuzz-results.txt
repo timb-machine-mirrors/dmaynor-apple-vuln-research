@@ -1,0 +1,40 @@
+=== AppleAVD Hardware Decoder Bitstream Fuzzer ===
+PID: 96612  UID: 501
+Testing via VTDecompressionSession (framework-mediated HW decoder)
+
+=== Baseline: Valid H264 decode ===
+  HW accelerated: YES
+  Baseline decode: decoded=1 errors=1 success=0
+
+=== Fuzz 1: H264 SPS Mutations ===
+  SPS mutations: 56 sessions created, 56 failed
+  Decoded: 18, errors: 18, success: 0
+
+=== Fuzz 2: H264 PPS Mutations ===
+  PPS mutations: 48 sessions created
+  Decoded: 25, errors: 25, success: 0
+
+=== Fuzz 3: H264 IDR Slice Mutations ===
+  Slice mutations: 327 attempts
+  Decoded: 327, errors: 327, success: 0
+
+=== Fuzz 4: H264 Extreme Dimension SPS ===
+  0x0 (zero dims): REJECTED
+  max profile 244: REJECTED
+  level 62 (max): OK
+  high profile: REJECTED
+  Dimension tests: 1 created, 3 rejected
+  Decoded: 1, errors: 1, success: 0
+
+=== Fuzz 5: Random NAL Unit Types ===
+  NAL type tests: 129 attempts
+  Decoded: 129, errors: 129, success: 0
+
+=== Fuzz 6: Rapid Session Create/Destroy ===
+  Rapid churn: 98 created, 102 failed (200 attempts)
+
+=== Fuzz 7: Concurrent Decoder Sessions ===
+  [+] Created 64 concurrent decoder sessions
+  Decoded: 64, errors: 64, success: 0
+
+=== All fuzzing complete — no crashes ===

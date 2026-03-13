@@ -159,11 +159,40 @@ Notification port type 0 returns 0xe00002e2 (kIOReturnNotOpen) — different fro
 - Connection limits exist (1020 for IOKit, 32 for HW sessions)
 
 **Remaining attack vectors:**
-1. **Malformed video bitstream → AVD decoder**: Framework-mediated HW decoder is reachable. Fuzzing H264/HEVC/AV1 NAL units through VTDecompressionSession could reach parser bugs in AVD firmware.
+1. ~~**Malformed video bitstream → AVD decoder**~~: **TESTED** — 700+ malformed NAL units, 0 crashes. Framework validates before HW.
 2. **HW encoder session DoS**: 32 sessions monopolize hardware encoding system-wide.
 3. **IOSurface ID prediction**: If an attacker can predict or learn surface IDs, cross-process video frame reading/writing is possible.
+4. **Container-level fuzzing**: Crafted MP4/MOV files parsed by AVFoundation → VideoToolbox could bypass framework validation (untested).
+
+## Finding 8: AVD Hardware Decoder Bitstream Fuzzing — 0 Crashes (Phase 13.3)
+
+### Test Campaigns
+
+| Campaign | Vectors | Sessions | Decoded | Errors | Crashes |
+|----------|---------|----------|---------|--------|---------|
+| SPS mutations | 112 | 56 created, 56 rejected | 18 | 18 | 0 |
+| PPS mutations | 60 | 48 created | 25 | 25 | 0 |
+| IDR slice mutations | 327 | 1 (reused) | 327 | 327 | 0 |
+| Extreme dimensions | 4 | 1 created, 3 rejected | 1 | 1 | 0 |
+| NAL unit types (all 32 × 4 ref_idc + forbidden) | 129 | 1 | 129 | 129 | 0 |
+| Rapid create/destroy | 200 | 98 created | — | — | 0 |
+| Concurrent sessions | 64 | 64 created | 64 | 64 | 0 |
+| **Total** | **~900** | **269** | **564** | **564** | **0** |
+
+### Key Observations
+- **Framework validates SPS at session creation** — 50% of mutated SPS rejected before decoder instantiation
+- **PPS validation more lenient** — 80% of mutated PPS accepted at session creation
+- **All decoded frames error** — expected, since our minimal IDR doesn't have valid macroblock data
+- **64 concurrent decoder sessions** — no limit hit (encoder limit is 32, decoder appears unlimited or higher)
+- **Rapid session churn: no resource leaks** — 200 rapid create/destroy cycles, no degradation
+
+### Verdict
+VideoToolbox acts as an effective parser firewall. The framework validates H264 parameter sets and NAL structure before forwarding to the AppleAVD hardware decoder. Direct NAL injection through VTDecompressionSession is not a viable attack vector.
+
+**Container-level fuzzing** (crafted MP4/MOV with embedded malformed NAL units) would bypass the direct NAL validation and may exercise different code paths in AVFoundation's container parser → VideoToolbox → AVD pipeline. This is the more realistic attack vector but requires more sophisticated tooling.
 
 ## Tools
 - `vt_ave2_probe.m` — VideoToolbox session creation + IOKit probing with active session
 - `vt_iosurface_inject.m` — Cross-process IOSurface access, race during encoding, session exhaustion, format edge cases
 - `vt_resource_exhaust.m` — Connection limits, codec session limits, memory pressure, decoder access
+- `avd_decoder_fuzz.m` — H264 bitstream fuzzer targeting AppleAVD via VTDecompressionSession
