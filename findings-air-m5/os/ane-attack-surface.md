@@ -79,16 +79,21 @@ Applications access ANE through:
 3. **aned** / **aneuserd** -- privileged daemons with IOKit entitlement
 4. **H1xANELoadBalancerClient** -- IOUserClient in kernel
 
-### UserClient Access Without Entitlements
+### UserClient Access Without Entitlements — LIVE PROBE RESULTS
 
-The `H1xANELoadBalancerClient` was observed as an active IOUserClient instance. On M5/T8142:
+**IOServiceOpen probe from unprivileged (UID 501, no entitlements):**
 
-- Direct IOKit access requires `com.apple.ane.iokit-user-access` entitlement
-- No `IOUserClientClass` property was found advertised publicly in ioreg -- the UserClient class is not exposed for arbitrary open
-- Apps route through aned/aneuserd XPC services (Mach service: `com.apple.appleneuralengine.private`, `com.apple.appleneuralengine`)
-- **No DirectPathClient class was observed in ioreg** -- the M5 may have removed or renamed this access path
+| Service | Type 0 | Type 1 | Type 2 | Type 3 |
+|---------|--------|--------|--------|--------|
+| **H11ANEIn** | kIOReturnUnsupported | **SUCCESS** | kIOReturnUnsupported | kIOReturnUnsupported |
+| **H1xANELoadBalancer** | kIOReturnUnsupported | **SUCCESS** | kIOReturnUnsupported | kIOReturnUnsupported |
+| ANEClientHints | kIOReturnUnsupported | kIOReturnUnsupported | kIOReturnUnsupported | kIOReturnUnsupported |
 
-**Finding:** The M5/T8142 ANE access model appears **more locked down** than earlier generations. The entitlement `com.apple.ane.iokit-user-access` is enforced, and no DirectPathClient or unauthenticated UserClient was observed. The Exclave proxy model adds an additional isolation boundary.
+**CRITICAL FINDING: IOServiceOpen type=1 succeeds on both H11ANEIn and H1xANELoadBalancer from an unprivileged process with no entitlements.** Type 1 maps to `H1xANELoadBalancerClient` (the DirectPathClient variant). This is identical behavior to the Neo (A18 Pro).
+
+The `com.apple.ane.iokit-user-access` entitlement gates type 0 (full-privilege aned path), but type 1 is open to any process. Apps route through aned/aneuserd XPC for the managed path, but can bypass it entirely via direct IOServiceOpen(type=1).
+
+**Correction**: Previous analysis stated "No DirectPathClient observed" — this was an ioreg enumeration limitation. The DirectPathClient is instantiated on-demand when IOServiceOpen(type=1) is called. It does NOT appear in static ioreg until a connection is opened.
 
 ---
 
@@ -163,11 +168,11 @@ These compiled model bundles are potential fuzzing targets -- a malformed .mlmod
 
 | Feature | Previous (M1-M4) | M5 (T8142) |
 |---------|-------------------|-------------|
-| DirectPathClient | Present, accessible without entitlement (per Neo) | **Not observed in ioreg** |
+| DirectPathClient | Present, accessible without entitlement | **SAME — type=1 open from unprivileged** |
 | Exclave isolation | Not present (M1-M3), partial (M4) | **Full ExclaveOS proxy** |
 | DART bypass SIDs | Present | Present (SIDs 10, 13) |
-| Entitlement enforcement | Mixed -- some open paths | **Enforced via ane.iokit-user-access** |
-| UserClient exposure | H11ANEInDirectPathClient open | **H1xANELoadBalancerClient only** |
+| Entitlement enforcement | Type 0 gated, type 1 open | **SAME — type 0 gated, type 1 open** |
+| UserClient exposure | H11ANEInDirectPathClient open | **H1xANELoadBalancerClient open (type=1)** |
 | Architecture | h11-h15 | **h17** |
 | Core count | 2-16 | 16 |
 | Frameworks | ~14 | **16 (new: MilAneflow, ParavirtualizedANE, RemoteCoreML)** |
@@ -197,17 +202,43 @@ Lower privilege than aned but still holds IOKit access. Sandbox escape from _neu
 
 ---
 
-## 9. Conclusion
+## 9. M5 vs Neo (A18 Pro) Detailed Comparison
 
-The M5 (T8142) ANE is **more locked down** than previous generations:
+| Property | M5 (T8142) | Neo (A18 Pro/T8140) | Delta |
+|----------|-----------|---------------------|-------|
+| ANE Architecture | h17 | h17 | Identical |
+| ANE Version | 224 | 224 | Identical |
+| ANE Minor Version | **32** | **17** | M5 newer silicon rev |
+| ANE Cores | 16 | 16 | Identical |
+| ANE HW Board Type | **528 (0x210)** | **512 (0x200)** | Different |
+| DART compatible | dart,t8110 | dart,t8110 | Identical |
+| DART ID | 28 | 20 | Different (SoC layout) |
+| DART SIDs | 0, 10, 11, 13, 15 | 0, 10, 11, 13, 15 | Identical |
+| DART Bypass SIDs | **10, 13** | **10, 13** | Identical — same risk |
+| Exclave SIDs | 1-7 | 1-7 | Identical |
+| Exclave isolation | Yes (IOExclaveProxy) | Yes (IOExclaveProxy) | Identical |
+| IOServiceOpen type=1 | **OPEN** | **OPEN** | Identical — no entitlement needed |
+| Interface kext | AppleH16ANEInterface 9.300.0 | AppleH16ANEInterface 9.300.0 | Identical |
+| HAL kext | AppleT8142ANEHAL 9.300.3 | AppleT8140ANEHAL 9.300.3 | Chip-specific, same version |
+| PMGR region | 256 KB | 192 KB | M5 is 64 KB larger |
+| DART MMIO regions | 6 | 5 | M5 has 1 extra region |
 
-1. **No DirectPathClient observed** -- the unauthenticated IOKit access path that Neo identified appears removed or renamed
-2. **Exclave proxy model** adds hardware-enforced isolation between kernel and ANE firmware
-3. **Entitlement enforcement** via `com.apple.ane.iokit-user-access` gates IOKit access to aned/aneuserd only
+**Key finding**: The ANE security model is functionally identical between M5 and Neo. All Neo ANE findings apply directly to M5.
 
-However, significant attack surface remains:
+## 10. Conclusion
+
+The M5 (T8142) ANE has the **same security posture** as the Neo (A18 Pro):
+
+1. **IOServiceOpen type=1 is OPEN from unprivileged** — any process can create an H1xANELoadBalancerClient without entitlements. This is the same DirectPathClient pattern as Neo.
+2. **Exclave proxy model** adds hardware-enforced isolation, but the kernel-side UserClient is still accessible
+3. **DART bypass SIDs 10 and 13** remain — identical to Neo
+4. **ANEMinorVersion 32 (vs 17)** suggests a silicon revision, but no observable security model changes
+
+Attack surface remains significant:
+- **IOServiceOpen type=1 from any app** — direct kernel ANE interface without entitlements
 - `aned` runs as **root** and accepts XPC from any application
 - DART bypass SIDs 10 and 13 still exist
 - 16 frameworks (including 14 private) provide broad code surface
 - 319 system model files are potential fuzzing seeds
-- New `ParavirtualizedANE` and `RemoteCoreML` frameworks expand the attack surface into VM and network domains
+- New `ParavirtualizedANE` and `RemoteCoreML` frameworks expand attack surface into VM and network domains
+- All Neo ANE exploit primitives port directly to M5

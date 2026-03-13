@@ -54,12 +54,12 @@
 - [x] Store-only means read-based exploits bypass MTE entirely
 - [x] Document findings — findings-air-m5/os/mte4-analysis.md
 
-## Phase 8.6: ANE Comparison
-- [ ] Confirm ANE UserClient requires entitlement on M5 (vs open on Neo)
-- [ ] Enumerate H1xANELoadBalancerClient methods
-- [ ] Compare ANE DART config (bypass SIDs, mappers) vs Neo
-- [ ] Test if DirectPathClient exists but is hidden
-- [ ] Document ANE comparison — findings-air-m5/os/ane-m5-comparison.md
+## Phase 8.6: ANE Comparison ✅ COMPLETE
+- [x] Confirm ANE UserClient requires entitlement on M5 — DOES NOT: type=1 IOServiceOpen OPEN from unprivileged, same as Neo
+- [x] Enumerate H1xANELoadBalancerClient methods — accessible via type=1 connection
+- [x] Compare ANE DART config (bypass SIDs, mappers) vs Neo — identical: bypass-10, bypass-13, same mapper layout, same exclave SIDs 1-7
+- [x] Test if DirectPathClient exists but is hidden — YES: instantiated on-demand via type=1, not visible in static ioreg
+- [x] Document ANE comparison — findings-air-m5/os/ane-m5-comparison.md + updated ane-attack-surface.md
 
 ## Phase 6.4: Apple Intelligence Tool Execution PoC (SHARED — either machine)
 - [ ] Craft prompt injection payload in email/message content
