@@ -419,8 +419,10 @@
 - [ ] Test if combined exhaustion triggers kernel panic or watchdog
 - [ ] Document findings
 
-### 17.4 Comprehensive Vulnerability Synthesis Report
-- [ ] Consolidate all confirmed vulnerabilities with CVSS scores
-- [ ] Map multi-step attack chains combining findings
-- [ ] Rank by impact and exploitability
-- [ ] Document — findings-air-m5/analysis/vulnerability-synthesis.md
+### 17.4 Comprehensive Vulnerability Synthesis Report ✅ COMPLETE
+- [x] Consolidated **23 confirmed vulnerabilities** with CVSS scores (3 CRITICAL, 3 HIGH, 4 MEDIUM, 5 LOW, 8 INFO)
+- [x] Mapped **5 multi-step attack chains** (kernel panic, AES DoS, Intelligence exploitation, sandbox+Intel, resource cascade)
+- [x] Ranked by impact and exploitability
+- [x] Documented well-hardened components (16+ properly secured surfaces)
+- [x] Cross-platform comparison (Air vs Neo)
+- [x] Document — findings-air-m5/analysis/vulnerability-synthesis.md
