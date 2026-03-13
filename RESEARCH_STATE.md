@@ -299,11 +299,11 @@
 - [x] Document findings — findings/os/amfi-flush-race-analysis.md. VERDICT: low-severity DoS only, archived as theoretical chain primitive
 
 ### 9.2 Voucher Trap Exploitation Primitives
-- [ ] Analyze voucher recipe key handling in XNU source — which keys create kernel objects, which are no-ops
-- [ ] Test voucher-to-port conversion (mach_voucher_extract_attr_recipe) with crafted keys
-- [ ] Probe voucher deallocation ordering — test double-free / UAF patterns with rapid create/destroy
-- [ ] Test voucher IPC — send vouchers via mach_msg, check if receiver inherits crafted state
-- [ ] Document findings — findings/os/voucher-trap-exploitation.md
+- [x] Analyze voucher recipe key handling in XNU source — 8+ key types mapped. BANK(3) most permissive (AUTO_REDEEM+SEND_PREPROCESS). Keys 9+ create empty vouchers only. SET_VALUE_HANDLE blocked for ALL keys (KERN_INVALID_CAPABILITY).
+- [x] Test voucher-to-port conversion (mach_voucher_extract_attr_recipe) with crafted keys — content extraction returns sz=0 for all keys. Aggressive deduplication: 20 vouchers with different content map to same port name.
+- [x] Probe voucher deallocation ordering — dedicated 56-byte ipc_vouchers zone with zone_require enforcement. task_swap_mach_voucher REMOVED (KERN_NOT_SUPPORTED). 50K creates at 1.48M/sec, no per-task limit.
+- [x] Test voucher IPC — thread_set_mach_voucher still works (1000 rapid set/clear cycles succeed). Potential ref count race with message delivery. BANK key creates bank_account objects in separate zone.
+- [x] Document findings — findings/os/voucher-exploit-primitives.md. VERDICT: substantially hardened post-CVE-2019-6225, 6 major mitigations. Remaining surface: BANK AUTO_REDEEM/SEND_PREPROCESS and thread_set race.
 
 ### 9.3 NECP Kernel Heap Grooming
 - [ ] Characterize NECP client kernel allocation — exact size, zone, kalloc bucket
