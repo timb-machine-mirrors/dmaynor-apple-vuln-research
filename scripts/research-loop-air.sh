@@ -96,11 +96,23 @@ while true; do
     exit_code=${PIPESTATUS[0]}
     echo "[$(date)] Iteration $iteration completed (exit: $exit_code)"
 
-    # Commit leftovers
+    # Capture system logs for this phase
+    cd "$REPO_DIR"
+    CURRENT_PHASE=$(grep '^\- \[~\]' "$STATE_FILE" 2>/dev/null | head -1 | sed 's/.*\] //' | tr ' /' '-' | tr '[:upper:]' '[:lower:]' | cut -c1-50 || echo "iteration-$iteration")
+    PHASE_NAME="${MACHINE}-${CURRENT_PHASE:-iteration-$iteration}"
+    echo "[$(date)] Capturing system logs for: $PHASE_NAME"
+    bash "$REPO_DIR/scripts/capture-system-logs.sh" "$PHASE_NAME" 120 2>&1 || echo "[$(date)] ⚠ Log capture failed (non-fatal)"
+
+    # Commit leftovers + captured logs
     cd "$REPO_DIR"
     if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
         git add -A
-        git commit -m "[$MACHINE] Auto-commit: iteration $iteration cleanup (exit: $exit_code)" || true
+        git commit -m "[$MACHINE] Auto-commit: iteration $iteration cleanup + system logs (exit: $exit_code)" || true
+    fi
+    # Also add any new untracked log artifacts
+    if [[ -n "$(git ls-files --others --exclude-standard artifacts/system-logs/ 2>/dev/null)" ]]; then
+        git add artifacts/system-logs/
+        git commit -m "[$MACHINE] System logs: $PHASE_NAME" || true
     fi
 
     # Failure tracking
