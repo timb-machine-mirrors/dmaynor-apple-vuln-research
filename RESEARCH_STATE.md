@@ -284,7 +284,7 @@
 - [x] Document findings — findings/hw/bt-dext-static-re.md
 
 ### 8.4 AMFI UserClient Struct-Aware Probing
-- [ ] Reverse-engineer AMFI UserClient struct formats from amfid/AMFI.kext
+- [~] Reverse-engineer AMFI UserClient struct formats from amfid/AMFI.kext
 - [ ] Test 7 struct-sensitive selectors with correct formats
 - [ ] Check if any selector can influence code signing decisions
 - [ ] Document findings
