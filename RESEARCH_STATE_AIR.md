@@ -1,7 +1,7 @@
 # Research State — MacBook Air M5 (T8142)
 
 ## Status: IN_PROGRESS
-## Current Phase: 13 — Framework-Mediated Attack Surface Exploitation
+## Current Phase: 14 — GPU Memory Probing, Kernel Info Leaks & IOSurface Cross-Process
 ## Last Updated: 2026-03-13
 
 ---
@@ -323,3 +323,23 @@
 - [x] **64 concurrent decoder sessions** (no limit hit, vs 32 for encoder)
 - [x] Framework acts as effective parser firewall — rejects most malformed data before hardware
 - [x] Document findings — updated videotoolbox-ave2-framework-probe.md
+
+## Phase 14: GPU Memory Probing, Kernel Info Leaks & IOSurface Cross-Process
+
+### 14.1 Metal GPU Shared Memory Probing
+- [~] Test if GPU compute shaders can read uninitialized memory (info leak from other processes/kernel)
+- [ ] Test GPU buffer contents after deallocation/reallocation (stale data)
+- [ ] Probe GPU-accessible IOSurface for cross-process data leakage via Metal textures
+- [ ] Document findings — findings-air-m5/os/gpu-memory-probing.md
+
+### 14.2 Kernel Info Leak Enumeration
+- [ ] Systematic sysctl enumeration — identify all readable nodes, flag sensitive data
+- [ ] proc_info syscall probing — process list, fd info, cross-process data
+- [ ] host_info / host_statistics Mach traps — memory layout, kernel stats
+- [ ] Document findings — findings-air-m5/os/kernel-info-leaks.md
+
+### 14.3 IOSurface Cross-Process Attack Primitives
+- [ ] Create IOSurface, share via Mach port, test GPU read from receiver
+- [ ] Test IOSurface global lookup (IOSurfaceLookup by ID) — can we access other processes' surfaces?
+- [ ] Test stale IOSurface data after creator process exits
+- [ ] Document findings — findings-air-m5/os/iosurface-cross-process.md
