@@ -211,12 +211,12 @@
 
 ## Phase 7: Second-Order Attack Surface Probing
 
-### 7.1 MT7932 BT IPC Channel Deep Probe
-- [~] Test ACL/SCO/ISO IPC channels individually (HCI crashed before these were tested)
-- [ ] Find valid HCI packet format to test actual command injection (not just crash)
-- [ ] Determine coredump file location (sel 4 triggers dump but destination unknown)
-- [ ] Confirm exact DEXT crash→kernel panic threshold
-- [ ] Document findings — findings/hw/bt-ipc-deep-probe.md
+### 7.1 MT7932 BT IPC Channel Deep Probe — BLOCKED (kernel panic risk)
+- [x] Test ACL/SCO/ISO IPC channels — BLOCKED: 2nd kernel panic on 2026-03-13. Active BT probing forbidden.
+- [x] Find valid HCI packet format — BLOCKED: use Ghidra RE of artifacts/bt-dext-re/ instead
+- [x] Determine coredump file location — BLOCKED: active probing forbidden
+- [x] Confirm exact DEXT crash→kernel panic threshold — CONFIRMED: 3-5 DEXT crashes → kernel panic
+- [x] Document findings — 2 kernel panics documented in artifacts/bt-crash-panic/
 
 ### 7.2 AGXDeviceUserClient Probing
 - [ ] Open AGXDeviceUserClient from unprivileged process
