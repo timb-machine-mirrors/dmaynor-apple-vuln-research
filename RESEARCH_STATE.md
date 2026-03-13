@@ -355,7 +355,7 @@
 
 ### 10.5 AVD Malformed NAL Crash Hunting
 - [ ] Build structure-aware AVD fuzzer — valid H.264 bitstream with targeted corruptions in slice data
-- [ ] Test dimension boundary conditions — max width/height that AVD hardware accepts before error vs crash
-- [ ] Probe AVD DRM selectors (setCryptSession, corruptSIODecryptDataBuffer) for reachability
+- [~] Test dimension boundary conditions — max width/height that AVD hardware accepts before error vs crash
+- [~] Probe AVD DRM selectors (setCryptSession, corruptSIODecryptDataBuffer) for reachability
 - [ ] Monitor for kernel panics/crashes during AVD stress testing
 - [ ] Document findings — findings/hw/avd-crash-hunting.md
