@@ -211,3 +211,13 @@
 - [x] siriactionsd leaks VoiceShortcuts.VCDaemonXPCServer.DaemonError class names
 - [x] CodableBody binary format partially decoded: TLV with type tags 0x13=struct, 0x03=string, 0x06=int
 - [x] Document findings — findings-air-m5/os/xpc-edge-case-comprehensive.md
+
+### 9.11 securityd XPC Operation Enumeration ✅ COMPLETE
+- [x] Discovered securityd.xpc dispatches on "operation" uint64 key — swept ops 0-50
+- [x] **13 operations succeed from unprivileged with no auth** (ops 4-8, 19-27, 38) — reach securityd code paths
+- [x] 5 operations return status data from unprivileged (ops 7, 18, 22, 29, 31)
+- [x] Error messages leak internal function names: keychain_backup, ProcessSyncWithAllPeers, TryUserCredentials, etc.
+- [x] Error messages leak 3 private entitlement names: restore-keychain, keychain-sync-updates, keychain-cloud-circle
+- [x] Error messages leak PID, connection#, request#, login factor — connection state tracking
+- [x] securityd.systemkeychain is stricter (ops 4-10 return -909 vs EMPTY_SUCCESS on securityd.xpc)
+- [x] Document findings — findings-air-m5/os/securityd-operation-map.md
