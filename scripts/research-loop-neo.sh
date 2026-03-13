@@ -1,0 +1,145 @@
+#!/bin/bash
+# research-loop-neo.sh — Dual-machine research loop for MacBook Neo (A18 Pro)
+# Handles git pull/push coordination with Air running concurrently.
+#
+# Usage: tmux new-session -d -s research './scripts/research-loop-neo.sh'
+
+set -euo pipefail
+
+REPO_DIR="$HOME/code/apple-vuln-research"
+PROMPT_FILE="$REPO_DIR/RESEARCH_PROMPT.md"
+STATE_FILE="$REPO_DIR/RESEARCH_STATE.md"
+LOG_DIR="$REPO_DIR/logs"
+MACHINE="neo"
+MAX_ITERATIONS="${1:-0}"
+COOLDOWN="${2:-60}"
+PUSH_EVERY=1  # push every iteration since Air needs our results
+
+consecutive_failures=0
+successful_since_push=0
+MAX_CONSECUTIVE_FAILURES=3
+BACKOFF_SECONDS=300
+
+mkdir -p "$LOG_DIR"
+
+caffeinate -dims -w $$ &
+CAFFEINATE_PID=$!
+trap "kill $CAFFEINATE_PID 2>/dev/null; exit" EXIT INT TERM
+
+iteration=0
+
+echo "╔══════════════════════════════════════════════════════╗"
+echo "║  Research Loop — MacBook Neo (A18 Pro)              ║"
+echo "║  Focus: Phase 7 (BT deep analysis) + Phase 6.3/6.4 ║"
+echo "║  Dual-machine mode: pulls before, pushes after      ║"
+echo "║  Max iterations: $(printf '%-5s' "${MAX_ITERATIONS:-∞}")                            ║"
+echo "║  Cooldown: ${COOLDOWN}s | Push every: ${PUSH_EVERY} iteration(s)     ║"
+echo "╚══════════════════════════════════════════════════════╝"
+echo ""
+echo "[$(date)] Loop PID: $$ | caffeinate PID: $CAFFEINATE_PID"
+echo ""
+
+while true; do
+    iteration=$((iteration + 1))
+
+    if [[ "$MAX_ITERATIONS" -gt 0 ]] && [[ "$iteration" -gt "$MAX_ITERATIONS" ]]; then
+        echo "[$(date)] Max iterations ($MAX_ITERATIONS) reached. Stopping."
+        break
+    fi
+
+    # Pull latest from remote (Air may have pushed)
+    cd "$REPO_DIR"
+    echo "[$(date)] Pulling latest from remote..."
+    git pull --rebase origin main 2>&1 || {
+        echo "[$(date)] ⚠ Pull failed, trying merge..."
+        git pull --no-rebase origin main 2>&1 || {
+            echo "[$(date)] ⚠ Pull failed entirely. Continuing with local state."
+        }
+    }
+
+    remaining=$(grep -c '^\- \[ \]' "$STATE_FILE" 2>/dev/null || echo "0")
+    if [[ "$remaining" -eq 0 ]]; then
+        echo "[$(date)] All research tasks completed!"
+        break
+    fi
+
+    echo "[$(date)] === Iteration $iteration === ($remaining tasks remaining)"
+
+    LOG_FILE="$LOG_DIR/${MACHINE}-iteration-${iteration}-$(date +%Y%m%d-%H%M%S).log"
+
+    # Clean uncommitted changes
+    cd "$REPO_DIR"
+    if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+        echo "[$(date)] Cleaning up uncommitted changes..."
+        git add -A
+        git commit -m "[$MACHINE] Auto-commit: uncommitted changes before iteration $iteration" || true
+    fi
+
+    # Launch Claude Code
+    cat "$PROMPT_FILE" | claude --print \
+        --dangerously-skip-permissions \
+        --verbose \
+        2>&1 | tee "$LOG_FILE"
+
+    exit_code=${PIPESTATUS[0]}
+    echo "[$(date)] Iteration $iteration completed (exit: $exit_code)"
+
+    # Commit leftovers
+    cd "$REPO_DIR"
+    if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; then
+        git add -A
+        git commit -m "[$MACHINE] Auto-commit: iteration $iteration cleanup (exit: $exit_code)" || true
+    fi
+
+    # Failure tracking
+    if grep -qi "rate.limit\|quota.*exceeded\|too many requests\|overloaded\|capacity" "$LOG_FILE" 2>/dev/null; then
+        echo "[$(date)] ⚠ Rate limit detected."
+        consecutive_failures=$((consecutive_failures + 1))
+    elif [[ "$exit_code" -ne 0 ]]; then
+        echo "[$(date)] ⚠ Non-zero exit: $exit_code"
+        consecutive_failures=$((consecutive_failures + 1))
+    else
+        consecutive_failures=0
+        successful_since_push=$((successful_since_push + 1))
+    fi
+
+    # Push after every successful iteration (Air needs results)
+    if [[ "$successful_since_push" -ge "$PUSH_EVERY" ]]; then
+        echo "[$(date)] Pushing to remote..."
+        git pull --rebase origin main 2>&1 || true
+        git push origin main 2>&1 || echo "[$(date)] ⚠ Push failed (non-fatal)"
+        successful_since_push=0
+    fi
+
+    # Heartbeat
+    cat > "$REPO_DIR/.research-heartbeat" <<EOF
+machine=$MACHINE
+iteration=$iteration
+timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+remaining=$remaining
+consecutive_failures=$consecutive_failures
+last_exit=$exit_code
+pid=$$
+EOF
+
+    echo "[$(date)] $MACHINE iter=$iteration exit=$exit_code failures=$consecutive_failures remaining=$remaining" >> "$LOG_DIR/summary.log"
+
+    if [[ "$consecutive_failures" -ge "$MAX_CONSECUTIVE_FAILURES" ]]; then
+        echo "[$(date)] ${MAX_CONSECUTIVE_FAILURES} consecutive failures. Stopping."
+        git push origin main 2>&1 || true
+        break
+    fi
+
+    if [[ "$consecutive_failures" -gt 0 ]]; then
+        echo "[$(date)] Backing off ${BACKOFF_SECONDS}s..."
+        sleep "$BACKOFF_SECONDS"
+    elif [[ "$COOLDOWN" -gt 0 ]]; then
+        echo "[$(date)] Cooldown ${COOLDOWN}s..."
+        sleep "$COOLDOWN"
+    fi
+done
+
+echo "[$(date)] Final push..."
+cd "$REPO_DIR"
+git push origin main 2>&1 || true
+echo "[$(date)] Neo loop finished after $iteration iterations."

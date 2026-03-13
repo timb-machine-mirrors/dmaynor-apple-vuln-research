@@ -1,49 +1,78 @@
-# MacBook Air M5 — Enumeration Instructions
+# MacBook Air M5 — Research Loop Instructions
 
-## Quick Start
+## Status
 
-```bash
-# 1. Clone the repo
-git clone git@github.com:dmaynor/apple-vuln-research.git
-cd apple-vuln-research
+Phase 4.2 (enumeration) is **COMPLETE**. The Air now runs its own research loop
+targeting Apple Centauri wireless deep dives, Thunderbolt 4, and MTE4 analysis.
 
-# 2. Run the enumeration script
-./scripts/air-m5-enumerate.sh
-
-# 3. Commit and push results
-git add artifacts/air-m5-baseline/
-git commit -m "Air M5 baseline enumeration data"
-git push
-```
-
-## Or let Claude do it all
+## Starting the Research Loop
 
 ```bash
-cd apple-vuln-research
-claude -p "Run ./scripts/air-m5-enumerate.sh, review the output, then commit and push the results in artifacts/air-m5-baseline/" --allowedTools "Bash,Read,Write"
+# 1. Pull latest (Neo may have pushed updates)
+cd ~/apple-vuln-research
+git pull
+
+# 2. Start the loop in tmux
+tmux new-session -d -s research './scripts/research-loop-air.sh'
+
+# 3. Watch it run
+tmux attach -t research
+
+# 4. Detach without stopping: Ctrl+B, then D
 ```
 
-## What it collects
+## Monitoring
 
-| File | Contents |
-|------|----------|
-| hw-info.txt | Chip, RAM, OS version |
-| kexts.txt | Loaded kernel extensions |
-| kext-paths.txt | All installed kext paths |
-| ioreg-full.txt | Complete IORegistry dump |
-| userclient-access.txt | DEXTs with allow-any-userclient-access |
-| dext-entitlements.txt | All DEXT entitlements (codesign) |
-| firmware-inventory.txt | Firmware file paths |
-| iouser-services.txt | IOUserService instances (BT comparison) |
-| peripherals.txt | BT/WiFi/NVMe details |
-| bt-controller.txt | Bluetooth HCI controller IORegistry |
-| bt-ioreg.txt | All Bluetooth-related IORegistry entries |
-| iokit-classes.txt | IOKit class frequency |
-| summary.txt | Quick stats |
+```bash
+# Check heartbeat
+cat ~/apple-vuln-research/.research-heartbeat-air
 
-## Key question we're answering
+# Check logs
+tail -20 ~/apple-vuln-research/logs/summary.log
 
-Does the M5 Air have the same `AppleSunriseBluetooth` DEXT with `allow-any-userclient-access=true`
-and `IOUserService` (no client entitlement check) that we found on the A18 Pro Neo?
+# Check remaining tasks
+grep -c '^\- \[ \]' ~/apple-vuln-research/RESEARCH_STATE_AIR.md
+```
 
-If yes → the BT bugs we found likely affect both (and probably iPhone 16 Pro too).
+## Stopping
+
+```bash
+tmux kill-session -t research
+```
+
+## How It Works
+
+The Air loop:
+1. Pulls from git (picks up Neo's latest commits)
+2. Reads `RESEARCH_STATE_AIR.md` for the next uncompleted task
+3. Runs Claude Code with `RESEARCH_PROMPT_AIR.md` as the prompt
+4. Claude researches, writes findings to `findings-air-m5/`, commits
+5. Loop pushes to git (Neo picks up Air's commits on next pull)
+6. Cooldown, then repeat
+
+### File Separation (No Conflicts)
+
+| Machine | Findings | Artifacts | Tools |
+|---------|----------|-----------|-------|
+| Neo | `findings/` | `artifacts/bt-*`, `artifacts/iokit-*` | `tools/custom/` |
+| Air | `findings-air-m5/` | `artifacts/air-m5/` | `tools/custom/air-m5-*` |
+
+Shared files (`RESEARCH_PLAN.md`, `PROGRESS.md`) are read by both but only
+written by their respective loops. Conflicts are rare but handled by the
+pull-rebase step.
+
+## What the Air Researches
+
+See `RESEARCH_STATE_AIR.md` for the full task list:
+
+1. **Phase 8.3:** Apple Centauri deep dive (BT N1, WiFi 7, Control)
+2. **Phase 8.4:** Thunderbolt 4 DMA attack surface
+3. **Phase 8.5:** MTE4 analysis (store-only mode gaps)
+4. **Phase 8.6:** ANE comparison (M5 vs Neo access model)
+5. **Phase 6.4:** Apple Intelligence tool execution PoC (shared target)
+
+## Key Finding from Enumeration
+
+**The Neo BT bugs do NOT affect the Air.** The M5 uses Apple Centauri N1 (CentauriBeta.dext),
+not MediaTek Sunrise. CentauriBeta has NO `allow-any-userclient-access`, NO `test-driver`,
+and IS app-sandboxed. But it's Apple's first in-house BT driver — zero prior research.
