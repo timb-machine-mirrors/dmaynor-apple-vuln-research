@@ -1,0 +1,2748 @@
+=== BINARY SUMMARY ===
+Total functions: 1067
+Image base: 100000000
+
+=== INTERESTING SYMBOLS ===
+EXTERNAL:00000002 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_IOFree
+EXTERNAL:00000004 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_IOMallocTyped
+EXTERNAL:00000005 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_IOMallocZeroTyped
+EXTERNAL:00000008 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_IOThreadLocalStorageGet
+EXTERNAL:00000009 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_IOThreadLocalStorageKeyCreate
+EXTERNAL:0000000a Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_IOThreadLocalStorageSet
+EXTERNAL:0000000d Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_PE_i_can_has_debugger
+EXTERNAL:00000010 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::OSObjectAllocate
+EXTERNAL:00000016 Function CCLogStream::logDebug
+EXTERNAL:0000001d Function IOPCIDevice::ConfigurationRead8
+EXTERNAL:0000001f Function IOPCIDevice::ConfigurationRead16
+EXTERNAL:00000020 Function IOPCIDevice::ConfigurationRead32
+EXTERNAL:00000021 Function IOPCIDevice::ConfigurationWrite8
+EXTERNAL:00000022 Function IOPCIDevice::ConfigurationWrite16
+EXTERNAL:00000023 Function IOPCIDevice::ConfigurationWrite32
+EXTERNAL:00000027 Function IOPCIDevice::Open
+EXTERNAL:00000028 Function IOPCIDevice::Close
+EXTERNAL:00000029 Function IODMACommand::CompleteDMA
+EXTERNAL:0000002a Function IODMACommand::PrepareForDMA
+EXTERNAL:0000002c Function IOUserClient::ExternalMethod
+EXTERNAL:0000002f Function IOUserClient::free
+EXTERNAL:0000005c Function OSObject::free
+EXTERNAL:0000006d Function IOService::free
+EXTERNAL:0000007a Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::___assert_rtn
+EXTERNAL:00000082 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_kdebug_is_enabled
+EXTERNAL:00000083 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_kdebug_trace
+EXTERNAL:00000089 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::_panic
+EXTERNAL:00000094 Function OSAction::free
+EXTERNAL:0000009b Function OSAction::free
+100004000 Label Global::__ZN26AppleSunriseFirmwareLoader6CreateEv
+1000040a8 Label Global::__ZN26AppleSunriseFirmwareLoader4initEv
+100004114 Label Global::__ZThn24_N26AppleSunriseFirmwareLoader4initEv
+10000411c Function AppleSunriseFirmwareLoader::free
+10000411c Label Global::__ZN26AppleSunriseFirmwareLoader4freeEv
+100004164 Function AppleSunriseFirmwareLoader::free
+100004164 Label Global::__ZThn24_N26AppleSunriseFirmwareLoader4freeEv
+10000416c Function AppleSunriseFirmwareLoader::LoadFirmware
+10000416c Label Global::__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm
+100004214 Function AppleSunriseFirmwareLoader::ReleaseFirmware
+100004214 Label Global::__ZN26AppleSunriseFirmwareLoader15ReleaseFirmwareEv
+100004274 Function Global::_btmtk_coredump_do_coredump
+1000044c8 Function Global::_btmtk_coredump_mem_dump_o5
+10000567c Function Global::_kalSetMaxDMABits
+1000059cc Function Global::_kalGetMaxDMABits
+100005b20 Function Global::___kalMemAlloc
+100005c40 Function Global::_kalMemZAlloc
+100005c4c Function Global::_kalMemFree
+100005c5c Function Global::_kalMemFreeHW
+1000069a8 Function Global::kalMemTrackerAlloc
+1000069a8 Label Global::__ZL18kalMemTrackerAllocPKc
+100006acc Function AppleSunriseBluetoothIPCClient::free
+100006acc Label Global::__ZN30AppleSunriseBluetoothIPCClient4freeEv
+100006b84 Function AppleSunriseBluetoothIPCClient::free
+100006b84 Label Global::__ZThn24_N30AppleSunriseBluetoothIPCClient4freeEv
+1000070a8 Function AppleSunriseBluetoothIPCClient::ExternalMethod
+1000070a8 Label Global::__ZN30AppleSunriseBluetoothIPCClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPv
+100007160 Function AppleSunriseBluetoothIPCClient::read
+100007160 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments
+100007900 Function AppleSunriseBluetoothIPCClient::write
+100007900 Label Global::__ZN30AppleSunriseBluetoothIPCClient5writeEPS_PvP27IOUserClientMethodArguments
+100007a94 Function AppleSunriseBluetoothIPCClient::ExternalMethod
+100007a94 Label Global::__ZThn48_N30AppleSunriseBluetoothIPCClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPv
+100007a9c Function Global::____ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments_block_invoke
+100007ad4 Function AppleSunriseBluetoothIPCClient::ReadCompletionNotification
+100007ad4 Label Global::__ZN30AppleSunriseBluetoothIPCClient26ReadCompletionNotificationEPhm
+1000081e4 Function Global::____ZN30AppleSunriseBluetoothIPCClient5writeEPS_PvP27IOUserClientMethodArguments_block_invoke
+100008438 Function Global::_rx_free_node
+100008538 Function AppleSunriseBluetoothClient::free
+100008538 Label Global::__ZN27AppleSunriseBluetoothClient4freeEv
+100008720 Function AppleSunriseBluetoothClient::free
+100008720 Label Global::__ZThn24_N27AppleSunriseBluetoothClient4freeEv
+100008940 Function AppleSunriseBluetoothClient::ExternalMethod
+100008940 Label Global::__ZN27AppleSunriseBluetoothClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPv
+100008ca0 Function AppleSunriseBluetoothClient::open
+100008ca0 Label Global::__ZN27AppleSunriseBluetoothClient4openEPS_PvP27IOUserClientMethodArguments
+100008df8 Function AppleSunriseBluetoothClient::close
+100008df8 Label Global::__ZN27AppleSunriseBluetoothClient5closeEPS_PvP27IOUserClientMethodArguments
+100008f50 Function AppleSunriseBluetoothClient::powerCycle
+100008f50 Label Global::__ZN27AppleSunriseBluetoothClient10powerCycleEPS_PvP27IOUserClientMethodArguments
+1000091bc Function AppleSunriseBluetoothClient::coredumpModule
+1000091bc Label Global::__ZN27AppleSunriseBluetoothClient14coredumpModuleEPS_PvP27IOUserClientMethodArguments
+100009318 Function AppleSunriseBluetoothClient::functionReset
+100009318 Label Global::__ZN27AppleSunriseBluetoothClient13functionResetEPS_PvP27IOUserClientMethodArguments
+100009774 Function AppleSunriseBluetoothClient::SendImage
+100009774 Label Global::__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments
+100009e34 Function AppleSunriseBluetoothClient::ExternalMethod
+100009e34 Label Global::__ZThn48_N27AppleSunriseBluetoothClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPv
+100009f24 Function Global::_btmtk_free_chip_struct
+100009fc0 Function Global::_btmtk_free_chip_data
+10000ab64 Function Global::_btmtk_load_rom_patch_common
+10000b1b8 Function AppleSunriseBluetooth::free
+10000b1b8 Label Global::__ZN21AppleSunriseBluetooth4freeEv
+10000b344 Function AppleSunriseBluetooth::free
+10000b344 Label Global::__ZThn24_N21AppleSunriseBluetooth4freeEv
+10000dcc4 Function AppleSunriseBluetooth::setCoreDumpReason
+10000dcc4 Label Global::__ZN21AppleSunriseBluetooth17setCoreDumpReasonEPKc
+10000e8bc Function AppleSunriseBluetooth::setTimeSyncClientReady
+10000e8bc Label Global::__ZN21AppleSunriseBluetooth22setTimeSyncClientReadyEb
+10000e8c8 Function AppleSunriseBluetooth::getTimeSyncClientReady
+10000e8c8 Label Global::__ZN21AppleSunriseBluetooth22getTimeSyncClientReadyEv
+10000e8d4 Function AppleSunriseBluetooth::setIPCClientReady
+10000e8d4 Label Global::__ZN21AppleSunriseBluetooth17setIPCClientReadyE32AppleSunriseBluetoothIPCProtocolb
+10000e8e4 Function AppleSunriseBluetooth::getIPCClientReady
+10000e8e4 Label Global::__ZN21AppleSunriseBluetooth17getIPCClientReadyE32AppleSunriseBluetoothIPCProtocol
+10000e8f4 Function AppleSunriseBluetooth::setIPCClientNotReadyAll
+10000e8f4 Label Global::__ZN21AppleSunriseBluetooth23setIPCClientNotReadyAllEv
+10000f3f0 Function Global::_pci_read_config_word
+10000f508 Function Global::_pci_write_config_word
+10000f620 Function Global::_pci_set_dma_mask
+10000f674 Function Global::_pci_resource_free
+10000f764 Function Global::_pci_alloc_consistent
+10000f7fc Function Global::_pci_free_consistent
+10000f868 Function Global::_pci_dma_mapping_error
+10000f884 Function Global::_pci_read_config_byte
+10000f8a8 Function Global::_pci_read_config_dword
+10000f8cc Function Global::_pci_write_config_byte
+10000f8f0 Function Global::_pci_write_config_dword
+10000fe5c Function Global::_kfree_skb
+1000102cc Function AppleSunriseTimerAction::free
+1000102cc Label Global::__ZN23AppleSunriseTimerAction4freeEv
+100010354 Function AppleSunriseTimerAction::free
+100010354 Label Global::__ZThn24_N23AppleSunriseTimerAction4freeEv
+100010388 Function Global::_btmtk_cif_read_register
+100010398 Function Global::_btmtk_cif_open
+1000103d4 Function Global::_btpcie_open
+1000103dc Function Global::_btmtk_cif_close
+100010418 Function Global::_btpcie_close
+1000124f4 Function Global::_btmtk_pcie_coredump_trigger
+100013ba8 Function Global::_btmtk_pcie_reg_write_halt
+100014440 Function Global::_btmtk_pcie_reg_read_halt
+100014904 Function Global::_btmtk_pcie_host_coredump_trigger
+100014a70 Function Global::_btmtk_pcie_mmio_coredump
+1000159f0 Function Global::_btmtk_pcie_add_coredump_timer
+100015a94 Function Global::_btmtk_pci_ipc_free_coredump_dma
+100015af8 Function Global::_btmtk_pcie_driver_recv_coredump
+100015cf8 Function Global::_btmtk_pcie_coredump_prepare
+100015f44 Function Global::_btmtk_pcie_cal_coredump_checksum
+100015f60 Function Global::_btmtk_pcie_del_coredump_timer
+100015fe8 Function Global::_btmtk_pcie_dump_coredump_debug_cr
+100016130 Function Global::_btmtk_get_debug_SOP_data
+100017580 Function Global::_btmtk_write_mmio_addr_halt
+100017718 Function Global::_btmtk_pcie_dump_debug_sop
+10001776c Function Global::_btmtk_pcie_coredump_timer_cback
+100017840 Function Global::_btmtk_pcie_init_coredump_timer
+100018078 Function Global::_btmtk_read_mmio_addr
+10001a0c4 Function Global::_btmtk_pci_free_tx_cell_dma_buffer
+10001a1f0 Function Global::_btmtk_pci_free_rx_cell_dma_buffer
+10001a944 Function Global::_btmtk_pcie_load_fw_patch_using_dma
+10001ad44 Function Global::_btmtk_write_mmio_addr
+10001aed8 Function Global::_btmtk_read_mmio_addr_halt
+10001b07c Function Global::_btmtk_read_mmio_addr_bypass
+10001b4fc Function Global::_btmtk_pcie_ipc_check_dma_hang
+10001b6e4 Function Global::_btmtk_pci_ipc_free_image_addr_dma
+10001d80c Function Global::_tlsf_check
+10001d950 Function Global::_tlsf_walk_pool
+10001dbc8 Function Global::_tlsf_block_size
+10001dbd8 Function Global::_tlsf_check_pool
+10001dc5c Function Global::_tlsf_size
+10001dc64 Function Global::_tlsf_align_size
+10001dc6c Function Global::_tlsf_block_size_min
+10001dc74 Function Global::_tlsf_block_size_max
+10001dc7c Function Global::_tlsf_pool_overhead
+10001dc84 Function Global::_tlsf_alloc_overhead
+10001dc8c Function Global::_tlsf_add_pool
+10001e034 Function Global::_tlsf_remove_pool
+10001e0cc Function Global::remove_free_block
+10001e0cc Label Global::__ZL17remove_free_blockP9control_tP14block_header_tii
+10001e150 Function Global::_tlsf_create
+10001e2e8 Function Global::_tlsf_create_with_pool
+10001e334 Function Global::_tlsf_destroy
+10001e338 Function Global::_tlsf_get_pool
+10001e344 Function Global::_tlsf_malloc
+10001e3fc Function Global::block_locate_free
+10001e3fc Label Global::__ZL17block_locate_freeP9control_tm
+10001e5e8 Function Global::_tlsf_memalign
+10001e728 Function Global::_tlsf_free
+10001e85c Function Global::_tlsf_realloc
+10001f174 Function AppleSunriseInterruptAction::free
+10001f174 Label Global::__ZN27AppleSunriseInterruptAction4freeEv
+10001f1fc Function AppleSunriseInterruptAction::free
+10001f1fc Label Global::__ZThn24_N27AppleSunriseInterruptAction4freeEv
+10001f234 Function Global::_hci_alloc_dev
+10001f240 Function Global::_hci_free_dev
+10001f38c Function Global::_hci_ipc_close
+10001f3c0 Function Global::_hci_ipc_send_frame
+10001f69c Function Global::_hci_ipc_handle_power_state
+10001f85c Function Global::_hci_ipc_trigger_core_dump
+10001f860 Function Global::_hci_ipc_get_fabric_info
+10001f864 Function Global::_hci_ipc_get_debug_SOP
+10001f868 Function Global::_hci_ipc_irq_timestamp_Dump
+10001f86c Function Global::_hci_ipc_notify_error
+10001f888 Function Global::_hci_ipc_set_core_dump_reason
+10001f8a4 Function Global::_hci_ipc_halt_transfers
+10001fc3c Function Global::_alloc_workqueue
+100020104 Function Global::kthread_storage_init
+100020104 Label Global::__Z20kthread_storage_initv
+10002014c Function Global::_kthread_create
+100020348 Function Global::_kthread_run
+10002037c Function Global::_kthread_stop
+100020440 Function Global::_kthread_should_stop
+10002045c Function AppleSunriseHALClient::free
+10002045c Label Global::__ZN21AppleSunriseHALClient4freeEv
+1000205d8 Function AppleSunriseHALClient::free
+1000205d8 Label Global::__ZThn24_N21AppleSunriseHALClient4freeEv
+100021b60 Function Global::_request_firmware
+100021c14 Function Global::_release_firmware
+100021ea4 Function Global::_free_irq
+100022000 Function Global::___free_irq_block_invoke
+1000221b8 Function Global::_jtag_detect_enable
+1000228cc Function Global::_get_coredump_buf
+1000228d0 Function Global::_get_coredump_bufSize
+100022d3c Function Global::_btmtk_get_debug_SOP
+100023004 Function Global::_btmtk_hci_ipc_halt_trx
+100023020 Function Global::_btmtk_efuse_read
+1000232d0 Function Global::_btmtk_free_fw_cfg_struct
+10002336c Function Global::_btmtk_free_setting_file
+100023610 Function Global::_btmtk_free_debug_reg_struct
+100023708 Function Global::_btmtk_free_fabic_struct
+100023758 Function Global::_btmtk_clean_debug_reg_file
+1000248d8 Function Global::_btmtk_load_debug_sop_register
+100026224 Function Global::_btmtk_dynamic_load_rom_patch
+10002636c Function Global::_btmtk_load_rom_patch_connac3
+10002684c Function Global::_btmtk_send_fw_rom_patch_79xx
+100026d94 Function Global::_btmtk_parsing_fw_rom_patch
+100026f44 Function Global::_btmtk_load_rom_patch
+100027174 Function Global::_btmtk_allocate_dev_memory
+1000271e4 Function Global::_btmtk_free_dev_memory
+1000288ac Function Global::_btmtk_hci_ipc_trigger_core_dump
+1000288dc Function Global::_btmtk_send_assert_cmd
+100028bb0 Function Global::_bt_open
+100029000 Function Global::_btmtk_free_hci_device
+100029124 Function Global::_btmtk_allocate_hci_device
+100029300 Function Global::_bt_close
+100029874 Function Global::_bt_wait_for_ipc_ready
+1000299b8 Function Global::_bt_wait_for_coredump
+100029ea4 Function Global::_btmtk_main_free_memory
+10002a570 Function AppleSunriseBluetoothIPC::free
+10002a570 Label Global::__ZN24AppleSunriseBluetoothIPC4freeEv
+10002a6f0 Function AppleSunriseBluetoothIPC::free
+10002a6f0 Label Global::__ZThn24_N24AppleSunriseBluetoothIPC4freeEv
+10002c930 Function Global::AppleSunriseFirmwareLoader_New
+10002c930 Label Global::__ZL30AppleSunriseFirmwareLoader_NewP11OSMetaClass
+10002c954 Label Global::__ZN35AppleSunriseFirmwareLoaderMetaClass3NewEP8OSObject
+10002c998 Label Global::__ZN26AppleSunriseFirmwareLoader8DispatchE5IORPC
+10002c9e8 Label Global::__ZN26AppleSunriseFirmwareLoader9_DispatchEPS_5IORPC
+10002ca3c Label Global::__ZN35AppleSunriseFirmwareLoaderMetaClass8DispatchE5IORPC
+10002d354 Label Global::__ZN26AppleSunriseFirmwareLoader4initEv.cold.1
+10002d380 Function AppleSunriseFirmwareLoader::LoadFirmware
+10002d380 Label Global::__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.1
+10002d3ac Function AppleSunriseFirmwareLoader::LoadFirmware
+10002d3ac Label Global::__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.2
+10002d3d8 Function AppleSunriseFirmwareLoader::LoadFirmware
+10002d3d8 Label Global::__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.3
+10002d404 Function AppleSunriseFirmwareLoader::LoadFirmware
+10002d404 Label Global::__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.4
+10002d430 Function AppleSunriseFirmwareLoader::ReleaseFirmware
+10002d430 Label Global::__ZN26AppleSunriseFirmwareLoader15ReleaseFirmwareEv.cold.1
+10002da2c Function Global::_kalSetMaxDMABits.cold.1
+10002da88 Function Global::_kalSetMaxDMABits.cold.2
+10002dad4 Function Global::_kalSetMaxDMABits.cold.3
+10002db00 Function Global::_kalSetMaxDMABits.cold.4
+10002db3c Function Global::_kalGetMaxDMABits.cold.1
+10002db88 Function Global::___kalMemAlloc.cold.1
+10002dbb4 Function Global::___kalMemAlloc.cold.2
+10002dbe0 Function Global::_kalMemFreeHW.cold.1
+10002dc0c Function Global::_kalMemFreeHW.cold.2
+10002dc38 Function Global::_kalMemFreeHW.cold.3
+10002dc64 Function Global::_kalMemFreeHW.cold.4
+10002e174 Function AppleSunriseBluetoothIPCClient::read
+10002e174 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.1
+10002e2c4 Function AppleSunriseBluetoothIPCClient::read
+10002e2c4 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.2
+10002e414 Function AppleSunriseBluetoothIPCClient::read
+10002e414 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.3
+10002e564 Function AppleSunriseBluetoothIPCClient::read
+10002e564 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.4
+10002e5b0 Function AppleSunriseBluetoothIPCClient::read
+10002e5b0 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.5
+10002e5fc Function AppleSunriseBluetoothIPCClient::read
+10002e5fc Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.6
+10002e648 Function AppleSunriseBluetoothIPCClient::read
+10002e648 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.7
+10002e694 Function AppleSunriseBluetoothIPCClient::read
+10002e694 Label Global::__ZN30AppleSunriseBluetoothIPCClient4readEPS_PvP27IOUserClientMethodArguments.cold.8
+10002e6e0 Function AppleSunriseBluetoothIPCClient::write
+10002e6e0 Label Global::__ZN30AppleSunriseBluetoothIPCClient5writeEPS_PvP27IOUserClientMethodArguments.cold.1
+10002e848 Function AppleSunriseBluetoothIPCClient::ReadCompletionNotification
+10002e848 Label Global::__ZN30AppleSunriseBluetoothIPCClient26ReadCompletionNotificationEPhm.cold.1
+10002e894 Function AppleSunriseBluetoothIPCClient::ReadCompletionNotification
+10002e894 Label Global::__ZN30AppleSunriseBluetoothIPCClient26ReadCompletionNotificationEPhm.cold.2
+10002e8f8 Function AppleSunriseBluetoothIPCClient::ReadCompletionNotification
+10002e8f8 Label Global::__ZN30AppleSunriseBluetoothIPCClient26ReadCompletionNotificationEPhm.cold.3
+10002e910 Function AppleSunriseBluetoothIPCClient::ReadCompletionNotification
+10002e910 Label Global::__ZN30AppleSunriseBluetoothIPCClient26ReadCompletionNotificationEPhm.cold.4
+10002e920 Function AppleSunriseBluetoothIPCClient::ReadCompletionNotification
+10002e920 Label Global::__ZN30AppleSunriseBluetoothIPCClient26ReadCompletionNotificationEPhm.cold.5
+10002ed50 Function AppleSunriseBluetoothClient::free
+10002ed50 Label Global::__ZN27AppleSunriseBluetoothClient4freeEv.cold.1
+10002ee08 Function AppleSunriseBluetoothClient::ExternalMethod
+10002ee08 Label Global::__ZN27AppleSunriseBluetoothClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPv.cold.1
+10002eec0 Function AppleSunriseBluetoothClient::open
+10002eec0 Label Global::__ZN27AppleSunriseBluetoothClient4openEPS_PvP27IOUserClientMethodArguments.cold.1
+10002ef14 Function AppleSunriseBluetoothClient::close
+10002ef14 Label Global::__ZN27AppleSunriseBluetoothClient5closeEPS_PvP27IOUserClientMethodArguments.cold.1
+10002ef68 Function AppleSunriseBluetoothClient::powerCycle
+10002ef68 Label Global::__ZN27AppleSunriseBluetoothClient10powerCycleEPS_PvP27IOUserClientMethodArguments.cold.1
+10002efbc Function AppleSunriseBluetoothClient::powerCycle
+10002efbc Label Global::__ZN27AppleSunriseBluetoothClient10powerCycleEPS_PvP27IOUserClientMethodArguments.cold.2
+10002f008 Function AppleSunriseBluetoothClient::coredumpModule
+10002f008 Label Global::__ZN27AppleSunriseBluetoothClient14coredumpModuleEPS_PvP27IOUserClientMethodArguments.cold.1
+10002f05c Function AppleSunriseBluetoothClient::functionReset
+10002f05c Label Global::__ZN27AppleSunriseBluetoothClient13functionResetEPS_PvP27IOUserClientMethodArguments.cold.1
+10002f0b0 Function AppleSunriseBluetoothClient::functionReset
+10002f0b0 Label Global::__ZN27AppleSunriseBluetoothClient13functionResetEPS_PvP27IOUserClientMethodArguments.cold.2
+10002f0fc Function AppleSunriseBluetoothClient::functionReset
+10002f0fc Label Global::__ZN27AppleSunriseBluetoothClient13functionResetEPS_PvP27IOUserClientMethodArguments.cold.3
+10002f148 Function AppleSunriseBluetoothClient::functionReset
+10002f148 Label Global::__ZN27AppleSunriseBluetoothClient13functionResetEPS_PvP27IOUserClientMethodArguments.cold.4
+10002f194 Function AppleSunriseBluetoothClient::SendImage
+10002f194 Label Global::__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.1
+10002f1e0 Function AppleSunriseBluetoothClient::SendImage
+10002f1e0 Label Global::__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.2
+10002f22c Function AppleSunriseBluetoothClient::SendImage
+10002f22c Label Global::__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.3
+10002f290 Function AppleSunriseBluetoothClient::SendImage
+10002f290 Label Global::__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.4
+10002ffcc Function AppleSunriseBluetooth::free
+10002ffcc Label Global::__ZN21AppleSunriseBluetooth4freeEv.cold.1
+100030ae0 Function AppleSunriseBluetooth::setCoreDumpReason
+100030ae0 Label Global::__ZN21AppleSunriseBluetooth17setCoreDumpReasonEPKc.cold.1
+100030b2c Function AppleSunriseBluetooth::setCoreDumpReason
+100030b2c Label Global::__ZN21AppleSunriseBluetooth17setCoreDumpReasonEPKc.cold.2
+100031238 Function Global::_pci_resource_alloc
+100031340 Function Global::_writel
+1000313b4 Function Global::_readl
+1000314b4 Function Global::_pci_dma_mapping_error.cold.1
+10003150c Function Global::_dev_alloc_skb
+100031718 Function Global::_tlsf_check.cold.1
+100031744 Label Global::_tlsf_remove_pool.cold.1
+100031744 Label Global::_tlsf_realloc.cold.1
+100031744 Label Global::_tlsf_realloc.cold.3
+100031744 Label Global::_tlsf_check.cold.2
+100031744 Label Global::_tlsf_walk_pool.cold.1
+100031770 Function Global::_tlsf_check.cold.3
+10003179c Function Global::_tlsf_check.cold.4
+1000317c8 Function Global::_tlsf_check.cold.5
+1000317f4 Function Global::_tlsf_check.cold.6
+100031820 Function Global::_tlsf_check.cold.7
+10003184c Function Global::_tlsf_check.cold.8
+100031878 Function Global::_tlsf_check.cold.9
+1000318a4 Function Global::_tlsf_check.cold.10
+1000318d0 Function Global::_tlsf_check.cold.11
+1000319e0 Function Global::_tlsf_add_pool.cold.1
+100031a34 Function Global::_tlsf_add_pool.cold.2
+100031ae4 Function Global::_tlsf_remove_pool.cold.2
+100031b10 Function Global::_tlsf_remove_pool.cold.3
+100031b3c Function Global::_tlsf_remove_pool.cold.4
+100031b68 Function Global::remove_free_block
+100031b68 Label Global::__ZL17remove_free_blockP9control_tP14block_header_tii.cold.1
+100031b94 Function Global::remove_free_block
+100031b94 Label Global::__ZL17remove_free_blockP9control_tP14block_header_tii.cold.2
+100031bc0 Function Global::_tlsf_create.cold.1
+100031c40 Function Global::block_locate_free
+100031c40 Label Global::__ZL17block_locate_freeP9control_tm.cold.1
+100031c6c Function Global::block_locate_free
+100031c6c Label Global::__ZL17block_locate_freeP9control_tm.cold.2
+100031cf0 Function Global::_tlsf_memalign.cold.1
+100031d1c Function Global::_tlsf_memalign.cold.2
+100031d48 Function Global::_tlsf_free.cold.1
+100031d74 Function Global::_tlsf_free.cold.2
+100031da0 Function Global::_tlsf_free.cold.3
+100031df8 Function Global::_tlsf_realloc.cold.2
+100031ea8 Function Global::_hci_ipc_open
+100031ec4 Function Global::_hci_ipc_wait_for_ready
+100031ee0 Function Global::_hci_ipc_wait_for_coredump
+100031f2c Function Global::_hci_ipc_close.cold.1
+100031f58 Function Global::_hci_ipc_send_frame.cold.1
+1000320dc Function Global::_hci_ipc_send_frame.cold.2
+100032138 Function Global::_hci_ipc_send_frame.cold.3
+100032164 Function Global::_hci_ipc_handle_power_state.cold.1
+10003233c Function Global::kthread_storage_init
+10003233c Label Global::__Z20kthread_storage_initv.cold.1
+100032814 Function AppleSunriseHALClient::free
+100032814 Label Global::__ZN21AppleSunriseHALClient4freeEv.cold.1
+100032e1c Function Global::_request_firmware.cold.1
+100032e54 Function Global::_request_firmware.cold.2
+1000331e8 Function Global::_btmtk_hci_ipc_trigger_core_dump.cold.1
+1000335bc Function AppleSunriseBluetoothIPC::free
+1000335bc Label Global::__ZN24AppleSunriseBluetoothIPC4freeEv.cold.1
+100033978 Function Global::_IOFree
+100033998 Function Global::_IOMallocTyped
+1000339a8 Function Global::_IOMallocZeroTyped
+1000339d8 Function Global::_IOThreadLocalStorageGet
+1000339e8 Function Global::_IOThreadLocalStorageKeyCreate
+1000339f8 Function Global::_IOThreadLocalStorageSet
+100033a28 Function Global::_PE_i_can_has_debugger
+100033a58 Function /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit::OSObjectAllocate
+100033ab8 Function CCLogStream::logDebug
+100033b28 Function IOPCIDevice::ConfigurationRead8
+100033b48 Function IOPCIDevice::ConfigurationRead16
+100033b58 Function IOPCIDevice::ConfigurationRead32
+100033b68 Function IOPCIDevice::ConfigurationWrite8
+100033b78 Function IOPCIDevice::ConfigurationWrite16
+100033b88 Function IOPCIDevice::ConfigurationWrite32
+100033bc8 Function IOPCIDevice::Open
+100033bd8 Function IOPCIDevice::Close
+100033be8 Function IODMACommand::CompleteDMA
+100033bf8 Function IODMACommand::PrepareForDMA
+100033c18 Function IOUserClient::ExternalMethod
+100033c48 Function IOUserClient::free
+100033f18 Function OSObject::free
+100034028 Function IOService::free
+1000340f8 Function Global::___assert_rtn
+100034178 Function Global::_kdebug_is_enabled
+100034188 Function Global::_kdebug_trace
+1000341e8 Function Global::_panic
+10003427d Label Global::s_AppleSunriseFirmwareLoader.cpp_10003427d
+1000342aa Label Global::s_LoadFirmware_1000342aa
+1000342e9 Label Global::s_ReleaseFirmware_1000342e9
+100034303 Label Global::s_btmtk_coredump_do_coredump_100034303
+100034352 Label Global::s_;_exception_type:_HOST_COREDUMP_100034352
+100034362 Label Global::s_:_HOST_COREDUMP_100034362
+100034373 Label Global::s_;;[CONNSYS]_coredump_start_.._100034373
+1000343c9 Label Global::s_;Total_coredump_time=0x%X,_Total_1000343c9
+100034412 Label Global::s_;coredump_end_100034412
+100034442 Label Global::s_kalSetMaxDMABits_100034442
+10003447b Label Global::s_kalGetMaxDMABits_10003447b
+10003448c Label Global::s___kalMemAlloc_10003448c
+1000344de Label Global::s_kalMemFreeHW_1000344de
+1000344f6 Label Global::s_gMemory.dma_addr_1000344f6
+10003452c Label Global::s_%s@%d:MemAlloc_func:_%s_count:_%_10003452c
+1000345ed Label Global::s_Memory_Allocation_Tracker_1000345ed
+100034608 Label Global::s_%s@%d:MemAlloc_func:_%s_;_count:_100034608
+10003464e Label Global::s_MemAlloc_func:_%s_count:_%llu_10003464e
+100034699 Label Global::s_kalMemDMAFree_100034699
+1000346a7 Label Global::s_kalMemDMAInit_1000346a7
+1000347a3 Label Global::s_pool->capacity_==_pool->free_lis_1000347a3
+1000347cf Label Global::s_kalMemPoolFree_1000347cf
+1000347f7 Label Global::s_kalMemCreateDefaultAllocators_1000347f7
+100034815 Label Global::s_kalMemCreateAllocator_100034815
+10003483d Label Global::s_kalMemDestroyAllocators_10003483d
+100034855 Label Global::s_kalMemDestroyAllocator_100034855
+10003486c Label Global::s_%s@%d:%s_allocator:%p_10003486c
+100034882 Label Global::s_!tlsf_check(allocator->tlsf)_100034882
+1000348d5 Label Global::s_free_1000348d5
+100034957 Label Global::s_IOUserClientQueueExternalMethod_100034957
+100034a5c Label Global::s_read_100034a5c
+100034bda Label Global::s_ReadCompletionNotification_100034bda
+100034d18 Label Global::s_%s@%d:Failed_to_write_with_ret:%_100034d18
+100034e46 Label Global::s_ExternalMethod_100034e46
+100034f75 Label Global::s_open_100034f75
+100034ff3 Label Global::s_close_100034ff3
+100035077 Label Global::s_powerCycle_100035077
+10003513d Label Global::s_coredumpModule_10003513d
+1000351cd Label Global::s_functionReset_1000351cd
+100035255 Label Global::s_%s@%d:skip_sendImage_in_power_of_100035255
+10003527d Label Global::s_SendImage_10003527d
+100035287 Label Global::s_%s@%d:skip_sendImage_in_SoC_Rese_100035287
+100035391 Label Global::s_READ_EFUSE_EVTREAD_EFUSE_CMD_100035391
+1000353ae Label Global::s_READ_EFUSE_EVTREAD_EFUSE_EVT_1000353ae
+1000354bb Label Global::s_WMT_ASSERT_CMD_1000354bb
+1000354ca Label Global::s_FD5B_ASSERT_CMD_1000354ca
+100035512 Label Global::s_READ_PINMUX_CMD_100035512
+100035522 Label Global::s_READ_PINMUX_EVT_100035522
+100035532 Label Global::s_WRITE_PINMUX_CMD_100035532
+100035543 Label Global::s_WRITE_PINMUX_EVT_100035543
+100035554 Label Global::s_READ_ADDRESS_CMD_100035554
+100035565 Label Global::s_READ_ADDRESS_EVT_100035565
+10003569a Label Global::s_CHECK_WOBX_DEBUG_CMD_10003569a
+1000356af Label Global::s_CHECK_WOBX_DEBUG_EVT_1000356af
+1000356fe Label Global::s_READ_REGISTER_CMD_1000356fe
+100035710 Label Global::s_READ_REGISTER_EVT_100035710
+100035722 Label Global::s_WRITE_REGISTER_CMD_100035722
+100035735 Label Global::s_WRITE_REGISTER_EVT_100035735
+100035a12 Label Global::s_%s:kfree_%d_100035a12
+100035a1e Label Global::s_btmtk_free_chip_struct_100035a1e
+100035a3e Label Global::s_btmtk_free_chip_data_100035a3e
+100035bc9 Label Global::s_%s:_Allocate_memory_fail(%d)_100035bc9
+100035d8d Label Global::s_%s:_Dongle_FW_Assert_Triggered_b_100035d8d
+100035e3f Label Global::s_btmtk_load_rom_patch_common_100035e3f
+100035e5b Label Global::s_%s:_btmtk_load_rom_patch_connac3_100035e5b
+100035eee Label Global::s_read_flavor_id_failed_100035eee
+100035f04 Label Global::s_read_fw_version_failed_100035f04
+1000361d9 Label Global::s_sunrise.bt.jtag_detect_enable_1000361d9
+1000367f6 Label Global::s_bt-debugstream-sunrise_1000367f6
+10003689c Label Global::s_%s@%d:%s_-_Error:_Debug_dump_buf_10003689c
+1000368de Label Global::s_DebugSOP.txt_1000368de
+1000368eb Label Global::s_gNoReadBufferMap_=_%lu_1000368eb
+100036903 Label Global::s_gReadRequestNoQueue_=_%lu_100036903
+1000369b1 Label Global::s_gIPCClientInterface_readCount[HC_1000369b1
+1000369db Label Global::s_gIPCClientInterface_readCount[AC_1000369db
+100036a05 Label Global::s_gIPCClientInterface_readCount[SC_100036a05
+100036a2f Label Global::s_gIPCClientInterface_readCompleti_100036a2f
+100036a63 Label Global::s_gIPCClientInterface_readCompleti_100036a63
+100036a97 Label Global::s_gIPCClientInterface_readCompleti_100036a97
+100036af0 Label Global::s_gClientExtMethodFreeCount[%d]_=_%_100036af0
+100036b30 Label Global::s_gIPCClientFreeCount_=_%lu_100036b30
+100036b6e Label Global::s_SunriseBTFWCoredump.bin_100036b6e
+100036c3a Label Global::s_setCoreDumpReason_100036c3a
+100036f47 Label Global::s_bt.debug.enable_100036f47
+100037129 Label Global::s_config_space_read_timed_out_afte_100037129
+10003715e Label Global::s_pci_alloc_consistent_10003715e
+100037173 Label Global::s_pci_dma_mapping_error_100037173
+100037189 Label Global::s_dma_addr_!=_0_100037189
+100037197 Label Global::s_writel-failed_100037197
+1000371a5 Label Global::s_readl-failed_1000371a5
+1000372a5 Label Global::s_btmtk_cif_open_1000372a5
+1000372b4 Label Global::s_btmtk_cif_close_1000372b4
+10003734d Label Global::s_%s_read_crAddr=0x%llx_crValue=0x_10003734d
+100037387 Label Global::s_%s:_already_in_host_sleep,_skip_h_100037387
+1000373b6 Label Global::s_%s:_suspend_when_coredump_in_pro_1000373b6
+1000373f0 Label Global::s_%s:_wait_coredump_done_timeout_1000373f0
+100037566 Label Global::s_%s:_Send_message_TR_open_from_hc_100037566
+10003758c Label Global::s_%s:_Send_message_TR_close_from_h_10003758c
+10003765a Label Global::s_%s_kzalloc_fail_10003765a
+100037712 Label Global::s_%s_done_then_free_skb_done_100037712
+100037908 Label Global::s_%s:_fops_is_not_open_yet!_100037908
+100037cc2 Label Global::s_%s:_Already_in_BTMTK_STATE_SUBSY_100037cc2
+100038210 Label Global::s_%s:_kfree_bdev->tx_cell[%d][%d]=_100038210
+10003836c Label Global::s_btmtk_pcie_coredump_trigger_10003836c
+100038457 Label Global::s_%s:_In_COREDUMP_TIMER_RUN_or_dum_100038457
+1000384b8 Label Global::s_btmtk_pcie_host_coredump_trigger_1000384b8
+100038569 Label Global::s_%s:_In_dump_debug_sop_enable_100038569
+100038586 Label Global::s_btmtk_pcie_coredump_prepare_100038586
+1000385a2 Label Global::s_%s:_bdev->coredump_dma_=_0x%llx_1000385a2
+1000385c2 Label Global::s_%s:_Write_image_doorbell_1000385c2
+100038603 Label Global::s_btmtk_pcie_driver_recv_coredump_100038603
+100038623 Label Global::s_%s:_checksum_of_coredump_=_0x%x_100038623
+100038699 Label Global::s_BT_Device_CoreDump_100038699
+1000386ac Label Global::s_BT_Manual_Host_CoreDump_1000386ac
+1000386c4 Label Global::s_BT_Host_CoreDump_1000386c4
+1000386d5 Label Global::s_%s:_receive_bdev->coredump:_1000386d5
+1000386f1 Label Global::s_%s:_in_d3_state_skip_debug_SOP_d_1000386f1
+100038715 Label Global::s_btmtk_get_debug_SOP_data_100038715
+10003872e Label Global::s_in_d3_state_skip_debug_SOP_data_10003872e
+10003881b Label Global::s_%s:_-debug_sop_dump_start_10003881b
+100038835 Label Global::s_-debug_sop_dump_start_100038835
+10003884c Label Global::s_%s:_bdev->debug_sop_fabric.num=_%_10003884c
+100038870 Label Global::s_bdev->debug_sop_fabric.num=_%d_100038870
+1000388d8 Label Global::s_%s:_write_BGF_ON_BT_1000388d8
+1000388ed Label Global::s_write_BGF_ON_BT_1000388ed
+1000388fe Label Global::s_%s:_pci_read_config_dword_err=_0_1000388fe
+100038923 Label Global::s_pci_read_config_dword_err=_0x%x_100038923
+100038ece Label Global::s_%s:_write_BGF_ON_BT_100038ece
+100038ee2 Label Global::s_write_BGF_ON_BT_100038ee2
+100038efe Label Global::s_%s:_-debug_sop_dump_end_100038efe
+100038f16 Label Global::s_Debug_sop_dump_end_100038f16
+100038f2a Label Global::s_btmtk_pcie_dump_debug_sop_100038f2a
+100038f44 Label Global::s_BT-DumpDebugSOP_100038f44
+100038f54 Label Global::s_%s:_coredump_timeout_or_failed,_u_100038f54
+100038f96 Label Global::s_btmtk_pcie_mmio_coredump_100038f96
+100038faf Label Global::s_%s:_coredump_timer_fire_100038faf
+100038fc7 Label Global::s_btmtk_pcie_coredump_timer_cback_100038fc7
+100038fe7 Label Global::s_%s:_coredump_timer_not_init_yet_100038fe7
+100039007 Label Global::s_%s:_init_coredump_timer_100039007
+10003901f Label Global::s_btmtk_pcie_init_coredump_timer_10003901f
+10003903e Label Global::s_%s:_add_coredump_timer_10003903e
+100039055 Label Global::s_btmtk_pcie_add_coredump_timer_100039055
+100039073 Label Global::s_%s:_delete_coredump_timer_100039073
+10003908d Label Global::s_btmtk_pcie_del_coredump_timer_10003908d
+100039149 Label Global::s_%s:_request_firmware_%d_times_fa_100039149
+10003918c Label Global::s_%s:_request_firmware_fail,_maybe_10003918c
+1000391d2 Label Global::s_%s:_write_CR_to_enable_LTR_messa_1000391d2
+1000392d6 Label Global::s_%s:_Write_image_doorbell_BIT(11)_1000392d6
+10003941e Label Global::s_%s:_coredump_ongoing,_wait_cored_10003941e
+10003962f Label Global::s_%s:_wobx_debug_log:_10003962f
+10003972f Label Global::s_btmtk_read_mmio_addr_10003972f
+100039744 Label Global::s_%s:_Invalid_MMIO_read_to_address_100039744
+1000397ad Label Global::s_btmtk_write_mmio_addr_1000397ad
+1000397c3 Label Global::s_btmtk_read_mmio_addr_halt_1000397c3
+1000397dd Label Global::s_btmtk_write_mmio_addr_halt_1000397dd
+1000397f8 Label Global::s_btmtk_read_mmio_addr_bypass_1000397f8
+100039857 Label Global::s_%s:_in_coredump,_don't_send_door_100039857
+10003988e Label Global::s_%s:_alloc_size(%d)_>_DEBUGDUMP_B_10003988e
+10003998f Label Global::s_%s:_use_pre-define_debug_sop_10003998f
+1000399ad Label Global::s_use_pre-define_debug_sop_1000399ad
+100039b44 Label Global::s_%s:_MMIO_read_img_resp_and_run_h_100039b44
+100039ca2 Label Global::s_btmtk_pcie_dump_coredump_debug_c_100039ca2
+100039f2e Label Global::s_%s:_write_BT_LP_SW_EN_ECO_to_dis_100039f2e
+100039f92 Label Global::s_btmtk_pcie_reg_read_halt_100039f92
+100039fcf Label Global::s_btmtk_pcie_reg_write_halt_100039fcf
+10003a118 Label Global::s_%s:_Invalid_MMIO_read_to_address_10003a118
+10003a366 Label Global::s_btmtk_pcie_ipc_check_dma_hang_10003a366
+10003a3a0 Label Global::s_%s:_occur_BTDMA_hang_issue_10003a3a0
+10003a472 Label Global::s_%s:_-dump_debug_reg,_start=_%d,_e_10003a472
+10003a4ad Label Global::s_btmtk_pcie_dump_debug_register_10003a4ad
+10003a4cc Label Global::s_dump_debug_reg,_start=_%d,_end=_%_10003a4cc
+10003a5de Label Global::s_btmtk_pcie_dump_debug_register_n_10003a5de
+10003a645 Label Global::s_Alloc_V_Addr_=_0x%lx_10003a645
+10003a70a Label Global::s_%s:_MSI_Status_detected_JTAG_0x%_10003a70a
+10003a7aa Label Global::s_%s:_read_boot_stage_from_config_s_10003a7aa
+10003a7d1 Label Global::s_%s:_Enter_coredump_before_patch_D_10003a7d1
+10003a866 Label Global::s_%s:_read_ipc_status_from_MMIO_10003a866
+10003ad4b Label Global::s_%s:_free_tx_cell_dma_buffer_10003ad4b
+10003ad67 Label Global::s_btmtk_pci_free_tx_cell_dma_buffe_10003ad67
+10003ad89 Label Global::s_%s:_free_rx_cell_dma_buffer_10003ad89
+10003ada5 Label Global::s_btmtk_pci_free_rx_cell_dma_buffe_10003ada5
+10003adc7 Label Global::s_%s:_free_bdev->rx_cell[%d][%d]_=_10003adc7
+10003af00 Label Global::s_%s:_loading_rom_patch..._Done_10003af00
+10003b0e5 Label Global::s_%s:_DMA_mask_failed,_errno=%d_10003b0e5
+10003b1c3 Label Global::s_btmtk_cif_allocate_memory_10003b1c3
+10003b275 Label Global::s_%s:_bdev->snapshot_buf_dma_=_0x%_10003b275
+10003b299 Label Global::s_&bdev->comp_coredump_done_10003b299
+10003b36a Label Global::s_Alloc_Fail_at_TX_%d_10003b36a
+10003b37e Label Global::s_Alloc_P_Addr_=_0x%llx_10003b37e
+10003b394 Label Global::s_Alloc_Fail_at_RX_%d_10003b394
+10003b3a8 Label Global::s_btmtk_cif_free_memory_10003b3a8
+10003b414 Label Global::s_%s:_free_dma_buffer_in_INIT_10003b414
+10003b430 Label Global::s_btmtk_pci_free_dma_buffer_10003b430
+10003b44a Label Global::s_btmtk_pci_free_memory_10003b44a
+10003b55f Label Global::s_tlsf_check_10003b55f
+10003b56a Label Global::s_gl_tlsf.cpp_10003b56a
+10003b5dc Label Global::s_sl_list_&&_"no_free_blocks_in_se_10003b5dc
+10003b648 Label Global::s_block_is_free(block)_&&_"block_s_10003b648
+10003b677 Label Global::s_!block_is_prev_free(block)_&&_"b_10003b677
+10003b6b4 Label Global::s_!block_is_free(block_next(block)_10003b6b4
+10003b6f8 Label Global::s_block_is_prev_free(block_next(bl_10003b6f8
+10003b7b3 Label Global::s_%s@%d:tlsf_add_pool:_Memory_must_10003b7b3
+10003b7ed Label Global::s_tlsf_add_pool_10003b7ed
+10003b7fb Label Global::s_%s@%d:tlsf_add_pool:_Memory_size_10003b7fb
+10003b844 Label Global::s_tlsf_remove_pool_10003b844
+10003b855 Label Global::s_!block_is_free(block_next(block)_10003b855
+10003b8e1 Label Global::s_%s@%d:tlsf_create:_Memory_must_b_10003b8e1
+10003b919 Label Global::s_tlsf_create_10003b919
+10003b925 Label Global::s_tlsf_memalign_10003b925
+10003b95e Label Global::s_tlsf_free_10003b95e
+10003b968 Label Global::s_!block_is_free(block)_&&_"block_a_10003b968
+10003b9a0 Label Global::s_tlsf_realloc_10003b9a0
+10003bac0 Label Global::s_insert_free_block_10003bac0
+10003bad2 Label Global::s_current_&&_"free_list_cannot_hav_10003bad2
+10003bb64 Label Global::s_remove_free_block_10003bb64
+10003bb76 Label Global::s_prev_&&_"prev_free_field_can_not_10003bb76
+10003bba0 Label Global::s_next_&&_"next_free_field_can_not_10003bba0
+10003bbd3 Label Global::s_block_locate_free_10003bbd3
+10003bc81 Label Global::s_block_trim_free_10003bc81
+10003bc91 Label Global::s_block_is_free(block)_&&_"block_m_10003bc91
+10003bdd0 Label Global::s_block_is_free(prev)_&&_"prev_blo_10003bdd0
+10003bffb Label Global::s_btmtk_load_rom_patch_failed!_10003bffb
+10003c136 Label Global::s_hci_ipc_close_10003c136
+10003c149 Label Global::s_hci_ipc_send_frame_10003c149
+10003c18b Label Global::s_%s@%d:IPC_is_not_in_ready_state:_10003c18b
+10003c1fc Label Global::s_hci_ipc_handle_power_state_10003c1fc
+10003c2cc Label Global::s_kthread_storage_init_10003c2cc
+10003c2e1 Label Global::s_!gkThreadStorageInitialized_10003c2e1
+10003c3bf Label Global::s_%s@%d:SoC_Reset_is_already_in_pr_10003c3bf
+10003c634 Label Global::s_request_firmware_10003c634
+10003c645 Label Global::s_gl_firmware.cpp_10003c645
+10003c661 Label Global::s_Requesting_firmware_file:%s_10003c661
+10003c700 Label Global::s_free_irq_10003c700
+10003c709 Label Global::s_Interrupt_dispatch_src_already_f_10003c709
+10003c89f Label Global::s_time_sync_client_not_ready_10003c89f
+10003ca20 Label Global::s_btmtk_efuse_read_10003ca20
+10003cab9 Label Global::s_btmtk_free_fw_cfg_struct_10003cab9
+10003cad2 Label Global::s_btmtk_free_setting_file_10003cad2
+10003cb5a Label Global::s_SEND_ASSERT_10003cb5a
+10003cb66 Label Global::s_CLOSED_10003cb66
+10003cbdd Label Global::s_btmtk_free_debug_reg_struct_10003cbdd
+10003cbf9 Label Global::s_btmtk_clean_debug_reg_file_10003cbf9
+10003cc5d Label Global::s_%s:_Allocate_memory_fail_10003cc5d
+10003ccf8 Label Global::s_DEBUG_REG__10003ccf8
+10003cd03 Label Global::s_DEBUG_REG_NOTE__10003cd03
+10003cd6b Label Global::s_%s:_debug_reg_num_is_%d_10003cd6b
+10003cdb6 Label Global::s_%s:_%s_not_find,_check_debug_sop_10003cdb6
+10003d21d Label Global::s_%s_allocate_skb_failed!!_10003d21d
+10003d2a7 Label Global::s_%s:_kmalloc_failed!!_error_code_=_10003d2a7
+10003d314 Label Global::s_%s:_rom_patch_length_check_fail,_10003d314
+10003d45a Label Global::s_%s:_alloc_memory_failed_10003d45a
+10003d4e0 Label Global::s_%s:_no_need_to_load_rom_patch_se_10003d4e0
+10003d5d6 Label Global::s_btmtk_dynamic_load_rom_patch_10003d5d6
+10003d612 Label Global::s_%s:_rom_patch_file_name_is_%s_10003d612
+10003d630 Label Global::s_%s:_please_assign_a_rom_patch(/e_10003d630
+10003d674 Label Global::s_%s,_btmtk_load_rom_patch_connac3_10003d674
+10003d6c6 Label Global::s_btmtk_load_rom_patch_connac3_10003d6c6
+10003d7b8 Label Global::s_%s:_rom_patch_file_name_is_%s,_b_10003d7b8
+10003d7ee Label Global::s_%s:_rom_patch_length_check_fail,_10003d7ee
+10003d816 Label Global::s_%s,_btmtk_send_fw_rom_patch_79xx_10003d816
+10003d89d Label Global::s_btmtk_load_rom_patch_10003d89d
+10003d8b2 Label Global::s_%s:_btmtk_load_rom_patch_bt_patc_10003d8b2
+10003d938 Label Global::s_btmtk_allocate_dev_memory_10003d938
+10003d952 Label Global::s_btmtk_free_dev_memory_10003d952
+10003d9ea Label Global::s_%s:_power_state_already_power_of_10003d9ea
+10003db58 Label Global::s_%s:_request_firmware_fail,_maybe_10003db58
+10003dbd7 Label Global::s_%s:_kzalloc_size_%zu_failed!!_10003dbd7
+10003dc6d Label Global::s_read_chip_id_failed_10003dc6d
+10003ddd4 Label Global::s_btmtk_hci_ipc_trigger_core_dump_10003ddd4
+10003de64 Label Global::s_btmtk_send_assert_cmd_10003de64
+10003de7a Label Global::s_%s:_FW_dumping_already_or_in_sus_10003de7a
+10003df26 Label Global::s_bt_open_10003df26
+10003df42 Label Global::s_%s:_fops_opened!_10003df42
+10003df53 Label Global::s_%s:_fops_open/close_is_on-going_!_10003df53
+10003df9f Label Global::s_%s:_pre_open_fail_10003df9f
+10003dffa Label Global::s_%s,_cif_open_failed_10003dffa
+10003e00e Label Global::s_bt_open_handler_fail_10003e00e
+10003e02c Label Global::s_btmtk_free_hci_device_10003e02c
+10003e070 Label Global::s_btmtk_allocate_hci_device_10003e070
+10003e0c7 Label Global::s_&bdev->coredump_wait_event_q_10003e0c7
+10003e10d Label Global::s_%s_hdev_already_register._10003e10d
+10003e190 Label Global::s_btmtk_main_allocate_memory_faile_10003e190
+10003e1b3 Label Global::s_btmtk_allocate_hci_device_failed_10003e1b3
+10003e28b Label Global::s_btmtk_initialize_debug_reg_items_10003e28b
+10003e2d0 Label Global::s_%s_alloc_failed!_10003e2d0
+10003e59b Label Global::s_btmtk_send_fw_rom_patch_79xx_10003e59b
+10003e6a6 Label Global::s_btmtk_parsing_fw_rom_patch_10003e6a6
+10003e6c1 Label Global::s_%s:_alloc_memory_fail_(bdev->sec_10003e6c1
+10003ec2c Label Global::s_OPENING_10003ec2c
+10003ec34 Label Global::s_OPENED_10003ec34
+10003ec77 Label Global::s_bt_close_10003ec77
+10003ec95 Label Global::s_%s:_fops_is_not_allow_close(%d)_10003ec95
+10003ed2e Label Global::s_%s:_fops_is_not_open_yet(%d)!_10003ed2e
+10003ed74 Label Global::s_%s:_dongle_state_already_power_o_10003ed74
+10003edf2 Label Global::s_bt_wait_for_ipc_ready_10003edf2
+10003ee21 Label Global::s_bt_wait_for_coredump_10003ee21
+10003ee7a Label Global::s_btmtk_main_allocate_memory_10003ee7a
+10003ee95 Label Global::s_%s:_alloc_memory_fail_(bdev->rom_10003ee95
+10003eecb Label Global::s_%s:_alloc_memory_fail_(bdev->io__10003eecb
+10003eef0 Label Global::s_%s:_alloc_memory_fail_(bdev->bt__10003eef0
+10003ef1f Label Global::s_%s:_alloc_memory_fail_(bdev->cou_10003ef1f
+10003ef72 Label Global::s_btmtk_main_free_memory_10003ef72
+1000400d0 Label Global::__ZL45OSClassDescription_AppleSunriseFirmwareLoader
+1000400d0 Label Global::OSClassDescription_AppleSunriseFirmwareLoader
+10004409d Label Global::s_AppleSunriseBluetooth:_MemAlloc_f_10004409d
+1000440d3 Label Global::s_%s@%d:MemAlloc_func:_%s_count:_%_1000440d3
+10004413b Label Global::s_AppleSunriseBluetooth:_MemAlloc_f_10004413b
+100044173 Label Global::s_%s@%d:MemAlloc_func:_%s_;_count:_100044173
+10004436b Label Global::s_AppleSunriseBluetooth:_%s_alloca_10004436b
+100044392 Label Global::s_%s@%d:%s_allocator:%p_100044392
+1000447c1 Label Global::s_%s@%d:Failed_to_write_with_ret:%_1000447c1
+100044a4c Label Global::s_%s@%d:skip_sendImage_in_power_of_100044a4c
+100044aa7 Label Global::s_%s@%d:skip_sendImage_in_SoC_Rese_100044aa7
+100045094 Label Global::s_%s@%d:%s_-_Error:_Debug_dump_buf_100045094
+100045728 Label Global::s_AppleSunriseBluetooth:_tlsf_add__100045728
+100045773 Label Global::s_%s@%d:tlsf_add_pool:_Memory_must_100045773
+1000457ad Label Global::s_AppleSunriseBluetooth:_tlsf_add__1000457ad
+100045807 Label Global::s_%s@%d:tlsf_add_pool:_Memory_size_100045807
+100045850 Label Global::s_AppleSunriseBluetooth:_tlsf_crea_100045850
+100045899 Label Global::s_%s@%d:tlsf_create:_Memory_must_b_100045899
+10004594e Label Global::s_%s@%d:IPC_is_not_in_ready_state:_10004594e
+100048008 Label Global::PTR__IOFree_100048008
+100048018 Label Global::PTR__IOMallocTyped_100048018
+100048020 Label Global::PTR__IOMallocZeroTyped_100048020
+100048038 Label Global::PTR__IOThreadLocalStorageGet_100048038
+100048040 Label Global::PTR__IOThreadLocalStorageKeyCreate_100048040
+100048048 Label Global::PTR__IOThreadLocalStorageSet_100048048
+100048060 Label Global::PTR__PE_i_can_has_debugger_100048060
+100048078 Label Global::PTR_OSObjectAllocate_100048078
+100048090 Label Global::PTR_CompleteDMA_100048090
+100048098 Label Global::PTR_PrepareForDMA_100048098
+1000480a8 Label Global::PTR_ExternalMethod_1000480a8
+1000480c0 Label Global::PTR_free_1000480c0
+1000481f0 Label Global::PTR_free_1000481f0
+100048278 Label Global::PTR_free_100048278
+1000482e0 Label Global::PTR____assert_rtn_1000482e0
+100048320 Label Global::PTR__kdebug_is_enabled_100048320
+100048328 Label Global::PTR__kdebug_trace_100048328
+100048358 Label Global::PTR__panic_100048358
+1000483b8 Label Global::PTR_ConfigurationRead8_1000483b8
+1000483c8 Label Global::PTR_ConfigurationRead16_1000483c8
+1000483d0 Label Global::PTR_ConfigurationRead32_1000483d0
+1000483d8 Label Global::PTR_ConfigurationWrite8_1000483d8
+1000483e0 Label Global::PTR_ConfigurationWrite16_1000483e0
+1000483e8 Label Global::PTR_ConfigurationWrite32_1000483e8
+100048408 Label Global::PTR_Open_100048408
+100048410 Label Global::PTR_Close_100048410
+100048440 Label Global::PTR_logDebug_100048440
+100048588 Label Global::__ZZN30AppleSunriseBluetoothIPCClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPvE8sMethods
+100048648 Label Global::__ZZN27AppleSunriseBluetoothClient14ExternalMethodEyP27IOUserClientMethodArgumentsPK26IOUserClientMethodDispatchP8OSObjectPvE8sMethods
+100048c70 Label Global::PTR_ExternalMethod_100048c70
+100049448 Label Global::_AppleSunriseFirmwareLoader_Class
+1000494e8 Label Global::__ZTV35AppleSunriseFirmwareLoaderMetaClass
+100049528 Label Global::__ZTV26AppleSunriseFirmwareLoader
+100049838 Label Global::PTR_ExternalMethod_100049838
+100049b28 Label Global::_gAppleSunriseFirmwareLoader_Declaration
+10004c0f0 Label Global::__ZL18gMaxDMAAddressBits
+10004c0f0 Label Global::gMaxDMAAddressBits
+10004c1a3 Label Global::_fd5b_assert_cmd
+10004c1a7 Label Global::_wmt_assert_cmd
+10004c1d6 Label Global::_read_pinmux_cmd
+10004c1de Label Global::_read_pinmux_evt
+10004c1e4 Label Global::_write_pinmux_cmd
+10004c1f0 Label Global::_write_pinmux_evt
+10004c1f7 Label Global::_read_address_cmd
+10004c1fb Label Global::_read_address_evt
+10004c2c5 Label Global::_check_wobx_debug_cmd
+10004c2cd Label Global::_check_wobx_debug_evt
+10004c2f2 Label Global::_read_register_cmd
+10004c302 Label Global::_read_register_evt
+10004c30d Label Global::_write_register_cmd
+10004c325 Label Global::_write_register_evt
+10004c410 Label Global::_write_pinmux_pin_num
+10004c414 Label Global::_write_pinmux_pin_md
+10004d790 Label Global::_debug_sop_fabric
+100067d68 Label Global::__ZZN21AppleSunriseBluetooth16isLoggingEnabledEvE10debuggable
+100067d68 Label isLoggingEnabled()::debuggable
+100067e48 Label Global::_btmtk_coredump_buffer_mutex
+100067e70 Label Global::__ZL26gkThreadStorageInitialized
+100067e70 Label Global::gkThreadStorageInitialized
+100067e78 Label Global::__ZL22gkThreadStorageTaskKey
+100067e78 Label Global::gkThreadStorageTaskKey
+100073060 Label Global::_JTAGDetectEnable
+100073068 Label Global::_gNoReadBufferMap
+100073070 Label Global::_gReadRequestNoQueue
+100073080 Label Global::_gIPCClientInterface_clientNotReadyCount
+100073090 Label Global::_gIPCClientInterface_readCompletionCount
+1000730b0 Label Global::_gIPCClientInterface_readCount
+100073120 Label Global::_gClientExtMethodFreeCount
+100073178 Label Global::_gIPCClientFreeCount
+100074aa8 Label Global::_gAppleSunriseFirmwareLoaderMetaClass
+10007830a Label Global::s__IOFree_10007830a
+100078319 Label Global::s__IOMallocTyped_100078319
+100078328 Label Global::s__IOMallocZeroTyped_100078328
+100078367 Label Global::s__IOThreadLocalStorageGet_100078367
+100078380 Label Global::s__IOThreadLocalStorageKeyCreate_100078380
+10007839f Label Global::s__IOThreadLocalStorageSet_10007839f
+1000783f0 Label Global::s__PE_i_can_has_debugger_1000783f0
+100078434 Label Global::s___Z16OSObjectAllocateP11OSMetaCl_100078434
+1000784a1 Label Global::s___ZN12IODMACommand11CompleteDMAE_1000784a1
+1000784df Label Global::s___ZN12IODMACommand13PrepareForDM_1000784df
+10007854d Label Global::s___ZN12IODMACommand6CreateEP9IOSe_10007854d
+1000786aa Label Global::s___ZN12IOUserClient4freeEv_1000786aa
+100078ea6 Label Global::s___ZN8OSObject4freeEv_100078ea6
+10007929f Label Global::s___ZN9IOService4freeEv_10007929f
+100079462 Label Global::s____assert_rtn_100079462
+1000794df Label Global::s__kdebug_is_enabled_1000794df
+1000794f2 Label Global::s__kdebug_trace_1000794f2
+10007954f Label Global::s__panic_10007954f
+1000798aa Label Global::s___ZN11IOPCIDevice4OpenEP9IOServi_1000798aa
+1000798ce Label Global::s___ZN11IOPCIDevice5CloseEP9IOServ_1000798ce
+10007999c Label Global::s___ZN11CCLogStream8logDebugEPKcz_10007999c
+100079d7e Label Global::s___ZThn24_N8OSAction4freeEv_100079d7e
+100079d99 Label Global::s___ZN8OSAction4freeEv_100079d99
+100085582 Label Global::s__AppleSunriseFirmwareLoader_Clas_100085582
+100085603 Label Global::s__JTAGDetectEnable_100085603
+100085801 Label Global::s___Z20kthread_storage_initv_100085801
+10008619c Label Global::s___ZN21AppleSunriseBluetooth4free_10008619c
+100086d96 Label Global::s___ZN21AppleSunriseHALClient4free_100086d96
+10008714e Label Global::s___ZN26AppleSunriseFirmwareLoader_10008714e
+100087187 Label Global::s___ZN26AppleSunriseFirmwareLoader_100087187
+1000871bb Label Global::s___ZN26AppleSunriseFirmwareLoader_1000871bb
+1000871e3 Label Global::s___ZN26AppleSunriseFirmwareLoader_1000871e3
+10008720b Label Global::s___ZN26AppleSunriseFirmwareLoader_10008720b
+100087235 Label Global::s___ZN26AppleSunriseFirmwareLoader_100087235
+100087266 Label Global::s___ZN26AppleSunriseFirmwareLoader_100087266
+100087dc9 Label Global::s___ZN35AppleSunriseFirmwareLoader_100087dc9
+100087e02 Label Global::s___ZN35AppleSunriseFirmwareLoader_100087e02
+100088595 Label Global::s___ZTV26AppleSunriseFirmwareLoade_100088595
+1000886c0 Label Global::s___ZTV35AppleSunriseFirmwareLoade_1000886c0
+100088a93 Label Global::s___ZThn24_N26AppleSunriseFirmware_100088a93
+100088ac1 Label Global::s___ZThn24_N26AppleSunriseFirmware_100088ac1
+100088dad Label Global::s____kalMemAlloc_100088dad
+100088e6c Label Global::s__alloc_workqueue_100088e6c
+100088f1c Label Global::s__bt_open_100088f1c
+100088f25 Label Global::s__btmtk_allocate_dev_memory_100088f25
+100088f40 Label Global::s__btmtk_allocate_hci_device_100088f40
+100089027 Label Global::s__btmtk_cif_close_100089027
+10008904e Label Global::s__btmtk_cif_open_10008904e
+10008905e Label Global::s__btmtk_cif_read_register_10008905e
+10008911c Label Global::s__btmtk_clean_debug_reg_file_10008911c
+100089156 Label Global::s__btmtk_coredump_do_coredump_100089156
+1000891a8 Label Global::s__btmtk_dynamic_load_rom_patch_1000891a8
+1000891c6 Label Global::s__btmtk_efuse_read_1000891c6
+10008920a Label Global::s__btmtk_free_chip_data_10008920a
+100089220 Label Global::s__btmtk_free_chip_struct_100089220
+100089238 Label Global::s__btmtk_free_debug_reg_struct_100089238
+100089255 Label Global::s__btmtk_free_dev_memory_100089255
+10008926c Label Global::s__btmtk_free_fabic_struct_10008926c
+100089285 Label Global::s__btmtk_free_fw_cfg_struct_100089285
+10008929f Label Global::s__btmtk_free_hci_device_10008929f
+1000892b6 Label Global::s__btmtk_free_setting_file_1000892b6
+100089336 Label Global::s__btmtk_get_debug_SOP_100089336
+10008934b Label Global::s__btmtk_get_debug_SOP_data_10008934b
+100089401 Label Global::s__btmtk_hci_ipc_halt_trx_100089401
+100089419 Label Global::s__btmtk_hci_ipc_trigger_core_dump_100089419
+1000895ea Label Global::s__btmtk_load_debug_sop_register_1000895ea
+100089669 Label Global::s__btmtk_load_rom_patch_100089669
+10008967f Label Global::s__btmtk_load_rom_patch_common_10008967f
+10008969c Label Global::s__btmtk_load_rom_patch_connac3_10008969c
+100089832 Label Global::s__btmtk_pci_ipc_free_coredump_dma_100089832
+100089853 Label Global::s__btmtk_pci_ipc_free_image_addr_d_100089853
+100089a1e Label Global::s__btmtk_pcie_add_coredump_timer_100089a1e
+100089a9b Label Global::s__btmtk_pcie_cal_coredump_checksu_100089a9b
+100089b38 Label Global::s__btmtk_pcie_coredump_prepare_100089b38
+100089b55 Label Global::s__btmtk_pcie_coredump_timer_cback_100089b55
+100089b76 Label Global::s__btmtk_pcie_coredump_trigger_100089b76
+100089b93 Label Global::s__btmtk_pcie_del_coredump_timer_100089b93
+100089c12 Label Global::s__btmtk_pcie_driver_recv_coredump_100089c12
+100089c33 Label Global::s__btmtk_pcie_dump_coredump_debug__100089c33
+100089c56 Label Global::s__btmtk_pcie_dump_debug_sop_100089c56
+100089cad Label Global::s__btmtk_pcie_host_coredump_trigge_100089cad
+100089ccf Label Global::s__btmtk_pcie_init_coredump_timer_100089ccf
+100089d31 Label Global::s__btmtk_pcie_ipc_check_dma_hang_100089d31
+100089daa Label Global::s__btmtk_pcie_mmio_coredump_100089daa
+100089e3e Label Global::s__btmtk_pcie_reg_read_halt_100089e3e
+100089e58 Label Global::s__btmtk_pcie_reg_write_halt_100089e58
+100089f1d Label Global::s__btmtk_read_mmio_addr_100089f1d
+100089f33 Label Global::s__btmtk_read_mmio_addr_bypass_100089f33
+100089f50 Label Global::s__btmtk_read_mmio_addr_halt_100089f50
+10008a10e Label Global::s__btmtk_send_assert_cmd_10008a10e
+10008a27d Label Global::s__btmtk_write_mmio_addr_10008a27d
+10008a294 Label Global::s__btmtk_write_mmio_addr_halt_10008a294
+10008a2c2 Label Global::s__check_wobx_debug_cmd_10008a2c2
+10008a2d8 Label Global::s__check_wobx_debug_evt_10008a2d8
+10008a31c Label Global::s__debug_sop_fabric_10008a31c
+10008a351 Label Global::s__dev_alloc_skb_10008a351
+10008a3fe Label Global::s__fd5b_assert_cmd_10008a3fe
+10008a40f Label Global::s__free_irq_10008a40f
+10008a4c8 Label Global::s__gAppleSunriseFirmwareLoaderMeta_10008a4c8
+10008a56e Label Global::s__gClientExtMethodFreeCount_10008a56e
+10008a5f1 Label Global::s__gIPCClientFreeCount_10008a5f1
+10008a69c Label Global::s__gIPCClientInterface_readComplet_10008a69c
+10008a6c5 Label Global::s__gIPCClientInterface_readCount_10008a6c5
+10008a72b Label Global::s__gNoReadBufferMap_10008a72b
+10008a84e Label Global::s__gReadRequestNoQueue_10008a84e
+10008a901 Label Global::s__get_coredump_buf_10008a901
+10008a913 Label Global::s__get_coredump_bufSize_10008a913
+10008a939 Label Global::s__hci_alloc_dev_10008a939
+10008a948 Label Global::s__hci_free_dev_10008a948
+10008a956 Label Global::s__hci_ipc_close_10008a956
+10008a965 Label Global::s__hci_ipc_get_debug_SOP_10008a965
+10008a97c Label Global::s__hci_ipc_get_fabric_info_10008a97c
+10008a995 Label Global::s__hci_ipc_halt_transfers_10008a995
+10008a9ad Label Global::s__hci_ipc_handle_power_state_10008a9ad
+10008a9c9 Label Global::s__hci_ipc_irq_timestamp_Dump_10008a9c9
+10008a9e5 Label Global::s__hci_ipc_notify_error_10008a9e5
+10008a9fb Label Global::s__hci_ipc_open_10008a9fb
+10008aa09 Label Global::s__hci_ipc_send_frame_10008aa09
+10008aa1d Label Global::s__hci_ipc_set_core_dump_reason_10008aa1d
+10008aa3b Label Global::s__hci_ipc_trigger_core_dump_10008aa3b
+10008aa56 Label Global::s__hci_ipc_wait_for_coredump_10008aa56
+10008aa71 Label Global::s__hci_ipc_wait_for_ready_10008aa71
+10008ab20 Label Global::s__jtag_detect_enable_10008ab20
+10008ab34 Label Global::s__kalGetMaxDMABits_10008ab34
+10008ab6c Label Global::s__kalMemFree_10008ab6c
+10008ab78 Label Global::s__kalMemFreeHW_10008ab78
+10008abb4 Label Global::s__kalMemZAlloc_10008abb4
+10008abcd Label Global::s__kalSetMaxDMABits_10008abcd
+10008abf0 Label Global::s__kfree_skb_10008abf0
+10008abfb Label Global::s__kthread_create_10008abfb
+10008ac0b Label Global::s__kthread_run_10008ac0b
+10008ac18 Label Global::s__kthread_should_stop_10008ac18
+10008ac2d Label Global::s__kthread_stop_10008ac2d
+10008ad37 Label Global::s__pci_alloc_consistent_10008ad37
+10008ada5 Label Global::s__pci_dma_mapping_error_10008ada5
+10008adcf Label Global::s__pci_free_consistent_10008adcf
+10008ae51 Label Global::s__pci_read_config_byte_10008ae51
+10008ae67 Label Global::s__pci_read_config_dword_10008ae67
+10008ae7e Label Global::s__pci_read_config_word_10008ae7e
+10008af02 Label Global::s__pci_resource_alloc_10008af02
+10008af16 Label Global::s__pci_resource_free_10008af16
+10008af5e Label Global::s__pci_set_dma_mask_10008af5e
+10008afcf Label Global::s__pci_write_config_byte_10008afcf
+10008afe6 Label Global::s__pci_write_config_dword_10008afe6
+10008affe Label Global::s__pci_write_config_word_10008affe
+10008b0ab Label Global::s__read_address_cmd_10008b0ab
+10008b0bd Label Global::s__read_address_evt_10008b0bd
+10008b0cf Label Global::s__read_pinmux_cmd_10008b0cf
+10008b0e0 Label Global::s__read_pinmux_evt_10008b0e0
+10008b0f1 Label Global::s__read_register_cmd_10008b0f1
+10008b104 Label Global::s__read_register_evt_10008b104
+10008b117 Label Global::s__readl_10008b117
+10008b11e Label Global::s__release_firmware_10008b11e
+10008b13e Label Global::s__request_firmware_10008b13e
+10008b179 Label Global::s__rx_free_node_10008b179
+10008b4b1 Label Global::s__tlsf_add_pool_10008b4b1
+10008b4c0 Label Global::s__tlsf_align_size_10008b4c0
+10008b4d1 Label Global::s__tlsf_alloc_overhead_10008b4d1
+10008b4e6 Label Global::s__tlsf_block_size_10008b4e6
+10008b4f7 Label Global::s__tlsf_block_size_max_10008b4f7
+10008b50c Label Global::s__tlsf_block_size_min_10008b50c
+10008b521 Label Global::s__tlsf_check_10008b521
+10008b52d Label Global::s__tlsf_check_pool_10008b52d
+10008b53e Label Global::s__tlsf_create_10008b53e
+10008b54b Label Global::s__tlsf_create_with_pool_10008b54b
+10008b562 Label Global::s__tlsf_destroy_10008b562
+10008b570 Label Global::s__tlsf_free_10008b570
+10008b57b Label Global::s__tlsf_get_pool_10008b57b
+10008b58a Label Global::s__tlsf_malloc_10008b58a
+10008b597 Label Global::s__tlsf_memalign_10008b597
+10008b5a6 Label Global::s__tlsf_pool_overhead_10008b5a6
+10008b5ba Label Global::s__tlsf_realloc_10008b5ba
+10008b5c8 Label Global::s__tlsf_remove_pool_10008b5c8
+10008b5da Label Global::s__tlsf_size_10008b5da
+10008b5e5 Label Global::s__tlsf_walk_pool_10008b5e5
+10008b763 Label Global::s__wmt_assert_cmd_10008b763
+10008b827 Label Global::s__write_pinmux_cmd_10008b827
+10008b839 Label Global::s__write_pinmux_evt_10008b839
+10008b84b Label Global::s__write_pinmux_pin_md_10008b84b
+10008b860 Label Global::s__write_pinmux_pin_num_10008b860
+10008b876 Label Global::s__write_register_cmd_10008b876
+10008b88a Label Global::s__write_register_evt_10008b88a
+10008b89e Label Global::s__writel_10008b89e
+10008b8af Label Global::s__IOFree_10008b8af
+10008b8be Label Global::s__IOMallocTyped_10008b8be
+10008b8cd Label Global::s__IOMallocZeroTyped_10008b8cd
+10008b90c Label Global::s__IOThreadLocalStorageGet_10008b90c
+10008b925 Label Global::s__IOThreadLocalStorageKeyCreate_10008b925
+10008b944 Label Global::s__IOThreadLocalStorageSet_10008b944
+10008b9a3 Label Global::s__PE_i_can_has_debugger_10008b9a3
+10008b9fe Label Global::s___Z16OSObjectAllocateP11OSMetaCl_10008b9fe
+10008bad6 Label Global::s___ZN11CCLogStream8logDebugEPKcz_10008bad6
+10008be6f Label Global::s___ZN11IOPCIDevice4OpenEP9IOServi_10008be6f
+10008be93 Label Global::s___ZN11IOPCIDevice5CloseEP9IOServ_10008be93
+10008beb8 Label Global::s___ZN12IODMACommand11CompleteDMAE_10008beb8
+10008bef6 Label Global::s___ZN12IODMACommand13PrepareForDM_10008bef6
+10008bf64 Label Global::s___ZN12IODMACommand6CreateEP9IOSe_10008bf64
+10008c0c1 Label Global::s___ZN12IOUserClient4freeEv_10008c0c1
+10008c9a0 Label Global::s___ZN8OSAction4freeEv_10008c9a0
+10008ca94 Label Global::s___ZN8OSObject4freeEv_10008ca94
+10008ce8d Label Global::s___ZN9IOService4freeEv_10008ce8d
+10008d10f Label Global::s___ZThn24_N8OSAction4freeEv_10008d10f
+10008d145 Label Global::s____assert_rtn_10008d145
+10008d294 Label Global::s__kdebug_is_enabled_10008d294
+10008d2a7 Label Global::s__kdebug_trace_10008d2a7
+10008d304 Label Global::s__panic_10008d304
+10008d353 Label Global::s__btmtk_coredump_mem_dump_o5_10008d353
+10008d433 Label Global::s___ZL18kalMemTrackerAllocPKc_10008d433
+10008d9b7 Label Global::s__btpcie_open_10008d9b7
+10008d9c4 Label Global::s__btpcie_close_10008d9c4
+10008da53 Label Global::s__btmtk_pci_free_tx_cell_dma_buff_10008da53
+10008da76 Label Global::s__btmtk_pci_free_rx_cell_dma_buff_10008da76
+10008dbe1 Label Global::s___ZL17remove_free_blockP9control_10008dbe1
+10008dc33 Label Global::s___ZL17block_locate_freeP9control_10008dc33
+10008deff Label Global::s____free_irq_block_invoke_10008deff
+10008df58 Label Global::s__btmtk_send_fw_rom_patch_79xx_10008df58
+10008df91 Label Global::s__btmtk_parsing_fw_rom_patch_10008df91
+10008dfc3 Label Global::s__bt_close_10008dfc3
+10008dff0 Label Global::s__bt_wait_for_ipc_ready_10008dff0
+10008e007 Label Global::s__bt_wait_for_coredump_10008e007
+10008e01d Label Global::s__btmtk_main_free_memory_10008e01d
+10008e317 Label Global::s___ZL30AppleSunriseFirmwareLoader_10008e317
+10008e46d Label Global::s___ZN26AppleSunriseFirmwareLoader_10008e46d
+10008e49c Label Global::s___ZN26AppleSunriseFirmwareLoader_10008e49c
+10008e4dc Label Global::s___ZN26AppleSunriseFirmwareLoader_10008e4dc
+10008e51c Label Global::s___ZN26AppleSunriseFirmwareLoader_10008e51c
+10008e55c Label Global::s___ZN26AppleSunriseFirmwareLoader_10008e55c
+10008e59c Label Global::s___ZN26AppleSunriseFirmwareLoader_10008e59c
+10008e77a Label Global::s__kalSetMaxDMABits.cold.1_10008e77a
+10008e793 Label Global::s__kalSetMaxDMABits.cold.2_10008e793
+10008e7ac Label Global::s__kalSetMaxDMABits.cold.3_10008e7ac
+10008e7c5 Label Global::s__kalSetMaxDMABits.cold.4_10008e7c5
+10008e7de Label Global::s__kalGetMaxDMABits.cold.1_10008e7de
+10008e7f7 Label Global::s____kalMemAlloc.cold.1_10008e7f7
+10008e80d Label Global::s____kalMemAlloc.cold.2_10008e80d
+10008e823 Label Global::s__kalMemFreeHW.cold.1_10008e823
+10008e838 Label Global::s__kalMemFreeHW.cold.2_10008e838
+10008e84d Label Global::s__kalMemFreeHW.cold.3_10008e84d
+10008e862 Label Global::s__kalMemFreeHW.cold.4_10008e862
+10008f469 Label Global::s___ZN21AppleSunriseBluetooth4free_10008f469
+10008ff9a Label Global::s__pci_dma_mapping_error.cold.1_10008ff9a
+100090056 Label Global::s__tlsf_check.cold.1_100090056
+100090069 Label Global::s__tlsf_walk_pool.cold.1_100090069
+1000900ae Label Global::s__tlsf_remove_pool.cold.1_1000900ae
+10009013e Label Global::s__tlsf_realloc.cold.1_10009013e
+100090153 Label Global::s__tlsf_realloc.cold.3_100090153
+100090168 Label Global::s__tlsf_check.cold.2_100090168
+10009017b Label Global::s__tlsf_check.cold.3_10009017b
+10009018e Label Global::s__tlsf_check.cold.4_10009018e
+1000901a1 Label Global::s__tlsf_check.cold.5_1000901a1
+1000901b4 Label Global::s__tlsf_check.cold.6_1000901b4
+1000901c7 Label Global::s__tlsf_check.cold.7_1000901c7
+1000901da Label Global::s__tlsf_check.cold.8_1000901da
+1000901ed Label Global::s__tlsf_check.cold.9_1000901ed
+100090200 Label Global::s__tlsf_check.cold.10_100090200
+100090214 Label Global::s__tlsf_check.cold.11_100090214
+100090292 Label Global::s__tlsf_add_pool.cold.1_100090292
+1000902a8 Label Global::s__tlsf_add_pool.cold.2_1000902a8
+10009032a Label Global::s__tlsf_remove_pool.cold.2_10009032a
+100090343 Label Global::s__tlsf_remove_pool.cold.3_100090343
+10009035c Label Global::s__tlsf_remove_pool.cold.4_10009035c
+100090375 Label Global::s___ZL17remove_free_blockP9control_100090375
+1000903b2 Label Global::s___ZL17remove_free_blockP9control_1000903b2
+1000903ef Label Global::s__tlsf_create.cold.1_1000903ef
+100090426 Label Global::s___ZL17block_locate_freeP9control_100090426
+100090451 Label Global::s___ZL17block_locate_freeP9control_100090451
+1000904f6 Label Global::s__tlsf_memalign.cold.1_1000904f6
+10009050c Label Global::s__tlsf_memalign.cold.2_10009050c
+100090522 Label Global::s__tlsf_free.cold.1_100090522
+100090534 Label Global::s__tlsf_free.cold.2_100090534
+100090546 Label Global::s__tlsf_free.cold.3_100090546
+100090592 Label Global::s__tlsf_realloc.cold.2_100090592
+100090646 Label Global::s__hci_ipc_close.cold.1_100090646
+10009065c Label Global::s__hci_ipc_send_frame.cold.1_10009065c
+100090677 Label Global::s__hci_ipc_send_frame.cold.2_100090677
+100090692 Label Global::s__hci_ipc_send_frame.cold.3_100090692
+1000906ad Label Global::s__hci_ipc_handle_power_state.cold_1000906ad
+10009078b Label Global::s___Z20kthread_storage_initv.cold._10009078b
+1000907d4 Label Global::s___ZN21AppleSunriseHALClient4free_1000907d4
+100090f6c Label Global::s__request_firmware.cold.1_100090f6c
+100090f85 Label Global::s__request_firmware.cold.2_100090f85
+10009110a Label Global::s__btmtk_hci_ipc_trigger_core_dump_10009110a
+1000919f8 Label Global::s__gAppleSunriseFirmwareLoader_Dec_1000919f8
+100091b2c Label Global::s___ZL18gMaxDMAAddressBits_100091b2c
+100091c40 Label Global::s__btmtk_coredump_buffer_mutex_100091c40
+100091ca8 Label Global::s___ZL26gkThreadStorageInitialized_100091ca8
+100091cc9 Label Global::s___ZL22gkThreadStorageTaskKey_100091cc9
+100098010 Function OSAction::free
+100098048 Function OSAction::free
+
+=== CLASSES (53) ===
+  /System/DriverKit/System/Library/Frameworks/DriverKit.framework/DriverKit
+  /System/DriverKit/System/Library/Frameworks/PCIDriverKit.framework/PCIDriverKit
+  /System/DriverKit/System/Library/PrivateFrameworks/CoreCaptureDriverKit.framework/CoreCaptureDriverKit
+  AppleSunriseBluetooth
+  AppleSunriseBluetoothClient
+  AppleSunriseBluetoothClientMetaClass
+  AppleSunriseBluetoothIPC
+  AppleSunriseBluetoothIPCClient
+  AppleSunriseBluetoothIPCClientMetaClass
+  AppleSunriseBluetoothIPCMetaClass
+  AppleSunriseBluetoothMetaClass
+  AppleSunriseFirmwareLoader
+  AppleSunriseFirmwareLoaderMetaClass
+  AppleSunriseHALClient
+  AppleSunriseHALClientMetaClass
+  AppleSunriseInterruptAction
+  AppleSunriseInterruptActionMetaClass
+  AppleSunriseTimerAction
+  AppleSunriseTimerActionMetaClass
+  CCFaultReporter
+  CCLogStream
+  CCPipe
+  CCStream
+  ExternalMethod(unsigned_long_long,IOUserClientMethodArguments*,IOUserClientMethodDispatch_const*,OSObject*,void*)
+  IOBufferMemoryDescriptor
+  IODMACommand
+  IODispatchQueue
+  IODispatchSource
+  IOInterruptDispatchSource
+  IOMemoryDescriptor
+  IOMemoryMap
+  IOPCIDevice
+  IOService
+  IOTimerDispatchSource
+  IOUserClient
+  OSAction
+  OSAction_AppleSunriseHALClient_HALEventHandler
+  OSAction_AppleSunriseHALClient_HALEventHandlerMetaClass
+  OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandler
+  OSAction_AppleSunriseHALClient_TimeSyncGPIOEventHandlerMetaClass
+  OSAction_AppleSunriseInterruptAction_InterruptOccurred
+  OSAction_AppleSunriseInterruptAction_InterruptOccurredMetaClass
+  OSAction_AppleSunriseTimerAction_TimeOutOccurred
+  OSAction_AppleSunriseTimerAction_TimeOutOccurredMetaClass
+  OSBundle
+  OSData
+  OSDictionary
+  OSMappedFile
+  OSMetaClassBase
+  OSNumber
+  OSObject
+  OSString
+  isLoggingEnabled()
+
+=== ASSERT SITES (xrefs to __assert_rtn) ===
+
+=== DECOMPILED: SendImage @ 100009774 ===
+
+/* AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient*, void*,
+   IOUserClientMethodArguments*) */
+
+ulong AppleSunriseBluetoothClient::SendImage
+                (AppleSunriseBluetoothClient *param_1,void *param_2,
+                IOUserClientMethodArguments *param_3)
+
+{
+  uint uVar1;
+  int iVar2;
+  long lVar3;
+  undefined8 uVar4;
+  AppleSunriseBluetoothClient *pAVar5;
+  void *extraout_x1;
+  void *extraout_x1_00;
+  void *extraout_x1_01;
+  IOUserClientMethodArguments *pIVar6;
+  char *pcVar7;
+  ulong uVar8;
+  uint uVar9;
+  undefined1 auVar10 [16];
+  long *local_68;
+  uint local_60;
+  char *local_5c;
+  undefined2 local_54;
+  undefined4 local_52;
+  undefined2 uStack_4e;
+  undefined2 uStack_4c;
+  undefined6 uStack_4a;
+  undefined2 local_44;
+  AppleSunriseBluetoothClient *local_42;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1000484a8;
+  local_68 = (long *)0x0;
+  pIVar6 = param_3;
+  if (_gDriver == (AppleSunriseBluetooth *)0x0) {
+LAB_100009848:
+    if (*(ulonglong *)(param_3 + 0x30) == 0) {
+      uVar8 = SendImage((AppleSunriseBluetoothClient *)0x0,param_2,pIVar6);
+    }
+    else {
+      pIVar6 = (IOUserClientMethodArguments *)0x0;
+      uVar8 = IOMemoryDescriptor::CreateMapping
+                        (*(ulonglong *)(param_3 + 0x30),0,0,0,0,(IOMemoryMap **)0x0,
+                         (_func_int_OSMetaClassBase_ptr_IORPC *)&local_68);
+      if ((int)uVar8 == 0) {
+        uVar4 = IOMemoryMap::GetAddress();
+        pAVar5 = (AppleSunriseBluetoothClient *)IOMemoryMap::GetLength();
+        *(undefined8 *)(*(long *)(param_1 + 0x40) + 8) = uVar4;
+        *(AppleSunriseBluetoothClient **)(*(long *)(param_1 + 0x40) + 0x10) = pAVar5;
+        iVar2 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+        if (iVar2 != 0) {
+          local_60 = (uint)DAT_10003f380;
+          local_5c = 
+          "static IOReturn AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+          ;
+          local_54 = 0x800;
+          local_52 = SUB84(pAVar5,0);
+          uStack_4e = (undefined2)((ulong)pAVar5 >> 0x20);
+          uStack_4c = (undefined2)((ulong)pAVar5 >> 0x30);
+          pIVar6 = (IOUserClientMethodArguments *)0x0;
+          __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                        "AppleSunriseBluetooth: %s of size %zu\n",&local_60,0x16);
+        }
+        if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+           (lVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar3 == 0)) {
+          iVar2 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+          if (iVar2 != 0) {
+            local_60 = (uint)DAT_10003f388;
+            local_5c = "SendImage";
+            local_54 = 0x400;
+            local_52 = 0x11f;
+            uStack_4e = 0x820;
+            uStack_4c = 0x52ed;
+            uStack_4a = 0x10003;
+            local_44 = 0x800;
+            local_42 = pAVar5;
+            __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"%s@%d:%s of size %zu\n",
+                          &local_60,0x26);
+          }
+        }
+        else {
+          uVar4 = 0;
+          if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+            uVar4 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+          }
+          iVar2 = CCLogStream::shouldLog(uVar4,5);
+          if (iVar2 != 0) {
+            SendImage(pAVar5,extraout_x1_01,pIVar6);
+          }
+        }
+        iVar2 = _fw_img_download();
+        if (iVar2 == 0) {
+          iVar2 = _hci_ipc_wait_for_ready();
+          if (iVar2 == -0x3c) {
+            uVar9 = 0xe00002e9;
+          }
+          else {
+            if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+              AppleSunriseBluetooth::setFunctionCrashAction(_gDriver,1);
+              AppleSunriseBluetooth::reportCurrentDextStage(_gDriver,5);
+            }
+            uVar9 = 0;
+          }
+        }
+        else {
+          uVar9 = 0xe00002bc;
+        }
+        if (local_68 != (long *)0x0) {
+          (**(code **)(*local_68 + 0x10))();
+        }
+        uVar1 = 0xe00002e9;
+        if (iVar2 != -0x53) {
+          uVar1 = uVar9;
+        }
+        uVar8 = (ulong)uVar1;
+      }
+    }
+  }
+  else {
+    iVar2 = AppleSunriseBluetooth::GetPowerState(_gDriver);
+    if (iVar2 == 0) {
+      iVar2 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar2 != 0) {
+        local_60 = local_60 & 0xffff0000;
+        pIVar6 = (IOUserClientMethodArguments *)0x0;
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "AppleSunriseBluetooth: skip sendImage in power off state",&local_60,2);
+      }
+      if ((_gDriver != (AppleSunriseBluetooth *)0x0) &&
+         (lVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar3 != 0)) {
+        uVar4 = 0;
+        if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+          uVar4 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+        }
+        auVar10 = CCLogStream::shouldLog(uVar4,5);
+        uVar8 = 0xe00002e3;
+        if (auVar10._0_4_ != 0) {
+          SendImage(auVar10._0_8_,auVar10._8_8_,pIVar6);
+        }
+        goto LAB_100009a28;
+      }
+      iVar2 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      uVar8 = 0xe00002e3;
+      if (iVar2 == 0) goto LAB_100009a28;
+      local_60 = (uint)DAT_10003f380;
+      local_52 = 0x10d;
+      pcVar7 = "%s@%d:skip sendImage in power off state";
+    }
+    else {
+      param_2 = extraout_x1;
+      if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+         (iVar2 = AppleSunriseBluetooth::isHALStateInSoCReset(_gDriver), param_2 = extraout_x1_00,
+         iVar2 == 0)) goto LAB_100009848;
+      iVar2 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar2 != 0) {
+        local_60 = local_60 & 0xffff0000;
+        pIVar6 = (IOUserClientMethodArguments *)0x0;
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "AppleSunriseBluetooth: skip sendImage in SoC Reset",&local_60,2);
+      }
+      uVar8 = 0xe00002e9;
+      if ((_gDriver != (AppleSunriseBluetooth *)0x0) &&
+         (lVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar3 != 0)) {
+        uVar4 = 0;
+        if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+          uVar4 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+        }
+        auVar10 = CCLogStream::shouldLog(uVar4,5);
+        if (auVar10._0_4_ != 0) {
+          SendImage(auVar10._0_8_,auVar10._8_8_,pIVar6);
+        }
+        goto LAB_100009a28;
+      }
+      iVar2 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar2 == 0) goto LAB_100009a28;
+      local_60 = (uint)DAT_10003f380;
+      local_52 = 0x112;
+      pcVar7 = "%s@%d:skip sendImage in SoC Reset";
+    }
+    local_54 = 0x400;
+    local_5c = "SendImage";
+    __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,pcVar7,&local_60,0x12);
+  }
+LAB_100009a28:
+  if (*(long *)PTR____stack_chk_guard_1000484a8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return uVar8;
+}
+
+
+
+=== DECOMPILED: ExternalMethod @ 1000070a8 ===
+
+/* AppleSunriseBluetoothIPCClient::ExternalMethod(unsigned long long, IOUserClientMethodArguments*,
+   IOUserClientMethodDispatch const*, OSObject*, void*) */
+
+undefined8
+AppleSunriseBluetoothIPCClient::ExternalMethod
+          (ulonglong param_1,IOUserClientMethodArguments *param_2,
+          IOUserClientMethodDispatch *param_3,OSObject *param_4,void *param_5)
+
+{
+  OSObject *pOVar1;
+  void *pvVar2;
+  code *pcVar3;
+  ulong uVar4;
+  undefined8 uVar5;
+  ulong unaff_x30;
+  
+  if ((_gDriver != 0) && (uVar4 = AppleSunriseBluetooth::isDriverStopping(), (uVar4 & 1) != 0)) {
+    return 0xe00002bc;
+  }
+  pOVar1 = (OSObject *)
+           (&ExternalMethod(unsigned_long_long,IOUserClientMethodArguments*,IOUserClientMethodDispatch_const*,OSObject*,void*)
+             ::sMethods + (long)param_2 * 4);
+  if ((IOUserClientMethodArguments *)0x1 < param_2) {
+    pOVar1 = param_4;
+  }
+  pvVar2 = (void *)param_1;
+  if (param_5 != (void *)0x0 || (IOUserClientMethodArguments *)0x1 < param_2) {
+    pvVar2 = param_5;
+  }
+  if (((unaff_x30 ^ unaff_x30 << 1) >> 0x3e & 1) != 0) {
+                    /* WARNING: Does not return */
+    pcVar3 = (code *)SoftwareBreakpoint(0xc471,0x10000715c);
+    (*pcVar3)();
+  }
+  uVar5 = IOUserClient::ExternalMethod(param_1,param_2,param_3,pOVar1,pvVar2);
+  return uVar5;
+}
+
+
+
+=== DECOMPILED: _hci_ipc_send_frame @ 10001f3c0 ===
+
+ulong _hci_ipc_send_frame(undefined8 param_1,int param_2)
+
+{
+  byte bVar1;
+  int iVar2;
+  int iVar3;
+  ulong uVar4;
+  byte *pbVar5;
+  long lVar6;
+  ulong uVar7;
+  long lVar8;
+  undefined8 uVar9;
+  uint local_70;
+  char *local_6c;
+  undefined2 local_64;
+  undefined4 local_62;
+  undefined2 local_5e;
+  int local_5c;
+  long local_58;
+  
+  lVar8 = g_hci_dev;
+  local_58 = *(long *)PTR____stack_chk_guard_1000484a8;
+  uVar4 = OSData::getLength();
+  iVar2 = _kdebug_is_enabled(0x60f0409);
+  if (iVar2 != 0) {
+    _kdebug_trace(0x60f0409,param_1,param_2,0,0);
+  }
+  pbVar5 = (byte *)OSData::getBytesNoCopy();
+  if ((lVar8 == 0 || uVar4 < 2) || (lVar6 = _dev_alloc_skb(0), lVar6 == 0)) {
+    uVar4 = 0xffffffff;
+    goto LAB_10001f53c;
+  }
+  iVar2 = (int)uVar4 + -1;
+  *(int *)(lVar6 + 0x40) = *(int *)(lVar6 + 0x40) + iVar2;
+  *(int *)(lVar6 + 0x28) = *(int *)(lVar6 + 0x28) + iVar2;
+  *(byte *)(lVar6 + 0x58) = *pbVar5;
+  *(byte **)(lVar6 + 0x30) = pbVar5 + 1;
+  bVar1 = *pbVar5;
+  if (bVar1 < 3) {
+    if (bVar1 == 1) goto LAB_10001f4d4;
+    if ((bVar1 != 2) || (param_2 != 1)) goto LAB_10001f4d0;
+  }
+  else if (bVar1 == 3) {
+    if (param_2 != 2) goto LAB_10001f4d0;
+  }
+  else if ((bVar1 != 5) || (param_2 != 3)) {
+LAB_10001f4d0:
+    do {
+      _hci_ipc_send_frame_cold_3();
+LAB_10001f4d4:
+    } while (param_2 != 0);
+  }
+  iVar2 = _kdebug_is_enabled(0x60f040a);
+  if (iVar2 != 0) {
+    _kdebug_trace(0x60f040a,param_1,param_2,0,0);
+  }
+  if ((g_hci_dev == 0) || (iVar2 = (**(code **)(g_hci_dev + 0x40))(), iVar2 != -0x3c)) {
+    uVar7 = (**(code **)(lVar8 + 0x38))(lVar8,lVar6);
+    iVar2 = (int)uVar7;
+    if (iVar2 < 0) {
+      _kfree_skb(lVar6);
+      iVar3 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar3 != 0) {
+        local_70 = (uint)DAT_10003f3b0;
+        local_6c = (char *)CONCAT44(local_6c._4_4_,iVar2);
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "AppleSunriseBluetooth: Failed to send frame due to err:%x",&local_70,8);
+      }
+      uVar4 = uVar7;
+      if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+         (lVar8 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar8 == 0)) {
+        iVar3 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+        if (iVar3 != 0) {
+          local_70 = (uint)DAT_10003f368;
+          local_6c = "hci_ipc_send_frame";
+          local_64 = 0x400;
+          local_62 = 0xce;
+          local_5e = 0x400;
+          local_5c = iVar2;
+          __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                        "%s@%d:Failed to send frame due to err:%x",&local_70,0x18);
+        }
+      }
+      else {
+        uVar9 = 0;
+        if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+          uVar9 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+        }
+        iVar2 = CCLogStream::shouldLog(uVar9,5);
+        if (iVar2 != 0) {
+          _hci_ipc_send_frame_cold_2(uVar7);
+        }
+      }
+    }
+  }
+  else {
+    _hci_ipc_send_frame_cold_1(lVar6,&local_70);
+    uVar4 = (ulong)local_70;
+  }
+LAB_10001f53c:
+  if (*(long *)PTR____stack_chk_guard_1000484a8 == local_58) {
+    return uVar4;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+=== DECOMPILED: coredumpModule @ 1000091bc ===
+
+/* AppleSunriseBluetoothClient::coredumpModule(AppleSunriseBluetoothClient*, void*,
+   IOUserClientMethodArguments*) */
+
+undefined8
+AppleSunriseBluetoothClient::coredumpModule
+          (AppleSunriseBluetoothClient *param_1,void *param_2,IOUserClientMethodArguments *param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined1 auVar4 [16];
+  undefined4 local_50;
+  char *local_4c;
+  undefined2 local_44;
+  undefined4 local_42;
+  undefined2 local_3e;
+  char *local_3c;
+  long local_28;
+  
+  local_28 = *(long *)PTR____stack_chk_guard_1000484a8;
+  iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+  if (iVar1 != 0) {
+    local_50 = (undefined4)DAT_10003f360;
+    local_4c = 
+    "static IOReturn AppleSunriseBluetoothClient::coredumpModule(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+    ;
+    param_3 = (IOUserClientMethodArguments *)0x0;
+    __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"AppleSunriseBluetooth: %s\n",
+                  &local_50,0xc);
+  }
+  if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+     (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+    iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+    if (iVar1 != 0) {
+      local_50 = (undefined4)DAT_10003f368;
+      local_4c = "coredumpModule";
+      local_44 = 0x400;
+      local_42 = 0xd5;
+      local_3e = 0x820;
+      local_3c = 
+      "static IOReturn AppleSunriseBluetoothClient::coredumpModule(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+      ;
+      __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"%s@%d:%s\n",&local_50,0x1c);
+    }
+  }
+  else {
+    uVar3 = 0;
+    if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+      uVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+    }
+    auVar4 = CCLogStream::shouldLog(uVar3,5);
+    if (auVar4._0_4_ != 0) {
+      coredumpModule(auVar4._0_8_,auVar4._8_8_,param_3);
+    }
+  }
+  _hci_ipc_trigger_core_dump();
+  if (*(long *)PTR____stack_chk_guard_1000484a8 == local_28) {
+    return 0;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+=== DECOMPILED: functionReset @ 100009318 ===
+
+/* AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient*, void*,
+   IOUserClientMethodArguments*) */
+
+undefined8
+AppleSunriseBluetoothClient::functionReset
+          (AppleSunriseBluetoothClient *param_1,void *param_2,IOUserClientMethodArguments *param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 auVar5 [16];
+  uint local_50;
+  char *local_4c;
+  undefined2 local_44;
+  undefined4 local_42;
+  undefined2 local_3e;
+  char *local_3c;
+  long local_28;
+  
+  local_28 = *(long *)PTR____stack_chk_guard_1000484a8;
+  iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+  if (iVar1 != 0) {
+    local_50 = (uint)DAT_10003f360;
+    local_4c = 
+    "static IOReturn AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+    ;
+    param_3 = (IOUserClientMethodArguments *)0x0;
+    __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"AppleSunriseBluetooth: %s\n",
+                  &local_50,0xc);
+  }
+  if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+     (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+    iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+    if (iVar1 != 0) {
+      local_50 = (uint)DAT_10003f368;
+      local_4c = "functionReset";
+      local_44 = 0x400;
+      local_42 = 0xe1;
+      local_3e = 0x820;
+      local_3c = 
+      "static IOReturn AppleSunriseBluetoothClient::functionReset(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+      ;
+      param_3 = (IOUserClientMethodArguments *)0x0;
+      __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"%s@%d:%s\n",&local_50,0x1c);
+    }
+  }
+  else {
+    uVar3 = 0;
+    if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+      uVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+    }
+    auVar5 = CCLogStream::shouldLog(uVar3,5);
+    if (auVar5._0_4_ != 0) {
+      functionReset(auVar5._0_8_,auVar5._8_8_,param_3);
+    }
+  }
+  _hci_ipc_set_core_dump_reason("");
+  if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+    AppleSunriseBluetooth::setIPCClientNotReadyAll(_gDriver);
+    AppleSunriseBluetooth::setTimeSyncClientReady(_gDriver,false);
+  }
+  _hci_ipc_wait_for_coredump(0);
+  if (_gDriver == (AppleSunriseBluetooth *)0x0) {
+LAB_1000094fc:
+    iVar1 = _pci_reset_function_global();
+    if (iVar1 != 0) {
+      iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar1 != 0) {
+        local_50 = local_50 & 0xffff0000;
+        param_3 = (IOUserClientMethodArguments *)0x0;
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "AppleSunriseBluetooth: FLR failed escalate to SoC Reset",&local_50,2);
+      }
+      if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+         (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+        iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+        if (iVar1 != 0) {
+          local_50 = (uint)DAT_10003f380;
+          local_4c = "functionReset";
+          local_44 = 0x400;
+          local_42 = 0xfc;
+          __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                        "%s@%d:FLR failed escalate to SoC Reset",&local_50,0x12);
+        }
+      }
+      else {
+        uVar3 = 0;
+        if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+          uVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+        }
+        auVar5 = CCLogStream::shouldLog(uVar3,5);
+        if (auVar5._0_4_ != 0) {
+          functionReset(auVar5._0_8_,auVar5._8_8_,param_3);
+        }
+      }
+      AppleSunriseBluetooth::notifyError(_gDriver,3);
+      uVar3 = 0xe00002e9;
+      goto LAB_100009744;
+    }
+  }
+  else {
+    iVar1 = AppleSunriseBluetooth::GetPowerState(_gDriver);
+    if (iVar1 == 0) {
+      iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar1 != 0) {
+        local_50 = local_50 & 0xffff0000;
+        param_3 = (IOUserClientMethodArguments *)0x0;
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "AppleSunriseBluetooth: skip FLR in power off state",&local_50,2);
+      }
+      uVar3 = 0xe00002e3;
+      if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+         (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+        iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+        if (iVar1 != 0) {
+          local_50 = (uint)DAT_10003f380;
+          local_4c = "functionReset";
+          local_44 = 0x400;
+          local_42 = 0xef;
+          __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                        "%s@%d:skip FLR in power off state",&local_50,0x12);
+        }
+      }
+      else {
+        uVar4 = 0;
+        if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+          uVar4 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+        }
+        auVar5 = CCLogStream::shouldLog(uVar4,5);
+        if (auVar5._0_4_ != 0) {
+          functionReset(auVar5._0_8_,auVar5._8_8_,param_3);
+        }
+      }
+      goto LAB_100009744;
+    }
+    if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+       (iVar1 = AppleSunriseBluetooth::isHALStateInSoCReset(_gDriver), iVar1 == 0))
+    goto LAB_1000094fc;
+    iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+    if (iVar1 != 0) {
+      local_50 = local_50 & 0xffff0000;
+      param_3 = (IOUserClientMethodArguments *)0x0;
+      __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                    "AppleSunriseBluetooth: in SoC Reset wait to finish, skipping FLR",&local_50,2);
+    }
+    if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+       (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+      iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar1 != 0) {
+        local_50 = (uint)DAT_10003f380;
+        local_4c = "functionReset";
+        local_44 = 0x400;
+        local_42 = 0xf4;
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "%s@%d:in SoC Reset wait to finish, skipping FLR",&local_50,0x12);
+      }
+    }
+    else {
+      uVar3 = 0;
+      if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+        uVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+      }
+      auVar5 = CCLogStream::shouldLog(uVar3,5);
+      if (auVar5._0_4_ != 0) {
+        functionReset(auVar5._0_8_,auVar5._8_8_,param_3);
+      }
+    }
+    AppleSunriseBluetooth::waitForHALStateIdle();
+  }
+  uVar3 = 0;
+LAB_100009744:
+  if (*(long *)PTR____stack_chk_guard_1000484a8 == local_28) {
+    return uVar3;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+=== DECOMPILED: powerCycle @ 100008f50 ===
+
+/* AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient*, void*,
+   IOUserClientMethodArguments*) */
+
+undefined8
+AppleSunriseBluetoothClient::powerCycle
+          (AppleSunriseBluetoothClient *param_1,void *param_2,IOUserClientMethodArguments *param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined8 uVar3;
+  ulong uVar4;
+  undefined8 uVar5;
+  undefined1 auVar6 [16];
+  uint local_50;
+  char *local_4c;
+  undefined2 local_44;
+  undefined4 local_42;
+  undefined2 local_3e;
+  char *local_3c;
+  long local_28;
+  
+  local_28 = *(long *)PTR____stack_chk_guard_1000484a8;
+  iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+  if (iVar1 != 0) {
+    local_50 = (uint)DAT_10003f360;
+    local_4c = 
+    "static IOReturn AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+    ;
+    param_3 = (IOUserClientMethodArguments *)0x0;
+    __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"AppleSunriseBluetooth: %s\n",
+                  &local_50,0xc);
+  }
+  if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+     (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+    iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+    if (iVar1 != 0) {
+      local_50 = (uint)DAT_10003f368;
+      local_4c = "powerCycle";
+      local_44 = 0x400;
+      local_42 = 0xc2;
+      local_3e = 0x820;
+      local_3c = 
+      "static IOReturn AppleSunriseBluetoothClient::powerCycle(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+      ;
+      param_3 = (IOUserClientMethodArguments *)0x0;
+      __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"%s@%d:%s\n",&local_50,0x1c);
+    }
+  }
+  else {
+    uVar3 = 0;
+    if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+      uVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+    }
+    auVar6 = CCLogStream::shouldLog(uVar3,5);
+    if (auVar6._0_4_ != 0) {
+      powerCycle(auVar6._0_8_,auVar6._8_8_,param_3);
+    }
+  }
+  if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+     (iVar1 = AppleSunriseBluetooth::GetPowerState(_gDriver), iVar1 != 0)) {
+    uVar4 = AppleSunriseBluetooth::isHALStateInSoCReset(_gDriver);
+    if (((uVar4 & 1) != 0) || (uVar3 = _whole_chip_reset_global(), (int)uVar3 == 0)) {
+      AppleSunriseBluetooth::waitForHALStateIdle();
+      uVar3 = 0;
+    }
+  }
+  else {
+    iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+    if (iVar1 != 0) {
+      local_50 = local_50 & 0xffff0000;
+      param_3 = (IOUserClientMethodArguments *)0x0;
+      __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                    "AppleSunriseBluetooth: skip SoC Reset req/notification in power off state",
+                    &local_50,2);
+    }
+    uVar3 = 0xe00002e3;
+    if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+       (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+      iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+      if (iVar1 != 0) {
+        local_50 = (uint)DAT_10003f380;
+        local_4c = "powerCycle";
+        local_44 = 0x400;
+        local_42 = 0xc5;
+        __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,
+                      "%s@%d:skip SoC Reset req/notification in power off state",&local_50,0x12);
+      }
+    }
+    else {
+      uVar5 = 0;
+      if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+        uVar5 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+      }
+      auVar6 = CCLogStream::shouldLog(uVar5,5);
+      if (auVar6._0_4_ != 0) {
+        powerCycle(auVar6._0_8_,auVar6._8_8_,param_3);
+      }
+    }
+  }
+  if (*(long *)PTR____stack_chk_guard_1000484a8 != local_28) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return uVar3;
+}
+
+
+
+=== DECOMPILED: powerModule @ 100008b48 ===
+
+/* AppleSunriseBluetoothClient::powerModule(AppleSunriseBluetoothClient*, void*,
+   IOUserClientMethodArguments*) */
+
+undefined8
+AppleSunriseBluetoothClient::powerModule
+          (AppleSunriseBluetoothClient *param_1,void *param_2,IOUserClientMethodArguments *param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined1 auVar4 [16];
+  undefined4 local_50;
+  char *local_4c;
+  undefined2 local_44;
+  undefined4 local_42;
+  undefined2 local_3e;
+  char *local_3c;
+  long local_28;
+  
+  local_28 = *(long *)PTR____stack_chk_guard_1000484a8;
+  iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+  if (iVar1 != 0) {
+    local_50 = (undefined4)DAT_10003f360;
+    local_4c = 
+    "static IOReturn AppleSunriseBluetoothClient::powerModule(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+    ;
+    param_3 = (IOUserClientMethodArguments *)0x0;
+    __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"AppleSunriseBluetooth: %s\n",
+                  &local_50,0xc);
+  }
+  if ((_gDriver == (AppleSunriseBluetooth *)0x0) ||
+     (lVar2 = AppleSunriseBluetooth::getDriverLogger(_gDriver), lVar2 == 0)) {
+    iVar1 = _os_log_type_enabled(PTR___os_log_default_1000484b0,0);
+    if (iVar1 != 0) {
+      local_50 = (undefined4)DAT_10003f368;
+      local_4c = "powerModule";
+      local_44 = 0x400;
+      local_42 = 0xab;
+      local_3e = 0x820;
+      local_3c = 
+      "static IOReturn AppleSunriseBluetoothClient::powerModule(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+      ;
+      __os_log_impl(0x100000000,PTR___os_log_default_1000484b0,0,"%s@%d:%s\n",&local_50,0x1c);
+    }
+  }
+  else {
+    uVar3 = 0;
+    if (_gDriver != (AppleSunriseBluetooth *)0x0) {
+      uVar3 = AppleSunriseBluetooth::getDriverLogger(_gDriver);
+    }
+    auVar4 = CCLogStream::shouldLog(uVar3,5);
+    if (auVar4._0_4_ != 0) {
+      powerModule(auVar4._0_8_,auVar4._8_8_,param_3);
+    }
+  }
+  if (*(long *)PTR____stack_chk_guard_1000484a8 == local_28) {
+    return 0;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+=== INTERESTING STRINGS ===
+  10003427d: "AppleSunriseFirmwareLoader.cpp"
+  1000342aa: "LoadFirmware"
+  1000342e9: "ReleaseFirmware"
+  100034401: "snprintf failed!"
+  100034442: "kalSetMaxDMABits"
+  10003447b: "kalGetMaxDMABits"
+  10003448c: "__kalMemAlloc"
+  1000344f6: "gMemory.dma_addr"
+  10003452c: "%s@%d:MemAlloc func: %s count: %llu
+"
+  1000345ed: "Memory Allocation Tracker
+"
+  100034608: "%s@%d:MemAlloc func: %s ; count: %llu
+"
+  10003464e: "MemAlloc func: %s count: %llu
+"
+  100034699: "kalMemDMAFree"
+  1000346a7: "kalMemDMAInit"
+  1000347f7: "kalMemCreateDefaultAllocators"
+  100034815: "kalMemCreateAllocator"
+  10003483d: "kalMemDestroyAllocators"
+  100034855: "kalMemDestroyAllocator"
+  10003486c: "%s@%d:%s allocator:%p"
+  100034882: "!tlsf_check(allocator->tlsf)"
+  1000348bf: "Failed to init super
+"
+  100034a61: "%s@%d:Got a null completion."
+  100034a7e: "%s@%d:invalid ring elem size %zu"
+  100034a9f: "%s@%d:invalid header size %zu"
+  100034abd: "%s@%d:invalid num of element %zu"
+  100034bc6: "%s@%d:ivars is NULL"
+  100034c43: "AppleSunriseBluetooth: reached max polling delay of %d, notifiy fatal error"
+  100034d18: "%s@%d:Failed to write with ret:%x"
+  10003522e: "%s@%d:FLR failed escalate to SoC Reset"
+  100035255: "%s@%d:skip sendImage in power off state"
+  10003527d: "SendImage"
+  100035287: "%s@%d:skip sendImage in SoC Reset"
+  1000352ed: "static IOReturn AppleSunriseBluetoothClient::SendImage(AppleSunriseBluetoothClient *, void *, IOUserClientMethodArguments *)"
+  1000353d5: "HCI_RESET_CMD"
+  1000353e3: "HCI_RESET_EVT"
+  1000354bb: "WMT_ASSERT_CMD"
+  1000354ca: "FD5B_ASSERT_CMD"
+  10003569a: "CHECK_WOBX_DEBUG_CMD"
+  1000356af: "CHECK_WOBX_DEBUG_EVT"
+  100035a53: "%s: bdev == NULL"
+  100035a64: "%s: Searchcontent is NULL"
+  100035afe: "%s: search_result is NULL"
+  100035b18: "%s: if NULL means last line"
+  100035b34: "%s: Search_end is NULL"
+  100035b7a: "%s: %s kstrtoul fail: %d"
+  100035bc9: "%s: Allocate memory fail(%d)"
+  100035be6: "btmtk_load_code_from_setting_files failed!!"
+  100035c12: "%s: search item %s is invalid!"
+  100035c45: "%s: error return %d"
+  100035c9d: "%s: type %s no data to send! "
+  100035cbb: "btmtk_send_cmd_to_fw"
+  100035cd9: "%s: failed, type is %d"
+  100035d0c: "btmtk_recv_error_handler_common"
+  100035d69: "%s btmtk_set_audio_setting failed!!"
+  100035d8d: "%s: Dongle FW Assert Triggered by BT Stack!"
+  100035db9: "%s: got command: 0x03 0C 00 (HCI_RESET)"
+  100035e5b: "%s: btmtk_load_rom_patch_connac3 bt patch failed!"
+  100035eee: "read flavor id failed"
+  100035f04: "read fw version failed"
+  100035f68: "%s: failed, wrong FW version : 0x%x !"
+  100036079: "%s: Send CMD:"
+  100036087: "%s: failed(%d)"
+  1000361d9: "sunrise.bt.jtag_detect_enable"
+  10003621b: "AppleSunriseBluetooth_serial_queue_hci"
+  1000362f5: "%s@%d:%s: Faild to start"
+  100036324: "%s@%d:(Non-fatal) Failed to create HAL client due to:%x"
+  1000363c6: "%s@%d:Failed to init IPC with ret:0x%x"
+  1000363ed: "HCIInterface"
+  100036421: "%s: Failed, bailing out"
+  1000364ac: "%s@%d:Failed to create %s: 0x%x"
+  10003655a: "%s@%d:Failed to create UserClientProperties with error: 0x%08x."
+  10003659a: "%s@%d:Failed to cast new client."
+  1000366a9: "%s@%d:NULL pipe"
+  1000366e6: "%s@%d: Failed to create stream
+"
+  1000367f6: "bt-debugstream-sunrise"
+  10003689c: "%s@%d:%s - Error: Debug dump buffer allocation
+"
+  1000368de: "DebugSOP.txt"
+  1000369b1: "gIPCClientInterface_readCount[HCI] = %lu
+"
+  100036a2f: "gIPCClientInterface_readCompletionCount[HCI] = %lu
+"
+  100036c0b: "%s@%d:notifyError msg:%d"
+  100036c24: "notifyError"
+  100036c30: "errorCode"
+  100036c96: "%s@%d:Invalid Rom Ver = %x"
+  100036eac: "%s@%d:PROCESS_SOC_RESET_START failed status %d
+"
+  100036edc: "%s@%d:PROCESS_SOC_RESET_END failed, status %d
+"
+  100036f47: "bt.debug.enable"
+  100036f97: "com.apple.iokit.pm.hibernatestate"
+  10003715e: "pci_alloc_consistent"
+  100037173: "pci_dma_mapping_error"
+  100037189: "dma_addr != 0"
+  100037197: "writel-failed"
+  1000371a5: "readl-failed"
+  1000372c4: "%s: skb == NULL"
+  1000372d4: "btmtk_pcie_send_cmd"
+  1000372e8: "%s: halt_trx_enable or in BTMTK_STATE_SUBSYS_RESET, can not send cmd"
+  100037474: "%s: suspend but check active fail, wait coredump done"
+  1000374ca: "%s: Send host sleep event"
+  100037548: "%s: host slp handshake failed"
+  100037566: "%s: Send message TR open from hci cmd"
+  10003758c: "%s: Send message TR close from hci cmd"
+  1000375b3: "%s: Send message TR update from hci cmd"
+  10003765a: "%s kzalloc fail"
+  1000377c8: "error at idx = %d
+"
+  100037b09: "%s: mmio_doorbell == NULL
+"
+  100037b24: "btmtk_pci_send_message_all_rings"
+  100037b9e: "btmtk_pci_send_message_update"
+  100037bbc: "btmtk_pci_send_message_snapshot_trap"
+  100037be1: "btmtk_pci_send_message_time_sync"
+  100037da0: "%s: FLR fail (err:%d), trigger reset."
+  100037e70: "%s: HCI_COMMAND_PKT:"
+  100037ed4: "%s: HCI_EVENT_PKT: EventID:0x%02x Status:0x%02x
+"
+  100037ffc: "%s: send doorbell, doorbell_bit= 0x%lx
+"
+  1000380c5: "%s: sleep status error
+"
+  10003810d: "%s, btmtk_pci_send_message_all_rings failed"
+  100038139: "%s, btmtk_pci_prepare_dl_td failed"
+  1000381a0: "%s: hdr_buf NULL!!"
+  1000381fd: "%s: txd_ptr NULL!!"
+  100038236: "%s: pci_unmap_single bdev->tx_cell_dma[%d][%d]= 0x%llx"
+  10003826d: "%s: pci_map_single bdev->tx_cell_dma= 0x%llx"
+  10003840b: "%s: fabric 1.1, 1.2 check fail, don't trigger coredump"
+  100038457: "%s: In COREDUMP_TIMER_RUN or dump_debug_sop_enable"
+  100038531: "%s: fabric 1.1, 1.2 check fail, don't trigger host dump"
+  100038569: "%s: In dump_debug_sop_enable"
+  1000385a2: "%s: bdev->coredump_dma = 0x%llx"
+  1000385c2: "%s: Write image doorbell
+"
+  100038644: "%s: checksum_cr != checksum, trigger host coredump and debug sop"
+  1000386f1: "%s: in d3 state skip debug SOP data"
+  100038715: "btmtk_get_debug_SOP_data"
+  10003872e: "in d3 state skip debug SOP data
+"
+  10003881b: "%s: -debug sop dump start"
+  100038835: "-debug sop dump start
+"
+  10003884c: "%s: bdev->debug_sop_fabric.num= %d
+"
+  100038870: "bdev->debug_sop_fabric.num= %d
+"
+  100038e16: "%s: Fabric check fail for 1.1 or 1.2, skip all debug SOP.
+"
+  100038e51: "Fabric check fail for 1.1 or 1.2, skip all debug SOP.
+"
+  100038efe: "%s: -debug sop dump end"
+  100038f16: "Debug sop dump end
+"
+  100038f2a: "btmtk_pcie_dump_debug_sop"
+  100038f44: "BT-DumpDebugSOP"
+  100038f54: "%s: coredump timeout or failed, use MMIO read to collect coredump"
+  100039113: "%s, invalid parameters!"
+  100039149: "%s: request_firmware %d times fail, maybe file not exist, err = %d"
+  10003918c: "%s: request_firmware fail, maybe file not exist, err = %d, retry = %d"
+  100039243: "%s: bdev->image_addr is NULL, allocate DMA memory fail"
+  10003927a: "%s: bdev->image_addr = 0x%llx"
+  1000392bf: "%s: Get FWDL SEMA fail"
+  1000392d6: "%s: Write image doorbell BIT(11)"
+  100039343: "%s: Check mmio_boot_stage fail"
+  100039397: "%s: Check bt_sw_init_done fail"
+  100039454: "%s: clear image DB status before issuing FLR"
+  1000394b5: "%s: request_irq  ERROR(%d)"
+  10003951d: "%s, event_len (%d) > EVENT_COMPARE_SIZE(%d), error"
+  100039550: "btmtk_pcie_send_and_recv"
+  10003959c: "%s, send, len = %d"
+  1000395af: "%s btmtk_pcie_send_cmd failed!!"
+  10003962f: "%s: wobx debug log:"
+  100039657: "%s compare fail"
+  1000396aa: "*** PCIE registration fail(%d)! ***"
+  100039702: "%s: Invalid address 0x%lx: not 4 bytes align"
+  100039744: "%s: Invalid MMIO read to address 0x%lx, IPC status is running"
+  100039782: "%s: Invalid address %lx: not 4 bytes align"
+  100039814: "%s: send doorbell for ring_idx[%d]
+"
+  100039857: "%s: in coredump, don't send doorbell for ring_idx[%d]
+"
+  10003988e: "%s: alloc_size(%d) > DEBUGDUMP_BUF_SIZE"
+  10003998f: "%s: use pre-define debug sop
+"
+  1000399ad: "use pre-define debug sop
+"
+  1000399c7: "%s: Fabric_dump check fail
+"
+  1000399e3: "Fabric_dump check fail
+"
+  1000399fb: "%s: Fabric check fail
+"
+  100039a12: "Fabric check fail
+"
+  100039b0b: "%s: fabric 1.1, 1.2 check fail, trigger whole chip reset"
+  100039ca2: "btmtk_pcie_dump_coredump_debug_cr"
+  100039e25: "%s: bdev is NULL!"
+  100039e83: "%s: clear image DB status before issuing L0.5"
+  10003a118: "%s: Invalid MMIO read to address, IPC status is running"
+  10003a166: "CMD length check fail, recv len = 0x%04x, data len = 0x%04x"
+  10003a23d: "ACL length check fail, recv len = 0x%04x, data len = 0x%04x"
+  10003a279: "SCO length check fail, recv len = 0x%04x, data len = 0x%04x"
+  10003a2b5: "EVENT length check fail, recv len = 0x%04x, data len = 0x%04x"
+  10003a2f3: "ISO length check fail, recv len = 0x%04x, data len = 0x%04x"
+  10003a32f: "invalid parameters, return"
+  10003a366: "btmtk_pcie_ipc_check_dma_hang"
+  10003a3a0: "%s: occur BTDMA hang issue"
+  10003a472: "%s: -dump debug reg, start= %d, end= %d, debug_reg.num= %d"
+  10003a4ad: "btmtk_pcie_dump_debug_register"
+  10003a4cc: "dump debug reg, start= %d, end= %d, debug_reg.num= %d
+"
+  10003a5de: "btmtk_pcie_dump_debug_register_n"
+  10003a645: "Alloc V_Addr = 0x%lx"
+  10003a70a: "%s: MSI Status detected JTAG 0x%x!"
+  10003a822: "%s: patch download done, release FWDL SEMA and free image_addr_dma
+"
+  10003a935: "%s: core dump fail, boot_stage= %d, img_resp= %d"
+  10003a966: "%s core dump fail, get wrong boot_stage value, boot_stage= %d, img_resp = %d"
+  10003a9d2: "%s: ipc_status == IPC_STATE_ERROR, skip following steps"
+  10003aaa4: "%s create node fail"
+  10003ab77: "%s: IPC status = ERROR"
+  10003ac42: "%s: DL TD data check fail, trigger doorbell trap bit"
+  10003ac77: "%s: %d byte HCI_EVENT_PKT:"
+  10003ad4b: "%s: free tx cell dma buffer"
+  10003ad67: "btmtk_pci_free_tx_cell_dma_buffer"
+  10003ad89: "%s: free rx cell dma buffer"
+  10003ada5: "btmtk_pci_free_rx_cell_dma_buffer"
+  10003aded: "%s: invalid parameters!"
+  10003ae05: "btmtk_pcie_load_fw_patch_using_dma"
+  10003ae57: "%s: send patch failed, terminate"
+  10003ae78: "%s: send patch SUCCESS %d"
+  10003ae92: "%s %d: wait IRQ fail!!"
+  10003aec6: "%s: send dl cmd - "
+  10003aed9: "%s: send wmd dl cmd failed, terminate!"
+  10003af7f: "%s bdev is NULL"
+  10003af8f: "%s priv setting is NULL"
+  10003afa7: "[ERR] bdev is NULL"
+  10003afba: "Failed to register BT device!
+"
+  10003b01e: "[ERR] btmtk_main_cif_initialize failed, do chip reset!!!"
+  10003b057: "[ERR] btmtk_main_cif_initialize failed!"
+  10003b08e: "Error: card or function is NULL!"
+  10003b0af: "%s: pci_enable_device failed!"
+  10003b0e5: "%s: DMA mask failed, errno=%d"
+  10003b103: "%s: Request PCI resource failed, errno=%d!"
+  10003b1a2: "%s: failed, ret = %d"
+  10003b1c3: "btmtk_cif_allocate_memory"
+  10003b275: "%s: bdev->snapshot_buf_dma = 0x%llx"
+  10003b36a: "Alloc Fail at TX %d"
+  10003b37e: "Alloc P_Addr = 0x%llx"
+  10003b394: "Alloc Fail at RX %d"
+  10003b3e5: "%s: cif_dev is NULL!"
+  10003b414: "%s: free dma buffer in INIT"
+  10003b430: "btmtk_pci_free_dma_buffer"
+  10003b4ab: "%s: MMIO reg image addr is incorrect, img_addr= 0x%llx"
+  10003b4e2: "%s: MMIO reg image size is incorrect, rom_patch_len= %d"
+  10003b51a: "%s: image addr and image size check pass"
+  10003b55f: "tlsf_check"
+  10003b56a: "gl_tlsf.cpp"
+  10003b576: "!sl_map && "second-level map must be null""
+  10003b5a1: "block == &control->block_null && "block list must be null""
+  10003b60c: "block != &control->block_null && "block should not be null""
+  10003b7b3: "%s@%d:tlsf_add_pool: Memory must be aligned by %u bytes.
+"
+  10003b7ed: "tlsf_add_pool"
+  10003b7fb: "%s@%d:tlsf_add_pool: Memory size must be between 0x%x and 0x%x00 bytes.
+"
+  10003b844: "tlsf_remove_pool"
+  10003b8e1: "%s@%d:tlsf_create: Memory must be aligned to %u bytes.
+"
+  10003b919: "tlsf_create"
+  10003b925: "tlsf_memalign"
+  10003b95e: "tlsf_free"
+  10003b9a0: "tlsf_realloc"
+  10003bad2: "current && "free list cannot have a null entry""
+  10003bb76: "prev && "prev_free field can not be null""
+  10003bba0: "next && "next_free field can not be null""
+  10003bc15: "sl_map && "internal error - second level bitmap is null""
+  10003bd3e: "block_size(remaining) >= block_size_min && "block split with invalid size""
+  10003bda4: "prev && "prev physical block can't be null""
+  10003be6b: "next && "next physical block can't be null""
+  10003bfbe: "subsys reset failed, do whole chip reset!"
+  10003bfe8: "btmtk init failed!"
+  10003bffb: "btmtk load rom patch failed!"
+  10003c0cf: "hci_unregister_dev"
+  10003c0e2: "gl_hci.cpp"
+  10003c0ed: "g_hci_dev == hdev"
+  10003c136: "hci_ipc_close"
+  10003c149: "hci_ipc_send_frame"
+  10003c15c: "hci_packet_matches_protocol(data[0], protocol)"
+  10003c1ae: "%s@%d:Failed to send frame due to err:%x"
+  10003c1d7: "%s@%d:failed to send host sleep cmd
+"
+  10003c1fc: "hci_ipc_handle_power_state"
+  10003c231: "gDefaultQueue != NULL"
+  10003c558: "%s@%d:kAppleSunriseHALEventPortError"
+  10003c5a4: "%s@%d:kAppleSunriseHALEventInvalidTTBR"
+  10003c5cb: "%s@%d:kAppleSunriseHALEventInvalidCTE"
+  10003c5f1: "%s@%d:kAppleSunriseHALEventInvalidSTE"
+  10003c634: "request_firmware"
+  10003c645: "gl_firmware.cpp"
+  10003c661: "Requesting firmware file:%s"
+  10003c67d: "%s: FW image info not valid"
+  10003c6b3: "gProvider != NULL"
+  10003c6c5: "gIntAction == NULL"
+  10003c832: "report fault failed with error %d"
+  10003c868: "no control driver to send time sync info, bailing out
+"
+  10003c8bb: "%s faill to send utc time sync cmd ret %d"
+  10003c920: "%s faill to enable FW logging ret = %d"
+  10003c9ca: "%s g_sbdev null"
+  10003c9da: "btmtk_send_host_sleep_cmd"
+  10003c9f4: "%s faill to send"
+  10003ca31: "btmtk_main_send_cmd error"
+  10003ca8a: "address compare fail"
+  10003ca9f: "compare rxbuf format fail"
+  10003caea: "%s: bdev is NULL"
+  10003cb5a: "SEND_ASSERT"
+  10003cb6d: "ERROR"
+  10003cb73: "%s: new_state invalid(%d)"
+  10003cbdd: "btmtk_free_debug_reg_struct"
+  10003cbf9: "btmtk_clean_debug_reg_file"
+  10003cc4a: "%s: regnum is NULL"
+  10003cc5d: "%s: Allocate memory fail"
+  10003cc76: "%s: kstrtoul fail: %d"
+  10003ccf8: "DEBUG_REG_"
+  10003cd03: "DEBUG_REG_NOTE_"
+  10003cd6b: "%s: debug reg num is %d"
+  10003cdab: "%sEND_%02d"
+  10003cdb6: "%s: %s not find, check debug sop file format."
+  10003cde4: "%s: %s kstrtou8 fail: %d"
+  10003ce18: "%s: NULL for last line, wrong format"
+  10003ce7a: "%s: reg %s kstrtoul fail: %d"
+  10003ce97: "%s: reg %s kstrtou8 fail: %d"
+  10003cfde: "HCI %s Dump: Using A5 A5 to separator the head 32 bytes and the tail 32 bytes data"
+  10003d04f: "btmtk_hci_snoop_save"
+  10003d08c: "%s, bdev is NULL!"
+  10003d09e: "%s: ipc data length check fail, return"
+  10003d0c5: "Frame reassembly failed (%d)"
+  10003d0e2: "%s, btmtk_sdio_set_audio_slave error(%d)"
+  10003d123: "%s, btmtk_sdio_set_audio_pin_mux error(%d)"
+  10003d15d: "%s, bdev or workqueue is invalid!"
+  10003d19f: "%s Drop by driver, don't send to stack"
+  10003d1d5: "btmtk_main_send_cmd"
+  10003d1e9: "%s: FW dumping ongoing, don't send any cmd to FW!!!"
+  10003d21d: "%s allocate skb failed!!"
+  10003d236: "%s send_and_recv failed!!"
+  10003d2a7: "%s: kmalloc failed!! error code = %d"
+  10003d2cc: "%s: section_num 0x%08x is an error value"
+  10003d314: "%s: rom patch length check fail, data len = 0x%08x, load rom patch len = 0x%08x"
+  10003d37f: "btmtk_send_hw_err_to_host"
+  10003d3f3: "%s, fwbuf is NULL!"
+  10003d45a: "%s: alloc memory failed"
+  10003d4c9: "%s: patch_status error"
+  10003d534: "%s: btmtk_load_fw_patch_using_dma!"
+  10003d557: "%s: btmtk_load_fw_patch_using_dma failed!"
+  10003d5a8: "%s: btmtk_load_fw_patch_using_wmt_cmd failed!"
+  10003d630: "%s: please assign a rom patch(/etc/firmware/%s)or(/lib/firmware/%s)"
+  10003d674: "%s, btmtk_load_rom_patch_connac3 failed!, bin type is 0x%08x"
+  10003d6c6: "btmtk_load_rom_patch_connac3"
+  10003d7ee: "%s: rom patch length check fail, retyrn"
+  10003d816: "%s, btmtk_send_fw_rom_patch_79xx failed!"
+  10003d83f: "%s failed!, bin type is 0x%08x"
+  10003d85e: "%s, calibration restore failed!"
+  10003d8b2: "%s: btmtk_load_rom_patch bt patch failed!"
+  10003d938: "btmtk_allocate_dev_memory"
+  10003d968: "%s: bdev is NULL !"
+  10003d97b: "btmtk_send_wmt_power_on_cmd"
+  10003d9cd: "btmtk_send_wmt_power_off_cmd"
+  10003daff: "%s: g_data is NULL!!"
+  10003db58: "%s: request_firmware fail, maybe file %s not exist, err = %d, fw_entry = %p"
+  10003dba4: "%s: setting file request_firmware size %zu success"
+  10003dbd7: "%s: kzalloc size %zu failed!!"
+  10003dc1b: "btmtk_usb_load_code_from_setting_files %s failed!!"
+  10003dc6d: "read chip id failed"
+  10003dc81: "btmtk_cif_chip_register failed"
+  10003dca0: "%s, btmtk_cap_init error(%d)"
+  10003dd27: "btmtk_send_init_cmds"
+  10003dd3c: "btmtk_send_deinit_cmds"
+  10003dd53: "Power off failed, reset it"
+  10003dd6e: "%s: gsbdev is NULL 
+"
+  10003dd9e: "%s: receive_buf is NULL 
+"
+  10003ddd4: "btmtk_hci_ipc_trigger_core_dump"
+  10003ddf4: "g_sbdev != NULL"
+  10003de04: "g_sbdev NULL, bail out
+"
+  10003de64: "btmtk_send_assert_cmd"
+  10003de7a: "%s: FW dumping already or in suspend state don't send assert, state = %d!!!"
+  10003dec6: "%s failed!!"
+  10003df2e: "%s: bdev is invalid"
+  10003df9f: "%s: pre_open fail"
+  10003dffa: "%s, cif_open failed"
+  10003e00e: "bt_open_handler fail"
+  10003e02c: "btmtk_free_hci_device"
+  10003e070: "btmtk_allocate_hci_device"
+  10003e08a: "%s, hdev is NULL!"
+  10003e0f0: "%s, bdev->workqueue is NULL!"
+  10003e127: "btmtk_register_hci_device"
+  10003e174: "btmtk_deregister_hci_device"
+  10003e190: "btmtk_main_allocate_memory failed!"
+  10003e1b3: "btmtk_allocate_hci_device failed!"
+  10003e1d5: "btmtk_cap_init failed, do chip reset!"
+  10003e1fb: "btmtk_cap_init failed!"
+  10003e24e: "*** STPBTFWLOG registration failed(%d)! ***"
+  10003e28b: "btmtk_initialize_debug_reg_items"
+  10003e2bc: "%s, bdev is invalid"
+  10003e2d0: "%s alloc failed!"
+  10003e2e1: "%s,skb is invalid, buffer[0] = 0x%02X!"
+  10003e308: "%s, skb_put failed. Len = %d!"
+  10003e326: "%s, type is invalid!"
+  10003e3e6: "%s: invalid parameter!"
+  10003e3fd: "btmtk_send_wmt_download_cmd"
+  10003e59b: "btmtk_send_fw_rom_patch_79xx"
+  10003e67f: "%s, parameter is invalid!"
+  10003e6c1: "%s: alloc memory fail (bdev->sectionMap_table)"
+  10003e7dc: "%s: kstrtoul failed %s!"
+  10003eb7b: "%s: text param is invalid!"
+  10003ebc1: "%s: It's invalid bt cfg item
+"
+  10003ebdf: "%s: item_value is NULL!"
+  10003ec17: "%s: kstrtoul failed!"
+  10003ec80: "%s: bdev is invalid!"
+  10003ecee: "bt_send_frame"
+  10003ecfc: "%s, bdev is invalid!"
+  10003ed11: "%s: length check fail,return"
+  10003ede9: "%s: fail"
+  10003ee7a: "btmtk_main_allocate_memory"
+  10003ee95: "%s: alloc memory fail (bdev->rom_patch_bin_file_name)"
+  10003eecb: "%s: alloc memory fail (bdev->io_buf)"
+  10003eef0: "%s: alloc memory fail (bdev->bt_cfg_file_name)"
+  10003ef1f: "%s: alloc memory fail (bdev->country_file_name)"
+  10003efee: "%s g_data is NULL"
+  1000400d4: "AppleSunriseFirmwareLoader"
+  10004409d: "AppleSunriseBluetooth: MemAlloc func: %s count: %llu
+"
+  1000440d3: "%s@%d:MemAlloc func: %s count: %llu
+"
+  10004413b: "AppleSunriseBluetooth: MemAlloc func: %s ; count: %llu
+"
+  100044173: "%s@%d:MemAlloc func: %s ; count: %llu
+"
+  10004436b: "AppleSunriseBluetooth: %s allocator:%p"
+  100044392: "%s@%d:%s allocator:%p"
+  10004442a: "AppleSunriseBluetooth: Got a null completion."
+  100044458: "%s@%d:Got a null completion."
+  100044475: "AppleSunriseBluetooth: invalid ring elem size %zu"
+  1000444a7: "%s@%d:invalid ring elem size %zu"
+  1000444c8: "AppleSunriseBluetooth: invalid header size %zu"
+  1000444f7: "%s@%d:invalid header size %zu"
+  100044515: "AppleSunriseBluetooth: invalid num of element %zu"
+  100044547: "%s@%d:invalid num of element %zu"
+  1000446a7: "AppleSunriseBluetooth: ivars is NULL"
+  1000446cc: "%s@%d:ivars is NULL"
+  10004478e: "AppleSunriseBluetooth: Failed to write with ret:%x"
+  1000447c1: "%s@%d:Failed to write with ret:%x"
+  1000449b4: "AppleSunriseBluetooth: FLR failed escalate to SoC Reset"
+  1000449ec: "%s@%d:FLR failed escalate to SoC Reset"
+  100044a13: "AppleSunriseBluetooth: skip sendImage in power off state"
+  100044a4c: "%s@%d:skip sendImage in power off state"
+  100044a74: "AppleSunriseBluetooth: skip sendImage in SoC Reset"
+  100044aa7: "%s@%d:skip sendImage in SoC Reset"
+  100044bb4: "AppleSunriseBluetooth: %s: Faild to start"
+  100044bde: "%s@%d:%s: Faild to start"
+  100044bf7: "AppleSunriseBluetooth: (Non-fatal) Failed to create HAL client due to:%x"
+  100044c40: "%s@%d:(Non-fatal) Failed to create HAL client due to:%x"
+  100044cff: "AppleSunriseBluetooth: Failed to init IPC with ret:0x%x"
+  100044d37: "%s@%d:Failed to init IPC with ret:0x%x"
+  100044d5e: "AppleSunriseBluetooth: Failed to create %s: 0x%x"
+  100044d8f: "%s@%d:Failed to create %s: 0x%x"
+  100044daf: "AppleSunriseBluetooth: Failed to create UserClientProperties with error: 0x%08x."
+  100044e00: "%s@%d:Failed to create UserClientProperties with error: 0x%08x."
+  100044e40: "AppleSunriseBluetooth: Failed to cast new client."
+  100044e72: "%s@%d:Failed to cast new client."
+  100044f15: "AppleSunriseBluetooth: NULL pipe"
+  100044f36: "%s@%d:NULL pipe"
+  100044f46: "AppleSunriseBluetooth:  Failed to create stream
+"
+  100044f77: "%s@%d: Failed to create stream
+"
+  100045053: "AppleSunriseBluetooth: %s - Error: Debug dump buffer allocation
+"
+  100045094: "%s@%d:%s - Error: Debug dump buffer allocation
+"
+  100045123: "AppleSunriseBluetooth: notifyError msg:%d"
+  10004514d: "%s@%d:notifyError msg:%d"
+  1000451b3: "AppleSunriseBluetooth: Invalid Rom Ver = %x"
+  1000451df: "%s@%d:Invalid Rom Ver = %x"
+  100045582: "AppleSunriseBluetooth: PROCESS_SOC_RESET_START failed status %d
+"
+  1000455c3: "%s@%d:PROCESS_SOC_RESET_START failed status %d
+"
+  1000455f3: "AppleSunriseBluetooth: PROCESS_SOC_RESET_END failed, status %d
+"
+  100045633: "%s@%d:PROCESS_SOC_RESET_END failed, status %d
+"
+  100045728: "AppleSunriseBluetooth: tlsf_add_pool: Memory must be aligned by %u bytes.
+"
+  100045773: "%s@%d:tlsf_add_pool: Memory must be aligned by %u bytes.
+"
+  1000457ad: "AppleSunriseBluetooth: tlsf_add_pool: Memory size must be between 0x%x and 0x%x00 bytes.
+"
+  100045807: "%s@%d:tlsf_add_pool: Memory size must be between 0x%x and 0x%x00 bytes.
+"
+  100045850: "AppleSunriseBluetooth: tlsf_create: Memory must be aligned to %u bytes.
+"
+  100045899: "%s@%d:tlsf_create: Memory must be aligned to %u bytes.
+"
+  100045971: "AppleSunriseBluetooth: Failed to send frame due to err:%x"
+  1000459ab: "%s@%d:Failed to send frame due to err:%x"
+  1000459d4: "AppleSunriseBluetooth: failed to send host sleep cmd
+"
+  100045a0a: "%s@%d:failed to send host sleep cmd
+"
+  100045eca: "AppleSunriseBluetooth: kAppleSunriseHALEventPortError"
+  100045f00: "%s@%d:kAppleSunriseHALEventPortError"
+  100045f84: "AppleSunriseBluetooth: kAppleSunriseHALEventInvalidTTBR"
+  100045fbc: "%s@%d:kAppleSunriseHALEventInvalidTTBR"
+  100045fe3: "AppleSunriseBluetooth: kAppleSunriseHALEventInvalidCTE"
+  10004601a: "%s@%d:kAppleSunriseHALEventInvalidCTE"
+  100046040: "AppleSunriseBluetooth: kAppleSunriseHALEventInvalidSTE"
+  100046077: "%s@%d:kAppleSunriseHALEventInvalidSTE"
+  100055341: "BTDMA2AP_GALS_SLV_DBG"
+  100055589: "PDMA2AP_GALS_SLV_DBG"
+  100055a19: "BGFSYS status(bgf_bt_debug_log)"
+  100055c61: "BGFSYS status(bgf_bt_debug_log)"
+  100055ea9: "BTDMA2AP_GALS_SLV_DBG"
+  1000560f1: "PDMA2AP_GALS_SLV_DBG"
+  100057a09: "debug CR read axi slv"
+  100059569: "g_bt_hif_debug"
+  1000597b1: "g_bt_hif_debug"
+  10005b375: "BTDMA internal status"
+  10005b5bd: "BTDMA internal status"
+  10005b805: "BTDMA internal status"
+  100078319: "_IOMallocTyped"
+  100078328: "_IOMallocZeroTyped"
+  1000783f0: "_PE_i_can_has_debugger"
+  100078434: "__Z16OSObjectAllocateP11OSMetaClassPP8OSObject"
+  1000784a1: "__ZN12IODMACommand11CompleteDMAEyPFiP15OSMetaClassBase5IORPCE"
+  1000784df: "__ZN12IODMACommand13PrepareForDMAEyP18IOMemoryDescriptoryyPyPjP16IOAddressSegmentPFiP15OSMetaClassBase5IORPCE"
+  10007854d: "__ZN12IODMACommand6CreateEP9IOServiceyPK25IODMACommandSpecificationPPS_"
+  10007921b: "__ZN9IOService34SendIOMessageServicePropertyChangeEPFiP15OSMetaClassBase5IORPCE"
+  100079462: "___assert_rtn"
+  10007947e: "___stack_chk_fail"
+  1000794df: "_kdebug_is_enabled"
+  1000794f2: "_kdebug_trace"
+  10007954f: "_panic"
+  10007999c: "__ZN11CCLogStream8logDebugEPKcz"
+  100079bbb: "__NSConcreteStackBlock"
+  100079e2b: "FirmwareLoader_Class"
+  10007a3b5: "1notifyErrorEj"
+  10007b24e: "2LoadFirmwareEPKcPPKvPm"
+  10007b268: "5ReleaseFirmwareEv"
+  10007b559: "endImageEPS_PvP27IOUserClientMethodArguments"
+  10007b7a5: "6AppleSunriseFirmwareLoader"
+  10007bbe6: "5AppleSunriseFirmwareLoaderMetaClass"
+  10007c0ec: "6AppleSunriseFirmwareLoader"
+  10007c220: "5AppleSunriseFirmwareLoaderMetaClass"
+  10007c5d4: "6AppleSunriseFirmwareLoader4"
+  10007c8f4: "kalMemAlloc"
+  10007ca33: "hci_device"
+  10007cb9c: "send_calibration"
+  10007cc24: "lean_debug_reg_file"
+  10007cc65: "eregister_hci_device"
+  10007cd5c: "hci_device"
+  10007d0b0: "debug_sop_register"
+  10007d14c: "send_cmd"
+  10007d1da: "coredump_dma"
+  10007d1e9: "image_addr_dma"
+  10007d529: "coredump_debug_cr"
+  10007d53d: "debug_sop"
+  10007d5ec: "check_dma_hang"
+  10007d8d0: "ister_hci_device"
+  10007da4c: "assert_cmd"
+  10007db24: "allocate_"
+  10007dc20: "heck_wobx_debug_"
+  10007dc8a: "v_alloc_skb"
+  10007ddb2: "d5b_assert_cmd"
+  10007de5c: "FirmwareLoaderMetaClass"
+  10007e345: "debug_SOP"
+  10007e42d: "notify_error"
+  10007e4c7: "alloc_dev"
+  10007e5e9: "ZAlloc"
+  10007e618: "GetMaxDMABits"
+  10007e634: "SetMaxDMABits"
+  10007e874: "ma_mapping_error"
+  10007e95e: "alloc"
+  10007eab6: "alloc_consistent"
+  10007eca5: "firmware"
+  10007ecdc: "lease_firmware"
+  10007f1be: "alloc"
+  10007f1e6: "alloc"
+  10007f462: "assert_cmd"
+  10007f5b3: "JTAGDetectEnable"
+  100085582: "_AppleSunriseFirmwareLoader_Class"
+  100085603: "_JTAGDetectEnable"
+  10008589d: "__ZN21AppleSunriseBluetooth11notifyErrorEj"
+  10008714e: "__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm"
+  100087187: "__ZN26AppleSunriseFirmwareLoader15ReleaseFirmwareEv"
+  1000871bb: "__ZN26AppleSunriseFirmwareLoader4freeEv"
+  1000871e3: "__ZN26AppleSunriseFirmwareLoader4initEv"
+  10008720b: "__ZN26AppleSunriseFirmwareLoader6CreateEv"
+  100087235: "__ZN26AppleSunriseFirmwareLoader8DispatchE5IORPC"
+  100087266: "__ZN26AppleSunriseFirmwareLoader9_DispatchEPS_5IORPC"
+  1000876cb: "__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments"
+  100087dc9: "__ZN35AppleSunriseFirmwareLoaderMetaClass3NewEP8OSObject"
+  100087e02: "__ZN35AppleSunriseFirmwareLoaderMetaClass8DispatchE5IORPC"
+  100088595: "__ZTV26AppleSunriseFirmwareLoader"
+  1000886c0: "__ZTV35AppleSunriseFirmwareLoaderMetaClass"
+  100088a93: "__ZThn24_N26AppleSunriseFirmwareLoader4freeEv"
+  100088ac1: "__ZThn24_N26AppleSunriseFirmwareLoader4initEv"
+  100088dad: "___kalMemAlloc"
+  100088e6c: "_alloc_workqueue"
+  100088f25: "_btmtk_allocate_dev_memory"
+  100088f40: "_btmtk_allocate_hci_device"
+  1000890c3: "_btmtk_cif_send_calibration"
+  10008911c: "_btmtk_clean_debug_reg_file"
+  10008918b: "_btmtk_deregister_hci_device"
+  100089238: "_btmtk_free_debug_reg_struct"
+  10008929f: "_btmtk_free_hci_device"
+  100089336: "_btmtk_get_debug_SOP"
+  10008934b: "_btmtk_get_debug_SOP_data"
+  100089401: "_btmtk_hci_ipc_halt_trx"
+  100089419: "_btmtk_hci_ipc_trigger_core_dump"
+  10008943a: "_btmtk_hci_snoop_print"
+  100089451: "_btmtk_hci_snoop_print_to_log"
+  10008946f: "_btmtk_hci_snoop_save"
+  1000895ea: "_btmtk_load_debug_sop_register"
+  10008969c: "_btmtk_load_rom_patch_connac3"
+  100089735: "_btmtk_main_send_cmd"
+  100089832: "_btmtk_pci_ipc_free_coredump_dma"
+  100089853: "_btmtk_pci_ipc_free_image_addr_dma"
+  10008991a: "_btmtk_pci_send_message_all_rings"
+  10008993c: "_btmtk_pci_send_message_snapshot_trap"
+  100089962: "_btmtk_pci_send_message_time_sync"
+  100089984: "_btmtk_pci_send_message_update"
+  100089c33: "_btmtk_pcie_dump_coredump_debug_cr"
+  100089c56: "_btmtk_pcie_dump_debug_sop"
+  100089d31: "_btmtk_pcie_ipc_check_dma_hang"
+  100089e94: "_btmtk_pcie_send_and_recv"
+  100089eae: "_btmtk_pcie_send_cmd"
+  100089f87: "_btmtk_recv_error_handler_common"
+  10008a007: "_btmtk_register_hci_device"
+  10008a10e: "_btmtk_send_assert_cmd"
+  10008a125: "_btmtk_send_cmd_to_fw"
+  10008a13b: "_btmtk_send_deinit_cmds"
+  10008a153: "_btmtk_send_host_sleep_cmd"
+  10008a16e: "_btmtk_send_hw_err_to_host"
+  10008a189: "_btmtk_send_init_cmds"
+  10008a19f: "_btmtk_send_ipc_time_sync_message"
+  10008a1c1: "_btmtk_send_wmt_power_off_cmd"
+  10008a1df: "_btmtk_send_wmt_power_on_cmd"
+  10008a2c2: "_check_wobx_debug_cmd"
+  10008a2d8: "_check_wobx_debug_evt"
+  10008a31c: "_debug_sop_fabric"
+  10008a351: "_dev_alloc_skb"
+  10008a3fe: "_fd5b_assert_cmd"
+  10008a4c8: "_gAppleSunriseFirmwareLoaderMetaClass"
+  10008a874: "_gSerialQueueHCI"
+  10008a939: "_hci_alloc_dev"
+  10008a948: "_hci_free_dev"
+  10008a956: "_hci_ipc_close"
+  10008a965: "_hci_ipc_get_debug_SOP"
+  10008a97c: "_hci_ipc_get_fabric_info"
+  10008a995: "_hci_ipc_halt_transfers"
+  10008a9ad: "_hci_ipc_handle_power_state"
+  10008a9c9: "_hci_ipc_irq_timestamp_Dump"
+  10008a9e5: "_hci_ipc_notify_error"
+  10008a9fb: "_hci_ipc_open"
+  10008aa09: "_hci_ipc_send_frame"
+  10008aa1d: "_hci_ipc_set_core_dump_reason"
+  10008aa3b: "_hci_ipc_trigger_core_dump"
+  10008aa56: "_hci_ipc_wait_for_coredump"
+  10008aa71: "_hci_ipc_wait_for_ready"
+  10008aa89: "_hci_pkt2proto"
+  10008aa98: "_hci_recv_frame"
+  10008aaa8: "_hci_register_dev"
+  10008aaba: "_hci_reset_cmd"
+  10008aac9: "_hci_reset_evt"
+  10008aad8: "_hci_unregister_dev"
+  10008ab20: "_jtag_detect_enable"
+  10008ab34: "_kalGetMaxDMABits"
+  10008abb4: "_kalMemZAlloc"
+  10008abcd: "_kalSetMaxDMABits"
+  10008ad37: "_pci_alloc_consistent"
+  10008ada5: "_pci_dma_mapping_error"
+  10008af02: "_pci_resource_alloc"
+  10008af5e: "_pci_set_dma_mask"
+  10008b11e: "_release_firmware"
+  10008b13e: "_request_firmware"
+  10008b1ea: "_send_time_sync_info"
+  10008b1ff: "_send_time_sync_message"
+  10008b48f: "_test"
+  10008b4b1: "_tlsf_add_pool"
+  10008b4c0: "_tlsf_align_size"
+  10008b4d1: "_tlsf_alloc_overhead"
+  10008b4e6: "_tlsf_block_size"
+  10008b4f7: "_tlsf_block_size_max"
+  10008b50c: "_tlsf_block_size_min"
+  10008b521: "_tlsf_check"
+  10008b52d: "_tlsf_check_pool"
+  10008b53e: "_tlsf_create"
+  10008b54b: "_tlsf_create_with_pool"
+  10008b562: "_tlsf_destroy"
+  10008b570: "_tlsf_free"
+  10008b57b: "_tlsf_get_pool"
+  10008b58a: "_tlsf_malloc"
+  10008b597: "_tlsf_memalign"
+  10008b5a6: "_tlsf_pool_overhead"
+  10008b5ba: "_tlsf_realloc"
+  10008b5c8: "_tlsf_remove_pool"
+  10008b5da: "_tlsf_size"
+  10008b5e5: "_tlsf_walk_pool"
+  10008b763: "_wmt_assert_cmd"
+  10008b8be: "_IOMallocTyped"
+  10008b8cd: "_IOMallocZeroTyped"
+  10008b9a3: "_PE_i_can_has_debugger"
+  10008b9e7: "__NSConcreteStackBlock"
+  10008b9fe: "__Z16OSObjectAllocateP11OSMetaClassPP8OSObject"
+  10008bad6: "__ZN11CCLogStream8logDebugEPKcz"
+  10008beb8: "__ZN12IODMACommand11CompleteDMAEyPFiP15OSMetaClassBase5IORPCE"
+  10008bef6: "__ZN12IODMACommand13PrepareForDMAEyP18IOMemoryDescriptoryyPyPjP16IOAddressSegmentPFiP15OSMetaClassBase5IORPCE"
+  10008bf64: "__ZN12IODMACommand6CreateEP9IOServiceyPK25IODMACommandSpecificationPPS_"
+  10008ce09: "__ZN9IOService34SendIOMessageServicePropertyChangeEPFiP15OSMetaClassBase5IORPCE"
+  10008d145: "___assert_rtn"
+  10008d161: "___stack_chk_fail"
+  10008d294: "_kdebug_is_enabled"
+  10008d2a7: "_kdebug_trace"
+  10008d304: "_panic"
+  10008d433: "__ZL18kalMemTrackerAllocPKc"
+  10008da53: "_btmtk_pci_free_tx_cell_dma_buffer"
+  10008da76: "_btmtk_pci_free_rx_cell_dma_buffer"
+  10008dad1: "_btmtk_pcie_load_fw_patch_using_dma"
+  10008df18: "_btmtk_send_wmt_download_cmd"
+  10008df58: "_btmtk_send_fw_rom_patch_79xx"
+  10008dfd7: "_bt_send_frame"
+  10008e317: "__ZL30AppleSunriseFirmwareLoader_NewP11OSMetaClass"
+  10008e46d: "__ZN26AppleSunriseFirmwareLoader4initEv.cold.1"
+  10008e49c: "__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.1"
+  10008e4dc: "__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.2"
+  10008e51c: "__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.3"
+  10008e55c: "__ZN26AppleSunriseFirmwareLoader12LoadFirmwareEPKcPPKvPm.cold.4"
+  10008e59c: "__ZN26AppleSunriseFirmwareLoader15ReleaseFirmwareEv.cold.1"
+  10008e77a: "_kalSetMaxDMABits.cold.1"
+  10008e793: "_kalSetMaxDMABits.cold.2"
+  10008e7ac: "_kalSetMaxDMABits.cold.3"
+  10008e7c5: "_kalSetMaxDMABits.cold.4"
+  10008e7de: "_kalGetMaxDMABits.cold.1"
+  10008e7f7: "___kalMemAlloc.cold.1"
+  10008e80d: "___kalMemAlloc.cold.2"
+  10008f261: "__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.1"
+  10008f2b8: "__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.2"
+  10008f30f: "__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.3"
+  10008f366: "__ZN27AppleSunriseBluetoothClient9SendImageEPS_PvP27IOUserClientMethodArguments.cold.4"
+  10008fb3d: "__ZN21AppleSunriseBluetooth11notifyErrorEj.cold.1"
+  10008ff9a: "_pci_dma_mapping_error.cold.1"
+  100090056: "_tlsf_check.cold.1"
+  100090069: "_tlsf_walk_pool.cold.1"
+  1000900ae: "_tlsf_remove_pool.cold.1"
+  10009013e: "_tlsf_realloc.cold.1"
+  100090153: "_tlsf_realloc.cold.3"
+  100090168: "_tlsf_check.cold.2"
+  10009017b: "_tlsf_check.cold.3"
+  10009018e: "_tlsf_check.cold.4"
+  1000901a1: "_tlsf_check.cold.5"
+  1000901b4: "_tlsf_check.cold.6"
+  1000901c7: "_tlsf_check.cold.7"
+  1000901da: "_tlsf_check.cold.8"
+  1000901ed: "_tlsf_check.cold.9"
+  100090200: "_tlsf_check.cold.10"
+  100090214: "_tlsf_check.cold.11"
+  100090292: "_tlsf_add_pool.cold.1"
+  1000902a8: "_tlsf_add_pool.cold.2"
+  10009032a: "_tlsf_remove_pool.cold.2"
+  100090343: "_tlsf_remove_pool.cold.3"
+  10009035c: "_tlsf_remove_pool.cold.4"
+  1000903ef: "_tlsf_create.cold.1"
+  1000904f6: "_tlsf_memalign.cold.1"
+  10009050c: "_tlsf_memalign.cold.2"
+  100090522: "_tlsf_free.cold.1"
+  100090534: "_tlsf_free.cold.2"
+  100090546: "_tlsf_free.cold.3"
+  100090592: "_tlsf_realloc.cold.2"
+  10009062b: "_hci_unregister_dev.cold.1"
+  100090646: "_hci_ipc_close.cold.1"
+  10009065c: "_hci_ipc_send_frame.cold.1"
+  100090677: "_hci_ipc_send_frame.cold.2"
+  100090692: "_hci_ipc_send_frame.cold.3"
+  1000906ad: "_hci_ipc_handle_power_state.cold.1"
+  100090f6c: "_request_firmware.cold.1"
+  100090f85: "_request_firmware.cold.2"
+  1000910c9: "_btmtk_main_send_cmd.cold.1"
+  10009110a: "_btmtk_hci_ipc_trigger_core_dump.cold.1"
+  100091436: "__ZL45OSClassDescription_AppleSunriseFirmwareLoader"
+  1000919f8: "_gAppleSunriseFirmwareLoader_Declaration"
+  100091b2c: "__ZL18gMaxDMAAddressBits"
+  100091b82: "__ZZN21AppleSunriseBluetooth16isLoggingEnabledEvE10debuggable"
+  100091c5d: "_btmtk_image_buffer_mutex"
+  100091c99: "__ZL9g_hci_dev"
