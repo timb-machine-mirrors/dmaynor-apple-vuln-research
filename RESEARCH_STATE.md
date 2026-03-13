@@ -3,6 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-13
+## Current Phase: 12 — High-Value Vulnerability Deep Dives
 
 ---
 
@@ -380,3 +381,24 @@
 - [x] Test if MKB functions route through different authorization than IOKit selectors — YES: MKB info queries bypass IOKit entitlement checks entirely. MKBGetDeviceConfigurations/MKBGetDeviceLockStateInfo return full policy+state from unprivileged
 - [x] Probe keybag operations accessible without entitlements via MKB API — 8 info queries work: lock state, content protection, unlock history, screen lock. 2 dict queries return FULL passcode policy (MaxUnlockAttempts=10, GracePeriod=300, UUIDs, BackOffDelay=5) and keybag state (failed attempts counter, backoff, lock state, FSM state). MKBGetPolicyStatus properly denied (-17)
 - [x] Document findings — findings/os/mobilekeybag-unprivileged-access.md
+
+## Phase 12: High-Value Vulnerability Deep Dives
+
+### 12.1 ANE aned Symlink File Read Exploitation
+- [~] Investigate side-channel content extraction — timing oracle (does file size affect response time?), error message oracle (do different file types produce different errors?), crash behavior on special files
+- [ ] Test aned symlink following with /dev/ special files, named pipes, large files — can we hang or crash the daemon?
+- [ ] Probe all 13 unrestricted XPC methods for path traversal / symlink following beyond compileModel
+- [ ] Attempt content extraction via aned cache files (/Library/Caches/com.apple.aned/) — does aned write partial content to cache?
+- [ ] Document findings
+
+### 12.2 Unsandboxed Root Daemon XPC Probing
+- [ ] Enumerate all unsandboxed root daemons with accessible XPC services
+- [ ] Probe alwaysonexclavesd XPC interface — what methods are exposed, what can unprivileged callers invoke?
+- [ ] Probe other high-value unsandboxed daemons identified in enumeration
+- [ ] Document findings
+
+### 12.3 ANECompilerService Crash Analysis
+- [ ] Reproduce ANECompilerService crash with rapid compilation requests
+- [ ] Analyze crash logs — assertion, memory corruption, or resource exhaustion?
+- [ ] Determine if crash affects aned (parent) or only the XPC service
+- [ ] Document findings
