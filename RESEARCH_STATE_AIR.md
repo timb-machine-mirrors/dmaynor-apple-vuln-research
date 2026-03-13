@@ -68,12 +68,13 @@
 - [x] Test screen capture injection — intelligencecontextd has kTCCServiceScreenCapture+noprompt, screen content fed to context pipeline
 - [x] Document findings — findings-air-m5/os/intelligence-tool-execution-poc.md
 
-## Phase 8.7: M5 Comprehensive UserClient Access Audit 🔄 IN PROGRESS
+## Phase 8.7: M5 Comprehensive UserClient Access Audit ✅ COMPLETE
 ### 8.7.1 Full IOKit UserClient Sweep
-- [~] Enumerate ALL IOKit services with UserClient classes on M5
-- [ ] Test IOServiceOpen from unprivileged (type 0-3) for every matchable service
-- [ ] Identify all services that open without entitlements
-- [ ] For opened services, test external method selectors (0-31) to find reachable methods
-- [ ] Compare results with Neo Phase 5.4 (240 unprotected UserClients)
-- [ ] Identify M5-only UserClients not present on Neo
-- [ ] Document findings — findings-air-m5/os/userclient-access-audit.md
+- [x] Enumerate ALL IOKit services with UserClient classes on M5 — 114 unique classes with UserClient factories, 109 unique UserClient types
+- [x] Test IOServiceOpen from unprivileged (type 0-3) for every matchable service — all 114 tested (sweep + targeted missing probe)
+- [x] Identify all services that open without entitlements — **62 unique services open from unprivileged** (vs Neo's 21 — broader test coverage explains difference)
+- [x] For opened services, test external method selectors (0-31) — 8 services have succeeding selectors (AKS, FDE, AES, TimeSync x4, AMFI)
+- [x] Compare results with Neo Phase 5.4 — core high-value targets identical (AKS, FDE, AES sel 2, AMFI). M5 has TB4 controller + ANS3 + more HID
+- [x] Identify M5-only UserClients — IOThunderboltControllerType7, AppleANS3CGv2Controller, AppleDeviceManagementHIDEventService
+- [x] Found: IOServiceOpen can cause unkillable process state (kernel deadlock) — potential DoS vector
+- [x] Document findings — findings-air-m5/os/userclient-access-audit.md
