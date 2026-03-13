@@ -335,10 +335,10 @@
 - [x] Document findings — findings/hw/bt-sendimage-state-machine-re.md — full state machine, header format, validation gaps, bypass analysis
 
 ### 10.2 NECP Same-Zone Type Confusion Search
-- [~] Enumerate all kernel objects allocated in kalloc.2048 zone — which types coexist with NECP clients?
-- [ ] Identify objects with function pointers or vtables in kalloc.2048 that could be corrupted via type confusion
-- [ ] Analyze if any NECP field can influence allocation into adjacent type buckets
-- [ ] Document findings — findings/os/necp-same-zone-type-search.md
+- [x] Enumerate all kernel objects allocated in kalloc.2048 zone — which types coexist with NECP clients? — 5 separate 2048-byte zones (kalloc.2048, data.kalloc.2048, data_shared.kalloc.2048, early.kalloc.2048, data.mbuf.cluster.2k). kalloc.2048 has 515 objects but kalloc_type segregates by struct type.
+- [x] Identify objects with function pointers or vtables in kalloc.2048 that could be corrupted via type confusion — NONE viable: proc_task/threads/socket/IOSurface all in DEDICATED zones (not kalloc). No function-pointer-bearing object shares a zone with NECP clients.
+- [x] Analyze if any NECP field can influence allocation into adjacent type buckets — NO: kalloc_type() site tags are compile-time, not data-dependent. NECP always goes to its type-specific sub-zone. zone_require() enforces on free.
+- [x] Document findings — findings/os/necp-same-zone-type-search.md. VERDICT: NECP type confusion NOT viable on macOS 26 — 3 independent mitigations (kalloc_type, dedicated zones, zone_require)
 
 ### 10.3 AMFI Sel 16 Boot State Transition Analysis
 - [ ] Reverse-engineer what completeSecurityBootMode actually does in TXM — state machine transitions, side effects
