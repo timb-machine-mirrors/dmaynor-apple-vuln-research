@@ -1,0 +1,75 @@
+=== AppleAVE2 / SPU Deep Probe ===
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 94044
+
+=== AppleAVE2Driver type=0: Selector Sweep 0-255 ===
+  sel   1 scalar: 0xe00002c2
+  sel   2 scalar: 0xe00002c2
+  sel   3 scalar: 0xe00002c2
+  sel   4 scalar: 0xe00002c2
+  sel   5 scalar: 0xe00002c2
+  sel   6 scalar: 0xe00002c2
+  sel   7 scalar: 0xe00002c2
+  sel   8 scalar: 0xe00002c2
+  sel   9 scalar: 0xe00002c2
+  sel  10 scalar: 0xe00002c2
+  Dispatched: 10/256 selectors
+
+=== AVE2 Struct Format Probing ===
+
+  --- sel 1 struct format testing ---
+
+  --- sel 2 struct format testing ---
+
+  --- sel 3 struct format testing ---
+
+  --- sel 4 struct format testing ---
+
+  --- sel 5 struct format testing ---
+
+  --- sel 6 struct format testing ---
+
+  --- sel 7 struct format testing ---
+
+  --- sel 8 struct format testing ---
+
+  --- sel 9 struct format testing ---
+
+  --- sel 10 struct format testing ---
+
+=== AppleAVE2Driver Memory Mapping Test ===
+
+=== AppleAVE2Driver Notification Port Test ===
+
+=== AVE2 Connection Limit Test ===
+  200+ connections allowed (no limit found)
+
+=== AppleSPUProfileDriver type=0: Selector Sweep 0-255 ===
+  sel   0 scalar: 0xe00002c2
+  sel   1 scalar: 0xe00002c2
+  sel   2 scalar: 0xe00002c2
+  sel   3 scalar: 0xe00002c2
+  sel   4 scalar: 0xe00002c2
+  sel   5 scalar: 0xe00002c2
+  sel   6 scalar: 0xe00002c2
+  sel   7 scalar: 0xe00002c2
+  sel   8 scalar: 0xe00002c2
+  sel   9 scalar: 0xe00002c2
+  sel  10 scalar: 0xe00002c2
+  sel  11 scalar: 0xe00002c2
+  Dispatched: 12/256 selectors
+
+=== SPU Struct Format Probing ===
+
+  --- sel 3 struct format testing ---
+
+  --- sel 8 struct format testing ---
+
+  --- sel 9 struct format testing ---
+
+=== AppleSPUProfileDriver Memory Mapping Test ===
+
+=== AppleSPUProfileDriver Notification Port Test ===
+  Type 0: 0xe00002e2
+
+=== Complete ===

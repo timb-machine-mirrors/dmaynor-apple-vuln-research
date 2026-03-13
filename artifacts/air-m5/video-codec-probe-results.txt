@@ -1,0 +1,576 @@
+=== Video Codec IOKit Probe ===
+MacBook Air M5 (T8142), macOS 26.3.1
+PID: 93878
+
+
+=== Probing AppleAVE2Driver ===
+  Service found: 0x1603
+  IOUserClientClass: (not set in properties)
+
+  IOServiceOpen attempts:
+  *** Type 0: OPENED (conn=0x191b) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 1: OPENED (conn=0x1927) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 2: OPENED (conn=0x1933) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 3: OPENED (conn=0x193f) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 4: OPENED (conn=0x194b) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 5: OPENED (conn=0x1957) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 6: OPENED (conn=0x1963) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 7: OPENED (conn=0x196f) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 8: OPENED (conn=0x197b) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 9: OPENED (conn=0x1987) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+  *** Type 10: OPENED (conn=0x1993) ***
+    Selector probe:
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002c2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002c2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002c2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+
+=== Probing AppleAVD ===
+  Service found: 0x199f
+  IOUserClientClass: (not set in properties)
+
+  IOServiceOpen attempts:
+  Type 0: 0xe00002c7 (unknown)
+  Type 1: 0xe00002c7 (unknown)
+  Type 2: 0xe00002c7 (unknown)
+  Type 3: 0xe00002c7 (unknown)
+
+=== Probing AppleAVEBridge ===
+  No matching service found
+
+=== All instances of AppleAVE2Driver ===
+  [0] AppleAVE2Driver (id=0x19c3)
+    IOServiceOpen type=0: 0x0
+    *** OPEN FROM UNPRIVILEGED! ***
+  Total: 1 instances
+
+=== All instances of AppleAVD ===
+  [0] AppleAVD (id=0x1643)
+    IOServiceOpen type=0: 0xe00002c7
+  Total: 1 instances
+
+=== Probing IOVideoDevice ===
+  No matching service found
+
+=== Probing AppleSPUProfileDriver ===
+  Service found: 0x1653
+  IOUserClientClass: AppleSPUProfileDriverUserClient
+
+  IOServiceOpen attempts:
+  *** Type 0: OPENED (conn=0x19f3) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 1: OPENED (conn=0x19ff) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 2: OPENED (conn=0x1903) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 3: OPENED (conn=0x1907) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 4: OPENED (conn=0x190b) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 5: OPENED (conn=0x190f) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 6: OPENED (conn=0x1913) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 7: OPENED (conn=0x1917) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 8: OPENED (conn=0x191b) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 9: OPENED (conn=0x191f) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+  *** Type 10: OPENED (conn=0x1923) ***
+    Selector probe:
+    sel  0 (scalar): 0xe00002c2
+    sel  0 (struct): 0xe00002c2
+    sel  1 (scalar): 0xe00002c2
+    sel  1 (struct): 0xe00002c2
+    sel  2 (scalar): 0xe00002c2
+    sel  2 (struct): 0xe00002c2
+    sel  3 (scalar): 0xe00002c2
+    sel  3 (struct): 0xe00002e2
+    sel  4 (scalar): 0xe00002c2
+    sel  4 (struct): 0xe00002c2
+    sel  5 (scalar): 0xe00002c2
+    sel  5 (struct): 0xe00002c2
+    sel  6 (scalar): 0xe00002c2
+    sel  6 (struct): 0xe00002c2
+    sel  7 (scalar): 0xe00002c2
+    sel  7 (struct): 0xe00002c2
+    sel  8 (scalar): 0xe00002c2
+    sel  8 (struct): 0xe00002e2
+    sel  9 (scalar): 0xe00002c2
+    sel  9 (struct): 0xe00002e2
+    sel 10 (scalar): 0xe00002c2
+    sel 10 (struct): 0xe00002c2
+    sel 11 (scalar): 0xe00002c2
+    sel 11 (struct): 0xe00002c2
+
+=== DART Info for Video Codecs ===
+  Total DART mappers: 0
+
+=== Complete ===

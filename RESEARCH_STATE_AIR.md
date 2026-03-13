@@ -281,3 +281,18 @@
 - [x] Test SecItemAdd to privileged access groups — writes succeed to com.apple.security, apple, com.apple.keychain (only com.apple.token blocked)
 - [x] Reading actual data (kSecReturnData) triggers user prompt — correct defense
 - [x] Document findings — findings-air-m5/os/secitem-cross-access-group.md
+
+## Phase 12: Video Codec & DART Deep Probing
+
+### 12.1 Video Codec & DART Enumeration ✅ COMPLETE
+- [x] **AppleAVE2Driver: ALL types 0-10 OPEN from unprivileged** — no entitlement gate, 200+ connections, no limit
+- [x] 10 selectors dispatched (1-10), all BadArg without VideoToolbox session state
+- [x] All struct format variations tested (sizes 4-4096, magic values, mixed scalar+struct) — all BadArg
+- [x] No memory mapping, no notification ports accepted
+- [x] **AppleAVD: BLOCKED** — IOServiceOpen fails on all types
+- [x] **AppleSPUProfileDriver: ALL types 0-10 OPEN** — 12 selectors, sels 3/8/9 return different error for struct
+- [x] **29 DART units enumerated, 0 open from userspace** — all properly gated
+- [x] dart-avd/dart-ave have NO bypass SIDs — proper isolation
+- [x] dart-apciec0/1 (Thunderbolt) have bypass SIDs 253/255 AND relaxed-rw-protections
+- [x] dart-ane has bypass SIDs 10/13, dart-isp has bypass SID 15
+- [x] Document findings — findings-air-m5/hw/video-codec-attack-surface.md
