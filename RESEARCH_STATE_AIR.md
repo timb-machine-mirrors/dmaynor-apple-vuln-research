@@ -196,3 +196,18 @@
 - [x] backupd.xpc generates unique UUID per message (minor: session token generation oracle)
 - [x] Siri crashers (3) confirmed: crash on ALL 7 formats, bug is pre-content (connection/receipt layer)
 - [x] Document findings — findings-air-m5/os/nsxpc-protocol-confusion.md
+
+### 9.9 Timeout Service Hang Analysis ✅ COMPLETE
+- [x] Probed 15 high-impact timeout services (thermald, coreaudiod, cameracaptured, etc.) with 15s timeout × 3 attempts
+- [x] 14/15 silently drop messages (proper behavior) — no crash, no data leak, no child hang
+- [x] taskgated crashes on empty XPC message (106ms, consistent) — code signing validation DoS vector
+- [x] No permanent hang vectors found — all timeout services release connection resources cleanly
+
+### 9.10 Deep XPC Data Extraction ✅ COMPLETE
+- [x] Full reply decode with hex dumps for 15 data-returning services
+- [x] securityd expects "query" key — error leaks expected message format for keychain queries
+- [x] bluetooth.xpc expects "message type" — CBErrorDomain -6705 reveals CoreBluetooth XPC protocol
+- [x] modelmanager leaks Swift class hierarchy (ModelManagerServices.TaskCancellableMessage<ModelXPCRequest>)
+- [x] siriactionsd leaks VoiceShortcuts.VCDaemonXPCServer.DaemonError class names
+- [x] CodableBody binary format partially decoded: TLV with type tags 0x13=struct, 0x03=string, 0x06=int
+- [x] Document findings — findings-air-m5/os/xpc-edge-case-comprehensive.md
