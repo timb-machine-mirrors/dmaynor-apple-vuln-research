@@ -76,17 +76,24 @@ The crash was triggered by Phase 6.1 of the research loop probing BT UserClient 
 Exact selector and input that caused the abort() needs to be isolated — the loop was testing
 all 11 selectors with various inputs.
 
-## Next Steps
+## Update: 2026-03-13
 
-1. Isolate which selector + input triggers the abort()
-2. Determine if this is an assertion failure or an actual memory corruption leading to abort
-3. Check if the crash-count threshold is configurable
-4. Assess whether this warrants responsible disclosure to Apple (likely yes — unprivileged kernel panic)
+A second kernel panic was triggered during Phase 7.1 BT IPC probing (ACL/SCO/ISO channels).
+All crash vectors, root causes, reproduction steps, cross-platform analysis, and Ghidra RE
+confirmation are documented in:
+
+**→ [bt-dext-kernel-panic-comprehensive.md](bt-dext-kernel-panic-comprehensive.md)**
+
+Active BT probing has been blocked in the research loop to prevent further kernel panics.
+All remaining BT research uses static analysis (Ghidra RE) only.
 
 ## Classification
 
-- **Bug type:** Denial of Service (kernel panic from userspace)
-- **Root cause:** TBD (abort() in BT DEXT, needs selector isolation)
-- **Exploitability:** Trivially reproducible once trigger is isolated
-- **Impact:** Full system crash, potential boot loop
-- **Affected:** MacBook Neo (Mac17,5), likely all Macs with MT7932
+- **Bug type:** Denial of Service — unprivileged kernel panic from userspace
+- **Root causes:** (1) NULL deref in hci_ipc_send_frame, (2) Assertion failure in SendImage, (3) Permissive access model
+- **Exploitability:** Trivially reproducible — 10 lines of C, no privileges
+- **Impact:** Full system crash, forced reboot, boot loop potential
+- **CVSS estimate:** 7.5 (High) — AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- **Affected:** MacBook Neo (Mac17,5) with MediaTek MT7932 BT, macOS 26
+- **Not affected:** M5 Air (Apple Centauri), iPhones (Broadcom), older Macs (Broadcom)
+- **Kernel panics:** 2 confirmed (2026-03-12 19:36, 2026-03-13 12:30)

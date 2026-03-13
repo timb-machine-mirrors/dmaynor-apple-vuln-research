@@ -211,12 +211,24 @@ All main client selectors succeed without entitlements:
 
 `tools/custom/bt-probe/bt_safe_probe` — isolated per-selector probe with DEXT health monitoring.
 
-## Next Steps
+## Update: 2026-03-13
 
-1. **Responsible disclosure** — These bugs (especially the NULL deref and SendImage assertion
-   leading to kernel panic) warrant Apple Security disclosure
-2. **Isolate correct HCI write format** — to test if raw HCI injection works when not crashing
-3. **Find coredump destination** — check sysdiagnose, firmware-internal buffers
-4. **Test ACL/SCO/ISO IPC clients** separately (without first triggering HCI write crash)
-5. **Check crash threshold** — how many DEXT crashes before kernel panic (appears to be ~5)
-6. **Test on another Mac with MT7932** — confirm it's not device-specific
+**Active BT probing permanently blocked** after 2nd kernel panic during Phase 7.1 IPC
+channel probing (ACL/SCO/ISO channels hit same crash path). All remaining BT research
+uses static analysis (Ghidra RE) only.
+
+See [bt-dext-kernel-panic-comprehensive.md](bt-dext-kernel-panic-comprehensive.md) for:
+- Full documentation of both kernel panics
+- Minimal reproduction code (10 lines of C)
+- Cross-platform analysis (M5 Air NOT affected)
+- Ghidra RE confirmation of root causes
+- CVSS estimate and impact assessment
+
+## Status of Previous Next Steps
+
+1. ~~Responsible disclosure~~ — **BLOCKED**: human will decide when/if to disclose
+2. ~~Isolate correct HCI write format~~ — **BLOCKED**: kernel panic risk, use Ghidra RE
+3. ~~Find coredump destination~~ — **BLOCKED**: cannot safely trigger sel 4
+4. ~~Test ACL/SCO/ISO IPC clients~~ — **CONFIRMED**: caused kernel panic #2 (2026-03-13)
+5. ~~Check crash threshold~~ — **CONFIRMED**: 3-5 DEXT crashes → kernel panic
+6. ~~Test on another Mac with MT7932~~ — **ANSWERED**: M5 Air uses Apple Centauri, NOT affected
