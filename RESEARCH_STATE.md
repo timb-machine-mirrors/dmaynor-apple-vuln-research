@@ -254,7 +254,7 @@
 - [x] Document findings — findings/hw/video-codec-attack-surface.md
 
 ### 7.7 Skywalk Network Syscall Probing
-- [ ] Build probe tool for 12 Skywalk syscalls (0x1f7-0x202)
+- [~] Build probe tool for 12 Skywalk syscalls (0x1f7-0x202)
 - [ ] Test each syscall with crafted arguments from unprivileged process
 - [ ] Analyze NECP policy enforcement — 589 policies, which are bypassable?
 - [ ] Test vsock interface (VM escape vector on other platforms)
