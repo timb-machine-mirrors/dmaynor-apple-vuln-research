@@ -1,0 +1,200 @@
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 49, Variations: 6
+
+[1/21] Scanning AppleKeyStore (sel 0-49)...
+
+========================================
+Service: AppleKeyStore (UserClient: AppleKeyStoreUserClient)
+Priority: P0
+OPENED successfully
+Active selectors: 50 / 50 probed
+Non-standard responses: 11
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      SUCCESS           149  SUCCESS            80  SUCCESS            73  SUCCESS            50  SUCCESS            38  SUCCESS            73
+1      SUCCESS          4948  SUCCESS           225  SUCCESS           232  SUCCESS           217  SUCCESS           209  SUCCESS           213
+2      BadArg              4  BadArg              3  BadArg              2  BadArg              2  BadArg              2  BadArg              2
+3      BadArg              3  NotPrivileged       1  BadArg              2  BadArg              3  BadArg              2  BadArg              2
+4      BadArg              2  NotPrivileged       2  BadArg              2  BadArg              2  BadArg              2  BadArg              2
+5      NotPrivileged       1  NotPrivileged       2  NotPrivileged       4  NotPrivileged       3  NotPrivileged       2  NotPrivileged       2
+6      BadArg              1  BadArg              2  BadArg              2  BadArg              2  BadArg              1  BadArg              2
+7      BadArg              2  BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2
+8      NotPermitted        1  NotPermitted        2  BadArg              2  NotPermitted        2  NotPermitted        1  BadArg              2  [NON-STANDARD]  [NotPermitted:no-args]  [NotPermitted:scalar-1]  [NotPermitted:struct-64z]  [NotPermitted:struct-256r]
+9      BadArg              1  BadArg              2  NotPermitted        2  BadArg              1  BadArg              2  BadArg              1  [NON-STANDARD]  [NotPermitted:scalar-4]
+10     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+11     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+12     BadArg              2  BadArg              2  NotPermitted        1  BadArg              2  BadArg              1  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-4]
+13     BadArg              1  NotPermitted        2  BadArg              1  BadArg              2  BadArg              1  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-1]
+14     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+15     BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              2
+16     SUCCESS             0  SUCCESS             1  SUCCESS             1  SUCCESS             0  SUCCESS             1  SUCCESS             1
+17     Other              65  Other              62  BadArg              1  Other              59  Other              64  BadArg              1  [NON-STANDARD]
+18     BadArg              1  BadArg              2  NotPermitted        1  BadArg              2  BadArg              1  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-4]
+19     NotPermitted        1  NotPermitted        2  NotPermitted        1  NotPermitted        2  NotPermitted        1  NotPermitted        2  [NON-STANDARD]  [NotPermitted:no-args]  [NotPermitted:scalar-1]  [NotPermitted:scalar-4]  [NotPermitted:struct-64z]  [NotPermitted:struct-256r]  [NotPermitted:combined]
+20     NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       3  NotPrivileged       2
+21     NotPrivileged       2  NotPrivileged       1  NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+22     NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+23     BadArg              1  NotPrivileged       2  BadArg              2  BadArg              1  BadArg              2  BadArg              1
+24     BadArg              2  BadArg              1  NotPermitted        2  BadArg              2  BadArg              1  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-4]
+25     BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2
+26     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+27     BadArg              2  NotPrivileged       1  BadArg              2  BadArg              1  BadArg              2  BadArg              1
+28     BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              1
+29     BadArg              1  BadArg              2  BadArg              2  BadArg              1  BadArg              2  BadArg              1
+30     BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              2
+31     BadArg              2  Other              64  BadArg              1  BadArg              2  BadArg              1  BadArg              2  [NON-STANDARD]
+32     NotPermitted        1  NotPermitted        2  BadArg              1  NotPermitted        2  NotPermitted        1  BadArg              2  [NON-STANDARD]  [NotPermitted:no-args]  [NotPermitted:scalar-1]  [NotPermitted:struct-64z]  [NotPermitted:struct-256r]
+33     NotPrivileged       1  NotPrivileged       3  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+34     NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+35     Other              56  Other              54  BadArg              2  Other              60  Other              53  BadArg              2  [NON-STANDARD]
+36     NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+37     NotPrivileged       4  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+38     NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+39     NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1
+40     BadArg              2  BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2
+41     NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+42     BadArg              2  NotPrivileged       1  NotPrivileged       2  BadArg              1  BadArg              2  BadArg              2
+43     BadArg              1  NotPrivileged       4  BadArg              1  BadArg              2  BadArg              1  BadArg              2
+44     BadArg              2  BadArg              1  BadArg              2  BadArg              2  BadArg              2  BadArg              2
+45     BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2
+46     BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              1
+47     BadArg              2  BadArg              1  BadArg              2  BadArg              2  BadArg              1  BadArg              2
+48     BadArg              1  BadArg              2  BadArg              2  BadArg              2  BadArg              1  BadArg              2
+49     BadArg              2  BadArg              1  BadArg              2  BadArg              1  BadArg              2  BadArg              1
+[2/21] Scanning AppleFDEKeyStore (sel 0-49)...
+
+========================================
+Service: AppleFDEKeyStore (UserClient: AppleFDEKeyStoreUserClient)
+Priority: P0
+OPENED successfully
+Active selectors: 50 / 50 probed
+Non-standard responses: 49
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      SUCCESS             2  SUCCESS             1  SUCCESS             0  SUCCESS             1  SUCCESS             1  SUCCESS             1
+1      SUCCESS             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+2      NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+3      NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+4      NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+5      NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+6      NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+7      NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  [NON-STANDARD]
+8      NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  [NON-STANDARD]
+9      NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  [NON-STANDARD]
+10     NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  [NON-STANDARD]
+11     NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+12     NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+13     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+14     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+15     NotOpen             2  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+16     NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+17     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  [NON-STANDARD]
+18     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+19     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+20     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+21     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+22     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             0  [NON-STANDARD]
+23     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+24     NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             0  [NON-STANDARD]
+25     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+26     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             2  NotOpen             0  NotOpen             1  [NON-STANDARD]
+27     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+28     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+29     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+30     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+31     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             1  NotOpen             1  [NON-STANDARD]
+32     NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+33     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             0  NotOpen             1  [NON-STANDARD]
+34     NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+35     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             1  NotOpen             1  [NON-STANDARD]
+36     NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+37     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+38     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             1  NotOpen             0  [NON-STANDARD]
+39     NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+40     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+41     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             1  NotOpen             0  [NON-STANDARD]
+42     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             0  NotOpen             1  [NON-STANDARD]
+43     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             1  NotOpen             0  [NON-STANDARD]
+44     NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+45     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+46     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+47     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+48     NotOpen             0  NotOpen             1  NotOpen             0  NotOpen             2  NotOpen             0  NotOpen             1  [NON-STANDARD]
+49     NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+[3/21] Scanning AppleMobileFileIntegrity (sel 0-49)...
+
+========================================
+Service: AppleMobileFileIntegrity (UserClient: AppleMobileFileIntegrity)
+Priority: P0
+OPENED successfully
+Active selectors: 15 / 50 probed
+Non-standard responses: 1
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+2      BadArg             15  BadArg              1  BadArg              0  Other              21  BadArg              1  BadArg              1  [NON-STANDARD]
+3      BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+4      SUCCESS             2  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+5      BadArg              0  BadArg              1  BadArg              0  BadArg              2  BadArg              0  BadArg              1
+6      BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+7      BadArg              5  BadArg              0  BadArg              1  BadArg             16  BadArg              0  BadArg              1
+9      BadArg              0  NotPrivileged       2  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+10     NotPrivileged       2  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+11     BadArg              0  NotPrivileged       1  BadArg              0  BadArg              2  BadArg              1  BadArg              0
+12     NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+13     NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+14     NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+15     BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+16     BadArg              0  SUCCESS             4  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+17     SUCCESS             7  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+[4/21] Scanning IOAESAccelerator (sel 0-49)...
+
+========================================
+Service: IOAESAccelerator (UserClient: IOAESAcceleratorUserClient)
+Priority: P1
+OPENED successfully
+Active selectors: 50 / 50 probed
+Non-standard responses: 47
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+1      BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              0
+2      SUCCESS        34283765  SUCCESS        34172895  SUCCESS        34423600  SUCCESS        34137467  SUCCESS        34358360  SUCCESS        34295033
+3      Other               3  Other               1  Other               1  Other               1  Other               1  Other               1  [NON-STANDARD]
+4      Other               0  Other               0  Other               1  Other               1  Other               0  Other               1  [NON-STANDARD]
+5      Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+6      Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+7      Other               1  Other               0  Other               1  Other               1  Other               0  Other               1  [NON-STANDARD]
+8      Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+9      Other               0  Other               1  Other               1  Other               3  Other               1  Other               1  [NON-STANDARD]
+10     Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+11     Other               1  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+12     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+13     Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+14     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+15     Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+16     Other               1  Other               0  Other               1  Other               1  Other               0  Other               1  [NON-STANDARD]
+17     Other               0  Other               1  Other               1  Other               0  Other               1  Other               0  [NON-STANDARD]
+18     Other               1  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+19     Other               1  Other               0  Other               1  Other               0  Other               1  Other               0  [NON-STANDARD]
+20     Other               0  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+21     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+22     Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+23     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+24     Other               0  Other               1  Other               1  Other               0  Other               1  Other               0  [NON-STANDARD]
+25     Other               1  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+26     Other               1  Other               0  Other               1  Other               1  Other               0  Other               1  [NON-STANDARD]
+27     Other               0  Other               1  Other               1  Other               0  Other               1  Other               0  [NON-STANDARD]
+28     Other               0  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+29     Other               1  Other               0  Other               1  Other               1  Other               0  Other               1  [NON-STANDARD]
+30     Other               0  Other               1  Other               1  Other               0  Other               1  Other               0  [NON-STANDARD]
+31     Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+32     Other               1  Other               0  Other               1  Other               1  Other               0  Other               1  [NON-STANDARD]
+33     Other               0  Other               0  Other               1  Other               0  Other               1  Other               0  [NON-STANDARD]
+34     Other               0  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+35     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+36     Other               0  Other               1  Other               0  Other               1  Other               1  Other               0  [NON-STANDARD]
+37     Other               1  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+38     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]
+39     Other               0  Other               1  Other               0  Other               1  Other               0  Other               1  [NON-STANDARD]
+40     Other               1  Other               0  Other               1  Other               0  Other               1  Other               1  [NON-STANDARD]

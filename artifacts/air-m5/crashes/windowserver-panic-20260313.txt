@@ -1,0 +1,369 @@
+panic(cpu 0 caller 0xfffffe003a666df4): userspace watchdog timeout: no successful checkins from WindowServer (2 induced crashes) in 120 seconds
+service returned not alive with context : is_alive_func returned unhealthy : WindowServer initialization not complete (post IOKitWaitQuiet)
+service: logd, total successful checkins in 11208 seconds: 1118, last successful checkin: 0 seconds ago
+service: WindowServer (2 induced crashes), total successful checkins in 11140 seconds: 1102, last successful checkin: 120 seconds ago
+service: opendirectoryd, total successful checkins in 11208 seconds: 1117, last successful checkin: 0 seconds ago
+service: configd, total successful checkins in 11208 seconds: 1118, last successful checkin: 0 seconds ago
+
+Debugger message: panic
+Memory ID: 0xff
+OS release type: User
+OS version: 25D2128
+Kernel version: Darwin Kernel Version 25.3.0: Wed Jan 28 20:56:42 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T8142
+Exclaves boot status: BOOTED_EXCLAVEKIT
+Fileset Kernelcache UUID: EC2279FD0D1955369FAAF7EB672B1574
+Kernel UUID: 89823675-9305-340C-9A72-8275EBEE9FC0
+Boot session UUID: 1ACB2328-20C6-44D5-897B-D98A43140CB9
+iBoot version: iBoot-13822.81.10
+iBoot Stage 2 version: iBoot-13822.81.10
+secure boot?: YES
+roots installed: 0
+Paniclog version: 15
+Debug Header address: 0xfffffe0018309000
+Debug Header entry count: 3
+TXM load address: 0xfffffe0028270000
+TXM UUID: FC4B4161-29AA-3A66-8A86-5211332F59FB
+Debug Header kernelcache load address: 0xfffffe0038270000
+Debug Header kernelcache UUID: EC2279FD-0D19-5536-9FAA-F7EB672B1574
+SPTM load address: 0xfffffe0018270000
+SPTM UUID: 8D93EEAB-A5D0-3466-9E95-6944B6799401
+KernelCache slide: 0x000000003126c000
+KernelCache base:  0xfffffe0038270000
+Kernel slide:      0x0000000031274000
+Kernel text base:  0xfffffe0038278000
+Kernel text exec slide: 0x0000000032af4000
+Kernel text exec base:  0xfffffe0039af8000
+mach_absolute_time: 0x3ea2da2e8c
+Epoch Time:        sec       usec
+  Boot    : 0x69b35da8 0x000f37ff
+  Sleep   : 0x00000000 0x00000000
+  Wake    : 0x00000000 0x00000000
+  Calendar: 0x69b3896d 0x00099b54
+
+Zone info:
+  Zone map: 0xfffffe1332000000 - 0xfffffe3932000000
+  . VM    : 0xfffffe1332000000 - 0xfffffe18fe000000
+  . RO    : 0xfffffe18fe000000 - 0xfffffe1b98000000
+  . GEN0  : 0xfffffe1b98000000 - 0xfffffe2164000000
+  . GEN1  : 0xfffffe2164000000 - 0xfffffe2730000000
+  . GEN2  : 0xfffffe2730000000 - 0xfffffe2cfc000000
+  . GEN3  : 0xfffffe2cfc000000 - 0xfffffe32c8000000
+  . DATA  : 0xfffffe32c8000000 - 0xfffffe3932000000
+  Metadata: 0xfffffe1224010000 - 0xfffffe122d810000
+  Bitmaps : 0xfffffe122d810000 - 0xfffffe1231cd8000
+  Extra   : 0 - 0
+
+CORE 0 [EACC0] recently retired instr at 0x0000000000000000
+CORE 1 [EACC0] recently retired instr at 0x0000000000000000
+CORE 2 [EACC0] recently retired instr at 0x0000000000000000
+CORE 3 [EACC0] recently retired instr at 0x0000000000000000
+CORE 4 [EACC0] recently retired instr at 0x0000000000000000
+CORE 5 [EACC0] recently retired instr at 0x0000000000000000
+CORE 6 [PACC1] recently retired instr at 0x0000000000000000
+CORE 7 [PACC1] recently retired instr at 0x0000000000000000
+CORE 8 [PACC1] recently retired instr at 0x0000000000000000
+CORE 9 [PACC1] recently retired instr at 0x0000000000000000
+TPIDRx_ELy = {1: 0xf8fffe2cfebcc410  0: 0x0000000000000000  0ro: 0x000000016b5d30e0 }
+CORE 0 is the one that panicked. Check the full backtrace for details.
+CORE 1: PC=0xfffffe0039cfb890, LR=0xfffffe0039cfb88c, FP=0xfffffe3d96b8fe60
+CORE 2: PC=0xfffffe0039cfb890, LR=0xfffffe0039cfb88c, FP=0xfffffe3d97e3be60
+CORE 3: PC=0xfffffe0039cfb890, LR=0xfffffe0039cfb88c, FP=0xfffffe3d96f37e60
+CORE 4: PC=0xfffffe0039cfb890, LR=0xfffffe0039cfb88c, FP=0xfffffe3d97ca3e60
+CORE 5: PC=0xfffffe0039cfb890, LR=0xfffffe0039cfb88c, FP=0xfffffe3d98043e60
+CORE 6: PC=0xfffffe0039bb13e4, LR=0xfffffe0039bb13e4, FP=0xfffffe3d97a8fed0
+CORE 7: PC=0xfffffe0039bb13e4, LR=0xfffffe0039bb13e4, FP=0xfffffe3d97cebed0
+CORE 8: PC=0xfffffe0039bb13e4, LR=0xfffffe0039bb13e4, FP=0xfffffe3d977e3ed0
+CORE 9: PC=0xfffffe0039bb13e4, LR=0xfffffe0039bb13e4, FP=0xfffffe3d984b7ed0
+Compressor Info: 1% of compressed pages limit (OK) and 0% of segments limit (OK) with 0 swapfiles and OK swap space
+Total cpu_usage: 31030533
+Thread task pri cpu_usage
+0xf8fffe2cfebcc410 watchdogd 97 0
+0xf8fffe2cfe340410 kernel_task 0 5038217
+0xfdfffe2cfe342650 kernel_task 0 5103103
+0xf9fffe2cfe341530 kernel_task 0 5499047
+0xf3fffe2cfe343770 kernel_task 0 5090228
+
+Panicked task 0xf9fffe1b9b6fb940: 3375 pages, 3 threads: pid 407: watchdogd
+Panicked thread: 0xf8fffe2cfebcc410, backtrace: 0xfffffe3d979f2f50, tid: 4166
+		  lr: 0xfffffe0039b4c76c  fp: 0xfffffe3d979f2ff0
+		  lr: 0xfffffe0039cf7254  fp: 0xfffffe3d979f3060
+		  lr: 0xfffffe0039cf4ecc  fp: 0xfffffe3d979f3130
+		  lr: 0xfffffe0039afbe80  fp: 0xfffffe3d979f3140
+		  lr: 0xfffffe0039b4cab4  fp: 0xfffffe3d979f34e0
+		  lr: 0xfffffe0039b4c0b8  fp: 0xfffffe3d979f36b0
+		  lr: 0xfffffe003a489cd0  fp: 0xfffffe3d979f3710
+		  lr: 0xfffffe003a666df4  fp: 0xfffffe3d979f3730
+		  lr: 0xfffffe003a666068  fp: 0xfffffe3d979f3750
+		  lr: 0xfffffe003a664738  fp: 0xfffffe3d979f3870
+		  lr: 0xfffffe003a3d1ad4  fp: 0xfffffe3d979f38a0
+		  lr: 0xfffffe003a3d1de4  fp: 0xfffffe3d979f3a30
+		  lr: 0xfffffe0039cb49d8  fp: 0xfffffe3d979f3b50
+		  lr: 0xfffffe0039b7aff0  fp: 0xfffffe3d979f3bf0
+		  lr: 0xfffffe0039b282c4  fp: 0xfffffe3d979f3c50
+		  lr: 0xfffffe0039b3d894  fp: 0xfffffe3d979f3ca0
+		  lr: 0xfffffe0039b3de00  fp: 0xfffffe3d979f3d90
+		  lr: 0xfffffe0039cee344  fp: 0xfffffe3d979f3e40
+		  lr: 0xfffffe0039cf541c  fp: 0xfffffe3d979f3f10
+		  lr: 0xfffffe0039afbe80  fp: 0xfffffe3d979f3f20
+		  lr: 0x0000000187db8c34  fp: 0x0000000000000000
+      Kernel Extensions in backtrace:
+         com.apple.driver.AppleARMWatchdogTimer(1.0)[41DF9136-892F-3A3B-BFFF-72AA1E46BE93]@0xfffffe003a660c10->0xfffffe003a666df3
+            dependency: com.apple.driver.AppleARMPlatform(1.0.2)[61C5815C-29CD-3680-96B7-22406C9881C3]@0xfffffe003a6086e0->0xfffffe003a660c0f
+
+
+last started kext at 961040025: com.apple.filesystems.autofs	3.0 (addr 0xfffffe0038ed16e0, size 5927)
+loaded kexts:
+com.apple.filesystems.autofs	3.0
+com.apple.driver.AppleTopCaseHIDEventDriver	9430.1
+com.apple.driver.AppleBiometricServices	1
+com.apple.driver.CoreKDL	1
+com.apple.driver.DiskImages.ReadWriteDiskImage	493.0.0
+com.apple.driver.DiskImages.UDIFDiskImage	493.0.0
+com.apple.driver.DiskImages.RAMBackingStore	493.0.0
+com.apple.driver.DiskImages.FileBackingStore	493.0.0
+com.apple.driver.AppleSmartBatteryManager	161.0.0
+com.apple.driver.AppleThunderboltIP	4.0.3
+com.apple.driver.AppleUSBDeviceNCM	5.0.0
+com.apple.driver.SEPHibernation	1
+com.apple.driver.AppleFileSystemDriver	3.0.1
+com.apple.nke.l2tp	1.9
+com.apple.filesystems.tmpfs	1
+com.apple.driver.ApplePMP	1
+com.apple.filesystems.nfs	1
+com.apple.filesystems.lifs	1
+com.apple.filesystems.apfs	2632.80.1
+com.apple.IOTextEncryptionFamily	1.0.0
+com.apple.filesystems.hfs.kext	704.60.4
+com.apple.security.BootPolicy	1
+com.apple.BootCache	40
+com.apple.AppleFSCompression.AppleFSCompressionTypeZlib	1.0.0
+com.apple.AppleFSCompression.AppleFSCompressionTypeDataless	1.0.0d1
+com.apple.AppleEmbeddedSimpleSPINORFlasher	1
+com.apple.driver.ApplePMPFirmware	1
+com.apple.driver.AppleSmartIO2	1
+com.apple.driver.AppleSN012776Amp	930.11
+com.apple.driver.AppleCS42L84Audio	930.11
+com.apple.driver.AppleAVD	908
+com.apple.driver.AppleCentauriManager	1.0.0d1
+com.apple.driver.AppleSecureRepair	1.0.0
+com.apple.driver.AppleEventLogHandler	1
+com.apple.driver.AppleQSPIMC	1
+com.apple.driver.AppleSamsungSerial	1.0.0d1
+com.apple.driver.AppleAVE2	905.29.1
+com.apple.driver.AppleTypeCRetimer	1.0.0
+com.apple.driver.AppleProResHW	526.5
+com.apple.driver.AppleJPEGDriver	7.7.2
+com.apple.AGXG17G	345.20.4
+com.apple.driver.AppleT8142SOCTuner	1
+com.apple.driver.AppleS8000AES	1
+com.apple.driver.AppleDPDisplayTCON	1
+com.apple.driver.AppleMobileDispH17G-DCP	140.0
+com.apple.driver.AppleProcessorTrace	1.0.0
+com.apple.driver.ApplePMUFirmwareDriver	1.0.0
+com.apple.driver.AppleT8142CLPC	1
+com.apple.driver.AppleSPIMC	1
+com.apple.EXBrightPILKext	1.0.0
+com.apple.driver.AppleInterruptControllerV3	1.0.0d1
+com.apple.driver.AppleSerialShim	1
+com.apple.driver.AppleT8142PMGR	1
+com.apple.driver.AudioDMAController-T8142	530.10
+com.apple.driver.usb.AppleSynopsysUSB40XHCI	1
+com.apple.driver.AppleS5L8940XI2C	1.0.0d2
+com.apple.driver.AppleS5L8920XPWM	1.0.0d1
+com.apple.ExclaveKextClient	1.0.0
+com.apple.iokit.IOUserEthernet	1.0.1
+com.apple.driver.usb.AppleUSBUserHCI	1
+com.apple.iokit.IOKitRegistryCompatibility	1
+com.apple.iokit.EndpointSecurity	1
+com.apple.driver.AppleDiskImages2	514.80.3
+com.apple.driver.AppleT8110DART	1
+com.apple.driver.AppleBluetoothModule	1
+com.apple.driver.AppleT8142MCC	1
+com.apple.driver.AppleM68Buttons	1.0.0d1
+com.apple.driver.AppleT8142	1
+com.apple.AppleSystemPolicy	2.0.0
+com.apple.kec.InvalidateHmac	1
+com.apple.kec.AppleEncryptedArchive	1
+com.apple.driver.driverkit.serial	6.0.0
+com.apple.driver.AppleActuatorDriver	9430.5
+com.apple.driver.AppleMultitouchDriver	9430.5
+com.apple.driver.AppleHIDKeyboard	9410.2
+com.apple.driver.AppleMesaSEPDriver	100.99
+com.apple.iokit.IOBiometricFamily	1
+com.apple.iokit.IOAVBFamily	1400.10
+com.apple.driver.AppleALSColorSensor	1.0.0d1
+com.apple.EXBrightCalibrationConsumer	1.0.0
+com.apple.driver.IOPAudioIsolatedIOBufferDevice	300.21
+com.apple.driver.IOPAudioLPMicDevice	300.21
+com.apple.driver.IOPAudioClientManagerDevice	300.21
+com.apple.driver.AppleIOPADMAStream	300.8
+com.apple.driver.IOPAudioVoiceTriggerDevice	500.14
+com.apple.driver.AOPAudio2	300.4
+com.apple.driver.DiskImages.KernelBacked	493.0.0
+com.apple.driver.AppleBTM	1.0.1
+com.apple.driver.AppleThunderboltPCIDownAdapter	4.1.1
+com.apple.driver.usb.networking	5.0.0
+com.apple.driver.AppleSEPHDCPManager	1.0.1
+com.apple.driver.AppleThunderboltDPInAdapter	8.5.1
+com.apple.driver.AppleThunderboltDPAdapterFamily	8.5.1
+com.apple.driver.AppleThunderboltUSBDownAdapter	1.0.4
+com.apple.driver.AppleTrustedAccessory	1
+com.apple.iokit.AppleSEPGenericTransfer	1
+com.apple.driver.AppleXsanScheme	3
+com.apple.nke.ppp	1.9
+com.apple.driver.AppleAOP2	1
+com.apple.driver.AppleDCPDPTXProxy	1.0.0
+com.apple.driver.DCPDPFamilyProxy	1
+com.apple.driver.AppleDiagnosticDataAccessReadOnly	1.0.0
+com.apple.driver.AppleBSDKextStarter	3
+com.apple.kext.triggers	1.0
+com.apple.driver.usb.AppleUSBHostPacketFilter	1.0
+com.apple.driver.IOHIDPowerSource	1
+com.apple.driver.AppleCallbackPowerSource	1
+com.apple.filesystems.hfs.encodings.kext	1
+com.apple.driver.AppleSyntheticGameController	13.3.1
+com.apple.AGXFirmwareKextG17GRTBuddy	1
+com.apple.AGXFirmwareKextRTBuddy64	345.20.4
+com.apple.plugin.IOgPTPPlugin	1420.2
+com.apple.driver.AppleEpochManager	1
+com.apple.iokit.IONVMeFamily	2.1.0
+com.apple.driver.AppleNANDConfigAccess	1.0.0
+com.apple.driver.AppleSSE	1.0
+com.apple.driver.AppleCSEmbeddedAudio	930.11
+com.apple.driver.AppleEmbeddedAudio	930.11
+com.apple.iokit.AppleARMIISAudio	520.2
+com.apple.driver.AppleAuthCP	1.0.0
+com.apple.driver.AppleSART	1
+com.apple.driver.AppleDPTX	1.0.0
+com.apple.iokit.IOGPUFamily	129.3.2
+com.apple.driver.ApplePTD	1.0.0
+com.apple.driver.ApplePassthroughPPM	3.0
+com.apple.driver.IISAudioIsolatedStreamECProxy	520.2
+com.apple.driver.AppleT8132TypeCPhy	1
+com.apple.iokit.IOMobileGraphicsFamily-DCP	343.0.0
+com.apple.iokit.IOMobileGraphicsFamily	343.0.0
+com.apple.driver.AppleM2ScalerCSCDriver	265.0.0
+com.apple.driver.SecureRTBuddyProxy	1.0.0
+com.apple.driver.AppleSPMIPMU	1.0.1
+com.apple.driver.AppleDialogPMU	1.0.1
+com.apple.driver.ExclaveSEPManagerProxy	1
+com.apple.driver.AppleHPM	3.4.4
+com.apple.driver.DCPAVFamilyProxy	1
+com.apple.driver.AppleH16CameraInterface	5.311
+com.apple.iokit.IOPAudioDriverFamily	300.4
+com.apple.driver.AppleHIDTransportFIFO	9420.1
+com.apple.driver.AppleHIDTransportSCMCommon	9420.1
+com.apple.driver.AppleHIDTransport	9420.1
+com.apple.driver.AppleSPU	1
+com.apple.driver.AppleInputDeviceSupport	9420.1
+com.apple.driver.AppleDockChannel	1
+com.apple.driver.AppleStockholmControl	1.0.0
+com.apple.driver.AppleT6020PCIePIODMA	1
+com.apple.driver.AppleT8142PCIeC	1
+com.apple.driver.AppleARMWatchdogTimer	1
+com.apple.driver.AppleDCP	1
+com.apple.driver.AppleFirmwareKit	1
+com.apple.driver.AppleA7IOP-ASCWrap-v6	1.0.2
+com.apple.driver.ApplePMGR	1
+com.apple.driver.DMAChannelProxy	530.10
+com.apple.driver.AudioSharedDARTMapperProxy	300.59
+com.apple.driver.ExclavesAudioKext	300.59
+com.apple.driver.AudioDMAFamily	530.10
+com.apple.driver.AudioDMACLLTEscalationDetector-T8142	530.10
+com.apple.driver.AppleEmbeddedAudioLibs	500.4
+com.apple.driver.AppleFirmwareUpdateKext	1
+com.apple.driver.AppleUSBXDCIARM	1.0
+com.apple.driver.AppleUSBXDCI	1.0
+com.apple.iokit.IOUSBDeviceFamily	2.0.0
+com.apple.driver.usb.AppleSynopsysUSBXHCI	1
+com.apple.driver.usb.AppleUSBXHCI	1.2
+com.apple.driver.AppleEmbeddedUSBHost	1
+com.apple.driver.usb.AppleUSBHub	1.2
+com.apple.driver.usb.AppleUSBHostCompositeDevice	1.2
+com.apple.driver.AppleSPMI	1.0.1
+com.apple.iokit.IOTimeSyncFamily	1420.2
+com.apple.driver.DiskImages	493.0.0
+com.apple.iokit.IOGraphicsFamily	599
+com.apple.iokit.IOBluetoothFamily	9.0.0
+com.apple.driver.AppleUIO	1
+com.apple.driver.AppleT8142ANEHAL	9.300.3
+com.apple.driver.AppleSEPKeyStore	2
+com.apple.driver.AppleUSBTDM	557
+com.apple.iokit.IOUSBMassStorageDriver	272.80.3
+com.apple.iokit.IOSCSIBlockCommandsDevice	541.40.1
+com.apple.iokit.IOSCSIArchitectureModelFamily	541.40.1
+com.apple.driver.AppleRSMChannel	1
+com.apple.iokit.IORSMFamily	1
+com.apple.driver.AppleLockdownMode	1
+com.apple.driver.AppleIPAppender	1.0
+com.apple.driver.AppleH16ANEInterface	9.300.0
+com.apple.driver.AppleFDEKeyStore	28.30
+com.apple.driver.AppleEffaceableStorage	1.0
+com.apple.driver.AppleCredentialManager	1.0
+com.apple.driver.AppleBiometricSensor	2
+com.apple.AUC	1.0
+com.apple.iokit.IOSurface	393.3.2
+com.apple.driver.FairPlayIOKit	72.14.0
+com.apple.driver.AppleMobileApNonce	1
+com.apple.driver.AppleSEPManager	1.0.1
+com.apple.driver.AppleT6020PCIeCPIODMA	1
+com.apple.driver.AppleThunderboltNHI	7.2.81
+com.apple.driver.AppleGPIOICController	1.0.2
+com.apple.driver.AppleDisplayCrossbar	1.0.0
+com.apple.iokit.IOThunderboltFamily	9.3.3
+com.apple.iokit.IODisplayPortFamily	1.0.0
+com.apple.iokit.IOAVFamily	1.0.0
+com.apple.iokit.IOHDCPFamily	1.0.0
+com.apple.iokit.IOCECFamily	1
+com.apple.iokit.IOAudio2Family	1.0
+com.apple.driver.AppleIISController	500.2
+com.apple.driver.AppleAudioClockLibs	500.4
+com.apple.driver.AppleTypeCPhy	1
+com.apple.driver.AppleT8142PCIe	1
+com.apple.driver.AppleMultiFunctionManager	1
+com.apple.iokit.IOUSBHostFamily	1.2
+com.apple.driver.AppleUSBHostMergeProperties	1.2
+com.apple.driver.usb.AppleUSBCommon	1.0
+com.apple.driver.AppleSMC	3.1.9
+com.apple.driver.RTBuddy	1.0.0
+com.apple.driver.AppleEmbeddedTempSensor	1.0.0
+com.apple.driver.AppleARMPMU	1.0
+com.apple.driver.corecapture	1.0.4
+com.apple.driver.AppleEmbeddedPCIE	1
+com.apple.iokit.IOPortFamily	1.0
+com.apple.iokit.IOPCIFamily	2.9
+com.apple.iokit.IOAccessoryManager	1.0.0
+com.apple.driver.AppleOnboardSerial	1.0
+com.apple.iokit.IOSkywalkFamily	1.0
+com.apple.driver.mDNSOffloadUserClient	1.0.1b8
+com.apple.iokit.IONetworkingFamily	3.4
+com.apple.iokit.IOSerialFamily	11
+com.apple.driver.IODARTFamily	1
+com.apple.driver.ApplePIODMA	1
+com.apple.driver.AppleA7IOP-MXWrap-v1	1.0.2
+com.apple.driver.AppleA7IOP	1.0.2
+com.apple.driver.IOSlaveProcessor	1
+com.apple.iokit.IOHIDFamily	2.0.0
+com.apple.driver.AppleEverestErrorHandler	1
+com.apple.driver.AppleARMPlatform	1.0.2
+com.apple.iokit.IOSlowAdaptiveClockingFamily	1.0.0
+com.apple.iokit.IOReportFamily	47
+com.apple.security.quarantine	4
+com.apple.security.sandbox	300.0
+com.apple.iokit.IOStorageFamily	2.1
+com.apple.kext.AppleMatch	1.0.0d1
+com.apple.driver.AppleMobileFileIntegrity	1.0.5
+com.apple.iokit.CoreAnalyticsFamily	1
+com.apple.security.AppleImage4	7.0.0
+com.apple.kext.CoreTrust	1
+com.apple.iokit.IOCryptoAcceleratorFamily	1.0.1
+com.apple.kec.pthread	1
+com.apple.kec.XrtHostedXnu	1
+com.apple.kec.Libm	1
+com.apple.kec.Compression	1.0
+com.apple.kec.corecrypto	26.0
+
+
+** Exclaves panic stackshot found
+
+** Stackshot Succeeded ** Bytes Traced 538240 (Uncompressed 1250480) **
