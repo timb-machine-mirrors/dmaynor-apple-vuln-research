@@ -277,11 +277,11 @@
 - [x] Document findings — findings/os/mach-trap-mig-deep-probe.md, artifacts/mach-trap-probe/
 
 ### 8.3 BT DEXT Static Reverse Engineering (Ghidra)
-- [ ] Analyze SendImage crash path — trace assertion failure at SendImage+1064, identify root cause
-- [ ] Analyze HCI IPC NULL deref — trace OSData::getLength() at hci_ipc_send_frame+76, find missing validation
-- [ ] Map all ExternalMethod dispatch handlers — full selector→function map for 9+2 selectors
-- [ ] Identify firmware upload validation (or lack thereof) — what checks exist on SendImage data?
-- [ ] Document findings
+- [x] Analyze SendImage crash path — structureInputSize=0xFFFFFFFF (no size validation), maps user data as firmware, calls _fw_img_download() → assertion failure on invalid format → abort() → DEXT crash → kernel panic after 3-5x
+- [x] Analyze HCI IPC NULL deref — OSData::getLength() called BEFORE null check on g_hci_dev. Classic use-before-check pattern. Empty write → NULL deref → SIGSEGV → DEXT crash.
+- [x] Map all ExternalMethod dispatch handlers — 10 selectors for BluetoothClient (open/close/powerCycle/coredumpModule/functionReset/reserved/SendImage/TimeSync/2×reserved), 2 for IPCClient (read/write). sMethods tables at 0x100048648 and 0x100048588.
+- [x] Identify firmware upload validation — NONE. SendImage maps arbitrary user data directly to _fw_img_download via IOMemoryDescriptor::CreateMapping. No signature check, no format validation, no size limit beyond 0xFFFFFFFF.
+- [x] Document findings — findings/hw/bt-dext-static-re.md
 
 ### 8.4 AMFI UserClient Struct-Aware Probing
 - [ ] Reverse-engineer AMFI UserClient struct formats from amfid/AMFI.kext

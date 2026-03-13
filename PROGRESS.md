@@ -2,6 +2,26 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 8.2 COMPLETE: Mach Trap & MIG Deep Probe
+
+**__crossarch_trap (syscall 38) RESOLVED:** Rosetta 2 helper trap. Returns ENOTSUP on native arm64 (`proc_translated=0`). arg0 is an opcode: 0→ENOTSUP, 1-31→EINVAL. Not an attack surface for native arm64 processes.
+
+**mach_msg2_trap validation:** Properly validates message sizes (min 24 bytes), descriptor counts (against msg size), and alignment. Local throughput 625K msg/sec. OOL sends up to 16MB succeed unprivileged. Port queue limit: 5 messages.
+
+**Voucher traps:** ALL 32-bit recipe keys (0x00-0xFFFFFFFF) accepted with REDEEM command. 1.15M voucher creates/sec. Historical vuln class (Ian Beer) with no key validation hardening visible.
+
+**MIG routines:** Deadlock in forked processes due to Mach port inheritance — expected behavior. Standard wrappers work from unprivileged standalone processes.
+
+### 2026-03-13 — Phase 8.1 COMPLETE: NECP Unprivileged Exploitation Deep Dive
+
+**Kernel Memory Exhaustion DoS:** 104K NECP clients/sec × ~2.2KB/client = **225 MB/sec** kernel wired memory consumption. No rate limiting, no per-process cap, no jetsam visibility. Lazy GC takes ~5 seconds. Multi-process amplification: 4 processes × 25K clients = 90MB consumed, only 7% recovered immediately.
+
+**Network Topology Info Leak:** Default gateway IP (192.168.0.1), 3 interface UUIDs, policy IDs, and agent metadata all leaked to any unprivileged process via NECP client LIST (222 bytes). Agent UUID parameter accepts ANY value (no validation).
+
+**PID Impersonation:** All PIDs accepted (0/kernel, 1/launchd, -1, INT_MAX, non-existent) but APPLY blocked (EINVAL). No routing impact — kernel checks audit token for actual enforcement.
+
+**28 NECP Actions Mapped:** 7 unprivileged, 2 EPERM-gated, 1 EAUTH-gated (action 25 = signing). Action 16 = LIST alias. Action 18 = silent no-op.
+
 ### 2026-03-13 — Phase 7.7 COMPLETE: Skywalk Network Syscall Probing
 
 **Skywalk Nexus/Channel (12 syscalls):** All properly locked down — `__nexus_open()` returns EOPNOTSUPP (root required). All channel syscalls fail without valid nexus controller. IOSkywalk IOKit services all return NotPrivileged. Skywalk sysctls read-only. `os_nexus_controller_create()` creates userspace object but kernel operations blocked.
