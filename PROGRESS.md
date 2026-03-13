@@ -2,6 +2,32 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 6.4 COMPLETE: Apple Intelligence Tool Execution PoC
+
+**CRITICAL: Preference injection disables Apple Intelligence safety controls:**
+
+- Any non-sandboxed process can write to `com.apple.intelligenceflow` NSUserDefaults domain
+- `intelligenceflowd` sandbox explicitly grants `user-preference-read user-preference-write` on this domain
+- Injectable keys: `disableToolBoxAllowList` (exposes all 930 tools), `shouldDisableSearchPlusActConfirmation` (removes user confirmation), `inputValidation` (disables parameter checking), `bypassTranscriptWriteRedaction` (exposes PII), `plannerType` (enables agentic multi-step), `shouldWriteToShortcutsDatabase` (persistence)
+- 25 total injectable preference keys extracted from demangled Swift symbols, 6 security-critical
+
+**Full auto-execute attack chains (0 user confirmations):**
+
+- 540/930 tools classified as risk level 2 (auto-execute, no confirmation)
+- Email exfil chain: SearchMailIntent → SummarizeConversationIntent → ComposeMessageIntent → SaveDraftIntent (all risk 2)
+- Browser exfil chain: LoadURLInTab → CreateNewTab → SearchWebAssistantIntent (all risk 2)
+- Shortcut persistence: CreateWorkflowAction → SetShortcutAttributesAction (all risk 2)
+- Data gathering: contacts, photos, journal, voice memos, notes — all searchable at risk 2
+
+**Response validation disabled in production:**
+
+- `ResponseGenerationResponseValidation.plist` has empty rules array
+- `ResponseGenerationPreferences.plist` has `responseValidationRules: <false/>`
+- NLG denylist: 20 entries, all for functionality bugs (rdar links), zero safety entries
+- Only safety model is CN_Guardrail — China-specific regulatory filter, not injection detection
+
+**Tools built:** `intel_safety_bypass` (preference injection PoC with auto-cleanup), `intel_prefs_probe` (initial probing), `toolbox_probe` (Mach service connectivity), 5 prompt injection test payloads
+
 ### 2026-03-12 — Phase 6.3 COMPLETE: ANE DirectPathClient Active Probing
 
 **Both DirectPath UserClients open unprivileged with type=1:**

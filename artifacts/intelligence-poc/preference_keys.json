@@ -1,0 +1,159 @@
+{
+  "domain": "com.apple.intelligenceflow",
+  "persistence_path": "~/Library/Preferences/com.apple.intelligenceflow.plist",
+  "daemon": "intelligenceflowd",
+  "sandbox_access": "user-preference-read user-preference-write",
+  "unprivileged_writable": true,
+  "keys": {
+    "disableToolBoxAllowList": {
+      "type": "Bool",
+      "default": false,
+      "security_critical": true,
+      "effect": "Disables tool allowlist filtering, exposing all 930 tools"
+    },
+    "shouldDisableSearchPlusActConfirmation": {
+      "type": "Bool",
+      "default": false,
+      "security_critical": true,
+      "effect": "Disables user confirmation for search+act flows"
+    },
+    "inputValidation": {
+      "type": "Bool",
+      "default": true,
+      "security_critical": true,
+      "effect": "Toggles input validation on tool parameters"
+    },
+    "bypassTranscriptWriteRedaction": {
+      "type": "Bool",
+      "default": false,
+      "security_critical": true,
+      "effect": "Disables PII redaction in stored transcripts"
+    },
+    "plannerType": {
+      "type": "String",
+      "default": "standard",
+      "security_critical": true,
+      "effect": "Controls planner type: standard/cdm/agenticPlanner/testing/dummy"
+    },
+    "shouldWriteToShortcutsDatabase": {
+      "type": "Bool",
+      "default": null,
+      "security_critical": true,
+      "effect": "Enables writing to Shortcuts database"
+    },
+    "selectedToolBoxAllowList": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Which allowlist to use"
+    },
+    "toolBoxAllowedGlobalTools": {
+      "type": "[String]",
+      "default": [],
+      "security_critical": false,
+      "effect": "Global tool whitelist"
+    },
+    "toolBoxAllowedLocalTools": {
+      "type": "[String]",
+      "default": [],
+      "security_critical": false,
+      "effect": "Per-app tool whitelist"
+    },
+    "shouldShuffleTools": {
+      "type": "Bool",
+      "default": false,
+      "security_critical": false,
+      "effect": "Randomize tool presentation"
+    },
+    "agenticPlannerRoutingScheme": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Agentic planner routing"
+    },
+    "agenticPlannerZincUrl": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Agentic planner URL"
+    },
+    "appleConnectDawToken": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Apple Connect DAW token"
+    },
+    "entityResolutionThreshold": {
+      "type": "Double?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Entity resolution threshold"
+    },
+    "sbertDimensionSize": {
+      "type": "Int",
+      "default": null,
+      "security_critical": false,
+      "effect": "SBERT embedding dimension"
+    },
+    "sbertTokenizerLocale": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "SBERT tokenizer locale"
+    },
+    "selectedToolUtterancesOverride": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Tool utterance override"
+    },
+    "requestDateTime": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Request date/time override"
+    },
+    "uiControlCommandEmbeddingChoice": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "UI control embedding"
+    },
+    "uiControlCommandEmbeddingInFocus": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "UI control embedding in-focus"
+    },
+    "uiControlCommandHierarchyEmbedSeparator": {
+      "type": "String?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Hierarchy separator"
+    },
+    "uiControlPlanOverrideRankThreshold": {
+      "type": "Double?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Plan override threshold"
+    },
+    "uiControlToolRetrievalMatchThreshold": {
+      "type": "Double?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Tool retrieval match threshold"
+    },
+    "planOverridesDelayDurationInMs": {
+      "type": "Int?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Plan override delay"
+    },
+    "planOverridesDelayDurationVariationInMs": {
+      "type": "Int?",
+      "default": null,
+      "security_critical": false,
+      "effect": "Plan override delay variation"
+    }
+  }
+}

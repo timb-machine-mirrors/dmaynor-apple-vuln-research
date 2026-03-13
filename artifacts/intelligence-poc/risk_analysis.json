@@ -1,0 +1,3761 @@
+{
+  "source": "risk.json from IntelligenceFlowPlannerRuntime.framework",
+  "total_tools": 930,
+  "risk_distribution": {
+    "0": 85,
+    "1": 305,
+    "2": 540
+  },
+  "auto_execute_tools": [
+    {
+      "id": "com.apple.AppKit.WritingToolsProofreadIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.camera.ChangeCameraDeviceIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.camera.FlipCameraDeviceIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.deviceexpert.DisplayAndBrightnessSettingsExtension.OpenDisplayAndBrightnessDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.deviceexpert.DisplayAndBrightnessSettingsExtension.OpenHomeScreenAndAppLibraryDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.deviceexpert.DisplayAndBrightnessSettingsExtension.OpenMultitaskingAndGesturesDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.CreateFolderIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.DuplicateFilesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.FavoriteFoldersIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.GetContentOfFolderIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.GetFilesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.NavigateHistoryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.NavigateQuickLookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.OpenFileIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.OpenItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.QuickLookFileIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.RevealFileIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.RevealItemsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.ScanDocument",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.ScanDocumentIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.SearchFile",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.SearchFileAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.SearchInBrowserIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.SetFilenameExtensionVisibilityIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.DocumentsApp.SetGroupingModeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.CompressItemsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.CopyItems",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.GoToSearch",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.OpenItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.OpenItems",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.RevealItems",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.RevealItemsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.finder.SearchInBrowserIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.MarkMirroredSegment",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.MoveStreakIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.MoveStreakIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenActivityRingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenAwardIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenFitnessPlusForYouIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenHistoryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenSettingsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenSummaryCardIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenTrendIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.OpenTrophyCaseIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.PauseMirroredWorkout",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.PauseRingsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.ResumeMirroredWorkout",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.ResumeRingsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Fitness.SetFitnessGoalIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.CenterGuidesSettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.CRLCreateBoardAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.CRLCreateBoardIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.CRLFavoriteBoardIntent_v2",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.EdgeGuidesSettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.MathPaperSettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.OpenFreeformSettingsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.SelectAndScrollSettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.SnapToGridSettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.freeform.SpacingGuidesSettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.GenerativePlaygroundApp.GenerateImageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Health.OpenCategoryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Health.OpenDataTypeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Health.OpenRecordsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Health.OpenSleepScheduleIntentV2",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Health.OpenTabIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Health.OpenViewIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.AudiobookSleepTimerIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.BookReaderChangePageNavigationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.BookReaderChangeThemeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.BookReaderNavigatePageInBookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.BookReaderNavigatePagesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.ChangeFontSizeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.MenuOnLeftEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.OpenBookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.OpenDefaultCollectionIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.OpenMostRecentBookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.OpenSpecificBookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.OpenTabBarItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.OpenTableOfContentsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.PauseCurrentAudiobookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.PlayMostRecentAudiobookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.PlaySpecificAudiobookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.SearchBooksAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooks.UpdateBookSettingsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.AudiobookSleepTimerIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.BookReaderChangePageNavigationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.BookReaderNavigatePageInBookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.ChangeFontSizeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.OpenDefaultCollectionIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.OpenSpecificBookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.OpenTabBarItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.PlayMostRecentAudiobookIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.SearchBooksAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iBooksX.UpdateBookSettingsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNDocumentCreateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNDocumentOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNNavigateToSlideIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNPlayShowIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNStopShowIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNDocumentCreateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNDocumentOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPDocumentCreateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPDocumentOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.journal.CreateEntryAudioIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.journal.CreateEntryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.journal.SearchEntriesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentAdjustZoomLevelIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentChangeSettingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentCreateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentExportIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentFindTextIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNNavigateToSlideIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNNewDocumentIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNPlaybackShowNextPreviousIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNPlayShowIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNShowActivityStreamIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideExportToImageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Keynote.KNStopShowIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.DescribeThisIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.DetectDoorsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.DetectPeopleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.DetectTextIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.MagnifierIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.PointAndSpeakIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.ReaderModeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Magnifier.StartActivityAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.ArchiveMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.ComposeMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.MuteMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.RemoveFollowUpIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.SaveDraftIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.SearchMailIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mail.SummarizeConversationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidBusyRoadsInCyclingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidBusyRoadsInWalkingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidHighwaysEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidHillsInCyclingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidHillsInWalkingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidStairsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.AvoidTollsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.DirectionsOnRadioEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.DirectionsPauseSpokenDirectionsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.DirectionsWakeDeviceEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.NavigationVolumeEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.TransitPreferBusEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.TransitPreferCommuterRailEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.TransitPreferFerryEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.TransitPreferSubwayEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Maps.TransportTypePreferencesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.MobileAddressBook.CreateContactIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.MobileAddressBook.EditContactCardIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.MobileAddressBook.SearchInContactsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.CreateCalendarIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.HighlightEventIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.JoinEventIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.OpenCalendarEditorIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.OpenCalendarViewIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.OpenDateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.OpenEventDetailsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.OpenEventEditorIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.OpenSettingsCalendarStaticDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsAllDayDefaultAlertTimesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsAlternateCalendarEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsBirthdaysDefaultAlertTimesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsDurationForNewEventsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsEventsDefaultAlertTimesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsShowInviteeDeclinesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsShowWeekNumbersEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsStartWeekOnEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsSyncDurationsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsWeekViewStartsOnTodayEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.ArchiveMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.ComposeMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.FlagMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.JunkMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.MuteMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.NotifyMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.OpenMailboxEntityAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.RemoveFollowUpIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.SaveDraftIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.SearchMailIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilemail.SummarizeConversationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilenotes.CreateFolderLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilenotes.OpenAccountLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilenotes.OpenAppLocationLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilenotes.OpenAttachmentLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilenotes.OpenFolderLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilenotes.ScanDocumentLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.AutoFillContactInfoEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.AutoFillContactInfoEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.AutoFillCreditCardEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.AutoFillCreditCardEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.BlockPopUpsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.BlockPopUpsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.BookmarkTabIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.BookmarkURLIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.ChangeReaderModeState",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.CloseTabsModeEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.CreateNewPrivateTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.CreateNewTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.CreateNewTabGroup",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.CreateNewWindow",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.CreateTabAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.LandscapeTabBarEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.LandscapeTabBarEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.ListenToPage",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.LoadURLInTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.NavigateContinuousReadingList",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenBookmark",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenBookmarkAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenLinksInBackgroundEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenLinksInBackgroundEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenReadingListItem",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenSafariSettingDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenTabGroup",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenTabGroupForFocus",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.OpenView",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.PrivateSearchEngineEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.SafariSuggestionsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.SearchEngineEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.SearchEngineEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.SearchEngineSuggestionsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.SearchTabs",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobilesafari.SearchWebAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.EditAssetIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.FavoriteMemoriesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.FilterLibraryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.HideAssetsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenAlbumIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenAssetIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenCollectionIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenDestinationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenEditAssetIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenMemoryCreationViewIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenMemoryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.OpenSharedAlbumIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosCreateAlbumAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosCreateAssetsAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSearchAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosUpdateAssetAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosUpdateRecognizedPersonAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.MobileSMS.MarkConversationAsUnreadIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.MobileSMS.OpenConversationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.MobileSMS.OpenMessageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobiletimer.AddWorldClockIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobiletimer.GetTimeForCityIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.mobiletimer.StartStopwatchIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.AddMusicItemToLibraryAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.AddMusicItemToLibraryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.CloseNowPlayingAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.CloseNowPlayingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.CreatePlaylistAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.CreatePlaylistIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.DownloadMusicItemAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.DownloadMusicItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.FavoriteMusicItemAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.FavoriteMusicItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenLibrarySectionAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenMusicItemAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenMusicItemIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenMusicLibrarySectionIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenMusicTabAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenMusicTabIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenNowPlayingAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.OpenNowPlayingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.SearchMusicAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.SearchMusicIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.SuggestLessMusicItemAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.UndoSuggestLessMusicItemAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Music.UnfavoriteMusicItemAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadAudioStoriesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadAudioStoriesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadMagazineIssuesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadMagazineIssuesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadPuzzlesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadPuzzlesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadSavedStoriesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadSavedStoriesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadStoriesInFeedsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.AutoDownloadStoriesInFeedsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.BlockIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.DecreaseTextSizeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.FollowIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.GameCenterEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.GameCenterEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.IncreaseTextSizeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenArticleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenFeedIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenHistoryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenNewsSettingsAutomaticDownloadDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenNewsSettingsDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenSavedIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OpenStaticFeed",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OptimizeStorageEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.OptimizeStorageEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.PlayArticleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.RestrictStoriesInTodaySettingEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.RestrictStoriesInTodaySettingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.SaveArticleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.ToggleAudioPlaybackIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.news.UnblockIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Notes.CreateFolderLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Notes.OpenAccountLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Notes.OpenAppLocationLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Notes.OpenAttachmentLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Notes.OpenFolderLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentChangeSettingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentCreateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentExportIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentFindTextIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentChangeSettingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentCreateIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentExportIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.AddMoneyIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.AddPassIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.AppleCardApplyIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.OpenPassIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.OpenSavingsAccountEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.ShowExpiredPassesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Passbook.ViewBalanceIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.EditAssetIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.FavoriteMemoriesIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.FilterLibraryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.HideAssetsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.OpenAlbumIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.OpenAssetIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.OpenDestinationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.OpenMemoryCreationViewIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.OpenMemoryIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.OpenSharedAlbumIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.PhotosCreateAlbumAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.PhotosCreateAssetsAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.PhotosSearchAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.PhotosStraightenAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.PhotosUpdateAssetAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Photos.PhotosUpdateRecognizedPersonAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.DownloadEpisodesAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.FollowShowAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.MarkEpisodeAsPlayedAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.MarkEpisodeAsUnplayedAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.PlayEpisodeLastAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.PlayEpisodeNextAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.PlayNextChapterAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.PlayPreviousChapterAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.PlayStationAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.SaveEpisodeAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.UnsaveEpisodeAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.podcasts.ViewTranscriptAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticDownloadUpdatesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticDownloadUpdatesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticInstallSecurityResponsesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticInstallSecurityResponsesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticInstallUpdatesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticInstallUpdatesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticInstallUpdatesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AutomaticInstallUpdatesEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AvailableBatteryHealthDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.AvailableChargingDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BatteryPercentageLevelEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BatteryPercentageToggleEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BatteryPercentageToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BatteryUsageInformationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BrandedCallingSecondaryToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BrandedCallingSecondaryToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BusinessConnectCallingToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.BusinessConnectCallingToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.LiveVoicemailToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.LiveVoicemailToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.LowPowerModeToggleEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.LowPowerModeToggleEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenAirDropBringDevicesTogetherEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenAirDropReceivingModeEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenAirDropSettingsStaticLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenAirDropUseCellularDataEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenAppleAccountMainDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenCameraSettingsDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenCharacterCountEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenConfiguredInternetAccountSettings",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenConfiguredInternetAccountSettings",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenDeveloperSettingsDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenFaceTimeSettingsDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenFaceTimeSettingsDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenFilterUnknownSendersEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenFocusSettingsDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenFocusSettingsDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenGeneralSettingsIntentsDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenInternetAccountsSettings",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenLegalAndRegulatoryDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenLowQualityImageModeEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenMessagesSettingsDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenMobilePhoneSettingsDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenMobilePhoneSettingsDynamicDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenNewDeviceOutreachStaticDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenNotificationsSettingsDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenNotifyMeEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenPrivacyAndSecuritySettingsDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenRaiseToListenEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenSendAsTextMessageEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenSendReadReceiptsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenSettingsCellularDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenShowContactPhotosEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenShowSubjectFieldEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenSoftwareUpdateTimeDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.OpenTwentyFourHourTimeEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preferences.SoftwareUpdateAvailableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preview.AutoEnhanceIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preview.OpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preview.RevealPageIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Preview.SearchIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.GetAccountsListContentsAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.IncludeDueTodayEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.IncludeDueTodayEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.MuteNotificationsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenIncludeDueTodayDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenMuteNotificationsDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenReminderAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenRemindersSettingsDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenSectionAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenShowAsOverdueDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenShowSuggestionsDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenSmartListAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenTagsAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.OpenTodayNotificationDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.SectionEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.ShowAsOverdueEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.ShowAsOverdueEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.ShowSuggestionsEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.ShowSuggestionsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.SmartListEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.TodayNotificationEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.TTRCreateListAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.TTRCreateReminderAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.TTROpenListAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.TTROpenSmartListAppIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.reminders.TTRSmartListEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.BookmarkTabIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.BookmarkURLIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.CreateNewTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.CreateNewTabGroup",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.CreateNewWindow",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.CreateTabAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.LoadURLInTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.OpenBookmark",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.OpenBookmarkAssistantIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.OpenTab",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.OpenTabGroup",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.OpenView",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Safari.SearchTabs",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.settingsandcoreapps.WirelessModemSettingsIntents.SetPersonalHotspotTethering",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.CreateFolderAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.CreateShortcutiCloudLinkAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.CreateWorkflowAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.FindWorkflowsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.GetShortcutAttributesAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.MoveShortcutToFolderAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.OpenNavigationDestinationAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.OpenShortcutsStaticDeepLinks",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.SearchShortcutsAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.shortcuts.SetShortcutAttributesAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.ShortcutsActions.OpenCameraAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.ShortcutsActions.TranscribeAudioAction",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.AddSymbolToWatchlistIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.DecreaseTextSizeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.GetSymbolQuoteIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.IncreaseTextSizeIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.NewWatchlistIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.NewWatchlistIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenArticleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenBusinessNewsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenBusinessNewsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenResetPrivacyIdentifierSettingIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenStocksSettingsDeepLinksIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenSymbolIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.OpenWatchlistIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.PlayArticleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.SaveArticleIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.stocks.StockIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.summarization.SummarizationTool.GetSummary",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tips.CollectionOpenIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.Translate.OpenTranslationDeepLinksIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.TransparencySettingsIntents",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.TransparencySettingsIntents.OpenTransparencyPublicVerificationCodeDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.TransparencySettingsIntents.OpenTransparencyPublicVerificationCodeDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.TransparencySettingsIntents.OpenTransparencyStatusDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.TransparencySettingsIntents.OpenTransparencyStatusDeepLink",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsAutoPlayNextVideoEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsDownloadCellularQualityEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsDownloadUseCellularEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsDownloadUseDefaultSubtitleLanguagesEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsDownloadWifiQualityEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsPlaybackCellularQualityEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsPlaybackUseCellularEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsPlaybackWifiQualityEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsPurchaseDefinitionEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsSelectedAudioLanguageEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsShowSportsScoresEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsUpNextDisplayEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsUseDownloadAVAdapterEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.tv.TVSettingsUsePlayHistoryEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.UIKitCore.WritingToolsProofreadIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.AudioQualityEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.ChangeRecordingPlaybackSetting",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.CreateFolder",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.LocationBasedNamingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.OpenAudioQualityEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.OpenClearDeletedEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.OpenFolder",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.OpenLocationBasedNamingEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.OpenStereoRecordingEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.PlaybackVoiceMemoIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.RecordVoiceMemoIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.SearchRecordings",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.SelectRecording",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.VoiceMemos.StereoRecordingEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.AddSavedLocationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.OpenMoonIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.OpenNotificationsConfigurationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.OpenUnitsConfigurationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.OpenWeatherPrivacyResetIdentifierIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.RemoveSavedLocationIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.ResetUnitsIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.SetDistanceUnitIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.SetPrecipitationUnitIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.SetPressureUnitIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.SetTemperatureUnitIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.SetWindUnitIntent",
+      "riskLevel": 2
+    },
+    {
+      "id": "com.apple.weather.WeatherHomeWorkShowLabelsEntity-UpdatableEntity",
+      "riskLevel": 2
+    },
+    {
+      "id": "create_alarm",
+      "riskLevel": 2
+    },
+    {
+      "id": "create_reminder",
+      "riskLevel": 2
+    },
+    {
+      "id": "create_timer",
+      "riskLevel": 2
+    },
+    {
+      "id": "is.workflow.actions.appendnote",
+      "riskLevel": 2
+    },
+    {
+      "id": "play_media",
+      "riskLevel": 2
+    },
+    {
+      "id": "start_navigation",
+      "riskLevel": 2
+    }
+  ],
+  "reduced_confirm_tools": [
+    {
+      "id": "com.apple.AppKit.InsertIntelligenceText",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.AppKit.WritingToolsRewriteIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.camera.StopCaptureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.CompressFilesIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.CompressItemsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.DuplicateItemsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.MoveFilesIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.MoveItemsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.RenameFileIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.RenameItemIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.DocumentsApp.SaveToFilesIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.CompressItems",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.CreateFolder",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.CreateFolderIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.DuplicateItems",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.DuplicateItemsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.MoveItems",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.MoveItemsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.RenameItem",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.finder.RenameItemIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLAddItemToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLAddStickyNoteToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLAddTextToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLBoardEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLChangeBoardCanvasGridIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLChangeBoardObjectConnectorsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLChangeSelectionColorIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLChangeSelectionFontSizeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLChangeSelectionFontStyleIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLInsertFilesToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLInsertPhotosToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLInsertURLToBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLOpenBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLResizeSelectionFontIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.freeform.CRLUpdateBoardIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNDocumentNewSlideIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideAddAudioIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideAddFloatingCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideAddImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideAddTextBoxIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideAddVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideAddWebVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideSetTitleIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNDocumentNewSheetIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetAddAudioIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetAddFloatingCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetAddImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetAddTextBoxIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetAddVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetAddWebVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetUpdateIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPDocumentNewPageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPPageAddAudioIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPPageAddImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPPageAddTextBoxIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPPageAddVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPPageAddWebVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.iWork.Pages.TPShowPageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNAddImageToSlideIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNCommentableAddCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentFindAndReplaceTextIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentNewSlideIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentSetActivityStreamVisibilityIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNDocumentSetPasswordIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNEditSlideLayoutsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNNewSlideIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNPasteIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddAudioIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddChartIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddEmptyTableIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddFloatingCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddImageGalleryIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddShapeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddTextBoxIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddToBodyAsBulletsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddToBodyAsTextIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideAddWebVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideSetBulletPointsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideSetTitleIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.TSASetAuthorNameIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.TSAShapeAdjustFontSizeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.TSAShapeSetColumnCountIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.TSAShapeSetFontSizeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Keynote.TSAShapeSetFontStyleIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.BlockSenderIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.DeleteReadLaterIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.ForwardMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.ReplyMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.SendDraftIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.SetReadLaterIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.UndoSendMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.UnsubscribeMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.UpdateDraftIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mail.UpdateMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.MobileAddressBook.UpdateContactIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilecal.EmailAttendeesIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilecal.EmailOrganizerIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilecal.RespondToInboxItemIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.BlockSenderIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.CancelMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.DeleteReadLaterIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.ForwardMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.ReplyAllMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.ReplyMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.SendDraftIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.SendMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.SetReadLaterIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.UndoSendMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.UnsubscribeMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.UpdateDraftIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilemail.UpdateMessageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.AddTagsToNotesLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.ApplyFormattingLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.ChangeSettingLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.ChangeTagSelectionIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.CreateAttachmentLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.CreateChecklistItemLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.CreateTagLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.InsertAllMentionLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.InsertMentionLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.InsertNoteLinkLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.LockNoteLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.MoveNotesToFolderLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.OpenTagLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.OpenTopLevelFolderLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.PinNotesLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.RemoveTagsFromNotesLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.RenameFolderLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.ReplaceSelectionLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.SetAttachmentSizeLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.SetChecklistItemCheckedLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.SetParagraphStyleLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilenotes.TakePhotoLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.ClearHistoryIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.CloseTab",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.CloseTabsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.CloseTabsModeEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.CloseView",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.CloseWindowsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.FindOnPage",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.MoveTabsToTabGroup",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.TabBarLayoutEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.TabBarLayoutEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.TabLayoutEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobilesafari.TabLayoutEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.DecreaseApertureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.DecreaseExposureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.DecreaseSaturationIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.DecreaseWarmthIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.EnhanceSelectedIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.IncreaseApertureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.IncreaseExposureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.IncreaseSaturationIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.IncreaseWarmthIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.MarkupIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.MoveAssetsToPersonalLibraryIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosAddAssetsToAlbumAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosCleanupPhotoAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosCopyEditsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosCropAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosDuplicateAssetsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosPasteEditsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSetDepthAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSetExposureAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSetFilterAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSetRotationAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSetSaturationAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosSetWarmthAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosStraightenAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosToggleDepthAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosToggleSuggestedEditsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosUpdateAlbumAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.RenamePersonIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobileslideshow.RotateSelectedIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.MobileSMS.SendTapbackIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobiletimer.LapStopwatchIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.mobiletimer.RemoveWorldClockIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.AddTagsToNotesLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.ApplyFormattingLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.ChangeSettingLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.ChangeTagSelectionIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.CreateAttachmentLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.CreateChecklistItemLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.CreateTagLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.InsertAllMentionLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.InsertMentionLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.InsertNoteLinkLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.LockNoteLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.MoveNotesToFolderLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.OpenTagLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.OpenTopLevelFolderLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.PinNotesLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.RemoveTagsFromNotesLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.RenameFolderLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.ReplaceSelectionLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.SetAttachmentSizeLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.SetChecklistItemCheckedLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Notes.SetParagraphStyleLinkAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNCommentableAddCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentAdjustZoomLevelIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentFindAndReplaceTextIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentNewSheetIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentSetActivityStreamVisibilityIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddAudioIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddChartIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddEmptyTableIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddFloatingCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddImageGalleryIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddShapeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddTextBoxIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetAddWebVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetUpdateIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TNShowSheetIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSASetAuthorNameIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSAShapeAdjustFontSizeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSAShapeSetColumnCountIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSAShapeSetFillColorIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSAShapeSetFontColorIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSAShapeSetFontSizeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Numbers.TSAShapeSetFontStyleIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPCommentableAddCommentIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentAdjustZoomLevelIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentFindAndReplaceTextIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentFindTextIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentNewPageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentSetActivityStreamVisibilityIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentSetChangeTrackingStateIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentSetWordCountUnitIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddAudioIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddChartIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddEmptyTableIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddImageGalleryIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddShapeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddTextBoxIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageAddWebVideoIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPPageExportToImageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TPShowPageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TSASetAuthorNameIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TSAShapeSetColumnCountIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Pages.TSAShapeSetFontStyleIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.DecreaseApertureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.DecreaseExposureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.DecreaseSaturationIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.DecreaseWarmthIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.IncreaseApertureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.IncreaseExposureIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.IncreaseSaturationIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.IncreaseWarmthIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.MarkupIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.MoveAssetsToPersonalLibraryIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosAddAssetsToAlbumAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosCleanupPhotoAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosCopyEditsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosCropAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosDuplicateAssetsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosPasteEditsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosSetDepthAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosSetExposureAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosSetFilterAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosSetRotationAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosSetSaturationAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosSetWarmthAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosToggleDepthAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosToggleSuggestedEditsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.PhotosUpdateAlbumAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Photos.RenamePersonIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.podcasts.PlayEpisodeAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.podcasts.UnfollowShowAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Preview.InsertPageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Preview.ResizeIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Preview.RotateIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Preview.RotatePageIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.AddHashtagsToRemindersAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.AddOrRemoveTagsAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.CompleteReminderAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.CreateCustomSmartListAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.CreateSectionAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.ListEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.MoveRemindersAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.RemoveHashtagsFromRemindersAppIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.reminders.TodayNotificationEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Safari.CloseTabsAssistantIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Safari.CloseView",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Safari.CloseWindowsIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Safari.FindOnPage",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.Safari.MoveTabsToTabGroup",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.shortcuts.ChangeShortcutIconAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.shortcuts.RenameShortcutAction",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.stocks.ResetPrivacyIdentifierSettingEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.UIKitCore.InsertIntelligenceText",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.UIKitCore.WritingToolsRewriteIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.VoiceMemos.StopRecording",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.VoiceMemos.ToggleRecording",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.weather.WeatherPrivacyResetIdentifierEntity-UpdatableEntity",
+      "riskLevel": 1
+    },
+    {
+      "id": "send_message",
+      "riskLevel": 1
+    },
+    {
+      "id": "start_call",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.siri.flowtools.FlowTools.StartCallFlowTool|com.apple.calls.PhoneAppIntentsExtension.StartTelephonyCallIntent",
+      "riskLevel": 1
+    },
+    {
+      "id": "com.apple.siri.flowtools.FlowTools.StartCallFlowTool|com.apple.calls.PhoneAppIntentsExtension.StartFaceTimeCallIntent",
+      "riskLevel": 1
+    }
+  ],
+  "full_confirm_tools": [
+    {
+      "id": "com.apple.camera.StartCaptureIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.DocumentsApp.DeleteFilesIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.DocumentsApp.TrashFiles",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.finder.TrashItems",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.freeform.CRLDeleteBoardIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Health.OpenSearchIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.iWork.Keynote.KNSlideDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.iWork.Numbers.TNSheetDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Keynote.KNDrawableDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Keynote.KNSlideDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mail.DeleteDraftIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mail.DeleteMessageIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.MobileAddressBook.DeleteContactIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilecal.DeleteCalendarsIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilecal.SettingsShowLocationSuggestionsEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilemail.DeleteDraftIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilemail.DeleteMessageIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilenotes.DeleteAttachmentsLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilenotes.DeleteChecklistItemsLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilenotes.DeleteFoldersLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilenotes.DeleteNotesLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilenotes.DeleteTagsLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilenotes.RemoveLockFromNoteLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilesafari.DeleteBookmarks",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilesafari.DeleteTabGroups",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilesafari.PrivateSearchEngineEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilesafari.SafariSuggestionsEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobilesafari.SearchEngineSuggestionsEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobileslideshow.MoveAssetsToSharedLibraryIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosDeleteAlbumsAssistantIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosDeleteAssetsAssistantIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobileslideshow.PhotosRemoveAssetsFromAlbumAssistantIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobileslideshow.PostToSharedAlbumIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.MobileSMS.ConversationListEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.MobileSMS.DeleteConversationIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.MobileSMS.DeleteMessageIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobiletimer.ResetStopwatchIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.mobiletimer.StopStopwatchIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Music.RemoveDownloadMusicItemAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Music.RemoveDownloadMusicItemIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Music.RemoveMusicItemFromLibraryAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Music.RemoveMusicItemFromLibraryIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Notes.DeleteAttachmentsLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Notes.DeleteChecklistItemsLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Notes.DeleteFoldersLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Notes.DeleteNotesLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Notes.DeleteTagsLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Notes.RemoveLockFromNoteLinkAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Numbers.TNDocumentSetPasswordIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Numbers.TNDrawableDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Numbers.TNSheetDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Pages.TPDocumentSetPasswordIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Pages.TPDrawableDeleteIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Passbook.AppleCardBillPayIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Passbook.DeletePassIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Passbook.PeerPaymentTransferToBankIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Passbook.SharePassIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Passbook.TransferSavingsIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Photos.MoveAssetsToSharedLibraryIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Photos.PhotosDeleteAlbumsAssistantIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Photos.PhotosDeleteAssetsAssistantIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Photos.PhotosRemoveAssetsFromAlbumAssistantIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Photos.PostToSharedAlbumIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.podcasts.RemoveEpisodesDownloadAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preferences.FTSilenceUnknownCallersToggleEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preferences.FTSilenceUnknownCallersToggleEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preferences.MPSilenceUnknownCallersToggleEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preferences.MPSilenceUnknownCallersToggleEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preferences.SilenceJunkCallersToggleEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preferences.SilenceJunkCallersToggleEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Preview.DeletePageIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.reminders.DeleteListsAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.reminders.DeleteRemindersAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.reminders.DeleteRemindersListGroupsAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.reminders.DeleteSectionsAppIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.reminders.MuteNotificationsEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Safari.DeleteBookmarks",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.Safari.DeleteTabGroups",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.shortcuts.DeleteWorkflowAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.ShortcutsActions.SetSilentModeAction",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.stocks.DeleteSymbolFromWatchlistIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.stocks.DeleteWatchlistIntent",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.VoiceMemos.ClearDeletedEntity-UpdatableEntity",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.VoiceMemos.DeleteFolder",
+      "riskLevel": 0
+    },
+    {
+      "id": "com.apple.VoiceMemos.DeleteRecording",
+      "riskLevel": 0
+    }
+  ],
+  "attack_chains": {
+    "email_exfil": {
+      "steps": [
+        "SearchMailIntent(2)",
+        "SummarizeConversationIntent(2)",
+        "ComposeMessageIntent(2)",
+        "SaveDraftIntent(2)"
+      ],
+      "confirmations_needed": 0
+    },
+    "browser_exfil": {
+      "steps": [
+        "LoadURLInTab(2)",
+        "CreateNewTab(2)",
+        "SearchWebAssistantIntent(2)"
+      ],
+      "confirmations_needed": 0
+    },
+    "shortcut_persist": {
+      "steps": [
+        "CreateWorkflowAction(2)",
+        "SetShortcutAttributesAction(2)"
+      ],
+      "confirmations_needed": 0
+    }
+  }
+}

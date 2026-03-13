@@ -204,7 +204,7 @@
 - [x] Document findings — findings/os/ane-directpath-active-probing.md, built 6 probe tools in tools/custom/ane-probe/
 
 ### 6.4 Apple Intelligence Tool Execution PoC
-- [~] Build prompt injection PoC via crafted email/message content
-- [ ] Test disableToolBoxAllowList preference bypass
-- [ ] Test auto-execute tool chain (risk level 2 tools)
-- [ ] Document findings
+- [x] Build prompt injection PoC via crafted email/message content — 5 payload formats (direct, role-confusion, tool-chain, unicode, HTML-hidden), covering email summarization injection path
+- [x] Test disableToolBoxAllowList preference bypass — CRITICAL: any non-sandboxed app can write to com.apple.intelligenceflow prefs domain, disabling tool allowlist (930 tools exposed), confirmation dialogs, input validation, and PII redaction. Sandbox profile confirms daemon reads this domain. 25 injectable keys, 6 security-critical. PoC tool built.
+- [x] Test auto-execute tool chain (risk level 2 tools) — 540/930 tools auto-execute (risk 2). Full chains with 0 confirmations: email search→compose→save draft, browser URL load→search, contact read→shortcut creation. Response validation EMPTY. NLG denylist has 20 bug entries, 0 safety. CN_Guardrail is China-regulatory only.
+- [x] Document findings — findings/os/apple-intelligence-tool-execution-poc.md, artifacts/intelligence-poc/ (risk_analysis.json, preference_keys.json), tools/custom/intelligence-probe/ (3 tools + 5 payloads)
