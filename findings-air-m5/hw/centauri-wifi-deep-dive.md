@@ -296,7 +296,38 @@ WCLDeviceConfiguration::isEhtSupported()                   // Is EHT supported?
 
 The `overrideChannel` function is the **channel negotiation chain** — it processes EHT, HE, VHT, and HT operations in priority order. This is complex parsing of untrusted beacon data.
 
-**Security note**: The `txRatePreambleEnable=eht` debug string confirms EHT preamble support. The EHT Operation IE parsing handles bandwidth negotiation, which is a classic attack surface in WiFi drivers.
+**Security note**: The `txRatePreambleEnable=eht` debug string confirms EHT preamble support. The EHT Operation IE parsing handles bandwidth negotiation, which is a classic attack surface in WiFi drivers. Additional EHT strings: `"failed to patch B0 EHT header with error code 0x%x"` (firmware interaction), `"Scan Phy Mode 11BE"`, `_wnm_11be_1stream`/`_wnm_11be_2stream` (WNM power-save for 11be).
+
+### WCLBeaconDuplicator — ML Beacon Reconstruction (CRITICAL PARSER)
+
+A complete 802.11be-specific subsystem for reconstructing per-link beacons from Multi-Link beacons. This is a **high-value fuzzing target** — it parses complex, nested, untrusted OTA data:
+
+```cpp
+// ML Beacon Duplication (reconstructs per-link beacons from ML beacons)
+WCLBeaconDuplicator::duplicateBeacons(callback, BeaconMetaData&, unsigned char*, unsigned int)
+WCLBeaconDuplicator::initContext(BeaconMetaData&, beaconDuplicatorContext&)
+WCLBeaconDuplicator::completeBeacon(BeaconMetaData&, unsigned char*, beaconDuplicatorContext&, callback)
+WCLBeaconDuplicator::createNonInheritanceContext(IEEEExtensionIEHeader*, nonInheritanceContext&)
+WCLBeaconDuplicator::isNonInheritance(IEEEStandardIE*, nonInheritanceContext&)
+WCLBeaconDuplicator::isNeedToAddIe(IEEEStandardIE*, unsigned char*, unsigned long)
+WCLBeaconDuplicator::calculateNewBssid(ether_addr&, ether_addr&, unsigned char, unsigned char)
+WCLBeaconDuplicator::updateIEs(ether_addr&, IEEEStandardIE*, unsigned char, beaconDuplicatorContext&)
+```
+
+**Security concerns**:
+1. `calculateNewBssid` derives BSSID from MLD address + link ID — missing link ID validation → OOB
+2. `createNonInheritanceContext` parses Extension IE 56 (Non-Inheritance) — complex nested IE parsing
+3. `updateIEs` modifies IEs for per-link beacons — buffer management during IE manipulation
+4. Up to 3 simultaneous MLO links (per log format: `"setting MLO links =<MAC1>,<MAC2>,<MAC3>"`) — array bounds in link management
+5. All this runs on **untrusted OTA beacon data** received before authentication
+
+### WiFi 7 Coexistence IOCTLs (MWS)
+
+WiFi 7 specific IOCTLs for cellular coexistence:
+- `APPLE80211_IOC_MWS_WIFI_TYPE_7_BITMAP_WIFI_ENH` — WiFi 7 channel bitmap
+- `ACIStationAdapter::setWiFiType7BitmapsWiFiEnh(apple80211_mws_wifi_channel_bitmap*)` — pushes to firmware
+- `apple80211_mws_wifi_channel_bitmap` includes UNII-5/6/7/8 sub-band fields (6GHz)
+- Association protection and RFEM config bitmaps for WiFi ENH bands
 
 ### ACI Adapter Architecture (29 Hardware Abstraction Classes)
 
