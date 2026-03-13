@@ -306,11 +306,11 @@
 - [x] Document findings — findings/os/voucher-exploit-primitives.md. VERDICT: substantially hardened post-CVE-2019-6225, 6 major mitigations. Remaining surface: BANK AUTO_REDEEM/SEND_PREPROCESS and thread_set race.
 
 ### 9.3 NECP Kernel Heap Grooming
-- [ ] Characterize NECP client kernel allocation — exact size, zone, kalloc bucket
-- [ ] Test controlled allocation/deallocation patterns for heap shaping
-- [ ] Measure timing precision of NECP alloc/free cycles
-- [ ] Test NECP + IOSurface combined heap manipulation
-- [ ] Document findings — findings/os/necp-heap-grooming.md
+- [x] Characterize NECP client kernel allocation — ~1827B minimal, ~2214B max-fat, primary zone kalloc.2048 with kalloc_type segregation. 18 NECP site.struct tags in kernel.
+- [x] Test controlled allocation/deallocation patterns for heap shaping — hole filling CONFIRMED: freed slots reused (0 additional wired pages). Individual clients freed by UUID for surgical hole creation.
+- [x] Measure timing precision of NECP alloc/free cycles — 13.4us/alloc (6.7% CoV), 0.6us/free (10.4% CoV). Extremely low jitter, suitable for heap feng shui.
+- [x] Test NECP + IOSurface combined heap manipulation — kalloc_type isolation prevents cross-type confusion. NECP grooming confined to type-specific sub-heap. IOSurface in different type bucket.
+- [x] Document findings — findings/os/necp-heap-grooming-primitives.md. HIGH-QUALITY grooming primitive but limited by kalloc_type isolation.
 
 ### 9.4 AVD Video Decoder Exploitation Surface
 - [ ] Trace VTDecompressionSession → mediaserverd → kernel IOKit path
