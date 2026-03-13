@@ -235,6 +235,50 @@ This combination means a more sophisticated XPC message (not just an empty dict)
 
 ---
 
+## Phase 16.4: Structured XPC Fuzzing Results
+
+### corespeechd — 18 Message Format Test
+
+All 18 structured XPC message formats crash corespeechd identically (0.2-0.4ms):
+
+| # | Format | Result |
+|---|--------|--------|
+| 1 | Empty dict (baseline) | CRASH |
+| 2 | NSXPC skeleton (f=0x21, interface, selector) | CRASH |
+| 3 | Start command | CRASH |
+| 4 | voiceTriggerStatus request | CRASH |
+| 5 | startDictation operation | CRASH |
+| 6 | version+type status | CRASH |
+| 7 | audioSessionInterruption event | CRASH |
+| 8 | CodableBody format (matching audiomxd) | CRASH |
+| 9 | NSXPC flags=0x1 (handshake) | CRASH |
+| 10 | NSXPC proxy protocol (f=0x201) | CRASH |
+| 11 | Audit token / root flag | CRASH |
+| 12 | SiriRequest status | CRASH |
+| 13 | audioSession query | CRASH |
+| 14 | conclave query | CRASH |
+| 15 | exclave query | CRASH |
+| 16 | Tightbeam init | CRASH |
+| 17 | Client registration | CRASH |
+| 18 | Hey Siri trigger config | CRASH |
+
+### CodableBody Format on All 4 Crashers
+
+| Daemon | CodableBody Result | Timing |
+|--------|--------------------|--------|
+| audiomxd-voicetrigger | CRASH | 0.5ms |
+| historicalaudiod | CRASH | 0.2ms |
+| corespeechd | CRASH | 0.3ms |
+| mobileassetd | CRASH | 0.2ms |
+
+### Bug Classification
+
+The crash occurs **before any message content is examined**. This is a connection-receipt-layer bug — the daemon crashes during XPC message receipt/dispatch, not during content parsing. This matches the Phase 9.1 pattern found in Siri daemons (siriinferenced, siri.context.service, siriknowledged), suggesting a common anti-pattern in Apple's XPC service initialization code.
+
+**Implication for exploitation:** Since the crash is pre-content, there is no message format that can bypass the crash to reach functionality behind it. The crash is not exploitable for confused-deputy attacks — it's a pure DoS. However, it reveals that these daemons perform no connection-level validation and don't handle unexpected XPC connections gracefully.
+
+---
+
 ## Recommendations for Further Research
 
 1. **Fuzz corespeechd XPC interface** with structured messages to find code paths that don't crash — the daemon has TCC:ReadAll which is the highest-value entitlement surface.

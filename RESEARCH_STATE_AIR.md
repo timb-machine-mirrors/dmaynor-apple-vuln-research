@@ -381,6 +381,15 @@
 - [x] No speculative exclave debug Mach services registered (all DENIED)
 - [x] All sysctl/ioctl gates confirmed: kern.exclaves_relaxed_requirements=0 (strict), _exclaves_ctl_trap blocked
 
+### 16.4 Conclave-Host Crash Exploitation — Structured XPC Fuzzing ✅ COMPLETE
+- [x] Fuzzed corespeechd with 18 structured XPC message formats — **ALL crash** (0.2-0.4ms)
+- [x] Tested: empty dict, NSXPC skeleton, CodableBody, conclave query, tightbeam init, Hey Siri config, etc.
+- [x] Crash is pre-content — occurs at connection receipt layer, before message parsing
+- [x] CodableBody format tested on all 4 crashers — ALL crash (same connection-receipt bug)
+- [x] Pattern matches Phase 9.1 Siri crashers (siriinferenced, siri.context.service, siriknowledged)
+- [x] No message format prevents crash — bug is in XPC connection handling, not message dispatch
+- [x] Document findings — updated findings-air-m5/os/exclave-daemon-xpc-probe.md
+
 ### 16.3 Exclave Kernel Interface Probing ✅ COMPLETE (combined with 16.1)
 - [x] Test _exclaves_ctl_trap opcodes 0-20 from unprivileged — scope=0 returns ECONNABORTED (53), scope=1 returns EINTR (4), all blocked
 - [x] All 13 wrapper functions present in libsystem_kernel (matches Neo)
