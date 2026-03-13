@@ -232,7 +232,63 @@ These are either deprecated or actively blocked by macOS Mandatory Access Contro
 
 ---
 
+---
+
+## Phase 18.2: kperf/kdebug/stackshot Probing
+
+### kperf/kpc — Properly Gated
+| Sysctl | Read | Write | Notes |
+|---|---|---|---|
+| kperf.sampling | EPERM | - | Sampling control blocked |
+| kpc.counting | EPERM | EPERM | Counter enable blocked |
+| kpc.config_count | **SUCCESS: 0** | - | Returns count but 0 (no counters configured) |
+| kpc.counter_count | **SUCCESS: 0** | - | Same — readable but no data |
+| kpc.counters | EPERM | - | Counter values blocked |
+| kpc.config | EPERM | - | Counter config blocked |
+| kpc.force_all_ctrs | - | EPERM | Force counters blocked |
+
+**Assessment:** Hardware performance counters are properly privilege-gated. The config/counter count sysctls succeed but return 0 (no counters enabled). No performance counter side-channel from unprivileged.
+
+### kdebug — Partial Access
+- `kdebug_signpost()` → **SUCCESS (ret=0)** — Can write kernel debug trace events from unprivileged
+- `kern.kdebug_typefilter` → ENOENT (not configured)
+- `kern.kdebug_control` → ENOENT (not configured)
+
+**Security note:** `kdebug_signpost` allows unprivileged injection of trace events into the kernel debug buffer. If an attacker can influence when a privileged tool reads the trace buffer, this could be used for log injection/confusion. Low severity on its own.
+
+### stackshot — Properly Gated
+All flag combinations return EPERM. No kernel stack snapshots from unprivileged.
+
+### Mach Processor Info
+| Flavor | Result | Data |
+|---|---|---|
+| PROCESSOR_BASIC_INFO | **SUCCESS** | 10 CPUs, per-CPU type/subtype/running state |
+| PROCESSOR_CPU_LOAD_INFO | **SUCCESS** | Per-CPU user/sys/idle tick counts |
+| PROCESSOR_PM_REGS_INFO | DENIED | Power management registers blocked |
+| PROCESSOR_TEMPERATURE | DENIED | Thermal info blocked |
+
+**Security note:** PROCESSOR_BASIC_INFO reveals CPU microarchitecture details (cpu_type=0x100000c, subtype=0x2) useful for fingerprinting. PROCESSOR_CPU_LOAD_INFO is a well-known side-channel primitive.
+
+### ARM Feature Flags (M5 T8142)
+Full feature set readable via `hw.optional.arm.FEAT_*`:
+- **Security features**: FEAT_FPAC (strongest PAC), FEAT_BTI, FEAT_MTE+MTE2+MTE4, FEAT_CSV2+CSV3
+- **Crypto**: AES, SHA1/256/512/3, PMULL, CRC32
+- **Matrix**: FEAT_SME+SME2 (Scalable Matrix Extension)
+- **Missing**: FEAT_SPECRES (no speculative load resolution), FEAT_SSBS (no speculative store bypass)
+- **cpufamily**: 0x1d5a87e8, cpusubfamily: 0x2
+
+### Clock Services
+All three Mach clock services accessible from unprivileged:
+- SYSTEM_CLOCK (port 0x1f03)
+- CALENDAR_CLOCK (port 0x0b03)
+- REALTIME_CLOCK (port 0x1f03, same as SYSTEM)
+
+**Assessment:** Expected — clock access is standard. Useful for high-resolution timing in side-channel attacks.
+
+---
+
 ## Artifacts
 - `artifacts/air-m5/exotic-syscall-probe-output.txt`
 - `artifacts/air-m5/deep-syscall-probe-output.txt`
 - `artifacts/air-m5/info-leak-deep-output.txt`
+- `artifacts/air-m5/kperf-probe-output.txt`

@@ -442,11 +442,13 @@
 - [x] **SIGSYS kills**: proc_rlimit_control (370), pid_hibernate (435) cause immediate process death
 - [x] Document findings — findings-air-m5/os/exotic-syscall-probing.md
 
-### 18.2 kperf/ktrace Unprivileged Probing
-- [ ] Test kperf_action/kperf_timer from unprivileged — hardware performance counter access
-- [ ] Test kdebug_trace from unprivileged — kernel debug tracing
-- [ ] Test stackshot from unprivileged — kernel stack snapshots
-- [ ] Assess side-channel potential of any accessible counters
+### 18.2 kperf/ktrace Unprivileged Probing ✅ COMPLETE
+- [x] Test kperf/kpc from unprivileged — ALL EPERM except kpc.config_count/counter_count (return 0). HW perf counters properly gated.
+- [x] Test kdebug from unprivileged — **kdebug_signpost() SUCCESS** (can inject trace events from unprivileged). kern.kdebug_typefilter/control ENOENT.
+- [x] Test stackshot from unprivileged — ALL flag combinations EPERM. Properly gated.
+- [x] Mach processor info — PROCESSOR_BASIC_INFO + CPU_LOAD_INFO accessible (10 CPUs). PM_REGS and TEMPERATURE denied.
+- [x] ARM feature flags — Full M5 feature set documented: FPAC+BTI+MTE4+SME2, no SPECRES/SSBS
+- [x] Clock services — All 3 Mach clocks accessible from unprivileged
 
 ### 18.3 Process Manipulation Primitives
 - [ ] Test posix_spawn attribute injection — can we influence other processes' spawn attributes?

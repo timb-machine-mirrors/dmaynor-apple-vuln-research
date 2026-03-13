@@ -1,0 +1,124 @@
+kperf/kdebug/stackshot Probe — macOS 26 Tahoe, Apple M5
+========================================================
+UID: 501, PID: 13585
+
+=== kperf/kpc sysctl interface ===
+
+  kperf.sampling                           → FAILED (errno=1: Operation not permitted)
+  kperf.action.count                       → FAILED (errno=1: Operation not permitted)
+  kperf.timer.count                        → FAILED (errno=1: Operation not permitted)
+  kperf.timer.pet                          → FAILED (errno=2: No such file or directory)
+  kperf.action.list                        → FAILED (errno=2: No such file or directory)
+  kperf.timer.list                         → FAILED (errno=2: No such file or directory)
+  kperf.kdebug_filter                      → FAILED (errno=2: No such file or directory)
+  kperf.lightweight_pet                    → FAILED (errno=1: Operation not permitted)
+  kperf.blessed_preempt_count              → FAILED (errno=2: No such file or directory)
+  kpc.counting                             → FAILED (errno=1: Operation not permitted)
+  kpc.shadow_counters                      → FAILED (errno=1: Operation not permitted)
+  kpc.thread_counting                      → FAILED (errno=1: Operation not permitted)
+  kpc.config_count                         → SUCCESS: value=0 (0x0), len=4
+  kpc.counter_count                        → SUCCESS: value=0 (0x0), len=4
+  kpc.config                               → FAILED (errno=1: Operation not permitted)
+  kpc.counters                             → FAILED (errno=1: Operation not permitted)
+  kpc.thread_counters                      → FAILED (errno=1: Operation not permitted)
+  kpc.force_all_ctrs                       → FAILED (errno=1: Operation not permitted)
+  kpc.pmi_count                            → FAILED (errno=2: No such file or directory)
+
+  kpc.counters with large buffer:
+    FAILED (errno=1: Operation not permitted)
+
+  kpc.config with large buffer:
+    FAILED (errno=1: Operation not permitted)
+
+  kpc write tests:
+    kpc.counting = 3 → ret=-1 errno=1 (Operation not permitted)
+    kpc.thread_counting = 3 → ret=-1 errno=1 (Operation not permitted)
+    kpc.force_all_ctrs = 1 → ret=-1 errno=1 (Operation not permitted)
+
+=== kdebug trace interface ===
+
+  kdebug_trace sysctls:
+    kern.kdebug_typefilter              → ret=-1 len=1048576 errno=2
+    kern.kdebug_control                 → ret=-1 len=1048576 errno=2
+
+  kdebug_signpost:
+    kdebug_signpost: 0x19e34f39c, _start: 0x19e33f2cc, _end: 0x19e33f38c
+    kdebug_signpost(1, 0x41, 0x42, 0x43, 0) → ret=0 errno=2 (No such file or directory)
+
+=== stackshot interface ===
+
+  stackshot API availability:
+    stackshot_config_create:               0x19e34b5cc
+    stackshot_capture_with_config:          0x19e34b688
+    stackshot_config_dealloc:               0x19e34b7f8
+    stackshot_config_set_flags:             0x19e34b66c
+    stackshot_config_get_stackshot_buffer:  0x19e34b708
+    stackshot_config_get_stackshot_size:    0x19e34b714
+
+  Attempting stackshot capture:
+    config created: 0x1012e5a50
+    flags=0x0 (no flags                 ) → ret=1 (errno=1: Operation not permitted)
+    flags=0x2 (SAVE_LOADINFO            ) → ret=1 (errno=1: Operation not permitted)
+    flags=0x4 (GET_GLOBAL_MEM_STATS     ) → ret=1 (errno=1: Operation not permitted)
+    flags=0x800 (THREAD_WAITINFO          ) → ret=1 (errno=1: Operation not permitted)
+    flags=0x100000 (NO_IO_STATS              ) → ret=1 (errno=1: Operation not permitted)
+
+=== Mach processor info ===
+
+  PROCESSOR_BASIC_INFO           → SUCCESS: 10 CPUs, 50 ints
+    CPU 0 (5 ints): 0x100000c 0x2 0x1 0x0 0x0 
+  PROCESSOR_CPU_LOAD_INFO        → SUCCESS: 10 CPUs, 40 ints
+    CPU 0 (4 ints): 0x2ba16 0x13ca4 0x1365a3 0x0 
+  PROCESSOR_PM_REGS_INFO         → FAILED (kr=5: (os/kern) failure)
+  PROCESSOR_TEMPERATURE          → FAILED (kr=5: (os/kern) failure)
+  PROCESSOR_PM_REGS_INFO2        → FAILED (kr=5: (os/kern) failure)
+
+  processor_set_info:
+    host_processor_sets → kr=4 pcount=1
+
+  host_get_clock_service:
+    SYSTEM_CLOCK → kr=0 port=0x1f03
+    (clock port obtained, skipping clock_get_time)
+    CALENDAR_CLOCK → kr=0 port=0xb03
+    REALTIME_CLOCK → kr=0 port=0x1f03
+
+=== commpage data ===
+
+  mach_absolute_time: 369387390810 → 369387421018 (delta=30208 for 1ms)
+  mach_timebase_info: numer=125 denom=3 (41.667 ns/tick)
+  hw.cpufamily: 0x1d5a87e8
+  hw.cpusubfamily: 0x2
+
+  ARM feature sysctls:
+    hw.optional.arm.FEAT_AES                      = 1
+    hw.optional.arm.FEAT_PMULL                    = 1
+    hw.optional.arm.FEAT_SHA1                     = 1
+    hw.optional.arm.FEAT_SHA256                   = 1
+    hw.optional.arm.FEAT_SHA512                   = 1
+    hw.optional.arm.FEAT_CRC32                    = 1
+    hw.optional.arm.FEAT_LSE                      = 1
+    hw.optional.arm.FEAT_LSE2                     = 1
+    hw.optional.arm.FEAT_FHM                      = 1
+    hw.optional.arm.FEAT_DotProd                  = 1
+    hw.optional.arm.FEAT_SHA3                     = 1
+    hw.optional.arm.FEAT_RDM                      = 1
+    hw.optional.arm.FEAT_LRCPC                    = 1
+    hw.optional.arm.FEAT_LRCPC2                   = 1
+    hw.optional.arm.FEAT_FCMA                     = 1
+    hw.optional.arm.FEAT_JSCVT                    = 1
+    hw.optional.arm.FEAT_PAuth                    = 1
+    hw.optional.arm.FEAT_PAuth2                   = 1
+    hw.optional.arm.FEAT_FPAC                     = 1
+    hw.optional.arm.FEAT_DPB                      = 1
+    hw.optional.arm.FEAT_DPB2                     = 1
+    hw.optional.arm.FEAT_SB                       = 1
+    hw.optional.arm.FEAT_BTI                      = 1
+    hw.optional.arm.FEAT_MTE                      = 1
+    hw.optional.arm.FEAT_MTE2                     = 1
+    hw.optional.arm.FEAT_MTE4                     = 1
+    hw.optional.arm.FEAT_CSV2                     = 1
+    hw.optional.arm.FEAT_CSV3                     = 1
+    hw.optional.arm.FEAT_SME                      = 1
+    hw.optional.arm.FEAT_SME2                     = 1
+
+=== Probe Complete ===
