@@ -326,11 +326,11 @@
 
 ## Phase 14: GPU Memory Probing, Kernel Info Leaks & IOSurface Cross-Process
 
-### 14.1 Metal GPU Shared Memory Probing
-- [~] Test if GPU compute shaders can read uninitialized memory (info leak from other processes/kernel)
-- [ ] Test GPU buffer contents after deallocation/reallocation (stale data)
-- [ ] Probe GPU-accessible IOSurface for cross-process data leakage via Metal textures
-- [ ] Document findings — findings-air-m5/os/gpu-memory-probing.md
+### 14.1 Metal GPU Shared Memory Probing ✅ COMPLETE (DEAD END)
+- [x] Test if GPU compute shaders can read uninitialized memory — **ALL ZEROS** across shared/private/threadgroup modes (4KB-16MB)
+- [x] Test GPU buffer contents after deallocation/reallocation — **no stale data** (0xDEADBEEF never survives, 0/100 rapid cycles)
+- [x] Probe GPU-accessible IOSurface for cross-process data leakage — **IOSurfaceLookup is process-scoped**, 0/2000 system surfaces accessible, orphaned surfaces cleaned up
+- [x] Document findings — findings-air-m5/os/gpu-memory-probing.md
 
 ### 14.2 Kernel Info Leak Enumeration
 - [ ] Systematic sysctl enumeration — identify all readable nodes, flag sensitive data
