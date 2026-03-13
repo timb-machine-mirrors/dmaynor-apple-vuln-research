@@ -346,3 +346,11 @@
 - [x] IOSurfaceRoot IOKit UserClient: opens type=0, but ALL selectors Unsupported (fully framework-mediated)
 - [x] Resource exhaustion: 10,000 surfaces + 2GB single surface from unprivileged (no limit)
 - [x] Document findings — findings-air-m5/os/iosurface-cross-process.md
+
+## Phase 15: Fork-Sensitive Hang Pattern & Mach Port Probing
+
+### 15.1 Fork-Hang Pattern Scan Across Open UserClients ✅ COMPLETE
+- [x] Test AES-like fork-sensitive hang on 15 services × 32 selectors (scalar + struct) — **0 hangs, 0 timeouts**
+- [x] AES hang is UNIQUE to AppleS8000AESAccelerator sel 2 — no other UserClient exhibits this pattern
+- [x] All tested: AppleKeyStore, AppleFDEKeyStore, IOTimeSync (4 services), Biometric, Multitouch, SMC, IOSurfaceRoot, APFS, RTBuddy, IOReportHub, IOPMrootDomain, AppleHPM
+- [x] Document findings (inline — no separate file needed, result is negative)
