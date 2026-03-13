@@ -363,11 +363,11 @@
 ## Phase 11: Second-Order Service & XPC Attack Surface
 
 ### 11.1 ANE XPC (aned) Unprivileged Attack Surface
-- [~] Enumerate aned XPC protocol methods via class-dump / nm of AppleNeuralEngine.framework
-- [ ] Build XPC client to connect to com.apple.appleneuralengine and probe available methods
-- [ ] Test model submission via XPC path — can unprivileged app submit crafted ANE model?
-- [ ] Analyze aned sandbox profile — what resources can aned access if compromised?
-- [ ] Document findings
+- [x] Enumerate aned XPC protocol methods via class-dump / nm of AppleNeuralEngine.framework — 13 methods unrestricted, 5 restricted. _ANEDaemonProtocol + _ANEDaemonProtocol_Private. 5 XPC services total (appleneuralengine, private, aneuserd, ANECompilerService, ANEStorageMaintainer)
+- [x] Build XPC client to connect to com.apple.appleneuralengine and probe available methods — _ANEClient.sharedConnection works, isRootDaemon=YES, sharedPrivateConnection also accessible (allowRestrictedAccess=YES), _ANEDeviceController.sharedPrivilegedConnection isPrivileged=YES
+- [x] Test model submission via XPC path — can unprivileged app submit crafted ANE model? — YES: compileModel reaches aned (root), reads model files. SYMLINK FOLLOWING confirmed (aned reads /etc/passwd as root). Directory content disclosure via error messages (reveals filenames in /var/db, /etc, /Library/Preferences). ANECompilerService crashes on repeated requests. 10MB file = 20s root CPU (amplification)
+- [x] Analyze aned sandbox profile — what resources can aned access if compromised? — IOKit: H11ANEInUserClient + IOSurfaceRootUserClient. File R/W: /Library/Caches/com.apple.aned/. Only 2 Mach lookups. No network. SIP-bypass storage for ANE cache. Compromise → kernel via IOKit
+- [x] Document findings — findings/os/ane-xpc-attack-surface.md, 6 probe tools in tools/custom/ane-probe/, artifacts/ane-xpc/
 
 ### 11.2 AVD Multi-Frame Temporal Fuzzing
 - [ ] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists

@@ -2,6 +2,37 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 11.1 COMPLETE: ANE XPC Attack Surface — 3 Vulnerabilities Found
+
+**13 XPC methods reachable without entitlements via com.apple.appleneuralengine:**
+- `_ANEClient.sharedConnection` connects to aned (root daemon) without entitlements
+- `sharedPrivateConnection` ALSO accessible (`allowRestrictedAccess: YES`)
+- `_ANEDeviceController.sharedPrivilegedConnection` reports `isPrivileged: YES`
+
+**Finding 1 — Symlink Following (File Read as Root):**
+- `compileModel:` causes aned (root) to read model files from attacker-specified paths
+- Symlink `model.espresso.net → /etc/passwd` → aned reads /etc/passwd as root
+- Error: "Error reading the input file as JSON" confirms file content was accessed
+- File content NOT directly returned (blind read), but useful as existence oracle
+
+**Finding 2 — Directory Content Disclosure:**
+- Pointing modelURL to directories causes error messages to reveal filenames
+- `/private/var/db/` → reveals `com.apple.networkextension.tracker-info`
+- `/etc/` → reveals `asl/com.apple.networking.boringssl`
+- `/Library/Preferences/` → reveals `com.apple.networkextension.uuidcache.plist`
+- `/System/Library/Sandbox/Profiles/` → reveals `com.apple.networkqualityrelay.sb`
+- Blocked: `/private/var/db/shadow/` → sandbox denies access
+
+**Finding 3 — ANECompilerService DoS + Resource Amplification:**
+- No rate limiting: 50 compile requests in 33.7ms (0.7ms/req)
+- 10MB model file = 20 seconds root daemon CPU time
+- Repeated requests crash ANECompilerService
+- 10 concurrent threads cause 30+ second stall
+
+**Sandbox analysis:** aned has IOKit access to H11ANEInUserClient + IOSurfaceRootUserClient. Compromised aned → kernel via IOKit. No network, no dynamic code.
+
+**Tools built:** 6 probe tools in tools/custom/ane-probe/ (ane_xpc_*.m)
+
 ### 2026-03-13 — Phase 10.5 COMPLETE: AVD Crash Hunting (dims + DRM + slice fuzzer)
 
 **Structure-aware slice fuzzer (avd_slice_fuzz.m):**
