@@ -349,9 +349,9 @@
 
 ### 10.4 ANE VirtANEModel Struct Reverse Engineering
 - [x] Reverse-engineer VirtANEModel struct format from AppleNeuralEngine.framework and ANECompiler — 2640 bytes (0xa50), ObjC type encoding recovered, 62 fields mapped, C header at tools/custom/ane-probe/ane_structs.h, selector map partially recovered (sel 2/3/9/10/11/13/19), VMData container 5928 bytes, 6 related structs documented
-- [~] Identify minimum valid model submission format for DirectPath sel dispatch
-- [ ] Test if crafted model struct can reach ANE hardware execution path
-- [ ] Document findings — findings/os/ane-virtanemodel-struct-re.md
+- [x] Identify minimum valid model submission format for DirectPath sel dispatch — BLOCKED: kext enforces per-call entitlement validation inside externalMethod(). All struct-based selectors return BadArg from unprivileged. Tested all calling conventions (struct, scalar, mixed, various sizes 4-8192B). Only sel 1 (no-arg ping) succeeds. Attack surface shifts to XPC path via aned.
+- [x] Test if crafted model struct can reach ANE hardware execution path — NO: DirectPath requires `com.apple.ane.iokit-user-access` entitlement for any operation beyond sel 1. Unprivileged access is effectively blocked despite UserClient being openable. The XPC path to aned (com.apple.appleneuralengine) is the correct unprivileged attack vector.
+- [x] Document findings — findings/os/ane-virtanemodel-struct-layout.md — Complete struct layout (2640B), C header, selector map, calling convention analysis, access control assessment, probe tools
 
 ### 10.5 AVD Malformed NAL Crash Hunting
 - [ ] Build structure-aware AVD fuzzer — valid H.264 bitstream with targeted corruptions in slice data

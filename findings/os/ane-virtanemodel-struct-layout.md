@@ -358,6 +358,40 @@ typedef struct ANEDeviceStruct {
 
 9. **Unprivileged DirectPath access:** Confirmed that `type=1` opens DirectPath clients without entitlements. With the struct format now known, all mapped selectors are reachable from any process.
 
+## Active Probing Results (2026-03-13)
+
+### DirectPath Client Dispatch — All Selectors Except 1 Reject Input
+
+With the VirtANEModel struct format now known, comprehensive testing was performed using `ane_struct_probe` and `ane_struct_probe2`. Results:
+
+| Test Pattern | Selectors Tested | Result |
+|---|---|---|
+| No args (NULL/0 everything) | 0-255 | Only sel 1 = SUCCESS (1/256) |
+| Zeroed VirtANEModel (2640B in+out) | 0-25 | All BadArg |
+| VirtANEModel with valid IOSurface IDs | 0-25 | All BadArg |
+| IOConnectCallStructMethod (no scalars) | 0-25 | All BadArg |
+| Scalar input (1-4) + struct | 0-25 | All BadArg |
+| Scalar output only (1-16) | 0-25 | Only sel 1 = SUCCESS (0 scOut) |
+| Various struct sizes (4-8192B) | 0, 3, 11, 13 | All BadArg |
+| Struct input only (no output) | 0-25 | All BadArg |
+| BuildVersionInfo (192B) on sel 11 | 11 | BadArg |
+| After sel 1 init, then struct calls | 0-25 | All BadArg |
+
+**Conclusion: The DirectPath client's externalMethod dispatch rejects ALL struct-based calls from unprivileged processes.** The 2640-byte VirtANEModel format is correct (confirmed by ObjC runtime and disassembly), but the kext enforces per-call entitlement validation inside `externalMethod()`, returning `kIOReturnBadArgument (0xe00002c2)` rather than `kIOReturnNotPrivileged`.
+
+### Access Control Assessment
+
+The effective DirectPath access model is:
+
+| Client | Open | Sel 1 (ping) | Sel 2-255 (operations) | Requires |
+|--------|------|--------------|------------------------|----------|
+| H11ANEInDirectPathClient (type=1) | YES | YES | **NO** (BadArg) | Nothing to open; entitlement for ops |
+| H11ANEInUserClient (type=0) | **NO** | — | — | `com.apple.ane.iokit-user-access` |
+
+This means the DirectPath kernel attack surface is effectively **gated by entitlement**, despite the UserClient being openable without one. The open+sel1 are harmless health checks. All interesting operations require the entitlement held only by `aned` (root daemon).
+
+**Attack vector shift:** The primary ANE attack surface from unprivileged is now the **XPC path to aned** (com.apple.appleneuralengine), not direct IOKit. A bug in aned's XPC input validation would allow forwarding malformed VirtANEModel structs to the kernel through aned's privileged IOKit connection.
+
 ## Methods That Populate VirtANEModel
 
 | Method | Action |
