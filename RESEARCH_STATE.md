@@ -219,11 +219,11 @@
 - [x] Document findings — 2 kernel panics documented in artifacts/bt-crash-panic/
 
 ### 7.2 AGXDeviceUserClient Probing
-- [~] Open AGXDeviceUserClient from unprivileged process
-- [ ] Enumerate external methods — selector count, input/output formats
-- [ ] Test GPU shared memory region access (128MB carveout, enforcement disabled per 3.2)
-- [ ] Identify high-value selectors (memory allocation, shader compilation, DMA setup)
-- [ ] Document findings — findings/os/agx-userclient-probing.md
+- [x] Open AGXDeviceUserClient from unprivileged process — type 5 and type 7 both open. Type 5: 76 NotPriv + 436 NotReady, traps blocked. Type 7: 6 NotPriv + 506 NotReady, ALL traps succeed (0.3μs/call no-op). No selectors succeed on either type.
+- [x] Enumerate external methods — selector count, input/output formats — 512 selectors probed. 0 succeed, 0 BadArg. All return NotPrivileged (privilege gate) or NotReady (init gate). No struct/scalar sensitivity. No timing anomalies.
+- [x] Test GPU shared memory region access (128MB carveout, enforcement disabled per 3.2) — Direct IOKit: all 32 memory types NotPrivileged. Metal framework: FULL access — 513MB allocated (128MB shared + 256MB private + 64MB heap + 64MB texture), GPU execution confirmed (blit fill 0xBB verified).
+- [x] Identify high-value selectors (memory allocation, shader compilation, DMA setup) — No direct IOKit selectors accessible. Metal provides full GPU access: command queues, command buffers, blit/compute/render encoders, arbitrary shader execution. Type 7 trap fast-path is reachable but no-op without initialization.
+- [x] Document findings — findings/os/agx-userclient-probing.md
 
 ### 7.3 Apple Intelligence Live Validation
 - [ ] Monitor intelligenceflowd logs during normal Siri query (baseline)

@@ -1,0 +1,76 @@
+{
+  "target": "AGXDeviceUserClient / AGXAcceleratorG17P",
+  "chip": "Apple A18 Pro (t8140)",
+  "gpu_model": "Apple A18 Pro",
+  "gpu_family": "Apple 9 (MTLGPUFamilyApple9)",
+  "gpu_cores": 5,
+  "kext": "com.apple.AGXG17P",
+  "kext_version": "345.20.4",
+  "metal_plugin": "AGXMetalG17P",
+  "unified_memory": true,
+  "max_buffer_length_mb": 4096,
+  "recommended_working_set_mb": 5461,
+  "max_threadgroup_memory": 32768,
+  "max_threads_per_threadgroup": [1024, 1024, 1024],
+  "date": "2026-03-13",
+  "connection_types": {
+    "type_0": {"status": "NotReady", "note": "Requires initialization"},
+    "type_1": {"status": "NotReady"},
+    "type_2": {"status": "NotReady"},
+    "type_3": {"status": "NotReady"},
+    "type_4": {"status": "NotReady"},
+    "type_5": {
+      "status": "SUCCESS",
+      "selectors_notprivileged": 76,
+      "selectors_notready": 436,
+      "selectors_success": 0,
+      "selectors_badarg": 0,
+      "shared_memory": "all NotPrivileged (0-31)",
+      "traps": "all NotPrivileged",
+      "note": "Opens but selectors 0-5 and 256-274 privilege-gated, rest uninitialized"
+    },
+    "type_6": {"status": "NotReady"},
+    "type_7": {
+      "status": "SUCCESS",
+      "selectors_notprivileged": 6,
+      "selectors_notready": 506,
+      "selectors_success": 0,
+      "selectors_badarg": 0,
+      "shared_memory": "all NotPrivileged (0-31)",
+      "traps": "ALL SUCCESS (trap0-trap6, all indices 0-15, all argument values)",
+      "trap_avg_latency_us": 0.3,
+      "note": "Fewer privilege checks than type 5. Only selectors 0-5 are NotPrivileged, rest NotReady. All traps succeed but likely no-op on uninitialized client."
+    }
+  },
+  "type5_vs_type7_differences": {
+    "total_different_selectors": 70,
+    "selectors_notpriv_only_in_type5": "6-59, 256-274",
+    "type5_trap_behavior": "NotPrivileged",
+    "type7_trap_behavior": "SUCCESS (all indices, all arguments)"
+  },
+  "metal_framework_access": {
+    "unprivileged_access": true,
+    "gpu_execution_confirmed": true,
+    "test_method": "MTLBlitCommandEncoder fillBuffer with 0xBB, read back confirmed",
+    "memory_allocated_bytes": 537870336,
+    "memory_allocated_mb": 513.0,
+    "buffers_created": {
+      "4kb_shared": true,
+      "128mb_shared": true,
+      "256mb_private": true,
+      "4096x4096_texture": true,
+      "64mb_heap": true
+    },
+    "command_queue": true,
+    "command_buffer": true,
+    "blit_encoder": true
+  },
+  "active_userclient_count": 26,
+  "active_userclient_processes": [
+    "WindowServer (pid 416, 2 connections)",
+    "runningboardd (pid 422, 2 connections)",
+    "Notes (pid 613)",
+    "ControlCenter (pid 628)",
+    "iconservicesagent"
+  ]
+}
