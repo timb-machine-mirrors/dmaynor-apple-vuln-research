@@ -2,6 +2,25 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 10.4 COMPLETE: ANE VirtANEModel Struct Reverse Engineering
+
+**VirtANEModel struct fully reversed from AppleNeuralEngine.framework:**
+- **2640 bytes (0xa50)** — confirmed by `mov w23, #0xa50` in callIOUserClient disassembly
+- ObjC runtime type encoding recovered: `{VirtANEModel=IqIIIIQQQQ[32I][32Q][32I][32Q]QQQcCIQIIIQIIQIQ[64I][64I][64I][64I]IQQ[64I][64I]IIIIIIQqIIQIQIQIQIQIQIQ}`
+- 62 fields mapped with types, including 32 input + 32 output IOSurface ID slots, 64 perfStats slots, 5 model file IOSID/size pairs
+- VMData container struct (5928B) wraps two VirtANEModel instances + IOSurface pointers
+- C header created: `tools/custom/ane-probe/ane_structs.h` with `_Static_assert` size verification
+- 6 related structs documented: SharedEventEntry (40B), ANEBufferStruct (24B), ANEMemoryMappingParamsStruct (3096B), BuildVersionInfo (192B), ANENotificationMessageStruct (64B), ANEDeviceStruct (40B)
+
+**Partial IOKit selector map recovered:**
+- sel 2=loadModel, 3=unloadModel, 9/10=realtime task, 11=echo, 13=mapIOSurfaces, 19=evaluate (6848B descriptor pattern)
+
+**Critical access control finding:**
+- DirectPath client opens without entitlement BUT **all struct-based selectors rejected** (kIOReturnBadArgument)
+- Kext enforces per-call entitlement validation inside externalMethod(), not just at open time
+- Only sel 1 (no-arg ping) succeeds from unprivileged
+- **Attack surface shifts to XPC path via aned** — the correct unprivileged vector is com.apple.appleneuralengine XPC, not direct IOKit
+
 ### 2026-03-13 — Phase 10.1-10.3 COMPLETE: Deep Exploitation Surface Refinement
 
 **Three deep-dive research tracks completed:**
