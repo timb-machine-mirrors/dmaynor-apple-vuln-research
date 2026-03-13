@@ -414,7 +414,7 @@
 - [x] APFS is well-hardened: exclusive access gate blocks all meaningful operations from unprivileged
 
 ### 17.3 Combined Resource Exhaustion Attack Chain
-- [ ] Build combined DoS: NECP + IOSurface + encoder sessions + AES hang
+- [~] Build combined DoS: NECP + IOSurface + encoder sessions + AES hang
 - [ ] Measure system stability under multi-vector exhaustion
 - [ ] Test if combined exhaustion triggers kernel panic or watchdog
 - [ ] Document findings
