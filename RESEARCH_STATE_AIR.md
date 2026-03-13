@@ -1,7 +1,7 @@
 # Research State — MacBook Air M5 (T8142)
 
 ## Status: IN_PROGRESS
-## Current Phase: 10 — Deep Exploitation of High-Value Findings
+## Current Phase: 13 — Framework-Mediated Attack Surface Exploitation
 ## Last Updated: 2026-03-13
 
 ---
@@ -296,3 +296,16 @@
 - [x] dart-apciec0/1 (Thunderbolt) have bypass SIDs 253/255 AND relaxed-rw-protections
 - [x] dart-ane has bypass SIDs 10/13, dart-isp has bypass SID 15
 - [x] Document findings — findings-air-m5/hw/video-codec-attack-surface.md
+
+## Phase 13: Framework-Mediated Attack Surface Exploitation
+
+### 13.1 VideoToolbox-Mediated AVE2 Probing
+- [~] Use VideoToolbox framework to create VTCompressionSession, then probe IOKit selectors with state established
+- [ ] Test if framework-established session enables selector data extraction
+- [ ] Probe AVE2 memory mapping and shared buffers after session creation
+- [ ] Document findings
+
+### 13.2 AppleSPUProfileDriver Struct-Aware Probing
+- [ ] Probe sels 3/8/9 with various struct formats (they return different error vs scalar)
+- [ ] Enumerate all 12 selectors with struct input variations
+- [ ] Document findings
