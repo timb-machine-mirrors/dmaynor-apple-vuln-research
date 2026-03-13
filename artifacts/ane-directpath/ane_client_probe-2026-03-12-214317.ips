@@ -1,0 +1,148 @@
+{"app_name":"ane_client_probe","timestamp":"2026-03-12 21:43:17.00 -0400","app_version":"","slice_uuid":"d1da164d-1461-312d-873f-02845f5f3d7b","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"incident_id":"089011D3-3F6D-4AFD-92B2-EF32F2B8D1B8","name":"ane_client_probe"}
+{
+  "uptime" : 8800,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 647,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-12 21:43:16.7813 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "089011D3-3F6D-4AFD-92B2-EF32F2B8D1B8",
+  "pid" : 15934,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-12 21:43:16.5685 -0400",
+  "procStartAbsTime" : 212384003851,
+  "procExitAbsTime" : 212389037918,
+  "procName" : "ane_client_probe",
+  "procPath" : "\/Users\/USER\/*\/ane_client_probe",
+  "parentProc" : "Exited process",
+  "parentPid" : 15929,
+  "coalitionName" : "com.apple.Terminal",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 614,
+  "responsibleProc" : "Terminal",
+  "codeSigningID" : "ane_client_probe",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"HyAD1R8gA9UfIAPVHyAD1R8gA9UfIAPVHyAD1R8gA9UfAADx7QMAVA==","atPC":"DgBA+dDNfZLqAwCqKlzt8lAZwdrvAxCqCgpA+Uv9cNNKvUCSLBxByg=="},
+  "bootSessionUUID" : "EE948ED3-C0B6-41EA-93AE-63278D512C98",
+  "wakeTime" : 7614,
+  "sleepWakeUUID" : "325259D7-EF21-402F-9020-FC7300205860",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x50 is not in any region.  Bytes before following region: 4329652144\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      102114000-102118000    [   16K] r-x\/r-x SM=COW  ane_client_probe",
+  "exception" : {"codes":"0x0000000000000001, 0x0000000000000050","rawCodes":[1,80],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x0000000000000050"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":15934},
+  "vmregioninfo" : "0x50 is not in any region.  Bytes before following region: 4329652144\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      102114000-102118000    [   16K] r-x\/r-x SM=COW  ane_client_probe",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":1},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":104224,"threadState":{"x":[{"value":80},{"value":8757458040,"objc-selector":"boolValue"},{"value":8773712044,"objc-selector":"allowRestrictedAccess"},{"value":4337157557},{"value":6709950984,"symbolLocation":0,"symbol":"__vfprintf.xdigs_lower"},{"value":6137229008},{"value":10},{"value":18446726482597246976},{"value":8525803948,"symbolLocation":172,"symbol":"_main_thread"},{"value":8773712044,"objc-selector":"allowRestrictedAccess"},{"value":36480412420},{"value":7},{"value":5},{"value":49539072064},{"value":72057602566034345,"symbolLocation":72057594037927937,"symbol":"OBJC_CLASS_$__ANEClient"},{"value":8528106408,"symbolLocation":0,"symbol":"OBJC_CLASS_$__ANEClient"},{"value":6706452480,"symbolLocation":0,"symbol":"objc_msgSend"},{"value":7228602068,"symbolLocation":0,"symbol":"-[_ANEClient allowRestrictedAccess]"},{"value":0},{"value":4337174624},{"value":4337161664},{"value":4337162096},{"value":8773722206,"objc-selector":"virtualClient"},{"value":49543151672},{"value":8773712044,"objc-selector":"allowRestrictedAccess"},{"value":8528106408,"symbolLocation":0,"symbol":"OBJC_CLASS_$__ANEClient"},{"value":49543151672},{"value":8528107048,"symbolLocation":0,"symbol":"OBJC_CLASS_$__ANEIOSurfaceObject"},{"value":8528106808,"symbolLocation":0,"symbol":"OBJC_CLASS_$__ANEDeviceController"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":4329655216},"cpsr":{"value":536870912},"fp":{"value":6137229168},"sp":{"value":6137229008},"esr":{"value":2449473542,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":6706452488,"matchesCrashFrame":1},"far":{"value":80}},"queue":"com.apple.main-thread","frames":[{"imageOffset":38920,"symbol":"objc_msgSend","symbolLocation":8,"imageIndex":1},{"imageOffset":2992,"symbol":"main","symbolLocation":864,"imageIndex":0},{"imageOffset":36180,"symbol":"start","symbolLocation":7184,"imageIndex":2}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4329652224,
+    "size" : 16384,
+    "uuid" : "d1da164d-1461-312d-873f-02845f5f3d7b",
+    "path" : "*\/ane_client_probe",
+    "name" : "ane_client_probe"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6706413568,
+    "size" : 341180,
+    "uuid" : "9e66cff2-3ebd-3242-8166-d5d0c204755b",
+    "path" : "\/usr\/lib\/libobjc.A.dylib",
+    "name" : "libobjc.A.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6706958336,
+    "size" : 653076,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6709440512,
+    "size" : 532552,
+    "uuid" : "eb569350-0696-3397-838e-0344948107c0",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7228342272,
+    "CFBundleShortVersionString" : "1.0",
+    "CFBundleIdentifier" : "com.apple.CoreML.AppleNeuralEngine",
+    "size" : 450368,
+    "uuid" : "a1e0513f-fe82-39d0-bfe7-f844f7fd70a1",
+    "path" : "\/System\/Library\/PrivateFrameworks\/AppleNeuralEngine.framework\/Versions\/A\/AppleNeuralEngine",
+    "name" : "AppleNeuralEngine",
+    "CFBundleVersion" : "1"
+  }
+],
+  "sharedCache" : {
+  "base" : 6705872896,
+  "size" : 5820792832,
+  "uuid" : "de464d88-406a-33d0-9e2a-6ee09509013e"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=893.5M resident=0K(0%) swapped_out_or_unallocated=893.5M(100%)\nWritable regions: Total=85.3M written=240K(0%) resident=240K(0%) swapped_out=0K(0%) unallocated=85.0M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                            76.8M       10 \nMALLOC guard page                 3104K        4 \nSTACK GUARD                       56.0M        1 \nStack                             8176K        1 \n__AUTH                            1325K      150 \n__AUTH_CONST                      17.7M      344 \n__CTF                               824        1 \n__DATA                            4262K      300 \n__DATA_CONST                      15.1M      344 \n__DATA_DIRTY                      1309K      287 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       587.4M        2 \n__OBJC_RO                         78.4M        1 \n__OBJC_RW                         2571K        1 \n__TEXT                           306.1M      354 \n__TPRO_CONST                       128K        2 \nmapped file                         80K        1 \npage table in kernel               240K        1 \nshared memory                       48K        2 \n===========                     =======  ======= \nTOTAL                              1.1G     1809 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "324369ad895b68af610a46c6af9f4f8efc2e94b8",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "5ffde50ce2aacd000d47a95f",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000509
+    },
+    {
+      "rolloutId" : "695fd05d8ca5554688521e5e",
+      "factorPackIds" : [
+        "695fd08781fcd20ded79c1d3",
+        "695fd0d28ca5554688521e5f",
+        "695fd09c8774dc09015a80e9",
+        "695fd0b18774dc09015a80ea"
+      ],
+      "deploymentId" : 3
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

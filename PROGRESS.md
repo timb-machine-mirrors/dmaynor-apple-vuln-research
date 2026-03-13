@@ -2,6 +2,40 @@
 
 ## Timeline
 
+### 2026-03-12 — Phase 6.3 COMPLETE: ANE DirectPathClient Active Probing
+
+**Both DirectPath UserClients open unprivileged with type=1:**
+
+- `H11ANEInDirectPathClient` and `H1xANELoadBalancerDirectPathClient` open via `IOServiceOpen(svc, task, 1, &conn)`
+- No entitlement required — any sandboxed app can open these
+- type=0 requires `com.apple.ane.iokit-user-access` entitlement (held by aned)
+- type=2 not supported
+
+**ExternalMethod interface: catch-all dispatch, strict validation:**
+- All 256 selectors active (none return Unsupported) — catch-all pattern like IOSurfaceRoot
+- Only selector 1 succeeds with zero arguments (21ms first call = hardware power-on, then ~4μs)
+- All other input formats return BadArg: scalars, structs, combined, serialized dictionaries
+- Correct struct format is internal `VirtANEModel` — needs kext reverse engineering to unlock
+
+**XPC to aned fully accessible unprivileged:**
+- `_ANEClient.sharedConnection` → works, connects to aned daemon
+- `_ANEClient.sharedPrivateConnection` → works, returns restricted client (no entitlement needed!)
+- `echo("test")` → NO, `beginRealTimeTask` → NO (privileged operations denied)
+- `_ANEDeviceController.sharedPrivilegedConnection` → returns non-nil (accessible!)
+- `_ANEVirtualClient` alloc/init returns nil (can't create standalone, needs IOKit path)
+
+**IOSurface via ANE API:**
+- `_ANEIOSurfaceObject.createIOSurfaceWithWidth:pixel_size:height:` creates up to 2GB
+- Zero/negative dimensions correctly rejected
+- No integer overflow visible in test range
+- All IOSurface struct inputs to DirectPath → BadArg (need VirtANEModel format)
+
+**Key blocker:** `VirtANEModel` struct format (used by `_ANEVirtualClient.callIOUserClient:inParams:outParams:`)
+is the gate to full externalMethod access. This struct is defined in the stripped 281KB kext.
+
+**Built:** 6 probe tools in `tools/custom/ane-probe/`
+**Findings:** `findings/os/ane-directpath-active-probing.md`
+
 ### 2026-03-12 — Phase 6.2 COMPLETE: MT7932 WiFi IOCTL Active Probing
 
 **WiFi IOCTL surface is properly kernel-gated — major contrast with BT:**

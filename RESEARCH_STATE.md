@@ -198,10 +198,10 @@
 - [x] Document findings — findings/hw/wifi-ioctl-active-probing.md: KEY FINDING: WiFi properly gated by IOUserNetworkWLAN kernel class despite allow-any-userclient-access. BT uses IOUserService which lacks this gating. Same DEXT team, different security posture.
 
 ### 6.3 ANE DirectPathClient Probing
-- [~] Build ANE DirectPath probe — open client, enumerate methods
-- [ ] Test model submission via _ANEClient
-- [ ] Test IOSurface-backed DMA with crafted surfaces
-- [ ] Document findings
+- [x] Build ANE DirectPath probe — open client, enumerate methods — type=1 opens DirectPath without entitlements, 256 active selectors (catch-all), sel 1 succeeds no-args (21ms init), all others BadArg, IOConnectTrap is default no-op
+- [x] Test model submission via _ANEClient — sharedConnection works, sharedPrivateConnection works (allowRestrictedAccess=YES), echo/beginRealTimeTask denied, _ANEVirtualClient alloc/init returns nil (needs IOKit path), _ANEDeviceController.sharedPrivilegedConnection returns non-nil
+- [x] Test IOSurface-backed DMA with crafted surfaces — _ANEIOSurfaceObject creates up to 2GB, zero/neg rejected, struct to DirectPath all BadArg (need VirtANEModel format), create/destroy race 0 results
+- [x] Document findings — findings/os/ane-directpath-active-probing.md, built 6 probe tools in tools/custom/ane-probe/
 
 ### 6.4 Apple Intelligence Tool Execution PoC
 - [ ] Build prompt injection PoC via crafted email/message content
