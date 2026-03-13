@@ -103,3 +103,12 @@
 - [x] 4 selectors DIFFER between scalar/struct: sel 8 (NotReady→NotPermitted), 17 (NotReady→InternalError), 32, 35
 - [x] Sel 1 timing: 5,459us (SEP communication) — matches Neo (~5,800us, M5 7.4% faster)
 - [x] Compare with Neo — identical selector map, identical access pattern
+
+## Phase 8.9: AGX GPU Deep Probe 🔄 IN PROGRESS
+### 8.9.1 AGX Service Enumeration
+- [~] Enumerate AGX GPU service tree — accelerator class, firmware, DART config
+- [ ] Test AGXDeviceUserClient IOServiceOpen from unprivileged
+- [ ] Probe AGX external method selectors (0-63+)
+- [ ] Map AGX shared memory regions (command buffers, MMIO)
+- [ ] Compare AGX config with Neo (G17 vs G17, instance counts, DART)
+- [ ] Document findings — findings-air-m5/os/agx-gpu-deep-probe.md
