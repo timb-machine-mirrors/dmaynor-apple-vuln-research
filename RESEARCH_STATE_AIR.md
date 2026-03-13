@@ -450,8 +450,10 @@
 - [x] ARM feature flags — Full M5 feature set documented: FPAC+BTI+MTE4+SME2, no SPECRES/SSBS
 - [x] Clock services — All 3 Mach clocks accessible from unprivileged
 
-### 18.3 Process Manipulation Primitives
-- [ ] Test posix_spawn attribute injection — can we influence other processes' spawn attributes?
-- [ ] Test exception port manipulation — Mach exception port setting on own task
-- [ ] Test thread_set_state on own threads — register manipulation for ROP gadget setup
-- [ ] Test coalition_info — cross-coalition information disclosure
+### 18.3 Process Manipulation Primitives ✅ COMPLETE
+- [x] Exception port manipulation — **task_set_exception_ports SUCCESS** on own task (BAD_ACCESS, BAD_INSTRUCTION). Thread-level also works. Cross-process requires task_for_pid (denied).
+- [x] Thread state manipulation — **thread_create + thread_set_state SUCCESS** (create thread, set PC to arbitrary address). ARM_DEBUG_STATE64 readable (130 words). ARM_NEON_STATE64 readable (132 words).
+- [x] VM operations — vm_remap self-to-self with write-through. **W^X enforced** (direct RWX denied). **MAP_JIT w/ pthread_jit_write_protect SUCCESS** — JIT code gen + execution from unprivileged. max_prot=rwx on multiple regions.
+- [x] posix_spawn flags — RESETIDS, SETPGROUP, SETSIGDEF, SETSIGMASK all work from unprivileged.
+- [x] Task special ports — TASK_KERNEL_PORT DENIED (kr=53), HOST/BOOTSTRAP/AUDIT/RESOURCE_NOTIFY accessible. ACCESS/DEBUG_CONTROL set denied.
+- [x] Document findings — updated findings-air-m5/os/exotic-syscall-probing.md

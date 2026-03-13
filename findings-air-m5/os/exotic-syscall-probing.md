@@ -287,8 +287,87 @@ All three Mach clock services accessible from unprivileged:
 
 ---
 
+## Phase 18.3: Process Manipulation Primitives
+
+### Exception Port Manipulation
+- **task_set_exception_ports → SUCCESS** — Can set own task exception ports for BAD_ACCESS, BAD_INSTRUCTION
+- **thread_set_exception_ports → SUCCESS** — Can set per-thread exception ports
+- Cross-process exception ports require task_for_pid (denied)
+- Existing ports: mask 0x13fe (most exceptions) with NULL port (default), mask 0x800 (EXC_RESOURCE) with port 0x120f
+
+**Security note:** Exception port control on own task enables anti-debugging (intercept debugger exceptions), crash interception (prevent crash reports), and controlled exception handling (useful for exploit reliability). This is expected behavior on macOS (used by JIT engines, debuggers).
+
+### Thread State Manipulation
+| Operation | Result | Notes |
+|---|---|---|
+| thread_get_state (ARM_THREAD_STATE64) | SUCCESS | PC, LR, SP, FP, x0-x17, CPSR readable |
+| thread_create + thread_set_state | **SUCCESS** | Can create thread and set PC to arbitrary address |
+| ARM_DEBUG_STATE64 | SUCCESS | 130 words readable (all zero = no breakpoints set) |
+| ARM_NEON_STATE64 | SUCCESS | 132 words of SIMD register state |
+
+**Security note:** `thread_create` + `thread_set_state` allows creating threads with arbitrary register state within own process. Combined with MAP_JIT, this is a complete JIT execution primitive. Combined with the shared cache base leak, gadget addresses are computable. On its own, this is expected behavior for JIT engines.
+
+### VM Operations
+| Operation | Result | Notes |
+|---|---|---|
+| vm_remap (self→self) | **SUCCESS** | Write-through verified, cur_prot=RW, max_prot=RWX |
+| vm_protect(RWX) | **DENIED** | Protection failure — W^X enforced |
+| vm_protect(R-X) | SUCCESS | Read-execute allowed |
+| mmap(MAP_JIT) | **SUCCESS** | W^X bypass via JIT region |
+| pthread_jit_write_protect toggle | **SUCCESS** | Write/execute switching works |
+| JIT code execution | **SUCCESS** | RET instruction runs from JIT page |
+
+**W^X on M5:**
+- Direct RWX mapping blocked by kernel
+- MAP_JIT provides sanctioned W^X bypass with `pthread_jit_write_protect_np` toggle
+- This is by design for JIT engines (JavaScriptCore, etc.)
+- Max protection on allocated pages includes X (rwx), so new allocations can be made executable
+
+### Memory Layout (First 10 Regions)
+```
+0x0001005f0000  16 KB  r-x/r-x  (text)
+0x0001005f4000  16 KB  r--/rw-  (const data)
+0x0001005f8000  16 KB  r--/r--  (read-only)
+0x0001005fc000  32 KB  rw-/rwx  (data, max=rwx!)
+0x000100604000  32 KB  r--/r--
+0x00010060c000  16 KB  r--/r--
+0x000100610000 256 KB  rw-/rwx  (heap area, max=rwx)
+0x000100650000  16 KB  rw-/rwx
+0x000100654000  16 KB  rw-/rwx
+0x000100844000 384 KB  ---/---  (guard page)
+```
+
+**Note:** Multiple regions have `max_protection = rwx` — they CAN be made executable via `vm_protect`. The W^X policy only blocks simultaneous W+X, not sequential W then X.
+
+### posix_spawn Flags
+| Flag | Result |
+|---|---|
+| POSIX_SPAWN_RESETIDS (0x01) | SUCCESS |
+| POSIX_SPAWN_SETPGROUP (0x02) | SUCCESS |
+| POSIX_SPAWN_SETSIGDEF (0x08) | SUCCESS |
+| POSIX_SPAWN_SETSIGMASK (0x10) | SUCCESS |
+| POSIX_SPAWN_SETEXEC (0x40) | Not tested (replaces process) |
+| _POSIX_SPAWN_DISABLE_ASLR (0x200) | Not tested (may be blocked) |
+
+### Task Special Ports
+| Port | Access | Value |
+|---|---|---|
+| TASK_KERNEL_PORT | **DENIED (kr=53)** | — |
+| TASK_HOST_PORT | SUCCESS | 0x0b03 |
+| TASK_BOOTSTRAP_PORT | SUCCESS | 0x1013 |
+| TASK_AUDIT_PORT | SUCCESS | 0x080f |
+| TASK_ACCESS_PORT | DENIED (kr=4) | — |
+| TASK_DEBUG_CONTROL_PORT | DENIED (kr=4) | — |
+| TASK_RESOURCE_NOTIFY_PORT | SUCCESS | 0x1203 |
+| task_set ACCESS/DEBUG ports | DENIED | — |
+
+**Security note:** TASK_KERNEL_PORT returns kr=53 (KERN_DENIED) — this is the post-macOS 11 hardening where task ports are immovable. HOST, BOOTSTRAP, AUDIT, and RESOURCE_NOTIFY ports are accessible as expected.
+
+---
+
 ## Artifacts
 - `artifacts/air-m5/exotic-syscall-probe-output.txt`
 - `artifacts/air-m5/deep-syscall-probe-output.txt`
 - `artifacts/air-m5/info-leak-deep-output.txt`
 - `artifacts/air-m5/kperf-probe-output.txt`
+- `artifacts/air-m5/process-probe-output.txt`
