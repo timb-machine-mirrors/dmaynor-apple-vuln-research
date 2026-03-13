@@ -354,3 +354,10 @@
 - [x] AES hang is UNIQUE to AppleS8000AESAccelerator sel 2 — no other UserClient exhibits this pattern
 - [x] All tested: AppleKeyStore, AppleFDEKeyStore, IOTimeSync (4 services), Biometric, Multitouch, SMC, IOSurfaceRoot, APFS, RTBuddy, IOReportHub, IOPMrootDomain, AppleHPM
 - [x] Document findings (inline — no separate file needed, result is negative)
+
+### 15.2 Mach Bootstrap Service Enumeration & Port Attacks ✅ COMPLETE
+- [x] Enumerate accessible Mach bootstrap services — **25/34 accessible, all accept mach_msg sends**
+- [x] Test OOL messages: up to 64MB succeed, port right transfer works (send), VM remap with write-through verified
+- [x] Host special ports (1-20) ALL DENIED, host_processor_sets DENIED, task_for_pid DENIED
+- [x] 3 known Siri crashers accessible via bootstrap (confirms XPC finding)
+- [x] Document findings — findings-air-m5/os/mach-port-attack-surface.md
