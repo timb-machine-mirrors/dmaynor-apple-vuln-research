@@ -372,11 +372,14 @@
 - [x] audiomxd orchestrator leaks PID and entitlement error in 148-byte CodableBody
 - [x] Document findings — findings-air-m5/os/exclave-daemon-xpc-probe.md
 
-### 16.2 DebugExfiltration.framework Investigation
-- [ ] Analyze DebugExfiltration.framework in ExclaveOS shared cache
-- [ ] Test if debug exfiltration channels are activatable in production builds
-- [ ] Check for sysctl/ioctl gates on debug functionality
-- [ ] Document findings
+### 16.2 DebugExfiltration.framework Investigation ✅ COMPLETE (prior analysis + Phase 16.1 linkage)
+- [x] DebugExfiltration.framework already deeply analyzed in exclave-debug-exfiltration.md and exclave-attack-path-deep.md
+- [x] No direct activation from userspace — requires conclave-host daemon compromise first
+- [x] Phase 16.1 strengthens this: 4 conclave-host daemons crash on XPC (weak validation = exploitation prerequisite)
+- [x] alwaysonexclavesd (unsandboxed root, conclave-host) blocks on XPC but accepts connection — reachable from unprivileged
+- [x] audiomxd has kernel-domain entitlement + voicetrigger endpoint crashes — weakest link in exclave trust chain
+- [x] No speculative exclave debug Mach services registered (all DENIED)
+- [x] All sysctl/ioctl gates confirmed: kern.exclaves_relaxed_requirements=0 (strict), _exclaves_ctl_trap blocked
 
 ### 16.3 Exclave Kernel Interface Probing ✅ COMPLETE (combined with 16.1)
 - [x] Test _exclaves_ctl_trap opcodes 0-20 from unprivileged — scope=0 returns ECONNABORTED (53), scope=1 returns EINTR (4), all blocked
