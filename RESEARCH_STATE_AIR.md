@@ -88,15 +88,18 @@
 - [x] Document findings — updated userclient-access-audit.md
 
 ## Phase 8.8: High-Value Target Deep Probing 🔄 IN PROGRESS
-### 8.8.1 AES Accelerator DoS Reproducibility
-- [~] Build clean PoC that reliably reproduces the unkillable process state
-- [ ] Test: how many zombie processes can be created?
-- [ ] Test: does the hang survive across IOServiceClose/reopen?
-- [ ] Test: does the hang affect other AES users (CommonCrypto)?
-- [ ] Document PoC and reproducibility — findings-air-m5/os/aes-accelerator-dos-poc.md
+### 8.8.1 AES Accelerator DoS Reproducibility ✅ COMPLETE
+- [x] Build clean PoC — aes_dos_poc.c, 100% reproducible (3/3 children hung)
+- [x] Test: zombie accumulation — 3 unkillable processes created, PARENT also hangs after ~2 zombies
+- [x] Test: DoS is contagious — after zombies exist, ANY process calling IOKit AES hangs (parent stuck in 'U' state)
+- [x] Test: CommonCrypto/OpenSSL AES — UNAFFECTED (uses corecrypto kext, not IOKit UserClient)
+- [x] Document PoC and reproducibility — findings-air-m5/os/aes-accelerator-dos-poc.md
 
-### 8.8.2 AppleKeyStore Extended Selector Probing
-- [ ] Probe selectors 32-511 (Neo documented 424 reachable selectors)
-- [ ] Identify all selectors that return non-Unsupported responses
-- [ ] Test with structured input (struct method vs scalar method)
-- [ ] Compare with Neo's AppleKeyStore selector map
+### 8.8.2 AppleKeyStore Extended Selector Probing ✅ COMPLETE
+- [x] Probe selectors 0-511 with 3 calling conventions — 512 tested, 0 Unsupported (all dispatched)
+- [x] 3 selectors succeed (0, 1, 16) — identical to Neo
+- [x] 80 selectors return NotPrivileged — have handlers but require entitlements
+- [x] 424 selectors return NotReady — dispatch table entries requiring connection state
+- [x] 4 selectors DIFFER between scalar/struct: sel 8 (NotReady→NotPermitted), 17 (NotReady→InternalError), 32, 35
+- [x] Sel 1 timing: 5,459us (SEP communication) — matches Neo (~5,800us, M5 7.4% faster)
+- [x] Compare with Neo — identical selector map, identical access pattern
