@@ -1,4 +1,4 @@
-# AppleCentauriControl (Multi-Function Manager) Deep Reverse-Engineering
+# AppleCentauriControl Deep Reverse-Engineering
 
 ## Binary Overview
 
@@ -10,369 +10,294 @@
 | Type | Mach-O DEXT (stub binary) |
 | Bundle ID | `com.apple.driver.AppleCentauriControl` |
 | Platform | DriverKit 25.3 |
-| Signing | Software Signing -> Apple Code Signing CA -> Apple Root CA |
-| PCI Match | `0x1901106b 0x1900106b` (Apple N1 silicon) |
-| MSI Count | 3 |
+| Build Version | 2719 |
+| PCI Match | `0x1901106b` or `0x1900106b` (Apple Centauri Control) |
+| MSI Count | 3 + 1 diagnostics |
+| Target | J813AP (MacBook Air M5) |
 
 ## Architecture
 
-CentauriControl is the **master controller** for the entire Centauri chip. It manages:
-- Secure boot (ROM -> boot -> OS execution stages)
-- Firmware image loading
-- Chip reset coordination across subsystems
-- Power management
-- Coexistence logging (WiFi/BT coex)
-- System events
-- Binary logging (CoProcBinaryLogger)
+CentauriControl is the **coordinator** for the Centauri N1 tri-function chip. It manages chip lifecycle, firmware loading, WiFi/BT coexistence, and inter-subsystem communication.
 
-### Linked Frameworks
+### Centauri N1 — Three PCI Functions
 
-1. **CentauriControl.framework** - Control subsystem
-2. **AirshipCentauriHelperServices.framework** - Shared helpers
-3. **CentauriDebug.framework** - Debug/logging
-4. **CoProcBinaryLogger.framework** (weak link) - Coprocessor binary logging
-5. **DriverKit.framework** - Base runtime
+| Function | Device ID | Role | MSIs | Driver |
+|----------|-----------|------|------|--------|
+| 0 | 0x1901 | Control/Coex/Boot | 3+1 | AppleCentauriControl |
+| 1 | 0x1902 | WiFi (802.11be) | 10+6 | AppleCentauriAlpha |
+| 2 | 0x1903 | Bluetooth (N1) | 2 | AppleCentauriBeta |
+
+### Shared Cache Frameworks
+
+1. **CentauriControl.framework** — main control logic
+2. **CentauriManager.framework** — orchestrator coordination
+3. **AirshipCentauriHelperServices.framework** — UserClient helpers
+4. **CentauriDebug.framework** — debug/logging subsystem
+5. **CoProcBinaryLogger.framework** — firmware binary log extraction
 
 ## Entitlements
 
 ```
-com.apple.developer.driverkit                          = true
-com.apple.developer.driverkit.transport.pci            = true
-com.apple.private.coprocessor-logging                  = true
-com.apple.private.corecaptureclient.driverkit          = true
-com.apple.private.custom-coredump-location             = "AppleCentauriControl-dextcrash-%P.%T.core"
-com.apple.private.driverkit.allows-publish             = true
+com.apple.developer.driverkit                      = true
+com.apple.developer.driverkit.transport.pci        = true
+com.apple.private.coprocessor-logging              = true
+com.apple.private.corecaptureclient.driverkit      = true
+com.apple.private.custom-coredump-location         = "AppleCentauriControl-dextcrash-%P.%T.core"
+com.apple.private.driverkit.allows-publish         = true
 com.apple.private.driverkit.driver-launch-configuration = true
-com.apple.private.enable-coredump-on-panic             = "cent-ctrl"
-com.apple.security.app-sandbox                         = true
+com.apple.private.enable-coredump-on-panic         = "cent-ctrl"
+com.apple.security.app-sandbox                     = true
 ```
 
-Notable: Has `com.apple.private.coprocessor-logging` and `com.apple.private.driverkit.allows-publish` (can publish services for other DEXTs). No `allow-any-userclient-access` or `test-driver`.
+Notable:
+- `driverkit.allows-publish` — publishes nubs for Alpha/Beta/Manager to match
+- `coprocessor-logging` — coprocessor log infrastructure access
+- **NO** `allow-any-userclient-access` — requires proper client gating
+- **NO** `test-driver` — no debug bypass
+- App sandbox enforced
 
-## IOKit Personalities
-
-### Major Personalities
-
-1. **CentauriControl** - Primary PCI driver (IOPCIDevice, matches 0x1901106b/0x1900106b)
-2. **AirshipDriverControl** - Airship transport with 4 UserClient types including **BootUserClient**
-3. **CentauriControlPCI** - PCI subsystem
-4. **CentauriDebugControl** - Debug subsystem (coexlogger)
-5. **CentauriControlCCPlugin** - CoreCapture for coex logs
-6. **CentauriControlSystemEvents** - System event handling
-7. **CoProcBinaryLoggerControl** - Binary logger
-
-### Unique to CentauriControl: BootUserClient
-
-Only CentauriControl has the `AirshipCentauriHelperBootUserClient` in its personality. This UserClient handles firmware image loading and has the most powerful methods:
+## Class Hierarchy
 
 ```
-dispatch_open
-dispatch_close
-dispatch_cancelOpen
-dispatch_setStopHandler
-dispatch_sendImage        <-- Firmware image upload
-dispatch_cancelSendImage  <-- Cancel firmware upload
-dispatch_readRegister     <-- Direct register read
-dispatch_writeRegister    <-- Direct register write
+CentauriControl -> CentauriSubsystem -> IOService -> OSObject
+  Critical Methods:
+    - WriteMem32(uint offset, uint value)          ← raw MMIO write
+    - ReadMem32(uint offset, uint* value)           ← raw MMIO read
+    - MemoryReadBAR4(uint offset, uint size, buf)   ← Bulk read from BAR4
+    - ExecStageChanged(uint)                        ← Firmware stage transitions
+    - GetFirmwareState(uint64_t*)
+    - IsSartEnabled()                               ← DMA protection check
+    - DoReset() / PrepareChipForReset(uint)
+    - TriggerReenumeration()
+    - FetchMemSwapInfo(CentauriRemoteSubsystemID)
+    - CollectDiagnosticsForRemote(...)
+    - TriggerPanic(OSString*)                       ← Can trigger chip panic
 ```
 
-### RemoteService
-
-CentauriControl publishes a `CentauriControlRemoteInterface` service that other DEXTs (Alpha/Beta) connect to:
+## IOKit Service Tree (Live)
 
 ```
-IODriverKitPublishEntitlementsKey: com.apple.driver.centauri.publish
-IOUserClass: CentauriControlRemoteInterface
+IOPCIDevice (pci106b,1901, class FF0000)
+  └── CentauriControl (IOUserService)
+        ├── CCPipe "DriverLogs" (256KB, CCLogPipe)
+        │     └── CCLogStream "loggerstream"
+        ├── CCPipe "StateSnapshots" (16KB, CCDataPipe)
+        │     └── CCDataStream "FaultReporter"
+        ├── CCFaultReporter
+        ├── CentauriControlRemoteInterface (IOUserService)
+        │     [publish entitlement: com.apple.driver.centauri.publish]
+        └── AirshipDriverDKControl (IOUserService)
+              ├── Chipset: t2026, Vendor: Centauri, Role: CentauriControl
+              ├── CoProcBinaryLogger
+              ├── CentauriDebug
+              │     ├── CCPipe "DebugDriverLogs" (128KB)
+              │     └── CCPluginNubControl → CentauriDebugPluginCC
+              │           └── CCPipe "CoexFirmwareLogs" (128KB, PCAP, 10MB×20 rotation)
+              └── CentauriControlSystemEvents
 ```
 
-This is the inter-DEXT communication channel. The `com.apple.driver.centauri.publish` entitlement gates who can connect.
+## UserClient Attack Surface
 
-## Firmware Boot Process
+### 6 Primary UserClients
 
-### Execution Stages
+| # | UserClient | Exposed Methods | Access Gate |
+|---|-----------|-----------------|-------------|
+| 1 | **CentauriControlUserClient** | NewUserClient dispatch | IOUserService (DriverKit gating) |
+| 2 | **AirshipCentauriHelperBootUserClient** | open, close, sendImage, readRegister, writeRegister | IOUserService (DriverKit gating) |
+| 3 | **AirshipCentauriHelperInterfaceUserClient** | open, close, setBufferInfo, startRx, startTx, flushTx, refillRx | IOUserService (DriverKit gating) |
+| 4 | **AirshipCentauriHelperMemregionUserClient** | open, close, memregion_map/unmap/activate | IOUserService (DriverKit gating) |
+| 5 | **AirshipCentauriHelperTimesyncUserClient** | open, close | IOUserService (DriverKit gating) |
+| 6 | **CentauriControlRemoteInterface** | Inter-driver comms | `com.apple.driver.centauri.publish` |
 
-The Centauri chip has a multi-stage boot process:
+### BootUserClient Dispatch Table (8 methods)
 
-| Stage | Value | IPC Stage | Purpose |
-|-------|-------|-----------|---------|
-| rom | 0 | rom | ROM bootloader |
-| boot | 1 | boot | First-stage bootloader |
-| os | 2 | os | Main OS firmware |
-| abort | 3 | -- | Error/abort state |
-| preboot | 4 | -- | Pre-boot initialization |
-| lpm-boot | 6 | lpm-boot | Low-power mode boot |
-| lpm-os | 7 | lpm-os | Low-power mode OS |
+| Selector | Method | Parameters | Security Impact |
+|----------|--------|-----------|-----------------|
+| 0 | dispatch_open | OSAction, OSString | Session setup |
+| 1 | dispatch_close | — | Cleanup |
+| 2 | dispatch_cancelOpen | — | Cancel |
+| 3 | **dispatch_sendImage** | OSAction, IOMemoryDescriptor, uint, uint | Firmware injection vector |
+| 4 | dispatch_cancelSendImage | — | Cancel send |
+| 5 | **dispatch_readRegister** | OSString name, uint offset, uint size, void* | PCI BAR register read |
+| 6 | **dispatch_writeRegister** | OSString name, uint offset, uint size, void* | PCI BAR register write |
+| 7 | dispatch_setStopHandler | OSAction | Stop callback |
 
-### ROM Stage (Secure Boot)
+### MemregionUserClient — Memory Mapping Functions
 
-The ROM stage exposes client registers for secure boot:
+Low-level shared memory operations:
+- `airship_acipc_memregion_create` / `_destroy`
+- `airship_acipc_memregion_map` / `_unmap`
+- `airship_acipc_memregion_activate`
+- `airship_acipc_memregion_set_backing_memory`
+- `airship_acipc_memregion_get_state` / `_create_state_monitor`
 
-| Register | Offset | Length | Purpose |
-|----------|--------|--------|---------|
-| domain_mode | 0x8004 | 4 | Security domain mode |
-| chip_info | 0x8008 | 4 | Chip identification |
-| ecid | 0x800C | 8 | Unique chip ID (ECID) |
-| boot_nonce_hash | 0x8014 | 32 | Boot nonce hash (SHA-256) |
-| boot_nonce | 0x8034 | 8 | Boot nonce value |
-| boot_mode | 0x803C | 4 | Boot mode selection |
-| host_platform_id | 0x804C | 4 | Host platform identifier |
+## WriteMem32/ReadMem32 Access Path
 
-#### Image Loading Registers
-
-| Register | Offset | Purpose |
-|----------|--------|---------|
-| image_response | 0x8040 | Firmware response code |
-| image_address_lo | 0x8044 | DMA address for FW image (low) |
-| image_address_hi | 0x8048 | DMA address for FW image (high) |
-| image_size | 0x804C | Size of firmware image |
-| image_doorbell (rom) | 0x9000 | ROM stage doorbell |
-| image_doorbell (boot) | 0x9070 | Boot stage doorbell |
-
-Success code: 1, Failure codes: [2, 3, 4, 5, 6, 7]
-
-`image_table: true` -- indicates images are loaded via an image table structure, not raw binary.
-
-### BAR / Register Map
-
-| Register | Offset | Purpose |
-|----------|--------|---------|
-| exec_stage | 0x8000 | Execution stage |
-| ipc_status | 0x8010 | OS IPC status |
-| context_info_lo | 0x8014 | Context info DMA (low) |
-| context_info_hi | 0x8018 | Context info DMA (high) |
-| window_base_lo (os) | 0x4014 | DMA window base (low) |
-| window_base_hi (os) | 0x4018 | DMA window base (high) |
-| window_size (os) | 0x401C | DMA window size |
-| sleep_control | 0x9078 | Sleep control |
-| ipc_control | 0x907C | IPC control |
-| ringdb base | 0x9000 | Doorbell registers (13 entries) |
-| SystemEvents db | 0x909C | System events doorbell |
-
-### Transfer Rings (13 rings)
-
-| Ring | ID | Direction | Size | Resource |
-|------|----|-----------|------|----------|
-| binlogger-tx | 1 | TX | 16 | binlogger |
-| binlogger-rx | 2 | RX | 16 | binlogger |
-| cchi-tx | 3 | TX | 16 | cchi |
-| cchi-rx | 4 | RX | 16 | cchi |
-| dbg-rx | 5 | RX | 16 | dbg |
-| coexlogger-rx | 8 | RX | 4 | coexlogger |
-| loopback-tx | 9 | TX | 2 | loopback |
-| loopback-rx | 10 | RX | 2 | loopback |
-| aonsensed-tx | 11 | TX | 4 | aonsensed |
-| aonsensed-rx | 12 | RX | 4 | aonsensed |
-
-### Resources
-
-| Resource | Purpose |
-|----------|---------|
-| boot | Firmware image loading |
-| binlogger | Binary logging |
-| cchi | Centauri Chip Host Interface |
-| dbg | Debug |
-| coexlogger | WiFi/BT coexistence logging |
-| loopback | Loopback testing |
-| aonsensed | Always-On Sense daemon |
-| SystemEvents | System event notifications |
-
-## CentauriControl-Specific Symbols
-
-```cpp
-// Core lifecycle
-CentauriControl::Start_Impl(IOService*)
-CentauriControl::Stop_Impl(IOService*)
-CentauriControl::init()
-CentauriControl::free()
-CentauriControl::NewUserClient_Impl(uint, IOUserClient**)
-
-// Chip management
-CentauriControl::CreateChipObject()
-CentauriControl::SetChipIdentifiersInRegistry()
-CentauriControl::EnablePTM()
-CentauriControl::SetASPMState(bool)
-
-// Memory access (CRITICAL SECURITY)
-CentauriControl::WriteMem32(uint, uint)
-CentauriControl::ReadMem32(uint, uint*) const
-
-// Reset management
-CentauriControl::DoReset()
-CentauriControl::ResetDone()
-CentauriControl::PrepareForReset(bool)
-CentauriControl::PrepareChipForReset(uint)
-CentauriControl::ResetCompletion(block_pointer, int, bool)
-CentauriControl::HandleChipCrashTimeout()
-
-// Firmware & diagnostics
-CentauriControl::ExecStageChanged(uint)
-CentauriControl::FiqCompletion(int)
-CentauriControl::CoredumpCompletion(int, OSDictionary*, uint8, OSDictionary*)
-CentauriControl::CrashlogCompletion(int, OSDictionary*, uint8, OSDictionary*)
-CentauriControl::CollectDiagnosticsForRemote(CentauriRemoteSubsystemID, void*, CentauriRemoteDiagnosticsType, OSDictionary*)
-CentauriControl::CollectDiagnosticsForSubsystem(CentauriSubsystemID, CentauriDiagnosticsType, OSDictionary*, block_pointer)
-CentauriControl::CollectLogsFatal(OSDictionary**, OSDictionary*, OSString**)
-CentauriControl::CollectLogsFatalOnDefaultQueue(OSDictionary**, OSDictionary*)
-CentauriControl::DerivedCollectLogs(uint, const char*)
-CentauriControl::DerivedCollectManagerLogs(OSDictionary*)
-
-// Remote subsystem management
-CentauriControl::WaitForRemote()
-CentauriControl::FetchMemSwapInfo(CentauriRemoteSubsystemID)
-CentauriControl::ReportRemoteError(CentauriRemoteSubsystemID, uint)
-CentauriControl::SetupMemSwapRegions(OSData*)
-CentauriControl::AllocateSecondaryMemory(uint)
-
-// Recovery
-CentauriControl::StartDextRecovery()
-CentauriControl::TriggerClientLaunch()
-CentauriControl::TriggerReenumeration()
-CentauriControl::RegisterServiceOrStartDextRecovery()
-CentauriControl::UserClientTerminated()
-
-// Diagnostics MSI
-CentauriControl::InitializeDiagnosticsMSI()
-CentauriControl::DiagnosticsInterruptOccurred_Impl(OSAction*, uint64, uint64)
-CentauriControl::DerivedInterruptOccurred()
-
-// Power
-CentauriControl::DerivedSetPowerState(uint)
-
-// Error handling
-CentauriControl::CentauriManagerErrorHandler_Impl(OSAction*, CentauriManagerErrorEventType, uint64)
-CentauriControl::SetCrashlogHandler(block_pointer)
-CentauriControl::CancelCrashlogHandler()
-CentauriControl::ClientCrashlogHandler(OSDictionary*)
-
-// Analytics
-CentauriControl::SendTimeSinceLastFLRAnalyticsv()
-CentauriControl::WakeupLoggerQueue()
-CentauriControl::GetSharedEndpointInfo()
-CentauriControl::ClientClose(const void*)
-```
-
-## CentauriRemoteInterface (Inter-DEXT IPC)
-
-The `CentauriRemoteInterface` class mediates between CentauriControl and the Alpha/Beta subsystems:
-
-```cpp
-CentauriRemoteInterface::Open(CentauriRemoteSubsystemID, uint64, OSAction*, ...)
-CentauriRemoteInterface::Close(CentauriRemoteSubsystemID, uint64, ...)
-CentauriRemoteInterface::ReportError(CentauriRemoteSubsystemID, uint64, uint, ...)
-CentauriRemoteInterface::CollectDiagnostics(...)
-CentauriRemoteInterface::CollectLogsCompletion(...)
-CentauriRemoteInterface::CollectLogsCallback(...)
-CentauriRemoteInterface::CompletionCallback(...)
-CentauriRemoteInterface::ChipResetCallback(...)
-CentauriRemoteInterface::WatchdogCallback(...)
-CentauriRemoteInterface::MemSwapCallback(...)
-CentauriRemoteInterface::FetchMemSwapInfo(...)
-```
-
-## Security Analysis
-
-### Critical: Firmware Loading Path
-
-CentauriControl is the **only** subsystem that handles firmware loading. The boot sequence is:
-
-1. ROM stage reads `ecid`, `chip_info`, `boot_nonce_hash`, `domain_mode`
-2. Host uploads firmware image via `sendImage` (through BootUserClient)
-3. ROM validates image (image_response: success=1, failures=2-7)
-4. Boot stage runs, loads main firmware
-5. OS stage activates IPC rings
-
-The `AirshipCentauriHelperBootUserClient` methods are the most security-sensitive:
-
-- **sendImage**: Uploads firmware to coprocessor via DMA. Parameters: `(OSAction*, IOMemoryDescriptor, uint, uint)`. The IOMemoryDescriptor contains the firmware image. If size validation is weak, buffer overflow in DMA.
-- **readRegister/writeRegister**: Take an `OSString` selector + offset + size. The `getRegisterNameForSelector` method maps selectors to register names. Arbitrary register read/write if selector validation fails.
-- **cancelSendImage**: Race condition potential with sendImage.
-
-### Critical: WriteMem32 / ReadMem32
-
-`CentauriControl::WriteMem32(uint offset, uint value)` and `ReadMem32(uint offset, uint* value)` provide direct 32-bit MMIO access to the Centauri chip. These are called from the control subsystem's own code, not directly from UserClient, but any logic bug leading to controlled offset/value would give arbitrary chip memory write.
-
-### Loopback Ring
-
-The `loopback-tx` and `loopback-rx` rings (2 entries each, 4096B transfers) are explicitly for **testing**. These are present in production firmware and could provide a testing/debug interface if reachable.
-
-### Always-On Sense (aonsensed)
-
-The `aonsensed-tx` and `aonsensed-rx` rings handle always-on sensor data. This runs even in low power mode and processes sensor data that could be from external (potentially hostile) RF sources.
-
-### CCHI (Centauri Chip Host Interface)
-
-The `cchi-tx/rx` rings with 1024-byte footers are the primary command interface to the chip. They operate in both `os` and `lpm-os` exec stages, meaning they're active even in low-power mode.
-
-### LPM (Low Power Mode) Attack Surface
-
-CentauriControl uniquely supports `lpm-boot` and `lpm-os` stages, meaning the chip maintains IPC connectivity even in system sleep. The LPM window has its own register set:
+### Direct Memory Access Chain
 
 ```
-lpm window_base_lo: 0x4014
-lpm window_base_hi: 0x4018
-lpm window_size: 0x401C
-lpm ipc_control: 0x907C
+UserClient (ExternalMethod)
+  → BootUserClient::dispatch_readRegister(name, offset, size, buf)
+    → readRegister(OSString* name, uint, uint, void*)
+      → CentauriControl::ReadMem32(offset, value_out)
+        → [PCI BAR MMIO read]
+
+UserClient (ExternalMethod)
+  → BootUserClient::dispatch_writeRegister(name, offset, size, data)
+    → writeRegister(OSString* name, uint, uint, void*)
+      → CentauriControl::WriteMem32(offset, value)
+        → [PCI BAR MMIO write]
 ```
 
-This creates an **always-on attack surface** -- the chip can receive and process commands even when the system appears to be sleeping.
+### Register Name Gating
 
-### SystemEvents Doorbell
+`getRegisterNameForSelector(uint64_t)` maps selectors to register names. This provides a whitelist-style access control — the selector maps to a pre-defined register name, which is then used for the read/write. Direct arbitrary offset access may not be possible without a valid selector mapping.
 
-The `SystemEvents` doorbell (offset 0x909C, vector 1) provides a separate notification channel for system-level events. This is distinct from the regular ring doorbell and could potentially be triggered by crafted firmware behavior.
+**Critical questions**:
+1. Is offset validated against the register name's allowed range?
+2. How many register names are in the whitelist?
+3. Can arbitrary data be written, or is the value also constrained?
 
-### FIQ Completion
+## PCI BAR Layout
 
-`CentauriControl::FiqCompletion(int)` -- FIQ (Fast Interrupt Request) handling. FIQs are the highest priority ARM interrupt. A controlled FIQ could disrupt normal interrupt processing.
+CentauriControl (0x1901) BAR configuration:
+- **BAR0**: Configuration/control registers
+- **BAR1**: 64-bit prefetchable memory mapped at `0x18200000000` region
 
-### Inter-DEXT Trust
+### PCI Capabilities
 
-CentauriControl trusts Alpha and Beta through the `CentauriRemoteInterface`. The entitlement gate is `com.apple.driver.centauri.publish`. If a compromised Alpha/Beta DEXT can call into Control, it could:
-- Trigger chip resets
-- Collect crashlogs/coredumps
-- Access memory swap regions
-- Report errors causing diagnostic collection
+| Capability | Offset | Notes |
+|-----------|--------|-------|
+| Power Management | 0x40 | |
+| MSI | 0x50 | 3+1 vectors |
+| PCI Express | 0x70 | |
+| AER (Error Reporting) | 0x100 | |
+| Virtual Channel | 0x148 | |
+| L1 PM Substates | 0x17C | |
+| PTM | 0x28C | Precision Time Measurement |
+| VSEC (Vendor-Specific) | 0x298 | Apple-proprietary |
 
-### Positive Security Properties
+## Firmware Architecture
 
-1. Multi-stage secure boot (ROM -> boot -> OS with image validation)
-2. App-sandbox enforced
-3. No `allow-any-userclient-access`
-4. No `test-driver` entitlement
-5. Entitlement-gated inter-DEXT communication
-6. Structured IPC with explicit ring configurations
-7. ECID + boot nonce + nonce hash -- AP-level secure boot validation
-8. Image table format (not raw binary loading)
-9. Standard xzone allocator (not embedded TLSF)
+### ftab.bin: 34.4 MB Monolithic Firmware (47 sections)
 
-### make_installer.sh Finding
+Stored on Preboot volume in Apple `rkos` container format. Key sections:
 
-The `CentauriManager.framework` ships a `make_installer.sh` build script in production. This script references internal build paths and project structure:
-- Projects: Airship, Airship_driverkit, AppleCentauri, AppleCentauri_driverkit, AppleCentauriDexter_driverkit, AppleConvergedFirmwareUpdater, CentauriUpdater, CoreCapture, BluetoothControllerAccess, ACIWiFiDeviceUtils
-- Also references `AppleCentauriManager.kext` (kernel extension, possibly legacy)
-- Internal radar: `rdar://119681165`
+| Tag | Size | Description |
+|-----|------|-------------|
+| rkos | 856 KB | RTKit OS (primary) |
+| rkol | 799 KB | RTKit OS (low-power) |
+| aciw | 2.4 MB | WiFi firmware |
+| acib | 1.8 MB | BT firmware |
+| phyb | 271 KB | PHY firmware |
+| crta | 27 KB | Certificate/crypto data |
+| _wfa/_wma | 3 MB each | WiFi calibration |
+| bver | 66 B | Build version |
+| wfrd | 37 KB | Regulatory data |
+| P002-P019 | 283-401 KB | Platform calibration (6 entries) |
+| + 30 more | Various | Per-band LP/PP/monitor/test variants |
 
-This is an information leak -- internal build infrastructure details shipped in production.
+### Three-Layer Firmware Validation
 
-## Comparison: CentauriControl vs Sunrise
+1. **IMG4 manifests** — per-device (`centauri.j813ap.im4m`), same trust as iBoot
+   - `insecure.im4m` variant exists (security-relevant for research)
+2. **IOFileValidation** — SHA-based content verification
+   - Debug bypass: `iofilevalidation.debug.csr-access` (SIP disabled)
+   - Skip option: `iofilevalidation.skip-key-sha`
+3. **Chip-side** — image response codes from chip bootloader
 
-| Aspect | Sunrise | CentauriControl |
-|--------|---------|-----------------|
-| Boot Model | Single-stage FW load | Multi-stage secure boot (ROM/boot/OS/LPM) |
-| FW Validation | Minimal (assertion crash) | Image table + response codes (6 failure types) |
-| Chip Access | btmtk USB/PCIe commands | Structured ACIPC + WriteMem32/ReadMem32 |
-| Subsystem Model | Monolithic | Tri-DEXT (Control/Alpha/Beta) with RemoteInterface |
-| LPM Support | None | Full LPM boot + LPM OS stages |
-| Coprocessor Logging | None | CoProcBinaryLogger framework |
-| Reset Recovery | Manual | Automatic DEXT recovery + re-enumeration |
-| Secure Boot | NO | YES (ECID, nonce hash, domain mode) |
+### Boot Sequence
+
+1. CentauriControl::Start_Impl() → CreateChipObject() → TriggerClientLaunch()
+2. BootUserClient::open() → establishes ACIPC boot channel
+3. Firmware loading loop: sendImage() → chip ACK → ExecStageChanged() → next section
+4. Post-boot: Alpha (WiFi) and Beta (BT) attach to published services
+
+### Firmware Coordination
+
+```
+                    ┌─────────────────────────────┐
+                    │   Centauri N1 Chip (t2026)   │
+                    │  ┌──────────┐  ┌──────────┐  │
+                    │  │  WiFi FW │  │   BT FW  │  │
+                    │  │  (Alpha) │  │  (Beta)  │  │
+                    │  └────┬─────┘  └────┬─────┘  │
+                    │       │             │         │
+                    │  ┌────┴─────────────┴────┐   │
+                    │  │    Coex Controller     │   │
+                    │  │      (Control FW)      │   │
+                    │  └────────────┬───────────┘   │
+                    └───────────────┼───────────────┘
+                                    │ PCI
+              ┌─────────────────────┼───────────────────┐
+              │                     │                     │
+        CentauriAlpha         CentauriControl        CentauriBeta
+         (0x1902)              (0x1901)               (0x1903)
+                                    │
+                         AppleCentauriManager
+                      (top-level orchestrator)
+```
+
+## Coexistence Logging
+
+CentauriControl hosts the WiFi/BT coexistence logger:
+- `CoexFirmwareLogs` pipe: **PCAP format**, 128KB pipe, 10MB files × 20 rotation = 200MB
+- Transport: `coexlogger-rx` (4 transfer rings, 4096B each)
+- Accessible via `CCDataPipeUserClient`
+
+This data reveals WiFi/BT arbitration decisions — useful for understanding timing and channel allocation behavior.
+
+## Security Assessment
+
+### HIGH RISK
+
+**H1: BootUserClient readRegister/writeRegister**
+Direct PCI BAR MMIO read/write via ExternalMethod. Even with register name gating (`getRegisterNameForSelector`), this provides chip register access. The exact access control depends on:
+- Whether IOServiceOpen to the BootUserClient is blocked for unprivileged
+- How many register names are whitelisted
+- Whether offset/size are validated within each register's range
+
+**H2: sendImage firmware loading**
+Firmware delivery to chip via ExternalMethod. Production firmware requires IMG4 signature, but:
+- `insecure.im4m` manifests exist for this device
+- `iofilevalidation.debug.csr-access` bypass available with SIP disabled
+- Chip bootloader's ftab.bin parser is a fuzzing target
+
+**H3: MemregionUserClient shared memory**
+Shared memory regions between host and firmware. Corruption enables DMA attacks, firmware state manipulation, or host memory disclosure.
+
+### MEDIUM RISK
+
+**M1: IsSartEnabled() — DMA protection may not always be active**
+SART protects against arbitrary DMA. If inactive during boot stages, unrestricted DMA is possible.
+
+**M2: Coex PCAP logs expose internal state**
+200MB of WiFi/BT arbitration data in PCAP format accessible via CoreCapture.
+
+**M3: TriggerPanic(OSString*)**
+Exported method to trigger chip panic. Access control needs verification.
+
+### Comparison vs Neo
+
+| Aspect | Neo (A18 Pro) | Air M5 (CentauriControl) |
+|--------|--------------|-------------------------|
+| WiFi/BT coordination | MediaTek proprietary | Apple ACIPC + RemoteInterface |
+| Firmware signing | Not observed (MT7932) | IMG4 + IOFileValidation + chip-side |
+| Register R/W | Not exposed | BootUserClient dispatch |
+| Memory sharing | TLSF allocator in DEXT | ACIPC memregion (structured) |
+| Coex logging | Not present | PCAP stream via CoreCapture |
+| Error handling | DEXT crash → kernel panic | Graceful recovery + reenumeration |
+| Debug code | JTAG, ATE, MFG in production | CentauriDebugTransportTest |
+
+### CRITICAL GAP: IOServiceOpen Not Yet Tested
+
+The WiFi probe confirmed all CentauriAlpha services are blocked from unprivileged. **CentauriControl's UserClients have NOT been tested.** The BootUserClient, MemregionUserClient, InterfaceUserClient, and TimesyncUserClient on the Control function need explicit IOServiceOpen testing.
 
 ## Recommended Next Steps
 
-1. **Extract AirshipCentauriHelperBootUserClient from shared cache** for full sendImage disassembly
-2. **Analyze readRegister/writeRegister selector mapping** -- which registers are exposed?
-3. **Test loopback ring accessibility** -- is it reachable from any UserClient?
-4. **Analyze ROM stage failure codes (2-7)** -- do they reveal useful error information?
-5. **Test LPM attack surface** -- can IPC rings be accessed during system sleep?
-6. **Investigate CentauriSubsystem::test(uint)** method -- what does it do?
-7. **Map memory swap regions** -- what memory is shared between host and chip?
-8. **Fuzz CCHI ring** commands -- this is the primary command interface
+1. **IOServiceOpen probe for Control UserClients** — determine if readRegister/writeRegister/sendImage are reachable
+2. **Binary analysis of getRegisterNameForSelector** — enumerate register whitelist
+3. **SART state monitoring** — when is DMA protection active/inactive?
+4. **insecure.im4m analysis** — what does this manifest allow?
+5. **ftab.bin parser fuzzing** — target chip bootloader
+6. **Coex PCAP capture** — analyze arbitration data for info leakage

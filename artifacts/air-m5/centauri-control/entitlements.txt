@@ -1,0 +1,28 @@
+[Dict]
+	[Key] com.apple.developer.driverkit
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.driverkit.transport.pci
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coprocessor-logging
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corecaptureclient.driverkit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.custom-coredump-location
+	[Value]
+		[String] AppleCentauriControl-dextcrash-%P.%T.core
+	[Key] com.apple.private.driverkit.allows-publish
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.driverkit.driver-launch-configuration
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.enable-coredump-on-panic
+	[Value]
+		[String] cent-ctrl
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true

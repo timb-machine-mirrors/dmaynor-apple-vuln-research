@@ -1,0 +1,206 @@
+    | |   |     | | | 
+    | |   |     | | +-o CentauriControl  <class IOUserService, id 0x10000106b, registered, matched, active, busy 0 (63 ms), retain 23>
+    | |   |     | |   | {
+    | |   |     | |   |   "IOClass" = "IOUserService"
+    | |   |     | |   |   "kOSBundleDextUniqueIdentifier" = <b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>
+    | |   |     | |   |   "IOUserClass" = "CentauriControl"
+    | |   |     | |   |   "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |   "IOPMSystemOffPhase2Allow" = Yes
+    | |   |     | |   |   "PTM" = Yes
+    | |   |     | |   |   "TargetName" = "J813AP"
+    | |   |     | |   |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+    | |   |     | |   |   "IOPowerManagement" = {"ChildrenPowerState"=3,"DevicePowerState"=3,"CurrentPowerState"=3,"CapabilityFlags"=2,"MaxPowerState"=3,"PowerOverrideOn"=Yes}
+    | |   |     | |   |   "IOProviderClass" = "IOPCIDevice"
+    | |   |     | |   |   "LoggingProperties" = {"DirectoryName"="MultiFunctionManager","LogIdentifier"="CentauriControl","LogFileName"="CentauriControlLogs","AdditionalPipeOwners"=("com.apple.driver.AppleCentauriManager"),"Owner"="com.apple.driver.AppleCentauriControl"}
+    | |   |     | |   |   "IOProbeScore" = 1000
+    | |   |     | |   |   "IOUserServerCDHash" = "e39417f4dc9faae9555e03d5f273c7d25f2b3fcb"
+    | |   |     | |   |   "UnexpectedDextTermination" = No
+    | |   |     | |   |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOProviderClass"="IOPCIDevice","CentauriUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CentauriControlUserClient"},"NumMSIs"=3,"CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","LoggingProperties"={"DirectoryName"="MultiFunctionManager","LogIdentifier"="CentauriControl","LogFileName"="CentauriControlLogs","AdditionalPipeOwners"=("com.apple.driver.AppleCentauriManager"),"Owner"="com.apple.driver.AppleCentauriControl"},"IOPCIMatch"="0x1901106b 0x1900106b","IOPCITunnelCompatible"=Yes,"IOUserServerName"="com.apple.driver.AppleCentauriControl","IOMatchCategory"="com.apple.driver.AppleCentauriControl","RemoteServiceProperties"={"IOClass"="IOUserService","IODriverKitPublishEntitlementsKey"="com.apple.driver.centauri.publish","IOUserClass"="CentauriControlRemoteInterface"},"IOPMSystemOffPhase2Allow"=Yes,"kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="CentauriControl"}
+    | |   |     | |   |   "RemoteServiceProperties" = {"IOClass"="IOUserService","IODriverKitPublishEntitlementsKey"="com.apple.driver.centauri.publish","IOUserClass"="CentauriControlRemoteInterface"}
+    | |   |     | |   |   "CFBundleIdentifierKernel" = "com.apple.kpi.iokit"
+    | |   |     | |   |   "IOUserClasses" = ("CentauriControl","CentauriSubsystem","IOService","OSObject")
+    | |   |     | |   |   "IODEXTMatchCount" = 2
+    | |   |     | |   |   "IOMatchCategory" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |   "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |   "NumMSIs" = 3
+    | |   |     | |   |   "IOUserServerOneProcess" = Yes
+    | |   |     | |   |   "AirshipDriverConfigName" = "t2026-CentauriControl"
+    | |   |     | |   |   "IOGeneralInterest" = "IOCommand is not serializable"
+    | |   |     | |   |   "IOPCITunnelCompatible" = Yes
+    | |   |     | |   |   "CentauriUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CentauriControlUserClient"}
+    | |   |     | |   |   "IOPCIMatch" = "0x1901106b 0x1900106b"
+    | |   |     | |   | }
+    | |   |     | |   | 
+    | |   |     | |   +-o CCPipe  <class CCIOService, id 0x100001079, registered, matched, active, busy 0 (2 ms), retain 10>
+    | |   |     | |   | | {
+    | |   |     | |   | |   "IOClass" = "CCLogPipe"
+    | |   |     | |   | |   "LogType" = 0
+    | |   |     | |   | |   "IOUserClass" = "CCIOService"
+    | |   |     | |   | |   "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+    | |   |     | |   | |   "CompressionDisabled" = 0
+    | |   |     | |   | |   "IOReportLegendPublic" = Yes
+    | |   |     | |   | |   "Owner" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "LogDataType" = 1
+    | |   |     | |   | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+    | |   |     | |   | |   "Name" = "DriverLogs"
+    | |   |     | |   | |   "UnifiedPolicy" = 4
+    | |   |     | |   | |   "NumberOfFiles" = 2
+    | |   |     | |   | |   "FileSize" = 524288
+    | |   |     | |   | |   "LogPolicy" = 0
+    | |   |     | |   | |   "NotifyThreshold" = 1000
+    | |   |     | |   | |   "MinLogSizeToNotify" = 104857
+    | |   |     | |   | |   "IOUserClasses" = ("CCIOService","IOService","OSObject")
+    | |   |     | |   | |   "CCIOServiceObjType" = 5002
+    | |   |     | |   | |   "LogIdentifier" = "CentauriControl"
+    | |   |     | |   | |   "PipeType" = 0
+    | |   |     | |   | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+    | |   |     | |   | |   "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "PipeSize" = 262144
+    | |   |     | |   | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+    | |   |     | |   | |   "FileOptions" = 0
+    | |   |     | |   | |   "DirectoryName" = "MultiFunctionManager"
+    | |   |     | |   | |   "IOReportLegend" = ({"IOReportGroupName"="CoreCapture","IOReportChannels"=((4846805723627135008,6443499521,"                              Log Calls"),(4846805723630093378,6443499521,"   Log Messages Dropped Short Of Buffer"),(4846805723629441568,6443499521,"                       Capture Requests")),"IOReportChannelInfo"={"IOReportChannelUnit"=7205759403792793600},"IOReportSubGroupName"="Pipe DriverLogs"})
+    | |   |     | |   | |   "Filename" = "CentauriControlLogs"
+    | |   |     | |   | | }
+    | |   |     | |   | | 
+    | |   |     | |   | +-o CCLogStream  <class CCIOService, id 0x10000107b, registered, matched, active, busy 0 (0 ms), retain 8>
+    | |   |     | |   |     {
+    | |   |     | |   |       "IOClass" = "CCLogStream"
+    | |   |     | |   |       "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |       "CoreCaptureLevel" = 18446744073709551615
+    | |   |     | |   |       "Name" = "loggerstream"
+    | |   |     | |   |       "Id" = 1
+    | |   |     | |   |       "LogIdentifier" = "CentauriControl"
+    | |   |     | |   |       "ConsoleFlag" = 0
+    | |   |     | |   |       "ConsoleLevel" = 18446744073709551615
+    | |   |     | |   |       "MiscInfo" = 0
+    | |   |     | |   |       "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |       "CoreCaptureFlag" = 0
+    | |   |     | |   |       "CCIOServiceObjType" = 5003
+    | |   |     | |   |       "IOUserClasses" = ("CCIOService","IOService","OSObject")
+    | |   |     | |   |       "IOUserClass" = "CCIOService"
+    | |   |     | |   |     }
+    | |   |     | |   |     
+    | |   |     | |   +-o CCPipe  <class CCIOService, id 0x10000107c, registered, matched, active, busy 0 (5 ms), retain 10>
+    | |   |     | |   | | {
+    | |   |     | |   | |   "IOClass" = "CCDataPipe"
+    | |   |     | |   | |   "LogType" = 2
+    | |   |     | |   | |   "IOUserClass" = "CCIOService"
+    | |   |     | |   | |   "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+    | |   |     | |   | |   "CompressionDisabled" = 0
+    | |   |     | |   | |   "IOReportLegendPublic" = Yes
+    | |   |     | |   | |   "Owner" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "LogDataType" = 2
+    | |   |     | |   | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+    | |   |     | |   | |   "Name" = "StateSnapshots"
+    | |   |     | |   | |   "UnifiedPolicy" = 4
+    | |   |     | |   | |   "NumberOfFiles" = 0
+    | |   |     | |   | |   "FileSize" = 0
+    | |   |     | |   | |   "LogPolicy" = 0
+    | |   |     | |   | |   "NotifyThreshold" = 0
+    | |   |     | |   | |   "MinLogSizeToNotify" = 0
+    | |   |     | |   | |   "IOUserClasses" = ("CCIOService","IOService","OSObject")
+    | |   |     | |   | |   "CCIOServiceObjType" = 5002
+    | |   |     | |   | |   "LogIdentifier" = "0"
+    | |   |     | |   | |   "PipeType" = 1
+    | |   |     | |   | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+    | |   |     | |   | |   "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "PipeSize" = 16384
+    | |   |     | |   | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+    | |   |     | |   | |   "FileOptions" = 0
+    | |   |     | |   | |   "DirectoryName" = "MultiFunctionManager"
+    | |   |     | |   | |   "IOReportLegend" = ({"IOReportGroupName"="CoreCapture","IOReportChannels"=((4846805723627135008,6443499521,"                              Log Calls"),(4846805723630093378,6443499521,"   Log Messages Dropped Short Of Buffer"),(4846805723629441568,6443499521,"                       Capture Requests")),"IOReportChannelInfo"={"IOReportChannelUnit"=7205759403792793600},"IOReportSubGroupName"="Pipe StateSnapshots"})
+    | |   |     | |   | |   "Filename" = "StateSnapshots"
+    | |   |     | |   | | }
+    | |   |     | |   | | 
+    | |   |     | |   | +-o CCDataStream  <class CCIOService, id 0x10000107e, registered, matched, active, busy 0 (2 ms), retain 8>
+    | |   |     | |   |     {
+    | |   |     | |   |       "IOUserClass" = "CCIOService"
+    | |   |     | |   |       "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |       "Id" = 1
+    | |   |     | |   |       "IOClass" = "CCDataStream"
+    | |   |     | |   |       "LogIdentifier" = ""
+    | |   |     | |   |       "Name" = "FaultReporter"
+    | |   |     | |   |       "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |       "CCIOServiceObjType" = 5003
+    | |   |     | |   |       "IOUserClasses" = ("CCIOService","IOService","OSObject")
+    | |   |     | |   |     }
+    | |   |     | |   |     
+    | |   |     | |   +-o CCFaultReporter  <class CCIOService, id 0x10000107f, registered, matched, active, busy 0 (2 ms), retain 7>
+    | |   |     | |   |   {
+    | |   |     | |   |     "IOUserClass" = "CCIOService"
+    | |   |     | |   |     "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+    | |   |     | |   |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+    | |   |     | |   |     "IOClass" = "CCFaultReporter"
+    | |   |     | |   |     "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+    | |   |     | |   |     "Owners" = ["com.apple.driver.AppleCentauriManager","com.apple.driver.AppleCentauriControl"]
+    | |   |     | |   |     "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+    | |   |     | |   |     "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |     "IOUserClasses" = ("CCIOService","IOService","OSObject")
+    | |   |     | |   |   }
+    | |   |     | |   |   
+    | |   |     | |   +-o CentauriControlRemoteInterface  <class IOUserService, id 0x10000108f, registered, matched, active, busy 0 (0 ms), retain 11>
+    | |   |     | |   |   {
+    | |   |     | |   |     "IOUserClass" = "CentauriControlRemoteInterface"
+    | |   |     | |   |     "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |     "IOClass" = "IOUserService"
+    | |   |     | |   |     "IOGeneralInterest" = "IOCommand is not serializable"
+    | |   |     | |   |     "IODriverKitPublishEntitlementsKey" = "com.apple.driver.centauri.publish"
+    | |   |     | |   |     "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   |     "IOUserClasses" = ("CentauriControlRemoteInterface","CentauriRemoteInterface","IOService","OSObject")
+    | |   |     | |   |   }
+    | |   |     | |   |   
+    | |   |     | |   +-o AirshipDriverDKControl  <class IOUserService, id 0x100001096, registered, matched, active, busy 0 (28 ms), retain 16>
+    | |   |     | |   | | {
+    | |   |     | |   | |   "IOClass" = "IOUserService"
+    | |   |     | |   | |   "AirshipDeviceClass" = "CentauriSubsystemPCI"
+    | |   |     | |   | |   "AirshipDriverName" = "AirshipDriverDKControl"
+    | |   |     | |   | |   "CentauriHelperMemregionUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"}
+    | |   |     | |   | |   "CentauriHelperInterfaceUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"}
+    | |   |     | |   | |   "IOUserClass" = "AirshipDriverDK"
+    | |   |     | |   | |   "kOSBundleDextUniqueIdentifier" = <b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>
+    | |   |     | |   | |   "IOPersonalityPublisher" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "AirshipDeviceAttachTimeoutMS" = 4000
+    | |   |     | |   | |   "IOProviderClass" = "IOUserService"
+    | |   |     | |   | |   "IOPowerManagement" = {"ChildrenPowerState"=3,"DevicePowerState"=3,"CurrentPowerState"=3,"CapabilityFlags"=2,"MaxPowerState"=3}
+    | |   |     | |   | |   "Vendor" = "Centauri"
+    | |   |     | |   | |   "IOProbeScore" = 0
+    | |   |     | |   | |   "IOUserServerCDHash" = "e39417f4dc9faae9555e03d5f273c7d25f2b3fcb"
+    | |   |     | |   | |   "CentauriHelperBootUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperBootUserClient"}
+    | |   |     | |   | |   "IONameMatch" = "CentauriControl"
+    | |   |     | |   | |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","AirshipDeviceAttachTimeoutMS"=4000,"IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","IOProviderClass"="IOUserService","AirshipDeviceClass"="CentauriSubsystemPCI","IONameMatch"="CentauriControl","CentauriHelperInterfaceUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"},"IOUserServerName"="com.apple.driver.AppleCentauriControl","CentauriHelperMemregionUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"},"AirshipDriverName"="AirshipDriverDKControl","CentauriHelperTimesyncUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"},"CentauriHelperBootUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperBootUserClient"},"kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"IOPersonalityPublisher"="com.apple.driver.AppleCentauriControl","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOMatchCategory"="AirshipDriverDK","IOUserClass"="AirshipDriverDK"}
+    | |   |     | |   | |   "IOUserClasses" = ("AirshipDriverDK","IOService","OSObject")
+    | |   |     | |   | |   "CFBundleIdentifierKernel" = "com.apple.kpi.iokit"
+    | |   |     | |   | |   "IODEXTMatchCount" = 3
+    | |   |     | |   | |   "IOMatchCategory" = "AirshipDriverDK"
+    | |   |     | |   | |   "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |   "Chipset" = "t2026"
+    | |   |     | |   | |   "IONameMatched" = "CentauriControl"
+    | |   |     | |   | |   "CentauriHelperTimesyncUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"}
+    | |   |     | |   | |   "IOUserServerOneProcess" = Yes
+    | |   |     | |   | |   "Role" = "CentauriControl"
+    | |   |     | |   | |   "IOGeneralInterest" = "IOCommand is not serializable"
+    | |   |     | |   | | }
+    | |   |     | |   | | 
+    | |   |     | |   | +-o CoProcBinaryLogger  <class IOUserService, id 0x1000010a2, registered, matched, active, busy 0 (0 ms), retain 8>
+    | |   |     | |   | |   {
+    | |   |     | |   | |     "IOClass" = "IOUserService"
+    | |   |     | |   | |     "CFBundleIdentifier" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |     "IOProviderClass" = "IOUserService"
+    | |   |     | |   | |     "IOUserServerCDHash" = "e39417f4dc9faae9555e03d5f273c7d25f2b3fcb"
+    | |   |     | |   | |     "IOPowerManagement" = {"CapabilityFlags"=2,"MaxPowerState"=3,"CurrentPowerState"=3}
+    | |   |     | |   | |     "IOMatchedPersonality" = {"IOUserClass"="CoProcBinaryLogger","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","IOUserServerOneProcess"=Yes,"IOMatchCategory"="CoProcBinaryLoggerControl","IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"IOProviderClass"="IOUserService","IOClass"="IOUserService","IONameMatch"="AirshipDriverDKControl","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerName"="com.apple.driver.AppleCentauriControl"}
+    | |   |     | |   | |     "IOProbeScore" = 0
+    | |   |     | |   | |     "IONameMatch" = "AirshipDriverDKControl"
+    | |   |     | |   | |     "IOMatchCategory" = "CoProcBinaryLoggerControl"
+    | |   |     | |   | |     "IOUserServerName" = "com.apple.driver.AppleCentauriControl"
+    | |   |     | |   | |     "IONameMatched" = "AirshipDriverDKControl"
+    | |   |     | |   | |     "kOSBundleDextUniqueIdentifier" = <b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>
+    | |   |     | |   | |     "IOUserClasses" = ("CoProcBinaryLogger","IOService","OSObject")
+    | |   |     | |   | |     "CFBundleIdentifierKernel" = "com.apple.kpi.iokit"
+    | |   |     | |   | |     "IOUserServerOneProcess" = Yes
+    | |   |     | |   | |     "IOUserClass" = "CoProcBinaryLogger"
