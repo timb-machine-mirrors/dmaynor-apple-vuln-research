@@ -1,0 +1,55 @@
+  [1000/5000] interesting=0 timing_anomalies=0
+  [2000/5000] interesting=0 timing_anomalies=0
+  [3000/5000] interesting=0 timing_anomalies=0
+  [4000/5000] interesting=0 timing_anomalies=0
+  [5000/5000] interesting=0 timing_anomalies=0
+=== IOKit UserClient Fuzzer (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Target: IOSurfaceRoot sel 0-30
+Iterations: 5000, Struct size: 256, Seed: 43
+Mutations: zero, max, random, boundary, bit-flip, byte-set, truncate, extend
+Anomaly threshold: >10x average timing
+Press Ctrl-C to stop
+
+
+=== Per-Selector Summary ===
+Sel      Calls    AvgUs    MinUs    MaxUs  Anomaly ReturnCodes
+0          145        3        1        8        0  BadArg
+1          176        4        1        9        0  BadArg
+2          172        3        1        8        0  BadArg
+3          157        4        1       48        0  BadArg
+4          157        4        1       21        0  BadArg
+5          178        4        1       23        0  BadArg
+6          154        3        1        8        0  BadArg
+7          156        3        1       21        0  BadArg
+8          164        3        1        8        0  BadArg
+9          153        4        1       27        0  BadArg
+10         154        4        1       48        0  BadArg
+11         145        4        1        9        0  BadArg
+12         150        3        1       17        0  BadArg
+13         172        4        1       35        0  BadArg
+14         141        4        1       25        0  BadArg
+15         158        4        1        8        0  BadArg
+16         158        3        1       22        0  BadArg
+17         155        3        1        8        0  BadArg
+18         162        4        1       17        0  BadArg
+19         164        4        1       10        0  BadArg
+20         178        3        1        8        0  BadArg
+21         149        4        1       14        0  BadArg
+22         162        3        1        8        0  BadArg
+23         154        3        1       14        0  BadArg
+24         156        3        1       34        0  BadArg
+25         156        3        1        8        0  BadArg
+26         170        4        1       23        0  BadArg
+27         180        4        1       24        0  BadArg
+28         183        4        1       16        0  BadArg
+29         176        4        1       46        0  BadArg
+30         165        4        1       40        0  BadArg
+
+=== Final Summary ===
+Service: IOSurfaceRoot
+Selectors: 0-30
+Total iterations: 5000
+Interesting findings: 0
+Timing anomalies: 0
+Seed: 43 (reproduce with --seed 43)

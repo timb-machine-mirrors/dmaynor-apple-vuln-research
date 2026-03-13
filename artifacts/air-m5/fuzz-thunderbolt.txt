@@ -1,0 +1,319 @@
+=== IOKit UserClient Fuzzer (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Target: IOThunderboltController sel 0-20
+Iterations: 3000, Struct size: 256, Seed: 46
+Mutations: zero, max, random, boundary, bit-flip, byte-set, truncate, extend
+Anomaly threshold: >10x average timing
+Press Ctrl-C to stop
+
+[iter=2] sel=0 mut=truncate   sc=2 ss=172 -> 0xe00002e3 (Other) 4 us (avg=4) UNEXPECTED-CODE
+[iter=11] sel=5 mut=byte-set   sc=4 ss=0 -> 0xe00002e3 (Other) 4 us (avg=4) UNEXPECTED-CODE
+[iter=17] sel=0 mut=byte-set   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=2) UNEXPECTED-CODE
+[iter=18] sel=0 mut=byte-set   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=2) UNEXPECTED-CODE
+[iter=21] sel=5 mut=boundary   sc=4 ss=256 -> 0xe00002e3 (Other) 2 us (avg=3) UNEXPECTED-CODE
+[iter=37] sel=0 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=46] sel=0 mut=max        sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=90] sel=5 mut=truncate   sc=8 ss=29 -> 0xe00002e3 (Other) 1 us (avg=2) UNEXPECTED-CODE
+[iter=129] sel=0 mut=random     sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=132] sel=5 mut=extend     sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=2) UNEXPECTED-CODE
+[iter=141] sel=5 mut=extend     sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=158] sel=0 mut=max        sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=162] sel=0 mut=boundary   sc=8 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=171] sel=5 mut=boundary   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=173] sel=0 mut=boundary   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=217] sel=0 mut=random     sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=235] sel=5 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=243] sel=0 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=245] sel=0 mut=zero       sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=263] sel=5 mut=extend     sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=268] sel=5 mut=truncate   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=271] sel=0 mut=truncate   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=282] sel=5 mut=boundary   sc=1 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=297] sel=5 mut=truncate   sc=0 ss=141 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=314] sel=5 mut=zero       sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=322] sel=0 mut=zero       sc=0 ss=256 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=329] sel=0 mut=random     sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=334] sel=5 mut=byte-set   sc=2 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=337] sel=0 mut=bit-flip   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=351] sel=5 mut=boundary   sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=356] sel=0 mut=byte-set   sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=374] sel=5 mut=bit-flip   sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=388] sel=5 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=393] sel=5 mut=bit-flip   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=405] sel=0 mut=bit-flip   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=434] sel=0 mut=bit-flip   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=478] sel=0 mut=extend     sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=503] sel=0 mut=truncate   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=512] sel=0 mut=bit-flip   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=517] sel=0 mut=boundary   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=526] sel=5 mut=bit-flip   sc  [1000/3000] interesting=83 timing_anomalies=0
+=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=569] sel=5 mut=zero       sc=8 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=577] sel=5 mut=random     sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=579] sel=5 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=582] sel=5 mut=max        sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=593] sel=5 mut=random     sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=602] sel=0 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=604] sel=5 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=615] sel=5 mut=extend     sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=616] sel=5 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 10 us (avg=1) UNEXPECTED-CODE
+[iter=633] sel=0 mut=extend     sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=638] sel=0 mut=extend     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=704] sel=0 mut=truncate   sc=2 ss=246 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=712] sel=0 mut=truncate   sc=0 ss=81 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=713] sel=0 mut=truncate   sc=2 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=741] sel=0 mut=max        sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=747] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=756] sel=5 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=768] sel=5 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=774] sel=5 mut=truncate   sc=4 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=776] sel=0 mut=byte-set   sc=4 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=784] sel=5 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=786] sel=5 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=793] sel=0 mut=max        sc=0 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=800] sel=0 mut=byte-set   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=816] sel=5 mut=bit-flip   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=862] sel=0 mut=extend     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=879] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=880] sel=0 mut=zero       sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=900] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=903] sel=0 mut=zero       sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=905] sel=5 mut=truncate   sc=8 ss=245 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=906] sel=5 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=912] sel=0 mut=boundary   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=915] sel=0 mut=bit-flip   sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=925] sel=0 mut=random     sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=927] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=938] sel=5 mut=extend     sc=2 ss=256 -> 0xe00002e3 (Other) 4 us (avg=1) UNEXPECTED-CODE
+[iter=964] sel=5 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=978] sel=5 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=984] sel=5 mut=byte-set   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=986] sel=5 mut=extend     sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=995] sel=5 mut=truncate   sc=1 ss=243 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1019] sel=5 mut=random     sc=8 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1026] sel=5 mut=random     sc=8 ss=256 -> 0xe00002e3 (Other) 4 us (avg=1) UNEXPECTED-CODE
+[iter=1027] sel=5 mut=bit-flip   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1032] sel=0 mut=truncate   sc=8 ss=219 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=1036] sel=5 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1044] sel=5 mut=byte-set   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1068] sel=5 mut=extend     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1069] sel=5 mut=byte-set   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1074] sel=0 mut=zero       sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1084] sel=0 mut=truncate   sc=2 ss=60 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1097] sel=0 mut=max        sc=8 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1102] sel=0 mut=boundary   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1110] sel=0 mut=boundary   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1118] sel=5 mut=extend     sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1120] sel=5 mut=zero       sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1125] sel=0 mut=random     sc=2 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1130] sel=0 mut=max        sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1135] sel=0 mut=truncate   sc=8 ss=44 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1146] sel=0 mut=byte-set   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1175] sel=5 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1182] sel=0 mut=truncate   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1191] sel=0 mut=byte-set   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1192] sel=0 mut=truncate   sc=2 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1235] sel=0 mut=byte-set   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1260] sel=5 mut=truncate   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1261] sel=5 mut=max        sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1272] sel=0 mut=max        sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1287] sel=0 mut=truncate   sc=2 ss=105 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1312] sel=5 mut=max        sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1314] sel=5 mut=zero       sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1333] sel=0 mut=byte-set   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1351] sel=0 mut=extend     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1359] sel=0 mut=boundary   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1369] sel=0 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1371] sel=5 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1373] sel=0 mut=byte-set   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1380] sel=0 mut=max        sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1384] sel=5 mut=bit-flip   sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1415] sel=0 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1423] sel=0 mut=boundary   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1434] sel=0 mut=boundary   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1449] sel=0 mut=extend     sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1468] sel=0 mut=max        sc=0 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1469] sel=0 mut=random     sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1482] sel=0 mut=random     sc=8 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1494] sel=5 mut=extend     sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1496] sel=0 mut=zero       sc=0 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1517] sel=0 mut=extend     sc=1 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1537] sel=0 mut=bit-flip   sc=2 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1557] sel=5 mut=boundary   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1567] sel=5 mut=truncate   sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1575] sel=0 mut=truncate   sc=0 ss=194 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1577] sel=5 mut=byte-set   sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1581] sel=5 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1583] sel=5 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1586] sel=0 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1588] sel=0 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1605] sel=5 mut=byte-set   sc=1 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=1623] sel=5 mut=zero       sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1634] sel=5 mut=extend     sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1652] sel=5 mut=zero       sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1669] sel=5 mut=byte-set   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1684] sel=0 mut=zero       sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1687] sel=5 mut=zero       sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1689] sel=0 mut=bit-flip   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1698] sel=5 mut=bit-flip   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1702] sel=0 mut=zero       sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1718] sel=0 mut=max        sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1720] sel=0 mut=zero       sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1722] sel=0 mut=truncate   sc=4 ss=77 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1727] sel=5 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1743] sel=5 mut=zero       sc=8 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1749] sel=5 mut=byte-set   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1750] sel=0 mut=extend     sc=2 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1758] sel=0 mut=truncate   sc=4 ss=225 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1771] sel=0 mut=random     sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1780] sel=5 mut=byte-set   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1786] sel=0 mut=max        sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1807] sel=0 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1808] sel=5 mut=byte-set   sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1816] sel=5 mut=zero       sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1824] sel=5 mut=extend     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1842] sel=5 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1850] sel=5 mut=boundary   sc=2 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=1857] sel=0 mut=boundary   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1868] sel=0 mut=extend     sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1974] sel=0 mut=byte-set   sc=2 ss=256 -> 0xe00002e3 (Other) 1 u  [2000/3000] interesting=172 timing_anomalies=0
+s (avg=1) UNEXPECTED-CODE
+[iter=1979] sel=5 mut=zero       sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=1999] sel=0 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2000] sel=5 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2004] sel=5 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2022] sel=5 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2032] sel=5 mut=truncate   sc=4 ss=215 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2036] sel=5 mut=boundary   sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2043] sel=5 mut=random     sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2045] sel=0 mut=boundary   sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2060] sel=5 mut=boundary   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2086] sel=0 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2087] sel=5 mut=max        sc=1 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=2135] sel=0 mut=boundary   sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2150] sel=5 mut=extend     sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2187] sel=5 mut=byte-set   sc=4 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2193] sel=5 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=2210] sel=0 mut=byte-set   sc=0 ss=256 -> 0xe00002e3 (Other) 4 us (avg=1) UNEXPECTED-CODE
+[iter=2222] sel=0 mut=truncate   sc=0 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2224] sel=0 mut=truncate   sc=1 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2230] sel=5 mut=boundary   sc=8 ss=256 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=2252] sel=0 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=2259] sel=5 mut=truncate   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2270] sel=0 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2281] sel=5 mut=boundary   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2285] sel=5 mut=random     sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2287] sel=0 mut=extend     sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2289] sel=0 mut=extend     sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2300] sel=5 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2319] sel=0 mut=random     sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2326] sel=0 mut=max        sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2342] sel=0 mut=max        sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2348] sel=0 mut=max        sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2354] sel=5 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2365] sel=5 mut=truncate   sc=4 ss=0 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=2366] sel=0 mut=byte-set   sc=4 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2369] sel=0 mut=extend     sc=1 ss=256 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2373] sel=0 mut=max        sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2385] sel=0 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2389] sel=5 mut=extend     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2394] sel=0 mut=zero       sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2401] sel=0 mut=truncate   sc=8 ss=233 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2409] sel=0 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2425] sel=5 mut=max        sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2431] sel=5 mut=random     sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2434] sel=5 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2440] sel=5 mut=boundary   sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2442] sel=0 mut=bit-flip   sc=8 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2448] sel=5 mut=boundary   sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2464] sel=5 mut=extend     sc=0 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=2475] sel=0 mut=bit-flip   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2479] sel=0 mut=extend     sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2480] sel=5 mut=bit-flip   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2484] sel=0 mut=zero       sc=2 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2491] sel=5 mut=zero       sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2492] sel=0 mut=truncate   sc=1 ss=38 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2495] sel=5 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2501] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2527] sel=5 mut=random     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2537] sel=0 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2549] sel=5 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2573] sel=0 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3 (Other) 3 us (avg=1) UNEXPECTED-CODE
+[iter=2585] sel=0 mut=extend     sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2590] sel=0 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2597] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2601] sel=5 mut=bit-flip   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2606] sel=5 mut=max        sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2611] sel=0 mut=boundary   sc=4 ss=0 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=2618] sel=0 mut=max        sc=8 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=2627] sel=5 mut=zero       sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2634] sel=0 mut=byte-set   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2650] sel=5 mut=bit-flip   sc=8 ss=0 -> 0xe00002e3 (Other) 2 us (avg=1) UNEXPECTED-CODE
+[iter=2657] sel=5 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2658] sel=0 mut=truncate   sc=1 ss=58 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2672] sel=5 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2674] sel=0 mut=zero       sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2724] sel=5 mut=random     sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2728] sel=5 mut=random     sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2744] sel=5 mut=byte-set   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2758] sel=0 mut=extend     sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2773] sel=0 mut=bit-flip   sc=1 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2779] sel=5 mut=boundary   sc=8 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2785] sel=5 mut=zero       sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2802] sel=0 mut=bit-flip   sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2806] sel=5 mut=truncate   sc=0 ss=63 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2809] sel=5 mut=byte-set   sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2828] sel=0 mut=bit-flip   sc=4 ss=256 -> 0xe00002e3   [3000/3000] interesting=276 timing_anomalies=0
+(Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2829] sel=5 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2849] sel=0 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2856] sel=5 mut=byte-set   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2857] sel=0 mut=extend     sc=8 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2867] sel=0 mut=boundary   sc=4 ss=256 -> 0xe00002e3 (Other) 4 us (avg=1) UNEXPECTED-CODE
+[iter=2875] sel=5 mut=truncate   sc=0 ss=128 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2881] sel=0 mut=truncate   sc=2 ss=132 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2893] sel=5 mut=zero       sc=4 ss=256 -> 0xe00002e3 (Other) 0 us (avg=1) UNEXPECTED-CODE
+[iter=2894] sel=0 mut=boundary   sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2896] sel=0 mut=truncate   sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2905] sel=5 mut=zero       sc=0 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2910] sel=5 mut=bit-flip   sc=1 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2922] sel=0 mut=random     sc=4 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2923] sel=5 mut=extend     sc=4 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2930] sel=5 mut=truncate   sc=0 ss=105 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2938] sel=5 mut=truncate   sc=0 ss=0 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2943] sel=0 mut=byte-set   sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2948] sel=0 mut=max        sc=2 ss=256 -> 0xe00002e3 (Other) 1 us (avg=1) UNEXPECTED-CODE
+[iter=2956] sel=0 mut=truncate   sc=0 ss=0 -> 0xe00002e3 (Other) 4 us (avg=1) UNEXPECTED-CODE
+[iter=2961] sel=0 mut=byte-set   sc=8 ss=256 -> 0xe00002e3 (Other) 4 us (avg=1) UNEXPECTED-CODE
+
+=== Per-Selector Summary ===
+Sel      Calls    AvgUs    MinUs    MaxUs  Anomaly ReturnCodes
+0          145        1        0        4        0  Other
+1          164        1        1        6        0  NotPrivileged
+2          151        1        1        6        0  NotPrivileged
+3          144        1        1        5        0  NotPrivileged
+4          138        1        0        4        0  BadArg
+5          131        1        0       10        0  Other
+6          148        1        1        6        0  NotPrivileged
+7          160        1        1        5        0  NotPrivileged
+8          138        1        0        4        0  Unsupported
+9          142        1        1        6        0  NotPrivileged
+10         124        1        0        5        0  BadArg
+11         121        1        0        5        0  BadArg
+12         150        1        0        3        0  BadArg
+13         163        1        0        4        0  BadArg
+14         159        1        0        4        0  BadArg
+15         146        1        0        4        0  BadArg
+16         139        1        0        4        0  BadArg
+17         135        1        0        4        0  BadArg
+18         118        1        0        6        0  BadArg
+19         131        1        0        3        0  BadArg
+20         153        1        0        4        0  BadArg
+
+=== Final Summary ===
+Service: IOThunderboltController
+Selectors: 0-20
+Total iterations: 3000
+Interesting findings: 276
+Timing anomalies: 0
+Seed: 46 (reproduce with --seed 46)

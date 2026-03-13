@@ -1,0 +1,832 @@
+                            elem         cur         max        cur         max         cur  alloc  alloc    
+zone name                   size        size        size      #elts       #elts       inuse   size  count    
+-------------------------------------------------------------------------------------------------------------
+vm.permanent                   1        160K        160K     163840      163840      154388    16K  16384   
+vm.permanent.percpu           10        320K        320K      32768       32768       28340   160K  16384   
+threads_ro                    96        368K        368K       3925        3925        2780    16K    170  C
+MAC.Labels                    64       6320K       6336K     101120      101376       78287    16K    256  C
+proc_ro                      144        144K        144K       1024        1024         876    16K    113  C
+cred                         144        304K        304K       2161        2161        1856    16K    113  C
+cs_blob.zone                 256        288K        288K       1152        1152         993    16K     64  C
+sandbox.sandboxes             96         80K         80K        853         853         663    16K    170  C
+sandbox.profiles             192         96K         96K        512         512         444    16K     85  C
+sandbox.autobox.index         48         16K         16K        341         341           5    16K    341  C
+sandbox.syscallmasks          80         48K         48K        614         614         404    16K    204  C
+amfi.OSEntitlements          112        128K        128K       1170        1170        1047    16K    146  C
+pmap                         192        144K        144K        768         768         696    16K     85  C
+maps                         192        144K        144K        768         768         714    16K     85  C
+VM.map.entries                80      10880K      10912K     139264      139673      138286    16K    204  C
+VM.map.holes                  32        384K        416K      12288       13312        8534    16K    512  C
+VM.map.copies                 80        528K        528K       6758        6758        5433    16K    204  C
+vm.pages.array                48      70144K      70144K    1496405     1496405     1496357    16K    341 XC
+ipc.ports                    144       7824K       7824K      55637       55637       51620    16K    113  C
+ipc.port.sets                 64         96K        112K       1536        1792        1407    16K    256  C
+ipc.kmsgs                    256        848K        848K       3392        3392        2236    16K     64  C
+ipc.vouchers                  64         80K         80K       1280        1280         351    16K    256  C
+proc_task                   3680       3808K       4032K       1059        1121         875    16K      4  C
+threads                     2192       8352K       8912K       3901        4163        2780    16K      7  C
+turnstiles                    96       1520K       1520K      16213       16213       14945    16K    170  C
+semaphores                    64        112K        112K       1792        1792        1379    16K    256  C
+select_set                    32         16K         16K        512         512          29    16K    512  C
+fileproc                      32        176K        176K       5632        5632        5534    16K    512  C
+mbuf.ref                      32         48K         48K       1536        1536         533    16K    512  C
+mbuf                         512        816K        816K       1632        1632         557    16K     32 XC
+data.mbuf.cluster.2k        2048       4000K       4304K       2000        2152         180    16K      8 XC
+data.mbuf.cluster.4k        4096       3856K       3856K        964         964         157    16K      4 XC
+data.mbuf.cluster.16k      16384       6064K       6304K        379         394         196    16K      1 XC
+mbuf.composite.2k           2592        455K          0K        180           0           0     0K      0  C
+mbuf.composite.4k           4640        711K          0K        157           0           0     0K      0  C
+mbuf.composite.16k         16928       3240K          0K        196           0           0     0K      0  C
+vm.objects                   256      48064K      48784K     192256      195136      118626    16K     64  C
+zcc_magazine_zone            128       1104K       1360K       8832       10880        4154    16K    128  C
+vm.pages                      64        304K        384K       4864        6144        4832    16K    256  C
+data.kalloc.16                16       1072K       1072K      68608       68608       42538    16K   1024  C
+data.kalloc.32                32         16K         16K        512         512          23    16K    512  C
+data.kalloc.48                48         16K         16K        341         341          24    16K    341  C
+data.kalloc.64                64         16K         16K        256         256           0    16K    256  C
+data.kalloc.96                96        208K        208K       2218        2218        1962    16K    170  C
+data.kalloc.128              128       1248K       1248K       9984        9984        9740    16K    128  C
+data.kalloc.192              192         16K         16K         85          85          60    16K     85  C
+data.kalloc.256              256         16K         16K         64          64           6    16K     64  C
+data.kalloc.384              384         64K         64K        170         170          98    32K     85  C
+data.kalloc.512              512         32K         32K         64          64          44    16K     32  C
+data.kalloc.768              768         16K         32K         21          42           0    16K     21  C
+data.kalloc.1024            1024        224K        224K        224         224           7    16K     16  C
+data.kalloc.1536            1536         32K         32K         21          21           1    32K     21  C
+data.kalloc.2048            2048         16K         16K          8           8           3    16K      8  C
+data.kalloc.3072            3072         16K         16K          5           5           0    16K      5  C
+data.kalloc.4096            4096         32K         32K          8           8           5    16K      4  C
+data.kalloc.6144            6144         48K         48K          8           8           1    48K      8  C
+data.kalloc.8192            8192         16K         32K          2           4           0    16K      2  C
+data.kalloc.12288          12288         48K         48K          4           4           0    48K      4  C
+data.kalloc.16384          16384         16K         16K          1           1           0    16K      1  C
+data.kalloc.24576          24576         48K         48K          2           2           0    48K      2  C
+data.kalloc.32768          32768          0K          0K          0           0           0    32K      1  C
+data_shared.kalloc.16         16       7744K       7744K     495616      495616      477896    16K   1024  C
+data_shared.kalloc.32         32       3120K       3120K      99840       99840       72755    16K    512  C
+data_shared.kalloc.48         48       3024K       3072K      64512       65536       45340    16K    341  C
+data_shared.kalloc.64         64       6992K       7056K     111872      112896       69007    16K    256  C
+data_shared.kalloc.96         96       3040K       3040K      32426       32426       11357    16K    170  C
+data_shared.kalloc.128       128       3632K       3632K      29056       29056       28966    16K    128  C
+data_shared.kalloc.192       192        800K       1088K       4266        5802        1518    16K     85  C
+data_shared.kalloc.256       256        304K       1104K       1216        4416         512    16K     64  C
+data_shared.kalloc.384       384        864K       3136K       2304        8362        1660    32K     85  C
+data_shared.kalloc.512       512        208K        304K        416         608         315    16K     32  C
+data_shared.kalloc.768       768        416K        416K        554         554         294    16K     21  C
+data_shared.kalloc.1024     1024       1056K       1072K       1056        1072         719    16K     16  C
+data_shared.kalloc.1536     1536        896K        896K        597         597         325    32K     21  C
+data_shared.kalloc.2048     2048        800K       1216K        400         608         388    16K      8  C
+data_shared.kalloc.3072     3072        880K       1024K        293         341         264    16K      5  C
+data_shared.kalloc.4096     4096       2656K       3472K        664         868         582    16K      4  C
+data_shared.kalloc.6144     6144       1440K       1728K        240         288         215    48K      8  C
+data_shared.kalloc.8192     8192       1808K       1984K        226         248         219    16K      2  C
+data_shared.kalloc.12288   12288       1104K       1152K         92          96          85    48K      4  C
+data_shared.kalloc.16384   16384       1696K       7824K        106         489         102    16K      1  C
+data_shared.kalloc.24576   24576      18960K      20400K        790         850         723    48K      2  C
+data_shared.kalloc.32768   32768       8768K       9184K        274         287         271    32K      1  C
+early.kalloc.16               16        112K        112K       7168        7168        7064    16K   1024  C
+early.kalloc.32               32        144K        144K       4608        4608        4206    16K    512  C
+early.kalloc.48               48        160K        160K       3413        3413        3108    16K    341  C
+early.kalloc.64               64        160K        160K       2560        2560        2326    16K    256  C
+early.kalloc.96               96        384K        384K       4096        4096        3947    16K    170  C
+early.kalloc.128             128        224K        224K       1792        1792        1580    16K    128  C
+early.kalloc.192             192        304K        304K       1621        1621        1511    16K     85  C
+early.kalloc.256             256        240K        256K        960        1024         890    16K     64  C
+early.kalloc.384             384        128K        128K        341         341         222    32K     85  C
+early.kalloc.512             512        256K        256K        512         512         484    16K     32  C
+early.kalloc.768             768        368K        384K        490         512         476    16K     21  C
+early.kalloc.1024           1024         80K         96K         80          96          70    16K     16  C
+early.kalloc.1536           1536         32K         32K         21          21           7    32K     21  C
+early.kalloc.2048           2048         80K         80K         40          40          39    16K      8  C
+early.kalloc.3072           3072         16K         16K          5           5           3    16K      5  C
+early.kalloc.4096           4096        240K        256K         60          64          57    16K      4  C
+early.kalloc.6144           6144        240K        240K         40          40          31    48K      8  C
+early.kalloc.8192           8192        192K        192K         24          24          23    16K      2  C
+early.kalloc.12288         12288        528K        528K         44          44          40    48K      4  C
+early.kalloc.16384         16384        144K        144K          9           9           8    16K      1  C
+early.kalloc.24576         24576         48K         48K          2           2           2    48K      2  C
+early.kalloc.32768         32768        160K        192K          5           6           5    32K      1  C
+kalloc.type0.16               16         80K         80K       5120        5120        3826    16K   1024  C
+kalloc.type1.16               16         16K         16K       1024        1024          26    16K   1024  C
+kalloc.type2.16               16         32K         32K       2048        2048        1849    16K   1024  C
+kalloc.type3.16               16         16K         16K       1024        1024          54    16K   1024  C
+kalloc.type4.16               16         80K         80K       5120        5120        3479    16K   1024  C
+kalloc.type5.16               16          0K          0K          0           0           0    16K   1024  C
+kalloc.type6.16               16         16K         16K       1024        1024           9    16K   1024  C
+kalloc.type0.32               32        416K        416K      13312       13312        9959    16K    512  C
+kalloc.type1.32               32       8272K       8272K     264704      264704      263424    16K    512  C
+kalloc.type2.32               32          0K          0K          0           0           0    16K    512  C
+kalloc.type3.32               32         16K         16K        512         512         197    16K    512  C
+kalloc.type4.32               32         48K         48K       1536        1536        1391    16K    512  C
+kalloc.type5.32               32          0K          0K          0           0           0    16K    512  C
+kalloc.type6.32               32         16K         16K        512         512         259    16K    512  C
+kalloc.type7.32               32         16K         16K        512         512           0    16K    512  C
+kalloc.type8.32               32         16K         16K        512         512           0    16K    512  C
+kalloc.type9.32               32         16K         16K        512         512         121    16K    512  C
+kalloc.type10.32              32         16K         16K        512         512           0    16K    512  C
+kalloc.type11.32              32         16K         16K        512         512           0    16K    512  C
+kalloc.type12.32              32        144K        144K       4608        4608        4356    16K    512  C
+kalloc.type0.48               48        416K        416K       8874        8874        6860    16K    341  C
+kalloc.type1.48               48        384K        384K       8192        8192        7107    16K    341  C
+kalloc.type2.48               48        240K        240K       5120        5120        4705    16K    341  C
+kalloc.type3.48               48         64K         64K       1365        1365         746    16K    341  C
+kalloc.type4.48               48         80K        112K       1706        2389         566    16K    341  C
+kalloc.type5.48               48         64K         64K       1365        1365        1278    16K    341  C
+kalloc.type6.48               48         16K         16K        341         341         130    16K    341  C
+kalloc.type7.48               48          0K          0K          0           0           0    16K    341  C
+kalloc.type8.48               48         16K         16K        341         341           1    16K    341  C
+kalloc.type9.48               48          0K          0K          0           0           0    16K    341  C
+kalloc.type10.48              48         16K         16K        341         341         286    16K    341  C
+kalloc.type11.48              48          0K          0K          0           0           0    16K    341  C
+kalloc.type12.48              48         32K         32K        682         682         239    16K    341  C
+kalloc.type13.48              48          0K          0K          0           0           0    16K    341  C
+kalloc.type0.64               64         48K         64K        768        1024         722    16K    256  C
+kalloc.type1.64               64         16K         16K        256         256           0    16K    256  C
+kalloc.type2.64               64        224K        224K       3584        3584        3298    16K    256  C
+kalloc.type3.64               64         16K         16K        256         256          40    16K    256  C
+kalloc.type4.64               64         16K         16K        256         256           0    16K    256  C
+kalloc.type5.64               64        432K        432K       6912        6912        5390    16K    256  C
+kalloc.type6.64               64        192K        192K       3072        3072        2529    16K    256  C
+kalloc.type7.64               64         16K         16K        256         256           8    16K    256  C
+kalloc.type8.64               64         16K         16K        256         256          10    16K    256  C
+kalloc.type9.64               64          0K          0K          0           0           0    16K    256  C
+kalloc.type10.64              64         16K         16K        256         256           0    16K    256  C
+kalloc.type11.64              64          0K          0K          0           0           0    16K    256  C
+kalloc.type12.64              64          0K          0K          0           0           0    16K    256  C
+kalloc.type0.80               80         80K         80K       1024        1024         958    16K    204  C
+kalloc.type1.80               80         48K         48K        614         614         551    16K    204  C
+kalloc.type2.80               80          0K          0K          0           0           0    16K    204  C
+kalloc.type3.80               80         32K         48K        409         614         348    16K    204  C
+kalloc.type4.80               80         64K         64K        819         819         760    16K    204  C
+kalloc.type5.80               80         16K         16K        204         204          79    16K    204  C
+kalloc.type6.80               80         96K         96K       1228        1228         884    16K    204  C
+kalloc.type7.80               80         16K         32K        204         409         131    16K    204  C
+kalloc.type8.80               80         80K         80K       1024        1024         761    16K    204  C
+kalloc.type9.80               80          0K          0K          0           0           0    16K    204  C
+kalloc.type10.80              80          0K          0K          0           0           0    16K    204  C
+kalloc.type11.80              80         16K         16K        204         204          93    16K    204  C
+kalloc.type12.80              80          0K          0K          0           0           0    16K    204  C
+early.kalloc.80               80        144K        144K       1843        1843        1739    16K    204  C
+kalloc.type0.96               96         96K        112K       1024        1194         226    16K    170  C
+kalloc.type1.96               96         16K         16K        170         170          50    16K    170  C
+kalloc.type2.96               96        544K        544K       5802        5802        5653    16K    170  C
+kalloc.type3.96               96         48K        240K        512        2560          56    16K    170  C
+kalloc.type4.96               96         32K         32K        341         341          26    16K    170  C
+kalloc.type5.96               96        512K        512K       5461        5461        4810    16K    170  C
+kalloc.type6.96               96         80K        928K        853        9898         381    16K    170  C
+kalloc.type7.96               96          0K          0K          0           0           0    16K    170  C
+kalloc.type8.96               96          0K          0K          0           0           0    16K    170  C
+kalloc.type9.96               96         16K         16K        170         170         131    16K    170  C
+kalloc.type0.128             128         16K         16K        128         128          70    16K    128  C
+kalloc.type1.128             128          0K          0K          0           0           0    16K    128  C
+kalloc.type2.128             128        544K        544K       4352        4352        3831    16K    128  C
+kalloc.type3.128             128         96K         96K        768         768         448    16K    128  C
+kalloc.type4.128             128        160K        256K       1280        2048         137    16K    128  C
+kalloc.type5.128             128        992K       1008K       7936        8064        5665    16K    128  C
+kalloc.type6.128             128         16K         16K        128         128          31    16K    128  C
+kalloc.type7.128             128         80K         96K        640         768         487    16K    128  C
+kalloc.type8.128             128         32K         32K        256         256         214    16K    128  C
+kalloc.type9.128             128          0K          0K          0           0           0    16K    128  C
+kalloc.type10.128            128        128K        128K       1024        1024         915    16K    128  C
+kalloc.type11.128            128         16K         16K        128         128          73    16K    128  C
+kalloc.type12.128            128        720K        736K       5760        5888        5664    16K    128  C
+kalloc.type13.128            128          0K          0K          0           0           0    16K    128  C
+kalloc.type14.128            128          0K          0K          0           0           0    16K    128  C
+kalloc.type0.160             160         16K         16K        102         102          50    16K    102  C
+kalloc.type1.160             160          0K          0K          0           0           0    16K    102  C
+kalloc.type2.160             160          0K          0K          0           0           0    16K    102  C
+kalloc.type3.160             160         16K         32K        102         204          49    16K    102  C
+kalloc.type4.160             160        176K        176K       1126        1126         913    16K    102  C
+kalloc.type5.160             160         16K         16K        102         102           2    16K    102  C
+kalloc.type6.160             160        160K        192K       1024        1228         781    16K    102  C
+kalloc.type7.160             160        720K        736K       4608        4710        4509    16K    102  C
+kalloc.type8.160             160        128K        128K        819         819         784    16K    102  C
+kalloc.type9.160             160          0K          0K          0           0           0    16K    102  C
+kalloc.type10.160            160          0K          0K          0           0           0    16K    102  C
+kalloc.type11.160            160          0K          0K          0           0           0    16K    102  C
+kalloc.type12.160            160         16K         16K        102         102          40    16K    102  C
+kalloc.type13.160            160         16K         16K        102         102          99    16K    102  C
+kalloc.type14.160            160         16K         16K        102         102           0    16K    102  C
+kalloc.type15.160            160          0K          0K          0           0           0    16K    102  C
+early.kalloc.160             160        192K        192K       1228        1228        1212    16K    102  C
+kalloc.type0.192             192         16K         16K         85          85          41    16K     85  C
+kalloc.type1.192             192         16K         16K         85          85           0    16K     85  C
+kalloc.type2.192             192          0K          0K          0           0           0    16K     85  C
+kalloc.type3.192             192        112K        112K        597         597         586    16K     85  C
+kalloc.type4.192             192        480K        480K       2560        2560        2548    16K     85  C
+kalloc.type5.192             192        112K        112K        597         597         536    16K     85  C
+kalloc.type6.192             192        240K        256K       1280        1365        1186    16K     85  C
+kalloc.type7.192             192        240K        288K       1280        1536         914    16K     85  C
+kalloc.type8.192             192         32K         32K        170         170         114    16K     85  C
+kalloc.type9.192             192          0K          0K          0           0           0    16K     85  C
+kalloc.type10.192            192          0K          0K          0           0           0    16K     85  C
+kalloc.type11.192            192          0K          0K          0           0           0    16K     85  C
+kalloc.type12.192            192          0K          0K          0           0           0    16K     85  C
+kalloc.type0.224             224         16K         16K         73          73          25    16K     73  C
+kalloc.type1.224             224         16K         16K         73          73           2    16K     73  C
+kalloc.type2.224             224          0K          0K          0           0           0    16K     73  C
+kalloc.type3.224             224         16K         16K         73          73          43    16K     73  C
+kalloc.type4.224             224         16K         32K         73         146           7    16K     73  C
+kalloc.type5.224             224         32K         64K        146         292          20    16K     73  C
+kalloc.type6.224             224          0K          0K          0           0           0    16K     73  C
+kalloc.type7.224             224        288K        288K       1316        1316        1308    16K     73  C
+kalloc.type8.224             224          0K          0K          0           0           0    16K     73  C
+kalloc.type9.224             224          0K          0K          0           0           0    16K     73  C
+kalloc.type10.224            224         16K         32K         73         146           8    16K     73  C
+kalloc.type11.224            224          0K          0K          0           0           0    16K     73  C
+kalloc.type12.224            224          0K          0K          0           0           0    16K     73  C
+kalloc.type13.224            224          0K          0K          0           0           0    16K     73  C
+early.kalloc.224             224        160K        160K        731         731         695    16K     73  C
+kalloc.type0.256             256        560K        560K       2240        2240        2223    16K     64  C
+kalloc.type1.256             256         16K         16K         64          64          60    16K     64  C
+kalloc.type2.256             256          0K          0K          0           0           0    16K     64  C
+kalloc.type3.256             256         32K         32K        128         128         113    16K     64  C
+kalloc.type4.256             256         48K         64K        192         256         140    16K     64  C
+kalloc.type5.256             256         16K         16K         64          64          55    16K     64  C
+kalloc.type6.256             256        560K        560K       2240        2240        1849    16K     64  C
+kalloc.type7.256             256          0K          0K          0           0           0    16K     64  C
+kalloc.type8.256             256         80K         80K        320         320          88    16K     64  C
+kalloc.type9.256             256         16K         16K         64          64           0    16K     64  C
+kalloc.type10.256            256         80K         80K        320         320         218    16K     64  C
+kalloc.type11.256            256          0K          0K          0           0           0    16K     64  C
+kalloc.type12.256            256          0K          0K          0           0           0    16K     64  C
+kalloc.type13.256            256          0K          0K          0           0           0    16K     64  C
+kalloc.type0.288             288         32K         32K        113         113          17    32K    113  C
+kalloc.type1.288             288          0K          0K          0           0           0    32K    113  C
+kalloc.type2.288             288         32K         32K        113         113           6    32K    113  C
+kalloc.type3.288             288         32K         32K        113         113          72    32K    113  C
+kalloc.type4.288             288         96K         96K        341         341         255    32K    113  C
+kalloc.type5.288             288        928K        928K       3299        3299        2788    32K    113  C
+kalloc.type6.288             288        160K        768K        568        2730         237    32K    113  C
+kalloc.type7.288             288         32K        160K        113         568          36    32K    113  C
+kalloc.type8.288             288          0K          0K          0           0           0    32K    113  C
+kalloc.type9.288             288         32K         32K        113         113           2    32K    113  C
+early.kalloc.288             288        128K        128K        455         455         327    32K    113  C
+kalloc.type0.368             368          0K          0K          0           0           0    32K     89  C
+kalloc.type1.368             368         32K         32K         89          89          50    32K     89  C
+kalloc.type2.368             368       1440K       1440K       4006        4006        3990    32K     89  C
+kalloc.type3.368             368          0K          0K          0           0           0    32K     89  C
+kalloc.type4.368             368         32K         32K         89          89          28    32K     89  C
+kalloc.type5.368             368         64K         64K        178         178         158    32K     89  C
+kalloc.type6.368             368         32K         32K         89          89           1    32K     89  C
+kalloc.type7.368             368        128K        128K        356         356         145    32K     89  C
+kalloc.type8.368             368         32K         32K         89          89           0    32K     89  C
+kalloc.type9.368             368         32K         32K         89          89           9    32K     89  C
+kalloc.type10.368            368         32K         32K         89          89          13    32K     89  C
+kalloc.type11.368            368          0K          0K          0           0           0    32K     89  C
+kalloc.type12.368            368          0K          0K          0           0           0    32K     89  C
+kalloc.type13.368            368          0K          0K          0           0           0    32K     89  C
+kalloc.type14.368            368          0K          0K          0           0           0    32K     89  C
+kalloc.type15.368            368          0K          0K          0           0           0    32K     89  C
+early.kalloc.368             368        160K        160K        445         445         364    32K     89  C
+kalloc.type0.400             400        320K        352K        819         901         710    32K     81  C
+kalloc.type1.400             400         64K         64K        163         163          59    32K     81  C
+kalloc.type2.400             400          0K          0K          0           0           0    32K     81  C
+kalloc.type3.400             400          0K          0K          0           0           0    32K     81  C
+kalloc.type4.400             400          0K          0K          0           0           0    32K     81  C
+kalloc.type5.400             400          0K          0K          0           0           0    32K     81  C
+early.kalloc.400             400         32K         32K         81          81          70    32K     81  C
+kalloc.type0.512             512         16K         16K         32          32           1    16K     32  C
+kalloc.type1.512             512        368K        368K        736         736         710    16K     32  C
+kalloc.type2.512             512       1616K       1616K       3232        3232        2722    16K     32  C
+kalloc.type3.512             512         48K         48K         96          96          65    16K     32  C
+kalloc.type4.512             512        400K        576K        800        1152         468    16K     32  C
+kalloc.type5.512             512        592K        608K       1184        1216        1138    16K     32  C
+kalloc.type6.512             512        224K        224K        448         448         418    16K     32  C
+kalloc.type7.512             512         48K         48K         96          96          32    16K     32  C
+kalloc.type8.512             512          0K          0K          0           0           0    16K     32  C
+kalloc.type9.512             512          0K          0K          0           0           0    16K     32  C
+kalloc.type10.512            512         16K         16K         32          32           2    16K     32  C
+kalloc.type11.512            512          0K          0K          0           0           0    16K     32  C
+kalloc.type12.512            512          0K          0K          0           0           0    16K     32  C
+kalloc.type0.576             576         16K         16K         28          28          23    16K     28  C
+kalloc.type1.576             576         32K         32K         56          56          42    16K     28  C
+kalloc.type2.576             576        704K        720K       1251        1280        1021    16K     28  C
+kalloc.type3.576             576          0K          0K          0           0           0    16K     28  C
+kalloc.type4.576             576         32K         32K         56          56          33    16K     28  C
+kalloc.type5.576             576         16K         16K         28          28           0    16K     28  C
+early.kalloc.576             576         96K         96K        170         170         148    16K     28  C
+kalloc.type0.768             768          0K          0K          0           0           0    16K     21  C
+kalloc.type1.768             768          0K          0K          0           0           0    16K     21  C
+kalloc.type2.768             768         16K         16K         21          21          17    16K     21  C
+kalloc.type3.768             768        192K        192K        256         256         239    16K     21  C
+kalloc.type4.768             768        128K        128K        170         170           0    16K     21  C
+kalloc.type5.768             768         32K         32K         42          42          32    16K     21  C
+kalloc.type6.768             768          0K          0K          0           0           0    16K     21  C
+kalloc.type7.768             768          0K          0K          0           0           0    16K     21  C
+kalloc.type0.1024           1024        240K        240K        240         240          48    16K     16  C
+kalloc.type1.1024           1024        640K        672K        640         672         413    16K     16  C
+kalloc.type2.1024           1024         16K         32K         16          32          10    16K     16  C
+kalloc.type3.1024           1024         16K         16K         16          16           2    16K     16  C
+kalloc.type4.1024           1024        160K        320K        160         320          34    16K     16  C
+kalloc.type5.1024           1024          0K          0K          0           0           0    16K     16  C
+kalloc.type6.1024           1024          0K          0K          0           0           0    16K     16  C
+kalloc.type0.1152           1152         16K         16K         14          14           0    16K     14  C
+kalloc.type1.1152           1152         16K         16K         14          14           7    16K     14  C
+kalloc.type2.1152           1152         64K         64K         56          56          17    16K     14  C
+kalloc.type3.1152           1152          0K          0K          0           0           0    16K     14  C
+kalloc.type4.1152           1152          0K          0K          0           0           0    16K     14  C
+early.kalloc.1152           1152         48K         48K         42          42          30    16K     14  C
+kalloc.type0.1280           1280         32K         32K         25          25           4    32K     25  C
+kalloc.type1.1280           1280         32K         32K         25          25           0    32K     25  C
+kalloc.type2.1280           1280         32K         32K         25          25           1    32K     25  C
+kalloc.type3.1280           1280          0K          0K          0           0           0    32K     25  C
+early.kalloc.1280           1280         32K         64K         25          51          22    32K     25  C
+kalloc.type0.1664           1664         32K         32K         19          19           4    32K     19  C
+kalloc.type1.1664           1664         96K         96K         59          59          44    32K     19  C
+kalloc.type2.1664           1664          0K          0K          0           0           0    32K     19  C
+kalloc.type3.1664           1664        928K       1856K        571        1142         177    32K     19  C
+kalloc.type4.1664           1664          0K          0K          0           0           0    32K     19  C
+early.kalloc.1664           1664        128K        160K         78          98          61    32K     19  C
+kalloc.type0.2048           2048         16K         16K          8           8           2    16K      8  C
+kalloc.type1.2048           2048         32K         64K         16          32           8    16K      8  C
+kalloc.type2.2048           2048         16K         16K          8           8           0    16K      8  C
+kalloc.type3.2048           2048          0K          0K          0           0           0    16K      8  C
+kalloc.type4.2048           2048         16K         16K          8           8           0    16K      8  C
+kalloc.type0.4096           4096         80K        128K         20          32          17    16K      4  C
+kalloc.type1.4096           4096         96K        112K         24          28          22    16K      4  C
+kalloc.type2.4096           4096        528K        528K        132         132         131    16K      4  C
+kalloc.type3.4096           4096         16K         16K          4           4           0    16K      4  C
+kalloc.type4.4096           4096         48K         48K         12          12          10    16K      4  C
+kalloc.type5.4096           4096        112K        128K         28          32          20    16K      4  C
+kalloc.type6.4096           4096         16K         16K          4           4           0    16K      4  C
+kalloc.type7.4096           4096          0K          0K          0           0           0    16K      4  C
+kalloc.type8.4096           4096         16K         16K          4           4           1    16K      4  C
+kalloc.type0.6144           6144         96K       1056K         16         176           0    48K      8  C
+kalloc.type1.6144           6144          0K          0K          0           0           0    48K      8  C
+kalloc.type2.6144           6144         96K        144K         16          24          10    48K      8  C
+kalloc.type3.6144           6144         48K         48K          8           8           0    48K      8  C
+kalloc.type4.6144           6144          0K          0K          0           0           0    48K      8  C
+kalloc.type5.6144           6144          0K          0K          0           0           0    48K      8  C
+kalloc.type0.8192           8192          0K          0K          0           0           0    16K      2  C
+kalloc.type1.8192           8192        192K        192K         24          24          23    16K      2  C
+kalloc.type2.8192           8192          0K          0K          0           0           0    16K      2  C
+kalloc.type0.12288         12288        144K        144K         12          12           8    48K      4  C
+kalloc.type1.12288         12288          0K          0K          0           0           0    48K      4  C
+kalloc.type2.12288         12288          0K          0K          0           0           0    48K      4  C
+kalloc.type3.12288         12288         48K         48K          4           4           0    48K      4  C
+kalloc.type4.12288         12288          0K          0K          0           0           0    48K      4  C
+kalloc.type0.16384         16384          0K          0K          0           0           0    16K      1  C
+kalloc.type1.16384         16384         16K         48K          1           3           0    16K      1  C
+kalloc.type2.16384         16384          0K          0K          0           0           0    16K      1  C
+kalloc.type0.24576         24576          0K          0K          0           0           0    48K      2  C
+kalloc.type1.24576         24576          0K          0K          0           0           0    48K      2  C
+kalloc.type2.24576         24576          0K          0K          0           0           0    48K      2  C
+kalloc.type0.32768         32768          0K          0K          0           0           0    32K      1  C
+kalloc.type1.32768         32768          0K          0K          0           0           0    32K      1  C
+kalloc.type2.32768         32768          0K          0K          0           0           0    32K      1  C
+kalloc.type3.32768         32768          0K          0K          0           0           0    32K      1  C
+kalloc.type.var2.16           16         32K         32K       2048        2048        1421    16K   1024  C
+kalloc.type.var2.32           32         16K         16K        512         512         172    16K    512  C
+kalloc.type.var2.48           48         16K         32K        341         682         330    16K    341  C
+kalloc.type.var2.64           64         16K         16K        256         256         109    16K    256  C
+kalloc.type.var2.96           96         32K         32K        341         341         260    16K    170  C
+kalloc.type.var2.128         128         96K         96K        768         768         688    16K    128  C
+kalloc.type.var2.192         192         16K         32K         85         170          76    16K     85  C
+kalloc.type.var2.256         256         16K         48K         64         192          40    16K     64  C
+kalloc.type.var2.384         384         96K         96K        256         256         179    32K     85  C
+kalloc.type.var2.512         512       1456K       1456K       2912        2912        2429    16K     32  C
+kalloc.type.var2.768         768        144K        144K        192         192         106    16K     21  C
+kalloc.type.var2.1024       1024         64K         64K         64          64          56    16K     16  C
+kalloc.type.var2.1536       1536         32K         32K         21          21          18    32K     21  C
+kalloc.type.var2.2048       2048        304K        352K        152         176         116    16K      8  C
+kalloc.type.var2.3072       3072         16K         16K          5           5           4    16K      5  C
+kalloc.type.var2.4096       4096        160K        176K         40          44          33    16K      4  C
+kalloc.type.var2.6144       6144         48K         48K          8           8           1    48K      8  C
+kalloc.type.var2.8192       8192         80K         80K         10          10           9    16K      2  C
+kalloc.type.var2.12288     12288         48K         48K          4           4           0    48K      4  C
+kalloc.type.var2.16384     16384        448K       1136K         28          71          28    16K      1  C
+kalloc.type.var2.24576     24576        576K        624K         24          26          23    48K      2  C
+kalloc.type.var2.32768     32768        352K        352K         11          11          11    32K      1  C
+kalloc.type.var3.16           16        352K        352K      22528       22528       20878    16K   1024  C
+kalloc.type.var3.32           32        512K        560K      16384       17920       13604    16K    512  C
+kalloc.type.var3.48           48         64K         64K       1365        1365        1147    16K    341  C
+kalloc.type.var3.64           64        496K        528K       7936        8448        7383    16K    256  C
+kalloc.type.var3.96           96         96K         96K       1024        1024         883    16K    170  C
+kalloc.type.var3.128         128        368K        368K       2944        2944        2571    16K    128  C
+kalloc.type.var3.192         192        288K        288K       1536        1536        1177    16K     85  C
+kalloc.type.var3.256         256        384K        400K       1536        1600        1496    16K     64  C
+kalloc.type.var3.384         384        256K        384K        682        1024         632    32K     85  C
+kalloc.type.var3.512         512       1504K       2400K       3008        4800        1231    16K     32  C
+kalloc.type.var3.768         768        224K        304K        298         405         229    16K     21  C
+kalloc.type.var3.1024       1024        128K        224K        128         224         119    16K     16  C
+kalloc.type.var3.1536       1536        352K        384K        234         256         222    32K     21  C
+kalloc.type.var3.2048       2048        704K        816K        352         408         318    16K      8  C
+kalloc.type.var3.3072       3072        128K        128K         42          42          37    16K      5  C
+kalloc.type.var3.4096       4096         96K         96K         24          24          19    16K      4  C
+kalloc.type.var3.6144       6144         48K         48K          8           8           1    48K      8  C
+kalloc.type.var3.8192       8192       2624K       2752K        328         344         324    16K      2  C
+kalloc.type.var3.12288     12288         48K         48K          4           4           0    48K      4  C
+kalloc.type.var3.16384     16384        928K       2304K         58         144          56    16K      1  C
+kalloc.type.var3.24576     24576        576K        624K         24          26          23    48K      2  C
+kalloc.type.var3.32768     32768         64K         96K          2           3           1    32K      1  C
+kalloc.type.var4.16           16         16K         16K       1024        1024           1    16K   1024  C
+kalloc.type.var4.32           32         16K         16K        512         512           1    16K    512  C
+kalloc.type.var4.48           48         48K         48K       1024        1024         860    16K    341  C
+kalloc.type.var4.64           64         16K         16K        256         256          11    16K    256  C
+kalloc.type.var4.96           96         32K         32K        341         341         214    16K    170  C
+kalloc.type.var4.128         128         16K         16K        128         128          49    16K    128  C
+kalloc.type.var4.192         192        864K        880K       4608        4693        2450    16K     85  C
+kalloc.type.var4.256         256         16K         16K         64          64           0    16K     64  C
+kalloc.type.var4.384         384         32K         32K         85          85          10    32K     85  C
+kalloc.type.var4.512         512         16K         32K         32          64           4    16K     32  C
+kalloc.type.var4.768         768        224K        304K        298         405         221    16K     21  C
+kalloc.type.var4.1024       1024        144K        176K        144         176         103    16K     16  C
+kalloc.type.var4.1536       1536        352K        384K        234         256         181    32K     21  C
+kalloc.type.var4.2048       2048        240K        240K        120         120          99    16K      8  C
+kalloc.type.var4.3072       3072        432K        432K        144         144         116    16K      5  C
+kalloc.type.var4.4096       4096        288K        320K         72          80          57    16K      4  C
+kalloc.type.var4.6144       6144        528K        528K         88          88          74    48K      8  C
+kalloc.type.var4.8192       8192        256K        288K         32          36          29    16K      2  C
+kalloc.type.var4.12288     12288        336K        336K         28          28          19    48K      4  C
+kalloc.type.var4.16384     16384        416K        464K         26          29          25    16K      1  C
+kalloc.type.var4.24576     24576        336K        336K         14          14          11    48K      2  C
+kalloc.type.var4.32768     32768        192K        256K          6           8           6    32K      1  C
+kalloc.type.var5.16           16         32K         32K       2048        2048        1127    16K   1024  C
+kalloc.type.var5.32           32        128K        128K       4096        4096        3975    16K    512  C
+kalloc.type.var5.48           48        176K        176K       3754        3754        3510    16K    341  C
+kalloc.type.var5.64           64        112K        112K       1792        1792        1143    16K    256  C
+kalloc.type.var5.96           96         64K         64K        682         682         584    16K    170  C
+kalloc.type.var5.128         128         16K         16K        128         128          64    16K    128  C
+kalloc.type.var5.192         192        224K        224K       1194        1194        1161    16K     85  C
+kalloc.type.var5.256         256         32K         32K        128         128          30    16K     64  C
+kalloc.type.var5.384         384        192K        192K        512         512         428    32K     85  C
+kalloc.type.var5.512         512         16K         16K         32          32          26    16K     32  C
+kalloc.type.var5.768         768         48K         48K         64          64          51    16K     21  C
+kalloc.type.var5.1024       1024         32K         32K         32          32          19    16K     16  C
+kalloc.type.var5.1536       1536         32K         32K         21          21           1    32K     21  C
+kalloc.type.var5.2048       2048         16K         16K          8           8           1    16K      8  C
+kalloc.type.var5.3072       3072         48K         48K         16          16           8    16K      5  C
+kalloc.type.var5.4096       4096         32K         48K          8          12           7    16K      4  C
+kalloc.type.var5.6144       6144         96K         96K         16          16          13    48K      8  C
+kalloc.type.var5.8192       8192         64K         80K          8          10           7    16K      2  C
+kalloc.type.var5.12288     12288         48K         48K          4           4           1    48K      4  C
+kalloc.type.var5.16384     16384         16K         16K          1           1           0    16K      1  C
+kalloc.type.var5.24576     24576        192K        192K          8           8           6    48K      2  C
+kalloc.type.var5.32768     32768         64K         64K          2           2           0    32K      1  C
+kalloc.type.var6.16           16         16K         16K       1024        1024         426    16K   1024  C
+kalloc.type.var6.32           32         16K         16K        512         512          16    16K    512  C
+kalloc.type.var6.48           48         16K         16K        341         341           2    16K    341  C
+kalloc.type.var6.64           64         16K         16K        256         256          29    16K    256  C
+kalloc.type.var6.96           96         16K         16K        170         170           2    16K    170  C
+kalloc.type.var6.128         128         16K         16K        128         128           1    16K    128  C
+kalloc.type.var6.192         192       2000K       2016K      10666       10752        8812    16K     85  C
+kalloc.type.var6.256         256        864K        864K       3456        3456        3401    16K     64  C
+kalloc.type.var6.384         384        160K        160K        426         426         193    32K     85  C
+kalloc.type.var6.512         512         64K         80K        128         160          97    16K     32  C
+kalloc.type.var6.768         768         96K        112K        128         149          99    16K     21  C
+kalloc.type.var6.1024       1024         32K         32K         32          32          23    16K     16  C
+kalloc.type.var6.1536       1536        288K        384K        192         256          99    32K     21  C
+kalloc.type.var6.2048       2048         80K         80K         40          40          30    16K      8  C
+kalloc.type.var6.3072       3072        400K        528K        133         176         100    16K      5  C
+kalloc.type.var6.4096       4096        128K        160K         32          40          29    16K      4  C
+kalloc.type.var6.6144       6144        384K        576K         64          96          50    48K      8  C
+kalloc.type.var6.8192       8192        224K        288K         28          36          24    16K      2  C
+kalloc.type.var6.12288     12288        192K        240K         16          20           9    48K      4  C
+kalloc.type.var6.16384     16384        112K        128K          7           8           6    16K      1  C
+kalloc.type.var6.24576     24576         48K        192K          2           8           1    48K      2  C
+kalloc.type.var6.32768     32768         32K        160K          1           5           1    32K      1  C
+kalloc.type.var7.16           16          0K          0K          0           0           0    16K   1024  C
+kalloc.type.var7.32           32          0K          0K          0           0           0    16K    512  C
+kalloc.type.var7.48           48          0K          0K          0           0           0    16K    341  C
+kalloc.type.var7.64           64          0K          0K          0           0           0    16K    256  C
+kalloc.type.var7.96           96          0K          0K          0           0           0    16K    170  C
+kalloc.type.var7.128         128          0K          0K          0           0           0    16K    128  C
+kalloc.type.var7.192         192          0K          0K          0           0           0    16K     85  C
+kalloc.type.var7.256         256          0K          0K          0           0           0    16K     64  C
+kalloc.type.var7.384         384          0K          0K          0           0           0    32K     85  C
+kalloc.type.var7.512         512          0K          0K          0           0           0    16K     32  C
+kalloc.type.var7.768         768          0K          0K          0           0           0    16K     21  C
+kalloc.type.var7.1024       1024          0K          0K          0           0           0    16K     16  C
+kalloc.type.var7.1536       1536          0K          0K          0           0           0    32K     21  C
+kalloc.type.var7.2048       2048          0K          0K          0           0           0    16K      8  C
+kalloc.type.var7.3072       3072          0K          0K          0           0           0    16K      5  C
+kalloc.type.var7.4096       4096          0K          0K          0           0           0    16K      4  C
+kalloc.type.var7.6144       6144          0K          0K          0           0           0    48K      8  C
+kalloc.type.var7.8192       8192          0K          0K          0           0           0    16K      2  C
+kalloc.type.var7.12288     12288          0K          0K          0           0           0    48K      4  C
+kalloc.type.var7.16384     16384       2368K       4448K        148         278         146    16K      1  C
+kalloc.type.var7.24576     24576          0K          0K          0           0           0    48K      2  C
+kalloc.type.var7.32768     32768          0K          0K          0           0           0    32K      1  C
+cluster_read                  48        272K        272K       5802        5802        1016    16K    341  C
+ubc_info.zone                 96      14384K      14624K     153429      155989       78792    16K    170  C
+vnode.pager.structures        48       7216K       7296K     153941      155648       78792    16K    341  C
+audit_zone                  1584         16K         16K         10          10           0    16K     10  C
+AES.ctx                      288          0K          0K          0           0           0    32K    113  C
+task_id_token                 48         16K         16K        341         341         107    16K    341  C
+workq.threadreq               32         16K         16K        512         512           7    16K    512  C
+unpzone                      208         48K         48K        236         236         215    16K     78  C
+workq.wq                     400        288K        288K        737         737         681    32K     81  C
+kqueue.file.zone             128         16K         16K        128         128          31    16K    128  C
+session                      336        160K        160K        487         487         410    32K     97  C
+cpx                           80        368K        368K       4710        4710        4588    16K    204  C
+pgrp                          64         48K         48K        768         768         699    16K    256  C
+mac_audit_data_zone         1024          0K          0K          0           0           0    16K     16  C
+ipc.kobject.labels            16         48K         48K       3072        3072        2378    16K   1024  C
+arm.debug.state              544          0K          0K          0           0           0    16K     30  C
+iokit.OSSymbol                32       1008K       1008K      32256       32256       31653    16K    512  C
+compressor_pager              64        224K        224K       3584        3584        3373    16K    256  C
+vsockpcbzone                 112          0K          0K          0           0           0    16K    146  C
+decmpfs_cnode                 80       3184K       3184K      40755       40755       24613    16K    204  C
+knote.zone                   128       5152K       5152K      41216       41216       38958    16K    128  C
+audit_mac_label_zone        1024          0K          0K          0           0           0    16K     16  C
+bank_task                    160        128K        128K        819         819         712    16K    102  C
+bank_account                 112        112K        112K       1024        1024         298    16K    146  C
+vfsstringcache                32       3376K       3376K     108032      108032       84942    16K    512  C
+NFSV3.srvdesc                352          0K          0K          0           0           0    32K     93  C
+vnodes                       272      70192K      70192K     264252      264252      263168    16K     60   
+ipc.spaces                   128         96K         96K        768         768         696    16K    128  C
+socket                       960        368K        480K        392         512         376    16K     17  C
+task_apt_token                16          0K          0K          0           0           0    16K   1024  C
+fileglob                      96        528K        528K       5632        5632        5450    16K    170  C
+io_reprioritize_req           32         16K         16K        512         512           0    16K    512  C
+cluster_write                256      17184K      24160K      68736       96640       48278    16K     64  C
+mk_timer                     176        288K        288K       1675        1675        1445    16K     93  C
+ipc.task.importance          128         96K         96K        768         768         715    16K    128  C
+hv_vm_t.hv_vm_percpu_t       320          0K          0K          0           0           0   160K    512  C
+ipc.importance.inherit        80         48K         48K        614         614         163    16K    204  C
+dtrace.dtrace_probe_t        144         16K         16K        113         113           3    16K    113  C
+ipc_service_port_label        32         80K         80K       2560        2560        2543    16K    512  C
+dtrace.dtrace_dstate_per$    640          0K          0K          0           0           0   160K    256  C
+dtrace.fasttrap_tracepoi$     64          0K          0K          0           0           0    16K    256  C
+kqueue.workq.zone            496        336K        336K        693         693         681    16K     33  C
+namecache                    112      31360K      31360K     286720      286720      285988    16K    146  C
+percpu.64                    160        640K        640K       4096        4096        3476   160K   1024  C
+buf.headers                  304          0K          0K          0           0           0    32K    107  C
+user.save.state              848       2736K       2768K       3303        3342        2149    16K     19  C
+kqueue.workloop.zone         272       4432K       4432K      16685       16685       15742    16K     60  C
+compressor_slots.16           16         16K         16K       1024        1024          32    16K   1024  C
+compressor_slots.64           64         32K         32K        512         512         431    16K    256  C
+compressor_slots.512         512       1920K       1920K       3840        3840        3785    16K     32  C
+recount_usage_cpu            800          0K          0K          0           0           0    16K     20  C
+recount_track_cpu            880        608K        608K        707         707         695    32K     37  C
+recount_usage_cpu_kind       160        208K        208K       1331        1331        1295    16K    102  C
+recount_track_cpu_kind       176        672K        672K       3909        3909        2780    16K     93  C
+Bank.ledger                  128        112K        128K        896        1024         298    16K    128  C
+thread_groups                832        448K        448K        551         551         527    32K     39  C
+Per-task.ledger             2208       1600K       1600K        742         742         694    16K      7  C
+Per-task.ledger.c            320        320K        320K       1024        1024         694   160K    512  C
+Per-coalition.ledgers         80         48K         48K        614         614         601    16K    204  C
+Coalition.task.ledgers.c     320          0K          0K          0           0           0   160K    512  C
+Coalition.task.ledgers      2208       1392K       1392K        645         645         601    16K      7  C
+Coalition.task.ledgers.c     320        320K        320K       1024        1024         601   160K    512  C
+matrix.saved.state          6368        128K        224K         20          36           9    32K      5  C
+Per-thread.ledger             80        304K        320K       3891        4096        2780    16K    204  C
+hv_vm                       8448          0K          0K          0           0           0    48K      5  C
+iokit.OSArray                 48       1808K       1808K      38570       38570       33071    16K    341  C
+iokit.OSData                  48        512K        512K      10922       10922       10293    16K    341  C
+iokit.OSDictionary            48       1424K       1424K      30378       30378       26374    16K    341  C
+iokit.OSNumber                32       3824K       3920K     122368      125440       67574    16K    512  C
+iokit.OSSet                   32        192K        192K       6144        6144        4800    16K    512  C
+iokit.OSString                32       1488K       1488K      47616       47616       41349    16K    512  C
+iokit.IOCommandGate           80        144K        144K       1843        1843        1671    16K    204  C
+iokit.IOBufferMemoryDesc$    240        496K        496K       2116        2116        1766    16K     68  C
+iokit.IODMACommand           128        480K        480K       3840        3840        3776    16K    128  C
+iokit.IOGeneralMemoryDes$    176        240K        256K       1396        1489        1298    16K     93  C
+iokit.IOMemoryMap             96        832K        832K       8874        8874        6871    16K    170  C
+iokit.IOGuardPageMemoryD$    192          0K          0K          0           0           0    16K     85  C
+iokit.IOMachPort              48        224K        224K       4778        4778        4622    16K    341  C
+iokit.IOSKMemoryBuffer       288        640K        736K       2275        2616         857    32K    113  C
+iokit.OSEntitlements          48         64K         64K       1365        1365        1047    16K    341  C
+iokit.IOSurface              992        704K        704K        726         726         436    32K     33  C
+ifmultiaddr                   96         16K         16K        170         170          73    16K    170  C
+pfrulepl                    1040         32K         32K         31          31           7    32K     31  C
+pfsrctrpl                    160          0K          0K          0           0           0    16K    102  C
+pfstatepl                    320          0K          0K          0           0           0    16K     51  C
+pfstatekeypl                 176          0K          0K          0           0           0    16K     93  C
+pfappstatepl                  32          0K          0K          0           0           0    16K    512  C
+pfpooladdrpl                  96          0K          0K          0           0           0    16K    170  C
+pfrktable                   1296          0K          0K          0           0           0    32K     25  C
+pfrkentry                    224          0K          0K          0           0           0    16K     73  C
+pfrkentry2                   224          0K          0K          0           0           0    16K     73  C
+pfiaddrpl                    128          0K          0K          0           0           0    16K    128  C
+pfosfpen                     112         80K         80K        731         731         696    16K    146  C
+pfosfp                        48         32K         32K        682         682         407    16K    341  C
+pffrent                       48          0K          0K          0           0           0    16K    341  C
+pffrag                       112          0K          0K          0           0           0    16K    146  C
+pffrcache                    112          0K          0K          0           0           0    16K    146  C
+pffrcent                      32          0K          0K          0           0           0    16K    512  C
+pfstscr                       48          0K          0K          0           0           0    16K    341  C
+ip_moptions                   80         16K         16K        204         204           2    16K    204  C
+ip6_moptions                  64         16K         16K        256         256           2    16K    256  C
+nd6_prefix                   256         16K         16K         64          64          13    16K     64  C
+nd6_defrouter                160         16K         16K        102         102          10    16K    102  C
+rtentry                      448          0K          0K          0           0           0    32K     73  C
+skywalk.skm                 1920        736K       1440K        392         768         325    32K     17  C
+skywalk.reg.sg                96        272K        304K       2901        3242        1221    16K    170  C
+skywalk.reg.bufctl            48       1936K       2400K      41301       51200       24400    16K    341  C
+skywalk.reg.slab              80        160K        160K       2048        2048         787    16K    204  C
+skywalk.reg.mg.14            144        128K        128K        910         910         833    16K    113  C
+skywalk.reg.mg.30            272        176K        176K        662         662         643    16K     60  C
+skywalk.reg.mg.46            400         64K         64K        163         163         109    32K     81  C
+skywalk.reg.mg.62            528        128K        128K        248         248         229    16K     31  C
+skywalk.reg.mg.94            784         96K         96K        125         125         123    32K     41  C
+skywalk.reg.mg.126          1040          0K          0K          0           0           0    32K     31  C
+skywalk.reg.mg.142          1168          0K          0K          0           0           0    16K     14  C
+skywalk.reg.mg.158          1296          0K          0K          0           0           0    32K     25  C
+skywalk.reg.pkt.opt           48        368K        368K       7850        7850        5675    16K    341  C
+skywalk.reg.pkt.flow         160       1216K       1216K       7782        7782        5481    16K    102  C
+skywalk.reg.pkt.compl         32        256K        256K       8192        8192        5798    16K    512  C
+clpc_normal_groups          1216        112K        112K         94          94          89    16K     13  C
+clpc_efficient_groups        512        224K        240K        448         480         438    16K     32  C
+skywalk.reg.flow.owner       144         16K         16K        113         113          62    16K    113  C
+skywalk.reg.flow.entry       688        192K        256K        285         381          84    32K     47  C
+skywalk.reg.flow.adv.bma$     64         16K         16K        256         256          76    16K    256  C
+skywalk.reg.flow.route       320         80K         80K        256         256          78    16K     51  C
+skywalk.reg.flow.stats       320         80K        112K        256         358          78    16K     51  C
+skywalk.reg.netns.ns_res$     48         32K         48K        682        1024         245    16K    341  C
+skywalk.reg.netns.ns_tok$     80         32K         32K        409         409         197    16K    204  C
+skywalk.reg.netns.ns_flo$    128         32K         48K        256         384          70    16K    128  C
+fs-event-buf                  96        400K        400K       4266        4266           0    16K    170 X 
+APFS_4K_OBJS                4096     102832K     165248K      25708       41312       16768    16K      4  C
+APFS_8K_OBJS                8192          0K          0K          0           0           0    16K      2  C
+APFS_INODES                  432     112128K     112224K     265784      266012      262243    32K     75  C
+APFS_TREE_LOOKUP_ZONE       4640        896K        896K        197         197           0    32K      7  C
+APFS_BTREE_NODES             272      11312K      11664K      42586       43911       18068    16K     60  C
+GRAFT_4K_OBJS               4096       6864K      10272K       1716        2568        1363    16K      4  C
+NFS.mount                   1408          0K          0K          0           0           0    32K     23  C
+NFS.fhandle                  144          0K          0K          0           0           0    16K    113  C
+NFS.req                      368          0K          0K          0           0           0    32K     89  C
+NFS.node                     784          0K          0K          0           0           0    32K     41  C
+NFS.bio                      336          0K          0K          0           0           0    32K     97  C
+NFSV3.diroff                 240          0K          0K          0           0           0    16K     68  C
+NFS.namei                   1024          0K          0K          0           0           0    16K     16  C
+NFS.attr                     224          0K          0K          0           0           0    16K     73  C
+HFS.node                     336          0K          0K          0           0           0    32K     97  C
+HFS.fork                     128          0K          0K          0           0           0    16K    128  C
+HFS.dirhint                   64          0K          0K          0           0           0    16K    256  C
+compressor_segment           192        368K        368K       1962        1962        1893    16K     85  C
+-------------------------------------------------------------------------------------------------------------
+                                                               kmod          vm        peak               cur
+wired memory                                                     id         tag        size  waste       size
+-------------------------------------------------------------------------------------------------------------
+VM_KERN_COUNT_BOOT_STOLEN                                                   266                       837184K
+VM_KERN_COUNT_EXCLAVES_CARVEOUT                                             270                        85520K
+VM_KERN_COUNT_RESERVED                                                      257                       181584K
+VM_KERN_COUNT_STOLEN                                                        260                        11120K
+VM_KERN_MEMORY_COMPRESSOR                                                    14                          240K
+VM_KERN_MEMORY_DIAG                                                          18                          160K
+VM_KERN_MEMORY_EXCLAVES                                                      35                       238672K
+VM_KERN_MEMORY_FILE                                                          20                         7904K
+VM_KERN_MEMORY_IOKIT                                                          3                        17808K
+VM_KERN_MEMORY_IPC                                                            7                           80K
+VM_KERN_MEMORY_KALLOC                                                        13                          320K
+VM_KERN_MEMORY_KALLOC_SHARED                                                 37                         1856K
+VM_KERN_MEMORY_KALLOC_TYPE                                                   31                         7232K
+VM_KERN_MEMORY_LIBKERN                                                        4                          208K
+VM_KERN_MEMORY_LOG                                                           19                         1056K
+VM_KERN_MEMORY_MLOCK                                                         24                           64K
+VM_KERN_MEMORY_MTAG                                                          34                        84928K
+VM_KERN_MEMORY_OSFMK                                                          1                         2000K
+VM_KERN_MEMORY_OSKEXT                                                         5                           48K
+VM_KERN_MEMORY_PTE                                                           11                       246032K
+VM_KERN_MEMORY_SECURITY                                                      23                        24224K
+VM_KERN_MEMORY_SKYWALK                                                       26                        19472K
+VM_KERN_MEMORY_STACK                                                          8                        11472K
+VM_KERN_MEMORY_TRIAGE                                                        32                         2576K
+VM_KERN_MEMORY_WAITQ                                                         17                           96K
+audio_active                                                                255                       132864K
+com.apple.AGXG17G                                               167         125                        12384K
+com.apple.driver.AppleAVD                                       179         149                        18064K
+com.apple.driver.AppleAVE2                                      172         129                         1248K
+com.apple.driver.AppleBiometricSensor                            79         244                           64K
+com.apple.driver.AppleH16ANEInterface                            84         115                         1200K
+com.apple.driver.AppleH16ANEInterface.DMA.ane                               254                          272K
+com.apple.driver.AppleH16CameraInterface                        144         110                          704K
+com.apple.driver.AppleH16CameraInterface.Endpoint                           114                           32K
+com.apple.driver.AppleH16CameraInterface.NonPersistent                      111                           16K
+com.apple.driver.AppleH16CameraInterface.Persistent                         112                        13216K
+com.apple.driver.AppleInterruptControllerV3                     131          98                          256K
+com.apple.driver.ApplePMGR                                      125          97                           80K
+com.apple.driver.AppleQSPIMC                                    175         140                           64K
+com.apple.driver.AppleS8000AES                                  162         121                           16K
+com.apple.driver.AppleSEPKeyStore                                93          87                           48K
+com.apple.driver.AppleSPU                                       139         148                           32K
+com.apple.driver.AppleT8110DART                                  59         101                        23040K
+com.apple.driver.AppleT8142PMGR                                 126          96                          464K
+com.apple.driver.AppleUSBXDCI                                   115         241                         4384K
+com.apple.driver.FairPlayIOKit                                   76          89                           80K
+com.apple.driver.IODARTFamily                                    39         102                          576K
+com.apple.driver.IOSlaveProcessor                                34         134                         7536K
+com.apple.driver.RTBuddy                                         52         132                         2832K
+com.apple.driver.corecapture                                     49         144                          256K
+com.apple.driver.usb.networking                                 229         243                          512K
+com.apple.filesystems.apfs                                      207         178                         2752K
+com.apple.iokit.IOBluetoothFamily                                97          88                          112K
+com.apple.iokit.IOCryptoAcceleratorFamily                        17         246                          384K
+com.apple.iokit.IODisplayPortFamily                              68         205                          480K
+com.apple.iokit.IOGraphicsFamily                                 98          86                          192K
+com.apple.iokit.IOHIDFamily                                      32         166                          656K
+com.apple.iokit.IOMobileGraphicsFamily                          156         169                        15520K
+com.apple.iokit.IOMobileGraphicsFamily-DCP                      157         138                         1616K
+com.apple.iokit.IOMobileGraphicsFamily-DCP.DMA.disp0                        171                        56224K
+com.apple.iokit.IONVMeFamily                                    188         156                          192K
+com.apple.iokit.IOSurface                                        77          85                        16256K
+com.apple.iokit.IOUSBDeviceFamily                               114         242                          128K
+com.apple.iokit.IOUSBHostFamily                                  56         235                          384K
+com.apple.kec.Compression                                        12          79                          304K
+zones                                                                                                 748695K
+total                                                                                    2779.29M of 2745.30M
+-------------------------------------------------------------------------------------------------------------
+                                                                        largest        peak               cur
+maps                                                           free        free        size              size
+-------------------------------------------------------------------------------------------------------------
+VM_KERN_COUNT_MANAGED                                                                               24010624K
+VM_KERN_COUNT_MAP_KERNEL                                 488492607K  101696976K                    872415231K
+VM_KERN_COUNT_MAP_ZONE                                   132878672K   26710656K                    159383552K
+VM_KERN_COUNT_WIRED                                                                                  2811184K
+VM_KERN_COUNT_WIRED_BOOT                                                                              709584K
+VM_KERN_COUNT_WIRED_MANAGED                                                                          1726176K
+VM_KERN_COUNT_WIRED_STATIC_KERNELCACHE                                                                 92848K
+VM_KERN_MEMORY_SKYWALK                                                                                  7408K
+audio_active                                                                                              16K
+com.apple.driver.AppleA7IOP.DMA.ans                                                                      128K
+com.apple.driver.AppleA7IOP.DMA.aop                                                                     1008K
+com.apple.driver.AppleA7IOP.DMA.aop2                                                                      96K
+com.apple.driver.AppleA7IOP.DMA.dcp                                                                    14800K
+com.apple.driver.AppleA7IOP.DMA.dcpext0                                                                 1248K
+com.apple.driver.AppleA7IOP.DMA.dcpext1                                                                 1248K
+com.apple.driver.AppleA7IOP.DMA.mtp                                                                     2206K
+com.apple.driver.AppleA7IOP.DMA.pmp                                                                     1424K
+com.apple.driver.AppleA7IOP.DMA.sep                                                                      768K
+com.apple.driver.AppleA7IOP.DMA.sio                                                                      528K
+com.apple.driver.AppleEmbeddedPCIE.DMA.centauri-control                                                11775K
+com.apple.driver.AppleH16ANEInterface.DMA.ane                                                          12960K
+com.apple.driver.AppleH16CameraInterface.DMA.isp                                                         480K
+com.apple.driver.AppleH16CameraInterface.Persistent                                                      448K
+com.apple.driver.AppleMobileDispH17G-DCP.DMA.disp0                                                       628K
+com.apple.driver.AppleS8000AES.DMA.aes                                                                   132K
+com.apple.iokit.IOMobileGraphicsFamily-DCP.DMA.disp0                                                   69120K
+com.apple.iokit.IOSurface                                        77                                                  144K
+com.apple.iokit.IOUSBHostFamily.DMA.usb-drd0                                                             192K
+com.apple.iokit.IOUSBHostFamily.DMA.usb-drd1                                                             192K
+-------------------------------------------------------------------------------------------------------------
+                                                                                                          cur
+zone views                                                                                              inuse
+-------------------------------------------------------------------------------------------------------------
+data.kalloc.16[raw]                                                                                        1K
+data.kalloc.16[site.lck_attr_t]                                                                            0K
+data.kalloc.16[site.lck_grp_attr_t]                                                                        0K
+data.kalloc.16[site.lck_mtx_t]                                                                           339K
+data.kalloc.16[site.lck_rw_t]                                                                              2K
+data.kalloc.16[site.lck_spin_t]                                                                           37K
+data.kalloc.16[site.struct kern_apfs_reflock]                                                            283K
+data.kalloc.32[raw]                                                                                        0K
+data.kalloc.48[raw]                                                                                        1K
+data.kalloc.96[raw]                                                                                      183K
+data.kalloc.128[raw]                                                                                    1217K
+data.kalloc.192[raw]                                                                                      11K
+data.kalloc.256[raw]                                                                                       1K
+data.kalloc.384[site.lck_grp_t]                                                                           36K
+data.kalloc.512[raw]                                                                                      22K
+data.kalloc.1024[raw]                                                                                      7K
+data.kalloc.1536[raw]                                                                                      1K
+data.kalloc.2048[raw]                                                                                      6K
+data.kalloc.4096[raw]                                                                                     20K
+data.kalloc.6144[raw]                                                                                      6K
+data_shared.kalloc.16[raw]                                                                              7467K
+data_shared.kalloc.32[raw]                                                                              2273K
+data_shared.kalloc.48[raw]                                                                              2125K
+data_shared.kalloc.64[raw]                                                                              4312K
+data_shared.kalloc.96[raw]                                                                              1064K
+data_shared.kalloc.128[raw]                                                                             3620K
+data_shared.kalloc.192[raw]                                                                              284K
+data_shared.kalloc.256[raw]                                                                              128K
+data_shared.kalloc.384[raw]                                                                              622K
+data_shared.kalloc.512[raw]                                                                              157K
+data_shared.kalloc.768[raw]                                                                              220K
+data_shared.kalloc.1024[raw]                                                                             719K
+data_shared.kalloc.1536[raw]                                                                             487K
+data_shared.kalloc.2048[raw]                                                                             776K
+data_shared.kalloc.3072[raw]                                                                             792K
+data_shared.kalloc.4096[raw]                                                                            2328K
+data_shared.kalloc.6144[raw]                                                                            1290K
+data_shared.kalloc.8192[raw]                                                                            1752K
+data_shared.kalloc.12288[raw]                                                                           1020K
+data_shared.kalloc.16384[raw]                                                                           1632K
+data_shared.kalloc.24576[raw]                                                                          17352K
+data_shared.kalloc.32768[raw]                                                                           8672K
+kalloc.type.var4[KHEAP_DEFAULT]                                                                            8K
+kalloc.type.var4[kern_os_malloc]                                                                           7K
+kalloc.type.var4[site.struct ipc_entry]                                                                 2684K
+kalloc.type.var5[dtrace]                                                                                 279K
+kalloc.type.var7[IOBMD_control]                                                                         2336K
+kalloc.type.var[raw]                                                                                   19376K
+kalloc.type0.32[raw]                                                                                     330K
+kalloc.type0.32[site.gate_t]                                                                               0K
+kalloc.type0.32[site.struct waitq_sellink]                                                                21K
+kalloc.type1.48[raw]                                                                                      48K
+kalloc.type1.48[site.struct waitq_link]                                                                  328K
+kalloc.type2.96[raw]                                                                                     464K
+kalloc.type2.96[site.struct lockf]                                                                        81K
+kalloc.type2.576[raw]                                                                                    596K
+kalloc.type2.576[site.struct vm_page_delayed_work_ctx]                                                    22K
+kalloc.type4.128[raw]                                                                                     31K
+kalloc.type5.512[raw]                                                                                      0K
+kalloc.type5.512[site.struct coalition]                                                                  574K
+kalloc.type6.16[raw]                                                                                       4K
+kalloc.type6.16[site.struct vfs_context]                                                                  13K
+kalloc.type12.128[raw]                                                                                    26K
+kalloc.type12.128[site.thread_call_data_t]                                                               708K
+percpu.64[per_cpu_counters]                                                                              542K
+percpu.64[raw]                                                                                             0K
