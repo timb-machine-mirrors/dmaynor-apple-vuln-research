@@ -288,3 +288,40 @@
 - [x] Analyze 7 struct-sensitive selectors (2,9,10,11,12,13,14) — sel 2 allocates memory pre-authz (NoMemory), sel 9/10/11 reach dispatch (BadArg), sel 10 (setPermissiveTCMode) dispatches with no-args, sel 12/13/14 dispatch but preconditions fail
 - [x] Check if any selector can influence code signing decisions — YES: sel 3/5 insert CDHashes into TXM trust cache, sel 9 modifies denylist, sel 10 sets permissive TC mode, sel 11/16 control boot security state. Sel 16 (completeSecurityBootMode) SUCCEEDS from unprivileged. Sel 4 (flushAllValidations) SUCCEEDS = validation cache flush primitive.
 - [x] Document findings — findings/os/amfi-userclient-struct-analysis.md, artifacts/amfi-userclient/amfi-dispatch-table.json
+
+## Phase 9: Exploitation Primitive Analysis & Chain Development
+
+### 9.1 AMFI flushAllValidations Race Condition Analysis
+- [~] Analyze what flushAllValidations (sel 4) actually clears — code signing caches, validation state, trust cache lookups
+- [ ] Determine race window — how long between flush and re-validation of a running binary
+- [ ] Test if flush affects already-loaded code or only new executions
+- [ ] Check if flush + rapid exec of modified binary can bypass code signing
+- [ ] Document findings — findings/os/amfi-flush-race-analysis.md
+
+### 9.2 Voucher Trap Exploitation Primitives
+- [ ] Analyze voucher recipe key handling in XNU source — which keys create kernel objects, which are no-ops
+- [ ] Test voucher-to-port conversion (mach_voucher_extract_attr_recipe) with crafted keys
+- [ ] Probe voucher deallocation ordering — test double-free / UAF patterns with rapid create/destroy
+- [ ] Test voucher IPC — send vouchers via mach_msg, check if receiver inherits crafted state
+- [ ] Document findings — findings/os/voucher-trap-exploitation.md
+
+### 9.3 NECP Kernel Heap Grooming
+- [ ] Characterize NECP client kernel allocation — exact size, zone, kalloc bucket
+- [ ] Test controlled allocation/deallocation patterns for heap shaping
+- [ ] Measure timing precision of NECP alloc/free cycles
+- [ ] Test NECP + IOSurface combined heap manipulation
+- [ ] Document findings — findings/os/necp-heap-grooming.md
+
+### 9.4 AVD Video Decoder Exploitation Surface
+- [ ] Trace VTDecompressionSession → mediaserverd → kernel IOKit path
+- [ ] Identify which UserClient/selectors mediaserverd uses for AVD
+- [ ] Build crafted video container (H.264/HEVC) with malformed NAL units targeting AVD
+- [ ] Test if malformed video reaches AVD hardware without pre-validation
+- [ ] Document findings — findings/hw/avd-exploitation-surface.md
+
+### 9.5 Combined Primitive Chain Analysis
+- [ ] Map all confirmed unprivileged primitives — AMFI flush, NECP alloc, IOSurface jetsam, voucher creation, BT coredump/reset
+- [ ] Analyze which primitives can be combined for escalation chains
+- [ ] Test IOSurface jetsam (kill secinitd/cryptexd) + AMFI flush timing
+- [ ] Test NECP heap grooming + voucher UAF potential
+- [ ] Document findings — findings/analysis/combined-primitive-chains.md
