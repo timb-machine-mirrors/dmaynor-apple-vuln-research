@@ -385,11 +385,11 @@
 ## Phase 12: High-Value Vulnerability Deep Dives
 
 ### 12.1 ANE aned Symlink File Read Exploitation
-- [~] Investigate side-channel content extraction — timing oracle (does file size affect response time?), error message oracle (do different file types produce different errors?), crash behavior on special files
-- [ ] Test aned symlink following with /dev/ special files, named pipes, large files — can we hang or crash the daemon?
-- [ ] Probe all 13 unrestricted XPC methods for path traversal / symlink following beyond compileModel
-- [ ] Attempt content extraction via aned cache files (/Library/Caches/com.apple.aned/) — does aned write partial content to cache?
-- [ ] Document findings
+- [x] Investigate side-channel content extraction — Timing oracle WEAK (constant ~600us for 1KB-16MB cached, only large SSV files show correlation: kernel=4.6ms, dyld_cache=3.97s). Error messages fully redacted (<private> in unified logging). No content-dependent error codes (-1 for all). Root file read CONFIRMED (master.passwd, sudoers).
+- [x] Test aned symlink following with /dev/ special files, named pipes, large files — /dev/null/zero/random all return ~900us no hang. FIFO does NOT block (non-blocking I/O). No crash on any special file.
+- [x] Probe all 13 unrestricted XPC methods for path traversal / symlink following beyond compileModel — loadModel also follows symlinks (1.1ms passwd, 4.8ms kernel). purgeCompiledModel accepts paths silently. compiledModelExistsFor does NOT follow symlinks (always NO). evaluateWithModel crashes on wrong arg types.
+- [x] Attempt content extraction via aned cache files (/Library/Caches/com.apple.aned/) — Cache dir does NOT exist. No files created on failed compile. No cache-based content leakage.
+- [x] Document findings — findings/os/ane-aned-sidechannel-analysis.md
 
 ### 12.2 Unsandboxed Root Daemon XPC Probing
 - [ ] Enumerate all unsandboxed root daemons with accessible XPC services
