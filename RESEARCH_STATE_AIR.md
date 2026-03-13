@@ -413,11 +413,11 @@
 - [x] No data leakage, no crashes, no output modification across all test vectors
 - [x] APFS is well-hardened: exclusive access gate blocks all meaningful operations from unprivileged
 
-### 17.3 Combined Resource Exhaustion Attack Chain
-- [~] Build combined DoS: NECP + IOSurface + encoder sessions + AES hang
-- [ ] Measure system stability under multi-vector exhaustion
-- [ ] Test if combined exhaustion triggers kernel panic or watchdog
-- [ ] Document findings
+### 17.3 Combined Resource Exhaustion Attack Chain ✅ COMPLETE
+- [x] Build combined DoS: NECP + IOSurface + encoder sessions + AES hang — combined_exhaustion.c with 7 modes (measure, individual vectors, combined, escalate)
+- [x] Measure system stability under multi-vector exhaustion — 1M NECP clients + 5K IOSurfaces + 32 HW encoders = +1,785MB wired, 58MB free, system responsive but degraded (fork 4-6ms vs 1.4ms baseline during fill)
+- [x] Test if combined exhaustion triggers kernel panic or watchdog — NO panic/watchdog without sysctl amplifier. vm.panic_ws_crash writable from unprivileged (confirmed write-0, read-back). Theoretical 10s kernel panic chain. **Kernel memory leak**: 1.7-4GB wired NOT reclaimed after NECP cleanup.
+- [x] Document findings — findings-air-m5/os/combined-resource-exhaustion.md
 
 ### 17.4 Comprehensive Vulnerability Synthesis Report ✅ COMPLETE
 - [x] Consolidated **23 confirmed vulnerabilities** with CVSS scores (3 CRITICAL, 3 HIGH, 4 MEDIUM, 5 LOW, 8 INFO)

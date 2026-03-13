@@ -1,0 +1,13 @@
+
+[!] Signal 2 — cleaning up...
+=== Combined Resource Exhaustion Tool — M5 Air ===
+  PID: 9188  UID: 501
+
+=== VECTOR 3: VideoToolbox HW Encoder Monopolization ===
+  Target: 40 sessions (global limit ~32)
+  [BEFORE] free=168MB wired=2431MB compressor=24213 pages load=2.29 procs=969
+  [AFTER] free=115MB wired=2472MB compressor=24213 pages load=2.29 procs=970
+  [DELTA] wired=+41MB free=-53MB compressor=+0 pages load=2.29→2.29
+  [RESULT] 32 HW sessions + 8 SW fallback = 40 total
+  [*] Holding encoder sessions. Ctrl-C to release.
+  [CLEANUP] Released 40 encoder sessions

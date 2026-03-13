@@ -1,0 +1,23 @@
+
+[!] Signal 2 — cleaning up...
+=== Combined Resource Exhaustion Tool — M5 Air ===
+  PID: 9244  UID: 501
+
+=== VECTOR 1: NECP Client Exhaustion ===
+  Target: 500 fds × 2000 clients = 1000000 total
+  [BEFORE] free=162MB wired=2431MB compressor=24185 pages load=2.47 procs=969
+  [PROGRESS] 50 fds, 100000 clients, 0.9s, 115651 clients/sec
+  [PROGRESS] 100 fds, 200000 clients, 1.8s, 112229 clients/sec
+  [PROGRESS] 150 fds, 300000 clients, 2.7s, 110365 clients/sec
+  [PROGRESS] 200 fds, 400000 clients, 3.6s, 110087 clients/sec
+  [PROGRESS] 250 fds, 500000 clients, 4.5s, 110367 clients/sec
+  [PROGRESS] 300 fds, 600000 clients, 5.4s, 111098 clients/sec
+  [PROGRESS] 350 fds, 700000 clients, 6.3s, 111741 clients/sec
+  [PROGRESS] 400 fds, 800000 clients, 7.1s, 112393 clients/sec
+  [PROGRESS] 450 fds, 900000 clients, 8.0s, 112671 clients/sec
+  [PROGRESS] 500 fds, 1000000 clients, 8.9s, 112844 clients/sec
+  [AFTER] free=57MB wired=4516MB compressor=25135 pages load=2.35 procs=969
+  [DELTA] wired=+2085MB free=-105MB compressor=+950 pages load=2.47→2.35
+  [RESULT] 500 fds, 1000000 clients in 8.86s (112844 clients/sec)
+  [*] Holding NECP resources. Ctrl-C to release.
+  [CLEANUP] Closed 500 NECP fds

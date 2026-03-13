@@ -1,0 +1,71 @@
+=== Combined Resource Exhaustion Tool — M5 Air ===
+  PID: 9811  UID: 501
+
+╔══════════════════════════════════════════════╗
+║  COMBINED RESOURCE EXHAUSTION ATTACK CHAIN   ║
+╚══════════════════════════════════════════════╝
+
+--- BASELINE ---
+  [SYSTEM] free=1888MB wired=2753MB compressor=25076 pages load=2.23 procs=972
+
+=== VECTOR 3: VideoToolbox HW Encoder Monopolization ===
+  Target: 40 sessions (global limit ~32)
+  [BEFORE] free=1888MB wired=2753MB compressor=25076 pages load=2.23 procs=972
+  [AFTER] free=1841MB wired=2793MB compressor=25076 pages load=2.23 procs=973
+  [DELTA] wired=+40MB free=-47MB compressor=+0 pages load=2.23→2.23
+  [RESULT] 32 HW sessions + 8 SW fallback = 40 total
+  [DELTA] wired=+40MB free=-47MB compressor=+0 pages load=2.23→2.23
+
+=== VECTOR 2: IOSurface Object Exhaustion ===
+  Target: 5000 surfaces × 64x64 pixels
+  [BEFORE] free=1841MB wired=2793MB compressor=25076 pages load=2.23 procs=973
+  [PROGRESS] 1000 surfaces in 0.0s
+  [PROGRESS] 2000 surfaces in 0.0s
+  [PROGRESS] 3000 surfaces in 0.0s
+  [PROGRESS] 4000 surfaces in 0.0s
+  [PROGRESS] 5000 surfaces in 0.0s
+  [AFTER] free=1829MB wired=2801MB compressor=25076 pages load=2.23 procs=973
+  [DELTA] wired=+8MB free=-12MB compressor=+0 pages load=2.23→2.23
+  [RESULT] 5000 surfaces in 0.04s (123292/sec)
+  [DELTA] wired=+48MB free=-59MB compressor=+0 pages load=2.23→2.23
+
+=== VECTOR 1: NECP Client Exhaustion ===
+  Target: 500 fds × 2000 clients = 1000000 total
+  [BEFORE] free=1829MB wired=2801MB compressor=25076 pages load=2.23 procs=973
+  [PROGRESS] 50 fds, 100000 clients, 0.8s, 126117 clients/sec
+  [PROGRESS] 100 fds, 200000 clients, 1.6s, 124509 clients/sec
+  [PROGRESS] 150 fds, 300000 clients, 2.4s, 123688 clients/sec
+  [PROGRESS] 200 fds, 400000 clients, 3.2s, 123508 clients/sec
+  [PROGRESS] 250 fds, 500000 clients, 4.1s, 123455 clients/sec
+  [PROGRESS] 300 fds, 600000 clients, 4.9s, 123439 clients/sec
+  [PROGRESS] 350 fds, 700000 clients, 5.7s, 123314 clients/sec
+  [PROGRESS] 400 fds, 800000 clients, 6.5s, 123060 clients/sec
+  [PROGRESS] 450 fds, 900000 clients, 7.3s, 122837 clients/sec
+  [PROGRESS] 500 fds, 1000000 clients, 8.2s, 122623 clients/sec
+  [AFTER] free=92MB wired=4538MB compressor=25076 pages load=2.14 procs=972
+  [DELTA] wired=+1737MB free=-1737MB compressor=+0 pages load=2.23→2.14
+  [RESULT] 500 fds, 1000000 clients in 8.16s (122623 clients/sec)
+  [DELTA] wired=+1785MB free=-1796MB compressor=+0 pages load=2.23→2.14
+
+--- FINAL STATE ---
+  [FINAL] free=92MB wired=4538MB compressor=25076 pages load=2.14 procs=972
+  [DELTA] wired=+1785MB free=-1796MB compressor=+0 pages load=2.23→2.14
+
+  [*] Holding all resources. Press Ctrl-C to release and exit.
+  [*] Monitor system responsiveness — try launching apps, encoding video, etc.
+  [LIVE] free=76MB wired=4628MB compressor=25076 pages load=1.96 procs=973
+  [LIVE] free=119MB wired=4553MB compressor=25076 pages load=1.96 procs=974
+  [LIVE] free=135MB wired=4560MB compressor=25076 pages load=1.96 procs=972
+  [LIVE] free=136MB wired=4561MB compressor=25076 pages load=1.96 procs=972
+  [LIVE] free=139MB wired=4554MB compressor=25076 pages load=1.96 procs=972
+  [LIVE] free=141MB wired=4553MB compressor=25076 pages load=2.05 procs=972
+  [LIVE] free=141MB wired=4554MB compressor=25076 pages load=2.05 procs=972
+  [LIVE] free=141MB wired=4552MB compressor=25074 pages load=2.05 procs=972
+  [LIVE] free=146MB wired=4554MB compressor=25074 pages load=2.05 procs=972
+  [LIVE] free=151MB wired=4552MB compressor=25074 pages load=2.05 procs=972
+  [LIVE] free=147MB wired=4520MB compressor=25074 pages load=1.88 procs=972
+  [LIVE] free=140MB wired=4438MB compressor=25074 pages load=1.88 procs=972
+  [LIVE] free=82MB wired=4665MB compressor=25074 pages load=1.88 procs=972
+  [LIVE] free=78MB wired=4682MB compressor=25074 pages load=1.88 procs=972
+  [LIVE] free=76MB wired=4683MB compressor=25074 pages loa
+[!] Signal 2 — cleaning up...

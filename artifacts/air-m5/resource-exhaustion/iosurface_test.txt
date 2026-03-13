@@ -1,0 +1,18 @@
+
+[!] Signal 2 — cleaning up...
+=== Combined Resource Exhaustion Tool — M5 Air ===
+  PID: 9325  UID: 501
+
+=== VECTOR 2: IOSurface Object Exhaustion ===
+  Target: 5000 surfaces × 64x64 pixels
+  [BEFORE] free=149MB wired=4487MB compressor=25119 pages load=2.36 procs=970
+  [PROGRESS] 1000 surfaces in 0.0s
+  [PROGRESS] 2000 surfaces in 0.0s
+  [PROGRESS] 3000 surfaces in 0.0s
+  [PROGRESS] 4000 surfaces in 0.0s
+  [PROGRESS] 5000 surfaces in 0.1s
+  [AFTER] free=137MB wired=4495MB compressor=25119 pages load=2.36 procs=970
+  [DELTA] wired=+8MB free=-12MB compressor=+0 pages load=2.36→2.36
+  [RESULT] 5000 surfaces in 0.05s (95327/sec)
+  [*] Holding IOSurfaces. Ctrl-C to release.
+  [CLEANUP] Released 5000 IOSurfaces
