@@ -17,11 +17,13 @@
 ### 8.3.1 CentauriBeta (Bluetooth N1) RE
 - [x] Test IOServiceOpen from unprivileged process — ALL 24 IOUserService instances BLOCKED (centauri-bt-probe.md)
 - [x] Compare entitlements and access model vs AppleSunriseBluetooth (Neo) — no allow-any-userclient, has app-sandbox
-- [~] Extract AppleCentauriBeta.dext arm64e binary from /System/Library/DriverExtensions/
-- [~] Identify all exported symbols and classes
-- [ ] Enumerate UserClient methods (ExternalMethod dispatch table)
-- [ ] Decompile key functions: open, close, ExternalMethod, power management
-- [ ] Document CentauriBeta attack surface — findings-air-m5/hw/centauri-bt-deep-dive.md
+- [x] Extract AppleCentauriBeta.dext — 132KB stub + DriverKit shared cache frameworks
+- [x] Identify all exported symbols and classes — CentauriSubsystem hierarchy, 6 UserClient classes
+- [x] Enumerate UserClient methods — 10 dispatch methods on InterfaceUserClient, sendImage/readRegister/writeRegister on BootUserClient
+- [x] Security comparison: no allow-any-userclient, no test-driver, has app-sandbox
+- [x] Found: WriteMem32/ReadMem32 on Control, TriggerPanic exported, CentauriDebugTransportTest in prod
+- [x] Document CentauriBeta attack surface — findings-air-m5/hw/centauri-bt-deep-dive.md
+- [~] CentauriAlpha (WiFi) and CentauriControl deep dives (agent running)
 
 ### 8.3.2 CentauriAlpha (WiFi 7) RE
 - [ ] Extract AppleCentauriAlpha.dext arm64e binary
@@ -45,12 +47,13 @@
 - [x] Document TB4 attack surface — findings-air-m5/hw/thunderbolt-attack-surface.md
 - [ ] Test DMA protection for hot-plugged TB devices (REQUIRES HARDWARE)
 
-## Phase 8.5: MTE4 Analysis
-- [ ] Confirm MTE4 mode (store-only, async) via sysctl/kernel config
-- [ ] Determine which processes/DEXTs run with MTE enabled
-- [ ] Test if BT/WiFi DEXTs use MTE (CentauriBeta, CentauriAlpha)
-- [ ] Research known gaps in store-only MTE mode
-- [ ] Document MTE4 findings — findings-air-m5/os/mte4-analysis.md
+## Phase 8.5: MTE4 Analysis ✅ COMPLETE
+- [x] Confirm MTE4 mode — store-only, async disabled, FEAT_MTE4 + FEAT_MTE2
+- [x] Tags NOT in pointers (FEAT_MTE_NO_ADDRESS_TAGS) — separate tag storage pages
+- [x] Kernel-only: ~2.2GB tagged memory (8.9% of RAM), userspace gets no MTE
+- [x] UAF write/read both succeed in userspace — no enforcement
+- [x] Store-only means read-based exploits bypass MTE entirely
+- [x] Document findings — findings-air-m5/os/mte4-analysis.md
 
 ## Phase 8.6: ANE Comparison
 - [ ] Confirm ANE UserClient requires entitlement on M5 (vs open on Neo)
@@ -59,9 +62,12 @@
 - [ ] Test if DirectPathClient exists but is hidden
 - [ ] Document ANE comparison — findings-air-m5/os/ane-m5-comparison.md
 
-## Phase 6.4: Apple Intelligence Tool Execution PoC (SHARED — either machine)
-- [ ] Craft prompt injection payload in email/message content
-- [ ] Test disableToolBoxAllowList preference bypass (defaults write)
-- [ ] Test auto-execute tool chain (risk level 2 tools, SearchMailIntent→ForwardMessageIntent)
+## Phase 6.4: Apple Intelligence Tool Execution PoC (SHARED — either machine) 🔄
+- [x] Test disableToolBoxAllowList preference bypass — WRITABLE from unprivileged
+- [x] Validate siriactionsd kTCCServiceAll prompting + silent ScreenCapture/Contacts
+- [x] Validate intelligenceflowd TCC manager read-all
+- [x] Validate generativeexperiencesd OpenAI keychain credentials
+- [x] Document findings — findings-air-m5/os/intelligence-tool-execution-poc.md
+- [ ] Craft prompt injection payload in email/message content (MANUAL)
+- [ ] Test auto-execute tool chain with active Siri session
 - [ ] Test screen capture injection during summarization
-- [ ] Document findings — findings-air-m5/os/intelligence-tool-execution-poc.md
