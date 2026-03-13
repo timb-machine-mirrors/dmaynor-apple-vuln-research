@@ -1,0 +1,39 @@
+=== Skywalk Deep Probe — Phase 8.10.3 ===
+PID: 5046, UID: 501
+
+=== Test 1: Nexus Controller Open ===
+
+  __nexus_open(): fd=-1 errno=45 (Operation not supported)
+  BLOCKED — nexus controller not accessible from unprivileged
+
+=== Test 2: Channel Open ===
+
+  __channel_open(zero_uuid): fd=-1 errno=22 (Invalid argument)
+  __channel_open(random_uuid): fd=-1 errno=22 (Invalid argument)
+  __channel_open(zero, port=0): fd=-1 errno=22 (Invalid argument)
+  __channel_open(zero, port=1): fd=-1 errno=22 (Invalid argument)
+  __channel_open(zero, port=2): fd=-1 errno=22 (Invalid argument)
+  __channel_open(zero, port=3): fd=-1 errno=22 (Invalid argument)
+  __channel_open(zero, port=4): fd=-1 errno=22 (Invalid argument)
+
+=== Test 3: os_* High-Level API ===
+
+  os_nexus_controller_create(): 0x102dd2990 errno=0 (Undefined error: 0)
+  *** NEXUS CONTROLLER CREATED ***
+  os_channel_attr_create(): 0xc8d001c20 errno=0 (Undefined error: 0)
+  *** CHANNEL ATTR CREATED ***
+
+=== Test 4: Skywalk sysctl Information ===
+
+  kern.skywalk.stats                            errno=2 (No such file or directory)
+  kern.skywalk.netns                            errno=2 (No such file or directory)
+  kern.skywalk.flowswitch                       errno=2 (No such file or directory)
+  kern.skywalk.nexus                            errno=2 (No such file or directory)
+  kern.skywalk.channel                          errno=2 (No such file or directory)
+  net.link.generic.system.ifcount               exists (len=4) = 18
+  net.link.generic.system.sk_channel_count      errno=2 (No such file or directory)
+
+=== Test 5: IOSkywalkNetworkBSDClient Type Sweep ===
+
+
+=== Skywalk Deep Probe Complete ===

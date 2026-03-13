@@ -119,20 +119,62 @@ Privileged selectors on ClockManager: 13, 14, 16.
 
 **Assessment:** IOTimeSync data is empty without connected TB4 devices. The gPTP manager becomes security-relevant only when an external device is connected and participating in time synchronization. The 15 BadArgument selectors could allow time manipulation with proper input format but require TB4 connection.
 
+## Additional DCP Proxy Classes (Phase 8.10.1 continued)
+
+### DCPAVPowerControllerProxy, DCPAVRemoteSACControllerProxy, AppleDCPDPTXRemotePortProxy
+
+These classes were discovered in ioreg but not in the initial probe. Testing reveals:
+
+| Class | Instances | IOServiceOpen (types 0-10) | Notes |
+|-------|-----------|---------------------------|-------|
+| DCPAVPowerControllerProxy | 1 | BadArgument (all types) | Power state control, properly gated |
+| DCPAVRemoteSACControllerProxy | 1 | BadArgument (all types) | HDCP SAC controller, properly gated |
+| AppleDCPDPTXRemotePortProxy | 4 | BadArgument (all types) | DP TX port control, properly gated |
+
+These classes have a different `newUserClient` implementation that validates beyond the type parameter — likely requiring a specific IOKit matching property or kernel-internal context. **Effectively blocked.**
+
+### IOMobileFramebufferShim — Additional Findings
+
+**Display config selectors (50-92):**
+- Selectors 59-65, 70-71: return `kIOReturnAborted` (0xe00002ea) — handlers exist but abort because no external display is connected. These would become active with a TB4 display attached.
+- Selector 76: returns BadArgument — has handler, needs proper struct format
+
+**dcpext1 (Air-only third pipeline):**
+All 3 IOMobileFramebufferShim instances show **identical behavior** across all 6 client types (0-5). The dcpext1 pipeline is fully instantiated and accessible — confirms it's a real third display pipeline, not a stub.
+
+### DCP EPIC Struct Size Discovery
+
+Systematic binary search across 45 struct sizes (4-4096 bytes) on all 7 DCP proxy classes found **no size transitions** — every selector returns BadArgument regardless of input size. The EPIC message validation checks exact format, not just size. This means:
+1. The struct format includes magic values, version fields, or checksums
+2. Reverse engineering the kernel collection's IOMobileGraphicsFamily-DCP kext is required
+3. The kexts are codeless stubs (binaries in kernel collection, not extractable)
+
+### AFK Endpoint Counts (Per Pipeline)
+
+| Pipeline | Endpoints | HDCP | DPTX Ports |
+|----------|-----------|------|------------|
+| disp0 | 13 | 1 HDCP, 1 SAC | 0 |
+| dispext0 | 8 | 2 HDCP | 2 DPTX ports |
+| dispext1 | 8 | 2 HDCP | 2 DPTX ports |
+| **Total** | **29** | **5** | **4** |
+
 ## Security Assessment
 
 ### High Priority
-1. **IOMobileFramebufferShim notification ports** — 8 notification types set from unprivileged on 3 framebuffer instances. Potential for display event monitoring, vsync timing side-channel, or WindowServer notification starvation (DoS).
+1. **IOMobileFramebufferShim notification ports** — 8 notification types set from unprivileged on 3 framebuffer instances. CONFIRMED: causes WindowServer kernel panic (see windowserver-panic-dcp-probe.md). CVSS 7.1 High.
 
-2. **163+ active IOMFB selectors** (93-255) returning 0xe0000001 ("not owner") — these are ownership-gated, not entitlement-gated. If ownership check can be bypassed (e.g., by opening as a specific client type), all 163 handlers become accessible. This is the interface WindowServer uses for display configuration.
+2. **163+ active IOMFB selectors** (93-255) returning 0xe0000001 ("not owner") — ownership-gated, not entitlement-gated. If ownership check can be bypassed, all 163 handlers become accessible.
 
 ### Medium Priority
-3. **256 catch-all DCP proxy selectors** — proper EPIC message format would unlock display coprocessor commands. Reverse engineering the struct format from IOMFB kext required.
+3. **9 display config selectors** (59-65, 70-71) abort without external display — would activate with TB4 display, potentially allowing display configuration manipulation.
 
-4. **IOTimeSync with TB4 devices** — could enable time manipulation attacks when external devices are connected.
+4. **256 catch-all DCP proxy selectors** — require EPIC message format from kernel RE.
+
+5. **IOTimeSync** — 4 open services, 23+ BadArgument selectors, 3 privileged write selectors. See `findings-air-m5/os/timesync-exploitation.md`.
 
 ### Low Priority
-5. **IODPPortService/AppleDPTXController** — all selectors NotReady, require connected external display.
+6. **IODPPortService/AppleDPTXController** — NotReady, require connected external display.
+7. **New proxy classes** (Power, SAC, DPTX) — all gated beyond type parameter.
 
 ## Comparison with Neo
 

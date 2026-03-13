@@ -1,0 +1,221 @@
+=== DCP Deep Probe — Phase 8.10.1 ===
+PID: 5075, UID: 501
+NOTE: Notification ports DISABLED (caused WindowServer panic)
+
+
+========================================
+=== DCP Proxy EPIC Struct Size Discovery ===
+========================================
+
+[DCPAVControllerProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+[DCPAVDeviceProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+[DCPAVServiceProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+[DCPAVVideoInterfaceProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+[DCPDPControllerProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+[DCPDPDeviceProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+[DCPDPServiceProxy]
+  All selectors 0-31: no size transitions found (all BadArgument regardless of size)
+
+========================================
+=== dcpext1 (Air-only Third Display Pipeline) ===
+========================================
+
+[IOMobileFramebufferShim #0] name=IOMobileFramebufferShim loc= �7o entryID=0x100000577
+  type 0: OPEN
+    sel 0 scalar(0→16): 0xe00002c2 (NotReady)
+    sel 1 scalar(0→16): 0xe00002c2 (NotReady)
+    sel 2 scalar(0→16): 0xe00002c2 (NotReady)
+    Ownership-gated selectors (93-100):
+      sel 93 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 94 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 95 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 96 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 97 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 98 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 99 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 100 no-input: 0xe0000001 (IOMFB_NotOwner)
+    Display config selectors (50-92):
+      sel 59: 0xe00002ea (Other)
+      sel 60: 0xe00002ea (Other)
+      sel 61: 0xe00002ea (Other)
+      sel 62: 0xe00002ea (Other)
+      sel 63: 0xe00002ea (Other)
+      sel 64: 0xe00002ea (Other)
+      sel 65: 0xe00002ea (Other)
+      sel 70: 0xe00002ea (Other)
+      sel 71: 0xe00002ea (Other)
+      sel 76: 0xe00002c7 (BadArgument)
+  type 1: OPEN
+  type 2: OPEN
+  type 3: OPEN
+  type 4: OPEN
+  type 5: OPEN
+[IOMobileFramebufferShim #1] name=IOMobileFramebufferShim loc= �7o entryID=0x100000578
+  type 0: OPEN
+    sel 0 scalar(0→16): 0xe00002c2 (NotReady)
+    sel 1 scalar(0→16): 0xe00002c2 (NotReady)
+    sel 2 scalar(0→16): 0xe00002c2 (NotReady)
+    Ownership-gated selectors (93-100):
+      sel 93 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 94 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 95 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 96 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 97 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 98 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 99 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 100 no-input: 0xe0000001 (IOMFB_NotOwner)
+    Display config selectors (50-92):
+      sel 59: 0xe00002ea (Other)
+      sel 60: 0xe00002ea (Other)
+      sel 61: 0xe00002ea (Other)
+      sel 62: 0xe00002ea (Other)
+      sel 63: 0xe00002ea (Other)
+      sel 64: 0xe00002ea (Other)
+      sel 65: 0xe00002ea (Other)
+      sel 70: 0xe00002ea (Other)
+      sel 71: 0xe00002ea (Other)
+      sel 76: 0xe00002c7 (BadArgument)
+  type 1: OPEN
+  type 2: OPEN
+  type 3: OPEN
+  type 4: OPEN
+  type 5: OPEN
+[IOMobileFramebufferShim #2] name=IOMobileFramebufferShim loc= �7o entryID=0x100000576
+  type 0: OPEN
+    sel 0 scalar(0→16): 0xe00002c2 (NotReady)
+    sel 1 scalar(0→16): 0xe00002c2 (NotReady)
+    sel 2 scalar(0→16): 0xe00002c2 (NotReady)
+    Ownership-gated selectors (93-100):
+      sel 93 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 94 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 95 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 96 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 97 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 98 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 99 no-input: 0xe0000001 (IOMFB_NotOwner)
+      sel 100 no-input: 0xe0000001 (IOMFB_NotOwner)
+    Display config selectors (50-92):
+      sel 59: 0xe00002ea (Other)
+      sel 60: 0xe00002ea (Other)
+      sel 61: 0xe00002ea (Other)
+      sel 62: 0xe00002ea (Other)
+      sel 63: 0xe00002ea (Other)
+      sel 64: 0xe00002ea (Other)
+      sel 65: 0xe00002ea (Other)
+      sel 70: 0xe00002ea (Other)
+      sel 71: 0xe00002ea (Other)
+      sel 76: 0xe00002c7 (BadArgument)
+  type 1: OPEN
+  type 2: OPEN
+  type 3: OPEN
+  type 4: OPEN
+  type 5: OPEN
+
+  Total IOMobileFramebufferShim instances: 3
+  (disp0=internal, dispext0=external TB4 #1, dispext1=external TB4 #2)
+
+========================================
+=== DCPAVControllerProxy Display Config Probe ===
+========================================
+
+[DCPAVControllerProxy #0]
+  Selector 5 (previously interesting):
+    scalars(0→16): 0xe00002c2 (NotReady)
+    scalars(1→16): 0xe00002c2 (NotReady)
+    scalars(2→16): 0xe00002c2 (NotReady)
+    scalars(3→16): 0xe00002c2 (NotReady)
+  EPIC message format probe (sel 13-20):
+[DCPAVControllerProxy #1]
+  Selector 5 (previously interesting):
+    scalars(0→16): 0xe00002c2 (NotReady)
+    scalars(1→16): 0xe00002c2 (NotReady)
+    scalars(2→16): 0xe00002c2 (NotReady)
+    scalars(3→16): 0xe00002c2 (NotReady)
+  EPIC message format probe (sel 13-20):
+[DCPAVControllerProxy #2]
+  Selector 5 (previously interesting):
+    scalars(0→16): 0xe00002c2 (NotReady)
+    scalars(1→16): 0xe00002c2 (NotReady)
+    scalars(2→16): 0xe00002c2 (NotReady)
+    scalars(3→16): 0xe00002c2 (NotReady)
+  EPIC message format probe (sel 13-20):
+[DCPAVControllerProxy #3]
+  Selector 5 (previously interesting):
+    scalars(0→16): 0xe00002c2 (NotReady)
+    scalars(1→16): 0xe00002c2 (NotReady)
+    scalars(2→16): 0xe00002c2 (NotReady)
+    scalars(3→16): 0xe00002c2 (NotReady)
+  EPIC message format probe (sel 13-20):
+[DCPAVControllerProxy #4]
+  Selector 5 (previously interesting):
+    scalars(0→16): 0xe00002c2 (NotReady)
+    scalars(1→16): 0xe00002c2 (NotReady)
+    scalars(2→16): 0xe00002c2 (NotReady)
+    scalars(3→16): 0xe00002c2 (NotReady)
+  EPIC message format probe (sel 13-20):
+
+========================================
+=== Newly Discovered DCP Proxy Classes ===
+========================================
+
+[DCPAVPowerControllerProxy #0] BLOCKED: 0xe00002c7 (BadArgument)
+[DCPAVRemoteSACControllerProxy #0] BLOCKED: 0xe00002c7 (BadArgument)
+[AppleDCPDPTXRemotePortProxy #0] BLOCKED: 0xe00002c7 (BadArgument)
+[AppleDCPDPTXRemotePortProxy #1] BLOCKED: 0xe00002c7 (BadArgument)
+[AppleDCPDPTXRemotePortProxy #2] BLOCKED: 0xe00002c7 (BadArgument)
+[AppleDCPDPTXRemotePortProxy #3] BLOCKED: 0xe00002c7 (BadArgument)
+
+========================================
+=== DCP RTBuddy/DART/Firmware Path Mapping ===
+========================================
+
+[RTBuddy(DCP)] Found (entry 0x185f)
+[RTBuddy(DCPEXT0)] Found (entry 0xf83)
+[RTBuddy(DCPEXT1)] Found (entry 0x1867)
+
+[DART Mappers for Display]
+
+[AFK Endpoints per Pipeline]
+  [disp0]
+    disp0-service
+    disp0-service
+    disp0-service
+    disp0:dcpav-sac-epic:0
+    disp0:dcpdptx-hdcp-interface:0
+    disp0:dcpav-controller-epic:0
+    disp0:dcpdp-controller-epic:0
+    disp0:dcpav-power-epic:0
+    disp0:dcpav-device-epic:0
+    disp0:dcpav-service-epic:0
+    disp0:dcpdp-service-epic:0
+    disp0:dcpdp-device-epic:0
+    disp0:dcpav-video-interface-epic:0
+    Total: 13 endpoints
+  [dispext0]
+    dispext0:dcpdptx-hdcp-interface:0
+    dispext0:dcpdptx-hdcp-interface:1
+    dispext0:dcpav-controller-epic:0
+    dispext0:dcpdp-controller-epic:0
+    dispext0:dcpav-controller-epic:1
+    dispext0:dcpdp-controller-epic:1
+    dispext0:dcpdptx-port-epic:0
+    dispext0:dcpdptx-port-epic:1
+    Total: 8 endpoints
+  [dispext1]
+    dispext1:dcpdptx-hdcp-interface:0
+    dispext1:dcpav-controller-epic:0
+    dispext1:dcpdp-controller-epic:0
+    dispext1:dcpdp-controller-epic:1
+    dispext1:dcpav-controller-epic:1
+    dispext1:dcpdptx-hdcp-interface:1
+    dispext1:dcpdptx-port-epic:0
+    dispext1:dcpdptx-port-epic:1
+    Total: 8 endpoints
+
+=== DCP Deep Probe Complete ===

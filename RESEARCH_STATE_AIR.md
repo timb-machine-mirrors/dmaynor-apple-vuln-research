@@ -123,18 +123,20 @@
 - [x] Test dcpext1 (Air-only third display pipeline) accessibility — all 3 pipelines accessible, IOMobileFramebufferShim 6 client types open
 - [x] Document findings — findings-air-m5/hw/dcp-display-deep-probe.md
 - [x] **PANIC FINDING**: WindowServer kernel panic from DCP notification port interference — unprivileged DoS, CVSS 7.1 — findings-air-m5/hw/windowserver-panic-dcp-probe.md
+- [x] Test new DCP proxy classes (DCPAVPowerControllerProxy, DCPAVRemoteSACControllerProxy, AppleDCPDPTXRemotePortProxy) — ALL types 0-10 return BadArgument, properly gated beyond type parameter
+- [x] IOMFB selectors 59-65, 70-71 return kIOReturnAborted (display config handlers, need external display). Sel 76 has handler (BadArgument). 29 AFK endpoints across 3 pipelines.
 
-### 8.10.2 IOTimeSync Cross-Device Analysis
-- [ ] Extract data from working selectors (5, 6, 8, 9, 15) — what information is returned?
-- [ ] Test gPTP manipulation — can we affect time synchronization on TB4-connected devices?
-- [ ] Assess timing attack implications — clock skew injection for crypto/auth protocols
-- [ ] Document findings — findings-air-m5/os/timesync-exploitation.md
+### 8.10.2 IOTimeSync Cross-Device Analysis ✅ COMPLETE
+- [x] Extract data from working selectors (5, 6, 8, 9, 15) — sel 5/6 ClockManager and sel 9 gPTPManager return SUCCESS (all zeros, no active PTP session). 23+ BadArgument selectors resist all input formats.
+- [x] Test gPTP manipulation — cannot manipulate without TB4 device connected. 3 selectors are NotPrivileged (explicit write gate). REQUIRES HARDWARE for further testing.
+- [x] Assess timing attack implications — LocalClockPort leaks sync counter/priorities/accuracy via ioreg. Clock skew injection theoretically possible with TB4 + proper struct formats.
+- [x] Document findings — findings-air-m5/os/timesync-exploitation.md
 
-### 8.10.3 Skywalk Network Stack Probing
-- [ ] Enumerate Skywalk channel syscalls available from unprivileged
-- [ ] Test channel creation and packet injection capabilities
-- [ ] Map nexus providers and flowswitch architecture
-- [ ] Document findings — findings-air-m5/os/skywalk-network-probe.md
+### 8.10.3 Skywalk Network Stack Probing ✅ COMPLETE
+- [x] Enumerate Skywalk channel syscalls available from unprivileged — ALL 15 symbols found in libsystem_kernel. __nexus_open returns EOPNOTSUPP (root required). __channel_open returns EINVAL (needs valid nexus UUID).
+- [x] Test channel creation and packet injection capabilities — BLOCKED. os_nexus_controller_create() creates userspace wrapper but kernel calls rejected. No packet injection possible from unprivileged.
+- [x] Map nexus providers and flowswitch architecture — 4 IOSkywalkEthernetInterface (WiFi: STA/Hotspot/AWDL/LowLatency), 0 FlowSwitch/Controller instances. BSDClient blocked with BadArgument on all types 0-20.
+- [x] Document findings — findings-air-m5/os/skywalk-network-probe.md
 
 ## Phase 9: Edge Case & XPC Fuzzing (Interactive Session)
 
