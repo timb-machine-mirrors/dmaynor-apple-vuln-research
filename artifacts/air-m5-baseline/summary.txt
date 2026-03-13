@@ -1,0 +1,66 @@
+MacBook Air M5 Enumeration Summary
+===================================
+Date: 2026-03-12
+Host: Davids-MacBook-Air.local
+Chip: Apple M5 (T8142)
+OS: macOS 26.3.1 (25D2128)
+Kernel: xnu-12377.91.3~2/RELEASE_ARM64_T8142
+
+== File Sizes ==
+hw-info.txt            962 B
+kexts.txt               38 KB   (258 loaded kexts)
+kext-paths.txt          52 KB   (898 kexts on disk)
+ioreg-full.txt         5.2 MB   (36,012 lines)
+iouser-services.txt    5.2 MB   (36,012 lines)
+dext-entitlements.txt   34 KB   (22 DEXTs)
+firmware-inventory.txt 332 KB
+peripherals.txt        2.8 KB
+userclient-access.txt    0 B    (EMPTY — no allow-any-userclient-access in IORegistry live instances)
+
+== Key Counts ==
+Loaded kexts:           258
+Kexts on disk:          898
+IORegistry lines:       36,012
+IOClass nodes:          943
+DriverExtensions:       22
+
+== BT/WiFi Chipset ==
+WiFi: Apple Centauri Alpha (AppleCentauriAlpha.dext) — Apple-designed, NOT MediaTek
+BT:   Apple N1 chipset — Chipset: N1, Vendor: Apple (0x004C), Transport: PCIe
+      DEXT: com.apple.AppleSunriseBluetooth (SAME as MacBook Neo!)
+      FW: MAC 1.515.221.0, PHY 2.1.507.102
+
+== CRITICAL FINDINGS FOR CROSS-PLATFORM COMPARISON ==
+
+1. AppleSunriseBluetooth.dext IS PRESENT on M5 Air
+   - allow-any-userclient-access = true  ← SAME as Neo
+   - test-driver entitlement = true      ← SAME as Neo
+   - IOUserService registration          ← SAME (no client entitlement check)
+   → THE BT BUGS FROM THE NEO LIKELY AFFECT THE M5 AIR TOO
+
+2. WiFi is DIFFERENT: Apple Centauri (Apple-designed) vs MediaTek Sunrise on Neo
+   - AppleCentauriAlpha.dext (WiFi) — NO allow-any-userclient-access in IORegistry
+   - AppleCentauriBeta.dext (BT subsystem?) — separate from Sunrise BT DEXT
+   - WiFi uses IOUserNetworkWLAN (properly gated, same as Neo's WiFi)
+
+3. BT coredump entitlement confirms crash dumps go to /cores/:
+   - com.apple.private.custom-coredump-location: bt-sunrise-dextcrash-%P.%T.core
+   - com.apple.private.enable-coredump-on-panic: bt-sunrise-dext
+   - com.apple.security.exception.files.absolute-path.read-write: /cores/
+
+4. allow-any-userclient-access DEXTs on M5:
+   - com.apple.AppleSunriseWLAN.dext (WiFi — but kernel-gated by IOUserNetworkWLAN)
+   - com.apple.AppleSunriseBluetooth.dext (BT — NOT kernel-gated, uses IOUserService)
+
+== IMPACT ASSESSMENT ==
+The M5 Air uses the SAME AppleSunriseBluetooth DEXT with the SAME vulnerable configuration:
+- allow-any-userclient-access=true
+- IOUserService (no client entitlement gating)
+- test-driver entitlement in production
+
+All 3 bugs found on the Neo (NULL deref, SendImage assert, unprivileged control ops)
+are expected to reproduce on this machine. The BT attack surface is NOT Neo-specific —
+it affects at minimum both A18 Pro (Neo) and M5 (Air) Macs with MediaTek Sunrise BT.
+
+WiFi is different: M5 uses Apple Centauri (Apple-designed), Neo uses MediaTek Sunrise.
+Both use IOUserNetworkWLAN for kernel-side gating, so WiFi is properly protected on both.
