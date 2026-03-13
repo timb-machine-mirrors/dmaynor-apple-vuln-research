@@ -370,7 +370,7 @@
 - [x] Document findings — findings/os/ane-xpc-attack-surface.md, 6 probe tools in tools/custom/ane-probe/, artifacts/ane-xpc/
 
 ### 11.2 AVD Multi-Frame Temporal Fuzzing
-- [ ] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists
+- [~] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists
 - [ ] Test temporal prediction bugs — invalid POC values, ref pic list reordering, MMCO corruption
 - [ ] Test HEVC decode path with same mutation strategies (different NAL types, tile boundaries)
 - [ ] Document findings
