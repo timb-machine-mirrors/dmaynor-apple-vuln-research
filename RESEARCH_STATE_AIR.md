@@ -1,7 +1,7 @@
 # Research State — MacBook Air M5 (T8142)
 
 ## Status: IN_PROGRESS
-## Current Phase: 16 — Exclave Attack Surface Deep Probe
+## Current Phase: 17 — Unexplored Kernel Interfaces & Vulnerability Synthesis
 ## Last Updated: 2026-03-13
 
 ---
@@ -396,3 +396,29 @@
 - [x] Speculative exclave Mach services (exclaved, exclave.debug, DebugExfiltration etc.) — ALL DENIED
 - [x] Compare with Neo Phase 5.5 — scope=0 matches (ECONNABORTED), scope=1 is NEW finding (EINTR = different kernel code path)
 - [x] Documented in findings-air-m5/os/exclave-daemon-xpc-probe.md
+
+## Phase 17: Unexplored Kernel Interfaces & Vulnerability Synthesis
+
+### 17.1 Kernel Sysctl Write Surface Probing
+- [~] Enumerate security-relevant writable sysctls from unprivileged (kern.*, security.*, net.*, hw.*)
+- [ ] Test writing security-critical values (kern.securelevel, kern.maxproc, net.inet.ip.forwarding, etc.)
+- [ ] Test debug/development sysctls (kern.exclaves_relaxed_requirements, debug.*, etc.)
+- [ ] Document findings
+
+### 17.2 APFS Container Struct-Aware Deep Probing
+- [ ] Probe AppleAPFSContainer's 73 reachable selectors with structured inputs
+- [ ] Test volume snapshot/clone operations from unprivileged
+- [ ] Probe AppleAPFSUserClient selector handlers with APFS-specific struct formats
+- [ ] Document findings
+
+### 17.3 Combined Resource Exhaustion Attack Chain
+- [ ] Build combined DoS: NECP + IOSurface + encoder sessions + AES hang
+- [ ] Measure system stability under multi-vector exhaustion
+- [ ] Test if combined exhaustion triggers kernel panic or watchdog
+- [ ] Document findings
+
+### 17.4 Comprehensive Vulnerability Synthesis Report
+- [ ] Consolidate all confirmed vulnerabilities with CVSS scores
+- [ ] Map multi-step attack chains combining findings
+- [ ] Rank by impact and exploitability
+- [ ] Document — findings-air-m5/analysis/vulnerability-synthesis.md
