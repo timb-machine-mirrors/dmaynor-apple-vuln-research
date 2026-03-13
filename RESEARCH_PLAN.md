@@ -103,38 +103,63 @@ Identify all reachable interfaces.
 
 ---
 
-## Phase 4: Cross-Platform Diff 🔄 IN PROGRESS
-
-**Status:** Air M5 is up, baseline data collected, full enumeration starting.
+## Phase 4: Cross-Platform Diff ✅ COMPLETE
 
 ### 4.1 Set up M5 Air for comparison ✅
 - macOS 26.3.1 (25D2128), Apple M5 (T8142), 24GB, SIP enabled
 
-### 4.2 Run same enumeration on M5 ← CURRENT (Air)
-Run Phases 1-3 equivalent on the Air:
-1. Hardware fingerprinting (chip ID, device tree, firmware, boot chain)
-2. OS enumeration (kexts, IOKit, services, entitlements, frameworks, security, daemons)
-3. Attack surface mapping (external interfaces, internal boundaries, kernel surface)
+### 4.2 Run same enumeration on M5 ✅
+- Full Phases 1-3 equivalent completed on Air
+- 80 files committed: artifacts, findings, tools
+- Results in `findings-air-m5/` and `artifacts/air-m5/`
 
-Save all findings to `findings/analysis/air-m5-*.md` with same structure as Neo findings.
+### 4.3 Automated diff of all findings ✅
+- Cross-platform diff: `findings-air-m5/analysis/cross-platform-diff.md`
 
-### 4.3 Automated diff of all findings
-- Kext inventory diff (loaded and on-disk)
-- IOKit class and UserClient diff
-- DEXT entitlement comparison
-- Firmware version comparison
-- Mach service delta
-- Entitlement delta
-- Security configuration comparison
+### 4.4 Unique attack surfaces identified ✅
 
-### 4.4 Identify unique A18 attack surface
-- What exists on Neo but not Air (A18-specific)
-- What exists on Air but not Neo (M5-specific)
-- What's shared (common Apple Silicon surface — likely on iPhone too)
+**CRITICAL CORRECTION:** BT bugs are **MediaTek Sunrise-specific**, NOT cross-platform.
+- M5 Air uses **Apple Centauri N1** BT chip with **AppleCentauriBeta.dext** (different driver)
+- AppleSunriseBluetooth.dext is on disk (universal macOS) but NOT loaded on M5
+- CentauriBeta has NO allow-any-userclient-access, NO test-driver, HAS app-sandbox
+- All 3 Neo BT bugs are in Sunrise-specific code paths
 
-### 4.5 Prioritize targets for deep dive
-- Cross-reference unique surfaces with unprotected access
-- Rank by: unprivileged reachability × impact × novelty
+**Neo-only surfaces:**
+- MediaTek MT7932 BT — 3 bugs, unprivileged crash→kernel panic, firmware upload
+- MediaTek MT7932 WiFi debug — JTAG, ATE, MFG code in production
+- TLSF custom allocator in BT DEXT
+- allow-any-userclient-access on BT (IOUserService, no client gating)
+
+**Air-only surfaces:**
+- Apple Centauri WiFi 7 (802.11be) — first Apple-designed wireless, zero prior research
+- Apple N1 BT (CentauriBeta) — first Apple-designed BT driver, 132KB clean binary
+- Thunderbolt 4 — PCIe tunneling, 40 Gb/s DMA, Neo has none
+- MTE4 — hardware memory tagging (store-only, async disabled), Neo lacks MTE entirely
+- Third display pipeline (dcpext1)
+- HelloDrivers exclave (biometric processing)
+
+**Shared surfaces (both platforms, likely on iPhone too):**
+- Apple Intelligence (identical stack: 540 auto-execute tools, prompt injection vectors)
+- Exclave framework (same conclave-host daemons, alwaysonexclavesd unsandboxed)
+- IOKit UserClients (AppleKeyStore, IOSurfaceRoot, APFS all open on both)
+- DART architecture (same dart,t8110 IP block)
+- SPTM/TXM trust hierarchy
+
+### 4.5 Hardware comparison summary
+
+| Property | Neo (A18 Pro) | Air (M5) |
+|----------|--------------|----------|
+| Chip | T8140 | T8142 |
+| Cores | 2P+4E (6) | 4P+6E (10) |
+| RAM | 8GB | 24GB |
+| MTE | NO | **MTE4** |
+| Thunderbolt | NO | **TB4 (40 Gb/s)** |
+| WiFi | MediaTek MT7932 (6E) | **Apple Centauri (WiFi 7)** |
+| BT | MediaTek MT7932 | **Apple N1 (Centauri)** |
+| BT bugs | 3 (unprivileged) | 0 (different driver) |
+| DARTs | 21 | 29 |
+| IOService nodes | 1,685 | 2,214 |
+| ANE access | ANY APP (DirectPath) | Entitlement-gated |
 
 ---
 
@@ -255,19 +280,32 @@ Focus on fully understanding the BT bugs before any disclosure decision.
 
 ---
 
-## Phase 8: Cross-Platform Validation
+## Phase 8: Cross-Platform Validation (REVISED)
 
-### 8.1 Reproduce BT Bugs on M5 Air
-- [ ] Run BT probe tool on Air
-- [ ] Confirm all 3 bugs reproduce
-- [ ] Compare crash reports between A18 Pro and M5
-- [ ] Note any behavioral differences
+### 8.1 ~~Reproduce BT Bugs on M5 Air~~ — NOT APPLICABLE
+BT bugs are MediaTek Sunrise-specific. M5 uses Apple Centauri N1 (different driver).
+See `findings-air-m5/hw/bt-m5-critical-correction.md`.
 
 ### 8.2 iPhone Applicability Assessment
-- [ ] Compare IOKit service tree (Air data helps triangulate)
-- [ ] Identify which bugs are silicon-level vs driver-level
-- [ ] Assess iPhone sandbox impact on BT access
-- [ ] Document iPhone attack scenario (if applicable)
+- [x] Compare IOKit service tree (Air data confirms BT is driver-specific)
+- [x] Identify which bugs are silicon-level vs driver-level — **driver-level** (Sunrise DEXT)
+- [ ] Assess iPhone sandbox impact on BT access — iPhones use Broadcom, NOT affected
+- [ ] Identify which iPhones/iPads (if any) use MediaTek MT7932
+
+### 8.3 Apple Centauri Deep Dive (Air — NEW)
+- [ ] Extract and RE AppleCentauriBeta.dext arm64e binary
+- [ ] Enumerate CentauriBeta UserClient methods and access gating
+- [ ] Test IOServiceOpen from unprivileged (expect blocked, verify)
+- [ ] RE AppleCentauriAlpha.dext — WiFi 7 frame parsing, new 802.11be features
+- [ ] Investigate AirshipCentauriHelperMemregionUserClient (memory region mapping)
+- [ ] Investigate AirshipCentauriHelperBootUserClient (firmware boot control)
+- [ ] Map 32MB PCI BAR1 on Centauri Control function
+
+### 8.4 Thunderbolt 4 DMA Surface (Air — NEW)
+- [ ] Enumerate TB4 DART configuration and bypass SIDs
+- [ ] Test DMA protection for hot-plugged TB devices
+- [ ] Assess PCIe tunneling trust boundaries
+- [ ] Document TB4-specific attack surface vs USB-C only (Neo)
 
 ---
 
@@ -290,35 +328,55 @@ Focus on fully understanding the BT bugs before any disclosure decision.
 
 ---
 
-## Priority Attack Surfaces (Ranked)
+## Priority Attack Surfaces (Ranked, Post-Diff)
+
+### Neo (A18 Pro) — exploit depth on known bugs
+
+| Rank | Surface | Why | Next Phase |
+|------|---------|-----|------------|
+| 1 | MT7932 BT SendImage | Firmware upload with no size validation, TLSF allocator | Phase 7.2 |
+| 2 | MT7932 BT HCI IPC | Raw HCI frame injection unprivileged, bidirectional | Phase 7.3 |
+| 3 | Apple Intelligence | 540 auto-execute tools, no input sanitization (BOTH platforms) | Phase 6.4 |
+| 4 | ANE DirectPathClient | Any app access on Neo (gated on Air), bypass SIDs | Phase 6.3 |
+| 5 | BT attack chain | Firmware injection → DMA → host memory? | Phase 7.4 |
+
+### Air (M5) — explore new, unstudied surfaces
+
+| Rank | Surface | Why | Next Phase |
+|------|---------|-----|------------|
+| 1 | Apple Centauri BT (N1) | First Apple-designed BT driver, zero prior research, 132KB | Phase 8.3 |
+| 2 | Apple Centauri WiFi 7 | First WiFi 7 driver, new 802.11be frame types, new protocol | Phase 8.3 |
+| 3 | Thunderbolt 4 DMA | PCIe tunneling, 40 Gb/s, Neo has none | Phase 8.4 |
+| 4 | MTE4 gaps | Store-only mode, async disabled — potential bypass | New |
+| 5 | Apple Intelligence | Same stack as Neo — PoC can run on either machine | Phase 6.4 |
+
+### Shared (both platforms)
 
 | Rank | Surface | Why | Status |
 |------|---------|-----|--------|
-| 1 | MT7932 BT DEXT | 3 bugs found, unprivileged, kernel panic | Phase 7 next |
-| 2 | Apple Intelligence | 540 auto-execute tools, no input sanitization | Phase 6.4 |
-| 3 | ANE DirectPathClient | Any app access, bypass SIDs, sparse validation | Phase 6.3 |
-| 4 | 240 unprotected UserClients | Only 7 entitlements gate any | Phase 5.4-5.8 done |
-| 5 | alwaysonexclavesd | Unsandboxed root, Exclave bridge | Documented |
-| 6 | DART bypass SIDs | PCIe 2GB granularity, 9 DARTs affected | Documented |
-| 7 | IOSurface cross-process | Properties survive Mach port, process name leak | Documented |
-| 8 | GPU shared memory | 128MB, carveout enforcement disabled | Documented |
+| 1 | Apple Intelligence | Identical on both, 540 auto-execute tools | Phase 6.4 |
+| 2 | 240 unprotected UserClients | Same on both (except BT) | Phase 5.4-5.8 done |
+| 3 | alwaysonexclavesd | Unsandboxed root on both | Documented |
+| 4 | DART bypass SIDs | Same IP block, same bypass SIDs 10/13 | Documented |
+| 5 | IOSurface cross-process | Properties survive Mach port transfer on both | Documented |
 
 ---
 
-## Running on the Air (M5)
+## Suggested Next Steps
 
-The Air should run the same Phase 1-3 enumeration, then focus on:
-
-1. **Phase 4.2:** Full enumeration (Phases 1-3 equivalent)
-2. **Phase 8.1:** BT bug reproduction
-3. **Phase 4.3-4.5:** Cross-platform diff and unique surface identification
-
-### Quick start on the Air:
+### Neo — run this:
 ```bash
-git clone git@github.com:dmaynor/apple-vuln-research.git
-cd apple-vuln-research
-# Run basic data collection:
-./scripts/air-m5-enumerate.sh
-# Run full enumeration via Claude:
-claude -p "Read RESEARCH_PLAN.md and RESEARCH_STATE.md. You are running on the MacBook Air M5. Execute Phase 4.2: run the same Phase 1-3 enumeration that was done on the Neo. Save findings to findings/analysis/air-m5-*.md. Commit and push after each phase." --allowedTools "Bash,Read,Write,Edit,Grep,Glob,Agent"
+cd ~/apple-vuln-research
+claude -p "Read RESEARCH_PLAN.md. Execute Phase 7.1-7.3: BT deep analysis. Focus on SendImage firmware path (_fw_img_download, TLSF allocator) and HCI command injection via IPC channels. Use Ghidra analysis in artifacts/bt-dext-re/ghidra_analysis.txt. Commit findings after each subtask." --allowedTools "Bash,Read,Write,Edit,Grep,Glob,Agent"
+```
+
+### Air — run this:
+```bash
+cd ~/apple-vuln-research
+claude -p "Read RESEARCH_PLAN.md and findings-air-m5/hw/wifi-centauri-analysis.md. Execute Phase 8.3: Apple Centauri deep dive. Extract AppleCentauriBeta.dext arm64e binary, enumerate UserClient methods, test IOServiceOpen access from unprivileged, RE the WiFi 7 driver (AppleCentauriAlpha). Commit findings after each subtask." --allowedTools "Bash,Read,Write,Edit,Grep,Glob,Agent"
+```
+
+### Either machine — Intelligence PoC:
+```bash
+claude -p "Read RESEARCH_PLAN.md and findings/os/apple-intelligence-ipc.md. Execute Phase 6.4: Apple Intelligence tool execution PoC. Craft a prompt injection via email content, test disableToolBoxAllowList preference, test auto-execute tool chain. Commit findings." --allowedTools "Bash,Read,Write,Edit,Grep,Glob,Agent"
 ```
