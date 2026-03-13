@@ -1,0 +1,309 @@
+ %{public, signpost.description:begin_time}llu 
+_handleIOKitEvent:
+_markPurgeablePath:error:
+_setUUID:
+-[_ANEServer initWithDataVaultDirectory:dataVaultStorageClass:buildVersion:tempDirectory:cloneDirectory:]
+-[_ANEServer loadModelNewInstance:options:modelInstParams:qos:withReply:]
+[ANE Model Stats] : modelSize=%lu : wiredMemory=%ld : csIdentity=%@ : model=%@ : symbolMappings=%@
+[ANE Model Stats] : wiredMemory=%ld : csIdentity=%@ : model=%@ : symbolMappings=%@ :programHandle = %llu
+#16@0:8
+^{_NSZone=}16@0:8
+^{ANEProgramInstanceStruct=^v^vQQC^[512c]^Q^{ANEProgramIOInfoStruct}^{ANEProgramIOInfoStruct}C^[512c]^QC^{ANEProgramProcedureStruct}QIQQcQQiC}16@0:8
+addEntriesFromDictionary:
+addObject:
+addSubdirectoryDetails:directoryPath:size:
+addValue:forScalarKey:
+allowAggressivePowerSavingFor:
+allowProcessModelShareFor:
+allowRestrictedAccessFor:
+allowRestrictedAccessFor:entitlementString:
+ane_addWriteModeForPath:
+arrayWithObjects:count:
+attributesOfItemAtPath:error:
+B112@0:8@16@24@32I40B44B48B52I56Q60B68@72i80@84@92B100^@104
+B16@0:8
+B24@0:8:16
+B24@0:8@"Protocol"16
+B24@0:8@16
+B24@0:8#16
+B32@0:8@"NSXPCListener"16@"NSXPCConnection"24
+B32@0:8@16@24
+B32@0:8@16^@24
+B32@0:8@16d24
+B36@0:8@16@24B32
+B36@0:8@16B24@?28
+B48@0:8@16I24Q28I36^@40
+B64@0:8@16@24I32@36i44^I48^@56
+baseModelIdentifierNotFoundForNewInstanceMethod:
+beginRealTimeTaskWithReply:
+c16@0:8
+C16@0:8
+cachedModelAllSegmentsPathFor:csIdentity:
+cachedModelPathFor:csIdentity:
+cachedModelPathFor:csIdentity:useSourceURL:
+cachedModelPathMatchingHash:csIdentity:
+cachedModelRetainNameFor:
+cachedModelRetainNameFor:csIdentity:
+cachedSourceModelStoreNameFor:
+cachedSourceModelStoreNameFor:csIdentity:
+cacheURLIdentifier:%@
+cacheURLIdentifierForModel:useSourceURL:withReply:
+Calling ANECompilerService: modelURL=%@ : sourceURL=%@ : csIdentity=%@ : key=%@ : outputURL=%@ : options=%@
+codeSigningIDFor:processIdentifier:
+compare:
+Compilation failed: error=%@
+Compilation success: attr=%@
+compileAsNeededAndLoadCachedModel:csIdentity:sandboxExtension:options:qos:modelFilePath:modelAttributes:error:
+compiledModelExistsFor:withReply:
+compiledModelExistsMatchingHash:withReply:
+compileModel:sandboxExtension:options:qos:withReply:
+compileModelAt:csIdentity:sandboxExtension:options:tempDirectory:cloneDirectory:outputURL:aotModelBinaryPath:withReply:
+conformsToProtocol:
+connection:handleInvocation:isReply:
+consumeSandboxExtension:forModel:error:
+consumeSandboxExtension:forPath:error:
+containsString:
+copySHA256For:toBuffer:
+copyWithZone:
+Could not create connection to %@ : error=%@
+countByEnumeratingWithState:objects:count:
+createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+createFileAtPath:contents:attributes:
+createModelCacheRetain:
+createProgramInstanceForModel:modelToken:modelFilePath:qos:isPreCompiled:enablePowerSaving:skipPreparePhase:statsMask:memoryPoolID:enableLateLatch:modelIdentityStr:owningPid:cacheUrlIdentifier:aotCacheUrlIdentifier:optOutOfModelMemoryUnwiring:error:
+createProgramInstanceWithWeights:modelToken:qos:baseModelIdentifier:owningPid:numWeightFiles:error:
+createSymbolMappingForProgram:
+dateWithTimeIntervalSince1970:
+dateWithTimeIntervalSinceNow:
+dictionaryWithObjects:forKeys:count:
+doCleanupDirectory:
+doCompileModel:csIdentity:sandboxExtension:options:qos:withReply:
+driverMaskForANEFMask:
+dumpProgramInstance:
+echo:withReply:
+END: %@: %@
+END: %@: %@ : %@ : %@
+END: %@: %@ : %@ : %d
+END: %@: csIdentity=%@ : model=%@ : isPreCompiledModel=%d : programHandle=%llu : intermediateBufferHandle=%llu :wiredMemory=%ld : queueDepth=%d
+END: %@: csIdentity=%@ : model=%@ : programHandle=%llu : intermediateBufferHandle=%llu :wiredMemory=%ld : queueDepth=%d
+endRealTimeTaskWithReply:
+entitlementErrorForMethod:
+enumerateKeysAndObjectsUsingBlock:
+enumeratorAtPath:
+enumeratorAtURL:includingPropertiesForKeys:options:errorHandler:
+errorWithDomain:code:userInfo:
+Failed to enter sandbox: %s
+Failed to remove %@ : error=%@
+failed to resolve tempdir directory: %{darwin.errno}d
+fileExistsAtPath:
+fileExistsAtPath:isDirectory:
+fileNotFoundErrorForMethod:
+filePathForModel:bundleID:
+fileURLWithPath:isDirectory:
+garbageCollectDanglingModelsAtPath:
+getAccessTimeForFilePath:
+getDiskSpaceForBundleID:
+getDiskSpaceItemizedByBundleIDAndPurge:
+getModelBinaryPathFromURLIdentifier:bundleID:
+handleIOKitEvent:
+handleLaunchServicesEvent:userInfo:
+hasPrefix:
+hexStringForString:
+I16@0:8
+initWithBytesNoCopy:length:deallocator:
+initWithDataVaultDirectory:dataVaultStorageClass:buildVersion:tempDirectory:cloneDirectory:
+initWithMachServiceName:
+initWithMachServiceName:interface:delegate:requiresEntitlement:entitlementString:
+initWithModelIdentifier:modelPerfStatsMask:bundleID:
+initWithModelPath:modelKey:modelPerfStatsMask:bundleID:
+initWithName:period:handler:
+initWithServiceName:
+initWithString:
+initWithTemporaryDirectoryPath:cloneDirectoryPath:
+initWithURL:
+initWithURL:createDirectory:
+interfaceWithProtocol:
+invalidModelErrorForMethod:
+invalidModelKeyErrorForMethod:
+isBoolBootArgSetTrue:
+isEqual:
+isEqualToCacheKey:
+isEqualToString:
+isKindOfClass:
+isMemberOfClass:
+isSystemModelPath:
+listener:shouldAcceptNewConnection:
+loadModel:sandboxExtension:options:qos:withReply:
+loadModelNewInstance:options:modelInstParams:qos:withReply:
+markPathAndDirectParentPurgeable:error:
+memoryMapModelAtPath:isPrecompiled:modelAttributes:
+memoryMapModelAtPath:modelAttributes:
+memoryMapWeightAtPath:
+mergeModelCacheStorageInformation:with:
+missingCodeSigningErrorForMethod:
+model.string_id:%llu %u
+model.string_id:%llu %u ok:%u
+model.string_id:%llu status:%u
+numberWithBool:
+numberWithDouble:
+numberWithUnsignedInt:
+numberWithUnsignedInteger:
+numberWithUnsignedLong:
+numberWithUnsignedLongLong:
+objectAtIndex:
+objectAtIndexedSubscript:
+objectForKeyedSubscript:
+pathCsIdentity %@ is not matching csIdentity input%@ for model: %@
+performSelector:
+performSelector:withObject:
+performSelector:withObject:withObject:
+prepareChainingRequest:qos:qIndex:statsMask:error:
+prepareChainingWithModel:options:chainingReq:qos:withReply:
+programCacheKeyWithModel:bundleID:
+programChainingPrepareErrorForMethod:
+programCountForConnection:
+programForConnection:model:bundleID:
+programLoadErrorForMethod:code:
+programLoadNewInstanceErrorForMethod:
+programLoadNewInstanceErrorForMethod:code:
+programPriorityForQoS:
+purgeCompiledModel:withReply:
+purgeCompiledModelMatchingHash:withReply:
+purgeDanglingModelsAt:withReply:
+q16@0:8
+Q16@0:8
+Q24@0:8@16
+qos:%u
+qos:%u model.string_id:%llu cachedModel.length:%lu wiredMemory:%lu
+qos:%u model.string_id:%llu numInputs:%u numOutputs:%u
+qos:%u model.string_id:%llu status:%u
+qos:%u model.string_id:%llu wiredMemory:%lu
+qos:%u status:%u
+queueIndexForQoS:
+Received %@ : ANEServicesInit(0, NULL) returned %d
+Received %@ : Calling ANEServicesInit(0, NULL)
+Received %@ : unsupported
+registerTask:
+Rejecting XPC connection requests from client(%d) : missing entitlement(%@)
+releaseSandboxExtension:(%@) handle:(%lld) failed (%d)
+releaseSandboxExtension:handle:
+removeAllModelsForBundleID:
+removeAllProgramsForConnection:
+removeDirectoryAtPath:
+removeFilePath:ifDate:olderThanSecond:
+removeFilesFromDirectory:notAccessedInSeconds:
+removeFilesFromDirectory:olderThanSeconds:
+removeIfStaleBinary:forModelPath:
+removeItemAtPath:error:
+removeItemAtURL:error:
+removeObjectForKey:
+removeProgramForConnection:model:bundleID:
+removeShapesDirectoryAtPath:
+removeStaleModelsAtPath:
+replacementObjectForXPCConnection:encoder:object:
+reportClient:modelName:
+reportErrorMsg:status:
+reportTelemetryToPPS:playload:
+respondsToSelector:
+saveSourceModelPath:outputModelDirectory:
+scanAllPartitionsForModel:csIdentity:expunge:
+scheduleMaintenanceWithName:directoryPaths:
+serviceWithName:interface:delegate:requiresEntitlement:entitlementString:
+setAccessTime:forModelFilePath:
+setByAddingObjectsFromArray:
+setCacheURLIdentifier:
+setCloneDirectoryPath:
+setDelegate:
+setEntitlementString:
+setExportedInterface:
+setExportedObject:
+setIntermediateBufferHandle:
+setInterruptionHandler:
+setInvalidationHandler:
+setIsNewInstance:
+setNumInputs:
+setNumOutputs:
+setObject:atIndexedSubscript:
+setObject:forKeyedSubscript:
+setPerfStatsMask:
+setProgramHandle:
+setProgramInstance:
+setQueueDepth:
+setRefcount:
+setRemoteObjectInterface:
+setServiceName:
+setTempDirectoryPath:
+setTxn:
+setWiredMemory:
+setWithArray:
+sizeOfDirectoryAtPath:recursionLevel:
+sizeOfModelCacheAtPath:purgeSubdirectories:
+START: %@: %@
+START: %@: %@ : %@
+START: %@: csIdentity=%@ : model=%@ : isPreCompiledModel=%d : existsInCache=%d : coreAnalyticsClientType=%@ StatsMask=%d
+stringByAppendingPathComponent:
+stringByReplacingOccurrencesOfString:withString:
+stringWithContentsOfURL:encoding:error:
+stringWithFormat:
+stringWithUTF8String:
+subpathsOfDirectoryAtPath:error:
+synchronousRemoteObjectProxyWithErrorHandler:
+systemModelPurgeNotAllowedForMethod:
+taskWithName:period:handler:
+timeIntervalSinceDate:
+timeoutErrorForMethod:
+tokenWithAuditToken:modelIdentifier:processIdentifier:
+trimmedModelPath:trimmedPath:
+uniqueFirstLevelSubdirectories:
+unloadModel:options:qos:withReply:
+unregisterTask:
+updateAccessTimeForFilePath:
+updateModelAttributes:state:
+URLByAppendingPathComponent:
+URLByAppendingPathComponent:isDirectory:
+URLForBundleID:
+URLForModel:bundleID:
+URLForModel:bundleID:aotCacheUrlIdentifier:
+URLForModel:bundleID:forAllSegments:
+URLForModel:bundleID:forAllSegments:aotCacheUrlIdentifier:
+URLForModel:bundleID:useSourceURL:
+URLForModel:bundleID:useSourceURL:aotCacheUrlIdentifier:
+URLForModel:bundleID:useSourceURL:forAllSegments:aotCacheUrlIdentifier:
+URLForModelHash:bundleID:
+v16@0:8
+v20@0:8B16
+v20@0:8c16
+v20@0:8C16
+v24@0:8@?<v@?B@"NSError">16
+v24@0:8@?16
+v24@0:8@16
+v24@0:8^{ANEProgramInstanceStruct=^v^vQQC^[512c]^Q^{ANEProgramIOInfoStruct}^{ANEProgramIOInfoStruct}C^[512c]^QC^{ANEProgramProcedureStruct}QIQQcQQiC}16
+v24@0:8q16
+v24@0:8Q16
+v32@0:8@"_ANEModel"16@?<v@?B@"NSError">24
+v32@0:8@"_ANEModel"16@?<v@?B@"NSString"@"NSError">24
+v32@0:8@"NSString"16@?<v@?B@"NSError">24
+v32@0:8@"NSString"16@"NSArray"24
+v32@0:8@"NSString"16@"NSDictionary"24
+v32@0:8@"NSURL"16@?<v@?B>24
+v32@0:8@16@?24
+v32@0:8@16@24
+v36@0:8@"NSXPCConnection"16@"NSInvocation"24B32
+v36@0:8@16@24B32
+v40@0:8@16@24@32
+v40@0:8@16@24Q32
+v44@0:8@"_ANEModel"16@"NSDictionary"24I32@?<v@?B@"NSError">36
+v44@0:8@16@24I32@?36
+v52@0:8@"_ANEModel"16@"NSDictionary"24@"_ANEChainingRequest"32I40@?<v@?B@"NSError">44
+v52@0:8@"_ANEModel"16@"NSDictionary"24@"_ANEModelInstanceParameters"32I40@?<v@?B@"NSDictionary"QQc@"NSString"@"NSError">44
+v52@0:8@"_ANEModel"16@"NSString"24@"NSDictionary"32I40@?<v@?B@"NSDictionary"@"NSString"@"NSError">44
+v52@0:8@"_ANEModel"16@"NSString"24@"NSDictionary"32I40@?<v@?B@"NSDictionary"QQc@"NSString"@"NSError">44
+v52@0:8@16@24@32I40@?44
+v60@0:8@16@24@32@40I48@?52
+v88@0:8@"_ANEModel"16@"NSString"24@"NSString"32@"NSDictionary"40@"NSString"48@"NSString"56@"NSURL"64@"NSString"72@?<v@?B@"NSDictionary"@"NSError">80
+v88@0:8@16@24@32@40@48@56@64@72@?80
+valueForEntitlement:
+Vv16@0:8
+weight:%@
+weightFilePath:%@
+writeToFile:atomically:encoding:error:

@@ -1,0 +1,143 @@
+=== ANE XPC Protocol Methods (extracted from aned binary) ===
+Date: 2026-03-13
+
+--- XPC Service Names ---
+com.apple.appleneuralengine       (unrestricted - no entitlement required)
+com.apple.appleneuralengine.private (restricted - requires entitlement)
+
+--- Protocols Found ---
+_ANEDaemonProtocol           (public XPC interface)
+_ANEDaemonProtocol_Private   (extends _ANEDaemonProtocol, private endpoint)
+_ANEMaintenanceProtocol      (internal maintenance)
+_ANEStorageMaintainerProtocol (storage XPC service)
+_ANECompilerServiceProtocol  (compiler XPC service)
+NSXPCListenerDelegate        (XPC listener callbacks)
+NSXPCConnectionDelegate      (XPC connection callbacks)
+
+--- _ANEServer class implements ---
+_ANEDaemonProtocol
+_ANEDaemonProtocol_Private (which extends _ANEDaemonProtocol)
+
+_ANEServer has 3 XPC service helpers:
+  - unrestricted (com.apple.appleneuralengine)
+  - restricted (com.apple.appleneuralengine.private)
+  - unrestrictedUser (user-level daemon)
+
+--- _ANEDaemonProtocol Methods (reachable from unprivileged process) ---
+compileModel:sandboxExtension:options:qos:withReply:
+loadModel:sandboxExtension:options:qos:withReply:
+loadModelNewInstance:options:modelInstParams:qos:withReply:
+unloadModel:options:qos:withReply:
+compiledModelExistsFor:withReply:
+compiledModelExistsMatchingHash:withReply:
+purgeCompiledModel:withReply:
+purgeCompiledModelMatchingHash:withReply:
+echo:withReply:
+beginRealTimeTaskWithReply:
+endRealTimeTaskWithReply:
+prepareChainingWithModel:options:chainingReq:qos:withReply:
+cacheURLIdentifierForModel:useSourceURL:withReply:
+
+--- _ANEDaemonProtocol_Private Methods (requires entitlement) ---
+compileModelAt:csIdentity:sandboxExtension:options:tempDirectory:cloneDirectory:outputURL:aotModelBinaryPath:withReply:
+getDiskSpaceForBundleID:
+getDiskSpaceItemizedByBundleIDAndPurge:
+getModelBinaryPathFromURLIdentifier:bundleID:
+purgeDanglingModelsAt:withReply:
+
+--- Entitlement Strings Referenced ---
+restrictedAccessEntitlement          (gates private endpoint access)
+adapterWeightsAccessEntitlement      (for weight file operations)
+aggressivePowerSavingEntitlement     (power management)
+modelPurgeInAllPartitionsEntitlement  (system-wide model purge)
+processModelShareAccessEntitlement   (cross-process model sharing)
+secondaryANECompilerServiceAccessEntitlement (secondary compiler)
+compilerServiceAccessEntitlement     (compiler service)
+
+--- Type Encodings for Protocol Methods ---
+v32@0:8@"_ANEModel"16@?<v@?B@"NSError">24
+  -> method(_ANEModel, replyBlock(BOOL, NSError))
+
+v32@0:8@"_ANEModel"16@?<v@?B@"NSString"@"NSError">24
+  -> method(_ANEModel, replyBlock(BOOL, NSString, NSError))
+
+v44@0:8@"_ANEModel"16@"NSDictionary"24I32@?<v@?B@"NSError">36
+  -> method(_ANEModel, NSDictionary, uint, replyBlock(BOOL, NSError))
+
+v52@0:8@"_ANEModel"16@"NSDictionary"24@"_ANEChainingRequest"32I40@?<v@?B@"NSError">44
+  -> method(_ANEModel, NSDictionary, _ANEChainingRequest, uint, replyBlock(BOOL, NSError))
+
+v52@0:8@"_ANEModel"16@"NSDictionary"24@"_ANEModelInstanceParameters"32I40@?<v@?B@"NSDictionary"QQc@"NSString"@"NSError">44
+  -> method(_ANEModel, NSDictionary, _ANEModelInstanceParameters, uint, replyBlock(BOOL, NSDictionary, uint64, uint64, char, NSString, NSError))
+
+v52@0:8@"_ANEModel"16@"NSString"24@"NSDictionary"32I40@?<v@?B@"NSDictionary"@"NSString"@"NSError">44
+  -> method(_ANEModel, NSString, NSDictionary, uint, replyBlock(BOOL, NSDictionary, NSString, NSError))
+
+v52@0:8@"_ANEModel"16@"NSString"24@"NSDictionary"32I40@?<v@?B@"NSDictionary"QQc@"NSString"@"NSError">44
+  -> method(_ANEModel, NSString, NSDictionary, uint, replyBlock(BOOL, NSDictionary, uint64, uint64, char, NSString, NSError))
+
+v88@0:8@"_ANEModel"16@"NSString"24@"NSString"32@"NSDictionary"40@"NSString"48@"NSString"56@"NSURL"64@"NSString"72@?<v@?B@"NSDictionary"@"NSError">80
+  -> method(_ANEModel, NSString, NSString, NSDictionary, NSString, NSString, NSURL, NSString, replyBlock(BOOL, NSDictionary, NSError))
+
+--- XPC Service: ANECompilerService (com.apple.ANECompilerService) ---
+ServiceType: Application (multiple instances)
+Requires: com.apple.ANECompilerService.allow entitlement
+Methods:
+  compileModel:options:ok:error:
+  compileModelAt:csIdentity:key:optionsFilename:tempDirectory:outputURL:saveSourceModelPath:aotModelBinaryPath:isEncryptedModel:options:ok:error:
+  compileModelAt:csIdentity:sandboxExtension:options:tempDirectory:cloneDirectory:outputURL:aotModelBinaryPath:withReply:
+  compileModelJIT:ok:error:
+
+--- XPC Service: ANEStorageMaintainer (com.apple.private.ANEStorageMaintainer) ---
+ServiceType: Application (single instance)
+Requires: com.apple.private.ANEStorageMaintainer.allow entitlement
+Methods:
+  purgeDanglingModelsAt:withReply:
+  getAccessTimeForFilePath:
+  setAccessTime:forModelFilePath:
+  createModelCacheDictionary
+
+--- User-level daemon: aneuserd ---
+Binary: /usr/libexec/aneuserd
+Launchd: /System/Library/LaunchDaemons/com.apple.aneuserd.plist
+MachServices: com.apple.aneuserd
+Runs as: _neuralengine (unprivileged user)
+Sandbox: com.apple.aneuserd.sb
+Entitlements:
+  com.apple.ANECompilerService.allow
+  com.apple.ane.iokit-user-access
+  com.apple.aneuserd.private.allow
+  com.apple.private.ANEStorageMaintainer.allow
+  com.apple.rootless.storage.ane_model_cache
+
+Notes:
+  - aneuserd runs as _neuralengine user (not root like aned)
+  - Has its own XPC endpoint: com.apple.aneuserd
+  - Shares similar protocol surface to aned
+  - User daemon exposes "unrestrictedUser" XPC connections
+  - IOKit access to H11ANEInUserClient and H1xANELoadBalancerClient (no IOSurfaceRootUserClient unlike aned)
+
+--- Access Model Summary ---
+1. com.apple.appleneuralengine (UNRESTRICTED)
+   - No entitlement required to connect
+   - Exposes _ANEDaemonProtocol methods
+   - Any process can compile, load, unload models
+   - Key attack surface for unprivileged access
+
+2. com.apple.appleneuralengine.private (RESTRICTED)  
+   - Requires restrictedAccessEntitlement
+   - Extends with _ANEDaemonProtocol_Private methods
+   - Additional cache management and purge operations
+
+3. com.apple.aneuserd (USER DAEMON)
+   - Runs as _neuralengine user (lower privilege)
+   - Accepts unrestrictedUser XPC connections
+
+4. com.apple.ANECompilerService (XPC SERVICE)
+   - Bundled in framework, launched by aned
+   - Multiple instances allowed
+   - Handles model compilation
+
+5. com.apple.private.ANEStorageMaintainer (XPC SERVICE)
+   - Bundled in framework, launched by aned
+   - Handles storage/cache maintenance
