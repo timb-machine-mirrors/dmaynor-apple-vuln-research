@@ -400,3 +400,142 @@ This is a **kernel extension** (NOT a DEXT) -- it runs in kernel space. Size is 
 ---
 
 *Analysis performed on macOS with IO80211_driverkit-1540.16, firmware Rev 72.11.260 ProximaB1.*
+
+---
+
+## 16. Detailed Sunrise (MediaTek MT7922) Comparison -- Live Data
+
+*Added 2026-03-12 from live system comparison on MacBook Air M5*
+
+### Sunrise DEXTs Present on System
+```
+/System/Library/DriverExtensions/com.apple.AppleSunriseWLAN.dext    (11MB binary)
+/System/Library/DriverExtensions/com.apple.AppleSunriseBluetooth.dext
+```
+
+### Sunrise Entitlements (AppleSunriseWLAN)
+```
+com.apple.developer.driverkit                                   = true
+com.apple.developer.driverkit.allow-any-userclient-access       = true   <-- DANGEROUS
+com.apple.developer.driverkit.family.networking                  = true
+com.apple.developer.driverkit.transport.pci                     = true
+com.apple.developer.driverkit.transport.pci.bridge              = true   <-- PCI bridge access
+com.apple.private.custom-coredump-location                      = "wifi-sunrise-dextcrash-%P.%T.core"
+com.apple.private.driverkit.driver-launch-configuration         = true
+com.apple.private.enable-coredump-on-panic                      = "wifi-sunrise-dext"
+com.apple.private.wifi.driverkit                                = true
+com.apple.security.exception.files.absolute-path.read-write     = ["/cores/"]  <-- FS write
+```
+
+**Key difference:** Sunrise has `allow-any-userclient-access` + filesystem write to `/cores/` +
+PCI bridge access. Centauri has NONE of these. Sunrise also lacks `com.apple.security.app-sandbox`
+which all Centauri DEXTs have.
+
+### Sunrise Binary Intelligence Leaks
+
+The 11MB SunriseWLAN binary leaks extensive internal source paths:
+```
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/chips/mt7922/mt7922.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/chips/mt7922/dbg_mt7922.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/chips/common/cmm_asic_connac2x.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/chips/common/dbg_connac2x.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/chips/common/fw_dl.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/drv_hostapd/hostapd/src/ap/beacon.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/os/dale/gl_init.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/awdl/awdl_data_engine.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/MTK/awdl/awdl_dev.c
+/AppleInternal/.../AppleSunriseWLAN_driverkit/Apple/AppleSunriseWLAN.cpp
+/AppleInternal/.../AppleSunriseWLAN_driverkit/Apple/AppleSunriseWLANAWDLInterface.cpp
+/AppleInternal/.../AppleSunriseWLAN_driverkit/AppleSunriseKext/AppleSunriseHALClient_user.cpp
+```
+
+This reveals:
+- MediaTek source is organized under `MTK/` with chip-specific code in `MTK/chips/mt7922/`
+- Full hostapd (access point daemon) is embedded: `MTK/drv_hostapd/hostapd/src/ap/beacon.c`
+- ConnAC 2.x architecture (MediaTek's connectivity acceleration platform)
+- AWDL support bolted onto MTK driver stack
+- Even specific line numbers are leaked: `mt7922.c:2343`, `mt7922.c:2361`, etc.
+
+**Centauri comparison:** Zero source paths leaked from any Centauri binary. Zero.
+
+### Sunrise ATE/Test Mode Strings
+```
+RF Test ATE fgTestMode=%u
+ATESTART
+SwTestMode
+TpTestMode
+```
+
+These indicate manufacturing RF test interfaces (ATE = Automated Test Equipment) are compiled
+into the production Sunrise binary. `ATESTART` is a command string that could potentially
+activate RF test mode.
+
+**Centauri comparison:** No ATE, test mode, or RF test strings found in any Centauri binary.
+
+### Sunrise Debug Functions
+```
+wlanDebugInit
+wlanUpdateChannelTable
+```
+
+Plus extensive error/info logging with formatted strings revealing internal state machine names
+and protocol implementation details.
+
+**Centauri comparison:** No debug function names or formatted debug strings found.
+
+### Sunrise WPA/Hostapd Code Embedded
+The Sunrise binary contains full WPA/hostapd protocol implementation:
+```
+WPA: KCK not set - cannot calculate MIC
+WPA: IP Address Allocation in EAPOL-Key
+hostapd_build_ap_extra_ies
+BSS Load: Invalid BSS load update configuration
+hostapd_ht_operation_update
+ieee802_11_build_ap_params
+Failed to allocate PTKSA cache
+wpa_validate_wpa_ie_offload
+MLME-AUTHENTICATE.indication
+MLME-DEAUTHENTICATE.indication
+MLME-ASSOCIATE.indication
+MLME-REASSOCIATE.indication
+MLME-DISASSOCIATE.indication
+```
+
+This means the entire WPA authentication state machine and SoftAP beacon construction
+runs in the host-side DEXT. Any parsing bug in WPA IE validation, EAPOL handling, or
+beacon construction is exploitable from the host side.
+
+**Centauri comparison:** No WPA/hostapd code in host DEXT. Protocol processing runs on the
+Centauri coprocessor, behind the Airship transport boundary. Host-side attack surface is
+limited to the Airship message parsing, not full 802.11 protocol parsing.
+
+### Quantitative Comparison Summary
+
+| Metric | Centauri (Alpha+Beta+Control) | Sunrise WLAN |
+|--------|------|---------|
+| Total host binary size | 396KB (3 x 132KB) | 11MB (1 binary) |
+| Source path strings | 0 | 20+ unique files |
+| ATE/test mode strings | 0 | 4 (ATESTART, SwTestMode, etc.) |
+| Debug function names | 0 | 2+ (wlanDebugInit, etc.) |
+| WPA/hostapd code in host | NO | YES (full hostapd) |
+| UserClient gating | Entitlement-required | Open to any process |
+| App sandbox | YES (all DEXTs) | NO |
+| Filesystem write exceptions | NONE | /cores/ |
+| PCI bridge access | NO | YES |
+| Process isolation | 3 separate processes | 1 monolithic process |
+| Protocol parsing in host | Airship messages only | Full 802.11 + WPA + hostapd |
+
+### Security Posture Verdict
+
+Centauri represents a **generational security improvement** over Sunrise:
+
+1. **Attack surface reduction:** ~28x smaller host binary, protocol parsing moved to coprocessor
+2. **Access control:** Entitlement-gated vs open UserClient access
+3. **Information leakage:** Zero strings vs extensive internal source/function leaks
+4. **Fault isolation:** 3 sandboxed processes vs 1 unsandboxed monolith
+5. **Test interface elimination:** No ATE/debug modes vs active manufacturing test code
+
+The primary remaining concern is the **opacity of the Centauri coprocessor firmware** -- by
+moving protocol processing onto the chip, Apple has reduced host attack surface but concentrated
+risk in firmware that is harder to audit. The IOMMU/DART configuration for the Centauri PCIe
+endpoint is now the critical security boundary if the chip firmware is compromised via OTA attack.
