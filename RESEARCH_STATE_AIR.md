@@ -37,7 +37,7 @@
 - [x] AirshipCentauriHelperBootUserClient — sendImage + readRegister/writeRegister → WriteMem32/ReadMem32 MMIO, register name gating via getRegisterNameForSelector
 - [x] Map PCI BAR — BAR0 config, BAR1 64-bit prefetchable at 0x18200000000, VSEC at 0x298
 - [x] Document CentauriControl findings — findings-air-m5/hw/centauri-control-deep-dive.md
-- [ ] IOServiceOpen probe for Control UserClients (NOT YET TESTED — critical gap)
+- [x] IOServiceOpen probe for Control UserClients — ALL 1,290 attempts BLOCKED (kIOReturnNotPermitted + kIOReturnNotPrivileged), WriteMem32/ReadMem32/sendImage structurally unreachable from userspace
 
 ## Phase 8.4: Thunderbolt 4 Attack Surface ✅ COMPLETE
 - [x] Enumerate TB4 IOKit service tree — 2x NHIType7, Type7 controllers, USB4 v2

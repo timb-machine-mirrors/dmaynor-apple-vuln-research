@@ -289,15 +289,43 @@ Exported method to trigger chip panic. Access control needs verification.
 | Error handling | DEXT crash → kernel panic | Graceful recovery + reenumeration |
 | Debug code | JTAG, ATE, MFG in production | CentauriDebugTransportTest |
 
-### CRITICAL GAP: IOServiceOpen Not Yet Tested
+### IOServiceOpen Probe Results ✅ TESTED
 
-The WiFi probe confirmed all CentauriAlpha services are blocked from unprivileged. **CentauriControl's UserClients have NOT been tested.** The BootUserClient, MemregionUserClient, InterfaceUserClient, and TimesyncUserClient on the Control function need explicit IOServiceOpen testing.
+**1,290 IOServiceOpen attempts from unprivileged (UID 501): ALL BLOCKED.**
+
+| Service | Error | Mechanism |
+|---------|-------|-----------|
+| **CentauriControl** | `kIOReturnNotPermitted` (0xe00002e2) | No NewUserClient — structurally unreachable |
+| **AirshipDriverDKControl** | `kIOReturnNotPermitted` (0xe00002e2) | No NewUserClient — structurally unreachable |
+| **CentauriControlRemoteInterface** | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement: `com.apple.driver.centauri.publish` |
+| **AirshipDriverDKAlpha** | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement check |
+| **AirshipDriverDKBeta** | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement check |
+| **CentauriDebug** (×3) | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement check |
+| **CoProcBinaryLogger** | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement check |
+| **CCPluginNub*** (×3) | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement check |
+| **IO80211ReporterProxy** | `kIOReturnNotPrivileged` (0xe00002bc) | Entitlement check |
+| **CoreCapture pipes** | `kIOReturnExclusiveAccess` / `NotPrivileged` | Locked or entitlement-gated |
+
+**Error distribution across all 1,290 attempts:**
+- `kIOReturnNotPermitted` (0xe00002e2): 384 — service has no user client factory
+- `kIOReturnNotPrivileged` (0xe00002bc): 897 — entitlement/privilege check rejected
+- `kIOReturnExclusiveAccess` (0xe00002c7): 9 — already held by system daemon
+
+**Key finding**: CentauriControl and AirshipDriverDKControl don't even implement NewUserClient for external callers. The BootUserClient (readRegister/writeRegister/sendImage), InterfaceUserClient (startRx/startTx), MemregionUserClient (memregion_map/unmap), and TimesyncUserClient are ONLY instantiated by the DriverKit server process itself (same-process, same CDHash). They are structurally inaccessible from userspace.
+
+**Attack surface reassessment**: The WriteMem32/ReadMem32 and sendImage primitives documented in H1/H2 are NOT reachable from unprivileged. They require either:
+1. Compromise of the AppleCentauriControl DEXT process (CDHash: `e39417f4dc9faae9555e03d5f273c7d25f2b3fcb`)
+2. An entitlement granting `com.apple.driver.centauri.publish` (for RemoteInterface only)
+3. A kernel bug that bypasses IOUserService gating
+
+Probe tool: `tools/custom/air-m5-centauri-control-probe/centauri_control_probe.c`
+Raw results: `artifacts/air-m5/centauri-control/probe_results.txt`
 
 ## Recommended Next Steps
 
-1. **IOServiceOpen probe for Control UserClients** — determine if readRegister/writeRegister/sendImage are reachable
-2. **Binary analysis of getRegisterNameForSelector** — enumerate register whitelist
-3. **SART state monitoring** — when is DMA protection active/inactive?
-4. **insecure.im4m analysis** — what does this manifest allow?
-5. **ftab.bin parser fuzzing** — target chip bootloader
-6. **Coex PCAP capture** — analyze arbitration data for info leakage
+1. **Binary analysis of getRegisterNameForSelector** — enumerate register whitelist (accessible post-DEXT compromise)
+2. **SART state monitoring** — when is DMA protection active/inactive?
+3. **insecure.im4m analysis** — what does this manifest allow?
+4. **ftab.bin parser fuzzing** — target chip bootloader via OTA/firmware update path
+5. **Coex PCAP capture** — analyze arbitration data for info leakage
+6. **DEXT process compromise vectors** — sandbox escapes, IPC fuzzing of inter-DEXT communication

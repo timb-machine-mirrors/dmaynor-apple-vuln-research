@@ -1,0 +1,2028 @@
+======================================================================
+CentauriControl IOServiceOpen Probe — MacBook Air M5
+======================================================================
+UID: 501  EUID: 501  PID: 40738
+Purpose: Test unprivileged access to CentauriControl UserClients
+Target: Centauri N1 Control (PCI 0x1901106b) UserClients
+----------------------------------------------------------------------
+
+
+### PHASE 1: Primary CentauriControl Services ###
+
+=== CentauriControl (main control service) (IOUserClass: CentauriControl) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== AirshipDriverDKControl (Boot/Interface/Memregion/Timesync host) (IOUserClass: AirshipDriverDK) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== CentauriControlRemoteInterface (inter-driver, entitlement-gated) (IOUserClass: CentauriControlRemoteInterface) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+
+### PHASE 2: Specific UserClient Classes ###
+
+=== CentauriControlUserClient (direct control dispatch) (IOUserClass: CentauriControlUserClient) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== BootUserClient (sendImage/readRegister/writeRegister) (IOUserClass: AirshipCentauriHelperBootUserClient) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=4): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=5): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=6): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=7): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+    IOServiceOpen(type=4): 0xe00002e2 (unknown)
+    IOServiceOpen(type=5): 0xe00002e2 (unknown)
+    IOServiceOpen(type=6): 0xe00002e2 (unknown)
+    IOServiceOpen(type=7): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== InterfaceUserClient (startRx/startTx/flushTx) (IOUserClass: AirshipCentauriHelperInterfaceUserClient) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== MemregionUserClient (memregion_map/unmap/activate) (IOUserClass: AirshipCentauriHelperMemregionUserClient) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== TimesyncUserClient (time sync) (IOUserClass: AirshipCentauriHelperTimesyncUserClient) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+
+### PHASE 3: IOUserUserClient Instances ###
+
+=== All IOUserUserClient instances (potential UserClient dispatch targets) ===
+  --- 0 Centauri-related IOUserUserClient instance(s) tested ---
+
+
+### PHASE 4: CoreCapture Services ###
+
+=== CoreCapture Services (CCIOService/CCLogPipe/CCDataPipe/CCFaultReporter) ===
+
+  [0] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [1] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [2] CCDataStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [3] CCFaultReporter (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [5] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [7] CCDataStream (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [8] CCFaultReporter (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [10] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [12] CCDataStream (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [13] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] CCFaultReporter (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [15] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [16] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [17] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [19] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [20] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [21] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [22] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [24] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriControl)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [25] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [26] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [27] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [28] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [29] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [30] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [31] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [32] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [33] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [34] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [35] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [36] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriBeta)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [37] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [38] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [39] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [40] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [41] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [42] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [43] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [44] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [45] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [46] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [47] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [48] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [49] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [50] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [51] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [52] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [53] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [54] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [55] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [56] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [57] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [58] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [59] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [60] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [61] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [62] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [63] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [64] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [65] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [66] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [67] CCLogStream (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [68] CCPipe (class=CCIOService, server=com.apple.driver.AppleCentauriAlpha)
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+  --- 69 Centauri CoreCapture instance(s) tested ---
+
+
+### PHASE 5: Supplementary Services ###
+
+=== CoProcBinaryLogger (firmware log extraction) (IOUserClass: CoProcBinaryLogger) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== CentauriDebug (debug subsystem) (IOUserClass: CentauriDebug) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=2): 0xe00002c7 (kIOReturnExclusiveAccess)
+    IOServiceOpen(type=3): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+    IOServiceOpen(type=2): 0xe00002e2 (unknown)
+    IOServiceOpen(type=3): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+=== CentauriControlSystemEvents (system event handler) (IOUserClass: CentauriControlSystemEvents) ===
+
+  [0] IOUserDockChannelSerial
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [1] CentauriAlpha
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [2] AirshipDriverDKAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [3] CentauriControlRemoteInterface
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [4] CentauriControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [5] CCPluginNubAlpha
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [6] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [7] AirshipDriverDKControl
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [8] CoProcBinaryLogger
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [9] IO80211ReporterProxy
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [10] CCPluginNubControl
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [11] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [12] CentauriBeta
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [13] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [14] AirshipDriverDKBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+
+  [15] CCPluginNubBeta
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [16] CentauriDebug
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [17] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [18] CentauriDebugPluginCC
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [19] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [20] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [21] CentauriSubsystemPCI
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [22] AppleWLANDriver
+    IOServiceOpen(type=0): 0xe00002bc (kIOReturnNotPrivileged)
+    IOServiceOpen(type=1): 0xe00002bc (kIOReturnNotPrivileged)
+
+  [23] IOUserBluetoothSerialDriver
+    IOServiceOpen(type=0): 0xe00002e2 (unknown)
+    IOServiceOpen(type=1): 0xe00002e2 (unknown)
+  --- 24 instance(s) tested ---
+
+======================================================================
+SUMMARY
+======================================================================
+Total IOServiceOpen attempts: 1290
+Connections opened:           0
+Connections blocked:          1290
+
+All CentauriControl UserClients blocked from unprivileged.
+DriverKit IOUserService gating is effective.
+======================================================================
