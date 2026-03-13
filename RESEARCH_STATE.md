@@ -226,7 +226,7 @@
 - [x] Document findings — findings/os/agx-userclient-probing.md
 
 ### 7.3 Apple Intelligence Live Validation
-- [ ] Monitor intelligenceflowd logs during normal Siri query (baseline)
+- [~] Monitor intelligenceflowd logs during normal Siri query (baseline)
 - [ ] Test preference injection persistence — inject, verify daemon reads modified prefs
 - [ ] Monitor tool execution decisions in logs with/without injected prefs
 - [ ] Test prompt injection payload delivery via crafted Note/Reminder content
