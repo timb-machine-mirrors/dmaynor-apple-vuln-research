@@ -1,7 +1,7 @@
 # Research State — MacBook Air M5 (T8142)
 
 ## Status: IN_PROGRESS
-## Current Phase: 17 — Unexplored Kernel Interfaces & Vulnerability Synthesis
+## Current Phase: 18 — Unexplored Kernel Syscall Interfaces & Process Manipulation
 ## Last Updated: 2026-03-13
 
 ---
@@ -426,3 +426,27 @@
 - [x] Documented well-hardened components (16+ properly secured surfaces)
 - [x] Cross-platform comparison (Air vs Neo)
 - [x] Document — findings-air-m5/analysis/vulnerability-synthesis.md
+
+## Phase 18: Unexplored Kernel Syscall Interfaces & Process Manipulation
+
+### 18.1 Exotic Syscall Probing
+- [~] Probe memorystatus_control (440) — Jetsam manipulation from unprivileged (set limits, force kills on other processes)
+- [ ] Probe kas_info (439) — KASLR slide leak potential
+- [ ] Probe persona syscalls (340-344) — persona_get/persona_switch, identity switching
+- [ ] Probe work_interval_create (539) — real-time scheduling from unprivileged
+- [ ] Probe coalition syscalls (527-530) — process group manipulation
+- [ ] Probe grab_pgo (491) — profile-guided optimization data extraction
+- [ ] Probe shared_region_map_and_slide_2_np (536) — shared region manipulation
+- [ ] Document findings — findings-air-m5/os/exotic-syscall-probing.md
+
+### 18.2 kperf/ktrace Unprivileged Probing
+- [ ] Test kperf_action/kperf_timer from unprivileged — hardware performance counter access
+- [ ] Test kdebug_trace from unprivileged — kernel debug tracing
+- [ ] Test stackshot from unprivileged — kernel stack snapshots
+- [ ] Assess side-channel potential of any accessible counters
+
+### 18.3 Process Manipulation Primitives
+- [ ] Test posix_spawn attribute injection — can we influence other processes' spawn attributes?
+- [ ] Test exception port manipulation — Mach exception port setting on own task
+- [ ] Test thread_set_state on own threads — register manipulation for ROP gadget setup
+- [ ] Test coalition_info — cross-coalition information disclosure
