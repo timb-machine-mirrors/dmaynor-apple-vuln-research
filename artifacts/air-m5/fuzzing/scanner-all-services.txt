@@ -1,0 +1,349 @@
+=== AppleKeyStore ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[1/21] Scanning AppleKeyStore (sel 0-20)...
+
+========================================
+Service: AppleKeyStore (UserClient: AppleKeyStoreUserClient)
+Priority: P0
+OPENED successfully
+Active selectors: 21 / 21 probed
+Non-standard responses: 7
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      SUCCESS           150  SUCCESS           111  SUCCESS           103  SUCCESS           101  SUCCESS           102  SUCCESS            79
+1      SUCCESS          5193  SUCCESS           212  SUCCESS           193  SUCCESS           193  SUCCESS           190  SUCCESS           195
+2      BadArg             10  BadArg              4  BadArg              3  BadArg              3  BadArg              2  BadArg              3
+3      BadArg              4  NotPrivileged       3  BadArg              2  BadArg              4  BadArg              3  BadArg              2
+4      BadArg              2  NotPrivileged       3  BadArg              2  BadArg              3  BadArg              2  BadArg              2
+5      NotPrivileged       2  NotPrivileged       2  NotPrivileged       3  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+6      BadArg              3  BadArg              2  BadArg              2  BadArg              3  BadArg              2  BadArg              3
+7      BadArg              2  BadArg              2  BadArg              2  BadArg              2  BadArg              2  BadArg              2
+8      NotPermitted        2  NotPermitted        3  BadArg              2  NotPermitted        2  NotPermitted        2  BadArg              2  [NON-STANDARD]  [NotPermitted:no-args]  [NotPermitted:scalar-1]  [NotPermitted:struct-64z]  [NotPermitted:struct-256r]
+9      BadArg              3  BadArg              2  NotPermitted        2  BadArg              2  BadArg              3  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-4]
+10     BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              0  BadArg              1
+11     BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+12     BadArg              2  BadArg              2  NotPermitted        3  BadArg              2  BadArg              2  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-4]
+13     BadArg              2  NotPermitted        3  BadArg              2  BadArg              2  BadArg              2  BadArg              2  [NON-STANDARD]  [NotPermitted:scalar-1]
+14     BadArg              1  BadArg              1  BadArg              1  BadArg              2  BadArg              1  BadArg              1
+15     BadArg              2  BadArg              2  BadArg              3  BadArg              3  BadArg              2  BadArg              3
+16     SUCCESS             1  SUCCESS             0  SUCCESS             1  SUCCESS             2  SUCCESS             1  SUCCESS             1
+17     Other              69  Other              61  BadArg              6  Other              58  Other              63  BadArg              3  [NON-STANDARD]
+18     BadArg              2  BadArg              2  NotPermitted        2  BadArg              3  BadArg              2  BadArg              1  [NON-STANDARD]  [NotPermitted:scalar-4]
+19     NotPermitted        2  NotPermitted        2  NotPermitted        2  NotPermitted        2  NotPermitted        2  NotPermitted        2  [NON-STANDARD]  [NotPermitted:no-args]  [NotPermitted:scalar-1]  [NotPermitted:scalar-4]  [NotPermitted:struct-64z]  [NotPermitted:struct-256r]  [NotPermitted:combined]
+20     NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 21 total active selectors
+---
+=== AppleFDEKeyStore ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[2/21] Scanning AppleFDEKeyStore (sel 0-20)...
+
+========================================
+Service: AppleFDEKeyStore (UserClient: AppleFDEKeyStoreUserClient)
+Priority: P0
+OPENED successfully
+Active selectors: 21 / 21 probed
+Non-standard responses: 5
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      SUCCESS             2  SUCCESS             1  SUCCESS             1  SUCCESS             1  SUCCESS             2  SUCCESS             1
+1      SUCCESS             2  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  [NON-STANDARD]
+2      NotPrivileged       1  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+3      NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  [NON-STANDARD]
+4      NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+5      NotOpen             1  NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             1  [NON-STANDARD]
+6      NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+7      NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1
+8      NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+9      NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1
+10     NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       0
+11     NotPrivileged       1  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+12     NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0
+13     NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+14     NotPrivileged       1  NotPrivileged       0  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1
+15     NotOpen             0  NotOpen             1  NotOpen             1  NotOpen             1  NotOpen             0  NotOpen             1  [NON-STANDARD]
+16     NotPrivileged       1  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+17     NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+18     NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1
+19     NotPrivileged       0  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+20     NotPrivileged       1  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 21 total active selectors
+---
+=== AppleMobileFileIntegrity ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[3/21] Scanning AppleMobileFileIntegrity (sel 0-20)...
+
+========================================
+Service: AppleMobileFileIntegrity (UserClient: AppleMobileFileIntegrity)
+Priority: P0
+OPENED successfully
+Active selectors: 15 / 21 probed
+Non-standard responses: 1
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+2      BadArg             21  BadArg              1  BadArg              0  Other              20  BadArg              1  BadArg              1  [NON-STANDARD]
+3      BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+4      SUCCESS             1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+5      BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+6      BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+7      BadArg              6  BadArg              1  BadArg              0  BadArg             21  BadArg              1  BadArg              0
+9      BadArg              0  NotPrivileged       2  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+10     NotPrivileged       2  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+11     BadArg              1  NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+12     NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+13     NotPrivileged       1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+14     NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+15     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+16     BadArg              1  SUCCESS             5  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+17     SUCCESS             5  BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 15 total active selectors
+---
+=== AppleAPFSContainer ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[6/21] Scanning AppleAPFSContainer (sel 0-20)...
+
+========================================
+Service: AppleAPFSContainer (UserClient: AppleAPFSUserClient)
+Priority: P1
+OPENED successfully
+Active selectors: 21 / 21 probed
+Non-standard responses: 1
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      BadArg              4  BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+1      BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+2      BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              1
+3      Other              38  BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              1  [NON-STANDARD]
+4      BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              0
+5      NotPrivileged       2  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+6      BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+7      BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+8      BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+9      BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+10     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+11     BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              0
+12     BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+13     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              0
+14     BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+15     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+16     BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+17     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+18     BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+19     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+20     BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 21 total active selectors
+---
+=== AppleAuthCP ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[7/21] Scanning AppleAuthCP (sel 0-20)...
+
+========================================
+Service: AppleAuthCP (UserClient: AppleAuthCPUserClient)
+Priority: P1
+OPENED successfully
+Active selectors: 21 / 21 probed
+Non-standard responses: 0
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      NotPrivileged       5  BadArg              1  BadArg              0  NotPrivileged       1  NotPrivileged       1  BadArg              1
+1      NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+2      BadArg              0  NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+3      BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+4      BadArg              0  NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+5      BadArg              1  NotPrivileged       0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+6      NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+7      NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+8      BadArg              1  NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+9      BadArg              0  NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+10     BadArg              0  NotPrivileged       1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+11     NotPrivileged       0  BadArg              1  BadArg              1  NotPrivileged       0  BadArg              1  BadArg              1
+12     BadArg              0  NotPrivileged       2  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+13     NotPrivileged       0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+14     BadArg              0  NotPrivileged       2  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+15     BadArg              0  NotPrivileged       1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+16     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+17     NotPrivileged       1  BadArg              1  BadArg              1  NotPrivileged       0  BadArg              1  BadArg              1
+18     NotPrivileged       0  BadArg              1  BadArg              1  NotPrivileged       1  BadArg              0  BadArg              1
+19     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+20     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 21 total active selectors
+---
+=== AppleMobileApNonce ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[9/21] Scanning AppleMobileApNonce (sel 0-20)...
+
+========================================
+Service: AppleMobileApNonce (UserClient: AppleMobileApNonceUserClient)
+Priority: P1
+OPENED successfully
+Active selectors: 21 / 21 probed
+Non-standard responses: 0
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      NotPrivileged       7  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+1      NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1
+2      NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+3      NotPrivileged       2  NotPrivileged       1  NotPrivileged       1  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+4      NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+5      NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1
+6      NotPrivileged       3  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+7      NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+8      NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1
+9      NotPrivileged       4  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+10     NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1
+11     NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+12     NotPrivileged       4  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1
+13     NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+14     NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+15     NotPrivileged       3  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2
+16     NotPrivileged       2  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+17     NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+18     NotPrivileged       3  NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2
+19     NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+20     NotPrivileged       2  NotPrivileged       2  NotPrivileged       1  NotPrivileged       2  NotPrivileged       2  NotPrivileged       2
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 21 total active selectors
+---
+=== IOSurfaceRoot ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[11/21] Scanning IOSurfaceRoot (sel 0-20)...
+
+========================================
+Service: IOSurfaceRoot (UserClient: IOSurfaceRootUserClient)
+Priority: P1
+OPENED successfully
+Active selectors: 21 / 21 probed
+Non-standard responses: 0
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      BadArg              3  BadArg              1  BadArg              1  BadArg              1  BadArg              1  BadArg              0
+1      BadArg              0  BadArg              1  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+2      BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+3      BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+4      BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              0
+5      BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+6      BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+7      BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+8      BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              0  BadArg              1
+9      BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+10     BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+11     BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+12     BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+13     BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+14     BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+15     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1
+16     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+17     BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1
+18     BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1
+19     BadArg              1  BadArg              0  BadArg              1  SUCCESS             2  BadArg              1  BadArg              0
+20     BadArg              1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 21 total active selectors
+---
+=== AppleSMC ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[13/21] Scanning AppleSMC (sel 0-20)...
+
+========================================
+Service: AppleSMC (UserClient: AppleSMCClient)
+Priority: P2
+OPENED successfully
+Active selectors: 3 / 21 probed
+Non-standard responses: 0
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      SUCCESS            10  BadArg              3  BadArg              2  SUCCESS             3  SUCCESS             3  BadArg              1
+1      SUCCESS             3  BadArg              1  BadArg              2  SUCCESS             1  SUCCESS             0  BadArg              2
+2      BadArg              3  BadArg              1  BadArg              1  BadArg              2  BadArg              1  BadArg              2
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 3 total active selectors
+---
+=== IOReportHub ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[14/21] Scanning IOReportHub (sel 0-20)...
+
+========================================
+Service: IOReportHub (UserClient: IOReportUserClient)
+Priority: P2
+OPENED successfully
+Active selectors: 5 / 21 probed
+Non-standard responses: 2
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      SUCCESS             3  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+1      SUCCESS             1  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              1
+2      BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              1  BadArg              0
+3      BadArg              0  NotOpen             2  BadArg              1  BadArg              1  BadArg              0  BadArg              1  [NON-STANDARD]
+4      Other               1  BadArg              0  BadArg              1  BadArg              1  BadArg              0  BadArg              1  [NON-STANDARD]
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 5 total active selectors
+---
+=== AppleCLPC ===
+=== IOKit UserClient Scanner (M5/T8142) ===
+Platform: MacBook Air M5 (Mac17,3)
+Max selector: 20, Variations: 6
+
+[15/21] Scanning AppleCLPC (sel 0-20)...
+
+========================================
+Service: AppleCLPC (UserClient: AppleCLPCUserClient)
+Priority: P2
+OPENED successfully
+Active selectors: 10 / 21 probed
+Non-standard responses: 0
+
+Sel    no-args            us  scalar-1           us  scalar-4           us  struct-64z         us  struct-256r        us  combined           us  Flags
+0      NotPrivileged       5  NotPrivileged       2  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       1
+1      BadArg              1  BadArg              0  BadArg              1  BadArg              0  BadArg              1  BadArg              0
+2      NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+3      NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+4      NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0
+5      NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1
+6      NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+7      NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1  NotPrivileged       0
+8      NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       1
+9      NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       1  NotPrivileged       0  NotPrivileged       0
+
+========================================
+SUMMARY: Scanned 1 services, 1 opened, 10 total active selectors
+---

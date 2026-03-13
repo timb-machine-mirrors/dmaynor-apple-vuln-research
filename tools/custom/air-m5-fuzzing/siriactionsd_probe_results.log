@@ -1,0 +1,234 @@
+
+========================================
+PHASE 1: Raw XPC Connection Probe
+========================================
+
+--- Probing endpoint: com.apple.siriactionsd.xpc ---
+  [OK] Connection resumed (pid audit token will be checked)
+  [OK] Got remote object proxy: __NSXPCInterfaceProxy_NSObject
+  respondsToSelector(ping) = NO
+  respondsToSelector(version) = NO
+  respondsToSelector(getVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(getNumberOfVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(defaultStaccatoActionWithCompletion:) = NO
+  respondsToSelector(fetchAvailableStaccatoActions:) = NO
+  respondsToSelector(updateAppShortcutsWithCompletion:) = NO
+  respondsToSelector(obliterateShortcuts:) = NO
+
+--- Probing endpoint: com.apple.siri.VoiceShortcuts.xpc ---
+  [EVENT] Connection invalidated
+  [OK] Connection resumed (pid audit token will be checked)
+  [OK] Got remote object proxy: __NSXPCInterfaceProxy_NSObject
+  respondsToSelector(ping) = NO
+  respondsToSelector(version) = NO
+  respondsToSelector(getVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(getNumberOfVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(defaultStaccatoActionWithCompletion:) = NO
+  respondsToSelector(fetchAvailableStaccatoActions:) = NO
+  respondsToSelector(updateAppShortcutsWithCompletion:) = NO
+  respondsToSelector(obliterateShortcuts:) = NO
+
+--- Probing endpoint: com.apple.shortcuts.run ---
+  [EVENT] Connection invalidated
+  [OK] Connection resumed (pid audit token will be checked)
+  [EVENT] Connection invalidated
+  [OK] Got remote object proxy: __NSXPCInterfaceProxy_NSObject
+  respondsToSelector(ping) = NO
+  respondsToSelector(version) = NO
+  respondsToSelector(getVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(getNumberOfVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(defaultStaccatoActionWithCompletion:) = NO
+  respondsToSelector(fetchAvailableStaccatoActions:) = NO
+  respondsToSelector(updateAppShortcutsWithCompletion:) = NO
+  respondsToSelector(obliterateShortcuts:) = NO
+
+--- Probing endpoint: com.apple.shortcuts.view-service ---
+  [OK] Connection resumed (pid audit token will be checked)
+  [EVENT] Connection invalidated
+  [OK] Got remote object proxy: __NSXPCInterfaceProxy_NSObject
+  respondsToSelector(ping) = NO
+  respondsToSelector(version) = NO
+  respondsToSelector(getVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(getNumberOfVoiceShortcutsWithCompletion:) = NO
+  respondsToSelector(defaultStaccatoActionWithCompletion:) = NO
+  respondsToSelector(fetchAvailableStaccatoActions:) = NO
+  respondsToSelector(updateAppShortcutsWithCompletion:) = NO
+  respondsToSelector(obliterateShortcuts:) = NO
+
+========================================
+PHASE 2: VCVoiceShortcutManagerXPCInterface Probe
+========================================
+  [OK] Found VCVoiceShortcutManagerXPCInterface protocol
+  Required instance methods: 79
+    getSiriAutoShortcutsEnablementForBundleIdentifier:completion:  types=v32@0:8@16@?24
+    removeAllSerializedParametersForQueryName:completion:  types=v32@0:8@16@?24
+    archiveAction:withActionMetadata:completion:  types=v40@0:8@16@24@?32
+    getSuggestedShortcutsWithLimit:completion:  types=v32@0:8q16@?24
+    checkTriggerStateWithIdentifier:completion:  types=v32@0:8@16@?24
+    getConfiguredTriggerDescriptionsWithCompletion:  types=v24@0:8@?16
+    postNotificationWithRequest:presentationMode:runningContext:  types=v40@0:8@16Q24@32
+    getSiriPodcastsDatabaseURLWithCompletion:  types=v24@0:8@?16
+    storeSerializedParameters:forAppEntityIdentifier:queryName:badgeType:completion:  types=v56@0:8@16@24@32Q40@?48
+    requestDataMigration:  types=v24@0:8@?16
+    sendAceCommandDictionary:completion:  types=v32@0:8@16@?24
+    serializedParametersForAppEntityIdentifier:completion:  types=v32@0:8@16@?24
+    loadDataWithItemProviderRequestMetadata:type:completion:  types=v40@0:8@16@24@?32
+    defaultStaccatoActionWithCompletion:  types=v24@0:8@?16
+    loadFileURLWithItemProviderRequestMetadata:type:openInPlace:completion:  types=v44@0:8@16@24B32@?36
+    getOnScreenContentWithOptions:completion:  types=v32@0:8@16@?24
+    obliterateShortcuts:  types=v24@0:8@?16
+    getVoiceShortcutsForAppWithBundleIdentifier:completion:  types=v32@0:8@16@?24
+    getVoiceShortcutsWithCompletion:  types=v24@0:8@?16
+    setPerWorkflowStateData:forSmartPromptWithActionUUID:reference:completion:  types=v48@0:8@16@24@32@?40
+    getOnScreenContentWithOptions:completionHandler:  types=v32@0:8@16@?24
+    getShortcutSuggestionsForAllAppsWithLimit:completion:  types=v32@0:8Q16@?24
+    updateAppShortcutsWithCompletion:  types=v24@0:8@?16
+    refreshTriggerWithIdentifier:urlWrapper:completion:  types=v40@0:8@16@24@?32
+    getUpcomingMediaForBundleIdentifier:limit:completion:  types=v40@0:8@16q24@?32
+    setSiriAutoShortcutsEnablement:forBundleIdentifier:completion:  types=v36@0:8B16@20@?28
+    triggerFullContextualActionReindexWithCompletion:  types=v24@0:8@?16
+    showSingleStepCompletionForWebClip:completion:  types=v32@0:8@16@?24
+    fetchAvailableStaccatoActions:  types=v24@0:8@?16
+    getVoiceShortcutWithPhrase:completion:  types=v32@0:8@16@?24
+    deleteTriggerWithIdentifier:completion:  types=v32@0:8@16@?24
+    fireTriggerWithIdentifier:force:completion:  types=v36@0:8@16B24@?28
+    addDropletToDockForLNAction:dropletTitle:iconData:bundleIdentifier:completion:  types=v56@0:8@16@24@32@40@?48
+    setShortcutSuggestions:forAppWithBundleIdentifier:  types=v32@0:8@16@24
+    unarchiveActionFromData:withActionMetadata:completion:  types=v40@0:8@16@24@?32
+    postNotificationAboutFailure:inWorkflow:dialogAttribution:runningContext:  types=v48@0:8@16@24@32@40
+    updateVoiceShortcutWithIdentifier:phrase:shortcut:completion:  types=v48@0:8@16@24@32@?40
+    setInteger:forKey:inDomain:completionHandler:  types=v48@0:8q16@24@32@?40
+    getShortcutSuggestionsForAppWithBundleIdentifier:completion:  types=v32@0:8@16@?24
+    configuredStaccatoActionFromTemplate:valuesByParameterKey:completion:  types=v40@0:8@16@24@?32
+    fetchAllValueSectionsForStaccatoParameter:completion:  types=v32@0:8@16@?24
+    prepareLNActionForDropletExecutionWithSerializedLNAction:bundleIdentifier:actionIdentifier:fileURLs:completion:  types=v56@0:8@16@24@32@40@?48
+    unregisterTriggerWithIdentifier:triggerBacking:completion:  types=v40@0:8@16q24@?32
+    checkTriggerStateWithKeyPath:completion:  types=v32@0:8@16@?24
+    generateSingleUseTokenForWorkflowIdentifier:completion:  types=v32@0:8@16@?24
+    getVoiceShortcutWithIdentifier:completion:  types=v32@0:8@16@?24
+    getNumberOfVoiceShortcutsWithCompletion:  types=v24@0:8@?16
+    getLinkActionWithAppBundleIdentifier:appIntentIdentifier:expandingParameterName:limit:completion:  types=v56@0:8@16@24@32q40@?48
+    refreshTriggerWithIdentifier:completion:  types=v32@0:8@16@?24
+    getSerializedParametersForLinkAction:actionMetadata:completion:  types=v40@0:8@16@24@?32
+    resolveBookmarkData:completion:  types=v32@0:8@16@?24
+    addVoiceShortcut:phrase:completion:  types=v40@0:8@16@24@?32
+    computeFinderResizedSizesForImages:inSizes:completion:  types=v40@0:8@16@24@?32
+    createBookmarkWithBookmarkableString:path:workflowID:completion:  types=v48@0:8@16@24@32@?40
+    createBookmarkWithURL:workflowID:completion:  types=v40@0:8@16@24@?32
+    createShortcutWithRecordData:name:shortcutSource:completion:  types=v48@0:8@16@24@32@?40
+    deleteVoiceShortcutWithIdentifier:name:completion:  types=v40@0:8@16@24@?32
+    dismissToastedSessionKitSessionsWithReason:completion:  types=v32@0:8@16@?24
+    drawGlyphs:withBackgroundColorValues:padding:intoContext:completion:  types=v56@0:8@16@24d32@40@?48
+    drawGlyphs:withBackgroundColorValues:padding:rounded:intoContext:completion:  types=v60@0:8@16@24d32B40@44@?52
+    fetchURLForFPItem:completion:  types=v32@0:8@16@?24
+    getFirstUnsortedWorkflowWithCompletion:  types=v24@0:8@?16
+    getLinkActionWithAppBundleIdentifier:appIntentIdentifier:serializedParameterStates:completion:  types=v48@0:8@16@24@32@?40
+    getMigratedAppIntentWithINIntent:completion:  types=v32@0:8@16@?24
+    getResultsForQuery:resultClassName:completion:  types=v40@0:8@16@24@?32
+    getRunShortcutIntentForWorkflow:completion:  types=v32@0:8@16@?24
+    getShareSheetWorkflowsForExtensionMatchingDictionaries:hostBundleIdentifier:completion:  types=v40@0:8@16@24@?32
+    getStingWorkflowWithIdentifier:completion:  types=v32@0:8@16@?24
+    getStingWorkflowsWithCompletion:  types=v24@0:8@?16
+    getValueForDescriptor:resultClassName:completion:  types=v40@0:8@16@24@?32
+    getVaultItemsAccessForBackgroundRunner:  types=v24@0:8@?16
+    markMenuBarWorkflowAsMigratedWithIdentifiers:completion:  types=v32@0:8@16@?24
+    requestSandboxExtensionForAccessResources:completion:  types=v32@0:8@16@?24
+    requestSandboxExtensionForToolKitIndexingWithCompletion:  types=v24@0:8@?16
+    resetAutomationConfirmationStatusWithCompletion:  types=v24@0:8@?16
+    resolveCrossDeviceItemID:completion:  types=v32@0:8@16@?24
+    resolveFilePath:workflowID:completion:  types=v40@0:8@16@24@?32
+    toastSessionKitSessionWithIdentifier:forDuration:completion:  types=v40@0:8@16@24@?32
+    userHasAutomationsWithCompletion:  types=v24@0:8@?16
+  Optional instance methods: 0
+  [OK] Connection resumed
+
+  --- getVoiceShortcutsWithCompletion: ---
+  [OK] Proxy responds to selector
+
+  --- getNumberOfVoiceShortcutsWithCompletion: ---
+
+  --- getSuggestedShortcutsWithLimit:completion: ---
+
+  --- getOnScreenContentWithOptions:completionHandler: ---
+
+  Waiting for XPC replies (3s)...
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  Total replies received: 0
+
+========================================
+PHASE 3: Shortcuts XPC Protocol Probe
+========================================
+  [EVENT] Connection invalidated
+
+  --- getRunShortcutIntentForWorkflow:completion: ---
+
+  --- getStingWorkflowsWithCompletion: ---
+
+  --- sendAceCommandDictionary:completion: (Siri command injection) ---
+
+  --- getShareSheetWorkflowsForExtensionMatchingDictionaries: ---
+
+  Waiting for XPC replies (3s)...
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.siri.VoiceShortcuts.xpc" UserInfo={NSDebugDescription=connection to service named com.apple.siri.VoiceShortcuts.xpc}
+  [EVENT] VoiceShortcuts.xpc interrupted
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.siri.VoiceShortcuts.xpc" UserInfo={NSDebugDescription=connection to service named com.apple.siri.VoiceShortcuts.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.siri.VoiceShortcuts.xpc" UserInfo={NSDebugDescription=connection to service named com.apple.siri.VoiceShortcuts.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.siri.VoiceShortcuts.xpc" UserInfo={NSDebugDescription=connection to service named com.apple.siri.VoiceShortcuts.xpc}
+
+========================================
+PHASE 4: TCC-Protected Operation Trigger Probe
+========================================
+  [EVENT] VoiceShortcuts.xpc invalidated
+
+  --- 4a: Contacts access probe ---
+  Testing getVoiceShortcutsForAppWithBundleIdentifier:
+
+  --- 4b: Calendar access probe ---
+  Testing getUpcomingMediaForBundleIdentifier:
+
+  --- 4c: Contextual actions probe ---
+
+  --- 4d: AppleEvent sending probe ---
+  Testing getMigratedAppIntentWithINIntent:completion:
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+
+  --- 4e: Sandbox extension request probe ---
+
+  --- 4f: Vault items access probe ---
+  [EXCEPTION] NSInvalidArgumentException: [NSXPCConnection sendInvocation]: Block was not compiled using a compiler that inserts type information about arguments. (getVaultItemsAccessForBackgroundRunner:)
+
+  Waiting for XPC replies (5s)...
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+
+========================================
+PHASE 5: lsopen / App Launch Probe
+========================================
+  [EVENT] Connection invalidated
+
+  --- 5a: URL open request probe ---
+  [SENT] Notification with URL request
+
+  --- 5b: addDropletToDockForLNAction probe ---
+
+  --- 5c: fireTriggerWithIdentifier:force:completion: ---
+
+  --- 5d: prepareLNActionForDropletExecutionWithSerializedLNAction ---
+
+  --- 5e: generateSingleUseTokenForWorkflowIdentifier: ---
+
+  --- 5f: obliterateShortcuts availability check ---
+  respondsToSelector(obliterateShortcuts:) = YES
+  [CRITICAL] obliterateShortcuts: is accessible!
+  NOT CALLING - would delete all shortcuts
+
+  Waiting for XPC replies (5s)...
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+  [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
