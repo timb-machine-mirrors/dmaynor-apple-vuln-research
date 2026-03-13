@@ -372,7 +372,7 @@
 ### 11.2 AVD Multi-Frame Temporal Fuzzing
 - [x] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists — 10 strategies: reflist corruption, POC anomalies, MMCO bugs, frame_num gaps, rapid IDR, DPB exhaustion, B-frame confusion, random chaos, POC type 2, long mixed GOPs
 - [x] Test temporal prediction bugs — invalid POC values, ref pic list reordering, MMCO corruption — 700 tests across 2 seeds (12345, 77777), 0 crashes, 0 errors, 0 interesting. AVD extremely well-hardened.
-- [~] Test HEVC decode path with same mutation strategies (different NAL types, tile boundaries)
+- [x] Test HEVC decode path with same mutation strategies (different NAL types, tile boundaries) — 700 tests (10 strategies × 2 seeds × 35 iters), 0 crashes, 0 errors. HEVC RPS, tile boundaries, CRA/BLA/RADL/RASL NAL types, temporal layer IDs all handled robustly.
 - [x] Document findings — findings/hw/avd-temporal-fuzzing.md. Combined with Phase 10.5: 2400 total tests, 0 crashes.
 
 ### 11.3 AppleKeyStore MobileKeyBag XPC Path
