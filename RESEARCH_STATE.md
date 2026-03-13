@@ -233,7 +233,7 @@
 - [x] Document findings — findings/os/apple-intelligence-live-validation.md
 
 ### 7.4 IOSurface Jetsam Bypass DoS
-- [ ] Build targeted memory exhaustion tool — allocate+lock IOSurfaces until system pressure
+- [~] Build targeted memory exhaustion tool — allocate+lock IOSurfaces until system pressure
 - [ ] Monitor which daemons get killed first under IOSurface-induced memory pressure
 - [ ] Test if security-critical daemons (secinitd, amfid, trustd) crash under OOM
 - [ ] Check for unsafe fallback behavior when daemon restarts under low memory
