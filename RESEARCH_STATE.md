@@ -204,7 +204,7 @@
 - [x] Document findings — findings/os/ane-directpath-active-probing.md, built 6 probe tools in tools/custom/ane-probe/
 
 ### 6.4 Apple Intelligence Tool Execution PoC
-- [ ] Build prompt injection PoC via crafted email/message content
+- [~] Build prompt injection PoC via crafted email/message content
 - [ ] Test disableToolBoxAllowList preference bypass
 - [ ] Test auto-execute tool chain (risk level 2 tools)
 - [ ] Document findings
