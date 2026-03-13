@@ -2,6 +2,21 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 9.4 COMPLETE: AVD Video Decoder Exploitation Surface
+
+**Complete video decode path traced — VideoToolbox performs NO pre-validation:**
+- **mediaserverd ELIMINATED** in macOS 26 Tahoe — replaced by per-app VTDecoderXPCService XPC services (reduced blast radius vs monolithic daemon)
+- **Decode path**: App → VTDecompressionSession → VTDecoderXPCService (XPC) → AppleVideoDecoder.bundle → AppleAVDUserClient (10 selectors) → AVD hardware (avd,t8103)
+- **AppleAVDUserClient dispatch table**: 10 selectors (createDecoder, destroyDecoder, submitDecodeCMD, mapMemory, unmapMemory, dumpDecoderState, setCryptSession, getDeviceType, setCallback, getClientInfo)
+- **ALL 18 malformed H.264 test cases reached kernel**: invalid profile 255, 3-byte truncated slices, 3KB oversized SPS, 134MP dimensions (16384x8192), corrupted PPS — all forwarded to kernel driver
+- **16x16 minimum valid frame decoded successfully** — full hardware decode confirmed on A18 AVD
+- **134MP frames cause 25ms kernel allocation** (vs 0.4ms normal) — no dimension cap, significant allocation with no limit
+- **Notable production debug methods**: `corruptSIODecryptDataBuffer()` and `setupTestAppDecryption()` in AppleAVD.kext
+- **No DAPF on AVD DART** — firmware bug → unchecked physical DMA access
+- Same `avd,t8103` IP exploited by CVE-2022-32917 (kernel r/w) and CVE-2023-38606 (Operation Triangulation)
+- **AVE2 encoder** opens unprivileged (8 types) but gates all selectors — state allocation without privilege check
+- Tools: avd_nal_probe (10 test categories), artifacts: avd-dispatch-table.json
+
 ### 2026-03-13 — Phase 9.5 COMPLETE: Combined Primitive Chain Analysis
 
 **31 confirmed unprivileged primitives mapped across 6 categories, 8 attack chains analyzed:**
