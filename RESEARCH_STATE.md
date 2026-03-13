@@ -313,7 +313,7 @@
 - [x] Document findings — findings/os/necp-heap-grooming-primitives.md. HIGH-QUALITY grooming primitive but limited by kalloc_type isolation.
 
 ### 9.4 AVD Video Decoder Exploitation Surface
-- [ ] Trace VTDecompressionSession → mediaserverd → kernel IOKit path
+- [~] Trace VTDecompressionSession → mediaserverd → kernel IOKit path
 - [ ] Identify which UserClient/selectors mediaserverd uses for AVD
 - [ ] Build crafted video container (H.264/HEVC) with malformed NAL units targeting AVD
 - [ ] Test if malformed video reaches AVD hardware without pre-validation
