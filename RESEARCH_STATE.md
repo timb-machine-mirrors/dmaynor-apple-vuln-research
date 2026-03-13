@@ -219,7 +219,7 @@
 - [x] Document findings — 2 kernel panics documented in artifacts/bt-crash-panic/
 
 ### 7.2 AGXDeviceUserClient Probing
-- [ ] Open AGXDeviceUserClient from unprivileged process
+- [~] Open AGXDeviceUserClient from unprivileged process
 - [ ] Enumerate external methods — selector count, input/output formats
 - [ ] Test GPU shared memory region access (128MB carveout, enforcement disabled per 3.2)
 - [ ] Identify high-value selectors (memory allocation, shader compilation, DMA setup)
