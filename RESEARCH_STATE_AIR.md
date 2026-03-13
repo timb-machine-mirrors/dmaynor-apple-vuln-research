@@ -256,11 +256,15 @@
 
 ## Phase 11: Parser Fuzzing & Kernel Interface Deep Probing
 
-### 11.1 securityd DER Decoder Fuzzing (ops 107-108)
-- [~] Build DER fuzzer targeting ops 107-108 (SOSPeerInfo DER parser reachable from unprivileged)
-- [ ] Craft malformed DER inputs: truncated, oversized, invalid tags, nested overflow, zero-length
-- [ ] Test for crashes, hangs, or differential behavior vs well-formed DER
-- [ ] Document findings — findings-air-m5/os/securityd-der-fuzzing.md
+### 11.1 securityd DER Decoder Fuzzing (ops 107-108) ✅ COMPLETE
+- [x] Build DER fuzzer targeting ops 107-108 — 4 rounds, 300+ test vectors
+- [x] Craft malformed DER inputs: truncated, oversized, invalid tags, nested overflow, zero-length, random mutations
+- [x] **CFDER decoder is crash-resistant** — 0 crashes, 0 hangs, 0 timeouts across all test vectors
+- [x] **Discovered correct SOSPeerInfo envelope format** — SEQUENCE{OCTET(desc), OCTET(sig)} reaches SOS layer (error 1040)
+- [x] **3 CFDER error codes map to parse depth**: -6 (null), -1 (SEQUENCE decoded), -2 (deeper parse fail)
+- [x] **SOS circle ops (44-93) properly entitlement-gated** — -34018 on all
+- [x] 100 random byte mutations: 0 crashes — securityd handles all malformed inputs safely
+- [x] Document findings — findings-air-m5/os/securityd-der-fuzzing.md
 
 ### 11.2 AppleSMC Key Enumeration & Probing
 - [ ] Build SMC key brute-forcer — sel 0 with 4-byte key struct (SMCKeyData_t format)
