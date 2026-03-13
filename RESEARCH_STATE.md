@@ -240,11 +240,11 @@
 - [x] Document findings — findings/os/iosurface-jetsam-bypass-dos.md
 
 ### 7.5 DART Bypass SID Analysis
-- [~] Enumerate which DARTs have bypass SIDs active (9 identified in Phase 3.2)
-- [ ] Analyze PCIe DART bypass SID 16/18 — what devices use them, what DMA access they grant
-- [ ] Check if any userspace-reachable path can trigger bypass SID DMA
-- [ ] Map DAPF (hardware filter) coverage gaps — 13 DARTs without DAPF identified
-- [ ] Document findings — findings/hw/dart-bypass-sid-analysis.md
+- [x] Enumerate which DARTs have bypass SIDs active (9 identified in Phase 3.2) — CORRECTED: 7 DARTs with 9 bypass SIDs (not 9 DARTs). dart-apr has NO bypass, dart-ane has TWO (10+13), dart-isp is SID 15 not 13
+- [x] Analyze PCIe DART bypass SID 16/18 — what devices use them, what DMA access they grant — SIDs 16/18 not assigned to any kernel mapper, used by PCIe hardware/firmware directly, grants full physical memory access
+- [x] Check if any userspace-reachable path can trigger bypass SID DMA — NO: IODARTClient/IODARTMapperClient all NotPrivileged (21/21, 5/5), all userspace APIs use translated SIDs via kernel mappers
+- [x] Map DAPF (hardware filter) coverage gaps — 13 DARTs without DAPF identified — CRITICAL: dart-apcie0 has bypass SIDs + NO DAPF + 2GB granularity = zero secondary protection
+- [x] Document findings — findings/hw/dart-bypass-sid-analysis.md, artifacts/dart-iommu/dart-bypass-sid-corrected.json
 
 ### 7.6 Video Codec Attack Surface (AVE2/AVD)
 - [ ] Enumerate AVE2/AVD IOKit nodes and UserClients

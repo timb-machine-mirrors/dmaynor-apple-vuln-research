@@ -2,6 +2,20 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 7.5 COMPLETE: DART Bypass SID Analysis
+
+**Deep analysis of DART bypass SIDs, DAPF coverage, and userspace reachability:**
+
+- **3 corrections to Phase 3.2 data:** dart-isp bypass is SID 15 (not 13), dart-ane has TWO bypass SIDs (10+13, not just 10), dart-apr has NO bypass SID (was incorrectly listed as SID 15)
+- **7 DARTs with 9 bypass SIDs** (not 9 DARTs as previously stated) — allow coprocessor firmware direct physical memory DMA
+- **PCIe DART is CRITICAL:** dart-apcie0 bypass SIDs 16/18 + NO DAPF + 2GB protection granularity = zero secondary hardware protection if WiFi firmware compromised
+- **Bypass SIDs 16/18 not mapped to any kernel mapper** — used by PCIe hardware/firmware only, not by wlan/bt/piodma mappers (which use translated SIDs 1/2/17)
+- **No userspace path to bypass SID DMA** — IODARTClient (21/21 NotPrivileged), IODARTMapperClient (5/5 NotPrivileged), all userspace APIs use translated SIDs
+- **13/21 DARTs lack DAPF** hardware address filtering — page-table-only enforcement
+- **ANE has 9 mappers** (SID 0 + 7 Exclave isolation + MPM) plus 2 bypass SIDs — most complex DART configuration
+- **Shared DART control page** at 0x30079C000 reachable via bypass SID = cross-DART lateral movement potential
+- Findings: `findings/hw/dart-bypass-sid-analysis.md`, `artifacts/dart-iommu/dart-bypass-sid-corrected.json`
+
 ### 2026-03-13 — Phase 7.4 COMPLETE: IOSurface Jetsam Bypass DoS
 
 **IOSurface incompressible allocation kills security daemons via Jetsam:**
