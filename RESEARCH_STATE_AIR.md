@@ -1,7 +1,7 @@
 # Research State — MacBook Air M5 (T8142)
 
 ## Status: IN_PROGRESS
-## Current Phase: 14 — GPU Memory Probing, Kernel Info Leaks & IOSurface Cross-Process
+## Current Phase: 16 — Exclave Attack Surface Deep Probe
 ## Last Updated: 2026-03-13
 
 ---
@@ -361,3 +361,23 @@
 - [x] Host special ports (1-20) ALL DENIED, host_processor_sets DENIED, task_for_pid DENIED
 - [x] 3 known Siri crashers accessible via bootstrap (confirms XPC finding)
 - [x] Document findings — findings-air-m5/os/mach-port-attack-surface.md
+
+## Phase 16: Exclave Attack Surface Deep Probe
+
+### 16.1 Conclave-Host Daemon XPC Probing
+- [~] Probe all 9 conclave-host daemons for XPC accessibility from unprivileged
+- [ ] Test XPC message formats and identify reachable code paths
+- [ ] Map entitlement requirements and sandbox gaps
+- [ ] Document findings — findings-air-m5/os/exclave-daemon-xpc-probe.md
+
+### 16.2 DebugExfiltration.framework Investigation
+- [ ] Analyze DebugExfiltration.framework in ExclaveOS shared cache
+- [ ] Test if debug exfiltration channels are activatable in production builds
+- [ ] Check for sysctl/ioctl gates on debug functionality
+- [ ] Document findings
+
+### 16.3 Exclave Kernel Interface Probing
+- [ ] Test _exclaves_ctl_trap opcodes from unprivileged on M5
+- [ ] Enumerate exclave-related sysctls and their accessibility
+- [ ] Compare with Neo Phase 5.5 findings
+- [ ] Document findings
