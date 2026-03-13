@@ -278,6 +278,57 @@ Apple Intelligence is signed up (`GMSignedUp = 1`, `gpEverInstalled = 1`), model
 
 ---
 
+## Finding 5: Email Summarization Data Flow — No Input Sanitization
+
+### Email-to-LLM Pipeline (4 daemons, raw content)
+
+```
+Mail.app user action (AppIntents)
+    ↓
+IntelligenceFlowAppIntentsExtension.appex (XPC)
+    ↓
+com.apple.suggestd (orchestrator)
+    ↓ reads raw email from ~/Library/Mail/
+com.apple.textunderstandingd (text analysis)
+    ↓ via com.apple.TextUnderstanding.process
+com.apple.textcomposerd (text generation)
+    ↓ via com.apple.generativeexperiences.textcomposition
+LLM inference via com.apple.modelmanager
+    (com.apple.fm.language.instruct_300m or instruct_3b)
+```
+
+### Key Security Properties
+
+| Property | Status |
+|----------|--------|
+| Application-level HTML/text sanitization | **NONE** |
+| Prompt injection detection before LLM | **NONE** |
+| Safety guardrails | **Model-level only** (not code-level) |
+| Input safety config | `safety_deny.input.summarization.base.generic = ENABLED` |
+| Output safety config | `safety_deny.output.summarization.base.generic = ENABLED` |
+
+### What This Means
+
+Email content flows **raw** from `~/Library/Mail/` files directly to the LLM tokenizer. The only safety is:
+1. **Model-level guardrails** (`safety_deny.input/output`) — trained filtering, not rule-based
+2. **Embedding deny** (`safety_embedding_deny.all.generic`) — embedding-space filtering
+3. **No application-level escaping, stripping, or structural separation** between email content and system prompt
+
+The models (`instruct_300m` and `instruct_3b`) have safety overrides enabled in their config plists (at `/System/Library/UnifiedAssetFramework/UsageAliases/summarization.summarizeMailMessage*.plist`), but these are trained model behaviors — not deterministic code-level input sanitization.
+
+An attacker's email content enters the same token stream as system instructions with no structural delimiter enforcement.
+
+### Daemons Involved
+
+| Daemon | Role | Mail Access |
+|--------|------|-------------|
+| suggestd | Orchestrator, initiates summarization | Reads `~/Library/Mail/` via sandbox extension |
+| textunderstandingd | Text analysis, document harvesting | Reads `~/Library/Mail/` attachments |
+| textcomposerd | Generative text, LLM inference | Has `com.apple.modelmanager.inference` entitlement |
+| maild | Email data source | Direct mail file access |
+
+---
+
 ## Artifacts
 
 | File | Description |
