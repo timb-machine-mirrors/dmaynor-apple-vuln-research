@@ -155,7 +155,7 @@
 - [x] Document findings — findings-air-m5/os/iokit-uc-scanner-results.md
 
 ### 9.3 XPC Service Edge Case Hunting
-- [ ] Broad XPC service crash sweep — test all launchd-registered Mach services for crash-on-empty-message
+- [~] Broad XPC service crash sweep — test all launchd-registered Mach services for crash-on-empty-message
 - [ ] Identify services with reply data (info disclosure)
 - [ ] Test NSXPC protocol confusion — send raw XPC to services expecting NSXPCConnection
 - [ ] Document findings
