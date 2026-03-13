@@ -232,3 +232,72 @@ PHASE 5: lsopen / App Launch Probe
   [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
   [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
   [XPC ERROR] Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 815 named com.apple.siriactionsd.xpc" UserInfo={NSDebugDescription=connection to service with pid 815 named com.apple.siriactionsd.xpc}
+
+========================================
+PHASE 6: Attack Surface Summary
+========================================
+
+siriactionsd XPC Endpoints:
+  1. com.apple.siriactionsd.xpc (primary)
+  2. com.apple.siri.VoiceShortcuts.xpc (voice shortcuts)
+  3. com.apple.aps.siriactionsd (push notifications)
+  4. com.apple.private.alloy.shortcuts-idswake (IDS wake)
+  5. com.apple.usernotifications.delegate.com.apple.shortcuts
+
+TCC-Relevant Entitlements:
+  - com.apple.security.personal-information.addressbook
+  - com.apple.security.personal-information.calendars
+  - com.apple.security.personal-information.photos-library
+
+Sandbox Capabilities:
+  - appleevent-send (UNRESTRICTED)
+  - lsopen (app launch)
+  - job-creation
+  - mach-lookup to com.apple.contactsd
+  - mach-lookup to com.apple.calaccessd
+  - mach-lookup to com.apple.photos.service
+  [EVENT] Connection invalidated
+  - mach-lookup to com.apple.medialibraryd.xpc
+  - mach-lookup to com.apple.coreservices.appleevents
+  - mach-lookup to com.apple.coreservices.launchservicesd
+  - mach-lookup to com.apple.homed.xpc (HomeKit)
+  - mach-lookup to com.apple.remindd
+
+High-Risk XPC Methods (VCVoiceShortcutManagerXPCInterface):
+  CONFUSED DEPUTY VECTORS:
+  - sendAceCommandDictionary:completion:
+    Can inject Siri Ace commands that may access contacts/calendar
+  - fireTriggerWithIdentifier:force:completion:
+    Can fire automation triggers, executing shortcuts with TCC privs
+  - getOnScreenContentWithOptions:completionHandler:
+    May return screen content (Screen Capture TCC)
+  - triggerFullContextualActionReindexWithCompletion:
+    Forces reindex, accessing contacts/calendar data
+  - requestSandboxExtensionForAccessResources:completion:
+    May grant file access sandbox extensions to caller
+  - generateSingleUseTokenForWorkflowIdentifier:completion:
+    Token generation could bypass auth for shortcut runs
+  - obliterateShortcuts:
+    Destructive - deletes all shortcuts (DoS)
+  - addDropletToDockForLNAction:...
+    Adds executable items to user's Dock
+  - prepareLNActionForDropletExecutionWithSerializedLNAction:...
+    Prepares arbitrary actions for execution
+
+  DATA EXFILTRATION VECTORS:
+  - getVoiceShortcutsWithCompletion:
+    Enumerates all voice shortcuts (reveals user behavior)
+  - getSuggestedShortcutsWithLimit:completion:
+    Reveals suggested actions based on user patterns
+  - getStingWorkflowsWithCompletion:
+    Reveals Sting (anti-spam/scam) workflows
+  - getShareSheetWorkflowsForExtensionMatchingDictionaries:...
+    Enumerates share sheet integrations
+  - serializedParametersForAppEntityIdentifier:completion:
+    Retrieves serialized app entity parameters
+  - getSiriPodcastsDatabaseURLWithCompletion:
+    Reveals file path to Podcasts database
+
+========================================
+Probe complete. Results saved to: siriactionsd_probe_results.log
+========================================
