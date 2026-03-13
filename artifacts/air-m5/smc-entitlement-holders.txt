@@ -1,0 +1,24 @@
+# Binaries with com.apple.private.applesmc.user-access entitlement
+# MacBook Air M5 (T8142), macOS 26.3.1
+# Found via: find /System /usr -type f -perm +111 | xargs codesign -d --entitlements -
+
+/System/Library/CoreServices/Siri.app/Contents/XPCServices/SiriNCService.xpc/Contents/MacOS/SiriNCService
+/System/Library/CoreServices/powerd.bundle/powerd
+/System/Library/CoreServices/PowerChime.app/Contents/MacOS/PowerChime
+/System/Library/Extensions/AppleGraphicsControl.kext/Contents/MacOS/mpxdiagnose
+/System/Library/SystemProfiler/SPiBridgeReporter.spreporter/Contents/XPCServices/AppleSiliconDiscovery.xpc/Contents/MacOS/AppleSiliconDiscovery
+/System/Library/ExtensionKit/Extensions/PowerPreferences.appex/Contents/MacOS/PowerPreferences
+/System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/XPCServices/AppleDeviceQueryService.xpc/Contents/MacOS/AppleDeviceQueryService
+/System/Library/PrivateFrameworks/CoreRepairCore.framework/Versions/A/XPCServices/CoreRepairCoreXPCService.xpc/Contents/MacOS/CoreRepairCoreXPCService
+/usr/bin/pmset
+/usr/libexec/pmudiagnose/pmudiagnose
+/usr/libexec/thermalmonitord
+/usr/libexec/PerfPowerServices
+/usr/libexec/powerexperienced
+/usr/libexec/lightsoutmanagementd
+/usr/libexec/corerepaird
+/usr/libexec/perfpowermetricd
+/usr/libexec/powerlogHelperd
+/usr/libexec/corebrightnessd
+/usr/libexec/multiversed
+/usr/libexec/inboxupdaterd
