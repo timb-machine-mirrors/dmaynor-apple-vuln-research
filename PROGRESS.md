@@ -2,6 +2,31 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 12 COMPLETE: High-Value Vulnerability Deep Dives
+
+**12.1: ANE aned Symlink File Read — Side-Channel Analysis:**
+- Root-only file access CONFIRMED: aned (root) reads /etc/master.passwd, /etc/sudoers via symlinks from unprivileged process
+- Timing oracle WEAK: constant ~600us for 1KB-16MB cached files, only large SSV files show correlation (kernel=4.6ms, dyld_cache=3.97s)
+- Error messages fully redacted by unified logging (<private>), no content extraction oracle
+- FIFO does not block, /dev/ special files handled gracefully, no cache file leakage
+- loadModel: also follows symlinks (second vulnerable XPC method)
+- TOCTOU race: 0/100 — path resolved atomically
+
+**12.2: Unsandboxed Root Daemon XPC Enumeration:**
+- 48 unsandboxed daemons found, 38 running as root (UID 0)
+- ALL 26 tier-1 XPC services accept connections from unprivileged (UID 501)
+- **remoted is the ONLY daemon that returns structured XPC replies** ({"result":"ERROR"}) to unprivileged — unsandboxed root with keystore/VSOCK/device-admin entitlements
+- WirelessRadioManager + liquiddetectiond accept connections silently (TIMEOUT, no rejection)
+- All other high-value daemons properly reject with CONNECTION_INTERRUPTED
+
+**12.3: ANECompilerService NULL Deref Crash:**
+- SIGSEGV at NULL (0x0) in Espresso::run_dispatch_v2() — NULL pointer dereference
+- Triggered by rapid compilation requests from unprivileged (200+ sequential or 10×50 concurrent)
+- consecutiveCrashCount=16, launchd throttleTimeout=640s (~10.7 min DoS)
+- aned (parent) survives, but can't serve compile requests during throttle
+- Race condition in Espresso framework network layer initialization
+- NOT memory corruption (read from 0x0, not write), no code execution potential
+
 ### 2026-03-13 — Phase 11.2 COMPLETE: AVD Temporal Fuzzing (H.264 + HEVC)
 
 **Multi-frame H.264 temporal fuzzer (avd_temporal_fuzz.m):**
