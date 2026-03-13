@@ -26,18 +26,18 @@
 - [~] CentauriAlpha (WiFi) and CentauriControl deep dives (agent running)
 
 ### 8.3.2 CentauriAlpha (WiFi 7) RE
-- [ ] Extract AppleCentauriAlpha.dext arm64e binary
-- [ ] Identify WiFi 7 (802.11be) specific handlers — MLO, TID-to-link mapping, EHT
-- [ ] Enumerate IOCTL handlers (compare count vs Neo's 486 Sunrise IOCTLs)
-- [ ] Test IOServiceOpen from unprivileged — verify gated by IOUserNetworkWLAN
-- [ ] Map firmware loading path (compare vs Neo's connac3/SendImage)
+- [x] Extract AppleCentauriAlpha.dext arm64e binary
+- [~] Identify WiFi 7 (802.11be) specific handlers — MLO, TID-to-link mapping, EHT
+- [~] Enumerate IOCTL handlers (compare count vs Neo's 486 Sunrise IOCTLs)
+- [~] Test IOServiceOpen from unprivileged — verify gated by IOUserNetworkWLAN
+- [~] Map firmware loading path (compare vs Neo's connac3/SendImage)
 - [ ] Document CentauriAlpha attack surface — findings-air-m5/hw/centauri-wifi-deep-dive.md
 
 ### 8.3.3 CentauriControl RE
-- [ ] Extract AppleCentauriControl.dext — what coordinates WiFi+BT?
-- [ ] AirshipCentauriHelperMemregionUserClient — memory region mapping, what does it expose?
-- [ ] AirshipCentauriHelperBootUserClient — firmware boot control, who can access it?
-- [ ] Map 32MB PCI BAR1 on Control function — what's mapped there?
+- [~] Extract AppleCentauriControl.dext — what coordinates WiFi+BT?
+- [~] AirshipCentauriHelperMemregionUserClient — memory region mapping, what does it expose?
+- [~] AirshipCentauriHelperBootUserClient — firmware boot control, who can access it?
+- [~] Map 32MB PCI BAR1 on Control function — what's mapped there?
 - [ ] Document CentauriControl findings — findings-air-m5/hw/centauri-control-deep-dive.md
 
 ## Phase 8.4: Thunderbolt 4 Attack Surface ✅ COMPLETE
