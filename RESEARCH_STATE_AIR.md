@@ -332,11 +332,12 @@
 - [x] Probe GPU-accessible IOSurface for cross-process data leakage — **IOSurfaceLookup is process-scoped**, 0/2000 system surfaces accessible, orphaned surfaces cleaned up
 - [x] Document findings — findings-air-m5/os/gpu-memory-probing.md
 
-### 14.2 Kernel Info Leak Enumeration
-- [ ] Systematic sysctl enumeration — identify all readable nodes, flag sensitive data
-- [ ] proc_info syscall probing — process list, fd info, cross-process data
-- [ ] host_info / host_statistics Mach traps — memory layout, kernel stats
-- [ ] Document findings — findings-air-m5/os/kernel-info-leaks.md
+### 14.2 Kernel Info Leak Enumeration ✅ COMPLETE
+- [x] Systematic sysctl enumeration — kern.uuid/hostname/version/model all readable, KASLR slide NOT leaked (boolean only)
+- [x] proc_info syscall probing — **strong isolation**: only own-UID (570/960) visible, 0 root processes accessible, cross-process fd/region blocked
+- [x] host_info / host_statistics Mach traps — **HOST_VM_INFO64 + per-CPU load info fully accessible** from unprivileged (side-channel primitives)
+- [x] task_for_pid denied for all targets, /dev/kmem /dev/mem denied, host special ports denied
+- [x] Document findings — findings-air-m5/os/kernel-info-leaks.md
 
 ### 14.3 IOSurface Cross-Process Attack Primitives
 - [ ] Create IOSurface, share via Mach port, test GPU read from receiver
