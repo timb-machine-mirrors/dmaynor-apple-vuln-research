@@ -341,7 +341,7 @@
 - [x] Document findings — findings/os/necp-same-zone-type-search.md. VERDICT: NECP type confusion NOT viable on macOS 26 — 3 independent mitigations (kalloc_type, dedicated zones, zone_require)
 
 ### 10.3 AMFI Sel 16 Boot State Transition Analysis
-- [ ] Reverse-engineer what completeSecurityBootMode actually does in TXM — state machine transitions, side effects
+- [~] Reverse-engineer what completeSecurityBootMode actually does in TXM — state machine transitions, side effects
 - [ ] Determine if sel 16 success changes enforcement policy for subsequent code signing checks
 - [ ] Check if sel 17 (updateDeviceState) combined with sel 16 produces observable security policy changes
 - [ ] Test: does sel 16 call affect amfid trust cache or developer mode state? (observe via sysctl/defaults, NOT active IOKit)
