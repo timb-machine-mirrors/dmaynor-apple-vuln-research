@@ -1,0 +1,141 @@
+===============================================================================
+FIRMWARE RAW DATA COLLECTION - MacBook Air M5 (Mac17,3 / J813AP / t8142)
+Collected: 2026-03-12
+===============================================================================
+
+--- SYSTEM INFO ---
+ProductName:    macOS
+ProductVersion: 26.3.1
+BuildVersion:   25D2128
+hw.model:       Mac17,3
+CPU:            Apple M5
+Platform:       t8142
+Target Type:    J813
+Compatible:     J813AP, Mac17,3, AppleARM
+CPU Cores:      apple,sawtooth (ARM,v8)
+
+--- iBOOT / BOOT CHAIN ---
+iboot-stage-one-tag:        iBoot-13822.81.10
+iboot-stage-two-tag:        iBoot-13822.81.10
+system-firmware-version:    iBoot-13822.81.10
+boot-uuid:                  FEE2CB9D-802C-45F8-8943-ED385654B6AB
+boot-nonce:                 ddd330e6e2473bdc
+boot-manifest-hash:         f48fcdd05af05a4634e357f6ad36389668755a4d3bcb99e8b8fccc3e419f07d5de624017a9a27931641d1494bce95ade
+boot-type:                  local
+trusted-boot-policy-measurement: fc4d93e03751adc2a2417835a56b78905788b4cff8307befd5756dde9b9f4674f8f027d5d56a565e41962e6de306f5d9
+boot-objects-path:          /FEE2CB9D-802C-45F8-8943-ED385654B6AB/boot/F48FCDD05AF05A4634E357F6AD36389668755A4D3BCB99E8B8FCCC3E419F07D5DE624017A9A27931641D1494BCE95ADE
+
+--- SEP (Secure Enclave Processor) ---
+Class:              AppleSEPManager
+Bundle:             com.apple.driver.AppleSEPManager
+Provider:           AppleA7IOPNub
+Match:              iop-nub,sep
+sep-booted:         Yes
+HasXART:            Yes
+SEPCameraDisable:   No
+Endpoints:
+  sep-endpoint,cntl
+  sep-endpoint,hibe
+  sep-endpoint,stac
+  sep-endpoint,xars  -> AppleSEPXARTService
+  sep-endpoint,xarm  -> AppleSEPXARTService
+  sep-endpoint,pnon
+  sep-endpoint,hdcp  -> AppleSEPHDCPManager -> AppleHDCPInterface (x8)
+  sep-endpoint,sbio
+  sep-endpoint,skdl
+  sep-endpoint,sse
+  sep-endpoint,scrd
+  sep-endpoint,sks
+
+--- AOP (Always-On Processor) ---
+RTBuddy(AOP):   id 0x1000005c1, route 0xa5
+RTBuddy(AOP2):  id 0x100000774, route 0xba
+Device:         aop@80600000
+  Sub-devices:  aop-spmi0@80914000, aop-gpio@80824000
+  IOP nub:      iop-aop-nub
+  Endpoints:    AOPEndpoint1, AOPEndpoint2, AOPEndpoint3
+  Audio:        aop-audio -> AOPAudioService
+
+--- ISP (Image Signal Processor) ---
+Device:                 isp@90000000
+ISPFirmwareVersion:     5.311
+ISPFirmwareLinkDate:    Feb  2 2026 - 22:19:08
+Compatible:             isp,isp-generic-ex / isp,s5l8960x
+Camera Driver:          AppleH16CamIn
+Exclave Service:        com.apple.service.ISPEngine
+Exclave EDK Service:    com.apple.service.ISPEngine_EDK
+
+--- ANE (Apple Neural Engine) ---
+NVRAM ane-type:         (queried 52 times, not readable)
+Properties from IORegistry:
+  #ane-num-clusters:    1
+  function-ane_perf_ctr present
+  ane-dcs-bw-dvfs-filter, ane-af-bw-dvfs-filter present
+  ane-dcs-bw-constraint, ane-af-bw-constraint tables present
+
+--- DCP (Display Coprocessor) ---
+RTBuddy(DCP):       id 0x1000004d7
+RTBuddy(DCPEXT0):   id 0x100000710
+RTBuddy(DCPEXT1):   id 0x100000616
+Driver:             com.apple.driver.AppleMobileDispH17G-DCP
+Expert:             AppleDCPExpert (dcp-expert-v1)
+Display Crossbar:   AppleT8142DisplayCrossbar(display-crossbar0)
+DCPPowerState:      4
+Internal Display:   2560x1664 @ ~39Hz (variable refresh)
+
+--- MTP (Multi-Touch Processor) ---
+RTBuddy(MTP):       id 0x1000004e3
+FirmwareVersion:    AppleMTPFirmwareMac-5330.61.16~30
+
+--- BLUETOOTH ---
+Chipset:            N1 (Apple)
+Transport:          PCIe
+Address:            FC:B2:14:7C:95:A5
+Vendor ID:          0x004C (Apple)
+Product ID:         0x4A46
+MAC FW Version:     1.515.221.0
+PHY FW Version:     2.1.507.102
+Supported Services: HFP AVRCP A2DP HID Braille LEA AACP GATT SerialPort
+
+--- WIFI ---
+Device:             centauri (Apple Centauri)
+Device Type:        centauri
+Transport:          PCIe (via spmi-wifibt@E)
+WiFiHardwareHealthy: Yes
+NVRAM reference:    centauri-boot-args
+PCIe Endpoint:      centauri-control@0
+
+--- NVMe STORAGE ---
+Controller:         Apple SSD Controller (AppleNVMeController)
+Model:              APPLE SSD AP1024Z
+Revision:           2914.80.
+Serial:             023048ce36d9a02e
+Capacity:           1 TB (1,000,555,581,440 bytes)
+TRIM:               Yes
+SMART:              Verified
+NAND Vendor:        Toshiba
+NAND Type:          tlc_3d_g8_4p_1024
+Chip ID:            S6E
+Cell Type:          3 (TLC)
+MSP Version:        62.10.4.0.7.0
+Pages per Block:    3270 (MLC) / 1090 (SLC)
+RTBuddy(ANS2):      id 0x10000057c
+
+--- THUNDERBOLT ---
+Controller:         IOThunderboltControllerType7
+HAL:                AppleThunderboltHALType7
+NHI:                AppleThunderboltNHIType7
+ACIO Bridges:       RTBuddy(ACIO0), RTBuddy(ACIO1)
+
+--- OTHER RTBuddy COPROCESSORS ---
+RTBuddy(PMP):   id 0x1000005ce (Power Management Processor)
+RTBuddy(SIO):   id 0x10000051d (Serial IO)
+RTBuddy(SMC):   id 0x10000051f (System Management Controller)
+RTBuddy(GFX):   id 0x1000005d1 (GPU firmware)
+RTBuddy(GFX1):  id 0x1000005be (GPU firmware secondary)
+
+--- OTHER FIRMWARE VERSIONS ---
+Thunderbolt:        FirmwareVersion 0x990bfe27
+USB-C:              FirmwareVersion 003.0099 (x2 ports)
+GasGauge:           GasGaugeFirmwareVersion 2
+NVMe NAND:          firmware-version 2914.80.

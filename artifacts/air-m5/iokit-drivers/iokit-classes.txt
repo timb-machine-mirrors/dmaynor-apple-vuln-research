@@ -1,0 +1,445 @@
+  80     | |   |   |       "IOClass" = "IODARTMapper"
+  39     | |   |       |   |   "IOClass" = "DCPEndpointV2"
+  29     | |   |   |   "IOClass" = "AppleT8110DART"
+  29     | |   |           "IOClass" = "IODARTMapper"
+  20     | |   |     | |   |   | |     "IOClass" = "CCLogStream"
+  14     | |   |       |   "IOClass" = "RTBuddy"
+  12     | |   |   |   "IOClass" = "AppleASCWrapV6"
+  12     | |   |       |   |   "IOClass" = "AppleSPU"
+  10     | |   |     | |   |   | |     "IOClass" = "IOUserUserClient"
+  10     | |       "IOClass" = "AppleARMCPU"
+   9     | |   |   | |   "IOClass" = "AudioDMAChannel"
+   9     | |   |     | |   |   | |   "IOClass" = "CCLogPipe"
+   9     | |   |     | |   |   | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   9     | |   |     | |   |   | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   9     | |   |     | |   |   | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   9     | |   |     | |   |   | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   9     | |   |     | |   |   |       "IOClass" = "CCLogStream"
+   8     | |   |       |       |   "IOClass" = "AppleSPUHIDDevice"
+   7     | |   |   |   |   "IOClass" = "AppleIOPADMAStream"
+   7     | |   |     |     | |     "IOClass" = "IOUserUserClient"
+   7     | |   |             "IOClass" = "RTBuddyService"
+   6     | |   |   |   "IOClass" = "AudioDMAController"
+   6     | |   |       |           |   "IOClass" = "AppleSPUHIDDriver"
+   6     | |   |           |       |       |       "IOClass" = "AppleAPFSVolumeBSDClient"
+   5     | |   |       | |   "IOClass" = "RTBuddyService"
+   5     | |   |       |     |       "IOClass" = "DCPAVControllerProxy"
+   5     | |   |         |   |   "IOClass" = "AppleHIDTransportHIDDevice"
+   4     | |   | |     |   |       "IOClass" = "AppleThunderboltDPInAdapterOS2"
+   4     | |   |   |   "IOClass" = "AppleSPMIController"
+   4     | |   |   |   "IOClass" = "AppleATCDPINAdapterPort"
+   4     | |   |   |       "IOClass" = "AppleUSBDeviceNCMControl"
+   4     | |   |     | |   | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   4     | |   |     | |   | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   4     | |   |     | |   | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   4     | |   |     | |   | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   4     | |   |       |   |   "IOClass" = "AFKEPKextV2"
+   4     | |   |       "IOClass" = "AudioDMACLLTEscalationDetector"
+   4     | |   |       "IOClass" = "AppleT8101GPIOIC"
+   3     | |   |   |   "IOClass" = "IOMobileFramebufferShim"
+   3     | |   |   |   "IOClass" = "AppleS5L8940XI2CController"
+   3     | |   |   |       |   "IOClass" = "AppleExternalSecondaryAudio"
+   3     | |   |     | |   |   | |   "IOClass" = "IOUserNetworkWLAN"
+   3     | |   |     | |   |   | |   "IO80211APIUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"}
+   3     | |   |     | |   |   | |     "IOClass" = "IOSkywalkNetworkBSDClient"
+   3     | |   |     |   "IOClass" = "AudioDMAChannel"
+   3     | |   |       |   |       "IOClass" = "AppleSMCChargerUtil"
+   3     | |   |       |             "IOClass" = "DCPDPControllerProxy"
+   3     | |   |       |             "IOClass" = "AppleDCPDPTXRemoteHDCPInterfaceProxy"
+   3     | |   |       |             "IOClass" = "AFKLocalMemoryDescriptorManager"
+   3     | |   |       "IOClass" = "DCPAVAudioDMADelegate"
+   3     | |   |       "IOClass" = "AppleDCPExpert"
+   3     | |   |         "IOClass" = "AudioDMAChannel"
+   2     | | |     "IOClass" = "CoreAnalyticsMessenger"
+   2     | |   | | |   "IOClass" = "AppleThunderboltHALType7"
+   2     | |   | | |   "IOClass" = "AppleT8142USBXHCI"
+   2     | |   | |     |   |   "IOClass" = "AppleThunderboltIPService"
+   2     | |   | |     |   |       "IOClass" = "AppleThunderboltUSBDownAdapter"
+   2     | |   | |     |   |       "IOClass" = "AppleThunderboltPCIDownAdapterType5"
+   2     | |   | |     |         |   "IOClass" = "IONetworkStack"
+   2     | |   |   |   |   |   "IOClass" = "AppleHPMInterfaceType10"
+   2     | |   |   |   |   "IOClass" = "AppleUSBDeviceNCMData"
+   2     | |   |   |   |   "IOClass" = "AppleHPMARMSPMI"
+   2     | |   |   |   "IOClass" = "IOPAudioController"
+   2     | |   |   |   "IOClass" = "AppleT8142USBXDCI"
+   2     | |   |   |   "IOClass" = "AppleT8142PCIeC"
+   2     | |   |   |   "IOClass" = "AppleSPIMCController"
+   2     | |   |   |   "IOClass" = "AppleMxWrapACIO"
+   2     | |   |   |   "IOClass" = "AppleJPEGDriver"
+   2     | |   |   |   "IOClass" = "AppleAUXDPTX"
+   2     | |   |   |   "IOClass" = "AppleATCDPAltModePort"
+   2     | |   |   |     "IOClass" = "IOUSBDeviceConfigurator"
+   2     | |   |   |       |   "IOClass" = "IONetworkStack"
+   2     | |   |   |       |   "IOClass" = "AppleSecondaryAudio"
+   2     | |   |   |       "IOClass" = "AppleDPTXController"
+   2     | |   |     | |   | | | |   "IOClass" = "CCLogPipe"
+   2     | |   |     | |   | | | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     | |   | | | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   2     | |   |     | |   | | | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   2     | |   |     | |   | | | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     | |   | | |   "NubProperties" = {"IOClass"="IOUserService","IOUserClass"="CentauriDebugNub"}
+   2     | |   |     | |   | | |   "IOClass" = "IOUserService"
+   2     | |   |     | |   | | |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   2     | |   |     | |   | | |       "IOClass" = "CCLogStream"
+   2     | |   |     | |   | |   |   "IOClass" = "IOUserService"
+   2     | |   |     | |   | |   "IOClass" = "IOUserService"
+   2     | |   |     | |   | |   "IOClass" = "CCLogPipe"
+   2     | |   |     | |   | |   "IOClass" = "CCDataPipe"
+   2     | |   |     | |   | |   "CentauriHelperTimesyncUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"}
+   2     | |   |     | |   | |   "CentauriHelperMemregionUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"}
+   2     | |   |     | |   | |   "CentauriHelperInterfaceUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"}
+   2     | |   |     | |   | |     |   "IOClass" = "IOUserService"
+   2     | |   |     | |   | |     |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   2     | |   |     | |   | |       |   "IOClass" = "CCLogPipe"
+   2     | |   |     | |   | |       |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     | |   | |       |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   2     | |   |     | |   | |       |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   2     | |   |     | |   | |       |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     | |   | |             "IOClass" = "CCLogStream"
+   2     | |   |     | |   |   |       "IOClass" = "IOUserUserClient"
+   2     | |   |     | |   |   "IOClass" = "IOUserService"
+   2     | |   |     | |   |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   2     | |   |     | |   |     "IOClass" = "CCFaultReporter"
+   2     | |   |     | |   |     "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     | |   |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   2     | |   |     | |   |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   2     | |   |     | |   |     "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     | |   |       "IOClass" = "CCLogStream"
+   2     | |   |     | |   |       "IOClass" = "CCDataStream"
+   2     | |   |     | |         "IOClass" = "IOUserService"
+   2     | |   |     |     | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |     |     | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   2     | |   |     |     | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   2     | |   |     |     | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   2     | |   |       |   "IOClass" = "AppleUSBDeviceNCMData"
+   2     | |   |       |     |   |   "IOClass" = "AppleDCPDPTXRemotePortProxy"
+   2     | |   |       |     |       "IOClass" = "DCPDPControllerProxy"
+   2     | |   |       |     |       "IOClass" = "AppleDCPDPTXRemoteHDCPInterfaceProxy"
+   2     | |   |       |       "IOClass" = "AppleSEPXARTService"
+   2     | |   |       |       "IOClass" = "AppleDCPLinkServiceSoC"
+   2     | |   |       |       "IOClass" = "AGXFirmwareKextG17RTBuddy"
+   2     | |   |       |       "IOClass" = "AFKFirmwareService"
+   2     | |   |       |         |   "IOClass" = "AppleDCPDPTXRemotePortProxy"
+   2     | |   |       |           "IOClass" = "AOPAudioService"
+   2     | |   |       "IOClass" = "AppleT8142ATCDPXBAR"
+   2     | |   |       "IOClass" = "AppleT8132TypeCPhy"
+   2     | |   |       "IOClass" = "ApplePCIeCPIODMA"
+   2     | |   |           |   "IOClass" = "IONetworkStack"
+   2     | |   |           |       | |     "IOClass" = "IOMediaBSDClient"
+   2     | |   |           |       |   |   "IOClass" = "AppleAPFSContainerScheme"
+   2     | |   |           |       |     |     "IOClass" = "AppleAPFSMediaBSDClient"
+   2     | |   |           |       |       | |     "IOClass" = "AppleAPFSVolumeBSDClient"
+   2     | |   |           |       |       |   "IOClass" = "AppleAPFSContainer"
+   2     | |   |           |       |               "IOClass" = "AppleAPFSVolumeBSDClient"
+   2     | |   |           "IOClass" = "ApplePCIECHostBridge"
+   2     | |   |           "IOClass" = "AppleDPTXCrossbarAUXOnlyUFP"
+   2     | |     "IOClass" = "AppleBSDKextStarter"
+   1     | | | | |   "IOClass" = "IOTimeSyncgPTPManager"
+   1     | | | |   "IOCompatibilityProperties" = {"IOName"="display","IOClass"="IOPCIDevice","class-code"=<00000300>,"model"=<"Unknown Unknown">,"device-id"=<10680000>,"vendor-id"=<02100000>,"revision-id"=<00000000>,"subsystem-id"=<00000000>}
+   1     | | | |   "IOClass" = "IOTimeSyncClockManager"
+   1     | | | |   "IOClass" = "AppleImage4"
+   1     | | | |     "IOCompatibilityProperties" = {"IOClass"="IOFramebuffer","IOName"="IOFB","ParentIndex"=0}
+   1     | | |   "IOClass" = "IOTimeSyncRootService"
+   1     | | |   "IOClass" = "IOSurfaceRoot"
+   1     | | |   "IOClass" = "IOReportHub"
+   1     | | |   "IOClass" = "IONetworkStack"
+   1     | | |   "IOClass" = "IOKitRegistryCompatibility"
+   1     | | |   "IOClass" = "IOHIDSystem"
+   1     | | |   "IOClass" = "IOHIDResource"
+   1     | | |   "IOClass" = "IOHIDPowerSourceController"
+   1     | | |   "IOClass" = "IOBluetoothHCIController"
+   1     | | |   "IOClass" = "H1xANELoadBalancer"
+   1     | | |   "IOClass" = "EndpointSecurityDriver"
+   1     | | |   "IOClass" = "CoreAnalyticsHub"
+   1     | | |   "IOClass" = "com_apple_filesystems_lifs"
+   1     | | |   "IOClass" = "com_apple_driver_FairPlayIOKit"
+   1     | | |   "IOClass" = "BootPolicy"
+   1     | | |   "IOClass" = "AppleSystemPolicy"
+   1     | | |   "IOClass" = "AppleKeyStore"
+   1     | | |   "IOClass" = "AppleGCResource"
+   1     | | |   "IOClass" = "AppleCredentialManager"
+   1     | | |   "Entries" = ({"IOName"="display","IOClass"="IOPCIDevice","class-code"=<00000300>,"model"=<"Unknown Unknown">,"device-id"=<10680000>,"vendor-id"=<02100000>,"revision-id"=<00000000>,"subsystem-id"=<00000000>},{"IOClass"="IOFramebuffer","IOName"="IOFB","ParentIndex"=0},{"IOName"="IOAccelerator","CFBundleIdentifier"="com.unknown.bundle","ParentIndex"=0,"IOClass"="IOAccelerator","PerformanceStatistics"={"vramFreeBytes"=15728640},"IOGLBundleName"="AppleMetalGLRenderer","MetalPluginName"="AGXMetalA12","VRAM,totalMB"=16384},{"IOClass"="IOService","IOName"="platform","IOPath"="IODeviceTree:/efi/platform","system-id"=<dc31d7e0351aea58b1b44cfc314aa1e6>},{"IOClass"="IOService","IOName"="memory","compat-dimm-serial-number"=<"0x01234567","0x76543210">,"IOPath"="IODeviceTree:/memory"})
+   1     | | |       "IOCompatibilityProperties" = {"IOName"="IOAccelerator","CFBundleIdentifier"="com.unknown.bundle","ParentIndex"=0,"IOClass"="IOAccelerator","PerformanceStatistics"={"vramFreeBytes"=15728640},"IOGLBundleName"="AppleMetalGLRenderer","MetalPluginName"="AGXMetalA12","VRAM,totalMB"=16384}
+   1     | |   |   | |     "IOClass" = "ApplePMUFirmwareDriver"
+   1     | |   |   |   |   "IOClass" = "IOPAudioLPMicDevice"
+   1     | |   |   |   |   "IOClass" = "IOPAudioIsolatedIOBufferDevice"
+   1     | |   |   |   |   "IOClass" = "IOPAudioClientManagerDevice"
+   1     | |   |   |   |   "IOClass" = "AppleDialogSPMIPMU"
+   1     | |   |   |   |   "IOClass" = "AppleCS42L84Audio"
+   1     | |   |   |   |   "IOClass" = "AppleCLPC"
+   1     | |   |   |   "IOClass" = "H11ANEIn"
+   1     | |   |   |   "IOClass" = "AppleT8142PMGR"
+   1     | |   |   |   "IOClass" = "AppleT8142PCIe"
+   1     | |   |   |   "IOClass" = "AppleT8142DisplayCrossbar"
+   1     | |   |   |   "IOClass" = "AppleSMCSensorDispatcher"
+   1     | |   |   |   "IOClass" = "AppleSamsungSerial"
+   1     | |   |   |   "IOClass" = "AppleS5L8920XFPWM"
+   1     | |   |   |   "IOClass" = "AppleQSPIMCController"
+   1     | |   |   |   "IOClass" = "AppleProcessorTraceT8142"
+   1     | |   |   |   "IOClass" = "AppleH16CamIn"
+   1     | |   |   |   "IOClass" = "AppleDockChannel"
+   1     | |   |   |   "IOClass" = "AppleASCWrapV6SEP"
+   1     | |   |   |   "IOClass" = "AppleARMWatchdogTimer"
+   1     | |   |   |   "IOClass" = "AGXAcceleratorG17G"
+   1     | |   |   |       "IOClass" = "AppleTypeCRetimer"
+   1     | |   |   |       "IOClass" = "AppleT8142SOCTuner"
+   1     | |   |   |       "IOClass" = "AppleSN012776Amp"
+   1     | |   |   |         |   "IOMatchedPersonality" = {"IOProbeScore"=1,"IOUserClass"="AppleUserHIDEventDriver","CFBundleIdentifier"="com.apple.AppleUserHIDDrivers","IOClass"="AppleUserHIDEventService","IOUserServerCDHash"="cf21e2d5ee9c185986da7cce33cece174b38733e","CFBundleIdentifierKernel"="com.apple.iokit.IOHIDFamily","IOUserServerOneProcess"=Yes,"kOSBundleDextUniqueIdentifier"=<b796d15d9354eae826f370c78da5a69a0107352f2c064353231d0efec890df26>,"IOProviderClass"="IOHIDInterface","DeviceUsagePairs"=({"DeviceUsagePage"=1,"DeviceUsage"=1},{"DeviceUsagePage"=1,"DeviceUsage"=2},{"DeviceUsagePage"=1,"DeviceUsage"=5},{"DeviceUsagePage"=1,"DeviceUsage"=4},{"DeviceUsagePage"=11,"DeviceUsage"=1},{"DeviceUsagePage"=65292,"DeviceUsage"=3},{"DeviceUsagePage"=11},{"DeviceUsagePage"=12},{"DeviceUsagePage"=13},{"DeviceUsagePage"=16},{"DeviceUsagePage"=144}),"IOUserServerName"="com.apple.driverkit.AppleUserHIDDrivers"}
+   1     | |   |   |         |   "IOClass" = "AppleUserHIDEventService"
+   1     | |   |   |         "IOClass" = "AppleDialogSPMIPMURTC"
+   1     | |   |   "IOClass" = "IOTimeSyncDaemonService"
+   1     | |   |   "IOClass" = "EXBrightPILKext"
+   1     | |   |   "IOClass" = "AppleSoCIO"
+   1     | |   |   "IOClass" = "AppleM68Buttons"
+   1     | |   |     | |   | | |   "IOMatchedPersonality" = {"IOUserClass"="CentauriDebug","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOClass"="IOUserService","IOProviderClass"="IOUserService","IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","NubProperties"={"IOClass"="IOUserService","IOUserClass"="CentauriDebugNub"},"LoggingProperties"={"DirectoryName"="WiFi","LogIdentifier"="CentauriDebugAlpha","LogFileName"="CentauriAlphaDebugLogs","Owner"="com.apple.driver.AppleCentauriAlpha"},"IONameMatch"="AirshipDriverDKAlpha","IOUserServerName"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="CentauriDebugAlpha","kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"TransportResources"={"AirshipResources"=("debug")},"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"DebugNubs"={"CCPluginNubAlpha"={"AlphaDebugRing0"={"CRSize"=128,"TRName"="fw_debug","CRName"="fw_debug","TRSize"=32,"InPlaceCompletion"=No,"CRBufSize"=8192,"TRBufSize"=8192,"bufferTypeFooter"=No,"isEnabled"=Yes},"AlphaDebugRing1"={"CRSize"=32,"TRName"="hw_debug","CRName"="hw_debug","TRSize"=8,"InPlaceCompletion"=No,"CRBufSize"=2048,"TRBufSize"=2048,"bufferTypeFooter"=No,"isEnabled"=Yes}}}}
+   1     | |   |     | |   | | |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"NubProperties"={"IOClass"="IOUserService","IOUserClass"="CentauriDebugNub"},"IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","IOProviderClass"="IOUserService","IOUserClass"="CentauriDebug","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","LoggingProperties"={"DirectoryName"="MultiFunctionManager","LogIdentifier"="CentauriDebugControl","LogFileName"="CentauriControlDebugLogs","Owner"="com.apple.driver.AppleCentauriControl"},"IONameMatch"="AirshipDriverDKControl","IOUserServerName"="com.apple.driver.AppleCentauriControl","IOMatchCategory"="CentauriDebugControl","kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"TransportResources"={"AirshipResources"=("coexlogger")},"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"DebugNubs"={"CCPluginNubControl"={"ControlDebugRing0"={"TRBufSize"=4096,"TRName"="coexlogger-rx","InPlaceCompletion"=Yes,"TRSize"=4,"isEnabled"=Yes,"bufferTypeFooter"=No}}}}
+   1     | |   |     | |   | |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","AirshipDeviceAttachTimeoutMS"=4000,"IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","IOProviderClass"="IOUserService","AirshipDeviceClass"="CentauriSubsystemPCI","IONameMatch"="CentauriControl","CentauriHelperInterfaceUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"},"IOUserServerName"="com.apple.driver.AppleCentauriControl","CentauriHelperMemregionUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"},"AirshipDriverName"="AirshipDriverDKControl","CentauriHelperTimesyncUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"},"CentauriHelperBootUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperBootUserClient"},"kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"IOPersonalityPublisher"="com.apple.driver.AppleCentauriControl","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOMatchCategory"="AirshipDriverDK","IOUserClass"="AirshipDriverDK"}
+   1     | |   |     | |   | |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","AirshipDeviceClass"="CentauriSubsystemPCI","IONameMatch"="CentauriAlpha","IOUserServerName"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="AirshipDriverDK","CentauriHelperMemregionUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"},"CentauriHelperInterfaceUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"},"CentauriHelperTimesyncUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"},"AirshipDriverName"="AirshipDriverDKAlpha","kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"IOPersonalityPublisher"="com.apple.driver.AppleCentauriAlpha","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="AirshipDriverDK"}
+   1     | |   |     | |   | |   "CentauriHelperBootUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperBootUserClient"}
+   1     | |   |     | |   | |     | |   "IOClass" = "CCLogPipe"
+   1     | |   |     | |   | |     | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     | |   | |     | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   1     | |   |     | |   | |     | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   1     | |   |     | |   | |     | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     | |   | |     |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","IOProviderClass"="IOUserService","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","IONameMatch"="CCPluginNubControl","IOUserServerName"="com.apple.driver.AppleCentauriControl","IOMatchCategory"="CentauriControlCCPlugin","kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"PipeConfig"={"ControlDebugRing0"={"LogDataTypePcap"=Yes,"Filename"="CentauriCoexLogs","PipeSize"=131072,"Name"="CoexFirmwareLogs","NumberOfFiles"=20,"LogIdentifier"="Control","CompressionDisabled"=Yes,"StreamConfig"={"Name"="lfevents","CCLogLevel"=5},"Owner"="com.apple.driver.AppleCentauriControl","DirectoryName"="MultiFunctionManager","NotifyThreshold"=1000,"LogTypeCircular"=Yes,"FileSize"=10485760,"LogPolicyCapture"=No}},"IOUserClass"="CentauriDebugPluginCC"}
+   1     | |   |     | |   | |     |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","IOProviderClass"="IOUserService","IONameMatch"="CCPluginNubAlpha","IOUserServerName"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="CentauriAlphaCCPlugin","kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"PipeConfig"={"AlphaDebugRing0"={"LogDataTypePcap"=Yes,"Filename"="CentauriAlphaFwLogs","PipeSize"=1048576,"Name"="AlphaFirmwareLogs","NumberOfFiles"=90,"LogIdentifier"="Alpha","CompressionDisabled"=Yes,"NumFiles_ModuleFactory"=10,"StreamConfig"={"Name"="hfevents","CCLogLevel"=5},"Owner"="com.apple.driver.AppleCentauriAlpha","DirectoryName"="WiFi","NotifyThreshold"=1000,"LogTypeCircular"=Yes,"FileSize_ModuleFactory"=83886080,"FileSize"=10485760,"LogPolicyCapture"=No},"AlphaDebugRing1"={"LogDataTypePcap"=Yes,"Filename"="CentauriAlphaFwLogsHp","PipeSize"=262144,"Name"="AlphaFirmwareLogsHp","NumberOfFiles"=10,"LogIdentifier"="Alpha","CompressionDisabled"=Yes,"NumFiles_ModuleFactory"=5,"StreamConfig"={"Name"="lfevents","CCLogLevel"=5},"Owner"="com.apple.driver.AppleCentauriAlpha","DirectoryName"="WiFi","NotifyThreshold"=1000,"LogTypeCircular"=Yes,"FileSize_ModuleFactory"=83886080,"FileSize"=10485760,"LogPolicyCapture"=No}},"IOUserClass"="CentauriDebugPluginCC"}
+   1     | |   |     | |   | |     |       "IOClass" = "CCLogStream"
+   1     | |   |     | |   | |     "IOMatchedPersonality" = {"IOUserClass"="CoProcBinaryLogger","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","IOUserServerOneProcess"=Yes,"IOMatchCategory"="CoProcBinaryLoggerControl","IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"IOProviderClass"="IOUserService","IOClass"="IOUserService","IONameMatch"="AirshipDriverDKControl","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerName"="com.apple.driver.AppleCentauriControl"}
+   1     | |   |     | |   | |     "IOClass" = "IOUserService"
+   1     | |   |     | |   |   | | |   "IOClass" = "IOUserNetworkWLAN"
+   1     | |   |     | |   |   | | |   "IOClass" = "IOSkywalkLegacyEthernet"
+   1     | |   |     | |   |   | | |   "IO80211APIUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"}
+   1     | |   |     | |   |   | |   "Interface_IO80211AWDLLLWInterface" = {"IOUserClass"="AppleWLANLowLatencyInterface","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="LowLatency","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0}
+   1     | |   |     | |   |   | |     |   "IOClass" = "IONetworkStack"
+   1     | |   |     | |   |   | |       "IOClass" = "IOSkywalkNetworkBSDClient"
+   1     | |   |     | |   |   |   "ReporterProxy" = {"IOClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOProviderClass"="IOUserService","IOUserClass"="IO80211ReporterProxy"}
+   1     | |   |     | |   |   |   "IOMatchedPersonality" = {"IOClass"="IOUserService","Interface_IO80211HotspotInterface"={"IOUserClass"="AppleWLANInterfaceHotspot","IO80211VirtualInterfaceRole"="SoftAP","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=1},"kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"IOUserClass"="AppleWLANDriver","IOUserServerName"="com.apple.driver.AppleCentauriAlpha","Interface_IO80211AwdlInterface"={"IOUserClass"="AppleWLANInterfaceAWDL","IO80211VirtualInterfaceRole"="AirLink","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0,"Interface_IO80211AWDLLLWInterface"={"IOUserClass"="AppleWLANLowLatencyInterface","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="LowLatency","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0}},"IOPersonalityPublisher"="com.apple.driver.AppleCentauriAlpha","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOProviderClass"="IOUserService","SkywalkPoolProperties"={"packetBufferSize"=4096,"PacketsPerBuffer"=1,"PoolSize"=4096},"AirshipDeviceCriteria"={"Chipset"="proxima","Vendor"="Centauri","Category"="CentauriAlpha"},"IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","IONameMatch"="AirshipDriverDKAlpha","CFBundleIdentifierKernel"="com.apple.kpi.iokit","AppleWLANWDUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="AppleWLANWDUserClient"},"AppleWLANCLIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="AppleWLANCLIUserClient"},"Interface_IO80211NANDataInterface"={"IOUserClass"="AppleWLANInterfaceNANData","IO80211VirtualInterfaceRole"="WiFi-Aware Data","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0},"CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="AppleWLANDriver","Interface_IO80211InfraInterface"={"IOUserClass"="AppleWLANInterfaceSTA","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="Infrastructure","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"}},"SkywalkQueueProperties"={"TxCompletionQueueSize"=4096,"RxSubmissionQueueSize"=1024,"RxCompletionQueueSize"=1024,"TxSubmissionQueueSize"=1536},"IOUserServerOneProcess"=Yes,"Interface_IO80211NANInterface"={"IOUserClass"="AppleWLANInterfaceNAN","IO80211VirtualInterfaceRole"="WiFi-Aware Discovery","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0,"Interface_IO80211NANLLWInterface"={"IOUserClass"="AppleWLANLowLatencyInterface","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="LowLatency","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=1}},"AppleWLANVendorUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="AppleWLANVendorUserClient"},"ReporterProxy"={"IOClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOProviderClass"="IOUserService","IOUserClass"="IO80211ReporterProxy"}}
+   1     | |   |     | |   |   |   "IOClass" = "IOUserService"
+   1     | |   |     | |   |   |   "Interface_IO80211NANInterface" = {"IOUserClass"="AppleWLANInterfaceNAN","IO80211VirtualInterfaceRole"="WiFi-Aware Discovery","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0,"Interface_IO80211NANLLWInterface"={"IOUserClass"="AppleWLANLowLatencyInterface","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="LowLatency","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=1}}
+   1     | |   |     | |   |   |   "Interface_IO80211NANDataInterface" = {"IOUserClass"="AppleWLANInterfaceNANData","IO80211VirtualInterfaceRole"="WiFi-Aware Data","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0}
+   1     | |   |     | |   |   |   "Interface_IO80211InfraInterface" = {"IOUserClass"="AppleWLANInterfaceSTA","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="Infrastructure","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"}}
+   1     | |   |     | |   |   |   "Interface_IO80211HotspotInterface" = {"IOUserClass"="AppleWLANInterfaceHotspot","IO80211VirtualInterfaceRole"="SoftAP","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=1}
+   1     | |   |     | |   |   |   "Interface_IO80211AwdlInterface" = {"IOUserClass"="AppleWLANInterfaceAWDL","IO80211VirtualInterfaceRole"="AirLink","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOClass"="IOUserNetworkWLAN","IOProviderClass"="IOUserService","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0,"Interface_IO80211AWDLLLWInterface"={"IOUserClass"="AppleWLANLowLatencyInterface","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOProviderClass"="IOUserService","IO80211InterfaceRole"="LowLatency","IOClass"="IOUserNetworkWLAN","CFBundleIdentifierKernel"="com.apple.iokit.IOSkywalkFamily","IO80211APIUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"},"IOInterfaceUnit"=0}}
+   1     | |   |     | |   |   |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   1     | |   |     | |   |   |   "AppleWLANWDUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="AppleWLANWDUserClient"}
+   1     | |   |     | |   |   |   "AppleWLANVendorUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="AppleWLANVendorUserClient"}
+   1     | |   |     | |   |   |   "AppleWLANCLIUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="AppleWLANCLIUserClient"}
+   1     | |   |     | |   |   |     "IOClass" = "IOUserUserClient"
+   1     | |   |     | |   |   |     "IOClass" = "IOUserService"
+   1     | |   |     | |   |   "RemoteServiceProperties" = {"IOClass"="IOUserService","IODriverKitPublishEntitlementsKey"="com.apple.driver.centauri.publish","IOUserClass"="CentauriControlRemoteInterface"}
+   1     | |   |     | |   |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOProviderClass"="IOPCIDevice","CentauriUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CentauriControlUserClient"},"NumMSIs"=3,"CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","LoggingProperties"={"DirectoryName"="MultiFunctionManager","LogIdentifier"="CentauriControl","LogFileName"="CentauriControlLogs","AdditionalPipeOwners"=("com.apple.driver.AppleCentauriManager"),"Owner"="com.apple.driver.AppleCentauriControl"},"IOPCIMatch"="0x1901106b 0x1900106b","IOPCITunnelCompatible"=Yes,"IOUserServerName"="com.apple.driver.AppleCentauriControl","IOMatchCategory"="com.apple.driver.AppleCentauriControl","RemoteServiceProperties"={"IOClass"="IOUserService","IODriverKitPublishEntitlementsKey"="com.apple.driver.centauri.publish","IOUserClass"="CentauriControlRemoteInterface"},"IOPMSystemOffPhase2Allow"=Yes,"kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="CentauriControl"}
+   1     | |   |     | |   |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","NumMSIs"=10,"CentauriUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CentauriAlphaUserClient"},"IOProviderClass"="IOPCIDevice","IOPCITunnelCompatible"=Yes,"IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","LoggingProperties"={"DirectoryName"="WiFi","LogIdentifier"="CentauriAlpha","LogFileName"="CentauriAlphaLogs","Owner"="com.apple.driver.AppleCentauriAlpha"},"IOPCIMatch"="0x1902106b","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOUserServerName"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="com.apple.driver.AppleCentauriAlpha","IOPMSystemOffPhase2Allow"=Yes,"kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="CentauriAlpha"}
+   1     | |   |     | |   |   "CentauriUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CentauriControlUserClient"}
+   1     | |   |     | |   |   "CentauriUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CentauriAlphaUserClient"}
+   1     | |   |     | |   |     |   "IOClass" = "CCLogPipe"
+   1     | |   |     | |   |     |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     | |   |     |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   1     | |   |     | |   |     |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   1     | |   |     | |   |     |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     | |   |     "IOClass" = "IOUserUserClient"
+   1     | |   |     | |   |     "IOClass" = "IOUserService"
+   1     | |   |     | |   |       "IOClass" = "IOUserUserClient"
+   1     | |   |     | |   |           "IOClass" = "CCLogStream"
+   1     | |   |     | |   "IOClass" = "ApplePCIEHostBridge"
+   1     | |   |     | |         "IOMatchedPersonality" = {"IOUserClass"="CentauriSubsystemPCI","CFBundleIdentifier"="com.apple.driver.AppleCentauriControl","IOUserServerCDHash"="e39417f4dc9faae9555e03d5f273c7d25f2b3fcb","IOUserServerOneProcess"=Yes,"IOClass"="IOUserService","kOSBundleDextUniqueIdentifier"=<b86ca72598c6c24c4224d394d949419b480a4fcd1e58485c99d55f8dc21ef572>,"IOMatchCategory"="CentauriSubsystemPCI","IONameMatch"="CentauriControl","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOProviderClass"="IOUserService","IOUserServerName"="com.apple.driver.AppleCentauriControl"}
+   1     | |   |     | |         "IOMatchedPersonality" = {"IOUserClass"="CentauriSubsystemPCI","CFBundleIdentifier"="com.apple.driver.AppleCentauriAlpha","IOMatchCategory"="CentauriSubsystemPCI","kOSBundleDextUniqueIdentifier"=<bd55efb14aaa444f893302680044b527e3c0941bb565ddbf3af27023b7b8dcbd>,"IOUserServerCDHash"="58167803f9036e422cfaf02c2a21b66f11cbf382","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOClass"="IOUserService","IONameMatch"="CentauriAlpha","IOProviderClass"="IOUserService","IOUserServerOneProcess"=Yes,"IOUserServerName"="com.apple.driver.AppleCentauriAlpha"}
+   1     | |   |     |     | | | |   "IOClass" = "CCLogPipe"
+   1     | |   |     |     | | | |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     |     | | | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   1     | |   |     |     | | | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   1     | |   |     |     | | | |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     |     | | |   "NubProperties" = {"IOClass"="IOUserService","IOUserClass"="CentauriDebugNub"}
+   1     | |   |     |     | | |   "IOMatchedPersonality" = {"IOClass"="IOUserService","DebugNubs"={"CCPluginNubBeta"={"BetaDebugRing0"={"TRBufSize"=1024,"TRName"="debug-rx","InPlaceCompletion"=Yes,"TRSize"=128,"isEnabled"=Yes,"bufferTypeFooter"=Yes}}},"IOProviderClass"="IOUserService","NubProperties"={"IOClass"="IOUserService","IOUserClass"="CentauriDebugNub"},"CFBundleIdentifier"="com.apple.driver.AppleCentauriBeta","IOUserServerCDHash"="b4488d0cca184ac97ba666d44175591fae94a285","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"LoggingProperties"={"DirectoryName"="BT","LogIdentifier"="CentauriDebugBeta","LogFileName"="CentauriBetaDebugLogs","Owner"="com.apple.driver.AppleCentauriBeta"},"IONameMatch"="AirshipDriverDKBeta","IOUserServerName"="com.apple.driver.AppleCentauriBeta","IOMatchCategory"="CentauriDebugBeta","kOSBundleDextUniqueIdentifier"=<4e19c519c4acbd79fb3f64d53dd3eb39cbeaac8f9883bfcc2f8f4581f9d1fde4>,"TransportResources"={"AirshipResources"=("debug")},"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="CentauriDebug"}
+   1     | |   |     |     | | |   "IOClass" = "IOUserService"
+   1     | |   |     |     | | |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   1     | |   |     |     | | |       "IOClass" = "CCLogStream"
+   1     | |   |     |     | |   |   "IOClass" = "IOUserService"
+   1     | |   |     |     | |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriBeta","IOProviderClass"="IOUserService","IOUserServerCDHash"="b4488d0cca184ac97ba666d44175591fae94a285","AirshipDeviceClass"="CentauriSubsystemPCI","IONameMatch"="CentauriBeta","IOUserServerName"="com.apple.driver.AppleCentauriBeta","IOMatchCategory"="AirshipDriverDK","CentauriHelperMemregionUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"},"CentauriHelperInterfaceUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"},"CentauriHelperTimesyncUserClient"={"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"},"AirshipDriverName"="AirshipDriverDKBeta","kOSBundleDextUniqueIdentifier"=<4e19c519c4acbd79fb3f64d53dd3eb39cbeaac8f9883bfcc2f8f4581f9d1fde4>,"IOPersonalityPublisher"="com.apple.driver.AppleCentauriBeta","CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="AirshipDriverDK"}
+   1     | |   |     |     | |   "IOClass" = "IOUserService"
+   1     | |   |     |     | |   "IOClass" = "CCLogPipe"
+   1     | |   |     |     | |   "IOClass" = "CCDataPipe"
+   1     | |   |     |     | |   "CentauriHelperTimesyncUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperTimesyncUserClient"}
+   1     | |   |     |     | |   "CentauriHelperMemregionUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperMemregionUserClient"}
+   1     | |   |     |     | |   "CentauriHelperInterfaceUserClient" = {"IOClass"="IOUserUserClient","IOUserClass"="AirshipCentauriHelperInterfaceUserClient"}
+   1     | |   |     |     | |     |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOProviderClass"="IOUserService","CFBundleIdentifier"="com.apple.driver.AppleCentauriBeta","IOUserServerCDHash"="b4488d0cca184ac97ba666d44175591fae94a285","IONameMatch"="CCPluginNubBeta","IOMatchCategory"="CentauriBetaCCPlugin","IOUserServerName"="com.apple.driver.AppleCentauriBeta","kOSBundleDextUniqueIdentifier"=<4e19c519c4acbd79fb3f64d53dd3eb39cbeaac8f9883bfcc2f8f4581f9d1fde4>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"PipeConfig"={"BetaDebugRing0"={"LogDataTypePcap"=Yes,"Filename"="CentauriBetaFwLogs","PipeSize"=131072,"Name"="BetaFirmwareLogs","NumberOfFiles"=20,"LogIdentifier"="Beta","CompressionDisabled"=Yes,"StreamConfig"={"CoreCaptureLogLevel"=5,"Name"="lfevents"},"Owner"="com.apple.driver.AppleCentauriBeta","DirectoryName"="BT","NotifyThreshold"=1000,"LogTypeCircular"=Yes,"FileSize"=10485760,"LogPolicyCapture"=No}},"IOUserClass"="CentauriDebugPluginCC"}
+   1     | |   |     |     | |     |   "IOClass" = "IOUserService"
+   1     | |   |     |     | |     |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   1     | |   |     |     | |       |   "IOClass" = "CCLogPipe"
+   1     | |   |     |     | |       |   "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     |     | |       |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   1     | |   |     |     | |       |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   1     | |   |     |     | |       |   "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     |     | |             "IOClass" = "CCLogStream"
+   1     | |   |     |     |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CoreCaptureIOServiceProperties"={"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}},"IOProviderClass"="IOPCIDevice","CentauriUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CentauriBetaUserClient"},"IOUserServerCDHash"="b4488d0cca184ac97ba666d44175591fae94a285","IOPCITunnelCompatible"=Yes,"CFBundleIdentifier"="com.apple.driver.AppleCentauriBeta","LoggingProperties"={"DirectoryName"="BT","LogIdentifier"="CentauriBeta","LogFileName"="CentauriBetaLogs","Owner"="com.apple.driver.AppleCentauriBeta"},"IOPCIMatch"="0x1903106b 0x1181106b","NumMSIs"=2,"IOUserServerName"="com.apple.driver.AppleCentauriBeta","IOMatchCategory"="com.apple.driver.AppleCentauriBeta","IOPMSystemOffPhase2Allow"=Yes,"kOSBundleDextUniqueIdentifier"=<4e19c519c4acbd79fb3f64d53dd3eb39cbeaac8f9883bfcc2f8f4581f9d1fde4>,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOUserServerOneProcess"=Yes,"IOUserClass"="CentauriBeta"}
+   1     | |   |     |     |   "IOClass" = "IOUserService"
+   1     | |   |     |     |   "CoreCaptureIOServiceProperties" = {"CoreCaptureDataPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"},"CoreCaptureLogPipeUserClientProperties"={"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"},"IOClass"="CCIOService","CoreCaptureStreamProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"},"IOUserClass"="CCIOService","CCCaptureIOServiceProperties"={"IOClass"="CCIOService","IOUserClass"="CCIOService"}}
+   1     | |   |     |     |   "CentauriUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CentauriBetaUserClient"}
+   1     | |   |     |     |     "IOMatchedPersonality" = {"IOUserClass"="CentauriSubsystemPCI","CFBundleIdentifier"="com.apple.driver.AppleCentauriBeta","IOUserServerCDHash"="b4488d0cca184ac97ba666d44175591fae94a285","IOClass"="IOUserService","IOUserServerOneProcess"=Yes,"CFBundleIdentifierKernel"="com.apple.kpi.iokit","IOProviderClass"="IOUserService","IONameMatch"="CentauriBeta","kOSBundleDextUniqueIdentifier"=<4e19c519c4acbd79fb3f64d53dd3eb39cbeaac8f9883bfcc2f8f4581f9d1fde4>,"IOMatchCategory"="CentauriSubsystemPCI","IOUserServerName"="com.apple.driver.AppleCentauriBeta"}
+   1     | |   |     |     |     "IOClass" = "IOUserService"
+   1     | |   |     |     |     "IOClass" = "CCFaultReporter"
+   1     | |   |     |     |     "CoreCaptureStreamProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     |     |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   1     | |   |     |     |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   1     | |   |     |     |     "CCCaptureIOServiceProperties" = {"IOClass"="CCIOService","IOUserClass"="CCIOService"}
+   1     | |   |     |     |       "IOClass" = "IOUserUserClient"
+   1     | |   |     |     |       "IOClass" = "CCLogStream"
+   1     | |   |     |     |       "IOClass" = "CCDataStream"
+   1     | |   |     |     "IOClass" = "AppleSPUTimesyncV2"
+   1     | |   |     |     "IOClass" = "ApplePMUFirmwareDriver"
+   1     | |   |     |     "IOClass" = "AppleOnboardSerialBSDClient"
+   1     | |   |     |     "IOClass" = "AppleHIDTransportHibernator"
+   1     | |   |     |           "IOClass" = "IOUserUserClient"
+   1     | |   |       | |   "IOClass" = "CCLogPipe"
+   1     | |   |       | |   "IOClass" = "AppleMesaShim"
+   1     | |   |       |   | |   "IOClass" = "AppleSmartBatteryManager"
+   1     | |   |       |   |   |   "IOClass" = "AppleSPUAppDriver"
+   1     | |   |       |   |   "IOClass" = "CoreKDLDriver"
+   1     | |   |       |   |   "IOClass" = "AppleSSE"
+   1     | |   |       |   |   "IOClass" = "AppleSMCKeysEndpoint"
+   1     | |   |       |   |   "IOClass" = "AppleSmartIO"
+   1     | |   |       |   |   "IOClass" = "AppleSEPHDCPManager"
+   1     | |   |       |   |   "IOClass" = "AppleMesaSEPDriver"
+   1     | |   |       |   |   "IOClass" = "AppleHPMInterfaceType11"
+   1     | |   |       |   |       "IOClass" = "AppleSMCPMU"
+   1     | |   |       |   |         "IOClass" = "AppleSPUProfileDriver"
+   1     | |   |       |   "IOClass" = "MogulAuthI2CRelayInterface"
+   1     | |   |       |   "IOClass" = "IOPAudioIsolatedVoiceTriggerDevice"
+   1     | |   |       |   "IOClass" = "AppleStockholmSPMI"
+   1     | |   |       |   "IOClass" = "AppleSEPManager"
+   1     | |   |       |   "IOClass" = "AppleSandDollar"
+   1     | |   |       |   "IOClass" = "ApplePassthroughPPM"
+   1     | |   |       |   "IOClass" = "AppleParadeDP855TCON"
+   1     | |   |       |   "IOClass" = "AppleIOPADMAStream"
+   1     | |   |       |   "IOClass" = "AppleHPMARMSPMI"
+   1     | |   |       |   "IOClass" = "AppleCentauriManager"
+   1     | |   |       |   "IOClass" = "AppleBTM"
+   1     | |   |       |   "IOClass" = "AppleARMSPIFlashController"
+   1     | |   |       |     |   "IOClass" = "AppleBiometricServices"
+   1     | |   |       |     |       "IOClass" = "DCPAVServiceProxy"
+   1     | |   |       |     |       "IOClass" = "DCPAVDeviceProxy"
+   1     | |   |       |     "IOClass" = "RTBuddyService"
+   1     | |   |       |     "IOClass" = "NVMeSEPNotifier"
+   1     | |   |       |     "IOClass" = "ApplePMPFirmware"
+   1     | |   |       |       |   |   "IOClass" = "AppleSPUHIDDriver"
+   1     | |   |       |       "IOClass" = "HibernationService"
+   1     | |   |       |       "IOClass" = "CCLogStream"
+   1     | |   |       |       "IOClass" = "AppleTrustedAccessoryManager"
+   1     | |   |       |       "IOClass" = "AppleSPUFirmwareService"
+   1     | |   |       |       "IOClass" = "AppleEmbeddedSimpleSPINORFlasherDriver"
+   1     | |   |       |       "IOClass" = "AppleARMNORNVRAM"
+   1     | |   |       |           |   "IOClass" = "AppleSPUVD6286"
+   1     | |   |       |           "IOClass" = "AppleSmartIODMAController"
+   1     | |   |       |             "IOClass" = "DCPDPServiceProxy"
+   1     | |   |       |             "IOClass" = "DCPDPDeviceProxy"
+   1     | |   |       |             "IOClass" = "DCPAVVideoInterfaceProxy"
+   1     | |   |       |             "IOClass" = "DCPAVRemoteSACControllerProxy"
+   1     | |   |       |             "IOClass" = "DCPAVPowerControllerProxy"
+   1     | |   |       "IOClass" = "SharedDARTMapperProxy"
+   1     | |   |       "IOClass" = "SecureRTBuddyProxy"
+   1     | |   |       "IOClass" = "SecureRTBuddyIOReporting"
+   1     | |   |       "IOClass" = "IOExclaveProxy"
+   1     | |   |       "IOClass" = "IOCoastGuardSARTMapper"
+   1     | |   |       "IOClass" = "IISAudioIsolatedStreamECProxy"
+   1     | |   |       "IOClass" = "ExclaveSEPManagerProxy"
+   1     | |   |       "IOClass" = "DMAChannelProxy"
+   1     | |   |       "IOClass" = "DCPAVSACController"
+   1     | |   |       "IOClass" = "AppleT8142MemCacheController"
+   1     | |   |       "IOClass" = "AppleT6020PCIePIODMA"
+   1     | |   |       "IOClass" = "AppleSoCErrorHandler"
+   1     | |   |       "IOClass" = "AppleSerialShim"
+   1     | |   |       "IOClass" = "AppleSecureRepair"
+   1     | |   |       "IOClass" = "AppleS8000AESAccelerator"
+   1     | |   |       "IOClass" = "ApplePTD"
+   1     | |   |       "IOClass" = "AppleProResHW"
+   1     | |   |       "IOClass" = "AppleM2ScalerCSCDriver"
+   1     | |   |       "IOClass" = "AppleInterruptControllerV3"
+   1     | |   |       "IOClass" = "AppleEventLogHandler"
+   1     | |   |       "IOClass" = "AppleBluetoothModule"
+   1     | |   |       "IOClass" = "AppleAVE2Driver"
+   1     | |   |       "IOClass" = "AppleAVD"
+   1     | |   |       "IOClass" = "AppleARMLightEmUp"
+   1     | |   |       "IOClass" = "AGXArmFirmwareMapper"
+   1     | |   |         |   "IOClass" = "RTBuddyService"
+   1     | |   |         |   "IOClass" = "CCDataPipe"
+   1     | |   |         |   "IOClass" = "AppleMesaSEPDriver"
+   1     | |   |         |   "IOClass" = "AppleAuthCPRelay"
+   1     | |   |         |       |   "IOClass" = "AppleMultitouchTrackpadHIDEventDriver"
+   1     | |   |         |       |   "IOClass" = "AppleHIDKeyboardEventDriverV2"
+   1     | |   |         |       |   "IOClass" = "AppleDeviceManagementHIDEventService"
+   1     | |   |         |         |   "IOClass" = "AppleMultitouchDevice"
+   1     | |   |         "IOClass" = "AppleDisplayConnectionManager"
+   1     | |   |           |   |   "IOClass" = "IOBlockStorageDriver"
+   1     | |   |           |   "IOClass" = "AppleSPU"
+   1     | |   |           |   "IOClass" = "AppleExternalSecondaryAudio"
+   1     | |   |           |   "IOClass" = "AppleBiometricServices"
+   1     | |   |           |   "IOClass" = "AppleANS3CGv2Controller"
+   1     | |   |           |   "IOClass" = "AFKEPKextV2"
+   1     | |   |           |     |     "IOClass" = "IOMediaBSDClient"
+   1     | |   |           |       |   "IOClass" = "IOGUIDPartitionScheme"
+   1     | |   |           |       |       |         "IOClass" = "IOMediaBSDClient"
+   1     | |   |           |         |     "IOClass" = "IOMediaBSDClient"
+   1     | |   |           |           |   "IOClass" = "AppleAPFSContainerScheme"
+   1     | |   |           |             |     "IOClass" = "AppleAPFSMediaBSDClient"
+   1     | |   |           |               |   "IOClass" = "AppleAPFSContainer"
+   1     | |   |           |               |       "IOClass" = "AppleAPFSVolumeBSDClient"
+   1     | |   |           |                       "IOClass" = "AppleAPFSVolumeBSDClient"
+   1     | |   |           "IOClass" = "IOSerialBSDClient"
+   1     | |   |           "IOClass" = "AppleTypeCRetimer"
+   1     | |   |           "IOClass" = "AppleDialogSPMIPMU"
+   1     | |   |             |   "IOClass" = "AppleHIDTransportHIDDevice"
+   1     | |   |               "IOClass" = "CCDataStream"
+   1     | |   |               "IOClass" = "AppleStockholmControl"
+   1     | |   |               "IOClass" = "ApplePMPv2"
+   1     | |   |               "IOClass" = "AppleDiagnosticDataAccessReadOnly"
+   1     | |   |               "IOClass" = "AppleDCPLinkServiceSoC"
+   1     | |   |                 |   "IOClass" = "AppleActuatorHIDEventDriver"
+   1     | |   |                   "IOClass" = "AppleSPUProfileFirmwareDriver"
+   1     | |   "IOClass" = "AppleARMPE"
+   1     | |     |   "PTY" = {"IOClass"="IOUserSerial","PTY"={"IOClass"="IOUserUserClient","IOUserClass"="IOUserPseudoSerialUserClient"},"CFBundleIdentifier"="com.apple.driver.driverkit.serial","IOUserClass"="IOUserPseudoSerial"}
+   1     | |     |   "IOUserBluetoothSerialClient" = {"IOClass"="IOUserUserClient","IOUserClass"="IOUserBluetoothSerialClient"}
+   1     | |     |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.IOUserBluetoothSerialDriver","IOProviderClass"="IOBluetoothDevice","IOUserServerCDHash"="937e444d673809f500798d704ece82d97b9d9fbd","IOPropertyMatch"={"ClassOfDevice"=0,"DeviceType"="Serial"},"IOUserBluetoothSerialClient"={"IOClass"="IOUserUserClient","IOUserClass"="IOUserBluetoothSerialClient"},"PTY"={"IOClass"="IOUserSerial","PTY"={"IOClass"="IOUserUserClient","IOUserClass"="IOUserPseudoSerialUserClient"},"CFBundleIdentifier"="com.apple.driver.driverkit.serial","IOUserClass"="IOUserPseudoSerial"},"IOMatchCategory"="IOUserBluetoothSerialDriver","IOUserServerName"="com.apple.IOUserBluetoothSerialDriver","IOPersonalityPublisher"="com.apple.IOUserBluetoothSerialDriver","kOSBundleDextUniqueIdentifier"=<1526ca90d643b7c641f429b8e2b92744a631623b75d77a819cc68546b9fc3ac2>,"CFBundleIdentifierKernel"="com.apple.driver.driverkit.serial","ClassOfDevice"=0,"IOUserClass"="IOUserBluetoothSerialDriver"}
+   1     | |     |   "IOClass" = "IOUserService"
+   1     | |     |     "IOClass" = "IOUserUserClient"
+   1     | |     "IOClass" = "IOUserEthernetResource"
+   1     | |     "IOClass" = "IOUSBMassStorageResource"
+   1     | |     "IOClass" = "IOHDIXController"
+   1     | |     "IOClass" = "IODisplayWrangler"
+   1     | |     "IOClass" = "IOAVBValidate"
+   1     | |     "IOClass" = "IOAVBNub"
+   1     | |     "IOClass" = "com_apple_filesystems_nfs"
+   1     | |     "IOClass" = "com_apple_filesystems_hfs"
+   1     | |     "IOClass" = "com_apple_filesystems_hfs_encodings"
+   1     | |     "IOClass" = "com_apple_filesystems_apfs"
+   1     | |     "IOClass" = "com_apple_BootCache"
+   1     | |     "IOClass" = "com_apple_AppleFSCompression_AppleFSCompressionTypeZlib"
+   1     | |     "IOClass" = "com_apple_AppleFSCompression_AppleFSCompressionTypeDataless"
+   1     | |     "IOClass" = "AUC"
+   1     | |     "IOClass" = "AppleUSBUserHCIResources"
+   1     | |     "IOClass" = "AppleUSBHostResourcesTypeC"
+   1     | |     "IOClass" = "AppleUIOMem"
+   1     | |     "IOClass" = "AppleT8142ANEHAL"
+   1     | |     "IOClass" = "AppleMobileFileIntegrity"
+   1     | |     "IOClass" = "AppleMesaResources"
+   1     | |     "IOClass" = "AppleLockdownMode"
+   1     | |     "IOClass" = "AppleKeyStoreTest"
+   1     | |     "IOClass" = "AppleIPAppender"
+   1     | |     "IOClass" = "AppleFDEKeyStore"
+   1     | |     "IOClass" = "AppleFairplayTextCrypter"
+   1     | |     "IOClass" = "AppleEpochManager"
+   1     | |     "IOClass" = "AppleDiskImagesController"
+   1     | |     "IOClass" = "AppleARMSFRManifest"
+   1     | |     "IOClass" = "AppleARMBootPerf"
+   1     | |       |   "PTY" = {"IOClass"="IOUserUserClient","IOUserClass"="IOUserPseudoSerialUserClient"}
+   1     | |       |   "IOClass" = "IOUserSerial"
+   1     | |       |     "IOClass" = "IOSerialBSDClient"
+   1     | |       "IOCompatibilityProperties" = {"IOClass"="IOService","IOName"="platform","IOPath"="IODeviceTree:/efi/platform","system-id"=<dc31d7e0351aea58b1b44cfc314aa1e6>}
+   1     | |       "IOClass" = "AppleMobileApNonce"
+   1     | |       "IOClass" = "AppleARMSlowAdaptiveClockingManager"
+   1     | |       "IOClass" = "AppleARMBacklight"
+   1     | |             "IOClass" = "IOUserUserClient"
+   1     |   |   "PTY" = {"IOClass"="IOUserSerial","PTY"={"IOClass"="IOUserUserClient","IOUserClass"="IOUserPseudoSerialUserClient"},"CFBundleIdentifier"="com.apple.driver.driverkit.serial","IOUserClass"="IOUserPseudoSerial"}
+   1     |   |   "IOUserDockChannelSerialClient" = {"IOClass"="IOUserUserClient","IOUserClass"="IOUserDockChannelSerialClient"}
+   1     |   |   "IOMatchedPersonality" = {"IOClass"="IOUserService","CFBundleIdentifier"="com.apple.DriverKit-IOUserDockChannelSerial","IOProviderClass"="IOUserResources","IOUserServerCDHash"="ff108972dc9c4c6d3cb7dfce4e71c95f6d2cbc8d","PTY"={"IOClass"="IOUserSerial","PTY"={"IOClass"="IOUserUserClient","IOUserClass"="IOUserPseudoSerialUserClient"},"CFBundleIdentifier"="com.apple.driver.driverkit.serial","IOUserClass"="IOUserPseudoSerial"},"IOMatchCategory"="IOUserDockChannelSerial","IOUserServerName"="com.apple.IOUserDockChannelSerial","IOUserDockChannelSerialClient"={"IOClass"="IOUserUserClient","IOUserClass"="IOUserDockChannelSerialClient"},"IOPersonalityPublisher"="com.apple.DriverKit-IOUserDockChannelSerial","kOSBundleDextUniqueIdentifier"=<060b61aebaaf16ec4c954a5df666517ac1840d89e4b91de8e29ad69a8447dfe5>,"CFBundleIdentifierKernel"="com.apple.driver.driverkit.serial","IOUserClass"="IOUserDockChannelSerial"}
+   1     |   |   "IOClass" = "IOUserService"
+   1     |       "IOClass" = "AppleSCSISubsystemGlobals"
+   1     |         "IOClass" = "IOUserUserClient"

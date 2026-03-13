@@ -1,0 +1,2300 @@
+============================================================
+Apple Intelligence Service Analysis - MacBook Air M5 (T8142)
+Date: Thu Mar 12 21:16:05 EDT 2026
+OS: 26.3.1 (25D2128)
+============================================================
+
+=== 1. INTELLIGENCE DAEMONS RUNNING (21 services) ===
+3928	0	com.apple.knowledgeconstructiond
+1155	0	com.apple.intelligenceplatformd
+-	0	com.apple.intelligencetasksd
+-	0	com.apple.SiriTTSTrainingAgent
+836	0	com.apple.triald
+-	0	com.apple.callintelligenced
+901	0	com.apple.siri.context.service
+-	0	com.apple.CharacterPicker.RemoteGenerationViewService
+848	0	com.apple.generativeexperiencesd
+-	0	com.apple.intelligenceflowd
+815	0	com.apple.siriactionsd
+-	0	com.apple.spotlightknowledged
+813	0	com.apple.siriknowledged
+959	0	com.apple.intelligentroutingd
+2414	0	com.apple.spotlightknowledged.importer
+812	0	com.apple.siriinferenced
+1169	0	com.apple.intelligencecontextd
+768	0	com.apple.knowledge-agent
+900	0	com.apple.ModelCatalogAgent
+896	0	com.apple.spotlightknowledged.updater
+1025	0	com.apple.sirittsd
+
+=== 2. DAEMON BINARY PATHS ===
+intelligenceplatformd: /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd
+intelligenceflowd: /System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/Versions/A/intelligenceflowd
+generativeexperiencesd: /System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd
+siriactionsd: /System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd
+intelligencecontextd: /System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/Versions/A/intelligencecontextd
+intelligentroutingd: /usr/libexec/intelligentroutingd
+siriinferenced: /System/Library/PrivateFrameworks/SiriInference.framework/Versions/A/siriinferenced
+intelligencetasksd: /System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/Support/intelligencetasksd
+knowledgeconstructiond: /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/knowledgeconstructiond
+
+=== 3. INTELLIGENCE FRAMEWORKS (75 total) ===
+_AppIntentsServices_ToolKit.framework
+AppleIntelligenceReporting.framework
+AppleIntelligenceReportingProcessing.framework
+AppleServiceToolkit.framework
+CallHistoryToolKit.framework
+CallIntelligence.framework
+GenerationalStorage.framework
+GenerativeAssistantActions.framework
+GenerativeAssistantCommon.framework
+GenerativeAssistantEnablementFlow.framework
+GenerativeAssistantSettings.framework
+GenerativeAssistantUI.framework
+GenerativeExperiences.framework
+GenerativeExperiencesRuntime.framework
+GenerativeExperiencesUI.framework
+GenerativeFunctions.framework
+GenerativeFunctionsFoundation.framework
+GenerativeFunctionsInstrumentation.framework
+GenerativeModels.framework
+GenerativeModelsFoundation.framework
+GenerativePartnerService.framework
+GenerativePartnerServiceUI.framework
+InputToolKit.framework
+InputToolKitUI.framework
+IntelligenceEngine.framework
+IntelligenceFlow.framework
+IntelligenceFlowAppIntentsPreviewToolSupport.framework
+IntelligenceFlowContext.framework
+IntelligenceFlowContextRuntime.framework
+IntelligenceFlowFeedbackDataCollector.framework
+IntelligenceFlowPlannerRuntime.framework
+IntelligenceFlowPlannerSupport.framework
+IntelligenceFlowRuntime.framework
+IntelligenceFlowShared.framework
+IntelligencePlatform.framework
+IntelligencePlatformCompute.framework
+IntelligencePlatformCore.framework
+IntelligencePlatformDataActions.framework
+IntelligencePlatformLibrary.framework
+IntelligencePlatformQuery.framework
+IntelligenceSimulation.framework
+IntelligenceTasksEngine.framework
+IntelligentRouting.framework
+IntelligentRoutingDaemon.framework
+IntelligentRoutingMediaBundles.framework
+IntelligentRoutingServices.framework
+MapsIntelligence.framework
+MomentsIntelligence.framework
+OSIntelligence.framework
+PersonalIntelligenceCore.framework
+PhotosIntelligence.framework
+PhotosIntelligenceCore.framework
+PrivateMLClientInferenceProvider.framework
+QOSToolkit.framework
+QuickLookGeneration.framework
+QuickLookThumbnailGeneration.framework
+SiriInference.framework
+SiriInferenceFlow.framework
+SiriInferenceIntents.framework
+SiriNaturalLanguageGeneration.framework
+SiriPrivateLearningInference.framework
+SiriSuggestionsIntelligence.framework
+TerminalToolKit.framework
+TextGeneration.framework
+TextGenerationInference.framework
+TokenGeneration.framework
+TokenGenerationCore.framework
+TokenGenerationInference.framework
+ToolKit.framework
+UIIntelligenceIntents.framework
+UIIntelligenceInteraction.framework
+UIIntelligenceSupport.framework
+UIIntelligenceSupportAgent.framework
+VideoIntelligence.framework
+VisualGeneration.framework
+
+=== 4. SANDBOX PROFILES ===
+/System/Library/Sandbox/Profiles/com.apple.intelligenceplatformd.sb
+/System/Library/Sandbox/Profiles/com.apple.intelligenceplatform.IntelligencePlatformComputeService.sb
+/System/Library/Sandbox/Profiles/com.apple.siri.SuggestionsBookkeepingService.sb
+/System/Library/Sandbox/Profiles/com.apple.siriinferenced.sb
+/System/Library/Sandbox/Profiles/com.apple.siriknowledged.sb
+/System/Library/Sandbox/Profiles/com.apple.intelligenceflow.intelligencecontextd.sb
+/System/Library/Sandbox/Profiles/com.apple.sirittsd.sb
+/System/Library/Sandbox/Profiles/com.apple.intelligencetasksd.sb
+/System/Library/Sandbox/Profiles/com.apple.intelligenceflow.intelligenceflowd.sb
+/System/Library/Sandbox/Profiles/com.apple.GenerativeFunctions.generativeexperiencesd.sb
+/System/Library/Sandbox/Profiles/com.apple.intelligentroutingd.sb
+/System/Library/Sandbox/Profiles/com.apple.siriactionsd.sb
+/System/Library/Sandbox/Profiles/com.apple.callintelligenced.sb
+
+=== 5. MODEL FILES ===
+/System/Library/CoreServices/MapsSuggestionsTransportModePrediction.mlmodelc
+/System/Library/NearbyInteractionBundles/BiasEstimatorResourceBundle.bundle/Contents/Resources/AntennaMask_1_NN_V5_Model_DeviceType_201.mlmodelc
+/System/Library/NearbyInteractionBundles/BiasEstimatorResourceBundle.bundle/Contents/Resources/AntennaMask_2_NN_V5_Model_DeviceType_201.mlmodelc
+/System/Library/NearbyInteractionBundles/BiasEstimatorResourceBundle.bundle/Contents/Resources/AntennaMask_1_NN_V5_ScalingModel_DeviceType_201.mlmodelc
+/System/Library/NearbyInteractionBundles/BiasEstimatorResourceBundle.bundle/Contents/Resources/AntennaMask_2_NN_V5_ScalingModel_DeviceType_201.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXModeWorkingSetupPredictionModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXIntentPredictionMLModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXAppModeDenyListModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXContactModeAllowListModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXModeHomeSetupPredictionModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXAppPredictionMLModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXContactModeDenyListModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXActionValuationMLModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXDocumentPredictionMLModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXAppModeAllowListModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXWidgetPredictionMLModel.mlmodelc
+/System/Library/DuetExpertCenter/Assets/Assets.bundle/AssetData/ATXSlotResolutionMLModel.mlmodelc
+/System/Library/Templates/Data/System/Library/AssetsV2/PreinstalledAssetsV2/RequiredByOs/com_apple_MobileAsset_VoiceTriggerAssets/8788560ba0e00010b44b4064a035600f36d0318f.asset/AssetData/keyword/megatron_8bit_compressed_v1.mlmodelc
+/System/Library/Templates/Data/System/Library/AssetsV2/PreinstalledAssetsV2/RequiredByOs/com_apple_MobileAsset_VoiceTriggerAssets/cafe23d76f7832fb927b9700d5af6eaf5fe04a72.asset/AssetData/keyword/megatron_8bit_compressed_v1.mlmodelc
+/System/Library/Templates/Data/System/Library/AssetsV2/PreinstalledAssetsV2/RequiredByOs/com_apple_MobileAsset_VoiceTriggerAssets/fc8b5a5c25201d18370b9368e7a8c978ac2c065e.asset/AssetData/keyword/megatron_hsjs_8bit_compressed_v1.mlmodelc
+
+=== 6. XPC SERVICES ===
+/System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc
+/System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc/Contents/MacOS/com.apple.siri.embeddedspeech
+/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/XPCServices/com.apple.siri.acousticsignature.xpc
+/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/XPCServices/com.apple.siri.acousticsignature.xpc/Contents/MacOS/com.apple.siri.acousticsignature
+
+=== 7. TOOL-CALLING FRAMEWORKS ===
+/System/Library/AppIntents
+/System/Library/ExtensionKit/ExtensionPoints/AppIntents.appexpt
+/System/Library/ExtensionKit/Extensions/SpotlightSettingsIntentsExtension.appex/Contents/Resources/AppIntents.loctable
+/System/Library/ExtensionKit/Extensions/StorageSettingsIntentsExtension.appex/Contents/Resources/AppIntents.loctable
+/System/Library/ExtensionKit/Extensions/WritingToolsAppIntentsExtension.appex/Contents/Resources/AppIntents.loctable
+/System/Library/PrivateFrameworks/SpotlightUIShared.framework/Versions/A/Resources/AppIntents.loctable
+/System/Library/PrivateFrameworks/ActionKit.framework/Versions/A/Resources/AppIntents.loctable
+/System/Library/PrivateFrameworks/MobileTimerSupport.framework/Versions/A/Resources/AppIntents.loctable
+/System/Library/PrivateFrameworks/MobileTimerSupport.framework/Versions/A/Resources/AppIntents_Dictionary.loctable
+/System/Library/PrivateFrameworks/AppIntentsServices.framework
+
+=== 8. KEY ENTITLEMENTS ===
+--- intelligenceplatformd ---
+Executable=/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd
+[Dict]
+	[Key] com.apple.CoreRoutine.LocationOfInterest
+	[Value]
+		[Bool] true
+	[Key] com.apple.CoreRoutine.Visit
+	[Value]
+		[Bool] true
+	[Key] com.apple.NPKCompanionAgent.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.aned.private.ANEAccess.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.intelligenceplatformd
+	[Key] com.apple.cards.all-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.people
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreservices.launchservicesd
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.duet.activityscheduler.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.Coordination
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.KnowledgeConstruction
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.View
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.registry
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.transcript.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.activity
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.effective_bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.place_inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaanalysisd.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.passd.library
+	[Value]
+		[Bool] true
+	[Key] com.apple.passd.payment
+	[Value]
+		[Bool] true
+	[Key] com.apple.payment.all-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.pegasus.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.accessible-asset-types
+	[Value]
+		[Array]
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingMorphun
+	[Key] com.apple.private.assetsd.xpcstore_restricted.access
+	[Value]
+		[Array]
+			[String] photos.scene
+			[String] photos.person
+			[String] photos.face
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.intelligenceplatformd
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] Motion.ObservedBehavior
+			[String] Motion.TripSegment
+			[String] Device.Display.Backlight
+			[String] HealthKitWorkout
+			[String] ContextualUnderstanding.AmbientLight
+			[String] Device.Power.PluggedIn
+			[String] POICategory
+			[String] InferredMode
+			[String] ContextualUnderstanding.SoundAnalysis
+			[String] ContextualUnderstanding.PeopleDiscovery
+			[String] ContextualUnderstanding.PhysicalSocial
+			[String] AppLaunch
+			[String] Device.Power.LowPowerMode
+			[String] Device.Power.BatteryLevel
+			[String] Device.Wireless.WiFi
+			[String] Device.Wireless.Bluetooth
+			[String] NowPlaying
+			[String] Health.Workout
+			[String] Device.Wireless.AirplaneMode
+			[String] CarPlay
+			[String] AppIntent
+			[String] Device.ScreenLocked
+			[String] Device.Power.PluggedIn
+			[String] Location.MicroLocationVisit
+			[String] HomeKitClientAccessoryControl
+			[String] Location.HashedCoordinates
+			[String] Motion.Activity
+			[String] Location.Semantic
+			[String] UserFocus.ComputedMode
+			[String] IntelligencePlatform.Views.Updated
+			[String] App.InFocus
+			[String] App.WebUsage
+			[String] App.MediaUsage
+			[String] Media.NowPlaying
+			[String] Notification.Usage
+			[String] ScreenTime.AppUsage
+			[String] WalletPaymentsCommerce.FoundIn.OrderEmail
+			[String] WalletPaymentsCommerce.FoundIn.ClassicOrder
+			[String] WalletPaymentsCommerce.FoundIn.Transaction
+			[String] WalletPaymentsCommerce.FoundIn.TrackedOrder
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] IntelligencePlatform.EntityTagging.PersonInference
+			[String] Photos.AutonamingSuggestions.Feedback
+	[Key] com.apple.private.calendar.allow-suggestions
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] DataActionsUsecase
+			[Value]
+				[Dict]
+					[Key] Databases
+					[Value]
+						[Array]
+							[String] IntelligencePlatform.Entity
+			[Key] IntelligencePlatformDiagnostics
+			[Value]
+				[Dict]
+					[Key] Databases
+					[Value]
+						[Array]
+							[String] IntelligencePlatform.Entity
+	[Key] com.apple.private.intelligenceplatform.views.read-only
+	[Value]
+		[Array]
+			[String] standardFeatureView
+			[String] personEntityRelevanceRanking
+			[String] loiEntityRelevanceRanking
+			[String] appEntityRelevanceRanking
+			[String] entityEmbeddings
+	[Key] com.apple.private.managed-settings.effective-read
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.mediaanalysisd.datamanagement.vuindex
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photoanalysisd.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photos.XPCStoreOptIn
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.IntelligencePlatform
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.suggestions.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.suggestions.events
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow.overridable
+	[Value]
+		[Array]
+			[String] kTCCServiceAddressBook
+			[String] kTCCServiceCalendar
+			[String] kTCCServiceLiverpool
+			[String] kTCCServicePhotos
+			[String] kTCCServiceWillow
+	[Key] com.apple.private.usage-tracking
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.coreduet_knowledge_store
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.remotemanagementd
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.client
+	[Value]
+		[Array]
+			[String] 1150
+			[String] 1151
+			[String] 1152
+			[String] 1160
+			[String] 1161
+			[String] 1170
+			[String] 1180
+			[String] 755
+	[Key] platform-application
+	[Value]
+		[Bool] true
+
+--- intelligenceflowd ---
+Executable=/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/Versions/A/intelligenceflowd
+[Dict]
+	[Key] application-identifier
+	[Value]
+		[String] com.apple.intelligenceflow.intelligenceflowd
+	[Key] com.apple.CoreRoutine.LocationOfInterest
+	[Value]
+		[Bool] true
+	[Key] com.apple.CoreRoutine.Visit
+	[Value]
+		[Bool] true
+	[Key] com.apple.NPKCompanionAgent.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.Pasteboard.background-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.QuartzCore.global-capture
+	[Value]
+		[Bool] true
+	[Key] com.apple.aned.private.ANEAccess.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.intelligenceflow.intelligenceflowd
+	[Key] com.apple.assistant.cdm.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.assistant.dictation.prerecorded
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allow-identifying-output-device-details
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allow-system-wide-context
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allows-access-to-device-list
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allows-set-output-device
+	[Value]
+		[Bool] true
+	[Key] com.apple.bluetooth.system
+	[Value]
+		[Bool] true
+	[Key] com.apple.cards.all-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.people
+	[Value]
+		[Bool] true
+	[Key] com.apple.corespeech.corespeechd.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.corespotlight.privateindex.unsandboxed
+	[Value]
+		[Bool] true
+	[Key] com.apple.corespotlight.search.allowed.bundleIDs
+	[Value]
+		[Array]
+			[String] com.apple.mobileslideshow
+			[String] com.apple.Photos
+	[Key] com.apple.developer.healthkit
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit.background-mode
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.siri
+	[Value]
+		[Bool] true
+	[Key] com.apple.fileprovider.acl-write
+	[Value]
+		[Bool] true
+	[Key] com.apple.fileprovider.enumerate
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboard.launchapplications
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboardservices.display-layout-monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.generativeexperiences.availabilityService
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceflow.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceflow.querydecoration
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceflow.uiContext
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.View
+	[Value]
+		[Bool] true
+	[Key] com.apple.intents.extension.discovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.intents.uiextension.discovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.transcript.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.activity
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.effective_bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.place_inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.usage_oracle
+	[Value]
+		[Bool] true
+	[Key] com.apple.managedconfiguration.profiled-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaanalysisd.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaremote.send-commands
+	[Value]
+		[Bool] true
+	[Key] com.apple.mobilemail.mailservices
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelcatalog.full-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.passd.library
+	[Value]
+		[Bool] true
+	[Key] com.apple.passd.payment
+	[Value]
+		[Bool] true
+	[Key] com.apple.payment.all-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.pegasus.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.MobileContainerManager.allowed
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.appintents.extension-host
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applemediaservices
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.accessible-asset-types
+	[Value]
+		[Array]
+			[String] com.apple.MobileAsset.MorphunData
+			[String] com.apple.MobileAsset.TempMorphunData
+			[String] com.apple.MobileAsset.VoiceServices.CustomVoice
+			[String] com.apple.MobileAsset.VoiceServices.VoiceResources
+			[String] com.apple.MobileAsset.VoiceServicesVocalizerVoice
+			[String] com.apple.MobileAsset.VoiceServices.GryphonVoice
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingAttentionAssets
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingNLOverrides
+			[String] com.apple.MobileAsset.Trial.Siri.SiriDictationAssets
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingNL
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingAsrHammer
+			[String] com.apple.MobileAsset.Trial.Siri.SiriExperienceCam
+			[String] com.apple.MobileAsset.Trial.Siri.SiriInferredHelpfulness
+			[String] com.apple.MobileAsset.Trial.Siri.SiriTextToSpeech
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingAsrAssistant
+			[String] com.apple.MobileAsset.Trial.Siri.SiriFindMyConfigurationFiles
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingAsrUaap
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingMorphun
+			[String] com.apple.MobileAsset.Trial.Siri.SiriDialogAssets
+			[String] com.apple.MobileAsset.UAF.Sage.IFPlannerOverrides
+			[String] com.apple.MobileAsset.UAF.Sage.IFPlanner
+			[String] com.apple.MobileAsset.UAF.Siri.TextToSpeech
+			[String] com.apple.MobileAsset.UAF.FM.GenerativeModels
+			[String] com.apple.MobileAsset.UAF.FM.Overrides
+	[Key] com.apple.private.assets.bypass-asset-types-check
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assetsd.xpcstore_restricted.access
+	[Value]
+		[Array]
+			[String] photos.scene
+			[String] photos.person
+			[String] photos.face
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.intelligenceflow.intelligenceflowd
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] Location.PointOfInterest.Category
+			[String] Motion.ObservedBehavior
+			[String] App.InFocus
+			[String] App.Install
+			[String] Motion.TripSegment
+			[String] Device.Display.Backlight
+			[String] Device.Wireless.Bluetooth
+			[String] Media.NowPlaying
+			[String] HealthKitWorkout
+			[String] ContextualUnderstanding.AmbientLight
+			[String] Photos.Share
+			[String] Device.Power.PluggedIn
+			[String] POICategory
+			[String] InferredMode
+			[String] ContextualUnderstanding.SoundAnalysis
+			[String] ContextualUnderstanding.PeopleDiscovery
+			[String] ContextualUnderstanding.PhysicalSocial
+			[String] AppLaunch
+			[String] Device.Power.LowPowerMode
+			[String] Device.Power.BatteryLevel
+			[String] Device.Wireless.WiFi
+			[String] Device.Wireless.Bluetooth
+			[String] NowPlaying
+			[String] Workout
+			[String] Device.Wireless.AirplaneMode
+			[String] CarPlay
+			[String] AppIntent
+			[String] Device.ScreenLocked
+			[String] Device.Power.PluggedIn
+			[String] Location.MicroLocationVisit
+			[String] HomeKitClientAccessoryControl
+			[String] Location.HashedCoordinates
+			[String] Motion.Activity
+			[String] Location.Semantic
+			[String] Location.Visit
+			[String] UserFocus.ComputedMode
+			[String] Device.Metadata
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] IntelligenceFlow.JointResolverTelemetry
+			[String] IntelligenceEngine.Interaction.Donation
+			[String] IntelligenceFlow.PlanResolutionTelemetry
+			[String] IntelligenceFlow.QueryDecorationTelemetry
+			[String] IntelligenceFlow.Telemetry
+			[String] IntelligenceFlow.ResponseGeneration
+			[String] IntelligenceFlow.Experimentation
+			[String] IntelligenceFlow.IFRequestTelemetry
+			[String] IntelligenceFlow.PlanGenerationTelemetry
+			[String] PostSiriEngagement
+			[String] Siri.PostSiriEngagement
+			[String] Siri.Remembers.InteractionHistory
+			[String] Siri.Remembers.AssistantHistory
+			[String] Siri.Remembers.MessageHistory
+			[String] Siri.Remembers.CallHistory
+			[String] Siri.FeedbackLearning.UserInteractions
+			[String] SiriExecution
+			[String] Photos.AutonamingSuggestions.Feedback
+			[String] Sage.Transcript
+			[String] IntelligenceFlow.Transcript.Datastream
+			[String] GenerativeModels.GenerativeFunctions.Instrumentation
+			[String] IntelligenceFlow.ExecutorTelemetry
+	[Key] com.apple.private.calendar.allow-suggestions
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.canGetAppLinkInfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.setEnvironment
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.spi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coreservices.canmaplsdatabase
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coreservices.canopenactivity
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corespotlight.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corespotlight.search.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.email
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.ids.messaging
+	[Value]
+		[Array]
+			[String] com.apple.private.alloy.shortcuts
+	[Key] com.apple.private.ids.messaging.urgent-priority
+	[Value]
+		[Array]
+			[String] com.apple.private.alloy.shortcuts
+	[Key] com.apple.private.intelligenceplatform.views.read-only
+	[Value]
+		[Array]
+			[String] defaultResolverInteractions
+			[String] visualIdentifier
+			[String] bundleIdMap
+			[String] entitySimilarityFeatures
+			[String] siriRemembers
+	[Key] com.apple.private.network.socket-delegate
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.osanalytics.write-logs.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photoanalysisd.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photos.XPCStoreOptIn
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photos.service.multilibrary
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.restricted-application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.intelligenceflow
+	[Key] com.apple.private.security.storage.MobileAssetGenerativeModels
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.SiriFeatureStore
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.SiriReferenceResolution
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.SiriVocabulary
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.Spotlight
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.os_eligibility.readonly
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.shazamkit.allow-external-audio-recording
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.shazamkit.allow-internal-audio-recording
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.shazamkit.allow-remote-recognition
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.shazamkit.allow-signature-generation
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.suggestions.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow.overridable
+	[Value]
+		[Array]
+			[String] kTCCServiceAddressBook
+			[String] kTCCServiceCalendar
+			[String] kTCCServiceLiverpool
+			[String] kTCCServicePhotos
+			[String] kTCCServiceWillow
+			[String] kTCCServiceCamera
+			[String] kTCCServiceMediaLibrary
+			[String] kTCCServiceMicrophone
+			[String] kTCCServicePhotosAdd
+			[String] kTCCServiceReminders
+			[String] kTCCServiceSpeechRecognition
+	[Key] com.apple.private.tcc.manager.access.read
+	[Value]
+		[Array]
+			[String] kTCCServiceAll
+	[Key] com.apple.proactive.PersonalizationPortrait.Contact
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.PersonalizationPortrait.Location.readOnly
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.PersonalizationPortrait.NamedEntity.readOnly
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.PersonalizationPortrait.Topic.readOnly
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.sports.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.coreduet_knowledge_store
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.shortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.assertions.shortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.launchprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.intelligenceflow
+			[String] group.is.workflow.my.app
+			[String] group.is.workflow.shortcuts
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.personal-information.addressbook
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.personal-information.calendars
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.system-groups
+	[Value]
+		[Array]
+			[String] systemgroup.com.apple.configurationprofiles
+	[Key] com.apple.shortcuts.dialogpresentation
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.stepwise-execution
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.variable-injection
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.VoiceShortcuts.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.flowtools_xpc_service
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.localspeechrecognitionbridge.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.location
+	[Value]
+		[Bool] true
+	[Key] com.apple.siriknowledged.koa.donate.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.spotlight.entitledattributes
+	[Value]
+		[Bool] true
+	[Key] com.apple.spotlight.photos.entitledattributes
+	[Value]
+		[Bool] true
+	[Key] com.apple.spotlight.search
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.client
+	[Value]
+		[Array]
+			[String] 1150
+			[String] 1151
+			[String] 1152
+			[String] 1160
+			[String] 1161
+			[String] 1170
+			[String] 1180
+			[String] 1760
+			[String] INTELLIGENCE_FLOW_QUERY_DECORATOR
+	[Key] platform-application
+	[Value]
+		[Bool] true
+
+--- generativeexperiencesd ---
+Executable=/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd
+[Dict]
+	[Key] com.apple.PerfPowerServices.data-donation
+	[Value]
+		[Bool] true
+	[Key] com.apple.RegulatoryDomain.montara
+	[Value]
+		[Bool] true
+	[Key] com.apple.TextUnderstanding.SmartReplies.Inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.accounts.appleaccount.fullaccess
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.GenerativeFunctions.generativeexperiencesd
+	[Key] com.apple.assistant.settings
+	[Value]
+		[Bool] true
+	[Key] com.apple.duet.activityscheduler.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.generativeexperiences.generativeexperiencessession
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceflow.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.EntityResolution
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.Knosis
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.View
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.knosis.indexes.read-only
+	[Value]
+		[Array]
+			[String] liveGlobalKnowledgeIndex
+			[String] staticGlobalKnowledgeIndex
+			[String] stableGraphIndex
+			[String] eventGraphIndex
+			[String] ontologyIndex
+	[Key] com.apple.modelcatalog.full-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.forceAssetVersionSwitch
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.query
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.bypass-asset-types-check
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assistant.settings
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] GenerativeModels.GenerativeFunctions.Instrumentation
+			[String] GenerativeModels.GenerativeFunctions.SystemInstrumentation
+			[String] GenerativeExperiences.FailureTracking
+			[String] AppleIntelligence.Reporting.SafetyGuardrails
+	[Key] com.apple.private.corespotlight.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corespotlight.search.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.followup
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] com.apple.AppleIntelligence.Reporting.AssetDeliveryLog
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Dict]
+							[Key] AppleIntelligence.Reporting.AssetDeliveryLog.Availability
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+							[Key] AppleIntelligence.Reporting.AssetDeliveryLog.MobileAsset
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+							[Key] AppleIntelligence.Reporting.AssetDeliveryLog.MobileAssetVerbose
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+							[Key] AppleIntelligence.Reporting.AssetDeliveryLog.ModelCatalog
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+							[Key] AppleIntelligence.Reporting.AssetDeliveryLog.SoftwareUpdateController
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+							[Key] AppleIntelligence.Reporting.AssetDeliveryLog.UnifiedAssetFramework
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+			[Key] com.apple.AppleIntelligence.Reporting.Invocation.Step
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Dict]
+							[Key] AppleIntelligence.Reporting.Invocation.Step
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+			[Key] com.apple.GenerativeFunctions.PeriodicTasks.InstrumentationUpload
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Array]
+							[String] GenerativeModels.GenerativeFunctions.Instrumentation
+							[String] GenerativeModels.GenerativeFunctions.SystemInstrumentation
+			[Key] com.apple.GenerativeFunctions.PeriodicTasks.ReportAvailabilityTask
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Dict]
+							[Key] AppleIntelligence.Availability
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+			[Key] com.apple.GenerativeModelsFoundation.FailureTracking
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Array]
+							[String] GenerativeExperiences.FailureTracking
+	[Key] com.apple.private.intelligenceplatform.views.read-only
+	[Value]
+		[Array]
+			[String] visualIdentifier
+			[String] entityAliasECR
+			[String] entitySubgraph
+			[String] entitySummary
+			[String] eventSubgraph
+			[String] peopleSubgraph
+			[String] inferenceFeaturesECR
+			[String] appEntityRelevanceRanking
+			[String] personEntityRelevanceRanking
+			[String] loiEntityRelevanceRanking
+	[Key] com.apple.private.launchservices.canmodifypreferences
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nsurlsession.impersonate
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.AppleIntelligencePlatform
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.MobileAssetGenerativeModels
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.os_eligibility.readonly
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.system-keychain
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.input.suggester
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.triald
+	[Value]
+		[Bool] true
+	[Key] com.apple.timed
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.client
+	[Value]
+		[Array]
+			[String] 150
+			[String] 151
+			[String] 152
+			[String] 153
+			[String] 154
+			[String] 155
+			[String] 156
+			[String] 157
+			[String] 158
+			[String] 159
+			[String] 160
+			[String] 161
+			[String] 162
+			[String] 163
+			[String] 164
+			[String] 165
+			[String] 166
+			[String] 167
+			[String] 168
+			[String] 169
+			[String] 700
+			[String] 701
+			[String] 702
+			[String] 703
+			[String] 704
+			[String] 705
+	[Key] com.apple.triald.client
+	[Value]
+		[Bool] true
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] com.apple.openai
+			[String] com.apple.openai.xcode
+
+--- siriactionsd ---
+Executable=/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd
+[Dict]
+	[Key] aps-connection-initiate
+	[Value]
+		[Bool] true
+	[Key] aps-environment
+	[Value]
+		[String] serverPreferred
+	[Key] com.apple.CommCenter.fine-grained
+	[Value]
+		[Array]
+			[String] data-allowed-write
+			[String] preferences-write
+			[String] spi
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.siriactionsd
+	[Key] com.apple.chrono.controls
+	[Value]
+		[Bool] true
+	[Key] com.apple.chrono.invalidate-timelines
+	[Value]
+		[Bool] true
+	[Key] com.apple.chronoservices
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit.background-mode
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.icloud-container-environment
+	[Value]
+		[String] Production
+	[Key] com.apple.developer.icloud-container-identifiers
+	[Value]
+		[Array]
+			[String] iCloud.is.workflow.my.workflows
+	[Key] com.apple.developer.icloud-services
+	[Value]
+		[Array]
+			[String] CloudDocuments
+			[String] CloudKit
+	[Key] com.apple.developer.siri
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.ubiquity-container-identifiers
+	[Value]
+		[Array]
+			[String] iCloud.is.workflow.my.workflows
+	[Key] com.apple.duet.activityscheduler.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.fileprovider.acl-write
+	[Value]
+		[Bool] true
+	[Key] com.apple.fileprovider.fetch-url
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboard.launchapplications
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboardservices.display-layout-monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.homekit.private-spi-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.intents.extension.discovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.intents.uiextension.discovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.itunesstored.private
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.registry
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.transcript.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.managedconfiguration.profiled-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.MobileContainerManager.allowed
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.MobileContainerManager.deleteContainerContent
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.appintents.extension-host
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.appintents.update-app-shortcut-apps
+	[Value]
+		[Array]
+			[String] com.apple.ShortcutsActions.ShortcutsTopHitsExtension
+	[Key] com.apple.private.appleevents.allowedtosend
+	[Value]
+		[Dict]
+			[Key] com.apple.private.appleevents.allowed.INec.INei
+			[Value]
+				[Bool] true
+			[Key] com.apple.private.appleevents.allowed.aevt.quit
+			[Value]
+				[Bool] true
+	[Key] com.apple.private.application-service-browse
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.aps-connection-initiate
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] App.Intent
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] Accessibility.ClassicInvert
+			[String] Accessibility.ColorFilters
+			[String] Accessibility.Contrast
+			[String] Accessibility.ReduceMotion
+			[String] Accessibility.ReduceTransparency
+			[String] Accessibility.SmartInvert
+			[String] Accessibility.VoiceControl
+			[String] Accessibility.VoiceOver
+			[String] Accessibility.Zoom
+			[String] Device.Display.AlwaysOn
+			[String] Device.Display.Appearance
+			[String] Device.Power.EnergyMode
+			[String] Device.SilentMode
+			[String] GenerativeExperiences.Proactive.UseModelShortcutsProd
+			[String] Shortcuts.UseModel.Safety
+			[String] ToolKit.Transcript
+	[Key] com.apple.private.cloudkit.masquerade
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.serviceNameForContainerMap
+	[Value]
+		[Dict]
+			[Key] com.apple.siriactions
+			[Value]
+				[String] SiriActions
+	[Key] com.apple.private.cloudkit.setEnvironment
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.spi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.systemService
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.controlcenter.service.moduleidentifiers
+	[Value]
+		[Array]
+			[String] com.apple.control-center.QRCodeModule
+	[Key] com.apple.private.coreservices.cangetcurrentactivityinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coreservices.canmaplsdatabase
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corespotlight.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corespotlight.search.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.donotdisturb.mode.assertion.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.donotdisturb.mode.assertion.user-requested.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.donotdisturb.modeconfiguration.modify.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.donotdisturb.modeconfiguration.request.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.donotdisturb.modeconfiguration.updates.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.donotdisturb.settings.request.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.donotdisturb.state.updates.client-identifiers
+	[Value]
+		[String] com.apple.focus.activity-manager
+	[Key] com.apple.private.intelligenceplatform.client-identifier
+	[Value]
+		[String] com.apple.shortcuts
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] Automation.Trigger
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Dict]
+							[Key] Clock.Alarm
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] Device.ExternalDisplay.DisplayConnected
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] Device.Power.PluggedIn
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] Device.Wireless.Bluetooth
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] Device.Wireless.WiFi
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] SpringBoard.ExternalDisplay.DisplayConnected
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] UserFocus.ComputedMode
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+							[Key] WindowManager.StageManager.Toggled
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-only
+			[Key] ToolKit.Sync
+			[Value]
+				[Dict]
+					[Key] Sets
+					[Value]
+						[Dict]
+							[Key] App.Intents.IndexedEnum
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+							[Key] ToolKit.Tool
+							[Value]
+								[Dict]
+									[Key] mode
+									[Value]
+										[String] read-write
+	[Key] com.apple.private.librarian.container-proxy
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.mobileinstall.allowedSPI
+	[Value]
+		[Array]
+			[String] GetSystemAppMigrationStatus
+	[Key] com.apple.private.mobiletimerd
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.restricted-application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.shortcuts
+			[String] group.is.workflow.my.app
+			[String] group.is.workflow.shortcuts
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceAddressBook
+			[String] kTCCServiceAppleEvents
+			[String] kTCCServiceCalendar
+			[String] kTCCServiceMediaLibrary
+			[String] kTCCServicePhotos
+			[String] kTCCServiceScreenCapture
+			[String] kTCCServiceSystemPolicyAppData
+	[Key] com.apple.private.tcc.allow-prompting
+	[Value]
+		[Array]
+			[String] kTCCServiceAll
+	[Key] com.apple.private.usernotifications.bundle-identifiers
+	[Value]
+		[Array]
+			[String] com.apple.shortcuts
+	[Key] com.apple.private.userprofiles.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.coreduet_knowledge_store
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.shortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.shortcuts_sandbox_profile
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.voiceshortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.assertions.shortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.assertions.siri
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.launchprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.process-state
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.terminateprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.shortcuts
+			[String] group.is.workflow.my.app
+			[String] group.is.workflow.shortcuts
+	[Key] com.apple.security.automation.apple-events
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.shared-preference.read-only
+	[Value]
+		[Array]
+			[String] com.apple.mediaaccessibility
+	[Key] com.apple.security.files.bookmarks.app-scope
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.server
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.personal-information.addressbook
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.personal-information.calendars
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.personal-information.photos-library
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.system-groups
+	[Value]
+		[Array]
+			[String] systemgroup.com.apple.configurationprofiles
+			[String] systemgroup.com.apple.lsd.iconscache
+	[Key] com.apple.security.temporary-exception.files.absolute-path.read-only
+	[Value]
+		[Array]
+			[String] /Library/Preferences/com.apple.networkd.plist
+	[Key] com.apple.security.temporary-exception.files.home-relative-path.read-write
+	[Value]
+		[Array]
+			[String] /Library/Shortcuts/
+	[Key] com.apple.security.temporary-exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.SetStoreUpdateService
+			[String] com.apple.backlightd
+			[String] com.apple.biome.access.system
+			[String] com.apple.biome.access.user
+			[String] com.apple.chronoservices
+			[String] com.apple.duetactivityscheduler
+			[String] com.apple.linkd.autoShortcut
+			[String] com.apple.linkd.extension
+			[String] com.apple.linkd.mediator
+			[String] com.apple.linkd.registry
+			[String] com.apple.linkd.transcript
+			[String] com.apple.mobile.installd
+			[String] com.apple.mobile.usermanagerd.xpc
+			[String] com.apple.shortcuts.view-service
+			[String] com.apple.siri.vocabularyupdates
+			[String] com.apple.spotlight.SearchAgent
+			[String] com.apple.userprofiles
+	[Key] com.apple.security.temporary-exception.shared-preference.read-only
+	[Value]
+		[Array]
+			[String] com.apple.appleaccount
+	[Key] com.apple.security.temporary-exception.shared-preference.read-write
+	[Value]
+		[Array]
+			[String] com.apple.spotlightui
+			[String] com.apple.springboard
+	[Key] com.apple.shortcuts.background-running
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.daemon
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.dialogpresentation
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.mac-helper
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.stepwise-execution
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.variable-injection
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.VoiceShortcuts.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.client_lite
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.koa.donate.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.usermanagerd.persona.fetch
+	[Value]
+		[Bool] true
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] V568VXD5P8.is.workflow.my.app
+
+--- intelligencecontextd ---
+Executable=/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/Versions/A/intelligencecontextd
+[Dict]
+	[Key] com.apple.QuartzCore.global-capture
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.intelligenceflow.intelligencecontextd
+	[Key] com.apple.assertiond.system-shell
+	[Value]
+		[Bool] true
+	[Key] com.apple.callkit
+	[Value]
+		[Array]
+			[String] private-controller-api
+			[String] private-provider-api
+	[Key] com.apple.frontboardservices.display-layout-monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.Knosis
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.View
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.knosis.indexes.read-only
+	[Value]
+		[Array]
+			[String] liveGlobalKnowledgeIndex
+			[String] staticGlobalKnowledgeIndex
+			[String] stableGraphIndex
+			[String] eventGraphIndex
+			[String] ontologyIndex
+	[Key] com.apple.mediaremote.device-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaremote.remote-control-discovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelcatalog.full-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.accessible-asset-types
+	[Value]
+		[Array]
+			[String] com.apple.MobileAsset.MorphunData
+			[String] com.apple.MobileAsset.TempMorphunData
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingMorphun
+			[String] com.apple.MobileAsset.UAF.Siri.Understanding
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.intelligenceflow.intelligencecontextd
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] Location.PointOfInterest.Category
+			[String] Motion.ObservedBehavior
+			[String] App.InFocus
+			[String] Motion.TripSegment
+			[String] Media.NowPlaying
+			[String] Device.Wireless.Bluetooth
+			[String] POICategory
+			[String] NowPlaying
+			[String] Workout
+			[String] Location.HashedCoordinates
+			[String] Motion.Activity
+			[String] Location.Semantic
+			[String] Notification.Usage
+			[String] Siri.Orchestration.RequestContext
+			[String] Siri.ContextRefreshTriggers
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] GenerativeModels.GenerativeFunctions.Instrumentation
+	[Key] com.apple.private.calendar.allow-suggestions
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.contextkit.request-external-content
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coreservices.canmaplsdatabase
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dmd.policy
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] ContextRetrieval
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Array]
+							[String] App.InFocus
+							[String] Siri.Orchestration.RequestContext
+							[String] Siri.ContextRefreshTriggers
+	[Key] com.apple.private.intelligenceplatform.views.read-only
+	[Value]
+		[Array]
+			[String] ifContextSubgraph
+	[Key] com.apple.private.screencapturekit.noprompt
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.restricted-application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.intelligenceflow
+	[Key] com.apple.private.security.storage.SiriReferenceResolution
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.SiriVocabulary
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceScreenCapture
+	[Key] com.apple.private.tcc.allow.overridable
+	[Value]
+		[Array]
+			[String] kTCCServiceCalendar
+			[String] kTCCServiceAddressBook
+	[Key] com.apple.private.xpc.launchd.app-server
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.shortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.launchprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.intelligenceflow
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.personal-information.calendars
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.stepwise-execution
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.variable-injection
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.VoiceShortcuts.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.inference.EntityMatcher.useSensitiveLogging
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.location
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.client
+	[Value]
+		[Array]
+			[String] 755
+			[String] 351
+			[String] 409
+			[String] 753
+			[String] 1630
+	[Key] com.apple.videotoolbox.hardwarevideodecoder
+	[Value]
+		[Bool] true
+	[Key] platform-application
+	[Value]
+		[Bool] true
+
+--- siriinferenced ---
+Executable=/System/Library/PrivateFrameworks/SiriInference.framework/Versions/A/siriinferenced
+[Dict]
+	[Key] application-identifier
+	[Value]
+		[String] com.apple.siriinferenced
+	[Key] com.apple.Contacts.database-allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.CoreRoutine.LocationOfInterest
+	[Value]
+		[Bool] true
+	[Key] com.apple.Maps.tripsharing.sharing
+	[Value]
+		[Bool] true
+	[Key] com.apple.MobileAsset.SoftwareUpdate
+	[Value]
+		[Bool] true
+	[Key] com.apple.accounts.appleaccount.fullaccess
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.siriinferenced
+	[Key] com.apple.assistant.settings
+	[Value]
+		[Bool] true
+	[Key] com.apple.authkit.client.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.extensionkit.host.extension-point-identifiers
+	[Value]
+		[Array]
+			[String] com.apple.link-extension
+	[Key] com.apple.frontboard.launchapplications
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboardservices.display-layout-monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.homekit.private-spi-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.icloud.fmfd.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceflow.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.EntityResolution
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.View
+	[Value]
+		[Bool] true
+	[Key] com.apple.internal.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] SiriIntelligencePlatform
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Array]
+							[String] App.InFocus
+							[String] Device.ScreenLocked
+			[Key] SiriSuggestions
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Array]
+							[String] App.Intent
+	[Key] com.apple.itunesstored.private
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.registry
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.transcript.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.effective_bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.mlruntime.host.ondemand
+	[Value]
+		[Bool] true
+	[Key] com.apple.mlruntime.host.ondemandplugin
+	[Value]
+		[Array]
+			[String] com.apple.SiriTasksEvaluation.SiriTasksEvaluationPlugin
+	[Key] com.apple.private.DistributedEvaluation.RecordAccess-com.apple.siriinference-dodml-plugin
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.SiriSuggestionsBookkeepingService.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applemediaservices
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.accessible-asset-types
+	[Value]
+		[Array]
+			[String] com.apple.MobileAsset.SiriInferenceHolidays
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingMorphun
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] Siri.SELFProcessedEvent
+			[String] Photos.Engagement
+			[String] Photos.Edit
+			[String] Photos.Search
+			[String] Photos.Favorite
+			[String] Photos.Share
+			[String] Photos.Picker
+			[String] Photos.Delete
+			[String] Photos.Memories.Viewed
+			[String] Photos.Memories.Shared
+			[String] IntelligenceFlow.Transcript.Datastream
+			[String] UserFocus.ComputedMode
+			[String] Location.Semantic
+			[String] SiriIntentEvents
+			[String] App.Install
+			[String] Device.Wireless.WiFi
+			[String] App.Intent
+			[String] Siri.UI
+			[String] Media.NowPlaying
+			[String] Notification
+			[String] Clock.Alarm
+			[String] App.InFocus
+			[String] Location.HashedCoordinates
+			[String] CarPlay.Connected
+			[String] Device.ScreenLocked
+			[String] Motion.Activity
+			[String] Siri.Execution
+			[String] HomeKit.Client.AccessoryControl
+			[String] Siri.RecognizedUser
+			[String] App.Intents.Transcript
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] Siri.Remembers.MessageHistory
+			[String] Siri.Remembers.CallHistory
+			[String] Siri.Remembers.InteractionHistory
+			[String] Siri.Remembers.AudioHistory
+			[String] Siri.Remembers.AssistantSuggestions
+			[String] Siri.PostSiriEngagement
+			[String] Siri.Audio.CompanionContext
+			[String] IntelligenceEngine.Interaction.Donation
+	[Key] com.apple.private.biome.sync
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coreservices.canmaplsdatabase
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.intelligenceplatform.views.read-only
+	[Value]
+		[Array]
+			[String] people
+			[String] visualIdentifier
+			[String] siriRemembers
+			[String] entityAliasECR
+			[String] entitySubgraph
+			[String] entitySummary
+			[String] eventSubgraph
+			[String] peopleSubgraph
+			[String] relevance
+			[String] inferenceFeaturesECR
+			[String] appEntityRelevanceRanking
+			[String] personEntityRelevanceRanking
+			[String] loiEntityRelevanceRanking
+	[Key] com.apple.private.security.restricted-application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.siri.userfeedbacklearning
+			[String] group.com.apple.siri.inference
+			[String] group.com.apple.siri.remembers
+	[Key] com.apple.private.security.storage.HomeKit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.SiriInference
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.SiriReferenceResolution
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.sqlite.sqlite-encryption
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.suggestions.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceWillow
+			[String] kTCCServiceAddressBook
+			[String] kTCCServiceCalendar
+	[Key] com.apple.proactive.PersonalizationPortrait.NamedEntity.readWrite
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.PersonalizationPortrait.Topic.readOnly
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.PersonalizationPortrait.Topic.readWrite
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.proactivepredictions
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.shortcuts
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.assertions.siri
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.launchprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.process-state
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.Maps
+			[String] group.com.apple.tipsnext
+			[String] group.com.apple.siri.remembers
+			[String] group.com.apple.siri.inference
+			[String] group.com.apple.siri.sirisuggestions
+	[Key] com.apple.security.exception.files.absolute-path.read-only
+	[Value]
+		[Array]
+			[String] /private/var/db/assetsubscriptiond/
+			[String] /private/var/MobileAsset/
+			[String] ~/Library/DuetExpertCenter/UICaches/
+	[Key] com.apple.security.exception.files.absolute-path.read-write
+	[Value]
+		[Array]
+			[String] ~/Library/Shortcuts/ToolKit/
+	[Key] com.apple.security.exception.files.home-relative-path.read-only
+	[Value]
+		[Array]
+			[String] /Library/Trial/Treatments/
+			[String] /Library/Trial/
+	[Key] com.apple.security.exception.files.home-relative-path.read-write
+	[Value]
+		[Array]
+			[String] /Library/Application Support/com.apple.siri.inference/
+			[String] /Library/Caches/com.apple.HomeKit/com.apple.siriinferenced/
+			[String] /Library/Caches/com.apple.siriinferenced/
+			[String] /Library/com.apple.siri.inference/
+			[String] /Library/srtest/
+			[String] /Library/AddressBook/
+			[String] /Library/Preferences/com.apple.suggestions.plist
+			[String] /Library/Assistant/
+			[String] /Library/Logs/com.apple.FeatureStore/
+			[String] /Library/Assistant/SiriReferenceResolution/
+	[Key] com.apple.security.exception.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOSurfaceRootUserClient
+			[String] AGXDeviceUserClient
+			[String] AppleKeyStoreUserClient
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.biome.compute.source.user
+			[String] com.apple.biome.compute.publisher.service.user
+			[String] com.apple.biome.access.user
+			[String] com.apple.routined.registration
+			[String] com.apple.siri.uaf.service
+			[String] com.apple.siri.uaf.subscription.service
+			[String] com.apple.system.opendirectoryd.api
+			[String] com.apple.intelligenceplatform.View
+			[String] com.apple.intelligenceplatform.EntityResolution
+			[String] com.apple.homed.xpc
+			[String] com.apple.siri.analytics.assistant
+			[String] com.apple.linkd.registry
+			[String] com.apple.extensionkitservice
+			[String] com.apple.biome.PublicStreamAccessService
+			[String] com.apple.biomesyncd.sync
+			[String] com.apple.calaccessd
+			[String] com.apple.analyticsd
+			[String] com.apple.remindd
+			[String] com.apple.suggestd.contacts
+			[String] com.apple.SystemConfiguration.configd
+			[String] com.apple.privacyaccountingd
+			[String] com.apple.coremedia.routingcontext.xpc
+			[String] com.apple.locationd.registration
+			[String] com.apple.coremedia.volumecontroller.xpc
+			[String] com.apple.coremedia.routediscoverer.xpc
+			[String] com.apple.mediaremoted.xpc
+			[String] com.apple.linkd.registry
+			[String] com.apple.linkd.suggestions
+			[String] com.apple.frontboard.systemappservices
+			[String] com.apple.springboard.backgroundappservices
+			[String] com.apple.identityservicesd.embedded.auth
+			[String] com.apple.ak.auth.xpc
+			[String] com.apple.accountsd.accountmanager
+			[String] com.apple.audio.AudioSession
+			[String] com.apple.backlightd
+			[String] com.apple.itunescloud.music-subscription-status-service
+			[String] com.apple.Maps.xpc.SharedTrip
+			[String] com.apple.siriknowledged
+			[String] com.apple.icloud.fmfd
+			[String] com.apple.intelligenceflow.context
+			[String] com.apple.linkd.transcript
+			[String] com.apple.linkd.registry
+			[String] com.apple.mobileasset.autoasset
+	[Key] com.apple.security.exception.shared-preference.read-only
+	[Value]
+		[Array]
+			[String] com.apple.assistant.settings
+			[String] com.apple.AppSupport
+			[String] com.apple.assistant.support
+			[String] com.apple.mobilephone.speeddial
+			[String] com.apple.mediaremote
+			[String] com.apple.siri.homeAutomation
+			[String] com.apple.assistant.backedup
+			[String] com.apple.siri.inference.SiriSignals
+	[Key] com.apple.security.exception.shared-preference.read-write
+	[Value]
+		[Array]
+			[String] com.apple.siriinferenced
+			[String] com.apple.siri.PostSiriEngagement
+			[String] com.apple.siriinference-dodml-plugin
+			[String] com.apple.siri.DialogEngine
+			[String] com.apple.assistant
+			[String] com.apple.siri.sirisuggestions
+			[String] com.apple.uikitservices.userInterfaceStyleMode
+			[String] com.apple.siriinferenced.AppOrdering
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.temporary-exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.siri.uaf.service
+			[String] com.apple.siri.uaf.subscription.service
+			[String] com.apple.system.opendirectoryd.api
+			[String] com.apple.siri.analytics.assistant
+	[Key] com.apple.security.ts.geoservices
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.ts.read-any-bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.ts.tmpdir
+	[Value]
+		[String] com.apple.siriinferenced
+	[Key] com.apple.shortcuts.stepwise-execution
+	[Value]
+		[Bool] true
+	[Key] com.apple.shortcuts.variable-injection
+	[Value]
+		[Bool] true
+	[Key] com.apple.siri.VoiceShortcuts.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.siriknowledged
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.client
+	[Value]
+		[Array]
+			[String] 755
+			[String] 910
+			[String] 351
+			[String] 1320
+			[String] 1321
+			[String] 1326
+			[String] 1327
+			[String] 1328
+			[String] 1340
+			[String] 1341
+			[String] 1342
+			[String] 1343
+			[String] 1710
+	[Key] platform-application
+	[Value]
+		[Bool] true
+	[Key] seatbelt-profiles
+	[Value]
+		[Array]
+			[String] temporary-sandbox
+
+--- intelligentroutingd ---
+Executable=/usr/libexec/intelligentroutingd
+[Dict]
+	[Key] com.apple.CompanionLink
+	[Value]
+		[Bool] true
+	[Key] com.apple.airplay.endpoint.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allow-system-wide-context
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allows-access-to-device-list
+	[Value]
+		[Bool] true
+	[Key] com.apple.duet.activityscheduler.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboardservices.display-layout-monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.milo_connection
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaexperience.endpoint.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.microlocation.connection
+	[Value]
+		[Bool] true
+	[Key] com.apple.nearbyinteraction.background
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.accessible-asset-types
+	[Value]
+		[Array]
+			[String] com.apple.MobileAsset.IntelligentRouting
+	[Key] com.apple.private.assets.bypass-asset-types-check
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.intelligentroutingd
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] Device.Wireless.Bluetooth
+			[String] Media.NowPlaying
+			[String] Device.Wireless.WiFi
+			[String] Location.Semantic
+			[String] Motion.Activity
+			[String] App.InFocus
+			[String] FrontBoard.DisplayLayout
+			[String] Device.Metadata
+	[Key] com.apple.private.nearbyinteraction.device-presence
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nearbyinteraction.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.daemon-container
+	[Value]
+		[Bool] true
+	[Key] com.apple.proximitycontrol
+	[Value]
+		[Bool] true
+	[Key] com.apple.proximitycontrol.lockscreenControls
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.nearbyd.xpc.nearbyinteraction.observer
+			[String] com.apple.nearbyd.xpc.nearbyinteraction
+			[String] com.apple.lsd.mapdb
+			[String] com.apple.duetactivityscheduler
+
+=== 9. SIRIINFERENCED TEMPORARY SANDBOX ===
+siriinferenced has seatbelt-profiles: temporary-sandbox entitlement
+
+=== 10. NOTE ON FRAMEWORK BINARIES ===
+Framework binaries are in the dyld shared cache - not accessible via strings.
+Binary analysis requires dyld_shared_cache_util extraction.

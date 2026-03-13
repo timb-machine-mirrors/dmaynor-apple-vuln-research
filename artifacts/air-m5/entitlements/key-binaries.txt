@@ -1,0 +1,392 @@
+=== /usr/bin/sudo ===
+/usr/bin/sudo: Permission denied
+
+=== /usr/bin/login ===
+Executable=/usr/bin/login
+[Dict]
+	[Key] com.apple.private.endpoint-security.submit.login
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.clear-library-validation
+	[Value]
+		[Bool] true
+
+=== /usr/sbin/spindump ===
+Executable=/usr/sbin/spindump
+[Dict]
+	[Key] com.apple.diagnosticpipeline.request
+	[Value]
+		[Bool] true
+	[Key] com.apple.duet.activityscheduler.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.lsapplicationproxy.deviceidentifierforvendor
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.query
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applesmc.user-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.spindump
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] GenerativeModels.GenerativeFunctions.Instrumentation
+			[String] GenerativeModels.GenerativeFunctions.SystemInstrumentation
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] com.apple.SampleAnalysis
+			[Value]
+				[Dict]
+					[Key] Streams
+					[Value]
+						[Array]
+							[String] GenerativeModels.GenerativeFunctions.Instrumentation
+							[String] GenerativeModels.GenerativeFunctions.SystemInstrumentation
+	[Key] com.apple.private.kernel.get-kext-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.logging.diagnostic
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.logging.stream
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.osanalytics.defaults.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.roots-installed-read-only
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.os_eligibility.readonly
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.spindump
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.stackshot
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.xpc.launchd.per-user-lookup
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.files.absolute-path.read-only
+	[Value]
+		[Array]
+			[String] /private/var/db/eligibilityd/eligibility.plist
+			[String] /private/var/db/os_eligibility/eligibility.plist
+	[Key] com.apple.security.exception.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOReportUserClient
+	[Key] com.apple.security.system-groups
+	[Value]
+		[Array]
+			[String] systemgroup.com.apple.osanalytics
+	[Key] com.apple.security.temporary-exception.files.absolute-path.read-only
+	[Value]
+		[Array]
+			[String] /private/var/db/eligibilityd/eligibility.plist
+			[String] /private/var/db/os_eligibility/eligibility.plist
+	[Key] com.apple.signpostsupport.notification.listen
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.tailspin.dump-output
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.status.deployment-environment.allow
+	[Value]
+		[Array]
+			[Int] 0
+	[Key] com.apple.usermanagerd.persona.fetch
+	[Value]
+		[Bool] true
+
+=== /usr/libexec/amfid ===
+Executable=/usr/libexec/amfid
+[Dict]
+	[Key] com.apple.developer.hardened-process
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.amfi.developer-mode-control
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.nvram-read-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.nvram-write-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.amfid
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceSystemPolicyAllFiles
+	[Key] com.apple.security.exception.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] AppleMobileFileIntegrityUserClient
+
+=== /usr/libexec/securityd ===
+/usr/libexec/securityd: No such file or directory
+
+=== /usr/libexec/airportd ===
+Executable=/usr/libexec/airportd
+[Dict]
+	[Key] com.apple.AppleNVMeEAN.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.CompanionLink
+	[Value]
+		[Bool] true
+	[Key] com.apple.countryd.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.countryd.contribute
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.hardened-process
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.access-keychain-keys
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.fdr-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.sik.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.effective_bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.spectator
+	[Value]
+		[Bool] true
+	[Key] com.apple.networkd.modify_settings
+	[Value]
+		[Bool] true
+	[Key] com.apple.networkd_privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.SkyLight.displaycontrol
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.SkyLight.event.monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.ZhuGeSupport.CopyValue
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi.bssid
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi.countrycode
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi.mac-addr
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi.user-agent
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dark-wake-network-reachability
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.driverkit.driver-access
+	[Value]
+		[Array]
+			[String] com.apple.private.wifi.driverkit
+	[Key] com.apple.private.iokit.system-nvram-allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.lockdownmoded.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.managedclient.configurationprofiles
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.nvram.wifi-psks
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.restricted-application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.wifi
+			[String] group.com.apple.wifi.logs
+	[Key] com.apple.private.security.storage.airportd
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.os_eligibility.readonly
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.wifi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.system-keychain
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.wifianalytics
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.wifid.host.network
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.wifid.interface.management
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.wifivelocity
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.iSCPreboot
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.process-state
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] AirPort
+	[Key] com.apple.security.exception.files.absolute-path.read-only
+	[Value]
+		[Array]
+			[String] /private/var/db/os_eligibility/eligibility.plist
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.CompanionLink
+			[String] com.apple.countryd.update
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] AppleNVMeEANUC
+	[Key] com.apple.security.network.server
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.temporary-exception.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOUserUserClient
+			[String] IO80211APIUserClient
+	[Key] com.apple.symptom_diagnostics.report
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.bypass-location-services
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.cloudasset-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifip2pd
+	[Value]
+		[Bool] true
+	[Key] com.apple.wlan.authentication
+	[Value]
+		[Bool] true
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] com.apple.cfnetwork
+			[String] wifianalyticsd
+			[String] com.apple.identities
+
+=== /usr/libexec/bluetoothd ===
+/usr/libexec/bluetoothd: No such file or directory
+
+=== /usr/libexec/nfcd ===
+Executable=/usr/libexec/nfcd
+[Dict]
+	[Key] com.apple.developer.hardened-process
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.access-keychain-keys
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.sik.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.mobileactivationd.bridge
+	[Value]
+		[Bool] true
+	[Key] com.apple.mobileactivationd.device-identifiers
+	[Value]
+		[Bool] true
+	[Key] com.apple.mobileactivationd.spi
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.event.notification
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfrestore
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfstorage
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.MobileGestalt.AllowedProtectedKeys
+	[Value]
+		[Array]
+			[String] UniqueChipID
+			[String] SerialNumber
+			[String] UniqueDeviceID
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applesse.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.launchservices.allowedtolaunchinothersessions
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.intcoproc.restricted
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.power.notifications-temp
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.stockholm.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.stockholm.remoteservice
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.attestation.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.files.absolute-path.read-only
+	[Value]
+		[Array]
+			[String] /private/var/hardware/FactoryData/System/Library/Caches/
+	[Key] com.apple.security.system-groups
+	[Value]
+		[Array]
+			[String] systemgroup.com.apple.osanalytics
+	[Key] com.apple.stockholm.kext.entitlement
+	[Value]
+		[Bool] true
+	[Key] com.apple.sts.xpcservice.client
+	[Value]
+		[Bool] true
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] com.apple.applesse
+	[Key] seatbelt-profiles
+	[Value]
+		[Array]
+			[String] nfcd
+
