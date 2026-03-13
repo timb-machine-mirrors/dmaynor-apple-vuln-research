@@ -198,7 +198,7 @@
 - [x] Document findings — findings/hw/wifi-ioctl-active-probing.md: KEY FINDING: WiFi properly gated by IOUserNetworkWLAN kernel class despite allow-any-userclient-access. BT uses IOUserService which lacks this gating. Same DEXT team, different security posture.
 
 ### 6.3 ANE DirectPathClient Probing
-- [ ] Build ANE DirectPath probe — open client, enumerate methods
+- [~] Build ANE DirectPath probe — open client, enumerate methods
 - [ ] Test model submission via _ANEClient
 - [ ] Test IOSurface-backed DMA with crafted surfaces
 - [ ] Document findings
