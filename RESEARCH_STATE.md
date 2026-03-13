@@ -263,11 +263,11 @@
 ## Phase 8: Deep Exploitation & Static Analysis
 
 ### 8.1 NECP Unprivileged Exploitation Deep Dive
-- [~] Build NECP resource exhaustion PoC — measure max kernel memory consumption rate, test OOM behavior
-- [ ] Exploit NECP info leak — extract full local network topology (all interfaces, IPs, policy IDs)
-- [ ] Test PID impersonation impact — can forged PID affect NECP policy matching/routing decisions?
-- [ ] Probe NECP action 18 (mystery handler) — fuzz inputs to determine functionality
-- [ ] Document findings
+- [x] Build NECP resource exhaustion PoC — 104K clients/sec × 2.2KB = 225 MB/sec kernel wired, lazy GC (5s), no rate limit, no cap, multi-process amplification confirmed
+- [x] Exploit NECP info leak — gateway IP (192.168.0.1), 3 interface UUIDs, policy IDs, agent metadata from 222-byte LIST. Agent UUID spoofing accepted (no validation).
+- [x] Test PID impersonation impact — ALL PIDs accepted (0/kernel, 1/launchd, -1, INT_MAX) but APPLY blocked (EINVAL). No routing impact. PID stored and echoed only.
+- [x] Probe NECP action 18 (mystery handler) — silent no-op (returns 0, no data). 28 total valid actions mapped (0-27). Action 25=EAUTH, 20/23=EPERM, 16=LIST alias.
+- [x] Document findings — findings/os/necp-exploitation-deep-dive.md, artifacts/necp-exploit/
 
 ### 8.2 Mach Trap & MIG Deep Probe
 - [ ] Build mach_msg2_trap probe — test new IPC fast path from unprivileged process
