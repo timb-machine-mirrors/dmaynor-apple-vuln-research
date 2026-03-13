@@ -60,6 +60,12 @@ ud.synchronize()
 // intelligenceflowd will read them on next Siri/Intelligence query
 ```
 
+### Default AllowList vs Bypass
+
+The default `ToolBoxAllowList.plist` contains 346 tools in the `global` array. When `disableToolBoxAllowList = true` is set, ALL 930 tools become available — exposing 584 additional tools that Apple explicitly chose to exclude from the default allowlist. The allowlist is in `IntelligenceFlowPlannerSupport.framework/Resources/ToolBoxAllowList.plist`.
+
+Additionally, 394 `ToolPromptOverride.json` entries provide custom descriptions for tools. With the allowlist disabled, tools without prompt overrides may be even more susceptible to misuse since the LLM gets default/generic descriptions.
+
 ### Verification
 
 ```
