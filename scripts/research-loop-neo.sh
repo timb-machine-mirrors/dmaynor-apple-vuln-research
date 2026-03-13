@@ -47,15 +47,18 @@ while true; do
         break
     fi
 
-    # Pull latest from remote (Air may have pushed)
+    # Stash any dirty state, pull, then pop
     cd "$REPO_DIR"
     echo "[$(date)] Pulling latest from remote..."
+    git stash --include-untracked -q 2>/dev/null || true
     git pull --rebase origin main 2>&1 || {
-        echo "[$(date)] ⚠ Pull failed, trying merge..."
+        echo "[$(date)] ⚠ Rebase failed, trying merge..."
+        git rebase --abort 2>/dev/null || true
         git pull --no-rebase origin main 2>&1 || {
             echo "[$(date)] ⚠ Pull failed entirely. Continuing with local state."
         }
     }
+    git stash pop -q 2>/dev/null || true
 
     remaining=$(grep -c '^\- \[ \]' "$STATE_FILE" 2>/dev/null || echo "0")
     if [[ "$remaining" -eq 0 ]]; then
@@ -106,7 +109,9 @@ while true; do
     # Push after every successful iteration (Air needs results)
     if [[ "$successful_since_push" -ge "$PUSH_EVERY" ]]; then
         echo "[$(date)] Pushing to remote..."
-        git pull --rebase origin main 2>&1 || true
+        git stash --include-untracked -q 2>/dev/null || true
+        git pull --rebase origin main 2>&1 || { git rebase --abort 2>/dev/null || true; git pull --no-rebase origin main 2>&1 || true; }
+        git stash pop -q 2>/dev/null || true
         git push origin main 2>&1 || echo "[$(date)] ⚠ Push failed (non-fatal)"
         successful_since_push=0
     fi
