@@ -2,6 +2,15 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 11.2 PARTIAL: AVD Temporal Fuzzing (H.264 done, HEVC deferred)
+
+**Multi-frame H.264 temporal fuzzer (avd_temporal_fuzz.m):**
+- 10 strategies: reflist corruption, POC anomalies, MMCO bugs, frame_num gaps, rapid IDR, DPB exhaustion, B-frame confusion, random chaos, POC type 2, long mixed GOPs
+- 700 tests across 2 seeds (12345, 77777)
+- **0 crashes, 0 errors, 0 interesting** — AVD hardware extremely well-hardened
+- Combined with Phase 10.5 single-frame: **2400 total tests, 0 crashes**
+- HEVC path deferred to future iteration
+
 ### 2026-03-13 — Phase 11.3 COMPLETE: MobileKeyBag Unprivileged Information Disclosure
 
 **MKB framework C API accessible without entitlements:**

@@ -370,10 +370,10 @@
 - [x] Document findings — findings/os/ane-xpc-attack-surface.md, 6 probe tools in tools/custom/ane-probe/, artifacts/ane-xpc/
 
 ### 11.2 AVD Multi-Frame Temporal Fuzzing
-- [~] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists
-- [ ] Test temporal prediction bugs — invalid POC values, ref pic list reordering, MMCO corruption
+- [x] Build multi-frame H.264 sequence fuzzer — IDR + P-frame + B-frame sequences with corrupted reference lists — 10 strategies: reflist corruption, POC anomalies, MMCO bugs, frame_num gaps, rapid IDR, DPB exhaustion, B-frame confusion, random chaos, POC type 2, long mixed GOPs
+- [x] Test temporal prediction bugs — invalid POC values, ref pic list reordering, MMCO corruption — 700 tests across 2 seeds (12345, 77777), 0 crashes, 0 errors, 0 interesting. AVD extremely well-hardened.
 - [ ] Test HEVC decode path with same mutation strategies (different NAL types, tile boundaries)
-- [ ] Document findings
+- [x] Document findings — findings/hw/avd-temporal-fuzzing.md. Combined with Phase 10.5: 2400 total tests, 0 crashes.
 
 ### 11.3 AppleKeyStore MobileKeyBag XPC Path
 - [x] Enumerate MobileKeyBag.framework exports and XPC services (MKB* functions) — 80+ MKB* C exports, 877 AKS Swift exports, 5 XPC services (keybagd.xpc, keybagd.mach, applekeystored, SecurityServer, applekeystored.notification)
