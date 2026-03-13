@@ -247,11 +247,11 @@
 - [x] Document findings — findings/hw/dart-bypass-sid-analysis.md, artifacts/dart-iommu/dart-bypass-sid-corrected.json
 
 ### 7.6 Video Codec Attack Surface (AVE2/AVD)
-- [~] Enumerate AVE2/AVD IOKit nodes and UserClients
-- [ ] Test unprivileged access to video codec UserClients
-- [ ] Map codec MMIO regions and DART assignments (1.6MB combined per Phase 3)
-- [ ] Compare against historical CVEs (Natalie Silvanovich, Ian Beer)
-- [ ] Document findings — findings/hw/video-codec-attack-surface.md
+- [x] Enumerate AVE2/AVD IOKit nodes and UserClients — AVE2 (ave2, t8140, 28MB MMIO, pre-loaded FW, on-demand only), AVD (avd,t8103 = same IP since M1, 20MB MMIO, 3 DART mappers), JPEG (2 instances, h17p variant)
+- [x] Test unprivileged access to video codec UserClients — AVD: ExclusiveAccess all 16 types. AVE2: not registered (on-demand). AppleJPEGDriver: opens types 0-7 SUCCESS but all 128 selectors NotPrivileged (resource exhaustion vector)
+- [x] Map codec MMIO regions and DART assignments (1.6MB combined per Phase 3) — CORRECTED: 48MB MMIO combined (not 1.6MB which was kext size). AVE2: bypass SID 12 + DAPF. AVD: NO bypass, NO DAPF (processes untrusted content!)
+- [x] Compare against historical CVEs (Natalie Silvanovich, Ian Beer) — CVE-2022-32917 (AVD kernel r/w), CVE-2023-38606 (Triangulation HW register write), same avd,t8103 IP since M1 = well-known target
+- [x] Document findings — findings/hw/video-codec-attack-surface.md
 
 ### 7.7 Skywalk Network Syscall Probing
 - [ ] Build probe tool for 12 Skywalk syscalls (0x1f7-0x202)

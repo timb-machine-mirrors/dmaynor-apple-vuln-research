@@ -2,6 +2,17 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 7.6 COMPLETE: Video Codec Attack Surface (AVE2/AVD/JPEG)
+
+**Hardware video codec enumeration and unprivileged access testing:**
+
+- **AVD (Video Decoder):** `avd,t8103` compatible = same IP block since M1 (4 chip generations). 20MB MMIO. ExclusiveAccess on all types (0-15) — no direct unprivileged IOKit access. NO DAPF secondary DMA protection despite processing untrusted network video. 3 DART mappers (avd/piodma/adsbuf). Attack path: VTDecompressionSession → mediaserverd → kernel
+- **AVE2 (Video Encoder):** Not registered in IOService (on-demand only). 28MB MMIO. Pre-loaded firmware (boot chain). Bypass SID 12 with DAPF protection. Attack path: VTCompressionSession → kernel
+- **AppleJPEGDriver:** Opens unprivileged for ALL types 0-7 (SUCCESS) but ALL 128 selectors return NotPrivileged. Resource exhaustion vector: mass IOServiceOpen creates kernel state without jetsam pressure
+- **MMIO correction:** Phase 3 said "1.6MB combined" — that was kext binary sizes. Actual MMIO is **48MB combined** (28MB AVE2 + 20MB AVD)
+- **Historical context:** CVE-2022-32917 (AVD arbitrary kernel r/w), CVE-2023-38606 (Triangulation HW register write), CVE-2024-1580 (CoreMedia/WebRTC). Same AVD silicon = same attack patterns apply
+- Findings: `findings/hw/video-codec-attack-surface.md`
+
 ### 2026-03-13 — Phase 7.5 COMPLETE: DART Bypass SID Analysis
 
 **Deep analysis of DART bypass SIDs, DAPF coverage, and userspace reachability:**
