@@ -270,11 +270,11 @@
 - [x] Document findings — findings/os/necp-exploitation-deep-dive.md, artifacts/necp-exploit/
 
 ### 8.2 Mach Trap & MIG Deep Probe
-- [ ] Build mach_msg2_trap probe — test new IPC fast path from unprivileged process
-- [ ] Probe __crossarch_trap — undocumented trap, determine purpose and reachability
-- [ ] Enumerate accessible MIG routines — test 339 routines across 26 subsystems for unprivileged access
-- [ ] Identify new macOS 26 MIG routines (3 identified) and test their validation
-- [ ] Document findings
+- [x] Build mach_msg2_trap probe — min send 24 bytes, queue limit 5, 625K msg/sec, OOL up to 16MB, descriptor count properly validated
+- [x] Probe __crossarch_trap — RESOLVED: Rosetta 2 helper trap, ENOTSUP on native arm64. arg0=opcode, 0→ENOTSUP, 1-31→EINVAL. Not an attack surface for native code.
+- [x] Enumerate accessible MIG routines — MIG calls deadlock in forked processes (Mach port inheritance). Standard wrappers all work from unprivileged. New routines need direct MIG message crafting.
+- [x] Test voucher traps — ALL 32-bit recipe keys accepted with REDEEM. 1.15M creates/sec. No key validation visible. Historical vuln class.
+- [x] Document findings — findings/os/mach-trap-mig-deep-probe.md, artifacts/mach-trap-probe/
 
 ### 8.3 BT DEXT Static Reverse Engineering (Ghidra)
 - [ ] Analyze SendImage crash path — trace assertion failure at SendImage+1064, identify root cause

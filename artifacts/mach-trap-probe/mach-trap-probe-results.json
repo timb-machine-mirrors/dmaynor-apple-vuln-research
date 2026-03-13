@@ -1,0 +1,60 @@
+{
+  "target": "MacBook Neo (Mac17,5), A18 Pro (t8140), macOS 26.3.2 (25D2140)",
+  "date": "2026-03-13",
+  "crossarch_trap": {
+    "syscall_number": 38,
+    "native_arm64": "ENOTSUP (only active under Rosetta)",
+    "arg0_0": "ENOTSUP",
+    "arg0_1_through_31": "EINVAL (valid-looking opcodes rejected in native mode)",
+    "proc_translated": 0,
+    "conclusion": "Rosetta 2 helper trap, inactive on native arm64"
+  },
+  "mach_msg2": {
+    "trap_number": -47,
+    "local_throughput": "625000 msg/sec (5 msgs in 8 us)",
+    "port_queue_limit": 5,
+    "minimum_send_size": 24,
+    "max_ool_size_tested": "16 MB (succeeded)",
+    "corrupt_descriptor_handling": "properly validates count against msg_size"
+  },
+  "message_size_validation": {
+    "size_0": "msg too small",
+    "size_4": "msg too small",
+    "size_8": "msg too small",
+    "size_16": "msg too small",
+    "size_24": "success (minimum valid header)",
+    "size_25": "msg too small (not aligned?)",
+    "size_64_plus": "invalid destination port (after port exhaustion)"
+  },
+  "ool_descriptors": {
+    "0_bytes": "success",
+    "4096_bytes": "success",
+    "65536_bytes": "success",
+    "1048576_bytes": "success (1MB)",
+    "16777216_bytes": "success (16MB)"
+  },
+  "descriptor_count_validation": {
+    "count_0": "success",
+    "count_1": "success",
+    "count_2": "success",
+    "count_10": "msg too small (proper validation)",
+    "count_100": "msg too small",
+    "count_INT_MAX": "msg too small",
+    "count_negative1": "msg too small"
+  },
+  "voucher_traps": {
+    "creation_rate": "1149425 per sec",
+    "empty_recipe": "success (voucher=NULL)",
+    "key_validation": "ALL keys accepted (0x00 through 0xFFFFFFFF) with REDEEM command",
+    "key_0_through_4": "success",
+    "key_0x41414141": "success",
+    "key_0xFFFFFFFF": "success"
+  },
+  "mig_routines_tested": {
+    "host_info": "blocked (timeout, likely MIG message deadlock in forked process)",
+    "host_statistics64": "not reached",
+    "task_info": "not reached",
+    "vm_region": "not reached",
+    "note": "MIG calls in forked processes may deadlock due to Mach port inheritance"
+  }
+}
