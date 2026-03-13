@@ -390,7 +390,47 @@ controller itself). This requires further testing with actual hardware.
 
 ---
 
-## 11. Recommendations for Further Research
+## 11. Active Probing Results (Phase 6)
+
+### IOThunderboltControllerType7 UserClient: OPEN TO UNPRIVILEGED
+
+**CRITICAL FINDING:** Both TB controllers (2 instances) accept IOServiceOpen from
+unprivileged processes with ANY user client type (0-4). This gives unprivileged code
+direct access to the Thunderbolt controller's UserClient methods.
+
+**Selector map (consistent across all 10 controller+type combinations):**
+
+| Selector | Result | Interpretation |
+|----------|--------|----------------|
+| 0 | 0xe00002e3 (custom) | Operation attempted but state/config error |
+| 1 | NotPrivileged | Needs privilege — interesting: something IS behind this gate |
+| 2 | NotPrivileged | Needs privilege |
+| 3 | NotPrivileged | Needs privilege |
+| 4 | BadArg | Needs valid arguments — may be reachable with correct format |
+| 5 | 0xe00002e3 (custom) | Same as sel 0 |
+| 6 | NotPrivileged | Needs privilege |
+| 7 | NotPrivileged | Needs privilege |
+| 8 | Unsupported | Not implemented |
+| 9 | NotPrivileged | Needs privilege |
+
+**Fuzzing (5000 iterations, seed 42):** No crashes, no timing anomalies. The
+0xe00002e3 return code on sel 0/5 is uniform regardless of mutation strategy.
+The NotPrivileged selectors are properly gated.
+
+**Security implication:** While the privilege-gated methods prevent the most
+dangerous operations (likely DMA configuration, device enumeration, power management),
+the fact that the UserClient opens at all from unprivileged code is notable.
+The 0xe00002e3 code on sel 0 suggests the controller attempts some operation
+before failing — this path may have exploitable state if the controller is in
+a specific configuration (e.g., device connected).
+
+**Compared to other TB implementations:** Intel Thunderbolt controllers typically
+restrict UserClient access to root or entitled processes. Apple's implementation
+opens the controller but gates individual methods — a weaker security model.
+
+---
+
+## 12. Recommendations for Further Research
 
 1. **Hardware testing:** Connect a Thunderbolt/PCIe analysis device (e.g., Screamer PCIe)
    to determine if external devices can claim bypass SIDs

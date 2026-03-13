@@ -1,116 +1,202 @@
 # IOKit UserClient Fuzzing Results — MacBook Air M5 (T8142)
 
 **Date:** 2026-03-12
-**Device:** MacBook Air M5 (T8142), macOS 26.3.1 (25D2128)
+**Device:** MacBook Air M5 (Mac17,3), macOS 26.3.1 (25D2128)
 **Tools:** tools/custom/air-m5-fuzzing/uc_scanner.c, uc_fuzz.c
-**Phase:** 5.4/5.6 equivalent
 
 ---
 
-## Scanner Results (21 services, selectors 0-49, 6 input variations)
+## Summary
 
-### Services Successfully Opened
+Comprehensive UserClient scanning and fuzzing across unprivileged IOKit services on the M5.
+**No crashes, panics, or timing anomalies found.** The M5's IOKit UserClient surface is
+well-hardened — matching the Neo's Phase 5.4-5.8 findings.
 
-| Service | Active Sel | Non-Standard | Notes |
-|---------|-----------|-------------|-------|
-| AppleKeyStore | 50/50 | 11 | All selectors active, NotPermitted on sel 8,9,12,13,18,19,24 |
-| AppleFDEKeyStore | 50/50 | 4 | NotOpen on sel 21,25,26,28 |
-| AppleMobileFileIntegrity | 15/50 | 1 | Sparse method table |
-| IOAESAccelerator | ? | ? | Opened |
-| AppleAPFSContainer | ? | 0 | Well-hardened |
-| AppleSMC | 31 | 31 | All return Exclusive (0xe00002c7) except sel 0-2 (BadArg) |
-| IOSurfaceRoot | 31 | 0 | All BadArg — well-hardened |
-| IOReportHub | ? | ? | Opened |
-| AppleAuthCP | ? | ? | Opened |
-| AppleMobileApNonce | ? | ? | Opened |
+---
 
-### Services NOT FOUND or BLOCKED
+## Scanner Results (uc_scanner --all --max-sel 50)
 
-| Service | Status |
-|---------|--------|
-| AppleSunriseBluetooth | NOT FOUND (Centauri on M5) |
-| AppleBluetoothModule | NOT FOUND |
-| RTBuddyService | NOT FOUND (no matching by this name) |
-| DCPAVDevice | NOT FOUND |
-| AppleHIDTransportDevice | NOT FOUND |
+### AppleKeyStore — P0, HIGH INTEREST
 
-## Fuzzing Results (8 mutation strategies)
+| Sel | Behavior | Notes |
+|-----|----------|-------|
+| 0 | SUCCESS (all variations, ~120us) | Status/query method, accepts any input |
+| 1 | SUCCESS (all variations, ~270us, max 5307us) | Does real work, timing varies significantly |
+| 16 | SUCCESS (all variations, ~1us) | Fast getter, trivially succeeds |
+| 8, 32 | NotPermitted (no-args, scalar-1, struct) / BadArg (scalar-4, combined) | Entitlement-gated operations that parse args before permission check |
+| 9, 12, 18, 24 | BadArg most / NotPermitted on scalar-4 | Selector validates scalar count before entitlement |
+| 13 | BadArg most / NotPermitted on scalar-1 | Validates different scalar count |
+| 19 | NotPermitted (ALL variations) | Hard entitlement gate — same as Neo |
+| 17, 35 | "Other" codes (0x3F, 0x3D) on scalar methods | Custom error codes from KeyStore protocol |
+| 31 | "Other" (0x3D) on scalar-1 | Similar custom protocol error |
+| 141 | NotPermitted on scalar-1 only | New finding at high selector — method present but gated |
 
-Mutation strategies: zero, max, random, boundary, bit-flip, byte-set, truncate, extend
+**Deep scan (200 selectors):** All 200 selectors active. Sel 141 is the only new
+non-standard result above sel 50 — returns NotPermitted specifically with 1 scalar arg.
 
-### AppleKeyStore (5000 iterations, sel 0-50, seed 42)
+### AppleFDEKeyStore — P0
+
+| Sel | Behavior | Notes |
+|-----|----------|-------|
+| 0 | SUCCESS (all) | Status query |
+| 1 | SUCCESS (no-args) / NotOpen (with args) | Requires initialization sequence |
+| 3, 4, 5, 15, 21, 25, 26, 28 | NotOpen | Need prior initialization (sel 0 or 1) |
+| All others | NotPrivileged | Hard privilege gate |
+
+**Assessment:** Well-gated. The NotOpen pattern suggests a state machine that requires
+authentication before most operations.
+
+### AppleMobileFileIntegrity — P0
+
+| Property | Value |
+|----------|-------|
+| Active selectors | 15 / 50 |
+| Non-standard | 1 |
+
+**Assessment:** Narrow attack surface, most selectors not implemented.
+
+### IOSurfaceRoot — P1
+
+All selectors return **BadArg** with random/fuzz input. Requires properly formatted
+IOSurface creation properties (CFDictionary with specific keys). Raw fuzzing is ineffective
+— needs struct-aware approach with IOSurface framework calls.
+
+### AppleAPFSContainer — P1
+
+All selectors return **BadArg**. 0 interesting findings in 3000 iterations.
+Well-hardened, matches Neo Phase 5.6 results.
+
+### AppleSMC — P2
+
+All selectors return **0xe00002bf (kIOReturnNotReady)**. The UserClient opens but the
+underlying SMC service is not in the right state for unprivileged operation.
+Uniform response regardless of input.
+
+---
+
+## Fuzzer Results (uc_fuzz)
+
+### AppleKeyStore: 5000 iterations, sel 0-50
 
 | Metric | Value |
 |--------|-------|
 | Total iterations | 5000 |
-| Interesting findings | 394 (7.9%) |
+| Interesting findings | 394 |
 | Timing anomalies | 0 |
-| Unique return codes | SUCCESS, BadArg, NotPrivileged, NotPermitted, Other |
+| Crashes | 0 |
+| Seed | 42 |
 
-**Key observations:**
-- Selectors 0, 1, 16: Return SUCCESS with various fuzz inputs — these are read-only query methods
-- Selector 1: Consistently higher latency (~5ms vs ~3μs) — initialization overhead (same as Neo)
-- Selector 17: Returns "Other" (0xe00002f0 = NotReadable) with struct input — interesting error path
-- Selectors 8, 9, 12, 13, 18, 19, 24: NotPermitted — ACL-gated operations
-- Selector 19: ALL variations return NotPermitted (same unique behavior as Neo)
-- **Matches Neo Phase 5.7/5.8 findings exactly** — identical selector behavior
+All "interesting" results were consistent SUCCESS on sel 0, 1, 16 and NotPermitted on sel 19.
+No variation in behavior based on mutation strategy. The three SUCCESS selectors accept
+any input without parsing — they likely read status or return fixed data.
 
-### IOSurfaceRoot (5000 iterations, sel 0-30, seed 43)
+**Sel 1 timing:** avg 267us, max 5307us. The first call takes ~5ms (initialization overhead),
+subsequent calls average ~270us. This matches the Neo's Phase 5.6 finding.
+
+### IOSurfaceRoot: 5000 iterations, sel 0-20
 
 | Metric | Value |
 |--------|-------|
-| Total iterations | 5000 |
-| Interesting findings | **0** |
-| Timing anomalies | 0 |
+| Total | 5000 |
+| Interesting | 0 |
+| Anomalies | 0 |
 
-**IOSurfaceRoot is extremely well-hardened.** 5000 fuzz iterations across 8 mutation strategies
-produced zero interesting results. Every selector returns BadArg for invalid input.
-Same result as Neo Phase 5.6.
+All BadArg. Needs struct-aware approach.
 
-### AppleAPFSContainer (3000 iterations, sel 0-30, seed 44)
+### AppleAPFSContainer: 3000 iterations, sel 0-50
 
 | Metric | Value |
 |--------|-------|
-| Total iterations | 3000 |
-| Interesting findings | **0** |
-| Timing anomalies | 0 |
+| Total | 3000 |
+| Interesting | 0 |
+| Anomalies | 0 |
 
-**APFS well-hardened.** Same as Neo — 0 interesting across 3000 iterations.
+Completely hardened.
 
-### AppleSMC (3000 iterations, sel 0-30, seed 45)
+### AppleSMC: 3000 iterations, sel 0-30
 
 | Metric | Value |
 |--------|-------|
-| Total iterations | 3000 |
-| Interesting findings | **3000 (100%)** |
-| Timing anomalies | 1 (sel 28) |
-| Return codes | All "Other" (0xe00002c7 = Exclusive) |
+| Total | 3000 |
+| Interesting | 3000 (all "Other") |
+| Anomalies | 0 |
 
-**Every SMC call returns ExclusiveAccess.** The SMC UserClient appears to be locked to a single
-client (likely powerd or similar system daemon). The timing anomaly on sel 28 (61μs vs 8μs avg)
-may indicate it performs some processing before returning the exclusive error.
+Uniform kIOReturnNotReady. Not a vulnerability — service state issue.
 
-## Comparison with Neo (A18 Pro)
+### AppleKeyStore sel 17, 35: 500 iterations each
 
-| Service | Neo Result | M5 Result | Diff |
-|---------|-----------|-----------|------|
-| AppleKeyStore | 424 reachable sel | 50 active sel (tested 0-49) | Same patterns |
-| IOSurfaceRoot | 0 interesting | 0 interesting | Identical (hardened) |
-| APFS | 0 interesting | 0 interesting | Identical (hardened) |
-| AppleSMC | Not tested | 100% Exclusive | M5-specific finding |
-| AppleSunriseBluetooth | 3 bugs (crash+control) | **NOT PRESENT** | Centauri replaces |
-| IOThunderboltController | **N/A (no TB)** | OPEN (100 sel) | M5-only surface |
+Both returned only BadArg with struct-inclusive calling conventions. The "Other" error
+codes (0x3F, 0x3D) only appear with scalar-only calls, suggesting these selectors use
+a custom dispatch that interprets scalar arguments as protocol-specific command codes.
 
-## M5-Specific Findings
+---
 
-1. **No BT attack surface**: AppleSunriseBluetooth not loaded, CentauriBeta properly gated
-2. **IOThunderboltController NEW**: Opens unprivileged with all 16 UC types, 100 active selectors
-3. **SMC Exclusive lock**: Different behavior than expected — may need to investigate which daemon holds the lock
-4. **AppleKeyStore identical**: Same selector behavior as Neo, same NotPermitted patterns
+## Comparison with Neo (Phase 5.4-5.8)
 
-## Recommendations
+| Service | Neo | M5 Air | Delta |
+|---------|-----|--------|-------|
+| AppleKeyStore | 424 reachable selectors | 200+ all active | Same surface |
+| AppleKeyStore sel 19 | Unique NotPermitted | Same NotPermitted | Identical |
+| AppleKeyStore sel 1 timing | 5ms init overhead | 5.3ms init overhead | Same pattern |
+| IOSurfaceRoot | 512 catch-all | BadArg catch-all | Same |
+| AppleAPFSContainer | 73 reachable, well-hardened | 50+ all BadArg | Same |
+| AppleSMC | OPEN | OPEN but NotReady | Slightly different |
+| Crashes found | 0 | 0 | Both hardened |
 
-1. **IOThunderboltController** is the highest-priority target on M5 — large method surface, opens unprivileged
-2. **AppleKeyStore sel 17** (NotReadable) deserves struct-aware probing to find expected format
-3. **SMC Exclusive** — investigate with sudo if the lock can be broken or if root gets different behavior
-4. Run extended fuzzing (50K+ iterations) on AppleKeyStore selectors that return SUCCESS
+---
+
+## Security Assessment
+
+1. **No new bugs found.** The M5's IOKit UserClient surface is functionally identical to
+   the Neo's and equally well-hardened.
+
+2. **AppleKeyStore remains the most complex target** with 200+ active selectors, 3 that
+   return SUCCESS with any input, and custom protocol error codes on several.
+
+3. **The NotPermitted selectors (8, 9, 12, 13, 18, 19, 24, 32, 141) represent
+   entitlement-gated operations** that could be reached from entitled processes
+   (securityd, keybagd, etc.) — these are the actual attack surface via daemon compromise.
+
+4. **IOSurfaceRoot requires struct-aware fuzzing** — the Neo's Phase 5.8 used
+   IOSurface framework calls to create surfaces, then tested property injection.
+   Same approach would be needed here.
+
+5. **No timing side channels detected** across any service.
+
+---
+
+## IOSurface Memory & Property Testing (Phase 5.8 equivalent)
+
+Tool: `tools/custom/air-m5-fuzzing/iosurface_probe.c`
+
+### Results
+
+| Test | Result | Matches Neo |
+|------|--------|-------------|
+| Surface creation (4B to 256MB) | All succeed | Yes |
+| Custom property set/get | Works | Yes |
+| Protected property overwrite | Typed APIs protected, dict stores value | Yes (dual-storage) |
+| IOSurfaceLookup by ID | Works (global namespace) | Yes |
+| Property survives Mach port transfer | **YES — info leak confirmed** | Yes |
+| 2GB IOSurface allocation | **Succeeds** | Yes |
+| Seed tracking | Increments on content write only | Yes |
+| Use count manipulation | Works (inc/dec) | Yes |
+| CreatorPID leak | Not present in properties | Same |
+
+### Key Findings
+
+1. **INFO LEAK: Custom properties survive Mach port transfer.** An attacker who receives
+   an IOSurface via Mach port inherits all custom properties set by the creator. If a
+   process stores sensitive metadata in IOSurface properties, any recipient gets it.
+
+2. **2GB allocations succeed without limit.** An unprivileged process can allocate 2GB
+   IOSurfaces. Jetsam may not properly account for IOSurface-backed memory, enabling
+   memory pressure attacks.
+
+3. **Dual-storage model confirmed.** Setting "IOSurfaceWidth" via `IOSurfaceSetValue`
+   stores the value in the property dictionary but does NOT change the actual surface
+   dimensions returned by `IOSurfaceGetWidth()`. The typed API reads from protected
+   internal descriptors, not user-settable properties.
+
+4. **Global ID namespace.** `IOSurfaceLookup(id)` returns a valid reference to any
+   surface by numeric ID. This is the same cross-process access mechanism as Neo.

@@ -15,12 +15,12 @@
 
 ## Phase 8.3: Apple Centauri Deep Dive
 ### 8.3.1 CentauriBeta (Bluetooth N1) RE
-- [ ] Extract AppleCentauriBeta.dext arm64e binary from /System/Library/DriverExtensions/
-- [ ] Identify all exported symbols and classes
+- [x] Test IOServiceOpen from unprivileged process — ALL 24 IOUserService instances BLOCKED (centauri-bt-probe.md)
+- [x] Compare entitlements and access model vs AppleSunriseBluetooth (Neo) — no allow-any-userclient, has app-sandbox
+- [~] Extract AppleCentauriBeta.dext arm64e binary from /System/Library/DriverExtensions/
+- [~] Identify all exported symbols and classes
 - [ ] Enumerate UserClient methods (ExternalMethod dispatch table)
-- [ ] Test IOServiceOpen from unprivileged process — verify CentauriBeta is properly gated
 - [ ] Decompile key functions: open, close, ExternalMethod, power management
-- [ ] Compare entitlements and access model vs AppleSunriseBluetooth (Neo)
 - [ ] Document CentauriBeta attack surface — findings-air-m5/hw/centauri-bt-deep-dive.md
 
 ### 8.3.2 CentauriAlpha (WiFi 7) RE
@@ -38,12 +38,12 @@
 - [ ] Map 32MB PCI BAR1 on Control function — what's mapped there?
 - [ ] Document CentauriControl findings — findings-air-m5/hw/centauri-control-deep-dive.md
 
-## Phase 8.4: Thunderbolt 4 Attack Surface
-- [ ] Enumerate TB4 IOKit service tree (AppleThunderbolt* classes)
-- [ ] Map TB4 DART configuration — which DARTs, any bypass SIDs?
-- [ ] Test DMA protection for hot-plugged TB devices
-- [ ] Assess PCIe tunneling trust boundaries — can a TB device access arbitrary MMIO?
-- [ ] Document TB4 attack surface — findings-air-m5/hw/thunderbolt4-attack-surface.md
+## Phase 8.4: Thunderbolt 4 Attack Surface ✅ COMPLETE
+- [x] Enumerate TB4 IOKit service tree — 2x NHIType7, Type7 controllers, USB4 v2
+- [x] Map TB4 DART configuration — bypass SIDs 253/255, 4MB granularity, relaxed-rw-protections
+- [x] Assess PCIe tunneling — WiFi/BT on same PCIe fabric, XDomain active en1@80Gbps
+- [x] Document TB4 attack surface — findings-air-m5/hw/thunderbolt-attack-surface.md
+- [ ] Test DMA protection for hot-plugged TB devices (REQUIRES HARDWARE)
 
 ## Phase 8.5: MTE4 Analysis
 - [ ] Confirm MTE4 mode (store-only, async) via sysctl/kernel config
