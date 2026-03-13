@@ -1,0 +1,180 @@
+{"app_name":"ANECompilerService","timestamp":"2026-03-13 17:53:29.00 -0400","app_version":"","slice_uuid":"83dc0b94-5bd1-3051-8c0c-14ead2035b24","build_version":"1","platform":1,"bundleID":"com.apple.ANECompilerService","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"name":"ANECompilerService","incident_id":"8FC9C15D-08DC-45DF-9DD2-0047830EDC59"}
+{
+  "uptime" : 9500,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 0,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 889,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-13 17:53:29.3898 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "8FC9C15D-08DC-45DF-9DD2-0047830EDC59",
+  "pid" : 31704,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-13 17:53:29.3180 -0400",
+  "procStartAbsTime" : 228927888574,
+  "procExitAbsTime" : 228929598908,
+  "procName" : "ANECompilerService",
+  "procPath" : "\/System\/Library\/PrivateFrameworks\/AppleNeuralEngine.framework\/XPCServices\/ANECompilerService.xpc\/Contents\/MacOS\/ANECompilerService",
+  "bundleInfo" : {"CFBundleVersion":"1","CFBundleIdentifier":"com.apple.ANECompilerService"},
+  "buildInfo" : {"ProjectName":"AppleNeuralEngine_CompilerService","SourceVersion":"380200003000000","BuildVersion":"808"},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.apple.aned",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "lowPowerMode" : 1,
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 786,
+  "responsibleProc" : "aned",
+  "consecutiveCrashCount" : 9,
+  "throttleTimeout" : 10,
+  "codeSigningID" : "com.apple.ANECompilerService",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570522385,
+  "codeSigningValidationCategory" : 1,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"4N9A+UAAALQCBveXoINR+EAAALT\/BfeXoINV+EAAALT8BfeX\/AMUqg==","atPC":"0AJA+fEDFqqx\/uLyMBrB2vEDEKrxR8HaHwIR60AAAFRAjjjU9QMQqg=="},
+  "bootSessionUUID" : "6C2FF5BD-E3A0-4321-A259-97D4572F33A4",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0 is not in any region.  Bytes before following region: 4376969216\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      104e34000-104e54000    [  128K] r-x\/r-x SM=COW  \/System\/Library\/PrivateFrameworks\/AppleNeuralEngine.framework\/XPCServices\/ANECompilerService.xpc\/Contents\/MacOS\/ANECompilerService",
+  "exception" : {"codes":"0x0000000000000001, 0x0000000000000000","rawCodes":[1,0],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x0000000000000000"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":31704},
+  "vmregioninfo" : "0 is not in any region.  Bytes before following region: 4376969216\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      104e34000-104e54000    [  128K] r-x\/r-x SM=COW  \/System\/Library\/PrivateFrameworks\/AppleNeuralEngine.framework\/XPCServices\/ANECompilerService.xpc\/Contents\/MacOS\/ANECompilerService",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":144,"task_for_pid":45},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 1,
+  "threads" : [{"id":145260,"frames":[{"imageOffset":34004,"symbol":"__semwait_signal_nocancel","symbolLocation":8,"imageIndex":1},{"imageOffset":164052,"symbol":"nanosleep$NOCANCEL","symbolLocation":208,"imageIndex":2},{"imageOffset":163752,"symbol":"sleep$NOCANCEL","symbolLocation":52,"imageIndex":2},{"imageOffset":87564,"symbol":"_dispatch_queue_cleanup2","symbolLocation":212,"imageIndex":3},{"imageOffset":18084,"symbol":"_pthread_tsd_cleanup","symbolLocation":620,"imageIndex":4},{"imageOffset":29416,"symbol":"_pthread_exit","symbolLocation":84,"imageIndex":4},{"imageOffset":17364,"symbol":"pthread_exit","symbolLocation":88,"imageIndex":4},{"imageOffset":69884,"symbol":"dispatch_main","symbolLocation":136,"imageIndex":3},{"imageOffset":101976,"symbol":"_xpc_objc_main","symbolLocation":736,"imageIndex":5},{"imageOffset":175504,"symbol":"_xpc_main","symbolLocation":40,"imageIndex":5},{"imageOffset":100820,"symbol":"xpc_main","symbolLocation":64,"imageIndex":5},{"imageOffset":231796,"symbol":"-[NSXPCListener resume]","symbolLocation":308,"imageIndex":6},{"imageOffset":69608,"symbol":"main","symbolLocation":280,"imageIndex":0},{"imageOffset":36180,"symbol":"start","symbolLocation":7184,"imageIndex":7}],"threadState":{"x":[{"value":4},{"value":0},{"value":1},{"value":1},{"value":1},{"value":0},{"value":52},{"value":0},{"value":8407453696,"symbolLocation":1840,"symbol":"usual"},{"value":16387},{"value":8407413008,"symbolLocation":16,"symbol":"_main_thread"},{"value":0},{"value":8407460848,"symbolLocation":0,"symbol":"vm_page_size"},{"value":0},{"value":694272},{"value":16},{"value":423},{"value":8430227448},{"value":0},{"value":6089912832},{"value":6089912848},{"value":8407415264,"symbolLocation":2272,"symbol":"_main_thread"},{"value":8407498800,"symbolLocation":0,"symbol":"_pthread_keys"},{"value":8407414216,"symbolLocation":1224,"symbol":"_main_thread"},{"value":8407413296,"symbolLocation":304,"symbol":"_main_thread"},{"value":8407465984},{"value":10},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6591213780},"cpsr":{"value":1610612736},"fp":{"value":6089912816},"sp":{"value":6089912768},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6592333012},"far":{"value":0}}},{"triggered":true,"id":145261,"threadState":{"x":[{"value":37157997056},{"value":37157915500},{"value":73896},{"value":0},{"value":98},{"value":99},{"value":48},{"value":18446726482597246976},{"value":1},{"value":18446744073709551615},{"value":2},{"value":1099511627776},{"value":4294967293},{"value":0},{"value":0},{"value":0},{"value":0},{"value":2},{"value":0},{"value":0},{"value":0},{"value":37157374400},{"value":0},{"value":6091033344},{"value":4383821552},{"value":224},{"value":4383816984},{"value":4383821504},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7082851204},"cpsr":{"value":1610612736},"fp":{"value":6091033184},"sp":{"value":6091032240},"esr":{"value":2449473542,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":7082851208,"matchesCrashFrame":1},"far":{"value":0}},"queue":"com.apple.compilerService.csQueue","frames":[{"imageOffset":7474056,"symbol":"Espresso::run_dispatch_v2(std::__1::shared_ptr<Espresso::abstract_context>, std::__1::shared_ptr<Espresso::net>, std::__1::vector<std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object>, std::__1::allocator<std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object>>> const&, Espresso::network_shape const&, Espresso::compute_path const&, std::__1::basic_istream<char, std::__1::char_traits<char>>*)","symbolLocation":4080,"imageIndex":9},{"imageOffset":7527492,"symbol":"Espresso::load_network_layers_internal(std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<Espresso::abstract_context> const&, Espresso::network_shape const&, std::__1::basic_istream<char, std::__1::char_traits<char>>*, Espresso::compute_path, bool, std::__1::shared_ptr<Espresso::blob_storage_abstract> const&)","symbolLocation":292,"imageIndex":9},{"imageOffset":7574552,"symbol":"Espresso::load_and_shape_network(std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<Espresso::abstract_context> const&, Espresso::network_shape const&, Espresso::compute_path, std::__1::shared_ptr<Espresso::blob_storage_abstract> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)","symbolLocation":500,"imageIndex":9},{"imageOffset":7582176,"symbol":"Espresso::load_network(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<Espresso::abstract_context> const&, Espresso::compute_path, bool)","symbolLocation":2476,"imageIndex":9},{"imageOffset":6145352,"symbol":"EspressoLight::espresso_plan::add_network(char const*, espresso_storage_type_t, std::__1::shared_ptr<Espresso::net>)","symbolLocation":528,"imageIndex":9},{"imageOffset":6224120,"symbol":"EspressoLight::espresso_plan::add_network(char const*, espresso_storage_type_t)","symbolLocation":64,"imageIndex":9},{"imageOffset":6237268,"symbol":"espresso_plan_add_network","symbolLocation":412,"imageIndex":9},{"imageOffset":42624,"imageIndex":0},{"imageOffset":66660,"imageIndex":0},{"imageOffset":74276,"imageIndex":0},{"imageOffset":113364,"symbol":"_dispatch_client_callout","symbolLocation":16,"imageIndex":3},{"imageOffset":72000,"symbol":"_dispatch_lane_barrier_sync_invoke_and_complete","symbolLocation":56,"imageIndex":3},{"imageOffset":71096,"imageIndex":0},{"imageOffset":306628,"symbol":"__invoking___","symbolLocation":148,"imageIndex":10},{"imageOffset":306252,"symbol":"-[NSInvocation invoke]","symbolLocation":424,"imageIndex":10},{"imageOffset":304336,"symbol":"__NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT__","symbolLocation":16,"imageIndex":6},{"imageOffset":12040192,"symbol":"-[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:]","symbolLocation":1208,"imageIndex":6},{"imageOffset":12046720,"symbol":"message_handler_message","symbolLocation":88,"imageIndex":6},{"imageOffset":66476,"symbol":"message_handler","symbolLocation":152,"imageIndex":6},{"imageOffset":59120,"symbol":"_xpc_connection_call_event_handler","symbolLocation":112,"imageIndex":5},{"imageOffset":53120,"symbol":"_xpc_connection_mach_event","symbolLocation":1488,"imageIndex":5},{"imageOffset":113436,"symbol":"_dispatch_client_callout4","symbolLocation":16,"imageIndex":3},{"imageOffset":123804,"symbol":"_dispatch_mach_msg_invoke","symbolLocation":464,"imageIndex":3},{"imageOffset":41808,"symbol":"_dispatch_lane_serial_drain","symbolLocation":332,"imageIndex":3},{"imageOffset":127236,"symbol":"_dispatch_mach_invoke","symbolLocation":472,"imageIndex":3},{"imageOffset":41808,"symbol":"_dispatch_lane_serial_drain","symbolLocation":332,"imageIndex":3},{"imageOffset":45048,"symbol":"_dispatch_lane_invoke","symbolLocation":440,"imageIndex":3},{"imageOffset":87156,"symbol":"_dispatch_root_queue_drain_deferred_wlh","symbolLocation":292,"imageIndex":3},{"imageOffset":85356,"symbol":"_dispatch_workloop_worker_thread","symbolLocation":692,"imageIndex":3},{"imageOffset":11852,"symbol":"_pthread_wqthread","symbolLocation":292,"imageIndex":4},{"imageOffset":7068,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":4}]},{"id":145262,"frames":[{"imageOffset":34060,"symbol":"__sigsuspend_nocancel","symbolLocation":8,"imageIndex":1},{"imageOffset":87816,"symbol":"_dispatch_sigsuspend","symbolLocation":48,"imageIndex":3},{"imageOffset":87768,"symbol":"_dispatch_sig_thread","symbolLocation":56,"imageIndex":3}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6090469312},{"value":6090469440},{"value":419432703},{"value":0},{"value":0},{"value":6090469312},{"value":6090469312},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":410},{"value":8430231968},{"value":0},{"value":6591002752,"symbolLocation":0,"symbol":"_dispatch_sigsuspend.mask"},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6590834440},"cpsr":{"value":536870912},"fp":{"value":6090469280},"sp":{"value":6090469264},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6592333068},"far":{"value":0}}},{"id":145263,"frames":[],"threadState":{"x":[{"value":6091616256},{"value":8451},{"value":6091079680},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6091616256},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6592555924},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4376969216,
+    "CFBundleIdentifier" : "com.apple.ANECompilerService",
+    "size" : 131072,
+    "uuid" : "83dc0b94-5bd1-3051-8c0c-14ead2035b24",
+    "path" : "\/System\/Library\/PrivateFrameworks\/AppleNeuralEngine.framework\/XPCServices\/ANECompilerService.xpc\/Contents\/MacOS\/ANECompilerService",
+    "name" : "ANECompilerService",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6592299008,
+    "size" : 246944,
+    "uuid" : "78ec33a6-6330-3836-8900-eb90836936e8",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6591049728,
+    "size" : 532552,
+    "uuid" : "eb569350-0696-3397-838e-0344948107c0",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6590746624,
+    "size" : 290400,
+    "uuid" : "4c58ab31-f363-3e75-a8f8-302105812dbf",
+    "path" : "\/usr\/lib\/system\/libdispatch.dylib",
+    "name" : "libdispatch.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6592548864,
+    "size" : 51916,
+    "uuid" : "0596a7b6-bce2-3f06-a2e8-3eaab5371ed8",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6589239296,
+    "size" : 348288,
+    "uuid" : "3b264f68-2825-3790-8796-4b49581d6425",
+    "path" : "\/usr\/lib\/system\/libxpc.dylib",
+    "name" : "libxpc.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6618341376,
+    "CFBundleShortVersionString" : "6.9",
+    "CFBundleIdentifier" : "com.apple.Foundation",
+    "size" : 16399392,
+    "uuid" : "187e7913-b154-30a7-8070-852767aac3cf",
+    "path" : "\/System\/Library\/Frameworks\/Foundation.framework\/Versions\/C\/Foundation",
+    "name" : "Foundation",
+    "CFBundleVersion" : "4302"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6588567552,
+    "size" : 653076,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7075377152,
+    "CFBundleShortVersionString" : "1.0",
+    "CFBundleIdentifier" : "com.apple.vision.EspressoFramework",
+    "size" : 15349952,
+    "uuid" : "107fe677-31ae-350b-95cc-3875e754268a",
+    "path" : "\/System\/Library\/PrivateFrameworks\/Espresso.framework\/Versions\/A\/Espresso",
+    "name" : "Espresso",
+    "CFBundleVersion" : "3515.2.4.14.1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6592835584,
+    "CFBundleShortVersionString" : "6.9",
+    "CFBundleIdentifier" : "com.apple.CoreFoundation",
+    "size" : 5542592,
+    "uuid" : "646518bb-a6e8-3da7-ab32-9d97bcbdc25d",
+    "path" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
+    "name" : "CoreFoundation",
+    "CFBundleVersion" : "4302"
+  }
+],
+  "sharedCache" : {
+  "base" : 6587482112,
+  "size" : 5820792832,
+  "uuid" : "de464d88-406a-33d0-9e2a-6ee09509013e"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=979.3M resident=0K(0%) swapped_out_or_unallocated=979.3M(100%)\nWritable regions: Total=78.8M written=208K(0%) resident=208K(0%) swapped_out=0K(0%) unallocated=78.6M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nDispatch continuations            48.0M        1 \nKernel Alloc Once                   32K        1 \nMALLOC                            20.7M        9 \nMALLOC guard page                 3696K        4 \nSTACK GUARD                       56.1M        4 \nStack                             9808K        4 \nVM_ALLOCATE                        544K        3 \n__AUTH                            1388K      153 \n__AUTH_CONST                      19.5M      349 \n__CTF                               824        1 \n__DATA                            4514K      304 \n__DATA_CONST                      15.4M      349 \n__DATA_DIRTY                      1459K      290 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       587.4M        2 \n__OBJC_RO                         78.4M        1 \n__OBJC_RW                         2571K        1 \n__TEXT                           392.0M      358 \n__TPRO_CONST                       128K        2 \ndyld private memory                176K        4 \nmapped file                         80K        1 \npage table in kernel               208K        1 \nshared memory                      624K        5 \n===========                     =======  ======= \nTOTAL                              1.2G     1849 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.compilerService.csQueue"
+  }
+},
+  "logWritingSignature" : "35315eb91d904340f7627ad1c5b2773174268099",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1
+}
