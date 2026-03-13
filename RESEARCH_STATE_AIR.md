@@ -1,7 +1,7 @@
 # Research State — MacBook Air M5 (T8142)
 
 ## Status: IN_PROGRESS
-## Current Phase: 8 — Air-Specific Deep Dives
+## Current Phase: 9 — Edge Case & XPC Fuzzing
 ## Last Updated: 2026-03-13
 
 ---
