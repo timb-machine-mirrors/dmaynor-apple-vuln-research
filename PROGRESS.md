@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-13 — Phase 8.3 COMPLETE: BT DEXT Static Reverse Engineering
+
+**SendImage crash root cause:** `structureInputSize=0xFFFFFFFF` in dispatch table (no size validation). User data mapped via `IOMemoryDescriptor::CreateMapping` and passed directly to `_fw_img_download()` with NO firmware signature verification, NO format validation. Assertion failure on invalid firmware → `abort()` → DEXT crash. 3-5 crashes → kernel panic via IOUserServer threshold.
+
+**HCI IPC NULL deref root cause:** `OSData::getLength()` called BEFORE null-checking `g_hci_dev` parameter. Classic use-before-check pattern. Empty write → NULL object dereference → SIGSEGV → DEXT crash.
+
+**Full dispatch tables mapped:** 10 selectors for BluetoothClient (open/close/powerCycle/coredumpModule/functionReset/reserved/SendImage/TimeSync/2×reserved), 2 for IPCClient (read/write with 0xFFFFFFFF input sizes). All accessible unprivileged.
+
+**Critical finding:** Firmware upload path accepts arbitrary data without signature validation. Combined with `allow-any-userclient-access=true`, any unprivileged app could potentially upload crafted firmware to the MT7932 BT controller.
+
 ### 2026-03-13 — Phase 8.2 COMPLETE: Mach Trap & MIG Deep Probe
 
 **__crossarch_trap (syscall 38) RESOLVED:** Rosetta 2 helper trap. Returns ENOTSUP on native arm64 (`proc_translated=0`). arg0 is an opcode: 0→ENOTSUP, 1-31→EINVAL. Not an attack surface for native arm64 processes.
