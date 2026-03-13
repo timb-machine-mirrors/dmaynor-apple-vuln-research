@@ -113,3 +113,24 @@
 - [x] Direct IOKit selector probing NOT possible — NotReady blocks all IOServiceOpen, framework validates commands
 - [x] Compare with Neo — same AGXG17G kext family, 40 vs 45 instances, 10 vs 5 cores, same access model
 - [x] Document findings — findings-air-m5/os/agx-gpu-deep-probe.md
+
+## Phase 8.10: DCP Display Coprocessor Deep Probe
+### 8.10.1 DCP Service Enumeration & Access Testing
+- [~] Enumerate all DCP-related IOKit services and their relationships
+- [ ] Test DCP proxy UserClient methods with structured inputs (not just scalar selectors)
+- [ ] Probe DCPAVControllerProxy for display configuration manipulation
+- [ ] Map DCP firmware communication path (RTBuddy(DCP) → DART → coprocessor)
+- [ ] Test dcpext1 (Air-only third display pipeline) accessibility
+- [ ] Document findings — findings-air-m5/hw/dcp-display-deep-probe.md
+
+### 8.10.2 IOTimeSync Cross-Device Analysis
+- [ ] Extract data from working selectors (5, 6, 8, 9, 15) — what information is returned?
+- [ ] Test gPTP manipulation — can we affect time synchronization on TB4-connected devices?
+- [ ] Assess timing attack implications — clock skew injection for crypto/auth protocols
+- [ ] Document findings — findings-air-m5/os/timesync-exploitation.md
+
+### 8.10.3 Skywalk Network Stack Probing
+- [ ] Enumerate Skywalk channel syscalls available from unprivileged
+- [ ] Test channel creation and packet injection capabilities
+- [ ] Map nexus providers and flowswitch architecture
+- [ ] Document findings — findings-air-m5/os/skywalk-network-probe.md
