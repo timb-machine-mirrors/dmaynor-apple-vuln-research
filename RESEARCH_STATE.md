@@ -398,7 +398,7 @@
 - [x] Document findings — findings/os/unsandboxed-root-daemons.md
 
 ### 12.3 ANECompilerService Crash Analysis
-- [ ] Reproduce ANECompilerService crash with rapid compilation requests
-- [ ] Analyze crash logs — assertion, memory corruption, or resource exhaustion?
-- [ ] Determine if crash affects aned (parent) or only the XPC service
-- [ ] Document findings
+- [x] Reproduce ANECompilerService crash with rapid compilation requests — CONFIRMED: 200+ rapid requests → SIGSEGV at NULL (0x0) in Espresso::run_dispatch_v2(). consecutiveCrashCount=16, throttleTimeout=640s.
+- [x] Analyze crash logs — NULL pointer dereference (read from 0x0), NOT memory corruption. Race condition in Espresso framework network layer init under load. Call chain: XPC→espresso_plan_add_network→load_network→run_dispatch_v2→NULL deref.
+- [x] Determine if crash affects aned (parent) or only the XPC service — aned (PID 786) survives. Only ANECompilerService crashes. aned can't serve new compile requests until launchd restarts the service (~640s throttle after 16 crashes).
+- [x] Document findings — findings/os/ane-compiler-service-crash.md, 3 crash reports in artifacts/ane-compiler-crash/
