@@ -266,11 +266,14 @@
 - [x] 100 random byte mutations: 0 crashes — securityd handles all malformed inputs safely
 - [x] Document findings — findings-air-m5/os/securityd-der-fuzzing.md
 
-### 11.2 AppleSMC Key Enumeration & Probing
-- [ ] Build SMC key brute-forcer — sel 0 with 4-byte key struct (SMCKeyData_t format)
-- [ ] Enumerate readable keys (temperature, fan, voltage, power sensors)
-- [ ] Test write access to writable keys — assess impact
-- [ ] Document findings — findings-air-m5/hw/smc-key-enumeration.md
+### 11.2 AppleSMC Key Enumeration & Probing ✅ COMPLETE
+- [x] Build SMC probes (smc_probe, smc_v2, smc_enum, smc_as_probe) — 4 tools, exhaustive format testing
+- [x] Sel 0/1 accept any struct size 4-80, always return SUCCESS with **all zeros** — silent entitlement denial
+- [x] Sel 2 rejects all struct sizes 1-256 with BadArg — format changed or disabled on Apple Silicon
+- [x] **com.apple.private.applesmc.user-access** entitlement required for actual data access
+- [x] RTBuddy-based SMC architecture isolates access through mailbox protocol
+- [x] No readable keys without entitlement — dead end for unprivileged access
+- [x] Document findings — findings-air-m5/hw/smc-key-enumeration.md
 
 ### 11.3 securityd SecItem Cross-Access-Group Probing
 - [ ] Enumerate all accessible access groups and their item counts

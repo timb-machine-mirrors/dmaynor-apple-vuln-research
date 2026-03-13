@@ -1,0 +1,33 @@
+=== AppleSMC Key Enumerator (MacBook Air M5 / T8142) ===
+
+[OK] AppleSMC opened (type=0, unprivileged)
+[WARN] #KEY keyinfo failed: 0xe00002c2 (will try brute-force)
+[INFO] Could not get key count. Trying index enumeration up to 1000.
+
+=== Enumerating 1000 keys ===
+INDEX  KEY    TYPE   SIZE  RAW HEX                                   DECODED
+-----  ----   ----   ----  -------                                   -------
+[WARN] Index-based enumeration not working (0xe00002c2).
+[INFO] Falling back to known-key probing.
+
+=== Fallback: Probing known keys ===
+INDEX  KEY    TYPE   SIZE  RAW HEX                                   DECODED
+
+--- Brute-force sensor scan ---
+[INFO] Brute-force found 0 additional keys.
+
+=== Write Access Tests ===
+[INFO] No safe write candidates found.
+[INFO] Attempting writes on generic diagnostic keys...
+
+=== Summary ===
+  Keys found:       0
+  Readable:         0
+  KeyInfo failed:   0
+  Read failed:      0
+  Writable:         0
+
+=== Interesting Findings ===
+  [*] Large key space (1000 keys) — rich attack surface
+
+[DONE]
