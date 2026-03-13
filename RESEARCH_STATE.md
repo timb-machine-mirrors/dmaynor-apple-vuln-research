@@ -335,7 +335,7 @@
 - [x] Document findings — findings/hw/bt-sendimage-state-machine-re.md — full state machine, header format, validation gaps, bypass analysis
 
 ### 10.2 NECP Same-Zone Type Confusion Search
-- [ ] Enumerate all kernel objects allocated in kalloc.2048 zone — which types coexist with NECP clients?
+- [~] Enumerate all kernel objects allocated in kalloc.2048 zone — which types coexist with NECP clients?
 - [ ] Identify objects with function pointers or vtables in kalloc.2048 that could be corrupted via type confusion
 - [ ] Analyze if any NECP field can influence allocation into adjacent type buckets
 - [ ] Document findings — findings/os/necp-same-zone-type-search.md
