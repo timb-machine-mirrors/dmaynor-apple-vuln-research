@@ -240,7 +240,7 @@
 - [x] Document findings — findings/os/iosurface-jetsam-bypass-dos.md
 
 ### 7.5 DART Bypass SID Analysis
-- [ ] Enumerate which DARTs have bypass SIDs active (9 identified in Phase 3.2)
+- [~] Enumerate which DARTs have bypass SIDs active (9 identified in Phase 3.2)
 - [ ] Analyze PCIe DART bypass SID 16/18 — what devices use them, what DMA access they grant
 - [ ] Check if any userspace-reachable path can trigger bypass SID DMA
 - [ ] Map DAPF (hardware filter) coverage gaps — 13 DARTs without DAPF identified
