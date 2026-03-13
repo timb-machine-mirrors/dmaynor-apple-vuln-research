@@ -104,11 +104,12 @@
 - [x] Sel 1 timing: 5,459us (SEP communication) — matches Neo (~5,800us, M5 7.4% faster)
 - [x] Compare with Neo — identical selector map, identical access pattern
 
-## Phase 8.9: AGX GPU Deep Probe 🔄 IN PROGRESS
-### 8.9.1 AGX Service Enumeration
-- [~] Enumerate AGX GPU service tree — accelerator class, firmware, DART config
-- [ ] Test AGXDeviceUserClient IOServiceOpen from unprivileged
-- [ ] Probe AGX external method selectors (0-63+)
-- [ ] Map AGX shared memory regions (command buffers, MMIO)
-- [ ] Compare AGX config with Neo (G17 vs G17, instance counts, DART)
-- [ ] Document findings — findings-air-m5/os/agx-gpu-deep-probe.md
+## Phase 8.9: AGX GPU Deep Probe ✅ COMPLETE
+### 8.9.1 AGX Service Enumeration & Access Testing
+- [x] Enumerate AGX GPU service tree — AGXAcceleratorG17G, gpu,t8142, 10 cores, AGXG17G 345.20.4
+- [x] Test AGXDeviceUserClient IOServiceOpen — ALL types return NotReady (framework-gated, not entitlement-gated)
+- [x] Metal framework full access confirmed — compute, 13.6GB buffers, IOSurface textures, all from unprivileged
+- [x] GPU memory: lazy-backed unified memory, no DART (uses UAT), 20GB virtual allocation possible
+- [x] Direct IOKit selector probing NOT possible — NotReady blocks all IOServiceOpen, framework validates commands
+- [x] Compare with Neo — same AGXG17G kext family, 40 vs 45 instances, 10 vs 5 cores, same access model
+- [x] Document findings — findings-air-m5/os/agx-gpu-deep-probe.md
