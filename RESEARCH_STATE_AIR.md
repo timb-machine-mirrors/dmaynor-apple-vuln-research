@@ -86,3 +86,17 @@
 - [x] Fork-sensitive: returns SUCCESS in single process, hangs in forked child → concurrency bug in AES command dispatch
 - [x] Unkillable after SIGKILL — kernel-level DoS from unprivileged, zombie accumulation
 - [x] Document findings — updated userclient-access-audit.md
+
+## Phase 8.8: High-Value Target Deep Probing 🔄 IN PROGRESS
+### 8.8.1 AES Accelerator DoS Reproducibility
+- [~] Build clean PoC that reliably reproduces the unkillable process state
+- [ ] Test: how many zombie processes can be created?
+- [ ] Test: does the hang survive across IOServiceClose/reopen?
+- [ ] Test: does the hang affect other AES users (CommonCrypto)?
+- [ ] Document PoC and reproducibility — findings-air-m5/os/aes-accelerator-dos-poc.md
+
+### 8.8.2 AppleKeyStore Extended Selector Probing
+- [ ] Probe selectors 32-511 (Neo documented 424 reachable selectors)
+- [ ] Identify all selectors that return non-Unsupported responses
+- [ ] Test with structured input (struct method vs scalar method)
+- [ ] Compare with Neo's AppleKeyStore selector map
