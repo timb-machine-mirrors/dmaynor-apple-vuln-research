@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 16 — AKS Confused Deputy Exploitation & High-Value Primitive Refinement
+## Current Phase: 17 — Unexplored Service & Driver Attack Surface Expansion
 
 ---
 
@@ -510,3 +510,31 @@
 - [x] Test identity churn rate — rapid delete+create cycles, measure impact on paired device connections — **4 cycles/sec** (248ms/cycle, limited by SEP key generation). Each cycle creates new TLS identity with different fingerprint, breaking all existing pairings. Enough for continuous DoS on Xcode/CoreDevice connections.
 - [x] Probe remaining 30+ ERROR commands with corrected message formats (device context, UUID targeting) — ALL 20 tested commands return ERROR regardless of parameters (bare or with device_id/type). Require active connected device context (USB/network peer), not self-referencing parameters. These are device management commands for connected devices, not local operations.
 - [x] Document findings — tools/custom/remoted-probe/remoted_churn.m. Updated RESEARCH_STATE.md.
+
+## Phase 17: Unexplored Service & Driver Attack Surface Expansion
+
+### 17.1 CoreAuth LAContext Private Credential API Probing
+- [~] Enumerate LAContext private credential methods (14 found in Phase 15.4) and test accessibility
+- [ ] Test setCredential:type:error: variants — can unprivileged set/modify biometric or passcode credentials?
+- [ ] Probe LAContext evaluatePolicy without biometric enrollment — error behavior, info leaks
+- [ ] Test credential UUID management APIs — enumeration, creation, deletion from unprivileged
+- [ ] Document findings
+
+### 17.2 ISP (Image Signal Processor) Attack Surface Deep Dive
+- [ ] Enumerate ISP IOKit nodes, UserClients, and MMIO regions (67MB MMIO, 7 DARTs per Phase 3)
+- [ ] Test unprivileged access to ISP UserClients (cameracaptured is a conclave host)
+- [ ] Analyze ISP Exclave integration — 5 DART mappers, most complex coprocessor
+- [ ] Probe camera capture framework for unprivileged access paths (AVFoundation, CMIOExtension)
+- [ ] Document findings
+
+### 17.3 AppleJPEG Driver Resource Exhaustion
+- [ ] Test JPEG driver UserClient resource limits — 8 connection types open, all selectors NotPrivileged
+- [ ] Probe for connection exhaustion — can unlimited opens starve legitimate JPEG decode?
+- [ ] Test JPEG decode via ImageIO framework path — does it bypass UserClient entitlement gate?
+- [ ] Document findings
+
+### 17.4 NECP Agent UUID Spoofing Impact Analysis
+- [ ] Test if spoofed agent UUIDs can influence network routing decisions
+- [ ] Probe NECP policy manipulation via crafted agent registrations
+- [ ] Test if spoofed agents appear in legitimate NECP policy queries
+- [ ] Document findings
