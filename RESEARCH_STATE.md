@@ -448,11 +448,12 @@
 ## Phase 15: Deep IOKit & Daemon Exploitation
 
 ### 15.1 AppleKeyStore Neo Extended Selector Probing
-- [~] Probe selectors 51-200 on Neo (A18 Pro) — categorize SUCCESS/BadArg/NotPermitted/NotPrivileged/NotReadable
-- [ ] Probe selectors 200-424 on Neo — complete the selector map
-- [ ] Identify struct-input selectors via argument count transitions (like M5 Phase 5.7)
-- [ ] Test confused deputy on selectors 8, 32 (entitlement-gated but reachable with correct arg count)
-- [ ] Document findings — findings/os/applekeystore-neo-deep-probe.md
+- [x] Probe selectors 0-199 on Neo (A18 Pro) — 200/200 active: 3 SUCCESS (0,1,16), 3 NotPermitted (8,19,32), 80 NotPrivileged, 112 BadArg, 2 NotReadable (17,35)
+- [x] Probe selectors 200-511 on Neo — ALL 312 return BadArg (catch-all handler), no differentiation
+- [x] Identify struct-input selectors via argument count transitions — 38 selectors show transitions, mapped expected arg counts for all
+- [x] Test confused deputy on selectors 8, 32 — CONFIRMED: entitlement check is value-dependent. s[0]=0 → NotPermitted (gate). s[0]≥1 → 0xe00002f0 (GATE BYPASSED, 80-100us SEP round-trip). Sel 8 has 1198us lazy-init first call. Struct input(132B) also reaches SEP through bypassed gate.
+- [x] Verified selectors 17, 31, 35 reach SEP without any entitlement gate (ungated SEP access)
+- [x] Document findings — findings/os/applekeystore-neo-deep-probe.md, 3 probe tools, 3 artifact files
 
 ### 15.2 AppleFDEKeyStore Deep Probe
 - [ ] Enumerate AppleFDEKeyStore selectors (P0 target, ~30 methods)

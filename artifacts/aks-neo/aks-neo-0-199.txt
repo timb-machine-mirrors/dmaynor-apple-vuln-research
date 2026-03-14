@@ -1,0 +1,503 @@
+================================================================
+  AppleKeyStore Extended Selector Analysis — Neo (A18 Pro)
+  Target: MacBook Neo (Mac17,5), t8140, macOS 26 Tahoe
+  Selector range: 0-199 (200 selectors)
+================================================================
+
+AppleKeyStore UserClient opened (conn=0x1113)
+
+=== PASS 1: Baseline Scan (no-args) ===
+
+Sel   Result            Avg(us)  Notes
+---   ------           --------  -----
+0     SUCCESS               85  ** SUCCESS **
+1     SUCCESS             1269  ** SUCCESS **  [SLOW]
+2     BadArg                 6
+3     BadArg                 5
+4     BadArg                 4
+5     NotPrivileged          4  [privilege-gated]
+6     BadArg                 4
+7     BadArg                 4
+8     NotPermitted           4  [permission-gated]
+9     BadArg                 4
+10    BadArg                 1
+11    BadArg                 1
+12    BadArg                 4
+13    BadArg                 4
+14    BadArg                 1
+15    BadArg                 4
+16    SUCCESS                1  ** SUCCESS **
+17    0xe00002f0            75
+18    BadArg                 4
+19    NotPermitted           4  [permission-gated]
+20    NotPrivileged          4  [privilege-gated]
+21    NotPrivileged          4  [privilege-gated]
+22    NotPrivileged          4  [privilege-gated]
+23    BadArg                 4
+24    BadArg                 4
+25    BadArg                 4
+26    BadArg                 1
+27    BadArg                 4
+28    BadArg                 4
+29    BadArg                 4
+30    BadArg                 4
+31    BadArg                 3
+32    NotPermitted           3  [permission-gated]
+33    NotPrivileged          3  [privilege-gated]
+34    NotPrivileged          4  [privilege-gated]
+35    0xe00002f0            76
+36    NotPrivileged          4  [privilege-gated]
+37    NotPrivileged          4  [privilege-gated]
+38    NotPrivileged          4  [privilege-gated]
+39    NotPrivileged          4  [privilege-gated]
+40    BadArg                 4
+41    NotPrivileged          4  [privilege-gated]
+42    BadArg                 4
+43    BadArg                 4
+44    BadArg                 4
+45    BadArg                 4
+46    BadArg                 4
+47    BadArg                 4
+48    BadArg                 4
+49    BadArg                 4
+50    BadArg                 4
+51    NotPrivileged          4  [privilege-gated]
+52    BadArg                 4
+53    NotPrivileged          4  [privilege-gated]
+54    NotPrivileged          4  [privilege-gated]
+55    BadArg                 4
+56    BadArg                 4
+57    BadArg                 4
+58    BadArg                 4
+59    NotPrivileged          4  [privilege-gated]
+60    NotPrivileged          4  [privilege-gated]
+61    NotPrivileged          4  [privilege-gated]
+62    NotPrivileged          4  [privilege-gated]
+63    BadArg                 4
+64    BadArg                 4
+65    NotPrivileged          4  [privilege-gated]
+66    NotPrivileged          6  [privilege-gated]
+67    NotPrivileged          6  [privilege-gated]
+68    BadArg                 4
+69    BadArg                 4
+70    BadArg                 4
+71    BadArg                 4
+72    BadArg                 4
+73    BadArg                 4
+74    NotPrivileged          4  [privilege-gated]
+75    NotPrivileged          4  [privilege-gated]
+76    NotPrivileged          4  [privilege-gated]
+77    NotPrivileged          4  [privilege-gated]
+78    NotPrivileged          4  [privilege-gated]
+79    NotPrivileged          4  [privilege-gated]
+80    NotPrivileged          4  [privilege-gated]
+81    NotPrivileged          4  [privilege-gated]
+82    BadArg                 4
+83    NotPrivileged          4  [privilege-gated]
+84    NotPrivileged          4  [privilege-gated]
+85    NotPrivileged          4  [privilege-gated]
+86    NotPrivileged          4  [privilege-gated]
+87    NotPrivileged          4  [privilege-gated]
+88    BadArg                 4
+89    BadArg                 4
+90    BadArg                 4
+91    BadArg                 4
+92    BadArg                 4
+93    NotPrivileged          4  [privilege-gated]
+94    BadArg                 4
+95    BadArg                 4
+96    BadArg                 4
+97    BadArg                 4
+98    BadArg                 4
+99    NotPrivileged          4  [privilege-gated]
+100   BadArg                 5
+101   BadArg                 4
+102   BadArg                 4
+103   BadArg                 4
+104   NotPrivileged          4  [privilege-gated]
+105   NotPrivileged          4  [privilege-gated]
+106   BadArg                 4
+107   BadArg                 4
+108   NotPrivileged          4  [privilege-gated]
+109   BadArg                 4
+110   NotPrivileged          4  [privilege-gated]
+111   NotPrivileged          4  [privilege-gated]
+112   BadArg                 4
+113   BadArg                 7
+114   NotPrivileged          4  [privilege-gated]
+115   NotPrivileged          4  [privilege-gated]
+116   BadArg                 4
+117   BadArg                 4
+118   NotPrivileged          4  [privilege-gated]
+119   NotPrivileged          4  [privilege-gated]
+120   NotPrivileged          4  [privilege-gated]
+121   NotPrivileged          4  [privilege-gated]
+122   NotPrivileged          5  [privilege-gated]
+123   NotPrivileged          4  [privilege-gated]
+124   NotPrivileged          4  [privilege-gated]
+125   NotPrivileged          4  [privilege-gated]
+126   NotPrivileged          4  [privilege-gated]
+127   NotPrivileged          4  [privilege-gated]
+128   NotPrivileged          4  [privilege-gated]
+129   NotPrivileged          7  [privilege-gated]
+130   NotPrivileged          7  [privilege-gated]
+131   NotPrivileged          7  [privilege-gated]
+132   NotPrivileged          7  [privilege-gated]
+133   NotPrivileged          4  [privilege-gated]
+134   BadArg                 4
+135   NotPrivileged          4  [privilege-gated]
+136   BadArg                 4
+137   NotPrivileged          4  [privilege-gated]
+138   NotPrivileged          4  [privilege-gated]
+139   NotPrivileged          4  [privilege-gated]
+140   BadArg                 5
+141   BadArg                 5
+142   NotPrivileged          4  [privilege-gated]
+143   NotPrivileged          4  [privilege-gated]
+144   NotPrivileged          4  [privilege-gated]
+145   NotPrivileged          4  [privilege-gated]
+146   NotPrivileged          4  [privilege-gated]
+147   NotPrivileged          4  [privilege-gated]
+148   BadArg                 4
+149   NotPrivileged          4  [privilege-gated]
+150   NotPrivileged          4  [privilege-gated]
+151   NotPrivileged          4  [privilege-gated]
+152   NotPrivileged          4  [privilege-gated]
+153   NotPrivileged          4  [privilege-gated]
+154   NotPrivileged          4  [privilege-gated]
+155   BadArg                 5
+156   BadArg                 4
+157   BadArg                 4
+158   NotPrivileged          4  [privilege-gated]
+159   NotPrivileged          4  [privilege-gated]
+160   NotPrivileged          5  [privilege-gated]
+161   BadArg                 4
+162   NotPrivileged          5  [privilege-gated]
+163   NotPrivileged          5  [privilege-gated]
+164   BadArg                 5
+165   BadArg                 5
+166   BadArg                 5
+167   BadArg                 4
+168   BadArg                 4
+169   BadArg                 4
+170   BadArg                 4
+171   BadArg                 4
+172   BadArg                 4
+173   BadArg                 4
+174   BadArg                 4
+175   BadArg                 4
+176   BadArg                 4
+177   BadArg                 4
+178   BadArg                 4
+179   BadArg                 4
+180   BadArg                 5
+181   BadArg                 5
+182   BadArg                 5
+183   BadArg                 5
+184   BadArg                 5
+185   BadArg                 5
+186   BadArg                 5
+187   BadArg                 5
+188   BadArg                 5
+189   BadArg                 5
+190   BadArg                 5
+191   BadArg                 5
+192   BadArg                 5
+193   BadArg                 5
+194   BadArg                 5
+195   BadArg                 5
+196   BadArg                 5
+197   BadArg                 5
+198   BadArg                 5
+199   BadArg                 5
+
+=== SUMMARY ===
+Active: 200 / 200
+  SUCCESS:      3
+  BadArg:       112
+  NotPermitted: 3
+  NotPrivileged:80
+  NotReadable:  0
+  Other:        2
+
+=== PASS 2: Scalar Count Transitions (active selectors) ===
+
+  Sel 3   : transition at 1 args: BadArg -> NotPrivileged
+  Sel 4   : transition at 1 args: BadArg -> NotPrivileged
+  Sel 8   : transition at 2 args: NotPermitted -> BadArg
+  Sel 9   : transition at 3 args: BadArg -> NotPermitted
+  Sel 10  : transition at 2 args: BadArg -> NotPermitted
+  Sel 11  : transition at 2 args: BadArg -> NotPermitted
+  Sel 12  : transition at 3 args: BadArg -> NotPermitted
+  Sel 13  : transition at 1 args: BadArg -> NotPermitted
+  Sel 17  : transition at 2 args: 0xe00002f0 -> BadArg
+  Sel 18  : transition at 3 args: BadArg -> NotPermitted
+  Sel 23  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 24  : transition at 4 args: BadArg -> NotPermitted
+  Sel 26  : transition at 2 args: BadArg -> NotPrivileged
+  Sel 27  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 30  : transition at 3 args: BadArg -> NotPermitted
+  Sel 31  : transition at 1 args: BadArg -> 0xe00002f0
+  Sel 32  : transition at 2 args: NotPermitted -> BadArg
+  Sel 35  : transition at 2 args: 0xe00002f0 -> BadArg
+  Sel 42  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 43  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 45  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 46  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 48  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 49  : transition at 2 args: BadArg -> NotPrivileged
+  Sel 50  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 52  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 55  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 56  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 57  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 58  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 64  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 68  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 96  : transition at 3 args: BadArg -> NotPrivileged
+  Sel 97  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 98  : transition at 1 args: BadArg -> NotPrivileged
+  Sel 100 : transition at 1 args: BadArg -> NotPrivileged
+  Sel 101 : transition at 1 args: BadArg -> NotPrivileged
+  Sel 109 : transition at 3 args: BadArg -> NotPrivileged
+  Sel 113 : transition at 3 args: BadArg -> NotPermitted
+  Sel 116 : transition at 3 args: BadArg -> NotPrivileged
+  Sel 117 : transition at 4 args: BadArg -> NotPrivileged
+  Sel 141 : transition at 1 args: BadArg -> NotPermitted
+  Sel 148 : transition at 3 args: BadArg -> NotPrivileged
+  Sel 161 : transition at 3 args: BadArg -> NotPrivileged
+
+=== PASS 3: Deep Probe (SUCCESS + NotReadable selectors) ===
+
+--- Selector 0 (SUCCESS, avg 85 us) ---
+  scalar_out: SUCCESS, count=16 -> [0]=0x0 [1]=0x0 [2]=0x0 [3]=0x0 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0 
+  struct_out: SUCCESS, size=4096 -> first 32 bytes: 0000000000000000000000000000000000000000000000000000000000000000
+  struct_in sweep: 8:SUCCESS 16:SUCCESS 32:SUCCESS 64:SUCCESS 128:SUCCESS 256:SUCCESS 1024:SUCCESS 
+
+--- Selector 1 (SUCCESS, avg 1269 us) ---
+  scalar_out: SUCCESS, count=16 -> [0]=0x0 [1]=0x0 [2]=0x0 [3]=0x0 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0 
+  struct_out: SUCCESS, size=4096 -> first 32 bytes: 0000000000000000000000000000000000000000000000000000000000000000
+  struct_in sweep: 8:SUCCESS 16:SUCCESS 32:SUCCESS 64:SUCCESS 128:SUCCESS 256:SUCCESS 1024:SUCCESS 
+
+--- Selector 16 (SUCCESS, avg 1 us) ---
+  scalar_out: SUCCESS, count=16 -> [0]=0x0 [1]=0x0 [2]=0x0 [3]=0x0 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0 
+  struct_out: SUCCESS, size=4096 -> first 32 bytes: 0000000000000000000000000000000000000000000000000000000000000000
+  struct_in sweep: 8:SUCCESS 16:SUCCESS 32:SUCCESS 64:SUCCESS 128:SUCCESS 256:SUCCESS 1024:SUCCESS 
+
+=== PASS 4: Permission-Gated Selectors (NotPermitted) ===
+
+  Sel 8   : scalar(2)=BadArg scalar(3)=BadArg scalar(4)=BadArg scalar(5)=BadArg scalar(6)=BadArg scalar(7)=BadArg scalar(8)=BadArg s[0]=1:0xe00002f0 
+  Sel 19  : all shapes remain NotPermitted
+  Sel 32  : scalar(2)=BadArg scalar(3)=BadArg scalar(4)=BadArg scalar(5)=BadArg scalar(6)=BadArg scalar(7)=BadArg scalar(8)=BadArg s[0]=1:0xe00002f0 
+
+=== JSON SUMMARY ===
+{
+  "target": "Neo A18 Pro (t8140)",
+  "range": [0, 199],
+  "active_count": 200,
+  "categories": {"SUCCESS": 3, "BadArg": 112, "NotPermitted": 3, "NotPrivileged": 80, "NotReadable": 0, "Other": 2},
+  "selectors": [
+    {"sel": 0, "result": "SUCCESS", "avg_us": 85, "min_us": 35, "max_us": 220},
+    {"sel": 1, "result": "SUCCESS", "avg_us": 1269, "min_us": 186, "max_us": 5515},
+    {"sel": 2, "result": "BadArg", "avg_us": 6, "min_us": 4, "max_us": 12},
+    {"sel": 3, "result": "BadArg", "avg_us": 5, "min_us": 4, "max_us": 8, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 4, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 5, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 6, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 7, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 8, "result": "NotPermitted", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 2, "transition_from": "NotPermitted", "transition_to": "BadArg"},
+    {"sel": 9, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 10, "result": "BadArg", "avg_us": 1, "min_us": 1, "max_us": 2, "transition_at": 2, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 11, "result": "BadArg", "avg_us": 1, "min_us": 1, "max_us": 2, "transition_at": 2, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 12, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 13, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 14, "result": "BadArg", "avg_us": 1, "min_us": 1, "max_us": 2},
+    {"sel": 15, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 16, "result": "SUCCESS", "avg_us": 1, "min_us": 1, "max_us": 2},
+    {"sel": 17, "result": "0xe00002f0", "avg_us": 75, "min_us": 71, "max_us": 81, "transition_at": 2, "transition_from": "0xe00002f0", "transition_to": "BadArg"},
+    {"sel": 18, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 19, "result": "NotPermitted", "avg_us": 4, "min_us": 3, "max_us": 5},
+    {"sel": 20, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 21, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 22, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 23, "result": "BadArg", "avg_us": 4, "min_us": 3, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 24, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 4, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 25, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 26, "result": "BadArg", "avg_us": 1, "min_us": 1, "max_us": 2, "transition_at": 2, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 27, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 28, "result": "BadArg", "avg_us": 4, "min_us": 3, "max_us": 5},
+    {"sel": 29, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 30, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 31, "result": "BadArg", "avg_us": 3, "min_us": 3, "max_us": 4, "transition_at": 1, "transition_from": "BadArg", "transition_to": "0xe00002f0"},
+    {"sel": 32, "result": "NotPermitted", "avg_us": 3, "min_us": 3, "max_us": 4, "transition_at": 2, "transition_from": "NotPermitted", "transition_to": "BadArg"},
+    {"sel": 33, "result": "NotPrivileged", "avg_us": 3, "min_us": 3, "max_us": 4},
+    {"sel": 34, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 35, "result": "0xe00002f0", "avg_us": 76, "min_us": 73, "max_us": 80, "transition_at": 2, "transition_from": "0xe00002f0", "transition_to": "BadArg"},
+    {"sel": 36, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 37, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 38, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 39, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 40, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 41, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 42, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 43, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 44, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 45, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 46, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 47, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 48, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 49, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 2, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 50, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 51, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 52, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 53, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 54, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 55, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 56, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 57, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 58, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 7, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 59, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 60, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 6},
+    {"sel": 61, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 62, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 63, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 4},
+    {"sel": 64, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 65, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 66, "result": "NotPrivileged", "avg_us": 6, "min_us": 6, "max_us": 7},
+    {"sel": 67, "result": "NotPrivileged", "avg_us": 6, "min_us": 6, "max_us": 7},
+    {"sel": 68, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 69, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 70, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 71, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 72, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 73, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 74, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 75, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 76, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 77, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 78, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 7},
+    {"sel": 79, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 6},
+    {"sel": 80, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 81, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 82, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 83, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 84, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 85, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 86, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 87, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 88, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 89, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 90, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 91, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 92, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 93, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 94, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 95, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 96, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 97, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 98, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 99, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 100, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 101, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 102, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 103, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 104, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 105, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 106, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 107, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 108, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 109, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 110, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 111, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 112, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 113, "result": "BadArg", "avg_us": 7, "min_us": 7, "max_us": 8, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 114, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 115, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 116, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 117, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 4, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 118, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 119, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 120, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 121, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 122, "result": "NotPrivileged", "avg_us": 5, "min_us": 4, "max_us": 7},
+    {"sel": 123, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 124, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 125, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 126, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 127, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 128, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 129, "result": "NotPrivileged", "avg_us": 7, "min_us": 7, "max_us": 8},
+    {"sel": 130, "result": "NotPrivileged", "avg_us": 7, "min_us": 7, "max_us": 8},
+    {"sel": 131, "result": "NotPrivileged", "avg_us": 7, "min_us": 7, "max_us": 8},
+    {"sel": 132, "result": "NotPrivileged", "avg_us": 7, "min_us": 7, "max_us": 8},
+    {"sel": 133, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 134, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 135, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 136, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 137, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 138, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 139, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 140, "result": "BadArg", "avg_us": 5, "min_us": 4, "max_us": 7},
+    {"sel": 141, "result": "BadArg", "avg_us": 5, "min_us": 4, "max_us": 6, "transition_at": 1, "transition_from": "BadArg", "transition_to": "NotPermitted"},
+    {"sel": 142, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 143, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 144, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 145, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 146, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 147, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 148, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 149, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 150, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 151, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 152, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 153, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 154, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 155, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 156, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 157, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 158, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 159, "result": "NotPrivileged", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 160, "result": "NotPrivileged", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 161, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5, "transition_at": 3, "transition_from": "BadArg", "transition_to": "NotPrivileged"},
+    {"sel": 162, "result": "NotPrivileged", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 163, "result": "NotPrivileged", "avg_us": 5, "min_us": 5, "max_us": 7},
+    {"sel": 164, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6},
+    {"sel": 165, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 166, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 167, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 168, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 169, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 170, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 171, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 172, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 173, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 174, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 175, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 176, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 177, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 178, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 179, "result": "BadArg", "avg_us": 4, "min_us": 4, "max_us": 5},
+    {"sel": 180, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 181, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 182, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 183, "result": "BadArg", "avg_us": 5, "min_us": 4, "max_us": 6},
+    {"sel": 184, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 185, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 7},
+    {"sel": 186, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6},
+    {"sel": 187, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 188, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 189, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 190, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 191, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6},
+    {"sel": 192, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 193, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 194, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 5},
+    {"sel": 195, "result": "BadArg", "avg_us": 5, "min_us": 4, "max_us": 6},
+    {"sel": 196, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6},
+    {"sel": 197, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6},
+    {"sel": 198, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6},
+    {"sel": 199, "result": "BadArg", "avg_us": 5, "min_us": 5, "max_us": 6}
+  ]
+}
+
+Connection closed. Analysis complete.

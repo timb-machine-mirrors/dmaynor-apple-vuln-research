@@ -1,0 +1,82 @@
+AppleKeyStore gate bypass verification (Neo A18 Pro)
+
+=== Selector 8 ===
+Shape        Value  Result           Time(us)
+scalar(0)    n/a    NotPermitted          42
+scalar(1)    0x0    NotPermitted          15
+scalar(1)    0x1    0xe00002f0          1198  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x2    0xe00002f0            96  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x3    0xe00002f0            93  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x4    0xe00002f0           107  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x5    0xe00002f0            95  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xa    0xe00002f0            92  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xff   0xe00002f0            95  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xffff 0xe00002f0            91  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xffffffff 0xe00002f0            85  ** GATE BYPASSED **  [SEP INTERACTION]
+1+out        1      BadArg out_count=16
+1+struct     1+132B 0xe00002f0 struct_out=4096
+
+=== Selector 32 ===
+Shape        Value  Result           Time(us)
+scalar(0)    n/a    NotPermitted           9
+scalar(1)    0x0    NotPermitted           7
+scalar(1)    0x1    0xe00002f0            80  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x2    0xe00002f0            72  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x3    0xe00002f0            84  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x4    0xe00002f0            70  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0x5    0xe00002f0            71  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xa    0xe00002f0            90  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xff   0xe00002f0            80  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xffff 0xe00002f0            76  ** GATE BYPASSED **  [SEP INTERACTION]
+scalar(1)    0xffffffff 0xe00002f0            83  ** GATE BYPASSED **  [SEP INTERACTION]
+1+out        1      BadArg out_count=16
+1+struct     1+132B 0xe00002f0 struct_out=4096
+
+=== Selector 17 ===
+Shape        Value  Result           Time(us)
+scalar(0)    n/a    0xe00002f0           101
+scalar(1)    0x0    0xe00002f0            92  [SEP INTERACTION]
+scalar(1)    0x1    0xe00002f0            85  [SEP INTERACTION]
+scalar(1)    0x2    0xe00002f0            87  [SEP INTERACTION]
+scalar(1)    0x3    0xe00002f0            85  [SEP INTERACTION]
+scalar(1)    0x4    0xe00002f0            86  [SEP INTERACTION]
+scalar(1)    0x5    0xe00002f0            85  [SEP INTERACTION]
+scalar(1)    0xa    0xe00002f0            86  [SEP INTERACTION]
+scalar(1)    0xff   0xe00002f0            85  [SEP INTERACTION]
+scalar(1)    0xffff 0xe00002f0            83  [SEP INTERACTION]
+scalar(1)    0xffffffff 0xe00002f0            81  [SEP INTERACTION]
+1+out        1      BadArg out_count=16
+1+struct     1+132B 0xe00002f0 struct_out=4096
+
+=== Selector 31 ===
+Shape        Value  Result           Time(us)
+scalar(0)    n/a    BadArg                 9
+scalar(1)    0x0    0xe00002f0            83  [SEP INTERACTION]
+scalar(1)    0x1    0xe00002f0            80  [SEP INTERACTION]
+scalar(1)    0x2    0xe00002f0            81  [SEP INTERACTION]
+scalar(1)    0x3    0xe00002f0            78  [SEP INTERACTION]
+scalar(1)    0x4    0xe00002f0            79  [SEP INTERACTION]
+scalar(1)    0x5    0xe00002f0            81  [SEP INTERACTION]
+scalar(1)    0xa    0xe00002f0            81  [SEP INTERACTION]
+scalar(1)    0xff   0xe00002f0            81  [SEP INTERACTION]
+scalar(1)    0xffff 0xe00002f0            81  [SEP INTERACTION]
+scalar(1)    0xffffffff 0xe00002f0            77  [SEP INTERACTION]
+1+out        1      BadArg out_count=16
+1+struct     1+132B 0xe00002f0 struct_out=4096
+
+=== Selector 35 ===
+Shape        Value  Result           Time(us)
+scalar(0)    n/a    0xe00002f0            77
+scalar(1)    0x0    0xe00002f0            77  [SEP INTERACTION]
+scalar(1)    0x1    0xe00002f0            77  [SEP INTERACTION]
+scalar(1)    0x2    0xe00002f0            71  [SEP INTERACTION]
+scalar(1)    0x3    0xe00002f0            76  [SEP INTERACTION]
+scalar(1)    0x4    0xe00002f0            73  [SEP INTERACTION]
+scalar(1)    0x5    0xe00002f0            76  [SEP INTERACTION]
+scalar(1)    0xa    0xe00002f0            76  [SEP INTERACTION]
+scalar(1)    0xff   0xe00002f0            76  [SEP INTERACTION]
+scalar(1)    0xffff 0xe00002f0            81  [SEP INTERACTION]
+scalar(1)    0xffffffff 0xe00002f0            92  [SEP INTERACTION]
+1+out        1      BadArg out_count=16
+1+struct     1+132B 0xe00002f0 struct_out=4096
+

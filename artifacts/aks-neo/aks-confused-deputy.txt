@@ -1,0 +1,304 @@
+================================================================
+  AppleKeyStore Confused Deputy Analysis — Neo (A18 Pro)
+  Target: MacBook Neo (Mac17,5), t8140, macOS 26 Tahoe
+  Selectors: 8, 32 (entitlement-gated, bypassable)
+================================================================
+AppleKeyStore UserClient opened (conn=0x140b)
+
+========================================
+  Selector 8 — Confused Deputy Analysis
+========================================
+
+--- Phase A: Scalar count sweep (0-8) ---
+Count  Result            Avg(us)   Jitter  Notes
+0      NotPermitted           9       30  [ENTITLEMENT GATE]
+1      NotPermitted           6        4  [ENTITLEMENT GATE]
+2      BadArg                 5        3  [past gate, wrong args]
+3      BadArg                 5        2  [past gate, wrong args]
+4      BadArg                 5        1  [past gate, wrong args]
+5      BadArg                 6        3  [past gate, wrong args]
+6      BadArg                 5        2  [past gate, wrong args]
+7      BadArg                 5        2  [past gate, wrong args]
+8      BadArg                 6        3  [past gate, wrong args]
+
+--- Phase B: s[0] value sweep (2 scalars, varying s[0]) ---
+s[0]                 Result            Avg(us)  Notes
+0x0 (0)              BadArg                 5
+0x1 (1)              BadArg                 5
+0x2 (2)              BadArg                 5
+0x3 (3)              BadArg                 5
+0x4 (4)              BadArg                 5
+0x5 (5)              BadArg                 5
+0x6 (6)              BadArg                 5
+0x7 (7)              BadArg                 5
+0x8 (8)              BadArg                 5
+0x9 (9)              BadArg                 5
+0xa (10)             BadArg                 5
+0xf (15)             BadArg                 5
+0x10 (16)            BadArg                 5
+0x1f (31)            BadArg                 5
+0x20 (32)            BadArg                 5
+0x32 (50)            BadArg                 5
+0x40 (64)            BadArg                 5
+0x64 (100)           BadArg                 5
+0x7f (127)           BadArg                 5
+0x80 (128)           BadArg                 6
+0xff (255)           BadArg                 5
+0x100 (256)          BadArg                 5
+0x1ff (511)          BadArg                 5
+0x200 (512)          BadArg                 5
+0x3ff (1023)         BadArg                 6
+0x400 (1024)         BadArg                 6
+0xffff (65535)       BadArg                 6
+0x10000              BadArg                 6
+0xffffffff           BadArg                 6
+0x100000000          BadArg                 6
+0xffffffffffffffff   BadArg                 6
+
+--- Phase C: s[1] value sweep (s[0]=1, varying s[1]) ---
+s[1]                 Result            Avg(us)
+0x0 (0)              BadArg                 6
+0x1 (1)              BadArg                 6
+0x2 (2)              BadArg                 6
+0x3 (3)              BadArg                 6
+0x4 (4)              BadArg                 6
+0x5 (5)              BadArg                 6
+0x6 (6)              BadArg                 6
+0x7 (7)              BadArg                 6
+0x8 (8)              BadArg                 6
+0x9 (9)              BadArg                 6
+0xa (10)             BadArg                 6
+0xf (15)             BadArg                 6
+0x10 (16)            BadArg                 6
+0x1f (31)            BadArg                 5
+0x20 (32)            BadArg                 5
+0x32 (50)            BadArg                 5
+0x40 (64)            BadArg                 5
+0x64 (100)           BadArg                 5
+0x7f (127)           BadArg                 5
+0x80 (128)           BadArg                 5
+0xff (255)           BadArg                 5
+0x100 (256)          BadArg                 5
+0x1ff (511)          BadArg                 5
+0x200 (512)          BadArg                 5
+0x3ff (1023)         BadArg                 5
+0x400 (1024)         BadArg                 5
+0xffff (65535)       BadArg                 5
+0x10000              BadArg                 5
+0xffffffff           BadArg                 5
+0x100000000          BadArg                 5
+0xffffffffffffffff   BadArg                 6
+
+--- Phase D: Additional scalars (s[0]=1) ---
+  3 scalars (s[0]=1): BadArg (7 us)
+  4 scalars (s[0]=1): BadArg (7 us)
+  5 scalars (s[0]=1): BadArg (6 us)
+  6 scalars (s[0]=1): BadArg (6 us)
+  7 scalars (s[0]=1): BadArg (6 us)
+  8 scalars (s[0]=1): BadArg (6 us)
+
+--- Phase E: Output capture (s[0]=1, s[1]=0) ---
+  scalar_out: BadArg, count=16
+  combined: BadArg, scalar_out=16, struct_out=4096
+
+--- Phase F: Struct input + scalar bypass (s[0]=1) ---
+  struct(   8) zeros: BadArg  pattern: BadArg
+  struct(  16) zeros: BadArg  pattern: BadArg
+  struct(  20) zeros: BadArg  pattern: BadArg
+  struct(  32) zeros: BadArg  pattern: BadArg
+  struct(  64) zeros: BadArg  pattern: BadArg
+  struct( 128) zeros: BadArg  pattern: BadArg
+  struct( 132) zeros: BadArg  pattern: BadArg
+  struct( 256) zeros: BadArg  pattern: BadArg
+  struct( 512) zeros: BadArg  pattern: BadArg
+  struct(1024) zeros: BadArg  pattern: BadArg
+  struct(2048) zeros: BadArg  pattern: BadArg
+  struct(4096) zeros: BadArg  pattern: BadArg
+
+--- Phase G: AKS command code probing (historical selectors map) ---
+  AKS operations use command codes. Testing known values...
+  AKS_KEY_CREATE            s[0]=  0: BadArg (6 us)
+  AKS_KEY_DELETE            s[0]=  1: BadArg (6 us)
+  AKS_KEY_QUERY             s[0]=  2: BadArg (6 us)
+  AKS_KEY_WRAP              s[0]=  3: BadArg (6 us)
+  AKS_KEY_UNWRAP            s[0]=  4: BadArg (6 us)
+  AKS_KEYBAG_CREATE         s[0]=  5: BadArg (6 us)
+  AKS_KEYBAG_LOCK           s[0]=  6: BadArg (6 us)
+  AKS_KEYBAG_UNLOCK         s[0]=  7: BadArg (6 us)
+  AKS_KEYBAG_DELETE         s[0]=  8: BadArg (6 us)
+  AKS_KEYBAG_GET_STATE      s[0]=  9: BadArg (7 us)
+  AKS_KEYBAG_CHANGE_SECRET  s[0]= 10: BadArg (6 us)
+  maybe_sel_16              s[0]= 16: BadArg (7 us)
+  maybe_sel_32              s[0]= 32: BadArg (6 us)
+  extended_op_256           s[0]=256: BadArg (6 us)
+  extended_op_512           s[0]=512: BadArg (6 us)
+
+========================================
+  Selector 32 — Confused Deputy Analysis
+========================================
+
+--- Phase A: Scalar count sweep (0-8) ---
+Count  Result            Avg(us)   Jitter  Notes
+0      NotPermitted           5        2  [ENTITLEMENT GATE]
+1      NotPermitted           6        4  [ENTITLEMENT GATE]
+2      BadArg                 6        3  [past gate, wrong args]
+3      BadArg                 5        2  [past gate, wrong args]
+4      BadArg                 6        2  [past gate, wrong args]
+5      BadArg                 6        2  [past gate, wrong args]
+6      BadArg                 6        1  [past gate, wrong args]
+7      BadArg                 6        1  [past gate, wrong args]
+8      BadArg                 6        2  [past gate, wrong args]
+
+--- Phase B: s[0] value sweep (2 scalars, varying s[0]) ---
+s[0]                 Result            Avg(us)  Notes
+0x0 (0)              BadArg                 6
+0x1 (1)              BadArg                 6
+0x2 (2)              BadArg                 6
+0x3 (3)              BadArg                 6
+0x4 (4)              BadArg                 6
+0x5 (5)              BadArg                 6
+0x6 (6)              BadArg                 6
+0x7 (7)              BadArg                 6
+0x8 (8)              BadArg                 6
+0x9 (9)              BadArg                 6
+0xa (10)             BadArg                 6
+0xf (15)             BadArg                 6
+0x10 (16)            BadArg                 6
+0x1f (31)            BadArg                 6
+0x20 (32)            BadArg                 6
+0x32 (50)            BadArg                 6
+0x40 (64)            BadArg                 6
+0x64 (100)           BadArg                 6
+0x7f (127)           BadArg                 6
+0x80 (128)           BadArg                 6
+0xff (255)           BadArg                 6
+0x100 (256)          BadArg                 6
+0x1ff (511)          BadArg                 6
+0x200 (512)          BadArg                 6
+0x3ff (1023)         BadArg                 6
+0x400 (1024)         BadArg                 6
+0xffff (65535)       BadArg                13
+0x10000              BadArg                 4
+0xffffffff           BadArg                 3
+0x100000000          BadArg                 4
+0xffffffffffffffff   BadArg                 3
+
+--- Phase C: s[1] value sweep (s[0]=1, varying s[1]) ---
+s[1]                 Result            Avg(us)
+0x0 (0)              BadArg                 3
+0x1 (1)              BadArg                 3
+0x2 (2)              BadArg                 4
+0x3 (3)              BadArg                 3
+0x4 (4)              BadArg                 3
+0x5 (5)              BadArg                 3
+0x6 (6)              BadArg                 3
+0x7 (7)              BadArg                 4
+0x8 (8)              BadArg                 4
+0x9 (9)              BadArg                 4
+0xa (10)             BadArg                 4
+0xf (15)             BadArg                 4
+0x10 (16)            BadArg                 4
+0x1f (31)            BadArg                 4
+0x20 (32)            BadArg                 4
+0x32 (50)            BadArg                 4
+0x40 (64)            BadArg                 4
+0x64 (100)           BadArg                 4
+0x7f (127)           BadArg                 4
+0x80 (128)           BadArg                 4
+0xff (255)           BadArg                 4
+0x100 (256)          BadArg                 4
+0x1ff (511)          BadArg                 4
+0x200 (512)          BadArg                 4
+0x3ff (1023)         BadArg                 4
+0x400 (1024)         BadArg                 4
+0xffff (65535)       BadArg                 4
+0x10000              BadArg                 4
+0xffffffff           BadArg                 4
+0x100000000          BadArg                 4
+0xffffffffffffffff   BadArg                 4
+
+--- Phase D: Additional scalars (s[0]=1) ---
+  3 scalars (s[0]=1): BadArg (4 us)
+  4 scalars (s[0]=1): BadArg (4 us)
+  5 scalars (s[0]=1): BadArg (5 us)
+  6 scalars (s[0]=1): BadArg (4 us)
+  7 scalars (s[0]=1): BadArg (4 us)
+  8 scalars (s[0]=1): BadArg (5 us)
+
+--- Phase E: Output capture (s[0]=1, s[1]=0) ---
+  scalar_out: BadArg, count=16
+  combined: BadArg, scalar_out=16, struct_out=4096
+
+--- Phase F: Struct input + scalar bypass (s[0]=1) ---
+  struct(   8) zeros: BadArg  pattern: BadArg
+  struct(  16) zeros: BadArg  pattern: BadArg
+  struct(  20) zeros: BadArg  pattern: BadArg
+  struct(  32) zeros: BadArg  pattern: BadArg
+  struct(  64) zeros: BadArg  pattern: BadArg
+  struct( 128) zeros: BadArg  pattern: BadArg
+  struct( 132) zeros: BadArg  pattern: BadArg
+  struct( 256) zeros: BadArg  pattern: BadArg
+  struct( 512) zeros: BadArg  pattern: BadArg
+  struct(1024) zeros: BadArg  pattern: BadArg
+  struct(2048) zeros: BadArg  pattern: BadArg
+  struct(4096) zeros: BadArg  pattern: BadArg
+
+--- Phase G: AKS command code probing (historical selectors map) ---
+  AKS operations use command codes. Testing known values...
+  AKS_KEY_CREATE            s[0]=  0: BadArg (4 us)
+  AKS_KEY_DELETE            s[0]=  1: BadArg (4 us)
+  AKS_KEY_QUERY             s[0]=  2: BadArg (4 us)
+  AKS_KEY_WRAP              s[0]=  3: BadArg (4 us)
+  AKS_KEY_UNWRAP            s[0]=  4: BadArg (5 us)
+  AKS_KEYBAG_CREATE         s[0]=  5: BadArg (4 us)
+  AKS_KEYBAG_LOCK           s[0]=  6: BadArg (4 us)
+  AKS_KEYBAG_UNLOCK         s[0]=  7: BadArg (5 us)
+  AKS_KEYBAG_DELETE         s[0]=  8: BadArg (4 us)
+  AKS_KEYBAG_GET_STATE      s[0]=  9: BadArg (4 us)
+  AKS_KEYBAG_CHANGE_SECRET  s[0]= 10: BadArg (5 us)
+  maybe_sel_16              s[0]= 16: BadArg (5 us)
+  maybe_sel_32              s[0]= 32: BadArg (4 us)
+  extended_op_256           s[0]=256: BadArg (4 us)
+  extended_op_512           s[0]=512: BadArg (5 us)
+
+========================================
+  Selectors 17 & 35 — SEP interaction analysis
+========================================
+
+--- Selector 17 ---
+  scalar(0): 0xe00002f0 (1138 us avg)
+  scalar(1): 0xe00002f0 (66 us avg)
+  scalar(2): BadArg (5 us avg)
+  scalar(3): BadArg (4 us avg)
+  scalar(4): BadArg (4 us avg)
+  s[0]=1: BadArg (5 us)
+  struct(132): 0xe00002f0
+  output: BadArg count=16
+
+--- Selector 35 ---
+  scalar(0): 0xe00002f0 (66 us avg)
+  scalar(1): 0xe00002f0 (71 us avg)
+  scalar(2): BadArg (4 us avg)
+  scalar(3): BadArg (4 us avg)
+  scalar(4): BadArg (5 us avg)
+  s[0]=1: BadArg (5 us)
+  struct(132): 0xe00002f0
+  output: BadArg count=16
+
+--- Selector 31 (BadArg -> NotReadable with 1 arg) ---
+  scalar(0): BadArg
+  scalar(1): 0xe00002f0
+  scalar(2): BadArg
+  scalar(3): BadArg
+  scalar(4): BadArg
+  s[0] values:
+    s[0]=0: 0xe00002f0 (68 us)
+    s[0]=1: 0xe00002f0 (66 us)
+    s[0]=2: 0xe00002f0 (66 us)
+    s[0]=3: 0xe00002f0 (74 us)
+    s[0]=10: 0xe00002f0 (76 us)
+    s[0]=100: 0xe00002f0 (74 us)
+    s[0]=255: 0xe00002f0 (75 us)
+    s[0]=65535: 0xe00002f0 (73 us)
+
+Analysis complete.
