@@ -423,3 +423,24 @@
 - [x] Test MKBKeyBagCreateWithData — custom keybag creation from unprivileged — Returns error with invalid data. MKBKeyBagUnlock returns error for handle 0.
 - [x] Monitor lock_status Darwin notification token for real-time lock tracking — All 5 notification tokens register successfully from unprivileged. Real-time monitoring works via notify_register_dispatch.
 - [x] Document findings — findings/os/mobilekeybag-deep-probe.md. 9 additional functions found inc MKBDeviceObliterateClassDKey (NOT called, destructive).
+
+## Phase 14: High-Value Exploit Refinement & Weaponization Analysis
+
+### 14.1 remoted TLS Identity Exploitation
+- [~] Extract and analyze TLS private key + certificate from get_local_device_identity
+- [ ] Test device impersonation — can extracted identity be used to MitM CoreDevice connections?
+- [ ] Test identity deletion DoS — delete_local_device_identity impact on active Xcode/CoreDevice sessions
+- [ ] Analyze create_local_device_identity — can attacker inject their own identity?
+- [ ] Document findings
+
+### 14.2 MKBVerifyPasswordWithContext Context Key Discovery
+- [ ] Reverse-engineer should_use_memento to identify required context dictionary keys
+- [ ] Test MKBVerifyPasswordWithContext with discovered context keys
+- [ ] Determine if password verification succeeds from unprivileged with correct format
+- [ ] Document findings
+
+### 14.3 aned Espresso Parser Content Extraction
+- [ ] Test Espresso JSON parser error differentiation — do different file contents produce different error codes/timing?
+- [ ] Test crafted symlink targets with known JSON structure to extract content byte-by-byte
+- [ ] Probe loadModel path for different error behavior than compileModel
+- [ ] Document findings
