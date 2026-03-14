@@ -728,10 +728,10 @@
 - [x] Document findings — findings/os/iopm-assertion-sleep-prevention.md, tools/custom/power-probe/iopm_assertion_probe.m
 
 ### 26.2 Kernel Sysctl Info Leak Expansion
-- [ ] Enumerate all readable security-relevant sysctls (kern.*, security.*, net.*, hw.*)
-- [ ] Test for undocumented sysctls — OID tree walk, discover hidden/debug sysctls
-- [ ] Analyze info leak value — KASLR, process info, hardware state, crypto config
-- [ ] Document findings
+- [x] Enumerate all readable security-relevant sysctls — 1,738 total readable, 0 writable from unprivileged. Full AMFI state (19 keys), code signing config, exclave boot state, entropy health all readable.
+- [x] Test for undocumented sysctls — 13 found (kern.willshutdown, kern.development, debug.iokit, etc). OID tree roots 0-8 named, 9-20 unnamed. iogpu/agx namespaces discovered (GPU debug flags).
+- [x] Analyze info leak value — kern.usrstack64 leaks stack base (partial ASLR), kern.drivercorefile reveals DEXT core path, 36/40 ARM features exposed, hw.features.allows_security_research=0 confirms non-SRD
+- [x] Document findings — findings/os/sysctl-info-leak-expansion.md, artifacts/sysctl-probe/sysctl_full_dump_a18pro.txt
 
 ### 26.3 SEP Endpoint Probing Beyond AppleKeyStore
 - [ ] Enumerate all SEP endpoint UserClients accessible from unprivileged (HDCP, SSE, SKS, SBIO, etc.)
