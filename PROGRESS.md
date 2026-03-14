@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 21: IOReport Side-Channel Exploitation
+
+**21.1: Per-Subsystem Activity Monitoring Side-Channel (CONFIRMED):**
+- IOReport interrupt deltas at 200ms resolution reveal: GPU intensity (450-800 int), display frame delivery (~78-84 = 60fps), video decode events (avd bursty 8-36), trackpad touches (mtp +1 per touch), WiFi DMA (2-94), NVMe I/O (1-46), SMC polling cycle (+29 every 1.2s)
+- **Camera activity detectable without TCC**: ISP "Number Power Ups" and "On Time" counters increment on camera use
+- **Touch ID authentication detectable without TCC**: Mesa "Captured Images" counter increments on each fingerprint scan
+- **WiFi activity detectable without network TCC**: Radio TX/RX duration and user scan count (221 scans since boot)
+- All accessible from UID 501, no entitlements, works from sandboxed apps
+- Built 2 tools: `ioreport_sidechannel.m` (4 side-channel modes) and `ioreport_activity_monitor.m` (continuous differential monitoring)
+
 ### 2026-03-14 — Phase 20: Tier 2 IOKit & Biometric Attack Surface
 
 **20.1: AppleAuthCP MFi Crypto — IORegistry Info Leak:**

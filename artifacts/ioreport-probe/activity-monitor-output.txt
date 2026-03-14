@@ -1,0 +1,449 @@
+=== IOReport Activity Monitor (Differential) ===
+Showing ALL non-zero deltas across security-relevant groups.
+Press Ctrl-C to stop.
+
+Subscribed to 6 groups. Monitoring...
+
+[ 0.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +454
+[ 0.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +8
+    [avd 1]                First Level Interrupt Handler Count +16
+    [gfx-asc 2]                First Level Interrupt Handler Count +488
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 0.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +26
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +450
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 0.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +94
+    [aop 2]                First Level Interrupt Handler Count +2
+    [ans 4]                First Level Interrupt Handler Count +2
+    [mtp 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +83
+    [avd 0]                First Level Interrupt Handler Count +18
+    [avd 1]                First Level Interrupt Handler Count +30
+    [gfx-asc 2]                First Level Interrupt Handler Count +487
+[ 0.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +79
+    [avd 1]                First Level Interrupt Handler Count +6
+    [gfx-asc 2]                First Level Interrupt Handler Count +454
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 1.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +4
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +10
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +653
+[ 1.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +777
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 1.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +797
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 1.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +530
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+  WLAN Power:
+    [Phy Activity] Radio Tx Dur +7292
+[ 1.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +454
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 2.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +21
+    [gfx-asc 2]                First Level Interrupt Handler Count +450
+[ 2.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +3
+    [mtp 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 1]                First Level Interrupt Handler Count +3
+    [gfx-asc 2]                First Level Interrupt Handler Count +487
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 2.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +2
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +10
+    [avd 1]                First Level Interrupt Handler Count +12
+    [gfx-asc 2]                First Level Interrupt Handler Count +453
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 2.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +2
+    [avd 1]                First Level Interrupt Handler Count +12
+    [gfx-asc 2]                First Level Interrupt Handler Count +481
+[ 2.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +454
+[ 3.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +461
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 3.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +6
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +521
+[ 3.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +84
+    [avd 0]                First Level Interrupt Handler Count +8
+    [avd 1]                First Level Interrupt Handler Count +16
+    [gfx-asc 2]                First Level Interrupt Handler Count +488
+[ 3.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +544
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 3.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +5
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +715
+[ 4.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +1
+    [mtp 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [avd 0]                First Level Interrupt Handler Count +18
+    [avd 1]                First Level Interrupt Handler Count +36
+    [gfx-asc 2]                First Level Interrupt Handler Count +740
+[ 4.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +2
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +675
+[ 4.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +464
+[ 4.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +83
+    [gfx-asc 2]                First Level Interrupt Handler Count +488
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 4.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +82
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +21
+    [gfx-asc 2]                First Level Interrupt Handler Count +449
+[ 5.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +80
+    [avd 1]                First Level Interrupt Handler Count +3
+    [gfx-asc 2]                First Level Interrupt Handler Count +530
+[ 5.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +79
+    [avd 0]                First Level Interrupt Handler Count +8
+    [avd 1]                First Level Interrupt Handler Count +9
+    [gfx-asc 2]                First Level Interrupt Handler Count +453
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 5.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +4
+    [avd 1]                First Level Interrupt Handler Count +15
+    [gfx-asc 2]                First Level Interrupt Handler Count +449
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 5.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [gfx-asc 2]                First Level Interrupt Handler Count +454
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 5.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +2
+    [ans 4]                First Level Interrupt Handler Count +46
+    [mtp 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +487
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 6.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +5
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +480
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 6.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +456
+  WLAN Power:
+    [Phy Activity] Radio Tx Dur +8691
+[ 6.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +79
+    [gfx-asc 2]                First Level Interrupt Handler Count +699
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 6.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +82
+    [avd 0]                First Level Interrupt Handler Count +8
+    [avd 1]                First Level Interrupt Handler Count +16
+    [gfx-asc 2]                First Level Interrupt Handler Count +750
+[ 6.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +2
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +79
+    [gfx-asc 2]                First Level Interrupt Handler Count +799
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 7.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +82
+    [gfx-asc 2]                First Level Interrupt Handler Count +510
+[ 7.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +18
+    [avd 1]                First Level Interrupt Handler Count +36
+    [gfx-asc 2]                First Level Interrupt Handler Count +453
+[ 7.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +80
+    [gfx-asc 2]                First Level Interrupt Handler Count +450
+[ 7.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [mtp 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +80
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +18
+    [gfx-asc 2]                First Level Interrupt Handler Count +488
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 7.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +79
+    [avd 1]                First Level Interrupt Handler Count +6
+    [gfx-asc 2]                First Level Interrupt Handler Count +454
+[ 8.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +83
+    [avd 0]                First Level Interrupt Handler Count +2
+    [avd 1]                First Level Interrupt Handler Count +2
+    [gfx-asc 2]                First Level Interrupt Handler Count +488
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 8.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +79
+    [avd 0]                First Level Interrupt Handler Count +10
+    [avd 1]                First Level Interrupt Handler Count +22
+    [gfx-asc 2]                First Level Interrupt Handler Count +450
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 8.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +7
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +468
+[ 8.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +4
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +516
+[ 8.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [ans 4]                First Level Interrupt Handler Count +14
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +84
+    [gfx-asc 2]                First Level Interrupt Handler Count +487
+[ 9.0s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +2
+    [ans 4]                First Level Interrupt Handler Count +6
+    [smc 2]                First Level Interrupt Handler Count +2
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +78
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +24
+    [gfx-asc 2]                First Level Interrupt Handler Count +588
+[ 9.2s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +6
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [gfx-asc 2]                First Level Interrupt Handler Count +756
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+[ 9.4s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +12
+    [aop 2]                First Level Interrupt Handler Count +1
+    [mtp 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 0]                First Level Interrupt Handler Count +12
+    [avd 1]                First Level Interrupt Handler Count +22
+    [gfx-asc 2]                First Level Interrupt Handler Count +756
+[ 9.6s] Activity detected:
+  Interrupt Statistics (by index):
+    [apcie0-piodma 0]                First Level Interrupt Handler Count +2
+    [aop 2]                First Level Interrupt Handler Count +1
+    [smc 2]                First Level Interrupt Handler Count +29
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +81
+    [avd 1]                First Level Interrupt Handler Count +2
+    [gfx-asc 2]                First Level Interrupt Handler Count +617
+    [gfx-asc 1]                First Level Interrupt Handler Count +1
+[ 9.8s] Activity detected:
+  Interrupt Statistics (by index):
+    [aop 2]                First Level Interrupt Handler Count +1
+    [nub-spmi0 0]                First Level Interrupt Handler Count +4
+    [dcp 2]                First Level Interrupt Handler Count +82
+    [avd 0]                First Level Interrupt Handler Count +8
+    [avd 1]                First Level Interrupt Handler Count +11
+    [gfx-asc 2]                First Level Interrupt Handler Count +457
+    [gfx-asc 1]                First Level Interrupt Handler Count +2
+
+=== Monitoring Complete ===
