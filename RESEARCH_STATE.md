@@ -590,3 +590,29 @@
 - [x] Test crash amplification on high-value services — can rapid XPC connections crash security-critical services? — NO: 100 rapid connections to aned at 5.7K/sec = all INTERRUPTED, no crashes. aned handles malformed messages gracefully (reject without crash). Only ANECompilerService has confirmed crash (Espresso NULL deref under load, from Phase 12.3). No new crashable services found.
 - [x] Measure throttle recovery times — how long are services unavailable after crash cascade? — ANECompilerService throttle doubles per crash: 10→20→40→80→160→320→640s (max). It's an embedded XPC service (not standalone launchd), so throttle is XPC-internal. Service unavailable for up to 640s after 16 crashes. Other services: no crashes induced = no throttle to measure.
 - [x] Document findings — tools/custom/xpc-crash-probe/xpc_throttle_probe.m. VERDICT: XPC crash-throttle DoS limited to ANECompilerService (confirmed Phase 12.3). Most services reject unauthorized messages without crashing. DoS is per-service, not system-wide.
+
+## Phase 20: Unexplored Tier 2 IOKit & Biometric Attack Surface
+
+### 20.1 AppleAuthCP (MFi Crypto) Deep Probe
+- [~] Enumerate AppleAuthCP selectors with argument variations — struct sizes, scalar counts, return codes
+- [ ] Reverse-engineer AppleAuthCP from AppleIDAuthSupport/CryptoTokenKit frameworks — identify selector→operation mapping
+- [ ] Test if any selector performs crypto operations (sign/verify/derive) accessible from unprivileged
+- [ ] Document findings
+
+### 20.2 IOAESAccelerator Deep Probe
+- [ ] Probe IOAESAccelerator 2 reachable selectors with struct/scalar variations
+- [ ] Identify what AES operations are accessible — encrypt/decrypt/key generation
+- [ ] Test if hardware AES can be used as crypto oracle from unprivileged
+- [ ] Document findings
+
+### 20.3 TouchID Biometric Hash Exploitation Analysis
+- [ ] Analyze leaked 32-byte biometric hash — what does it represent, can it be replayed?
+- [ ] Test if biometric hash changes on re-enrollment — is it a stable fingerprint identifier?
+- [ ] Probe LAContext for additional biometric metadata leaks (template count, quality scores)
+- [ ] Document findings
+
+### 20.4 IOReportHub Info Disclosure Deep Dive
+- [ ] Enumerate all IOReport channels accessible from unprivileged
+- [ ] Test if IOReport exposes thermal, power, or frequency data useful for side-channel attacks
+- [ ] Check for kernel address leaks in IOReport channel metadata
+- [ ] Document findings
