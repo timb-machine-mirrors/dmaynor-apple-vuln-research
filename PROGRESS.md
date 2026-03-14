@@ -2,6 +2,31 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 22: Legacy Plugin Injection, MTP Live Data & WiFi Advanced Features
+
+**22.1: Legacy DAL Camera Plugin Injection — Auto-Scan Removed, dlopen Works:**
+- CMIO does NOT auto-scan `~/Library/CoreMediaIO/Plug-Ins/DAL/` for plugins on macOS 26
+- **dlopen succeeds**: plugin library loads, factory function callable, CMIOHardwarePlugInInterface returned — all from UID 501
+- CFPlugIn/NSBundle loading FAILS: library validation blocks bundle-style loading even without CS_REQUIRE_LV
+- `com.apple.cmio.registerassistantservice` running and accepts XPC connections from unprivileged
+- CMIO DAL infrastructure active: 40 CMIO/DAL ObjC classes, CMIOObjectCreate + CMIOObjectsPublishedAndDied symbols present
+- 3 Apple DAL plugins on disk (ACD.plugin, iOSScreenCapture.plugin, VDC.plugin)
+- kCMIOHardwarePropertyAllowScreenCaptureDevices settable from unprivileged (err=0)
+
+**22.2: MTP Shared Memory Activation — Touch Input Properly TCC-Gated:**
+- 65,588-byte IOKit shared memory maps from unprivileged but stays completely static (0 changes during 15s active trackpad use)
+- Notification port type 0 registration succeeds but 0 notifications received
+- MultitouchSupport.framework SIGBUS on all device creation methods (MTDeviceCreateList, MTDeviceCreateFromService) — requires daemon-side initialization
+- IOHIDManager: normal open BLOCKED by TCC (kIOReturnNotPermitted), seize mode opens but 0 events delivered
+- **VERDICT: NOT EXPLOITABLE** — Touch input properly gated via TCC on macOS 26
+
+**22.3: MT7932 WiFi Advanced Features — NAN Classes Instantiate, Monitor Mode Blocked:**
+- **WiFi Aware/NAN**: WiFiAwarePublisher and WiFiAwareSubscriber instantiate from unprivileged. 20+ classes, 200+ methods covering publish/subscribe/datapath/pairing/multicast/telemetry. Operational use requires XPC to wifid/sharingd.
+- **Monitor Mode**: CWInterface.monitorMode exists (returns NO), no setter. Apple80211 framework has NO SetMonitorMode/SendRawFrame/InjectPacket symbols.
+- **Apple80211 IOCTLs**: ALL 550 return "Device not configured" — MT7932 uses DriverKit/Skywalk (IOUserNetworkWLAN), completely bypassing legacy IOCTL path. Apple80211 C API SIGSEGV.
+- WiFi architecture: 4 WLAN interfaces (Infra/SoftAP/AWDL/LowLatency), 24 IO80211APIUserClient instances, 331 channels (WiFi 6E with 229 6GHz), wlan-debug UART in IORegistry.
+- Packet injection NOT available: no symbols, no IOCTLs, DriverKit prevents direct frame injection.
+
 ### 2026-03-14 — Phase 21: IOReport Side-Channel Exploitation
 
 **21.1: Per-Subsystem Activity Monitoring Side-Channel (CONFIRMED):**

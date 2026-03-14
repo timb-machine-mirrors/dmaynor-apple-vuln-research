@@ -653,8 +653,8 @@
 - [x] Document findings — findings/os/mtp-shared-memory-activation.md, 4 tools in tools/custom/mtp-shmem-probe/
 
 ### 22.3 MT7932 WiFi Advanced Feature Probing
-- [ ] Test Apple80211 monitor mode IOCTLs from unprivileged (APPLE80211_IOC_SET_MONITOR_MODE and related)
-- [ ] Probe NAN/WiFi Aware interface IOCTLs — can unprivileged create/join NAN clusters?
-- [ ] Test packet injection IOCTLs — does allow-any-userclient-access bypass injection restrictions?
-- [ ] Enumerate DEV/MFG firmware commands accessible from production build
-- [ ] Document findings
+- [x] Test Apple80211 monitor mode IOCTLs from unprivileged — ALL IOCTLs return "Device not configured" (ENXIO). MT7932 uses DriverKit/Skywalk (IOUserNetworkWLAN), completely bypassing legacy Apple80211 IOCTL path. Apple80211 C API SIGSEGV on DriverKit driver. CWInterface.monitorMode exists but returns NO, no setter. No SetMonitorMode/SendRawFrame/InjectPacket symbols in framework.
+- [x] Probe NAN/WiFi Aware interface — WiFiAwarePublisher and WiFiAwareSubscriber INSTANTIATE from unprivileged. 20+ classes with 200+ methods: publish/subscribe/datapath/pairing/multicast/internetsharing. Full telemetry (30+ counters). BUT operational use requires XPC to wifid/sharingd daemon.
+- [x] Test packet injection IOCTLs — NOT available. No injection symbols in Apple80211.framework. DriverKit architecture prevents direct frame injection via legacy IOCTLs. IOSkywalkInterface all types NotPrivileged.
+- [x] WiFi architecture mapped — 4 WLAN interfaces (Infra/SoftAP/AWDL/LowLatency), 24 IO80211APIUserClient instances, wlan-debug UART, 331 channels (WiFi 6E with 229 6GHz channels). DEV/MFG firmware present but unreachable via IOCTLs.
+- [x] Document findings — findings/os/mt7932-wifi-advanced-features.md, 2 tools in tools/custom/wifi-advanced-probe/
