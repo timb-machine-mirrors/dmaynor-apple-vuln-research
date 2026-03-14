@@ -456,10 +456,10 @@
 - [x] Document findings — findings/os/applekeystore-neo-deep-probe.md, 3 probe tools, 3 artifact files
 
 ### 15.2 AppleFDEKeyStore Deep Probe
-- [ ] Enumerate AppleFDEKeyStore selectors (P0 target, ~30 methods)
-- [ ] Test unprivileged access — which selectors succeed, which are gated?
-- [ ] Compare FDE vs AKS selector behavior
-- [ ] Document findings — findings/os/applefde-keystore-probe.md
+- [x] Enumerate AppleFDEKeyStore selectors (0-127) — 128/128 active, dedicated service opens type 0
+- [x] Test unprivileged access — 1 SUCCESS (sel 0), 118 NotPrivileged (root-gated), 9 0xe00002cd (not attached), 0 NotPermitted, 0 BadArg
+- [x] Compare FDE vs AKS selector behavior — FDE checks privilege BEFORE args (no confused deputy possible). AKS checks args first on many selectors (enabling gate bypass on sel 8/32). FDE is much better secured.
+- [x] Document findings — artifacts/aks-neo/fde-keystore-probe.txt
 
 ### 15.3 IOSurface Cross-Process Property Injection
 - [ ] Test setting custom properties on IOSurface from unprivileged process
