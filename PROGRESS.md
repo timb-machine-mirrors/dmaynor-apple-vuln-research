@@ -2,6 +2,37 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 13: Third-Order Attack Surface & Exploitation Refinement
+
+**13.1: remoted XPC Deep Probe — CRITICAL FINDING:**
+- **XPC command key is `cmd`, not `command`** — discovered by systematic key enumeration
+- 5 commands succeed from unprivileged (UID 501, no entitlements):
+  - `get_local_device_description`: returns 44 device properties including **SerialNumber, UDID (UniqueDeviceID), ECID (UniqueChipID), BootSessionUUID, HWModel, BoardId, ModelNumber**, security fuses, bridge version
+  - `get_local_device_identity`: returns **TLS private key (311 bytes) + X.509 certificate (3686 bytes)** — the device's RemoteServiceDiscovery identity
+  - `browse`: registers for device discovery (USB, Bonjour)
+  - `create_local_device_identity`: creates new device TLS identity from unprivileged
+  - `delete_local_device_identity`: deletes device TLS identity from unprivileged — disrupts Xcode/CoreDevice connections
+- remoted is unsandboxed root with keystore/VSOCK/device-admin/attestation/system-keychain entitlements
+- SensitivePropertiesVisible=true in response — no property filtering
+- Identity create/delete enables DoS against Xcode device connections via identity churn
+
+**13.2: GPU Shared Memory Carveout — Properly Hardened:**
+- All Metal buffers zeroed on alloc and free (tested 4KB-128MB)
+- Private (GPU-only) buffers also zeroed
+- No residual data from other processes in any allocation
+- Freed memory zeroed before reuse — no use-after-free info leak
+- Carveout enforcement gap from Phase 3.2 only exploitable from firmware/kernel, not via Metal API
+- Compute shader baseline: 210μs avg for 1024 threads × 256 reads
+
+**13.3: MobileKeyBag Deep Probe:**
+- 9 additional MKB functions found via dlsym
+- **MKBVerifyPasswordWithContext**: exists, begins execution from unprivileged (no entitlement gate!), crashes in `should_use_memento` with empty context dict — need correct context keys to reach password verification
+- **MKBDeviceSetGracePeriod**: CRASHES (SIGSEGV) with any input — NULL deref bug in framework
+- **MKBDeviceObliterateClassDKey**: EXISTS (not called — would wipe Class D encryption keys)
+- **MKBKeyBagCreateWithData/Unlock**: exist, return errors with invalid data
+- Darwin notification monitoring works: all 5 lock-related tokens register from unprivileged
+- Real-time lock state tracking via notify_register_dispatch confirmed
+
 ### 2026-03-13 — Phase 12 COMPLETE: High-Value Vulnerability Deep Dives
 
 **12.1: ANE aned Symlink File Read — Side-Channel Analysis:**
