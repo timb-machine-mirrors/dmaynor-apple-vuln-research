@@ -580,10 +580,10 @@
 - [x] Document findings — tools/custom/keystore-neo-probe/aks_sep_dos.c. VERDICT: SEP NOT DoS-able via AKS ungated selectors. Internal request queuing prevents overload. Low-severity finding only.
 
 ### 19.3 Kernel Info Leak Exploitation (mach_zone_info)
-- [ ] Extract full zone layout from mach_zone_info — element sizes, counts, names for all 295 zones
-- [ ] Analyze if zone metadata leaks KASLR slide or kernel heap layout information
-- [ ] Test mach_zone_info timing under different kernel states — does zone occupancy reveal active operations?
-- [ ] Document findings — kernel info leak assessment
+- [x] Extract full zone layout from mach_zone_info — element sizes, counts, names for all 295 zones — 295 zones visible. Element sizes and counts accessible but cur_size/max_size ZEROED (sanitized). Key counts: ipc_ports=51090, threads=2246, proc_task=519, IOSurface=623, cs_blob=779, sandbox=451, amfi.OSEntitlements=870.
+- [x] Analyze if zone metadata leaks KASLR slide or kernel heap layout information — NO KASLR leak: site fields are small integers (category IDs 1-7), not kernel pointers. mach_memory_info shows 5 VM_KERN_MEMORY categories with sizes but no addresses. Sizes zeroed in zone info = no heap layout inference.
+- [x] Test mach_zone_info timing under different kernel states — does zone occupancy reveal active operations? — YES: thread count fluctuates (2238-2246 over 5s), reflecting real-time process activity. ~330us per call. Zone counts enable operational fingerprinting: process count (519), IPC activity (51K ports), surface usage (623), sandbox policy count (451).
+- [x] Document findings — tools/custom/kernel-leak-probe/zone_info_probe.c. VERDICT: zone counts are side-channel (operational fingerprint, not KASLR defeat). Apple hardened size/address fields but left counts accessible.
 
 ### 19.4 XPC Service Crash-Throttle DoS Amplification
 - [ ] Enumerate all XPC services with launchd throttle behavior (ANECompilerService pattern: 16 crashes → 640s throttle)
