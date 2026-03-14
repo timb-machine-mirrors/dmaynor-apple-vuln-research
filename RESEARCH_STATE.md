@@ -528,10 +528,10 @@
 - [x] Document findings — findings/os/isp-camera-attack-surface.md, 3 probe tools, artifacts/isp-probe/
 
 ### 17.3 AppleJPEG Driver Resource Exhaustion
-- [ ] Test JPEG driver UserClient resource limits — 8 connection types open, all selectors NotPrivileged
-- [ ] Probe for connection exhaustion — can unlimited opens starve legitimate JPEG decode?
-- [ ] Test JPEG decode via ImageIO framework path — does it bypass UserClient entitlement gate?
-- [ ] Document findings
+- [x] Test JPEG driver UserClient resource limits — 8 connection types open, all 32 selectors return 0xe00002c2 (kIOReturnError, not NotPrivileged). CORRECTED from Phase 7.6: error is generic init failure, not entitlement gate.
+- [x] Probe for connection exhaustion — 1001 max simultaneous connections per process (38K opens/sec), then kIOReturnUnsupported. Per-process limit, not system-wide. Not exploitable for DoS.
+- [x] Test JPEG decode via ImageIO framework path — ImageIO uses software decode (lazy evaluation), does NOT go through IOKit. CGImageSourceCreateImageAtIndex returns immediately, actual decode deferred. No IOKit path for JPEG from userspace.
+- [x] Document findings — tools/custom/jpeg-probe/jpeg_exhaust_probe.m
 
 ### 17.4 NECP Agent UUID Spoofing Impact Analysis
 - [ ] Test if spoofed agent UUIDs can influence network routing decisions
