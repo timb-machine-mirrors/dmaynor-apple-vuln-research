@@ -1,0 +1,108 @@
+{
+  "date": "2026-03-14",
+  "target": "MacBook Neo (Mac17,5), A18 Pro (t8140), macOS 26.3.2 (25D2140)",
+  "context": "unprivileged user (UID 501), no entitlements, no TCC grants",
+
+  "privacy_gap": {
+    "corewlan_api": {
+      "ssid": "null (redacted)",
+      "bssid": "null (redacted)",
+      "channel": 149,
+      "rssi": -28,
+      "noise": -93,
+      "cached_scan_count": 82,
+      "cached_scan_ssids": "all redacted to (hidden)",
+      "cached_scan_bssids": "all redacted to (null)"
+    },
+    "scdynamicstore_api": {
+      "bssid_top_level": "020000000000 (redacted/zeroed)",
+      "bssid_cached_scan_record": "0:5f:67:6f:1b:1d (LEAKED)",
+      "ssid_cached_scan_record": "BigRed (LEAKED)",
+      "channel": 149,
+      "rssi": -32,
+      "noise": -16,
+      "scan_record_bytes": 6049,
+      "scan_record_keys": 38
+    }
+  },
+
+  "connected_ap_data_leaked": {
+    "bssid": "0:5f:67:6f:1b:1d",
+    "ssid": "BigRed",
+    "channel": 149,
+    "rssi": -32,
+    "noise": -16,
+    "beacon_interval": 100,
+    "country_code": "US",
+    "capabilities": 4369,
+    "ap_mode": 2,
+    "phy_mode": 400,
+    "age_seconds": 586,
+    "timestamp": 44084764666,
+    "wps_device_name": "Archer AX10000",
+    "wps_manufacturer": "TP-Link",
+    "wps_model_name": "Archer AX10000",
+    "wps_model_num": "123456",
+    "wps_serial_num": "57005",
+    "wps_uuid_e": "68a419f65e49b2d7b6838dac90bb7765",
+    "station_count": 4,
+    "channel_utilization": 72,
+    "he_wifi6_supported": true,
+    "vht_wifi5_supported": true,
+    "rsn_auth": "WPA2-PSK",
+    "bss_color": 37,
+    "colocated_scope_id": "C354DA06-C4B7-4882-8B46-DD794E224CB4"
+  },
+
+  "nearby_ap_fingerprint": {
+    "total_aps_visible": 82,
+    "data_per_ap": ["channel_number", "rssi", "noise"],
+    "bssids_available": false,
+    "ssids_available": false,
+    "channel_distribution": {
+      "2.4GHz": "channels 1,2,6,10,11",
+      "5GHz_low": "channels 36,40,44,52,60",
+      "5GHz_high": "channels 100,132,140,144,149,157"
+    },
+    "strongest_rssi": -28,
+    "weakest_rssi": -94
+  },
+
+  "location_tracking_assessment": {
+    "connected_ap_geolocation": {
+      "method": "BSSID lookup in WiFi geolocation database (Google/Apple/WiGLE)",
+      "precision": "typically 10-50 meters",
+      "data_source": "SCDynamicStore CachedScanRecord",
+      "tcc_required": false,
+      "reliability": "HIGH - BSSID is stable unique AP identifier"
+    },
+    "nearby_ap_fingerprint": {
+      "method": "channel+RSSI pattern matching against known AP locations",
+      "precision": "building-level (50-200 meters) without BSSIDs",
+      "data_source": "CoreWLAN cachedScanResults",
+      "tcc_required": false,
+      "reliability": "MEDIUM - channel+RSSI alone less precise than BSSID"
+    },
+    "combined_attack": {
+      "method": "Connected AP BSSID + 82 nearby APs channel+RSSI",
+      "precision": "10-50 meters (BSSID anchors the estimate)",
+      "tcc_required": false,
+      "reliability": "HIGH"
+    },
+    "update_frequency": {
+      "scdynamicstore_poll": "data stable between AP transitions",
+      "change_notification": "real-time via SCDynamicStoreSetNotificationKeys",
+      "ap_transition_detection": "immediate via callback"
+    }
+  },
+
+  "additional_leaked_data": {
+    "router_manufacturer": "TP-Link",
+    "router_model": "Archer AX10000",
+    "wps_serial": "57005",
+    "wps_uuid": "68a419f65e49b2d7b6838dac90bb7765",
+    "connected_station_count": 4,
+    "channel_utilization_percent": 28,
+    "security_note": "WPS UUID and serial could aid targeted AP attacks"
+  }
+}

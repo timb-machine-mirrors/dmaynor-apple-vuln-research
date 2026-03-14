@@ -568,10 +568,10 @@
 ## Phase 19: High-Value Primitive Weaponization & Novel Leak Exploitation
 
 ### 19.1 WiFi Location Tracking via SCDynamicStore BSSID Leak
-- [ ] Build continuous WiFi location tracking PoC — poll SCDynamicStore for BSSID changes, log AP transitions with timestamps
-- [ ] Test if CachedScanRecord includes enough nearby APs for trilateration (RSSI + channel for positioning)
-- [ ] Measure update frequency — how quickly do BSSID changes propagate to SCDynamicStore vs CoreLocation?
-- [ ] Document findings — compare against TCC-gated CoreLocation/CoreWLAN paths
+- [x] Build continuous WiFi location tracking PoC — poll SCDynamicStore for BSSID changes, log AP transitions with timestamps — CONFIRMED: real BSSID `0:5f:67:6f:1b:1d` + SSID "BigRed" leaked via CachedScanRecord (38 keys, 6049 bytes). Also leaks WPS UUID, serial, manufacturer, model, station count, channel utilization. Real-time monitoring via SCDynamicStore change notifications.
+- [x] Test if CachedScanRecord includes enough nearby APs for trilateration (RSSI + channel for positioning) — CachedScanRecord contains ONLY connected AP (not nearby list). BUT CoreWLAN cachedScanResults returns 82 nearby APs with channel+RSSI (SSIDs/BSSIDs redacted). Combined: connected BSSID (precise anchor) + 82 AP fingerprint = 10-50m geolocation without TCC.
+- [x] Measure update frequency — how quickly do BSSID changes propagate to SCDynamicStore vs CoreLocation? — Data stable between AP transitions (0 changes in 5s polling). AGE field shows ~586s since last scan. Change notifications fire in real-time on AP transitions. No continuous jitter.
+- [x] Document findings — findings/os/wifi-location-tracking-poc.md, artifacts/wifi-location-tracking/scan-data-summary.json, 2 new tools in tools/custom/configd-probe/
 
 ### 19.2 SEP DoS via AKS Ungated Selectors (17/31/35)
 - [ ] Characterize SEP response under sustained load — 15K calls/sec to sel 17/31/35, monitor for SEP watchdog or throttling
