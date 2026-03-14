@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 19 — High-Value Primitive Weaponization & Novel Leak Exploitation
+## Current Phase: 22 — Legacy Plugin Injection, MTP Live Data & WiFi Advanced Features
 
 ---
 
@@ -636,3 +636,25 @@
 - [x] Probe MTP selectors — sel 9 succeeds but returns zeroed struct. Sel 0/3 succeed with 1 scalar in uc_scanner but return Error in direct probe (may need specific state). Sel 8 = NotAttached.
 - [x] Test MTP shared memory — **65,588-byte shared region mapped at type 0 from unprivileged**. Header: 0x00010004 (magic/version). Region mostly zeroed (2 non-zero bytes). No changes detected during 5s trackpad monitoring — likely needs activation via sel 0/3 callback registration. Notification port registration succeeds (type 0).
 - [x] Document findings — tools/custom/ioreport-probe/mtp_probe.m, mtp_shmem_monitor.m, artifacts/ioreport-probe/
+
+## Phase 22: Legacy Plugin Injection, MTP Live Data & WiFi Advanced Features
+
+### 22.1 Legacy DAL Camera Plugin Injection on macOS 26
+- [ ] Build minimal CoreMediaIO DAL plugin bundle and install to ~/Library/CoreMediaIO/Plug-Ins/DAL/
+- [ ] Test if macOS 26 scans and loads legacy DAL plugins from user-writable directory
+- [ ] If loaded, test if virtual camera appears in AVCaptureSession alongside physical camera
+- [ ] Document findings
+
+### 22.2 MTP Shared Memory Activation & Live Touch Data Extraction
+- [ ] Register notification port and callback via AppleMultitouchDevice sel 0 with correct scalar argument
+- [ ] Monitor 65KB shared memory region for changes during active trackpad use
+- [ ] If active: decode touch data format (coordinates, pressure, contact area, finger count)
+- [ ] Assess privacy implications — can sandboxed app read touch input without TCC?
+- [ ] Document findings
+
+### 22.3 MT7932 WiFi Advanced Feature Probing
+- [ ] Test Apple80211 monitor mode IOCTLs from unprivileged (APPLE80211_IOC_SET_MONITOR_MODE and related)
+- [ ] Probe NAN/WiFi Aware interface IOCTLs — can unprivileged create/join NAN clusters?
+- [ ] Test packet injection IOCTLs — does allow-any-userclient-access bypass injection restrictions?
+- [ ] Enumerate DEV/MFG firmware commands accessible from production build
+- [ ] Document findings
