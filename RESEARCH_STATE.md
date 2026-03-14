@@ -440,7 +440,7 @@
 - [x] Document findings — findings/os/mkb-verify-password-analysis.md
 
 ### 14.3 aned Espresso Parser Content Extraction
-- [ ] Test Espresso JSON parser error differentiation — do different file contents produce different error codes/timing?
-- [ ] Test crafted symlink targets with known JSON structure to extract content byte-by-byte
-- [ ] Probe loadModel path for different error behavior than compileModel
-- [ ] Document findings
+- [x] Test Espresso JSON parser error differentiation — do different file contents produce different error codes/timing? — NO: 11 content types tested, all ~3-7ms. Error codes fully redacted (errorCode=0, description=nil). No content-dependent behavior.
+- [x] Test crafted symlink targets with known JSON structure to extract content byte-by-byte — 256 single-byte files tested with 20 interleaved samples. All pairwise effect sizes < 0.7 (max 0.66). CoV 11-23%. NO discriminable timing pattern.
+- [x] Probe loadModel path for different error behavior than compileModel — Both APIs produce identical timing (3-5ms). No additional side channels via loadModel.
+- [x] Document findings — findings/os/ane-content-extraction-analysis.md. VERDICT: aned root file read is existence/access oracle only, no content extraction possible.
