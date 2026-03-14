@@ -462,10 +462,10 @@
 - [x] Document findings — artifacts/aks-neo/fde-keystore-probe.txt
 
 ### 15.3 IOSurface Cross-Process Property Injection
-- [ ] Test setting custom properties on IOSurface from unprivileged process
-- [ ] Check if properties propagate cross-process via Mach port transfer
-- [ ] Test property injection to WindowServer/GPU compositor path
-- [ ] Document findings — findings/os/iosurface-property-injection.md
+- [x] Test setting custom properties on IOSurface from unprivileged — ALL properties accepted (string, int, bool, data, Apple-internal names). No validation on key names.
+- [x] Check if properties propagate cross-process via Mach port transfer — CONFIRMED: properties survive IOSurfaceLookup(ID) and IOSurfaceLookupFromMachPort(port). Different ref created, properties transfer.
+- [x] Test property injection to WindowServer/GPU compositor path — Custom properties (com.apple.iosurface.protected-content, trust-level, CGSRegion, contentType) all persist. Kernel dimensions (Width/Height/AllocSize/BPR) are IMMUTABLE in kernel — SetValue changes userspace dict only, not actual backing store.
+- [x] Document findings — artifacts/iosurface-props/property-injection-results.txt
 
 ### 15.4 Unsandboxed Daemon XPC Expansion
 - [ ] Deep probe top 10 most privileged unsandboxed daemons (beyond remoted/aned already done)
