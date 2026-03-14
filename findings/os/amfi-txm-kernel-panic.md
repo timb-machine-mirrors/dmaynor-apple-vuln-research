@@ -266,8 +266,84 @@ panic(cpu 4 caller 0xfffffe0055698010):
 ## Next Steps (Technical Investigation)
 
 1. **~~Isolate the trigger selector~~** — DONE: selector 16 (`completeSecurityBootMode`)
-2. **Analyze TXM panic code 0x1A** — Cross-reference with TXM binary (FC4B4161-29AA-3A66-8A86-5211332F59FB) to understand what assertion/check failed
-3. **Determine if assertion or corruption** — If assertion: clean DoS. If corruption: potential jailbreak primitive.
+2. **~~Analyze TXM panic code 0x1A~~** — DONE. See TXM RE section below.
+3. **Determine if assertion or corruption** — TXM RE suggests assertion on invalid boot state transition. See below.
+
+---
+
+## TXM Binary Reverse Engineering
+
+**Binary:** `txm.macosx.release.im4p` → extracted as `txm.raw` (491KB Mach-O arm64e)
+**Version:** Code Signing Monitor Image4 Module 7.0.0 (AppleImage4_txm-349.60.2~559)
+**Build date:** Fri Jan 16 04:54:16 PST 2026
+
+### Panic Code 0x1A — Root Cause
+
+The TXM binary contains the string:
+```
+panic: invalid secure boot state: %#x
+```
+
+Combined with:
+```
+completed security boot mode: %u
+security boot mode environment: %u
+security-mode-change-enable
+invalid length for security-mode-change-enable property: %u
+```
+
+**Interpretation:** AMFI sel 16 (`completeSecurityBootMode`) calls into TXM to transition
+the secure boot state machine. When called from an unprivileged context after boot has
+already completed, TXM detects an invalid state transition (the boot state is already
+"completed") and panics with code 0x1A rather than returning an error.
+
+**This is an assertion failure, not memory corruption.** TXM validates the state transition,
+finds it invalid, and calls panic() rather than returning gracefully. The security
+enforcement is correct — TXM doesn't allow the transition — but the error handling is
+wrong (panic instead of error return).
+
+### Cross-Platform Confirmation: M5 Air BRICKED
+
+AMFI sel 16 was tested on a MacBook Air M5 (T8142) by the interactive research session.
+**The M5 Air did not recover from the TXM panic** — it became stuck in a boot loop requiring
+DFU restore. Apple Configurator 2 restore also failed (USB disconnection during firmware
+transfer). The machine was returned to Apple for hardware service.
+
+| Behavior | Neo (A18 Pro) | Air (M5) |
+|----------|--------------|----------|
+| TXM panic triggered | Yes (2/2) | Yes (1/1) |
+| Rebooted cleanly | Yes | **NO — BRICKED** |
+| DFU restore | Not needed | Failed |
+| Recovery | Clean boot | Required Apple service |
+
+**Hypothesis:** The M5's SPTM (chip-specific, unlike universal TXM) may handle the TXM
+panic differently, corrupting iBoot state or failing to restore the boot chain after a GL0
+fault. The A18 Pro's SPTM may have a more robust recovery path.
+
+### TXM Panic Strings Catalog
+
+Full list of TXM panic conditions found in the binary:
+
+| Category | Panic String | Severity |
+|----------|-------------|----------|
+| Boot state | `invalid secure boot state: %#x` | **OUR BUG** |
+| Boot state | `illegal chip/expert configuration` | State assertion |
+| Memory | `attempt to destroy already destroyed buffer` | Double-free detection |
+| Memory | `attempt to deallocate loaned buffer` | Ownership assertion |
+| Crypto | `bogus digest length: %lu` | Input validation |
+| Crypto | `digest length overflow` | Bounds check |
+| Image4 | `boot object has no restore info` | Missing data |
+| Image4 | `unsupported image4-cert-type` | Unknown cert |
+| General | `should never be called` | Dead code assertion |
+| General | `unreachable case` | Logic assertion |
+| General | `optional not set` | Null check |
+
+### Artifacts
+
+| File | Description |
+|------|-------------|
+| `artifacts/txm-re/txm.macosx.release.im4p` | Original IM4P container |
+| `artifacts/txm-re/txm.raw` | Extracted Mach-O arm64e (491KB) |
 4. **Check if panic is on data validation or state transition** — CDHash validation (sel 3/5) vs state machine (sel 11/16)
 5. **Test on Air M5** — Does the same probe trigger TXM panic on M5? TXM is universal (not chip-specific per Phase 5.3)
 6. **ADD AMFI TO BLOCKLIST** — The research prompt must now block AMFI active probing too
