@@ -2,6 +2,33 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 17: Unexplored Service & Driver Attack Surface Expansion
+
+**17.1: LAContext Private Credential API — Biometric Hash Tracking:**
+- 251 methods enumerated (30 credential, 21 auth). All 9 coreauthd XPC services reject raw messages (INTERRUPTED).
+- **Biometric template hash disclosed without TCC**: 32-byte SHA-256 (`6550b76c...`) of enrolled fingerprint templates, available via `evaluatedPolicyDomainState` and new `domainState.biometry.stateHash`. Any app can track fingerprint enrollment changes.
+- **Undocumented type 0 credential**: `setCredential(data, type:0)` succeeds (0-128 bytes). Context-local only, no auth bypass, no cross-context persistence.
+- **Extraction entitlement check**: `_checkCredentialRequiresExtractionEntitlements:` — only type -5 requires entitlement, all others extractable without it.
+- **Policy 4 (WatchOnly) returns YES** despite no Watch paired — anomalous behavior.
+
+**17.2: ISP & Camera Attack Surface — ExclusiveAccess, Camera Serial Leak:**
+- ISP IOKit properly locked: AppleH16CamIn returns ExclusiveAccess (cameracaptured holds lock). 67MB MMIO + Exclave isolation.
+- **Camera serial number leaked**: `DNMHNH003V20000VE9` via IORegistry (`FrontCameraModuleSerialNumString`) without any authorization.
+- AVCaptureSession starts (`isRunning=YES`) without TCC but **0 frames delivered** — TCC blocks at data pipeline. Session state is misleading.
+- ISP firmware v5.311, DART ID 0x13 with 16 SIDs (5 Exclave), 3 DART mappers, 2 Exclave services.
+- CMIOExtensionProvider: 55 methods available for virtual camera creation.
+
+**17.3: AppleJPEG Driver — Init-Gated, Limited Surface:**
+- All 32 selectors return 0xe00002c2 (kIOReturnError), not NotPrivileged — CORRECTED from Phase 7.6 report.
+- 1001 max simultaneous connections per process, then kIOReturnUnsupported. Per-process limit, not DoS-able.
+- ImageIO uses lazy software decode, no IOKit UserClient path for JPEG from userspace.
+
+**17.4: NECP Agent UUID Spoofing — No Impact, Properly Gated:**
+- Agent spoofing has no routing effect: AGENT_USE rejects spoofed UUIDs (EINVAL), AGENT register returns ENOENT.
+- COPY_LIST returns EPERM from unprivileged — can't enumerate other clients.
+- COPY_RESULT still leaks 222 bytes including gateway IP and interface UUID (confirming Phase 8.1).
+- 27 actions mapped: ADD/REMOVE/REMOVE_FLOW succeed, COPY_LIST/actions 20/23 EPERM, action 25 EAUTH.
+
 ### 2026-03-14 — Phase 16: AKS Confused Deputy Exploitation & Primitive Refinement
 
 **16.1: AppleKeyStore Sel 8/32 Exploitation Analysis — Gate Bypass CONFIRMED but UNEXPLOITABLE:**
