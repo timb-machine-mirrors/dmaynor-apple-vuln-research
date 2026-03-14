@@ -1,0 +1,102 @@
+{
+  "probe_date": "2026-03-14",
+  "target": "com.apple.remoted (PID 338, root, unsandboxed)",
+  "caller": "UID 501, unprivileged, no entitlements",
+  "key_finding": "XPC command key is 'cmd', not 'command'",
+  "successful_commands": {
+    "get_local_device_description": {
+      "result": "OK",
+      "returns": "44 device properties",
+      "sensitive_data": {
+        "SerialNumber": "HYW7T4VR7Y",
+        "UniqueDeviceID": "00008140-001A350A220B001C",
+        "UniqueChipID": 7376667031568412,
+        "UUID": "BC7C5709-9B92-4FDC-AFFC-2E2228EDBABD",
+        "BootSessionUUID": "6C2FF5BD-E3A0-4321-A259-97D4572F33A4",
+        "HWModel": "J700AP",
+        "HardwarePlatform": "t8140",
+        "ChipID": 33088,
+        "BoardId": 100,
+        "ModelNumber": "MHFG4",
+        "RegionCode": "LL",
+        "RegionInfo": "LL/A",
+        "ProductType": "Mac17,5",
+        "BuildVersion": "25D2140",
+        "OSVersion": "26.3.2",
+        "BridgeVersion": "23.16.13120.0.0,0",
+        "SecurityDomain": 1,
+        "ExtendedSecurityDomain": 0,
+        "SensitivePropertiesVisible": true,
+        "EffectiveProductionStatusAp": true,
+        "EffectiveProductionStatusSEP": true,
+        "EffectiveSecurityModeAp": true,
+        "EffectiveSecurityModeSEP": true,
+        "CertificateProductionStatus": true,
+        "CertificateSecurityMode": true,
+        "SigningFuse": true,
+        "RemoteXPCVersionFlags": 72057594037927942,
+        "device_messaging_protocol_version": 7,
+        "Image4CryptoHashMethod": "sha2-384"
+      }
+    },
+    "get_local_device_identity": {
+      "result": "OK",
+      "returns": "identity_key (311 bytes) + identity_cert (3686 bytes X.509)",
+      "severity": "HIGH",
+      "note": "Device TLS identity used for CoreDevice/Xcode connections"
+    },
+    "browse": {
+      "result": "OK",
+      "returns": "Registers client for device browsing",
+      "variants_tested": ["no type", "type=usb", "type=bonjour"]
+    },
+    "create_local_device_identity": {
+      "result": "OK",
+      "returns": "Creates new device identity",
+      "severity": "HIGH",
+      "note": "Unprivileged identity creation"
+    },
+    "delete_local_device_identity": {
+      "result": "OK",
+      "returns": "Deletes device identity",
+      "severity": "HIGH",
+      "note": "Unprivileged identity deletion — can disrupt Xcode/CoreDevice connections"
+    }
+  },
+  "failed_commands": [
+    "get_connectable", "get_heartbeat_stats", "get_latest_connect_error",
+    "identity", "list_services", "list_local_services",
+    "device_list_services", "device_list_local_services",
+    "device_get", "device_check_service", "device_get_service",
+    "device_reset", "device_set_alias", "device_authenticate",
+    "device_timesync", "get_unique_device", "browse_cancel",
+    "connect", "connect_loopback", "connect_network_peer",
+    "disconnect_device", "attach_loopback", "detach_loopback",
+    "reset_loopback", "resume_loopback", "suspend_loopback",
+    "enable_bonjour_loopback", "listen", "listen_cancel",
+    "heartbeat", "timesync", "service_handler", "is_tls_required_cmd"
+  ],
+  "entitlements_of_remoted": [
+    "com.apple.private.RemoteServiceDiscovery.device-admin",
+    "com.apple.private.virtualization.private-vsock",
+    "com.apple.private.vsock",
+    "com.apple.keystore.access-keychain-keys",
+    "com.apple.keystore.filevault",
+    "com.apple.keystore.sik.access",
+    "com.apple.security.attestation.access",
+    "com.apple.mobileactivationd.spi",
+    "com.apple.private.network.intcoproc.restricted",
+    "com.apple.private.system-keychain",
+    "com.apple.developer.hardened-process"
+  ],
+  "security_observations": [
+    "Daemon is unsandboxed root with extensive entitlements",
+    "SensitivePropertiesVisible=true in response — no filtering",
+    "Device TLS identity (private key + certificate) accessible from unprivileged",
+    "Identity create/delete operations have no entitlement check",
+    "browse operation registers for device discovery from unprivileged",
+    "All device-specific commands require device context (fail with ERROR for local)",
+    "Control endpoint returns ERROR for all commands",
+    "Virtualization endpoint silently accepts connections (TIMEOUT)"
+  ]
+}

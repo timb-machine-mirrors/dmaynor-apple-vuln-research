@@ -406,10 +406,10 @@
 ## Phase 13: Third-Order Attack Surface & Exploitation Refinement
 
 ### 13.1 remoted XPC Deep Probe
-- [~] Reverse-engineer remoted binary to discover valid XPC message keys and protocol
-- [ ] Probe remoted with discovered message formats — test authorization boundaries
-- [ ] Analyze remoted entitlements in detail (keystore, VSOCK, device-admin capabilities)
-- [ ] Document findings
+- [x] Reverse-engineer remoted binary to discover valid XPC message keys and protocol — KEY: command key is "cmd" not "command". 6 Mach endpoints, 35+ commands identified, RemoteXPC/BridgeXPC/EOS/Multiverse/Virtualization transports
+- [x] Probe remoted with discovered message formats — test authorization boundaries — 5 commands succeed unprivileged: get_local_device_description (44 props inc SerialNumber/UDID/ECID), get_local_device_identity (TLS private key + cert), browse (device discovery), create_local_device_identity, delete_local_device_identity. 30+ commands return ERROR (need device context or entitlements)
+- [x] Analyze remoted entitlements in detail (keystore, VSOCK, device-admin capabilities) — 11 entitlements: keystore/filevault/SIK, attestation, VSOCK, device-admin, mobile activation, coprocessor network, system-keychain, hardened-process
+- [x] Document findings — findings/os/remoted-xpc-deep-probe.md, artifacts/remoted-xpc/remoted-probe-results.json, 5 probe tools in tools/custom/remoted-probe/
 
 ### 13.2 GPU Shared Memory Carveout Gap Testing
 - [ ] Test cross-process GPU shared memory access via Metal (128MB carveout, enforcement disabled)
