@@ -4,6 +4,21 @@
 
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
+**15.4: Unsandboxed Daemon XPC Expansion — 11 findings across 10 daemons:**
+- Deep probed top 10 most privileged unsandboxed root daemons via raw XPC and framework APIs
+- **AppleSMC UserClient opens from unprivileged** — IOServiceOpen succeeds (readKey sel 5 blocked at selector level)
+- **IOPMAssertion creation succeeds** — unprivileged can prevent display/system sleep (DoS)
+- **Full power assertion enumeration** — PIDs, process names, timestamps, bundle paths all leaked
+- **Battery serial number disclosed** — `FQ1HNS010MX0000XBG` via IOPSCopyPowerSourcesInfo
+- **configd: 75 SCDynamicStore keys readable** — IP addresses, gateway, DNS, WiFi BSSID (6 bytes), 6KB cached WiFi scan, SSID, subnet, interface state, proxy config
+- **syspolicyd returns structured XPC error** (-67048) — most privileged daemon (39 ents, TCC AllFiles, kTCCServiceAll read) actually parses our messages
+- **WirelessRadioManager holds all connections** — 3s timeout, never rejects (potential DoS via connection exhaustion)
+- **LAContext: 251 methods with 14 credential-related private APIs** — setCredential:type:error: variants, credential UUID management
+- **OSEligibility: get_domain_answer + reset_domain exported** — potential feature eligibility manipulation
+- **DiskArbitration: full disk metadata** — SSD model, firmware version, device tree path, UUIDs, encryption status
+- Raw XPC path traversal NOT viable — all daemons reject before path processing
+- 3 probe tools built, 3 artifact files
+
 **15.1: AppleKeyStore Neo Extended Probe — CONFIRMED GATE BYPASS:**
 - Scanned all 512 selectors on Neo (A18 Pro). 200 differentiated (0-199), 312 catch-all BadArg (200-511)
 - **Selectors 8 & 32: Entitlement gate bypass confirmed.** The permission check is value-dependent — `s[0]=0` triggers NotPermitted (entitlement check), `s[0]≥1` bypasses the gate entirely and reaches the SEP (80-100us round-trip)

@@ -1,0 +1,167 @@
+=== configd SCDynamicStore Deep Probe ===
+PID: 70968, UID: 501
+
+[+] Total keys accessible: 75
+
+=== Security-Relevant Keys ===
+
+--- Network Interfaces ---
+
+[KEY] State:/Network/Interface/lo0/IPv4
+    Addresses = [array, 1 items]
+    BroadcastAddresses = [array, 1 items]
+    SubnetMasks = [array, 1 items]
+
+[KEY] State:/Network/Interface/en0/IPv4
+    Addresses = [array, 1 items]
+    BroadcastAddresses = [array, 1 items]
+    SubnetMasks = [array, 1 items]
+
+[KEY] State:/Network/Interface/awdl0/IPv6
+    Addresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+
+[KEY] State:/Network/Interface/lo0/IPv6
+    Addresses = [array, 2 items]
+    Flags = [array, 2 items]
+    PrefixLength = [array, 2 items]
+
+[KEY] State:/Network/Interface/utun3/IPv6
+    DestAddresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+    Addresses = [array, 1 items]
+
+[KEY] State:/Network/Interface/llw0/IPv6
+    Addresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+
+[KEY] State:/Network/Interface/en0/IPv6
+    Addresses = [array, 2 items]
+    Flags = [array, 2 items]
+    PrefixLength = [array, 2 items]
+
+[KEY] State:/Network/Interface/utun2/IPv6
+    DestAddresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+    Addresses = [array, 1 items]
+
+[KEY] State:/Network/Interface/utun1/IPv6
+    DestAddresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+    Addresses = [array, 1 items]
+
+[KEY] State:/Network/Interface/ap1/IPv6
+    Addresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+
+[KEY] State:/Network/Interface/utun0/IPv6
+    DestAddresses = [array, 1 items]
+    Flags = [array, 1 items]
+    PrefixLength = [array, 1 items]
+    Addresses = [array, 1 items]
+
+--- DNS Configuration ---
+  __CONFIGURATION_ID__ = Default: 0452D0A9-D651-457A-8FAB-384F0E461FA6 0
+  ServerAddresses = [array, 1 items]
+  __ORDER__ = 0
+  __IF_INDEX__ = 5
+  __FLAGS__ = 2
+
+--- Proxy Configuration ---
+Proxy-related keys: 3
+
+[KEY] State:/Network/Global/Proxies
+    __SCOPED__ = {dict, 1 keys}
+    ExceptionsList = [array, 2 items]
+    FTPPassive = 1
+
+[KEY] Setup:/Network/Service/63F6E6FE-89A4-452C-B843-4C898D8F1F54/Proxies
+    ExceptionsList = [array, 2 items]
+    FTPPassive = 1
+
+[KEY] Setup:/Network/Service/0452D0A9-D651-457A-8FAB-384F0E461FA6/Proxies
+    ExceptionsList = [array, 2 items]
+    FTPPassive = 1
+
+--- VPN Configuration ---
+VPN-related keys: 0
+
+--- PPP/Credential Keys ---
+PPP-related keys: 0
+
+--- WiFi/AirPort State ---
+
+[KEY] State:/Network/Interface/awdl0/AirPort
+    SmartCCADesenseSupported = true
+    AirPlay = false
+    BluetoothPagingInProgress  = false
+    BluetoothAudioInUse = false
+    SmartCCADesenseUSBPresence = false
+    AWDLRealTimeMode = false
+
+[KEY] State:/Network/Interface/ap1/AirPort
+    SmartCCADesenseSupported = true
+    AirPlay = false
+    BluetoothPagingInProgress  = false
+    BluetoothAudioInUse = false
+    SmartCCADesenseUSBPresence = false
+    AWDLRealTimeMode = false
+
+[KEY] State:/Network/Interface/en0/AirPort
+    BusyUI = false
+    SmartCCADesenseSupported = true
+    WEP40 = false
+    BluetoothPagingInProgress  = false
+    AWDLRealTimeMode = false
+    SmartCCADesenseUSBPresence = false
+    AirPlay = false
+    AutoJoinTimestamp = (type 42)
+    BSSID = <data, 6 bytes>
+    SSID = <data, 1 bytes>
+    CHANNEL = 149
+    ProfileID = daa3c333bc2d55f887cef73bca671867efbd2648ce9d2dc006cf1e2506961e6e
+    Busy = false
+    Power Status = true
+    WEPOPENSYSTEM = false
+    CachedScanRecord = <data, 6049 bytes>
+    UserMode8021X = false
+    BluetoothAudioInUse = false
+    SSID_STR = 
+
+--- Link State ---
+[KEY] State:/Network/Interface/en0/Link =   Active = true
+[KEY] State:/Network/Interface/ap1/Link =   Active = true
+[KEY] State:/Network/Interface/awdl0/Link =   Active = true
+
+=== Write Access Tests ===
+  Write State:/Network/Test/SecurityProbe: FAILED (expected)
+  Write State:/Network/Global/DNS: FAILED (expected)
+  Write Setup:/Network/Service/test/IPv4: FAILED (expected)
+  Write State:/Users/Test: FAILED (expected)
+
+=== Notification Registration ===
+  Notification registration: SUCCESS (can monitor network changes)
+
+=== Setup Keys (saved config) ===
+Setup keys: 15
+
+[SENSITIVE?] Setup:/Network/Service/63F6E6FE-89A4-452C-B843-4C898D8F1F54/Proxies
+    ExceptionsList = [array, 2 items]
+    FTPPassive = 1
+
+[SENSITIVE?] Setup:/Network/Service/0452D0A9-D651-457A-8FAB-384F0E461FA6/Proxies
+    ExceptionsList = [array, 2 items]
+    FTPPassive = 1
+
+=== Summary ===
+  State: keys readable: 48
+  Setup: keys readable: 15
+  Total keys: 75
+
+=== configd Deep Probe Complete ===

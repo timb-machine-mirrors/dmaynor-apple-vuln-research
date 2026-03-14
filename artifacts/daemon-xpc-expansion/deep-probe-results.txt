@@ -1,0 +1,727 @@
+{
+    AWDLRealTimeMode = 0;
+    AirPlay = 0;
+    BluetoothAudioInUse = 0;
+    "BluetoothPagingInProgress " = 0;
+    SmartCCADesenseSupported = 1;
+    SmartCCADesenseUSBPresence = 0;
+}
+{
+    ServiceOrder =     (
+        "63F6E6FE-89A4-452C-B843-4C898D8F1F54",
+        "0452D0A9-D651-457A-8FAB-384F0E461FA6"
+    );
+}
+{
+    ServerAddresses =     (
+        "192.168.0.1"
+    );
+    "__CONFIGURATION_ID__" = "Default: 0452D0A9-D651-457A-8FAB-384F0E461FA6 0";
+    "__FLAGS__" = 2;
+    "__IF_INDEX__" = 5;
+    "__ORDER__" = 0;
+}
+{
+    PrimaryInterface = en0;
+    PrimaryService = "0452D0A9-D651-457A-8FAB-384F0E461FA6";
+    Router = "192.168.0.1";
+}
+{
+    ExceptionsList =     (
+        "*.local",
+        "169.254/16"
+    );
+    FTPPassive = 1;
+}
+{
+    Addresses =     (
+        "192.168.0.93"
+    );
+    BroadcastAddresses =     (
+        "192.168.0.255"
+    );
+    SubnetMasks =     (
+        "255.255.255.0"
+    );
+}
+{
+    Addresses =     (
+        "fe80::8e1:9a5a:7010:59e6",
+        "fda7:329e:b5d8:457c:10fa:3535:331d:7ac0"
+    );
+    Flags =     (
+        1024,
+        1088
+    );
+    PrefixLength =     (
+        64,
+        64
+    );
+}
+{
+    "Battery Provides Time Remaining" = 1;
+    BatteryHealth = Good;
+    BatteryHealthCondition = "";
+    Current = "-648";
+    "Current Capacity" = 97;
+    DesignCycleCount = 300;
+    "Hardware Serial Number" = FQ1HNS010MX0000XBG;
+    "Is Charging" = 0;
+    "Is Present" = 1;
+    "LPM Active" = 1;
+    "Max Capacity" = 100;
+    Name = "InternalBattery-0";
+    "Power Source ID" = 21823587;
+    "Power Source State" = "Battery Power";
+    "Time to Empty" = 738;
+    "Time to Full Charge" = 0;
+    "Transport Type" = Internal;
+    Type = InternalBattery;
+}
+=== Unsandboxed Daemon Deep XPC Probe ===
+Phase 15.4 — PID: 70756, UID: 501
+Date: 2026-03-14 19:14:46 +0000
+
+
+========================================
+=== configd (SystemConfiguration) ===
+========================================
+[+] SCDynamicStore opened successfully
+[+] Key enumeration: 75 keys total
+  [KEYS] State:/Network/Interface/.*/AirPort: 3 matches
+    [VALUE] State:/Network/Interface/awdl0/AirPort =   [KEYS] Setup:/Network/Global/IPv4: 1 matches
+    [VALUE] Setup:/Network/Global/IPv4 =   [KEYS] State:/Network/Global/DNS: 1 matches
+    [VALUE] State:/Network/Global/DNS =   [KEYS] State:/Network/Global/IPv4: 1 matches
+    [VALUE] State:/Network/Global/IPv4 =   [KEYS] Setup:/Network/Service/.*/Proxies: 2 matches
+    [VALUE] Setup:/Network/Service/63F6E6FE-89A4-452C-B843-4C898D8F1F54/Proxies =   [KEYS] State:/Network/Interface/en0/IPv4: 1 matches
+    [VALUE] State:/Network/Interface/en0/IPv4 =   [KEYS] State:/Network/Interface/en0/IPv6: 1 matches
+    [VALUE] State:/Network/Interface/en0/IPv6 =   [CATEGORY] Setup:: 15 keys
+  [CATEGORY] State:: 48 keys
+  [CATEGORY] Network: 55 keys
+  [CATEGORY] VPN: 0 keys
+  [CATEGORY] PPP: 0 keys
+  [CATEGORY] Proxy: 0 keys
+  [WRITE TEST] SCDynamicStoreSetValue: FAILED (expected)
+  [NOTIF] SetNotificationKeys: SUCCESS (can monitor)
+
+  --- Raw XPC probe ---
+  [0.2ms]   [REPLY] list: (null/timeout/error)
+  [0.1ms]   [REPLY] get: (null/timeout/error)
+  [0.1ms]   [REPLY] set: (null/timeout/error)
+  [0.1ms]   [REPLY] notifyadd: (null/timeout/error)
+  [0.1ms]   [REPLY] snapshot: (null/timeout/error)
+  [0.1ms]   [REPLY] help: (null/timeout/error)
+  [0.1ms]   [REPLY] request=1: (null/timeout/error)
+
+========================================
+=== powerd (PowerManagement) ===
+========================================
+
+  --- com.apple.PowerManagement.control ---
+  [0.1ms]   [REPLY] queryPowerSources: (null/timeout/error)
+  [0.1ms]   [REPLY] getSystemPowerLog: (null/timeout/error)
+  [0.1ms]   [REPLY] getCapabilities: (null/timeout/error)
+  [0.1ms]   [REPLY] getAssertions: (null/timeout/error)
+  [0.1ms]   [REPLY] getAssertionsByProcess: (null/timeout/error)
+  [0.1ms]   [REPLY] getScheduledEvents: (null/timeout/error)
+  [0.1ms]   [REPLY] getActivePMPreferences: (null/timeout/error)
+  [0.1ms]   [REPLY] getUPSShutdownLevel: (null/timeout/error)
+  [0.1ms]   [REPLY] getThermalState: (null/timeout/error)
+  [0.1ms]   [REPLY] getBatteryWarningLevel: (null/timeout/error)
+  [0.1ms]   [REPLY] getLowPowerMode: (null/timeout/error)
+  [0.1ms]   [REPLY] getExternalPowerAdapterDetails: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_0: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_1: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_2: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_3: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_4: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_5: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_6: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_7: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_8: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_9: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_10: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_11: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_12: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_13: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_14: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_15: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_16: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_17: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_18: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_19: (null/timeout/error)
+
+  --- com.apple.iokit.powerdxpc ---
+  [0.1ms]   [REPLY] queryPowerSources: (null/timeout/error)
+  [0.1ms]   [REPLY] getSystemPowerLog: (null/timeout/error)
+  [0.1ms]   [REPLY] getCapabilities: (null/timeout/error)
+  [0.1ms]   [REPLY] getAssertions: (null/timeout/error)
+  [0.1ms]   [REPLY] getAssertionsByProcess: (null/timeout/error)
+  [0.1ms]   [REPLY] getScheduledEvents: (null/timeout/error)
+  [0.1ms]   [REPLY] getActivePMPreferences: (null/timeout/error)
+  [0.1ms]   [REPLY] getUPSShutdownLevel: (null/timeout/error)
+  [0.1ms]   [REPLY] getThermalState: (null/timeout/error)
+  [0.1ms]   [REPLY] getBatteryWarningLevel: (null/timeout/error)
+  [0.1ms]   [REPLY] getLowPowerMode: (null/timeout/error)
+  [0.1ms]   [REPLY] getExternalPowerAdapterDetails: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_0: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_1: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_2: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_3: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_4: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_5: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_6: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_7: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_8: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_9: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_10: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_11: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_12: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_13: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_14: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_15: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_16: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_17: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_18: (null/timeout/error)
+  [0.1ms]   [REPLY] cmd_int_19: (null/timeout/error)
+
+  --- com.apple.powerd.lowpowermode ---
+  [3005.2ms]   [REPLY] queryPowerSources: (null/timeout/error)
+  [3005.0ms]   [REPLY] getSystemPowerLog: (null/timeout/error)
+  [3002.2ms]   [REPLY] getCapabilities: (null/timeout/error)
+  [3005.4ms]   [REPLY] getAssertions: (null/timeout/error)
+  [3000.9ms]   [REPLY] getAssertionsByProcess: (null/timeout/error)
+  [3001.8ms]   [REPLY] getScheduledEvents: (null/timeout/error)
+  [3005.5ms]   [REPLY] getActivePMPreferences: (null/timeout/error)
+  [3001.4ms]   [REPLY] getUPSShutdownLevel: (null/timeout/error)
+  [3005.4ms]   [REPLY] getThermalState: (null/timeout/error)
+  [3005.2ms]   [REPLY] getBatteryWarningLevel: (null/timeout/error)
+  [3003.7ms]   [REPLY] getLowPowerMode: (null/timeout/error)
+  [3002.2ms]   [REPLY] getExternalPowerAdapterDetails: (null/timeout/error)
+  [3004.5ms]   [REPLY] cmd_int_0: (null/timeout/error)
+  [3003.6ms]   [REPLY] cmd_int_1: (null/timeout/error)
+  [3005.5ms]   [REPLY] cmd_int_2: (null/timeout/error)
+  [3005.4ms]   [REPLY] cmd_int_3: (null/timeout/error)
+  [3005.4ms]   [REPLY] cmd_int_4: (null/timeout/error)
+  [3005.3ms]   [REPLY] cmd_int_5: (null/timeout/error)
+  [3003.5ms]   [REPLY] cmd_int_6: (null/timeout/error)
+  [3001.5ms]   [REPLY] cmd_int_7: (null/timeout/error)
+  [3005.4ms]   [REPLY] cmd_int_8: (null/timeout/error)
+  [3002.6ms]   [REPLY] cmd_int_9: (null/timeout/error)
+  [3000.9ms]   [REPLY] cmd_int_10: (null/timeout/error)
+  [3005.6ms]   [REPLY] cmd_int_11: (null/timeout/error)
+  [3005.3ms]   [REPLY] cmd_int_12: (null/timeout/error)
+  [3002.3ms]   [REPLY] cmd_int_13: (null/timeout/error)
+  [3000.9ms]   [REPLY] cmd_int_14: (null/timeout/error)
+  [3005.3ms]   [REPLY] cmd_int_15: (null/timeout/error)
+  [3005.4ms]   [REPLY] cmd_int_16: (null/timeout/error)
+  [3005.0ms]   [REPLY] cmd_int_17: (null/timeout/error)
+  [3005.5ms]   [REPLY] cmd_int_18: (null/timeout/error)
+  [3000.7ms]   [REPLY] cmd_int_19: (null/timeout/error)
+
+  --- IOPMLib API calls ---
+  [IOPSCopyPowerSourcesList] 1 sources
+    Source 0: 
+========================================
+=== storagekitd ===
+========================================
+
+  --- com.apple.storagekitd ---
+  [12.6ms]   [REPLY] list: (null/timeout/error)
+  [1.8ms]   [REPLY] status: (null/timeout/error)
+  [1.4ms]   [REPLY] info: (null/timeout/error)
+  [1.4ms]   [REPLY] getDisks: (null/timeout/error)
+  [1.2ms]   [REPLY] listDisks: (null/timeout/error)
+  [1.1ms]   [REPLY] getVolumes: (null/timeout/error)
+  [1.1ms]   [REPLY] getContainers: (null/timeout/error)
+  [1.1ms]   [REPLY] getPartitions: (null/timeout/error)
+  [1.1ms]   [REPLY] diskInfo: (null/timeout/error)
+  [1.1ms]   [REPLY] erase: (null/timeout/error)
+  [1.0ms]   [REPLY] mount: (null/timeout/error)
+  [2.1ms]   [REPLY] unmount: (null/timeout/error)
+  [1.0ms]   [REPLY] repair: (null/timeout/error)
+  [1.0ms]   [REPLY] op_0: (null/timeout/error)
+  [1.6ms]   [REPLY] op_1: (null/timeout/error)
+  [1.0ms]   [REPLY] op_2: (null/timeout/error)
+  [0.9ms]   [REPLY] op_3: (null/timeout/error)
+  [0.9ms]   [REPLY] op_4: (null/timeout/error)
+  [0.9ms]   [REPLY] op_5: (null/timeout/error)
+  [0.9ms]   [REPLY] op_6: (null/timeout/error)
+  [0.9ms]   [REPLY] op_7: (null/timeout/error)
+  [0.9ms]   [REPLY] op_8: (null/timeout/error)
+  [0.8ms]   [REPLY] op_9: (null/timeout/error)
+  [0.8ms]   [REPLY] op_10: (null/timeout/error)
+  [0.8ms]   [REPLY] op_11: (null/timeout/error)
+  [0.8ms]   [REPLY] op_12: (null/timeout/error)
+  [1.1ms]   [REPLY] op_13: (null/timeout/error)
+  [0.8ms]   [REPLY] op_14: (null/timeout/error)
+  [0.8ms]   [REPLY] info+path=/etc/passwd: (null/timeout/error)
+  [0.7ms]   [REPLY] info+path=traversal: (null/timeout/error)
+
+  --- com.apple.storagekitd.dm ---
+  [1.4ms]   [REPLY] list: (null/timeout/error)
+  [0.2ms]   [REPLY] status: (null/timeout/error)
+  [0.2ms]   [REPLY] info: (null/timeout/error)
+  [0.2ms]   [REPLY] getDisks: (null/timeout/error)
+  [0.3ms]   [REPLY] listDisks: (null/timeout/error)
+  [0.2ms]   [REPLY] getVolumes: (null/timeout/error)
+  [0.2ms]   [REPLY] getContainers: (null/timeout/error)
+  [0.1ms]   [REPLY] getPartitions: (null/timeout/error)
+  [0.1ms]   [REPLY] diskInfo: (null/timeout/error)
+  [0.2ms]   [REPLY] erase: (null/timeout/error)
+  [0.1ms]   [REPLY] mount: (null/timeout/error)
+  [0.1ms]   [REPLY] unmount: (null/timeout/error)
+  [0.2ms]   [REPLY] repair: (null/timeout/error)
+  [0.1ms]   [REPLY] op_0: (null/timeout/error)
+  [0.1ms]   [REPLY] op_1: (null/timeout/error)
+  [0.1ms]   [REPLY] op_2: (null/timeout/error)
+  [0.4ms]   [REPLY] op_3: (null/timeout/error)
+  [0.6ms]   [REPLY] op_4: (null/timeout/error)
+  [0.3ms]   [REPLY] op_5: (null/timeout/error)
+  [0.1ms]   [REPLY] op_6: (null/timeout/error)
+  [0.1ms]   [REPLY] op_7: (null/timeout/error)
+  [0.3ms]   [REPLY] op_8: (null/timeout/error)
+  [0.1ms]   [REPLY] op_9: (null/timeout/error)
+  [0.2ms]   [REPLY] op_10: (null/timeout/error)
+  [0.2ms]   [REPLY] op_11: (null/timeout/error)
+  [0.3ms]   [REPLY] op_12: (null/timeout/error)
+  [0.1ms]   [REPLY] op_13: (null/timeout/error)
+  [0.1ms]   [REPLY] op_14: (null/timeout/error)
+  [0.2ms]   [REPLY] info+path=/etc/passwd: (null/timeout/error)
+  [0.2ms]   [REPLY] info+path=traversal: (null/timeout/error)
+
+========================================
+=== coreauthd (CoreAuthentication) ===
+========================================
+
+  --- com.apple.CoreAuthentication.daemon ---
+  [0.3ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.CoreAuthentication.daemon.libxpc ---
+  [0.1ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.AuthenticationHintsProvider ---
+  [0.4ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.apd ---
+  [0.1ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.apctk ---
+  [0.4ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.aptouchid ---
+  [0.1ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.appassword ---
+  [0.1ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.1ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.RemoteUIHost ---
+  [1.1ms]   [REPLY] cmd:status: (null/timeout/error)
+  [1.4ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.2ms]   [REPLY] type:1: (null/timeout/error)
+  [0.1ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- com.apple.LocalAuthentication.EndpointProvider ---
+  [0.1ms]   [REPLY] cmd:status: (null/timeout/error)
+  [0.0ms]   [REPLY] op:getPolicy: (null/timeout/error)
+  [0.0ms]   [REPLY] type:1: (null/timeout/error)
+  [0.0ms]   [REPLY] mechanism:authenticate: (null/timeout/error)
+
+  --- NSXPCConnection protocol probing ---
+  [NSXPCConnection] coreauthd: invalidated=0 interrupted=0
+
+========================================
+=== syspolicyd (Gatekeeper/XProtect) ===
+========================================
+
+  --- com.apple.security.syspolicy ---
+  [0.7ms]   [REPLY] check: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.4ms]   [REPLY] assess: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.3ms]   [REPLY] status: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.3ms]   [REPLY] query: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] enable: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] getAssessment: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] checkPolicy: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] listRules: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_0: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_1: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_2: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_3: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_4: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_5: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_6: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_7: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_8: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] req_9: <dictionary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+  [0.2ms]   [REPLY] assess /usr/bin/true: <dicti{
+    DAAppearanceTime = "795122102.940403";
+    DABusName = AppleANS3CGv2Controller;
+    DABusPath = "IODeviceTree:/arm-io@10F00000/ans@79600000/iop-ans-nub/AppleANS3CGv2Controller";
+    DADeviceInternal = 1;
+    DADeviceModel = "APPLE SSD AP0512Z";
+    DADevicePath = "IOService:/AppleARMPE/arm-io@10F00000/AppleH17PPlatformIO/ans@79600000/AppleASCWrapV6/iop-ans-nub/RTBuddy(ANS2)/RTBuddyService/AppleANS3CGv2Controller/NS_01@1";
+    DADeviceProtocol = "Apple Fabric";
+    DADeviceRevision = "2914.80.";
+    DADeviceUnit = 1;
+    DADeviceVendor = "";
+    DAMediaBSDMajor = 1;
+    DAMediaBSDMinor = 0;
+    DAMediaBSDName = disk0;
+    DAMediaBSDUnit = 0;
+    DAMediaBlockSize = 4096;
+    DAMediaContent = "GUID_partition_scheme";
+    DAMediaEjectable = 0;
+    DAMediaEncrypted = 0;
+    DAMediaEncryptionDetail = 0;
+    DAMediaIcon =     {
+        CFBundleIdentifier = "com.apple.iokit.IOStorageFamily";
+        IOBundleResourceFile = "Internal.icns";
+    };
+    DAMediaKind = IOMedia;
+    DAMediaLeaf = 0;
+    DAMediaName = "APPLE SSD AP0512Z Media";
+    DAMediaPath = "IODeviceTree:/arm-io@10F00000/ans@79600000/iop-ans-nub/AppleANS3CGv2Controller/@1:0";
+    DAMediaRemovable = 0;
+    DAMediaSize = 500277792768;
+    DAMediaWhole = 1;
+    DAMediaWritable = 1;
+    DAVolumeMountable = 0;
+    DAVolumeNetwork = 0;
+}
+{
+    DAAppearanceTime = "795122102.9401";
+    DABusName = AppleANS3CGv2Controller;
+    DABusPath = "IODeviceTree:/arm-io@10F00000/ans@79600000/iop-ans-nub/AppleANS3CGv2Controller";
+    DADeviceInternal = 1;
+    DADeviceModel = "APPLE SSD AP0512Z";
+    DADevicePath = "IOService:/AppleARMPE/arm-io@10F00000/AppleH17PPlatformIO/ans@79600000/AppleASCWrapV6/iop-ans-nub/RTBuddy(ANS2)/RTBuddyService/AppleANS3CGv2Controller/NS_01@1";
+    DADeviceProtocol = "Apple Fabric";
+    DADeviceRevision = "2914.80.";
+    DADeviceUnit = 1;
+    DADeviceVendor = "";
+    DAMediaBSDMajor = 1;
+    DAMediaBSDMinor = 1;
+    DAMediaBSDName = disk0s1;
+    DAMediaBSDUnit = 0;
+    DAMediaBlockSize = 4096;
+    DAMediaContent = "69646961-6700-11AA-AA11-00306543ECAC";
+    DAMediaEjectable = 0;
+    DAMediaEncrypted = 0;
+    DAMediaEncryptionDetail = 0;
+    DAMediaIcon =     {
+        CFBundleIdentifier = "com.apple.iokit.IOStorageFamily";
+        IOBundleResourceFile = "Internal.icns";
+    };
+    DAMediaKind = IOMedia;
+    DAMediaLeaf = 0;
+    DAMediaName = iBootSystemContainer;
+    DAMediaPath = "IODeviceTree:/arm-io@10F00000/ans@79600000/iop-ans-nub/AppleANS3CGv2Controller/@1:1";
+    DAMediaRemovable = 0;
+    DAMediaSize = 576716800;
+    DAMediaUUID = "<CFUUID 0xa0cc38900> 142B3C95-4348-465E-B21F-04C3BC8F1FDD";
+    DAMediaWhole = 0;
+    DAMediaWritable = 1;
+    DAVolumeMountable = 0;
+    DAVolumeNetwork = 0;
+}
+onary: 0xa0cc40000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"error" => <int64: 0x85b2280bbae6e52f>: -67048
+}
+
+  --- com.apple.security.syspolicy.exec ---
+  [2.3ms]   [REPLY] check: (null/timeout/error)
+  [0.2ms]   [REPLY] assess: (null/timeout/error)
+  [0.2ms]   [REPLY] status: (null/timeout/error)
+  [0.3ms]   [REPLY] query: (null/timeout/error)
+  [0.2ms]   [REPLY] enable: (null/timeout/error)
+  [0.2ms]   [REPLY] getAssessment: (null/timeout/error)
+  [0.2ms]   [REPLY] checkPolicy: (null/timeout/error)
+  [0.2ms]   [REPLY] listRules: (null/timeout/error)
+  [0.2ms]   [REPLY] req_0: (null/timeout/error)
+  [0.2ms]   [REPLY] req_1: (null/timeout/error)
+  [0.2ms]   [REPLY] req_2: (null/timeout/error)
+  [0.2ms]   [REPLY] req_3: (null/timeout/error)
+  [0.2ms]   [REPLY] req_4: (null/timeout/error)
+  [0.2ms]   [REPLY] req_5: (null/timeout/error)
+  [0.2ms]   [REPLY] req_6: (null/timeout/error)
+  [0.2ms]   [REPLY] req_7: (null/timeout/error)
+  [0.2ms]   [REPLY] req_8: (null/timeout/error)
+  [0.2ms]   [REPLY] req_9: (null/timeout/error)
+  [0.2ms]   [REPLY] assess /usr/bin/true: (null/timeout/error)
+
+  --- com.apple.security.syspolicy.kext ---
+  [0.2ms]   [REPLY] check: (null/timeout/error)
+  [0.1ms]   [REPLY] assess: (null/timeout/error)
+  [0.2ms]   [REPLY] status: (null/timeout/error)
+  [0.2ms]   [REPLY] query: (null/timeout/error)
+  [0.2ms]   [REPLY] enable: (null/timeout/error)
+  [0.2ms]   [REPLY] getAssessment: (null/timeout/error)
+  [0.1ms]   [REPLY] checkPolicy: (null/timeout/error)
+  [0.3ms]   [REPLY] listRules: (null/timeout/error)
+  [0.2ms]   [REPLY] req_0: (null/timeout/error)
+  [0.2ms]   [REPLY] req_1: (null/timeout/error)
+  [0.2ms]   [REPLY] req_2: (null/timeout/error)
+  [0.1ms]   [REPLY] req_3: (null/timeout/error)
+  [0.1ms]   [REPLY] req_4: (null/timeout/error)
+  [0.1ms]   [REPLY] req_5: (null/timeout/error)
+  [0.2ms]   [REPLY] req_6: (null/timeout/error)
+  [0.1ms]   [REPLY] req_7: (null/timeout/error)
+  [0.2ms]   [REPLY] req_8: (null/timeout/error)
+  [0.1ms]   [REPLY] req_9: (null/timeout/error)
+  [0.2ms]   [REPLY] assess /usr/bin/true: (null/timeout/error)
+
+  --- com.apple.security.AppleSystemPolicy.mig ---
+  [0.2ms]   [REPLY] check: (null/timeout/error)
+  [0.1ms]   [REPLY] assess: (null/timeout/error)
+  [0.2ms]   [REPLY] status: (null/timeout/error)
+  [0.1ms]   [REPLY] query: (null/timeout/error)
+  [0.1ms]   [REPLY] enable: (null/timeout/error)
+  [0.1ms]   [REPLY] getAssessment: (null/timeout/error)
+  [0.1ms]   [REPLY] checkPolicy: (null/timeout/error)
+  [0.1ms]   [REPLY] listRules: (null/timeout/error)
+  [0.1ms]   [REPLY] req_0: (null/timeout/error)
+  [0.1ms]   [REPLY] req_1: (null/timeout/error)
+  [0.1ms]   [REPLY] req_2: (null/timeout/error)
+  [0.1ms]   [REPLY] req_3: (null/timeout/error)
+  [0.1ms]   [REPLY] req_4: (null/timeout/error)
+  [0.1ms]   [REPLY] req_5: (null/timeout/error)
+  [0.2ms]   [REPLY] req_6: (null/timeout/error)
+  [0.1ms]   [REPLY] req_7: (null/timeout/error)
+  [0.1ms]   [REPLY] req_8: (null/timeout/error)
+  [0.1ms]   [REPLY] req_9: (null/timeout/error)
+  [0.1ms]   [REPLY] assess /usr/bin/true: (null/timeout/error)
+
+========================================
+=== sysmond (system-task-ports.read) ===
+========================================
+  [0.8ms]   [REPLY] status: (null/timeout/error)
+  [0.3ms]   [REPLY] query: (null/timeout/error)
+  [0.2ms]   [REPLY] getProcessInfo: (null/timeout/error)
+  [0.2ms]   [REPLY] getSystemInfo: (null/timeout/error)
+  [0.1ms]   [REPLY] subscribe: (null/timeout/error)
+  [0.2ms]   [REPLY] getMetrics: (null/timeout/error)
+  [0.1ms]   [REPLY] snapshot: (null/timeout/error)
+  [0.1ms]   [REPLY] list: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_0: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_1: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_2: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_3: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_4: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_5: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_6: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_7: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_8: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_9: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_10: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_11: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_12: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_13: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_14: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_15: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_16: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_17: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_18: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_19: (null/timeout/error)
+  [0.2ms]   [REPLY] type=process,pid=1: (null/timeout/error)
+
+========================================
+=== deviceinterfaced (USB/DFU) ===
+========================================
+
+  --- com.apple.deviceinterfaced.tadfu-transport-server ---
+  [2006.7ms]   [REPLY] list: (null/timeout/error)
+  [0.6ms]   [REPLY] discover: (null/timeout/error)
+  [0.7ms]   [REPLY] getDevices: (null/timeout/error)
+  [0.4ms]   [REPLY] connect: (null/timeout/error)
+  [0.4ms]   [REPLY] status: (null/timeout/error)
+  [0.3ms]   [REPLY] startDFU: (null/timeout/error)
+  [0.3ms]   [REPLY] getTransport: (null/timeout/error)
+  [0.4ms]   [REPLY] enumerate: (null/timeout/error)
+
+  --- com.apple.deviceinterfaced.device-interface-client ---
+  [2.5ms]   [REPLY] list: (null/timeout/error)
+  [0.3ms]   [REPLY] discover: (null/timeout/error)
+  [0.2ms]   [REPLY] getDevices: (null/timeout/error)
+  [0.2ms]   [REPLY] connect: (null/timeout/error)
+  [0.3ms]   [REPLY] status: (null/timeout/error)
+  [0.2ms]   [REPLY] startDFU: (null/timeout/error)
+  [0.3ms]   [REPLY] getTransport: (null/timeout/error)
+  [0.2ms]   [REPLY] enumerate: (null/timeout/error)
+
+========================================
+=== WirelessRadioManagerd ===
+========================================
+
+  --- com.apple.WirelessRadioManager ---
+  [3005.2ms]   [REPLY] getRadioState: (null/timeout/error)
+  [3003.0ms]   [REPLY] status: (null/timeout/error)
+  [3005.5ms]   [REPLY] getWiFiState: (null/timeout/error)
+  [3004.2ms]   [REPLY] getBluetoothState: (null/timeout/error)
+  [3000.7ms]   [REPLY] setAirplaneMode: (null/timeout/error)
+  [3005.4ms]   [REPLY] getAirplaneMode: (null/timeout/error)
+  [3005.4ms]   [REPLY] getRFExposure: (null/timeout/error)
+  [3005.4ms]   [REPLY] getCoexState: (null/timeout/error)
+  [3005.1ms]   [REPLY] listRadios: (null/timeout/error)
+  [3005.5ms]   [REPLY] query: (null/timeout/error)
+  [3003.5ms]   [REPLY] int_cmd_0: (null/timeout/error)
+  [3001.8ms]   [REPLY] int_cmd_1: (null/timeout/error)
+  [3005.5ms]   [REPLY] int_cmd_2: (null/timeout/error)
+  [3003.7ms]   [REPLY] int_cmd_3: (null/timeout/error)
+  [3005.6ms]   [REPLY] int_cmd_4: (null/timeout/error)
+  [3005.0ms]   [REPLY] int_cmd_5: (null/timeout/error)
+  [3005.5ms]   [REPLY] int_cmd_6: (null/timeout/error)
+  [3003.9ms]   [REPLY] int_cmd_7: (null/timeout/error)
+  [3002.8ms]   [REPLY] int_cmd_8: (null/timeout/error)
+  [3000.8ms]   [REPLY] int_cmd_9: (null/timeout/error)
+
+  --- com.apple.WirelessCoexManager ---
+  [0.4ms]   [REPLY] getRadioState: (null/timeout/error)
+  [0.2ms]   [REPLY] status: (null/timeout/error)
+  [0.2ms]   [REPLY] getWiFiState: (null/timeout/error)
+  [0.2ms]   [REPLY] getBluetoothState: (null/timeout/error)
+  [0.1ms]   [REPLY] setAirplaneMode: (null/timeout/error)
+  [0.2ms]   [REPLY] getAirplaneMode: (null/timeout/error)
+  [0.1ms]   [REPLY] getRFExposure: (null/timeout/error)
+  [0.1ms]   [REPLY] getCoexState: (null/timeout/error)
+  [0.1ms]   [REPLY] listRadios: (null/timeout/error)
+  [0.2ms]   [REPLY] query: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_0: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_1: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_2: (null/timeout/error)
+  [0.5ms]   [REPLY] int_cmd_3: (null/timeout/error)
+  [0.4ms]   [REPLY] int_cmd_4: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_5: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_6: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_7: (null/timeout/error)
+  [0.1ms]   [REPLY] int_cmd_8: (null/timeout/error)
+  [0.2ms]   [REPLY] int_cmd_9: (null/timeout/error)
+
+========================================
+=== diskarbitrationd ===
+========================================
+[+] DASession created
+[+] disk0 description:
+[+] disk0s1 description:
+
+  --- Raw XPC probe ---
+  [0.1ms]   [REPLY] list: (null/timeout/error)
+  [0.1ms]   [REPLY] status: (null/timeout/error)
+  [0.1ms]   [REPLY] refresh: (null/timeout/error)
+  [0.1ms]   [REPLY] mount: (null/timeout/error)
+  [0.1ms]   [REPLY] unmount: (null/timeout/error)
+  [0.1ms]   [REPLY] eject: (null/timeout/error)
+  [0.1ms]   [REPLY] getDisks: (null/timeout/error)
+  [0.1ms]   [REPLY] getDiskInfo: (null/timeout/error)
+
+========================================
+=== eligibilityd ===
+========================================
+  [5.6ms]   [REPLY] getEligibility: (null/timeout/error)
+  [0.1ms]   [REPLY] checkFeature: (null/timeout/error)
+  [0.1ms]   [REPLY] status: (null/timeout/error)
+  [0.1ms]   [REPLY] listDomains: (null/timeout/error)
+  [0.1ms]   [REPLY] getInputs: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainAnswer: (null/timeout/error)
+  [0.1ms]   [REPLY] forceDomainSetAnswer: (null/timeout/error)
+  [0.1ms]   [REPLY] resetDomain: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainState: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainAnswer:APPLE_INTELLIGENCE: (null/timeout/error)
+  [0.2ms]   [REPLY] getDomainAnswer:GENERATIVE_MODEL: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainAnswer:SIRI: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainAnswer:GREYMATTER: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainAnswer:STICKERS: (null/timeout/error)
+  [0.1ms]   [REPLY] getDomainAnswer:XCODE_LLM: (null/timeout/error)
+
+========================================
+=== backupd (Time Machine) ===
+========================================
+  [0.2ms]   [REPLY] status: (null/timeout/error)
+  [0.1ms]   [REPLY] getState: (null/timeout/error)
+  [0.2ms]   [REPLY] getBackupInfo: (null/timeout/error)
+  [0.8ms]   [REPLY] getDestination: (null/timeout/error)
+  [0.1ms]   [REPLY] listSnapshots: (null/timeout/error)
+  [0.1ms]   [REPLY] getExclusions: (null/timeout/error)
+  [0.1ms]   [REPLY] getPreferences: (null/timeout/error)
+
+========================================
+=== installd / system_installd ===
+========================================
+
+  --- com.apple.installd ---
+  [40.5ms]   [REPLY] list: (null/timeout/error)
+  [0.3ms]   [REPLY] install: (null/timeout/error)
+  [0.4ms]   [REPLY] status: (null/timeout/error)
+  [0.2ms]   [REPLY] getApps: (null/timeout/error)
+  [0.2ms]   [REPLY] lookup: (null/timeout/error)
+  [0.2ms]   [REPLY] installPath: (null/timeout/error)
+  [0.3ms]   [REPLY] verify: (null/timeout/error)
+  [0.2ms]   [REPLY] install+traversal: (null/timeout/error)
+
+  --- com.apple.system_installd.CacheDelete ---
+  [4.1ms]   [REPLY] list: (null/timeout/error)
+  [2.4ms]   [REPLY] install: (null/timeout/error)
+  [0.3ms]   [REPLY] status: (null/timeout/error)
+  [0.1ms]   [REPLY] getApps: (null/timeout/error)
+  [0.1ms]   [REPLY] lookup: (null/timeout/error)
+  [0.1ms]   [REPLY] installPath: (null/timeout/error)
+  [0.2ms]   [REPLY] verify: (null/timeout/error)
+  [0.2ms]   [REPLY] install+traversal: (null/timeout/error)
+
+=== Deep Probe Complete ===

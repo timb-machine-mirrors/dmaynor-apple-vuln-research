@@ -468,7 +468,7 @@
 - [x] Document findings — artifacts/iosurface-props/property-injection-results.txt
 
 ### 15.4 Unsandboxed Daemon XPC Expansion
-- [~] Deep probe top 10 most privileged unsandboxed daemons (beyond remoted/aned already done)
-- [ ] Focus on daemons with file system, keychain, or network entitlements
-- [ ] Test for path traversal, symlink following, info leak patterns
-- [ ] Document findings — findings/os/unsandboxed-daemon-expansion.md
+- [x] Deep probe top 10 most privileged unsandboxed daemons (beyond remoted/aned already done) — syspolicyd (39 ents) returns structured XPC error, WirelessRadioManager holds connections (DoS), AppleSMC UserClient opens from unprivileged
+- [x] Focus on daemons with file system, keychain, or network entitlements — storagekitd (29 ents, APFS unlock/effaceable), coreauthd (35 ents, SEP/WVEK/biometric), configd (18 ents, WiFi/NECP), powerd (20 ents, SMC/NVRAM). Framework APIs: IOPMAssertion create succeeds (sleep prevention), SCDynamicStore 75 keys readable (IPs, BSSID, DNS, WiFi scan), LAContext 251 methods with 14 credential APIs
+- [x] Test for path traversal, symlink following, info leak patterns — Raw XPC path traversal not viable (INTERRUPTED before processing). Info leaks confirmed: battery serial, disk model/FW/UUID, network topology, WiFi BSSID+scan cache, power assertion PIDs/names
+- [x] Document findings — findings/os/unsandboxed-daemon-expansion.md

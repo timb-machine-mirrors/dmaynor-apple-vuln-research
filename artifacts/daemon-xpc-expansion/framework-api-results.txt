@@ -1,0 +1,241 @@
+{
+    333 =     (
+                {
+            AssertLevel = 255;
+            AssertName = "Powerd - Prevent sleep while display is on";
+            AssertPID = 333;
+            AssertStartWhen = "2026-03-14 18:09:13 +0000";
+            AssertType = PreventUserIdleSystemSleep;
+            AssertionId = 37034;
+            AssertionTrueType = PreventUserIdleSystemSleep;
+            GlobalUniqueID = 63277753274538;
+            "Process Name" = powerd;
+        }
+    );
+    70860 =     (
+                {
+            AllowsDeviceRestart = 1;
+            AssertLevel = 255;
+            AssertName = "caffeinate command-line tool";
+            AssertPID = 70860;
+            AssertStartWhen = "2026-03-14 19:16:03 +0000";
+            AssertTimeoutTimeLeft = 300;
+            AssertTimeoutUpdateTime = "2026-03-14 19:16:03 +0000";
+            AssertType = PreventUserIdleSystemSleep;
+            AssertionId = 38105;
+            AssertionTrueType = PreventUserIdleSystemSleep;
+            BundlePath = "/System/Library/CoreServices/powerd.bundle";
+            Details = "caffeinate asserting for 300 secs";
+            GlobalUniqueID = 80496277165273;
+            HumanReadableReason = "THE CAFFEINATE TOOL IS PREVENTING SLEEP.";
+            "Process Name" = caffeinate;
+            TimeoutAction = TimeoutActionRelease;
+            TimeoutSeconds = 300;
+        }
+    );
+    393 =     (
+                {
+            AssertLevel = 255;
+            AssertName = "com.apple.iohideventsystem.queue.tickle serviceID:1000007ef service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11";
+            AssertPID = 393;
+            AssertStartWhen = "2026-03-14 19:20:43 +0000";
+            AssertTimeoutTimeLeft = 120;
+            AssertTimeoutUpdateTime = "2026-03-14 19:20:43 +0000";
+            AssertType = UserIsActive;
+            AssertionId = 38123;
+            AssertionTrueType = UserIsActive;
+            GlobalUniqueID = 81402515789035;
+            "Process Name" = WindowServer;
+            TimeoutAction = TimeoutActionRelease;
+            TimeoutSeconds = 120;
+        }
+    );
+    1782 =     (
+                {
+            AllowsDeviceRestart = 1;
+            AssertLevel = 255;
+            AssertName = "caffeinate command-line tool";
+            AssertPID = 1782;
+            AssertStartWhen = "2026-03-13 19:37:17 +0000";
+            AssertType = PreventUserIdleSystemSleep;
+            AssertionId = 33709;
+            AssertionOnBehalfOfPID = 1777;
+            AssertionTrueType = PreventUserIdleSystemSleep;
+            BundlePath = "/System/Library/CoreServices/powerd.bundle";
+            Details = "caffeinate asserting on behalf of Process ID 1777";
+            GlobalUniqueID = 5866925425581;
+            HumanReadableReason = "THE CAFFEINATE TOOL IS PREVENTING SLEEP.";
+            "Process Name" = caffeinate;
+            TimeoutAction = TimeoutActionRelease;
+        },
+                {
+            AssertLevel = 255;
+            AssertName = "caffeinate command-line tool";
+            AssertPID = 1782;
+            AssertStartWhen = "2026-03-13 19:37:17 +0000";
+            AssertType = PreventUserIdleDisplaySleep;
+            AssertionId = 33710;
+            AssertionOnBehalfOfPID = 1777;
+            AssertionTrueType = PreventUserIdleDisplaySleep;
+            BundlePath = "/System/Library/CoreServices/powerd.bundle";
+            Details = "caffeinate asserting on behalf of Process ID 1777";
+            GlobalUniqueID = 5866925687726;
+            HumanReadableReason = "THE CAFFEINATE TOOL IS PREVENTING SLEEP.";
+            "Process Name" = caffeinate;
+            TimeoutAction = TimeoutActionRelease;
+        },
+                {
+            AssertLevel = 255;
+            AssertName = "caffeinate command-line tool";
+            AssertPID = 1782;
+            AssertStartWhen = "2026-03-13 19:37:17 +0000";
+            AssertType = PreventSystemSleep;
+            AssertionId = 33711;
+            AssertionOnBehalfOfPID = 1777;
+            AssertionTrueType = PreventSystemSleep;
+            BundlePath = "/System/Library/CoreServices/powerd.bundle";
+            Details = "caffeinate asserting on behalf of Process ID 1777";
+            GlobalUniqueID = 5866925818799;
+            HumanReadableReason = "THE CAFFEINATE TOOL IS PREVENTING SLEEP.";
+            "Process Name" = caffeinate;
+            TimeoutAction = TimeoutActionRelease;
+        },
+                {
+            AssertLevel = 255;
+            AssertName = "caffeinate command-line tool";
+            AssertPID = 1782;
+            AssertStartWhen = "2026-03-13 19:37:17 +0000";
+            AssertType = PreventDiskIdle;
+            AssertionId = 33712;
+            AssertionOnBehalfOfPID = 1777;
+            AssertionTrueType = PreventDiskIdle;
+            BundlePath = "/System/Library/CoreServices/powerd.bundle";
+            Details = "caffeinate asserting on behalf of Process ID 1777";
+            GlobalUniqueID = 5866926343088;
+            HumanReadableReason = "THE CAFFEINATE TOOL IS PREVENTING SLEEP.";
+            "Process Name" = caffeinate;
+            TimeoutAction = TimeoutActionRelease;
+        }
+    );
+}
+{
+    "Battery Provides Time Remaining" = 1;
+    BatteryHealth = Good;
+    BatteryHealthCondition = "";
+    Current = "-777";
+    "Current Capacity" = 97;
+    DesignCycleCount = 300;
+    "Hardware Serial Number" = FQ1HNS010MX0000XBG;
+    "Is Charging" = 0;
+    "Is Present" = 1;
+    "LPM Active" = 1;
+    "Max Capacity" = 100;
+    Name = "InternalBattery-0";
+    "Power Source ID" = 21823587;
+    "Power Source State" = "Battery Power";
+    "Time to Empty" = 737;
+    "Time to Full Charge" = 0;
+    "Transport Type" = Internal;
+    Type = InternalBattery;
+}
+<CFNumber 0xacf9abe1cdd1d20c [0x1f68037a0]>{value = +7, type = kCFNumberSInt32Type}
+/var/vm/sleepimage
+UserActivity Assertion
+<CFBoolean 0x1f68f1a50 [0x1f68037a0]>{value = true}
+=== Framework API Deep Probe ===
+Phase 15.4 — PID: 71239, UID: 501
+
+========================================
+=== powerd via IOPMLib ===
+========================================
+
+[+] IOPMCopyAssertionsStatus: SUCCESS
+  Assertion types: 21
+  DisableLowPowerBatteryWarnings = 0
+  BackgroundTask = 0
+  PreventDiskIdle = 1
+  ApplePushServiceTask = 0
+  UserIsActive = 1
+  ChargeInhibit = 0
+  PreventUserIdleDisplaySleep = 1
+  DisplayWake = 0
+  InteractivePushServiceTask = 0
+  SoftwareUpdateTask = 0
+  DisableInflow = 0
+  PreventSystemSleep = 0
+  ExternalMedia = 0
+  InternalPreventDisplaySleep = 0
+  PreventUserIdleSystemSleep = 1
+  CPUBoundAssertion = 0
+  NetworkClientActive = 0
+  SystemIsActive = 0
+  AwakeOnReservePower = 0
+  InternalPreventSleep = 0
+  EnableIdleSleep = 1
+
+[+] IOPMCopyAssertionsByProcess: 4 PIDs with assertions
+
+[+] IOPMCopyScheduledPowerEvents: 2 events
+
+[+] Power Source 0:
+
+[+] Thermal warning level: 0 (ret: 0xe00002f0)
+
+[WRITE TEST] IOPMAssertionCreate(NoDisplaySleep): SUCCESS (!) (ID: 38137)
+    ^^^ Unprivileged can prevent display sleep!
+[WRITE TEST] IOPMAssertionCreate(NoIdleSleep): SUCCESS (!) (ID: 38138)
+    ^^^ Unprivileged can prevent system idle sleep!
+
+========================================
+=== IOKit RootDomain (powerd target) ===
+========================================
+
+[+] IOPMrootDomain found
+  IOPMSystemSleepType =   Hibernate File =   Wake Type =   IOPMUserTriggeredFullWake = 
+  [WRITE TEST] IORegistryEntrySetCFProperty: FAILED (expected) (0xe00002e2)
+
+[+] AppleSMC service found
+  IOServiceOpen: SUCCESS (0x0)
+  ^^^ SMC UserClient opened from unprivileged!
+  SMC readKey(0): FAILED (0xe00002c7)
+
+========================================
+=== eligibilityd via OSEligibility ===
+========================================
+
+[+] OSEligibility.framework loaded
+  os_eligibility_get_domain_answer: FOUND
+  os_eligibility_get_domain_answer_with_context: not found
+  os_eligibility_get_inputs: not found
+  os_eligibility_reset_domain: FOUND
+  os_eligibility_force_domain_set_answer: not found
+  os_eligibility_get_domain_diagnosis: not found
+  os_eligibility_copy_domain_answer_xpc: not found
+
+========================================
+=== coreauthd via LocalAuthentication ===
+========================================
+
+[+] LAContext created
+  canEvaluatePolicy(Biometrics): YES
+  canEvaluatePolicy(DeviceOwner): YES
+  biometryType: 1 (unknown)
+
+  LAContext total methods: 251
+  Interesting methods:
+    credentialCoder
+    credentialOfType:reply:
+    credentialsUUIDWithReply:
+    setCredential:type:error:
+    _setCredential:type:options:log:cid:error:
+    credentialOfType:error:
+    setCredentialsUUID:reply:
+    setCredential:type:reply:
+    setCredentialCoder:
+    _setCredential:type:options:log:cid:reply:
+    setCredential:type:options:error:
+    setCredential:type:options:reply:
+    setCredential:forProcessedEvent:credentialType:reply:
+    setCredential:type:
+
+=== Framework Probe Complete ===
