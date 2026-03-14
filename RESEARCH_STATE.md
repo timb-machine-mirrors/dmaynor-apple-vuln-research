@@ -758,3 +758,23 @@
 - [x] Test if MobileAsset override directory is writable — can crafted planner configs be injected? — NO direct asset replacement. BUT sideloadModelPath and IFPlannerOverrides.allowListPath prefs accept user-writable filesystem paths. User-writable dirs created at ~/Library/IntelligenceFlow/{models,overrides}/
 - [x] Probe intelligenceflow planner behavior with modified plannerModelOverride and plannerMaxSteps prefs — All 6 planner prefs writable (agenticPlannerEnabled=true, plannerMaxSteps=100, plannerType=agentic, sideloadModelPath=user-path). intelligenceflowd runs as LaunchAgent (user level), reads this domain
 - [x] Document findings — findings/os/intelligence-planner-asset-tampering.md, artifacts/intelligence-assets/
+
+## Phase 28: mediaremoted XPC Exploitation, registerassistantservice File Oracle & UARP Audit
+
+### 28.1 mediaremoted XPC Interface Probing (Root, Report-Only Sandbox)
+- [~] Reverse-engineer mediaremoted binary — discover XPC message keys, protocol classes, handler methods
+- [ ] Probe com.apple.mediaremoted.xpc and com.apple.mediacontrol.xpc from unprivileged — which messages get processed?
+- [ ] Test for info leak, crash, or state manipulation via XPC messages
+- [ ] Document findings
+
+### 28.2 registerassistantservice File Path Oracle
+- [ ] Probe registerassistantservice XPC endpoints for path-based operations — can attacker-specified paths trigger file reads?
+- [ ] Test camera override history injection — does daemon load files from injected paths?
+- [ ] Check if CMIO preference injection (com.apple.cmio domain) triggers new behavior
+- [ ] Document findings
+
+### 28.3 UARP Firmware Update Service Audit (10 Report-Only Profiles)
+- [ ] Enumerate which UARP services are running and their XPC endpoints
+- [ ] Test if accessory firmware update services accept crafted update packages from unprivileged
+- [ ] Check for path traversal in firmware download/staging paths
+- [ ] Document findings
