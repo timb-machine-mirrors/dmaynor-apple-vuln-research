@@ -560,7 +560,7 @@
 - [x] Document findings — Updated RESEARCH_STATE.md, tools/custom/camera-probe/virtual_camera_probe.m
 
 ### 18.4 Mach Port Spray & OOL Message Primitives
-- [ ] Build mach_msg2 OOL memory spray primitive (16MB max per message, 625K msg/sec)
-- [ ] Test OOL descriptor limits — how much kernel memory can be pinned via undelivered messages?
-- [ ] Probe port right leaking via mach_port_extract_right from unprivileged
-- [ ] Document findings — findings/os/mach-port-spray-primitives.md
+- [x] Build mach_msg2 OOL memory spray primitive (16MB max per message, 625K msg/sec) — CORRECTED: max OOL is 128MB per message (not 16MB). All sizes 4KB-128MB succeed. 5000 msgs/sec at 1MB each.
+- [x] Test OOL descriptor limits — how much kernel memory can be pinned via undelivered messages? — MACH_MSG_VIRTUAL_COPY uses COW: 5000 × 1MB messages consume ~29 wired pages (464KB), NOT 5GB. Physical copy not forced. Port overhead ~5.4KB each. Queue limit 5 msgs/port with MACH_PORT_QLIMIT_MAX.
+- [x] Probe port right leaking via mach_port_extract_right from unprivileged — MAKE_SEND and COPY_SEND extraction succeed from own ports AND bootstrap port. Port space: 12 in-use ports, table size 32, genno_mask 0xff.
+- [x] Document findings — tools/custom/mach-spray/mach_ool_spray.c
