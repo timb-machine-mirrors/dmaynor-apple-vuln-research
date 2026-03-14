@@ -640,10 +640,10 @@
 ## Phase 22: Legacy Plugin Injection, MTP Live Data & WiFi Advanced Features
 
 ### 22.1 Legacy DAL Camera Plugin Injection on macOS 26
-- [ ] Build minimal CoreMediaIO DAL plugin bundle and install to ~/Library/CoreMediaIO/Plug-Ins/DAL/
-- [ ] Test if macOS 26 scans and loads legacy DAL plugins from user-writable directory
-- [ ] If loaded, test if virtual camera appears in AVCaptureSession alongside physical camera
-- [ ] Document findings
+- [x] Build minimal CoreMediaIO DAL plugin bundle and install to ~/Library/CoreMediaIO/Plug-Ins/DAL/ — built ResearchProbeDAL.plugin with factory function, load markers, CMIOHardwarePlugInInterface vtable
+- [x] Test if macOS 26 scans and loads legacy DAL plugins from user-writable directory — NO: CMIO does NOT auto-scan ~/Library DAL path. Neither AVFoundation nor CMIO direct enumeration triggers plugin load. CFPlugInCreate FAILS (library validation). BUT dlopen SUCCEEDS — plugin code is executable from UID 501.
+- [x] CMIO DAL infrastructure analysis — registerassistantservice RUNNING and accepts XPC connections from unprivileged. CMIOObjectCreate + CMIOObjectsPublishedAndDied symbols present. 40 CMIO/DAL ObjC classes. 3 Apple DAL plugins on disk (ACD, iOSScreenCapture, VDC). kCMIOHardwarePropertyAllowScreenCaptureDevices settable.
+- [x] Document findings — findings/os/dal-legacy-plugin-injection.md, 4 tools in tools/custom/dal-plugin-probe/
 
 ### 22.2 MTP Shared Memory Activation & Live Touch Data Extraction
 - [ ] Register notification port and callback via AppleMultitouchDevice sel 0 with correct scalar argument
