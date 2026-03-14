@@ -674,7 +674,7 @@
 - [x] Document findings — findings/os/lacontext-policy4-watchonly-bypass.md
 
 ### 23.3 registerassistantservice CMIO XPC Probing
-- [ ] Reverse-engineer registerassistantservice binary — XPC protocol, message keys, service registration
-- [ ] Test if unprivileged can register virtual camera devices via XPC to registerassistantservice
-- [ ] Probe CMIOObjectCreate/CMIOObjectsPublishedAndDied paths from unprivileged
-- [ ] Document findings
+- [x] Reverse-engineer registerassistantservice binary — 4 main + 2 continuity audio XPC endpoints, all accept connections. RegisterAssistantConnection handles client/extension/notification. publishRegistration, camera history management, providerEventToken APIs identified.
+- [x] Test if unprivileged can register virtual camera devices — CMIOObjectCreate returns 0x6E6F7465 (kCMIOHardwareIllegalOperationError). CMIOExtensionProvider.startExtensionProviderWithSource:machServiceName: exists but requires System Extension. Cannot register virtual devices from unprivileged.
+- [x] Probe CMIO C API — Camera device enumerable (ID 35, UID 6C707041-05AC-0011-0005-000000000001, model "MacBook Neo Camera"). CMIOObjectShow dumps system object tree. com.apple.cmio preferences writable from UID 501.
+- [x] Document findings — findings/os/cmio-registerassistant-xpc.md, tools/custom/cmio-probe/cmio_register_probe.m
