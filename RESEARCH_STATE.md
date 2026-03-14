@@ -472,3 +472,15 @@
 - [x] Focus on daemons with file system, keychain, or network entitlements — storagekitd (29 ents, APFS unlock/effaceable), coreauthd (35 ents, SEP/WVEK/biometric), configd (18 ents, WiFi/NECP), powerd (20 ents, SMC/NVRAM). Framework APIs: IOPMAssertion create succeeds (sleep prevention), SCDynamicStore 75 keys readable (IPs, BSSID, DNS, WiFi scan), LAContext 251 methods with 14 credential APIs
 - [x] Test for path traversal, symlink following, info leak patterns — Raw XPC path traversal not viable (INTERRUPTED before processing). Info leaks confirmed: battery serial, disk model/FW/UUID, network topology, WiFi BSSID+scan cache, power assertion PIDs/names
 - [x] Document findings — findings/os/unsandboxed-daemon-expansion.md
+
+### 15.5 AppleSMC UserClient Selector Enumeration
+- [~] Enumerate all AppleSMC selectors from unprivileged (UserClient opens — which selectors succeed?)
+- [ ] Test SMC key read/write access per selector
+- [ ] Compare against historical SMC CVEs (CVE-2019-8781 etc.)
+- [ ] Document findings — findings/os/applesmc-userclient-selectors.md
+
+### 15.6 syspolicyd XPC Protocol Reverse Engineering
+- [ ] RE syspolicyd binary to discover valid XPC message keys and command format
+- [ ] Probe with discovered message formats — what operations are accessible from unprivileged?
+- [ ] Test if any operation can query/modify Gatekeeper policy or TCC state
+- [ ] Document findings — findings/os/syspolicyd-xpc-protocol.md
