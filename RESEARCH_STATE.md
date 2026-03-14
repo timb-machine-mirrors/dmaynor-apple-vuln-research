@@ -534,7 +534,7 @@
 - [x] Document findings — tools/custom/jpeg-probe/jpeg_exhaust_probe.m
 
 ### 17.4 NECP Agent UUID Spoofing Impact Analysis
-- [ ] Test if spoofed agent UUIDs can influence network routing decisions
-- [ ] Probe NECP policy manipulation via crafted agent registrations
-- [ ] Test if spoofed agents appear in legitimate NECP policy queries
-- [ ] Document findings
+- [x] Test if spoofed agent UUIDs can influence network routing decisions — NO: routing unchanged (192.168.0.93 before and after). AGENT_USE returns EINVAL for spoofed UUIDs. Agent TLV in client ADD accepted but has no routing effect.
+- [x] Probe NECP policy manipulation via crafted agent registrations — AGENT register returns ENOENT (can't register as fake agent). 27 total actions: 3 succeed (ADD/REMOVE/REMOVE_FLOW), COPY_LIST EPERM, actions 20/23 EPERM, action 25 EAUTH. No policy manipulation possible.
+- [x] Test if spoofed agents appear in legitimate NECP policy queries — COPY_LIST returns EPERM from unprivileged. Can't enumerate other clients. COPY_RESULT leaks 222 bytes including gateway IP (192.168.0.1), interface UUID, route info.
+- [x] Document findings — tools/custom/necp-probe/necp_agent_spoof_v2.c
