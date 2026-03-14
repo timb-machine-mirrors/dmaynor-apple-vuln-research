@@ -616,3 +616,23 @@
 - [x] Security-relevant live data: AON fuse values (10 hardware fuses), CPU P-state time distribution (ECPU 6 + PCPU 17 voltage states), GPU context switch latency histograms, Mesa/TouchID captured images count (8), ISP camera power ups (3), WiFi radio TX/RX duration and scan counts (221), SMC heap state, battery cycle count (2), 675 interrupt counters with timing.
 - [x] No kernel address leaks — channel IDs are encoded ASCII constants, not kernel pointers. Address check clean.
 - [x] Document findings — findings/os/ioreport-info-disclosure.md, artifacts/ioreport-probe/, 3 tools in tools/custom/ioreport-probe/
+
+## Phase 21: IOReport Side-Channels & Remaining Attack Surface
+
+### 21.1 IOReport Side-Channel Exploitation
+- [~] Build IOReport-based keystroke timing side-channel — correlate CPU P-state transitions and interrupt counts with user input events
+- [ ] Test Mesa (Touch ID) IOReport channels for authentication timing oracle — can we detect successful vs failed auth?
+- [ ] Build IOReport-based camera activity monitor — detect camera on/off without TCC using ISP channels
+- [ ] Document findings
+
+### 21.2 IOReport Differential Fingerprinting
+- [ ] Sample IOReport before and after specific operations (Safari load, FileVault unlock, app launch) — can we fingerprint user activity?
+- [ ] Compare IOReport fuse values across devices — are they unique device identifiers?
+- [ ] Test if IOReport data changes enable process identification (which app is using GPU/ANE)
+- [ ] Document findings
+
+### 21.3 Multitouch/MTP Driver Attack Surface
+- [ ] Enumerate MTP IOKit nodes and UserClients — test unprivileged access
+- [ ] Probe MTP selectors for info disclosure (touch coordinates, pressure data without IOHIDDevice)
+- [ ] Test MTP shared firmware region access
+- [ ] Document findings
