@@ -722,10 +722,10 @@
 ## Phase 26: IOPMAssertion DoS, Sysctl Info Leaks & SEP Endpoint Expansion
 
 ### 26.1 IOPMAssertion Sleep/Lock Prevention DoS
-- [~] Test IOPMAssertionCreateWithName — can unprivileged process prevent display sleep, system sleep, and screen lock indefinitely?
-- [ ] Enumerate all assertion types and their effects — which prevent idle sleep, lid sleep, screen saver?
-- [ ] Test assertion limits — max concurrent assertions, persistence across logout, resource exhaustion
-- [ ] Document findings
+- [x] Test IOPMAssertionCreateWithName — 15/17 types succeed from unprivileged. PreventSystemSleep + DenySystemSleep (normally root-only) both accessible. PreventUserIdleDisplaySleep indirectly prevents idle screen lock.
+- [x] Enumerate all assertion types and their effects — PreventUserIdleDisplaySleep keeps display on → blocks idle-to-lock chain. UserIsActive/DeclareUserActivity do NOT reset HIDIdleTime. Lid close sleep NOT prevented.
+- [x] Test assertion limits — ~9,937 max per process, no rate limiting, all properties modifiable (timeout, level on/off toggle). NSProcessInfo.beginActivityWithOptions also works.
+- [x] Document findings — findings/os/iopm-assertion-sleep-prevention.md, tools/custom/power-probe/iopm_assertion_probe.m
 
 ### 26.2 Kernel Sysctl Info Leak Expansion
 - [ ] Enumerate all readable security-relevant sysctls (kern.*, security.*, net.*, hw.*)
