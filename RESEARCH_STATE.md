@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 18 — High-Impact Chain Validation & Novel Surface Exploration
+## Current Phase: 19 — High-Value Primitive Weaponization & Novel Leak Exploitation
 
 ---
 
@@ -564,3 +564,29 @@
 - [x] Test OOL descriptor limits — how much kernel memory can be pinned via undelivered messages? — MACH_MSG_VIRTUAL_COPY uses COW: 5000 × 1MB messages consume ~29 wired pages (464KB), NOT 5GB. Physical copy not forced. Port overhead ~5.4KB each. Queue limit 5 msgs/port with MACH_PORT_QLIMIT_MAX.
 - [x] Probe port right leaking via mach_port_extract_right from unprivileged — MAKE_SEND and COPY_SEND extraction succeed from own ports AND bootstrap port. Port space: 12 in-use ports, table size 32, genno_mask 0xff.
 - [x] Document findings — tools/custom/mach-spray/mach_ool_spray.c
+
+## Phase 19: High-Value Primitive Weaponization & Novel Leak Exploitation
+
+### 19.1 WiFi Location Tracking via SCDynamicStore BSSID Leak
+- [ ] Build continuous WiFi location tracking PoC — poll SCDynamicStore for BSSID changes, log AP transitions with timestamps
+- [ ] Test if CachedScanRecord includes enough nearby APs for trilateration (RSSI + channel for positioning)
+- [ ] Measure update frequency — how quickly do BSSID changes propagate to SCDynamicStore vs CoreLocation?
+- [ ] Document findings — compare against TCC-gated CoreLocation/CoreWLAN paths
+
+### 19.2 SEP DoS via AKS Ungated Selectors (17/31/35)
+- [ ] Characterize SEP response under sustained load — 15K calls/sec to sel 17/31/35, monitor for SEP watchdog or throttling
+- [ ] Test if SEP DoS affects Touch ID / FileVault / Keychain operations during sustained AKS load
+- [ ] Measure SEP latency degradation under load — does legitimate AKS traffic slow down?
+- [ ] Document findings — SEP availability impact assessment
+
+### 19.3 Kernel Info Leak Exploitation (mach_zone_info)
+- [ ] Extract full zone layout from mach_zone_info — element sizes, counts, names for all 295 zones
+- [ ] Analyze if zone metadata leaks KASLR slide or kernel heap layout information
+- [ ] Test mach_zone_info timing under different kernel states — does zone occupancy reveal active operations?
+- [ ] Document findings — kernel info leak assessment
+
+### 19.4 XPC Service Crash-Throttle DoS Amplification
+- [ ] Enumerate all XPC services with launchd throttle behavior (ANECompilerService pattern: 16 crashes → 640s throttle)
+- [ ] Test crash amplification on high-value services — can rapid XPC connections crash security-critical services?
+- [ ] Measure throttle recovery times — how long are services unavailable after crash cascade?
+- [ ] Document findings — XPC crash-throttle DoS assessment
