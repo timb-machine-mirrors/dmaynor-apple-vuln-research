@@ -2,8 +2,8 @@
 
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
-## Last Updated: 2026-03-13
-## Current Phase: 12 — High-Value Vulnerability Deep Dives
+## Last Updated: 2026-03-14
+## Current Phase: 15 — Deep IOKit & Daemon Exploitation
 
 ---
 
@@ -444,3 +444,30 @@
 - [x] Test crafted symlink targets with known JSON structure to extract content byte-by-byte — 256 single-byte files tested with 20 interleaved samples. All pairwise effect sizes < 0.7 (max 0.66). CoV 11-23%. NO discriminable timing pattern.
 - [x] Probe loadModel path for different error behavior than compileModel — Both APIs produce identical timing (3-5ms). No additional side channels via loadModel.
 - [x] Document findings — findings/os/ane-content-extraction-analysis.md. VERDICT: aned root file read is existence/access oracle only, no content extraction possible.
+
+## Phase 15: Deep IOKit & Daemon Exploitation
+
+### 15.1 AppleKeyStore Neo Extended Selector Probing
+- [~] Probe selectors 51-200 on Neo (A18 Pro) — categorize SUCCESS/BadArg/NotPermitted/NotPrivileged/NotReadable
+- [ ] Probe selectors 200-424 on Neo — complete the selector map
+- [ ] Identify struct-input selectors via argument count transitions (like M5 Phase 5.7)
+- [ ] Test confused deputy on selectors 8, 32 (entitlement-gated but reachable with correct arg count)
+- [ ] Document findings — findings/os/applekeystore-neo-deep-probe.md
+
+### 15.2 AppleFDEKeyStore Deep Probe
+- [ ] Enumerate AppleFDEKeyStore selectors (P0 target, ~30 methods)
+- [ ] Test unprivileged access — which selectors succeed, which are gated?
+- [ ] Compare FDE vs AKS selector behavior
+- [ ] Document findings — findings/os/applefde-keystore-probe.md
+
+### 15.3 IOSurface Cross-Process Property Injection
+- [ ] Test setting custom properties on IOSurface from unprivileged process
+- [ ] Check if properties propagate cross-process via Mach port transfer
+- [ ] Test property injection to WindowServer/GPU compositor path
+- [ ] Document findings — findings/os/iosurface-property-injection.md
+
+### 15.4 Unsandboxed Daemon XPC Expansion
+- [ ] Deep probe top 10 most privileged unsandboxed daemons (beyond remoted/aned already done)
+- [ ] Focus on daemons with file system, keychain, or network entitlements
+- [ ] Test for path traversal, symlink following, info leak patterns
+- [ ] Document findings — findings/os/unsandboxed-daemon-expansion.md
