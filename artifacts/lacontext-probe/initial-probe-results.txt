@@ -1,0 +1,99 @@
+LAContext Private Credential API Probe
+======================================
+PID: 76807, UID: 501, EUID: 501
+
+=== LAContext Method Enumeration ===
+Total methods: 251
+  [AUTH] checkCanEvaluateRight:reply:  types:v32@0:8@16@?24
+  [CRED] credentialCoder  types:@16@0:8
+  [CRED] setOptionPasswordSubmitButtonTitle:  types:v24@0:8@16
+  [CRED] credentialOfType:reply:  types:v32@0:8q16@?24
+  [AUTH] evaluatePolicy:localizedReason:reply:  types:v40@0:8q16@24@?32
+  [CRED] _checkCredentialRequiresExtractionEntitlements:  types:B24@0:8q16
+  [AUTH] evaluateAccessControl:operation:options:error:  types:@48@0:8^{__SecAccessControl=}16q24@32^@40
+  [AUTH] evaluatePolicy:options:reply:  types:v40@0:8q16@24@?32
+  [AUTH] evaluateBoolOption:options:property:  types:B40@0:8q16@24@32
+  [AUTH] setEvaluatedPolicyDomainState:  types:v24@0:8@16
+  [CRED] coreCredentialOfType:error:  types:@32@0:8q16^@24
+  [CRED] setOptionMaxCredentialAge:  types:v24@0:8@16
+  [AUTH] canEvaluatePolicy:error:  types:B32@0:8q16^@24
+  [CRED] credentialsUUIDWithReply:  types:v24@0:8@?16
+  [CRED] _decodeCredential:type:reply:  types:v40@0:8@16q24@?32
+  [AUTH] _evaluatePolicy:options:log:cid:synchronous:reply:  types:v56@0:8q16@24q32I40B44@?48
+  [AUTH] evaluateAccessControl:operation:localizedReason:reply:  types:v48@0:8^{__SecAccessControl=}16q24@32@?40
+  [CRED] setCredential:type:error:  types:B40@0:8@16q24^@32
+  [CRED] _setCredential:type:options:log:cid:error:  types:B60@0:8@16q24@32q40I48^@52
+  [CRED] optionPasswordAuthenticationReason  types:@16@0:8
+  [CRED] setCoreCredential:type:reply:  types:v40@0:8@16q24@?32
+  [AUTH] canEvaluateCorePolicy:error:  types:B32@0:8q16^@24
+  [CRED] credentialOfType:error:  types:@32@0:8q16^@24
+  [CRED] _encodeCredential:type:reply:  types:v40@0:8@16q24@?32
+  [CRED] setCredentialsUUID:reply:  types:v32@0:8@16@?24
+  [CRED] setCoreCredential:type:options:reply:  types:v48@0:8@16q24@32@?40
+  [CRED] setCredential:type:reply:  types:v40@0:8@16q24@?32
+  [AUTH] _evaluateAccessControl:operation:options:log:cid:synchronous:reply:  types:v64@0:8^{__SecAccessControl=}16@24@32q40I48B52@?56
+  [AUTH] evaluatePolicy:options:error:  types:@40@0:8q16@24^@32
+  [CRED] optionMaxCredentialAge  types:@16@0:8
+  [AUTH] _evaluatePolicy:options:log:cid:error:  types:@52@0:8q16@24q32I40^@44
+  [CRED] setCredentialCoder:  types:v24@0:8@16
+  [CRED] setCoreCredential:type:error:  types:B40@0:8@16q24^@32
+  [AUTH] evaluateCorePolicy:options:error:  types:@40@0:8q16@24^@32
+  [AUTH] evaluateAccessControl:aksOperation:options:error:  types:@48@0:8^{__SecAccessControl=}16^v24@32^@40
+  [AUTH] evaluateRight:localizedReason:reply:  types:v40@0:8@16@24@?32
+  [CRED] _setCredential:type:options:log:cid:reply:  types:v60@0:8@16q24@32q40I48@?52
+  [CRED] setCredential:type:options:error:  types:B48@0:8@16q24@32^@40
+  [AUTH] evaluateAccessControl:operation:options:reply:  types:v48@0:8^{__SecAccessControl=}16q24@32@?40
+  [AUTH] evaluatedPolicyDomainState  types:@16@0:8
+  [CRED] setCredential:type:options:reply:  types:v48@0:8@16q24@32@?40
+  [CRED] setCredential:forProcessedEvent:credentialType:reply:  types:v48@0:8@16q24q32@?40
+  [CRED] optionPasswordSubmitButtonTitle  types:@16@0:8
+  [AUTH] evaluateCorePolicy:options:reply:  types:v40@0:8q16@24@?32
+  [CRED] setCoreCredential:type:options:error:  types:B48@0:8@16q24@32^@40
+  [AUTH] _evaluatePolicy:options:synchronous:reply:  types:v44@0:8q16@24B32@?36
+  [CRED] setCredential:type:  types:B32@0:8@16q24
+  [AUTH] evaluateAccessControl:aksOperation:options:reply:  types:v48@0:8^{__SecAccessControl=}16^v24@32@?40
+  [CRED] setOptionPasswordAuthenticationReason:  types:v24@0:8@16
+  [CRED] isCredentialSet:  types:B24@0:8q16
+  [CRED] coreCredentialOfType:reply:  types:v32@0:8q16@?24
+Credential methods: 30, Auth methods: 21, Total: 251
+
+=== LAContext Protocol Conformance ===
+  Protocol: NSSecureCoding
+Total protocols: 1
+
+=== Credential Type Probing ===
+  isCredentialSet(-3) = NO
+  isCredentialSet(-2) = NO
+  isCredentialSet(-1) = NO
+  isCredentialSet(0) = NO
+  isCredentialSet(1) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '1'" UserInfo={NSDebugDescription=Unknown credential type: '1', NSLocalizedDescription=Authentication failure.}
+  isCredentialSet(2) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '2'" UserInfo={NSDebugDescription=Unknown credential type: '2', NSLocalizedDescription=Authentication failure.}
+  isCredentialSet(3) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '3'" UserInfo={NSDebugDescription=Unknown credential type: '3', NSLocalizedDescription=Authentication failure.}
+  isCredentialSet(4) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '4'" UserInfo={NSDebugDescription=Unknown credential type: '4', NSLocalizedDescription=Authentication failure.}
+  isCredentialSet(5) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '5'" UserInfo={NSDebugDescription=Unknown credential type: '5', NSLocalizedDescription=Authentication failure.}
+  isCredentialSet(10) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '10'" UserInfo={NSDebugDescription=Unknown credential type: '10', NSLocalizedDescription=Authentication failure.}
+  isCredentialSet(100) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '100'" UserInfo={NSDebugDescription=Unknown credential type: '100', NSLocalizedDescription=Authentication failure.}
+
+=== setCredential Tests ===
+  setCredential(appPassword, type=-1) = NO
+  setCredential(testData, type=0) = YES
+  setCredential(nil, type=-1) = NO
+
+=== Credential Retrieval (Private API) ===
+  credentialOfType(-1) = EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '4294967295'" UserInfo={NSDebugDescription=Unknown credential type: '4294967295', NSLocalizedDescription=Authentication failure.}
+  credentialEncodingSeed NOT available
+  credentialsUUID NOT available
+
+=== Biometric Information Disclosure ===
+  biometryType: 1
+  biometryType name: TouchID
+  biometrics enrolled: YES
+  evaluatedPolicyDomainState: 32 bytes -- 6550b76ccf198a846f85928f63b83d1acc251e7369cea8db8228304b02a18486
+  maxBiometryFailures: nil
+  canEvaluatePolicy(DeviceOwner, noUI) = YES, error: none
+
+=== Policy Evaluation (No UI) ===
+  canEvaluatePolicy(1/BiometricsOnly) = YES
+  canEvaluatePolicy(2/DeviceOwner) = YES
+  canEvaluatePolicy(3/BiometricsOrWatch) = NO -- -11: No companion device was discovered.
+  canEvaluatePolicy(4/WatchOnly) = YES

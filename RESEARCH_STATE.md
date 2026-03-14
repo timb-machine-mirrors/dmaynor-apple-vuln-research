@@ -514,11 +514,11 @@
 ## Phase 17: Unexplored Service & Driver Attack Surface Expansion
 
 ### 17.1 CoreAuth LAContext Private Credential API Probing
-- [~] Enumerate LAContext private credential methods (14 found in Phase 15.4) and test accessibility
-- [ ] Test setCredential:type:error: variants — can unprivileged set/modify biometric or passcode credentials?
-- [ ] Probe LAContext evaluatePolicy without biometric enrollment — error behavior, info leaks
-- [ ] Test credential UUID management APIs — enumeration, creation, deletion from unprivileged
-- [ ] Document findings
+- [x] Enumerate LAContext private credential methods (14 found in Phase 15.4) and test accessibility — 251 methods total (30 credential, 21 auth), 18 properties, all 9 XPC services reject raw messages (INTERRUPTED)
+- [x] Test setCredential:type:error: variants — can unprivileged set/modify biometric or passcode credentials? — Type 0 (undocumented) accepts 0-128B from unprivileged. Context-local only, no auth bypass. Type -1 (appPassword) returns NO. setCoreCredential(type=0) also succeeds.
+- [x] Probe LAContext evaluatePolicy without biometric enrollment — error behavior, info leaks — **Biometric hash disclosed**: 32-byte SHA-256 of enrolled fingerprint templates, no TCC needed. biometryType=1 (TouchID). Policy 4 (WatchOnly) returns YES despite no Watch. ACMContextCreate fails (-536870206).
+- [x] Test credential UUID management APIs — enumeration, creation, deletion from unprivileged — credentialsUUID not available as direct method. _checkCredentialRequiresExtractionEntitlements: only type -5 requires entitlement, all others (-4 to 10) do not.
+- [x] Document findings — findings/os/lacontext-private-credential-probe.md, 2 probe tools, artifacts/lacontext-probe/
 
 ### 17.2 ISP (Image Signal Processor) Attack Surface Deep Dive
 - [ ] Enumerate ISP IOKit nodes, UserClients, and MMIO regions (67MB MMIO, 7 DARTs per Phase 3)

@@ -1,0 +1,113 @@
+LAContext Deep Credential Probe
+================================
+PID: 76806, UID: 501, EUID: 501
+
+=== Type 0 Credential Deep Probe ===
+  setCredential(15B, type=0) = YES
+  isCredentialSet(0) after set = YES
+  canEvaluatePolicy(DeviceOwner) after type0 set = YES
+  setCredential(0B, type=0) = YES
+  setCredential(1B, type=0) = YES
+  setCredential(4B, type=0) = YES
+  setCredential(8B, type=0) = YES
+  setCredential(16B, type=0) = YES
+  setCredential(32B, type=0) = YES
+  setCredential(64B, type=0) = YES
+  setCredential(128B, type=0) = YES
+  setCredential(255B, type=0) = NO
+  isCredentialSet(0) on NEW context = NO
+  credentialOfType(0) = nil, error: Authentication failure.
+  evaluatePolicy(2, {}, &err) with type0+noUI = nil, error: User interaction required.
+
+=== Fingerprint/Biometric Hash Tracking ===
+  ctx1 domainState: 32 bytes = 6550b76ccf198a846f85928f63b83d1acc251e7369cea8db8228304b02a18486
+  ctx2 domainState: nil (not evaluated yet)
+  domainState object: <LADomainState 0xc40c48a80; biometry: <LADomainStateBiometry 0xc40c48aa0; biometryType: 1; stateHash: {length = 32, bytes = 0x6550b76c cf198a84 6f85928f 63b83d1a ... 8228304b 02a18486 }>; companion: <LADomainStateCompanion 0xc40c48ac0; availableCompanions: {(
+)}; stateHash: (null)>; stateHash: {length = 32, bytes = 0x6550b76c cf198a84 6f85928f 63b83d1a ... 8228304b 02a18486 }>
+    .biometry: <LADomainStateBiometry 0xc40c48aa0; biometryType: 1; stateHash: {length = 32, bytes = 0x6550b76c cf198a84 6f85928f 63b83d1a ... 8228304b 02a18486 }>
+    .biometry.stateHash: {length = 32, bytes = 0x6550b76c cf198a84 6f85928f 63b83d1a ... 8228304b 02a18486 }
+    .companion: <LADomainStateCompanion 0xc40c48ac0; availableCompanions: {(
+)}; stateHash: (null)>
+
+=== Credential Cross-Context Persistence ===
+  Set on ctx1: YES
+  isCredentialSet(0) on ctx2: NO
+  isCredentialSet(-1) on ctx1: NO (after type=0 set)
+  setCredential(type=-1): NO
+  isCredentialSet(0) after type=-1 set: NO
+
+=== setCoreCredential (Private) ===
+  setCoreCredential:type:error: AVAILABLE
+    setCoreCredential(4B, type=0) = YES, error: none
+    EXCEPTION: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '1'" UserInfo={NSDebugDescription=Unknown credential type: '1', NSLocalizedDescription=Authentication failure.}
+  coreCredentialOfType:error: AVAILABLE
+    coreCredentialOfType(0) = nil, error: Authentication failure.
+    EXCEPTION at type 1: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '1'" UserInfo={NSDebugDescription=Unknown credential type: '1', NSLocalizedDescription=Authentication failure.}
+    EXCEPTION at type 2: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '2'" UserInfo={NSDebugDescription=Unknown credential type: '2', NSLocalizedDescription=Authentication failure.}
+    EXCEPTION at type 3: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '3'" UserInfo={NSDebugDescription=Unknown credential type: '3', NSLocalizedDescription=Authentication failure.}
+    EXCEPTION at type 4: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '4'" UserInfo={NSDebugDescription=Unknown credential type: '4', NSLocalizedDescription=Authentication failure.}
+    EXCEPTION at type 5: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '5'" UserInfo={NSDebugDescription=Unknown credential type: '5', NSLocalizedDescription=Authentication failure.}
+
+=== Credential Extraction Entitlement Check ===
+  _checkCredentialRequiresExtractionEntitlements: AVAILABLE
+    type -5: requires extraction entitlement = YES
+    type -4: requires extraction entitlement = NO
+    type -3: requires extraction entitlement = NO
+    type -2: requires extraction entitlement = NO
+    type -1: requires extraction entitlement = NO
+    type 0: requires extraction entitlement = NO
+    type 1: requires extraction entitlement = NO
+    type 2: requires extraction entitlement = NO
+    type 3: requires extraction entitlement = NO
+    type 4: requires extraction entitlement = NO
+    type 5: requires extraction entitlement = NO
+    type 6: requires extraction entitlement = NO
+    type 7: requires extraction entitlement = NO
+    type 8: requires extraction entitlement = NO
+    type 9: requires extraction entitlement = NO
+    type 10: requires extraction entitlement = NO
+
+=== LAContext Property Enumeration ===
+  Total properties: 18
+  externalizedContext = {length = 16, bytes = 0xd0a4851acd4a54dc4287fac1427af556}
+  evaluatedPolicyDomainState = nil
+  biometryType = 1
+  touchIDAuthenticationRetryLimit = nil
+  uiDelegate = nil
+  instanceId = 10
+  observers = nil
+  client = <LAClient: 0xc40c8c1c0>
+  entitlementsChecker = <LACEntitlementsChecker: 0xc410f8000>
+  credentialCoder = <LACContextCredentialCoder: 0xc410f8020>
+  optionRedactErrors = nil
+  localizedFallbackTitle = nil
+  maxBiometryFailures = nil
+  localizedCancelTitle = nil
+  touchIDAuthenticationAllowableReuseDuration = 0
+  localizedReason = nil
+  interactionNotAllowed = 0
+  domainState = <LADomainState 0xc40c490e0; biometry: <LADomainStateBiometry 0xc40c49100; biometryType: 1; stateHash
+
+=== ACM Context Deep Probe ===
+  ACMContextCreate: found
+  ACMContextAddCredential: found
+  ACMContextVerifyPolicy: found
+  ACMContextGetData: found
+  ACMGlobalContextAddCredential: found
+  ACMGlobalContextVerifyPolicy: found
+ACM: LibCall_ACMContextCreate: returning, err = -536870206.
+  ACMContextCreate: ret=-536870206, ctx=0x0
+  Failed to create ACM context
+
+=== CoreAuthentication XPC Deep Probe ===
+  com.apple.CoreAuthentication.daemon: INTERRUPTED
+  com.apple.CoreAuthentication.daemon.libxpc: INTERRUPTED
+  com.apple.CoreAuthentication.daemon.EndpointProvider: INTERRUPTED
+  com.apple.LocalAuthentication.appassword: INTERRUPTED
+  com.apple.LocalAuthentication.aptouchid: INTERRUPTED
+  com.apple.LocalAuthentication.apd: INTERRUPTED
+  com.apple.LocalAuthentication.apctk: INTERRUPTED
+  com.apple.LocalAuthentication.AuthenticationHintsProvider: INTERRUPTED
+  com.apple.LocalAuthentication.RemoteUIHost: INTERRUPTED
+
+=== Done ===
