@@ -1,0 +1,370 @@
+{
+  "metadata": {
+    "date": "2026-03-14",
+    "platform": "macOS 26 Tahoe (25D2140)",
+    "chip": "A18 Pro (t8140)",
+    "profile_dir": "/System/Library/Sandbox/Profiles/"
+  },
+  "unsandboxed_daemons": [
+    {
+      "name": "alwaysonexclavesd",
+      "plist": "/System/Library/LaunchDaemons/com.apple.alwaysonexclavesd.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "critical"
+    },
+    {
+      "name": "configd",
+      "plist": "/System/Library/LaunchDaemons/com.apple.configd.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "high"
+    },
+    {
+      "name": "coreauthd",
+      "plist": "/System/Library/LaunchDaemons/com.apple.CoreAuthentication.daemon.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "high"
+    },
+    {
+      "name": "storagekitd",
+      "plist": "/System/Library/LaunchDaemons/com.apple.storagekitd.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "high"
+    },
+    {
+      "name": "cryptexd",
+      "plist": "/System/Library/LaunchDaemons/com.apple.security.cryptexd.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "high"
+    },
+    {
+      "name": "sandboxd",
+      "plist": "/System/Library/LaunchDaemons/com.apple.sandboxd.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "medium_intentional"
+    },
+    {
+      "name": "remoted",
+      "plist": "/System/Library/LaunchDaemons/com.apple.remoted.plist",
+      "runs_as": "root",
+      "sandbox_profile": null,
+      "risk": "high"
+    },
+    {
+      "name": "aonsensed",
+      "plist": "/System/Library/LaunchDaemons/com.apple.aonsensed.plist",
+      "runs_as": "_aonsensed",
+      "sandbox_profile": null,
+      "risk": "medium"
+    },
+    {
+      "name": "cameracaptured",
+      "plist": "/System/Library/LaunchDaemons/com.apple.cameracaptured.plist",
+      "runs_as": "_cmiodalassistants",
+      "sandbox_profile": null,
+      "risk": "medium"
+    }
+  ],
+  "sandboxed_daemons": [
+    {
+      "name": "intelligenceflowd",
+      "profile": "com.apple.intelligenceflow.intelligenceflowd.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "AppleKeyStoreUserClient",
+        "AGXDeviceUserClient",
+        "AGXCommandQueue",
+        "AGXDevice",
+        "AGXSharedUserClient",
+        "IOAccelContext",
+        "IOAccelDevice",
+        "IOAccelSharedUserClient",
+        "IOAccelSubmitter2",
+        "IOAccelContext2",
+        "IOAccelDevice2",
+        "IOAccelSharedUserClient2",
+        "IOSurfaceRootUserClient",
+        "AppleVirtIONeuralEngineDeviceUserClient",
+        "H11ANEInDirectPathClient"
+      ],
+      "iokit_class_count": 15,
+      "network": {
+        "system_network": true,
+        "outbound_tcp": true,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": false,
+      "contacts_access": true,
+      "preference_domains_read": [
+        "com.apple.intelligenceflow",
+        "com.apple.siri.DialogEngine",
+        "kCFPreferencesAnyApplication",
+        "com.apple.assistant",
+        "com.apple.GenerativeFunctions.GenerativeFunctionsInstrumentation",
+        "com.apple.gms.availability",
+        "com.apple.assistant.backedup",
+        "com.apple.siri.generativeassistantsettings",
+        "com.apple.UnifiedAssetFramework",
+        "com.apple.modelcatalog.ajax"
+      ],
+      "mach_services_count": 35,
+      "risk": "high",
+      "risk_factors": ["network+file_exfil", "gpu_ane_iokit", "contacts", "location", "photos"]
+    },
+    {
+      "name": "intelligencecontextd",
+      "profile": "com.apple.intelligenceflow.intelligencecontextd.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "AppleKeyStoreUserClient",
+        "AGXDeviceUserClient",
+        "AGXCommandQueue",
+        "AGXDevice",
+        "AGXSharedUserClient",
+        "IOAccelContext",
+        "IOAccelDevice",
+        "IOAccelSharedUserClient",
+        "IOAccelSubmitter2",
+        "IOAccelContext2",
+        "IOAccelDevice2",
+        "IOAccelSharedUserClient2",
+        "IOSurfaceRootUserClient",
+        "AppleVirtIONeuralEngineDeviceUserClient",
+        "H11ANEInDirectPathClient",
+        "AppleAVEUserClient",
+        "AppleAVE2UserClient",
+        "AppleJPEGDriverUserClient",
+        "IOSurfaceAcceleratorClient",
+        "IOGPUDeviceUserClient"
+      ],
+      "iokit_class_count": 20,
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": false,
+      "contacts_access": true,
+      "risk": "medium-high",
+      "risk_factors": ["extensive_iokit_gpu_ane_ave_jpeg", "video_codec_access", "calendar", "call_control"]
+    },
+    {
+      "name": "intelligenceplatformd",
+      "profile": "com.apple.intelligenceplatformd.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "AppleKeyStoreUserClient",
+        "AGXDeviceUserClient",
+        "AGXCommandQueue",
+        "AGXDevice",
+        "AGXSharedUserClient",
+        "IOAccelContext",
+        "IOAccelDevice",
+        "IOAccelSharedUserClient",
+        "IOAccelSubmitter2",
+        "IOAccelContext2",
+        "IOAccelDevice2",
+        "IOAccelSharedUserClient2",
+        "IOSurfaceRootUserClient",
+        "AppleVirtIONeuralEngineDeviceUserClient",
+        "H11ANEInDirectPathClient"
+      ],
+      "iokit_class_count": 15,
+      "network": {
+        "system_network": true,
+        "outbound_tcp": false,
+        "outbound_ip": true,
+        "system_socket": false,
+        "note": "remote ip — broader than TCP. rdar://149009042 filed to fix."
+      },
+      "file_broad_access": false,
+      "contacts_access": true,
+      "risk": "high",
+      "risk_factors": ["full_ip_outbound", "acknowledged_overpermission", "contacts", "location", "photos", "biome"]
+    },
+    {
+      "name": "intelligencetasksd",
+      "profile": "com.apple.intelligencetasksd.sb",
+      "default_policy": "deny default",
+      "iokit_classes": ["AppleKeyStoreUserClient"],
+      "iokit_class_count": 1,
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": false,
+      "contacts_access": false,
+      "risk": "low"
+    },
+    {
+      "name": "aned",
+      "profile": "com.apple.aned.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "H11ANEInUserClient",
+        "H1xANELoadBalancerClient",
+        "IOSurfaceRootUserClient"
+      ],
+      "iokit_class_count": 3,
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": false,
+      "contacts_access": false,
+      "preference_domains_read": [],
+      "preference_note": "all preferences denied",
+      "risk": "low"
+    },
+    {
+      "name": "wifip2pd",
+      "profile": "com.apple.wifip2pd.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "IO80211APIUserClient",
+        "IO80211AsyncEventUserClient",
+        "IO80211P2PDaemonUserClient",
+        "IOUserUserClient",
+        "AppleKeyStoreUserClient",
+        "RootDomainUserClient"
+      ],
+      "iokit_class_count": 6,
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": true,
+        "netagent": true
+      },
+      "file_broad_access": false,
+      "risk": "medium",
+      "risk_factors": ["wifi_iokit", "system_socket", "wifi_aware_p2p"]
+    },
+    {
+      "name": "registerassistantservice",
+      "profile": "com.apple.cmio.registerassistantservice.sb",
+      "default_policy": "deny default",
+      "overpermissions": ["(allow process-info*)", "(allow file-read*)"],
+      "iokit_classes": [
+        "IOSurfaceRootUserClient",
+        "AGXDeviceUserClient"
+      ],
+      "iokit_class_count": 2,
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": true,
+      "file_broad_access_detail": "(allow file-read*) — unfiltered, reads any file",
+      "risk": "high",
+      "risk_factors": ["unfiltered_file_read", "unfiltered_process_info", "camera_chain_reachable"]
+    },
+    {
+      "name": "secinitd",
+      "profile": "com.apple.secinitd.sb",
+      "default_policy": "deny default (with no-callout)",
+      "overpermissions": ["(allow file*)"],
+      "iokit_classes": [],
+      "iokit_class_count": 0,
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": true,
+      "file_broad_access_detail": "(allow file*) — ALL filesystem operations on ALL paths",
+      "risk": "critical",
+      "risk_factors": ["full_filesystem_access", "jetsam_killed", "container_creation"]
+    },
+    {
+      "name": "remotemanagementd",
+      "profile": "com.apple.remotemanagementd.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "AppleCredentialManagerUserClient",
+        "AppleKeyStoreUserClient"
+      ],
+      "iokit_class_count": 2,
+      "network": {
+        "system_network": true,
+        "outbound_tcp": true,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": true,
+      "file_broad_access_detail": "(home-subpath \"\") — full HOME directory read/write",
+      "contacts_access": false,
+      "risk": "high",
+      "risk_factors": ["network_plus_home_dir", "system_keychain", "credential_manager_iokit", "mdm_unrestricted", "trust_settings_admin", "rmd_test_file_conduit"]
+    },
+    {
+      "name": "mediaremoted",
+      "profile": "com.apple.mediaremoted.sb",
+      "default_policy": "(allow (with report) default) — REPORT ONLY, NOT ENFORCING",
+      "overpermissions": ["(allow (with report) default)", "(allow (with report) file-map-executable ...)", "(allow (with report) dynamic-code-generation)"],
+      "iokit_classes": [
+        "IOBluetoothDeviceUserClient",
+        "IOHIDResourceDeviceUserClient",
+        "IOBluetoothHCIUserClient",
+        "IOBluetoothL2CAPChannelUserClient",
+        "IOHIDLibUserClient",
+        "RootDomainUserClient",
+        "AppleKeyStoreUserClient"
+      ],
+      "iokit_class_count": 7,
+      "network": {
+        "system_network": true,
+        "outbound_tcp": true,
+        "outbound_ip": true,
+        "system_socket": true,
+        "note": "default allow means ALL network access"
+      },
+      "file_broad_access": true,
+      "file_broad_access_detail": "default allow — can access any file",
+      "risk": "critical",
+      "risk_factors": ["report_only_sandbox", "bluetooth_iokit", "hid_access", "no_enforcement"]
+    },
+    {
+      "name": "appleh16camerad",
+      "profile": "com.apple.appleh16camerad.sb",
+      "default_policy": "deny default",
+      "iokit_classes": [
+        "AGXDeviceUserClient",
+        "AppleH16CamInUserClient",
+        "IOSurfaceRootUserClient",
+        "RootDomainUserClient",
+        "H11ANEInDirectPathClient",
+        "H1xANELoadBalancerClient",
+        "H1xANELoadBalancerDirectPathClient",
+        "AppleAVE2UserClient",
+        "AppleKeyStoreUserClient",
+        "IOSurfaceAcceleratorClient"
+      ],
+      "iokit_class_count": 10,
+      "iokit_get_properties": "all (unfiltered)",
+      "network": {
+        "system_network": false,
+        "outbound_tcp": false,
+        "outbound_ip": false,
+        "system_socket": false
+      },
+      "file_broad_access": false,
+      "risk": "high",
+      "risk_factors": ["isp_hardware", "ane_access", "ave2_video_encoder", "unfiltered_iokit_properties", "gpu_access"]
+    }
+  ]
+}

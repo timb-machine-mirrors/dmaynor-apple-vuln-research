@@ -742,10 +742,10 @@
 ## Phase 27: Sandbox Profile Gap Analysis, kperf Counters & Intelligence Asset Tampering
 
 ### 27.1 Sandbox Profile Gap Analysis — High-Value Daemon Profiles
-- [~] Analyze sandbox profiles of security-critical daemons for overly permissive IOKit, Mach, and file access rules
-- [ ] Identify daemons with broad IOKit-open rules (iokit-open-user-client allow) that could be confused deputies
-- [ ] Find sandbox profiles that allow user-preference-read/write across domains (preference injection surface)
-- [ ] Document findings — findings/os/sandbox-profile-gap-analysis.md
+- [x] Analyze sandbox profiles of security-critical daemons for overly permissive IOKit, Mach, and file access rules — 9/13 targets unsandboxed (7 root), mediaremoted report-only (root, BT-facing), secinitd (allow file*), registerassistantservice (allow file-read*)
+- [x] Identify daemons with broad IOKit-open rules (iokit-open-user-client allow) that could be confused deputies — intelligencecontextd 19 classes (GPU+ANE+AVE+JPEG), 23 report-only profiles (10 UARP cluster), 4 allow-default profiles
+- [x] Find sandbox profiles that allow user-preference-read/write across domains (preference injection surface) — 50+ daemons read kCFPreferencesAnyApplication, 11 can write it, cross-daemon influence chain confirmed
+- [x] Document findings — findings/os/sandbox-profile-gap-analysis.md
 
 ### 27.2 kperf/kpc Hardware Performance Counter Access
 - [ ] Test kpc_get_counter_count, kpc_get_counters from unprivileged — which PMC classes are accessible?
