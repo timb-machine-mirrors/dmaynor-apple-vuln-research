@@ -2,6 +2,31 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 14: High-Value Exploit Refinement & Weaponization Analysis
+
+**14.1: remoted TLS Identity Exploitation — SIGNIFICANT FINDING:**
+- Extracted full Apple device attestation certificate (3686B X.509, ECDSA P-256)
+- Certificate contains **SIK (Sealed Identity Key) with full ECID**, hardware fuse state, and embedded Apple attestation chain (OIDs 1.2.840.113635.100.6.83/84)
+- Private key is **SEP-wrapped** (40-byte `wk` field) — cannot be used for signing without SEP context
+- Key format is Apple proprietary keychain serialization (pub/rko/kt/wk/bc/kv/kid/rkm/ed/acl fields)
+- Identity deletion/creation unrestricted — enables DoS against CoreDevice/Xcode connections
+- **Privacy impact**: ECID + SIK extraction from unprivileged violates Apple's device identifier deprecation
+
+**14.2: MKBVerifyPasswordWithContext — NOT EXPLOITABLE:**
+- Function crashes with SIGSEGV at constant address 0x120a8 (NULL + offset in global keybag state structure)
+- 28 context dictionary key variants and 15 password formats tested — all crash identically
+- The keybag state structure is only initialized in privileged daemon contexts (loginwindow, securityd, applekeystored)
+- should_use_memento at +32 calls [context objectForKey:] — returns 0 on macOS (memento not supported)
+- Crash occurs AFTER context processing, at keybag state access (+204) — no context dict can bypass
+- Info leak functions still work: passcode policy, lock state, failed attempts counter
+
+**14.3: aned Content Extraction — NO SIDE CHANNELS:**
+- 256 single-byte files tested with 20 interleaved samples each — no discriminable timing pattern
+- All pairwise effect sizes < 0.7 (max 0.66), CoV 11-23% — noise exceeds signal by 10x+
+- Error codes fully redacted (errorCode=0, description=nil for all content types)
+- loadModel produces identical timing behavior to compileModel
+- **VERDICT**: aned root file read is existence/access oracle only, content extraction impossible
+
 ### 2026-03-14 — Phase 13: Third-Order Attack Surface & Exploitation Refinement
 
 **13.1: remoted XPC Deep Probe — CRITICAL FINDING:**
