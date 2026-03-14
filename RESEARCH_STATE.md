@@ -521,11 +521,11 @@
 - [x] Document findings — findings/os/lacontext-private-credential-probe.md, 2 probe tools, artifacts/lacontext-probe/
 
 ### 17.2 ISP (Image Signal Processor) Attack Surface Deep Dive
-- [ ] Enumerate ISP IOKit nodes, UserClients, and MMIO regions (67MB MMIO, 7 DARTs per Phase 3)
-- [ ] Test unprivileged access to ISP UserClients (cameracaptured is a conclave host)
-- [ ] Analyze ISP Exclave integration — 5 DART mappers, most complex coprocessor
-- [ ] Probe camera capture framework for unprivileged access paths (AVFoundation, CMIOExtension)
-- [ ] Document findings
+- [x] Enumerate ISP IOKit nodes, UserClients, and MMIO regions (67MB MMIO, 7 DARTs per Phase 3) — 67MB MMIO + 98KB + 16KB auxiliary, DART ID 0x13 with 16 SIDs (5 Exclave), 3 DART mappers, ISP FW v5.311, Exclave proxy with ISPEngine + ISPEngine_EDK services
+- [x] Test unprivileged access to ISP UserClients (cameracaptured is a conclave host) — AppleH16CamIn: ExclusiveAccess (cameracaptured holds lock). AppleT8110DART: Error. No ISP IOKit accessible from unprivileged.
+- [x] Analyze ISP Exclave integration — 5 DART mappers, most complex coprocessor — Exclave proxy with 2 services, 5 Exclave SIDs (0x04/05/08/09/03), 16 ANE integration functions, 17 SACA sensor access instances. cameracaptured is conclave-host.
+- [x] Probe camera capture framework for unprivileged access paths (AVFoundation, CMIOExtension) — **Device metadata leaked without TCC**: camera serial (DNMHNH003V20000VE9), uniqueID, 6 formats, connection state. Session starts (isRunning=YES) but 0 frames delivered — TCC blocks at data pipeline. CMIOExtensionProvider has 55 methods.
+- [x] Document findings — findings/os/isp-camera-attack-surface.md, 3 probe tools, artifacts/isp-probe/
 
 ### 17.3 AppleJPEG Driver Resource Exhaustion
 - [ ] Test JPEG driver UserClient resource limits — 8 connection types open, all selectors NotPrivileged

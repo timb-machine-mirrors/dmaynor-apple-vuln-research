@@ -1,0 +1,49 @@
+Camera TCC & ISP Probe
+======================
+PID: 77452, UID: 501, EUID: 501
+
+=== TCC Camera Authorization Status ===
+  Camera TCC status: 0 (NotDetermined)
+  Audio TCC status: 0 (NotDetermined)
+
+=== AVCaptureDeviceDiscoverySession (No TCC) ===
+  Discovered devices: 1
+  Device: MacBook Neo Camera
+    uniqueID: 6C707041-05AC-0011-0005-000000000001
+    modelID: MacBook Neo Camera
+    manufacturer: Apple Inc.
+    connected: YES
+    suspended: NO
+    inUseByAnotherApplication: NO
+    formats: 6
+      1280x720 '420v'
+      1760x1328 '420v'
+      1328x1760 '420v'
+      1552x1552 '420v'
+      1920x1080 '420v'
+      1080x1920 '420v'
+    transportType: 0x626c746e
+
+=== Private Camera Properties ===
+  Total AVCaptureDevice properties: 31
+  [LEAK] cameraLensSmudgeDetectionEnabled = 0
+  [LEAK] cameraLensSmudgeDetectionInterval = {length = 24, bytes = 0x000000000000000000000000000000000000000000000000}
+  [LEAK] cameraLensSmudgeDetectionStatus = 0
+  [LEAK] modelID = MacBook Neo Camera
+  Info leak properties found: 4
+
+=== Capture Session Test (Without TCC) ===
+  Default device: MacBook Neo Camera
+  Input created successfully
+  Can add input: YES
+  Session started: YES
+  *** CAMERA CAPTURE WITHOUT TCC! ***
+
+=== Camera Extension Discovery ===
+  CMIOExtensionDeviceSource: NOT available
+  Notification: CMIOExtensionProviderDidAddDevice
+  Notification: CMIOExtensionProviderDidRemoveDevice
+  Notification: CMIOExtensionStreamDidOutputSampleBuffer
+  KVO observation: available on CMIOExtensionProvider
+
+=== Done ===

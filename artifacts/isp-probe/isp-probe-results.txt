@@ -1,0 +1,96 @@
+ISP & Camera Attack Surface Probe
+===================================
+PID: 77451, UID: 501, EUID: 501
+
+=== ISP IOKit Service Probing ===
+  AppleH16CamIn: service FOUND (handle=6147)
+    type 0: 0xe00002c7 (ExclusiveAccess)
+  AppleH13CamIn: no matching service found
+  AppleH16CamInUserClient: no matching service found
+  AppleH13CamInUserClient: no matching service found
+  AppleISPDevice: no matching service found
+  AppleT8110DART: service FOUND (handle=3595)
+    type 0: 0xe00002c2 (Error)
+  IODARTClient: no matching service found
+  IODARTMapperClient: no matching service found
+
+=== DART-ISP Probing ===
+  Total DARTs found: 21
+
+=== Camera Property Enumeration via IORegistry ===
+  AppleH16CamIn: FOUND
+  FrontCameraModuleSerialNumString = DNMHNH003V20000VE9
+  FrontCameraExpected = true
+  FrontCameraActive = false
+  FrontCameraStreaming = false
+  ISPFirmwareVersion = 5.311
+  FrontIRStructuredLightProjectorSerialNumString = XXXXXXXX
+  FCClValidationStatus = Invalid
+  CmPMValidationStatus = Invalid
+  IOExclaveProxy = true
+  Total properties: 31
+    [INFO] FrontIRStructuredLightProjectorSerialNumString
+    [INFO] ISPFirmwareVersion
+    [INFO] FrontCameraModuleSerialNumString
+    [INFO] SavageDATFileStatus
+    [INFO] FCClValidationStatus
+    [INFO] FirmwareLoaded
+    [INFO] FrontCameraActive
+    [INFO] CmPMValidationStatus
+    [INFO] CmClValidationStatus
+    [INFO] YonkersDATFileStatus
+    [INFO] ISPFirmwareLinkDate
+
+=== ISP IOReport Channels ===
+  No IOReport channels found
+
+=== AVFoundation Camera Probing ===
+  Video capture devices: 1
+    Device: MacBook Neo Camera
+    uniqueID: 6C707041-05AC-0011-0005-000000000001
+    modelID: MacBook Neo Camera
+    manufacturer: Apple Inc.
+    position: 0
+    connected: YES
+    formats: 6
+    suspended: NO
+  Default video device: MacBook Neo Camera (6C707041-05AC-0011-0005-000000000001)
+  Audio capture devices: 1
+
+=== CoreMediaIO (CMIO) Extension Probing ===
+  CoreMediaIO framework: loaded
+  CMIOExtensionProvider: available
+    methods: 55
+    clientQueue
+    devices
+    connectedClients
+    _clientQueue_decrementPendingStreamStartCountForClientID:streamID:
+    _clientQueue_incrementPendingStartStreamCountForClientID:streamID:
+    _clientQueue_internalPropertyStatesForProperties:
+    _clientQueue_notifyDevicePropertiesChangedWithDeviceID:propertyStates:
+    _clientQueue_notifyIsRunningSomewhereForStream:
+    _clientQueue_notifyStreamPropertiesChangedWithStreamID:propertyStates:
+    _clientQueue_pendingStartStreamCountForClient:streamID:
+    _clientQueue_removePendingStartStreamCountForClient:streamID:
+    _clientQueue_sendSampleForStream:sample:
+    _clientQueue_startStreamForClientID:streamID:requestAudio:requestVideo:reply:
+    _performDeferredStreamStartsForClient:streamID:requestVideo:requestAudio:
+    availableDevicePropertiesForClientID:deviceID:reply:
+    availableStreamPropertiesForClientID:streamID:reply:
+    captureAsyncStillImageForClientID:streamID:uniqueID:options:reply:
+    consumeSampleBufferForStream:client:reply:
+    devicePropertyStatesForClientID:deviceID:properties:reply:
+    deviceStatesForClientID:deviceID:reply:
+    enqueueReactionEffectForClientID:streamID:reactionType:reply:
+    initWithSource:clientQueue:
+    notifyAvailableStreamsChangedWithDeviceID:streamIDs:
+    removeSystemStatusAttributionsForClient:stream:
+    setDevicePropertyValuesForClientID:deviceID:propertyValues:reply:
+    setStreamPropertyValuesForClientID:streamID:propertyValues:reply:
+    startStreamForClientID:streamID:reply:
+    stopStreamForClientID:streamID:reply:
+    streamPropertyStatesForClientID:streamID:properties:reply:
+  CMIOExtensionDevice: available
+  CMIOExtensionStream: available
+
+=== Done ===
