@@ -646,11 +646,11 @@
 - [x] Document findings — findings/os/dal-legacy-plugin-injection.md, 4 tools in tools/custom/dal-plugin-probe/
 
 ### 22.2 MTP Shared Memory Activation & Live Touch Data Extraction
-- [ ] Register notification port and callback via AppleMultitouchDevice sel 0 with correct scalar argument
-- [ ] Monitor 65KB shared memory region for changes during active trackpad use
-- [ ] If active: decode touch data format (coordinates, pressure, contact area, finger count)
-- [ ] Assess privacy implications — can sandboxed app read touch input without TCC?
-- [ ] Document findings
+- [x] Register notification port and callback via AppleMultitouchDevice sel 0 with correct scalar argument — notification port type 0 set up, sel 0-11 probed with scalars/structs, 0 notifications received. Shared memory STATIC (0 changes in 15s active trackpad use).
+- [x] MultitouchSupport.framework probe — framework loads, 13 symbols resolved, BUT MTDeviceCreateList and MTDeviceCreateFromService both SIGBUS. Framework requires daemon-side initialization.
+- [x] IOHIDManager trackpad monitoring — normal open BLOCKED by TCC (kIOReturnNotPermitted). Seize mode opens but 0 events delivered. TCC "Input Monitoring" required for data flow.
+- [x] Assess privacy implications — NOT EXPLOITABLE. Touch input properly gated via TCC on macOS 26. Shared memory maps but stays dormant without privileged initialization.
+- [x] Document findings — findings/os/mtp-shared-memory-activation.md, 4 tools in tools/custom/mtp-shmem-probe/
 
 ### 22.3 MT7932 WiFi Advanced Feature Probing
 - [ ] Test Apple80211 monitor mode IOCTLs from unprivileged (APPLE80211_IOC_SET_MONITOR_MODE and related)
