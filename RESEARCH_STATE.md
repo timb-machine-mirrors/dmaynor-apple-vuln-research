@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 15 — Deep IOKit & Daemon Exploitation
+## Current Phase: 16 — AKS Confused Deputy Exploitation & High-Value Primitive Refinement
 
 ---
 
@@ -484,3 +484,29 @@
 - [x] Probe with discovered message formats — what operations are accessible from unprivileged? — .exec endpoint: getFastGatekeeperOverrideModeEnabled returns SUCCESS (enabled=0) before auth kills connection. All other methods 4101/4099. .syspolicy base: immediate 4101. .kext: immediate invalidation.
 - [x] Test if any operation can query/modify Gatekeeper policy or TCC state — NO: write methods (setGatekeeperPolicy, addException, setDeveloperMode) all fail. One-shot read of override mode state only. TCC access requires entitlement.
 - [x] Document findings — findings/os/syspolicyd-xpc-protocol.md
+
+## Phase 16: AKS Confused Deputy Exploitation & High-Value Primitive Refinement
+
+### 16.1 AppleKeyStore Sel 8/32 Struct Format RE & SEP Operation Mapping
+- [~] Reverse-engineer sel 8 and sel 32 AKS operation from AppleKeyStore.framework — map to specific aks_* function, identify struct format
+- [ ] Build struct-aware probe for sel 8/32 with correct AKS input structs through bypassed gate (s[0]≥1)
+- [ ] Test if valid struct input can read key metadata, keybag state, or trigger SEP operations from unprivileged
+- [ ] Document findings
+
+### 16.2 AppleKeyStore Ungated SEP Selectors (17, 31, 35) Deep Probe
+- [ ] Map sel 17/31/35 to specific AKS operations via framework RE and XNU source analysis
+- [ ] Build structured probes with AKS TLV / keybag format for each ungated selector
+- [ ] Test if ungated paths can read or modify keystore state from unprivileged
+- [ ] Document findings
+
+### 16.3 configd SCDynamicStore WiFi Info Leak Exploitation
+- [ ] Enumerate all readable SCDynamicStore keys — full WiFi scan cache extraction, BSSID history, proxy config
+- [ ] Test if SCDynamicStoreSetValue can modify network configuration from unprivileged (route injection, DNS hijack)
+- [ ] Test WiFi scan cache timing — can we track device location via BSSID without Location Services permission?
+- [ ] Document findings
+
+### 16.4 remoted Device Info Leak & Identity Churn Analysis
+- [ ] Extract full device attestation from get_local_device_description (SerialNumber, UDID, ECID, hardware fuses)
+- [ ] Test identity churn rate — rapid delete+create cycles, measure impact on paired device connections
+- [ ] Probe remaining 30+ ERROR commands with corrected message formats (device context, UUID targeting)
+- [ ] Document findings
