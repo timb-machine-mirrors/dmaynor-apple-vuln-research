@@ -1,0 +1,77 @@
+SEP Endpoint Probe — Beyond AppleKeyStore
+==========================================
+
+=== SEP-Related IOKit Service Enumeration ===
+
+[CLOSED] AppleSEPManager                          type=0 err=0xe00002c2 (Error)
+[ABSENT] AppleSEPKeyStore                         (not registered)
+[OPEN]   AppleFDEKeyStore                         type=0 conn=4915
+         sels 0-31: 2 success, 0 notpriv, 0 badarg, 30 other
+[ABSENT] AppleSEPCredentialManager                (not registered)
+[CLOSED] AppleSSE                                 type=0 err=0xe00002c2 (Error)
+[ABSENT] AppleSKS                                 (not registered)
+[ABSENT] AppleSBIO                                (not registered)
+[ABSENT] AppleHDCP                                (not registered)
+[ABSENT] AppleSEPKeyStoreManager                  (not registered)
+[CLOSED] AppleCredentialManager                   type=0 err=0xe00002c2 (Error)
+[ABSENT] AppleKeyStoreUserClient                  (not registered)
+[ABSENT] AppleSEPManagerProxy                     (not registered)
+[CLOSED] ExclaveSEPManagerProxy                   type=0 err=0xe00002c7 (unknown)
+[OPEN]   AppleBiometricServices                   type=0 conn=5059
+         sels 0-31: 0 success, 0 notpriv, 0 badarg, 32 other
+[CLOSED] AppleMesaSEPDriver                       type=0 err=0xe00002c7 (unknown)
+[ABSENT] AppleMesaPlatinum                        (not registered)
+[ABSENT] AppleSecureStorageElement                (not registered)
+[ABSENT] AppleSIKAManager                         (not registered)
+[ABSENT] AppleARMTrustCache                       (not registered)
+[ABSENT] AppleDeviceIdentityStore                 (not registered)
+[ABSENT] AppleAttestationService                  (not registered)
+
+=== SEP IORegistry Properties ===
+
+AppleSEPManager: 16 properties
+  IOClass                                  = "AppleSEPManager"
+  CFBundleIdentifier                       = "com.apple.driver.AppleSEPManager"
+  IOProviderClass                          = "AppleA7IOPNub"
+  IOUserClientClass                        = "AppleSEPUserClient"
+  IOPlatformQuiesceAction                  = 89999
+  IOProbeScore                             = 0
+  IONameMatch                              = "iop-nub,sep"
+  IOMatchedAtBoot                          = YES
+  IOMatchCategory                          = "IODefaultMatchCategory"
+  SEPCameraDisable                         = NO
+  IONameMatched                            = "iop-nub,sep"
+  IOPersonalityPublisher                   = "com.apple.driver.AppleSEPManager"
+  sep-booted                               = YES
+  CFBundleIdentifierKernel                 = "com.apple.driver.AppleSEPManager"
+  HasXART                                  = YES
+
+--- SEP Endpoint Children ---
+  AppleSEPEndpoint                (0 instances)
+  AppleSEPKeyStore                (0 instances)
+  AppleKeyStore                   name=AppleKeyStore              endpoint-tag=(none)
+  AppleMesaSEPDriver              name=AppleMesaSEPDriver         endpoint-tag=(none)
+  AppleHDCPSEPDriver              (0 instances)
+  AppleSSEClient                  (0 instances)
+
+=== Security.framework SEP Operations ===
+
+--- SecKey Generation (Secure Enclave) ---
+  SEP key generation: SUCCESS
+  Public key: 65 bytes
+  SEP signing: SUCCESS (71 byte signature)
+
+--- Device Attestation ---
+  DeviceCheckInternal.framework: LOADED
+  DCAppAttestService: NOT FOUND
+
+--- DeviceCheck Public API ---
+  DCDevice.isSupported: YES
+
+=== Keychain SEP Operations (Unprivileged) ===
+
+--- Adding SEP-protected keychain item ---
+  SecItemAdd (SEP-protected): -34018 (other)
+
+--- Querying Secure Enclave keys ---
+  Secure Enclave keys: -25300 (none found)

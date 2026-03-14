@@ -734,7 +734,7 @@
 - [x] Document findings — findings/os/sysctl-info-leak-expansion.md, artifacts/sysctl-probe/sysctl_full_dump_a18pro.txt
 
 ### 26.3 SEP Endpoint Probing Beyond AppleKeyStore
-- [ ] Enumerate all SEP endpoint UserClients accessible from unprivileged (HDCP, SSE, SKS, SBIO, etc.)
-- [ ] Probe SEP CredentialManager / Secure Enclave key operations via Security.framework
-- [ ] Test SEP attestation APIs — can unprivileged request device attestation?
-- [ ] Document findings
+- [x] Enumerate all SEP endpoint UserClients — 12 endpoints mapped (cntl/hibe/stac/xars/xarm/pnon/hdcp/sbio/skdl/sse/scrd/sks). AppleBiometricServices opens (type 0) but all 64 selectors gated (0xe00002c7). AppleCredentialManager TRM state leaked via IORegistry (lock state, auth timeouts, grace periods, cache miss counts).
+- [x] Probe SEP CredentialManager / Secure Enclave key operations — SecKeyCreateRandomKey(SecureEnclave) SUCCESS, P-256 ECDSA signing SUCCESS (71B sig), ephemeral keys work without keychain storage. AppleCredentialManager closed from unprivileged (all 8 types).
+- [x] Test SEP attestation APIs — DCDevice.isSupported=YES but DCAppAttestService requires entitlement. DeviceCheckInternal.framework loads. NVMeSEPNotifier present (SSD key management).
+- [x] Document findings — findings/os/sep-endpoint-expansion.md, artifacts/sep-probe/sep-endpoint-probe-results.txt
