@@ -661,17 +661,17 @@
 
 ## Phase 23: WiFiAware XPC, LAContext Auth Bypass & CMIO Service Probing
 
-### 23.1 WiFiAware XPC Service Probing (wifid/sharingd)
-- [ ] Build XPC client to probe wifid WiFiAware endpoints — test publish/subscribe/datapath from unprivileged
-- [ ] Test WiFiAwarePublisher.startPublishing flow — what XPC calls does it make, what authorization is checked?
-- [ ] Probe sharingd WiFiAware integration — can unprivileged trigger NAN discovery/data exchange?
-- [ ] Document findings
+### 23.1 WiFiAware XPC Service Probing (wifip2pd)
+- [x] Build XPC client to probe wifip2pd WiFiAware endpoints — ALL 12 XPC endpoints accept connections from unprivileged (com.apple.wifip2pd, nan_transaction, nan_bonjour, awdl_transaction, CoreWiFi, endpoint_listener, UserNotification, nan, awdl, wifip2p, wifiAwarePairingService, wifiAwarePairedDevicesStore.cleanup)
+- [x] Test WiFiAwarePublisher.start flow — start() returns no exception, internal XPC connection succeeds, BUT daemon checks entitlements and calls publisher:failedToStartWithError: with sentinel 0x1. Required: com.apple.developer.wifi-aware OR com.apple.wifip2pd
+- [x] Probe WiFiAwareSubscriber and other classes — same pattern. WiFiAwareDataSession (59 methods), WiFiAwareDeviceCapabilities (17 methods), WiFiAwareInternetSharingConfiguration all instantiate but zeroed without daemon
+- [x] Document findings — findings/os/wifip2pd-xpc-attack-surface.md, 2 probe tools
 
 ### 23.2 LAContext Policy 4 WatchOnly Auth Bypass Investigation
-- [ ] Investigate why evaluatePolicy:4 (DeviceOwnerAuthenticationWithWatch) returns YES without paired Watch
-- [ ] Test if Policy 4 success can substitute for Policy 2 (biometric+passcode) in auth flows
-- [ ] Probe LAContext credential APIs — can setCredential with type 0 influence policy evaluation?
-- [ ] Document findings
+- [x] Investigate why evaluatePolicy:4 returns YES without paired Watch — CONFIRMED BUG: canEvaluatePolicy:4 returns YES but evaluatePolicy:4 returns -1004 (interactionRequired). Policy 3 correctly checks companion availability (err -11), Policy 4 skips this check. LADomainStateCompanion.availableCompanions is empty set, all companion hashes nil.
+- [x] Test if Policy 4 success can substitute for Policy 2 — NO: evaluatePolicy:4 never returns success without actual Watch. LOW severity UX bug only.
+- [x] Probe LAContext credential APIs — setCredential:type:0 accepts data, types 1-3 throw "Unknown credential type". Credential injection does NOT influence canEvaluatePolicy results for any policy.
+- [x] Document findings — findings/os/lacontext-policy4-watchonly-bypass.md
 
 ### 23.3 registerassistantservice CMIO XPC Probing
 - [ ] Reverse-engineer registerassistantservice binary — XPC protocol, message keys, service registration
