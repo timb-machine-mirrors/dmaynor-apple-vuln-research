@@ -702,10 +702,10 @@
 ## Phase 25: Continuity Audio Deep Exploitation, CMIO Debug Prefs & Jetsam Window
 
 ### 25.1 Continuity Audio Device Initialization + Publish Attempt
-- [ ] Build properly-initialized CMContinuityCaptureAudioDevice with initWithCapabilities:publishDevice:compositeDelegate:
-- [ ] Attempt publishDevice with non-nil audioDeviceUID — does it register a fake continuity audio device?
-- [ ] Test if registered device appears in CoreAudio device enumeration
-- [ ] Document findings
+- [x] Test initWithCapabilities:publishDevice:compositeDelegate: — accepts @(capabilities), B(publishDevice), @(delegate). NSDictionary input causes "dealloc unterminated device" on dealloc. Needs proper CMContinuityCaptureCapabilities type.
+- [x] Test audioDeviceUID manipulation — KVC setValue:forKey:"audioDeviceUID" SUCCEEDS on CMContinuityCaptureAudioDevice (sets arbitrary UID). No setAudioDeviceUID: setter.
+- [x] Test AudioInputReceiver streaming — **startStreamingForAudioDeviceUID:options: SUCCEEDS** with "BuiltInMicrophoneDevice" UID from unprivileged. _bringUpXPCConnectionToHelper + updateAvailableAudioDeviceUIDs all succeed. Anonymous NSXPCListener with helper delegate created.
+- [x] Check device registration — No new audio device appeared in CoreAudio (2 devices before and after). Publish path requires proper init. Document: tools/custom/cmio-probe/continuity_audio_publish.m
 
 ### 25.2 CMIO Debug Preference Activation Impact
 - [ ] Set CMIO_Debug/CMIOLogLevel/CMIO_DAL_Debug preferences and restart registerassistantservice — observe behavior change
