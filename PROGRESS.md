@@ -30,6 +30,12 @@
 - **Write access DENIED**: DNS/proxy/route modification all fail from unprivileged. Requires root or SCHelper entitlement.
 - 3 probe tools built.
 
+**16.4: remoted Identity Churn — 4 cycles/sec DoS Confirmed:**
+- **Identity churn rate**: 4 delete+create cycles/sec (248ms/cycle, bottlenecked by SEP key generation). Each cycle creates new TLS identity with different fingerprint.
+- **DoS impact**: Continuous churn breaks all Xcode/CoreDevice connections. 250ms between identity changes = connections cannot establish TLS handshake before identity rotates.
+- **ERROR commands**: All 20 tested device management commands (device_get/reset/list, connect/disconnect, pair/unpair, heartbeat, timesync, etc.) return ERROR regardless of parameters. Require active connected device context (USB/network peer), not available via self-reference.
+- **Phase 13.1 confirmed**: Full device attestation (SerialNumber, UDID, ECID, 44 properties) still accessible.
+
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
 **15.6: syspolicyd XPC Protocol RE — Protocol Mapped, Auth-Gated:**

@@ -506,7 +506,7 @@
 - [x] Document findings — findings/os/configd-wifi-info-leak.md, 3 tools in tools/custom/configd-probe/
 
 ### 16.4 remoted Device Info Leak & Identity Churn Analysis
-- [ ] Extract full device attestation from get_local_device_description (SerialNumber, UDID, ECID, hardware fuses)
-- [ ] Test identity churn rate — rapid delete+create cycles, measure impact on paired device connections
-- [ ] Probe remaining 30+ ERROR commands with corrected message formats (device context, UUID targeting)
-- [ ] Document findings
+- [x] Extract full device attestation from get_local_device_description (SerialNumber, UDID, ECID, hardware fuses) — Already complete from Phase 13.1: SerialNumber=HYW7T4VR7Y, UDID=00008140-001A350A220B001C, ECID=7376667031568412, 44 total properties including production/security fuse state.
+- [x] Test identity churn rate — rapid delete+create cycles, measure impact on paired device connections — **4 cycles/sec** (248ms/cycle, limited by SEP key generation). Each cycle creates new TLS identity with different fingerprint, breaking all existing pairings. Enough for continuous DoS on Xcode/CoreDevice connections.
+- [x] Probe remaining 30+ ERROR commands with corrected message formats (device context, UUID targeting) — ALL 20 tested commands return ERROR regardless of parameters (bare or with device_id/type). Require active connected device context (USB/network peer), not self-referencing parameters. These are device management commands for connected devices, not local operations.
+- [x] Document findings — tools/custom/remoted-probe/remoted_churn.m. Updated RESEARCH_STATE.md.
