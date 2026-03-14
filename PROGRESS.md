@@ -2,6 +2,33 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 23: WiFiAware XPC, LAContext Auth Bypass & CMIO Service Probing
+
+**23.1: WiFiAware XPC — 12 Endpoints Accept, Entitlement-Gated Operations:**
+- All 12 wifip2pd XPC endpoints accept connections from unprivileged (com.apple.wifip2pd, nan_transaction, nan_bonjour, awdl_transaction, CoreWiFi, endpoint_listener, UserNotification, nan, awdl, wifip2p, wifiAwarePairingService, wifiAwarePairedDevicesStore.cleanup)
+- WiFiAwarePublisher/Subscriber instantiate and start() without exception
+- Daemon checks entitlements at XPC handler level: requires `com.apple.developer.wifi-aware` OR `com.apple.wifip2pd`
+- Error callback uses sentinel value 0x1 instead of proper NSError
+- **PROPERLY GATED**: operations blocked without entitlement, correct security posture
+
+**23.2: LAContext Policy 4 canEvaluatePolicy Bug — Returns YES Without Watch:**
+- `canEvaluatePolicy:4` (DeviceOwnerAuthenticationWithWatch) returns YES on MacBook Neo with NO paired Apple Watch
+- `canEvaluatePolicy:3` (BiometricOrWatch) correctly returns NO with error -11 "No companion device"
+- `evaluatePolicy:4` returns error -1004 "User interaction required" — cannot actually succeed
+- LADomainStateCompanion.availableCompanions = empty set, all companion hashes nil
+- setCredential:type:0 accepts data but doesn't influence policy evaluation
+- **LOW severity UX bug**: apps may incorrectly offer Watch auth option
+
+**23.3: CMIO registerassistantservice — 6 XPC Endpoints, Camera Metadata Leak:**
+- All 6 XPC endpoints accept connections (4 CMIO registration + 2 continuity audio)
+- Camera device enumerable via CMIO C API: Device ID 35, UID `6C707041-05AC-0011-0005-000000000001`, model "MacBook Neo Camera"
+- CMIOObjectShow dumps full system object tree from unprivileged
+- CMIOObjectCreate blocked (kCMIOHardwareIllegalOperationError)
+- com.apple.cmio preferences writable from UID 501
+- CMIOExtensionProvider (55 methods) requires System Extension for device registration
+- Continuity audio XPC endpoints untested for protocol abuse
+- **MEDIUM**: rich broker service with TCC manager + launchd control entitlements
+
 ### 2026-03-14 — Phase 22: Legacy Plugin Injection, MTP Live Data & WiFi Advanced Features
 
 **22.1: Legacy DAL Camera Plugin Injection — Auto-Scan Removed, dlopen Works:**
