@@ -418,8 +418,8 @@
 - [ ] Document findings
 
 ### 13.3 MobileKeyBag Deeper Exploitation
-- [ ] Test MKBVerifyPasswordWithContext — does it accept password attempts from unprivileged?
-- [ ] Test MKBDeviceSetGracePeriod — can unprivileged modify the auto-lock grace period?
-- [ ] Test MKBKeyBagCreateWithData — custom keybag creation from unprivileged
-- [ ] Monitor lock_status Darwin notification token for real-time lock tracking
-- [ ] Document findings
+- [x] Test MKBVerifyPasswordWithContext — does it accept password attempts from unprivileged? — Function exists and begins execution (no entitlement check). Crashes in should_use_memento with empty context dict. Need correct context keys to reach password verification. Does NOT return permission denied.
+- [x] Test MKBDeviceSetGracePeriod — can unprivileged modify the auto-lock grace period? — CRASHES (SIGSEGV) with both empty dict and int args. NULL deref bug in framework, not exploitable.
+- [x] Test MKBKeyBagCreateWithData — custom keybag creation from unprivileged — Returns error with invalid data. MKBKeyBagUnlock returns error for handle 0.
+- [x] Monitor lock_status Darwin notification token for real-time lock tracking — All 5 notification tokens register successfully from unprivileged. Real-time monitoring works via notify_register_dispatch.
+- [x] Document findings — findings/os/mobilekeybag-deep-probe.md. 9 additional functions found inc MKBDeviceObliterateClassDKey (NOT called, destructive).
