@@ -748,13 +748,13 @@
 - [x] Document findings — findings/os/sandbox-profile-gap-analysis.md
 
 ### 27.2 kperf/kpc Hardware Performance Counter Access
-- [ ] Test kpc_get_counter_count, kpc_get_counters from unprivileged — which PMC classes are accessible?
-- [ ] Probe kperf_action / kperf_timer APIs — can unprivileged configure performance sampling?
-- [ ] Test if PMC data leaks cross-process information (cache misses, branch mispredictions, TLB)
-- [ ] Document findings
+- [x] Test kpc_get_counter_count, kpc_get_counters from unprivileged — which PMC classes are accessible? — kpc API fully blocked, kern.kpc/kperf sysctls REMOVED in macOS 26 (hardening), 2 fixed + 8 configurable = 10 PMCs per CPU
+- [x] Probe kperf_action / kperf_timer APIs — can unprivileged configure performance sampling? — NO: all kpc_set functions return -1, thread_selfcounts Mach trap has 6 accessible kinds (instructions, cycles, micro-architectural counters)
+- [x] Test if PMC data leaks cross-process information (cache misses, branch mispredictions, TLB) — YES: thread_selfcounts IPC ratios vary measurably with background workload (310 baseline vs 850 with worker). kdebug_signpost/kdebug_trace callable from unprivileged (trace injection). kern.monotonic.pmis readable (6059 PMIs)
+- [x] Document findings — findings/os/kperf-pmc-access.md, 4 tools in tools/custom/kperf-probe/
 
 ### 27.3 Apple Intelligence Planner Override Asset Tampering
-- [ ] Check file permissions on planner override assets (allowList.trie, catalog.db, useCases.pb) found in Phase 18.1
-- [ ] Test if MobileAsset override directory is writable — can crafted planner configs be injected?
-- [ ] Probe intelligenceflow planner behavior with modified plannerModelOverride and plannerMaxSteps prefs
-- [ ] Document findings
+- [x] Check file permissions on planner override assets (allowList.trie, catalog.db, useCases.pb) found in Phase 18.1 — 5 asset bundles in /System/Library/AssetsV2/, all root-owned SIP-protected. catalog.db has 1384 tool-calling dialog templates for 31 apps. AEA decryption keys + CDN URLs in world-readable XML manifest
+- [x] Test if MobileAsset override directory is writable — can crafted planner configs be injected? — NO direct asset replacement. BUT sideloadModelPath and IFPlannerOverrides.allowListPath prefs accept user-writable filesystem paths. User-writable dirs created at ~/Library/IntelligenceFlow/{models,overrides}/
+- [x] Probe intelligenceflow planner behavior with modified plannerModelOverride and plannerMaxSteps prefs — All 6 planner prefs writable (agenticPlannerEnabled=true, plannerMaxSteps=100, plannerType=agentic, sideloadModelPath=user-path). intelligenceflowd runs as LaunchAgent (user level), reads this domain
+- [x] Document findings — findings/os/intelligence-planner-asset-tampering.md, artifacts/intelligence-assets/

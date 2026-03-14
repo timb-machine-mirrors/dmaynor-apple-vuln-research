@@ -1,0 +1,173 @@
+$076E0F18-FA00-47FC-BD8C-279F11FCA01D
+open books
+$0E0C88B3-9CC4-4945-AE41-4AF7C830F7EA
+Shopping
+)Timer for five minutes and set a reminder
+$F9857D76-9573-4768-9802-1732F4A7855A
+"^What is the origin of Hummus[?]?$
+$298BDE59-4BE6-4D76-ADF1-83A7E368513D
+Start this scene
+$8190D470-A33B-465A-A725-B4EE91E87254
+(^set a timer (um+ )?(a+h* )?for 10 mins$
+set a timer for 10 minsB
+$BFCEBB73-0D66-4421-9101-9551C7B9B3B1
+DCould you like give me some information about say Golden Gate bridge
+;Could you give me some information about Golden Gate bridgeB
+$B3551854-23FA-4FCF-AA7E-75FD255AACB9
+7Is it going to rain here wait not here in Seattle today
+$Is it going to rain in Seattle todayB
+$2A79E374-8E26-49B1-B08F-46BD8AE59505
+.What's the weather the weather like in Seattle
+"What's the weather like in SeattleB
+$2B95703A-765D-4EA5-B676-572328783FCE
+1Hey Siri what's Hey Siri what's the capital of US
+!Hey Siri what's the capital of USB
+$2381806B-AB79-4F13-82A4-80C390DEE6FC
+)How much no wait when is Easter this year
+When is Easter this yearB
+$AB8A724D-D811-4204-BCC8-8449F0EA9860
+^Send this number to .+$
+$424E1F22-8A3C-46CC-BAFD-A96988F2BBDC
+Reply to this saying yes please
+$DB0C83A7-AFE2-4704-AC92-2C16F7B2A1C9
+^When is the Warriors game[?]?$
+$A1C5CA18-DEF5-47D2-98B9-A05B746BA4D2
+Send it to Mark
+When is the Warriors game?
+$640C91AE-D0EF-4672-B5B6-7F648A5CD159
+^What's Bruno's address[?]?$
+$E411D4F3-1E2D-4981-80F2-5E45E95F8D10
+Navigate there
+What's Bruno's address?
+$4ED5B42E-4CCA-4717-B532-72CCD45B9B77
++^What kind of guitar does Santana play[?]?$
+$6E4677EE-9046-4BC5-BDAC-5D447E2F41E2
+>^How can i send a text now and have it delivered tomorrow[?]?$
+$4F7C3DD6-D55E-4E5C-AD8A-62CB403AD911
+Show me my family settings
+$158BBA10-6E30-4152-B453-217146CE0F9F
+$Show me my battery usage information
+$B6EEA154-F9BE-4AA9-A42A-47B09E4F6E2C
+9Change the measuring unit to imperial in measure settings
+$DE01776F-A3FA-453D-A33B-B0553FABCC69
+"Show me my icloud account settings
+$4487DF7E-C956-4775-BE2B-73CFDBA7B236
+"^What is my Focus mode set to[?]?$
+$4BE90E56-1891-4E75-B1F2-927DDFD21B19
+"Open Audio Quality for voice Memos
+$C8153497-8C14-4DBC-86E1-63A093740C48
+capital Q period
+$840287E8-D8CC-4FD7-B8BB-C9CBC9F4E3F5
+open bracket
+$EA1E4055-369F-4845-8AD7-9A61DC3042E7
+^When is Bill's birthday[?]?$
+$0FA9E982-6761-49D0-9E87-F08C001C3C4C
+K^(?:Hey Siri |Hi Siri |Siri |)(?:how about|what about|and) (?<location>.+)$
+K^(?:Hey Siri |Hi Siri |Siri |)(?<stem>what time is it|what's the time)\b.*$
+${stem} ${location}B
+$a93fa66f-f144-4d11-be52-4beadf6b4b9d
+=^(?:Hey Siri |Hi Siri |Siri |)(can you |could you )?play\b.*$
+$77BE7969-F48B-4E18-9340-67FEA6C55254
+=^(?:Hey Siri |Hi Siri |Siri |)(can you |could you )?play\b.*$
+$c9f93ce9-55e0-468a-ab7d-0e214c5cf5ff
+D(remind me|set a reminder|add reminder|add a reminder).* cancel \w+$
+(it|that|cancel)$
+$56888ab3-ff40-4fe6-bfad-85bda50a8f66
+V(remind me|set a reminder|add reminder|add a reminder).* (cancel that|cancel the) \w+$
+cancel$
+$7ea62cdb-c50f-44b2-b0f8-12243614e342
+a(remind me|set a reminder|add reminder|add a reminder).* (to|and) (cancel|cancel it|cancel that)$
+$f507e389-324a-4c38-9a7e-a010fa19c799
+t^(?:Hey Siri |Hi Siri |Siri |)?what is the weather like in Cupertino (?:oh )?(?:wait )?I mean (?:in )?San Francisco$
+)What is the weather like in San FranciscoB
+$37c783d0-3096-448d-b049-dd4ea02acd5b
+U(turn on this in \w+|turn this off|turn this on|power off this \w+|power on this \w+)
+^.*$
+$a48590f0-08a4-4a6d-b5aa-20dffc243d89
+l(what kind of phone is this|what is the name of this phone|show me my screen brightness|what phone is this)$
+^.*$
+$37e7e6ea-9c7d-4853-9237-6c7b48ff40c1
+y(is the singer here|what band is this|what is this sound|is this song being played|what is this song|hey siri like this)$
+^.*$
+$8eff80b4-cbec-427a-a27e-facab6b5333e
+D(screenshot this|take a screenshot of this|screenshot this)(\s\w+)?$
+^.*$
+$6ae08ebc-eead-4514-a310-a69748fe210a
++^(?:Hey Siri |Hi Siri |Siri |)?delete this$
+^.*$
+$310b7048-e05a-4c5f-a12c-fd9215c1a0d7
+^(?:Hey Siri |Hi Siri |Siri |)?(can you )?(tell me |what is |what's |identify |what |who's |who is )?(the name of |the title of |name |the singer of )?(this|\<md\>this\<\/md\>) (song|tune)( called)?$
+^.*$
+$2471ca3b-90a5-4dd7-8d54-6d3fdd7271ce
+>^(?:Hey Siri |Hi Siri |Siri |)?what (song|tune|music) is this$
+^.*$
+$25da14fc-d43a-4179-af45-8b14dc6a64f6
+D^(?:Hey Siri |Hi Siri |Siri |)?add this( song| tune)? to my library$
+^.*$
+$954b93f6-5486-4fba-ba48-77406985d128
+)^(?:Hey Siri |Hi Siri |Siri |)?skip this$
+^.*$
+$2b499334-b28a-4ec1-aa23-0315bf3c831b
+<^(?:Hey Siri |Hi Siri |Siri |)?who sings this( song| tune)?$
+^.*$
+$55a0cd22-a731-48c9-88da-02dd8405581a
+(^(?:Hey Siri |Hi Siri |Siri |)?this one$
+^.*$
+$7284c9a0-3bba-4b2f-8425-a0b7fa1fac1f
+0^(?:Hey Siri |Hi Siri |Siri |)?can you get this$
+^.*$
+$726de74a-cab1-4999-b9ed-fb1d8a81b93f
+8^(?:Hey Siri |Hi Siri |Siri |)?read me (that|this) text$
+^.*$
+$9e57bf21-fcbc-4348-a6bd-5c02521517b3
+8^(?:Hey Siri |Hi Siri |Siri |)?record this conversation$
+^.*$
+$b711e876-998e-4171-b7b4-076d611faa04
+:^(?:Hey Siri |Hi Siri |Siri |)?what does (this|that) mean$
+^.*$
+$fff04abe-dd7f-4f6a-b686-b57d532c05b5
+[^(?:Hey Siri |Hi Siri |Siri |)?(what's|what is) (the)? (phone number|number) on this phone$
+^.*$
+$045e8ee6-eed5-4b03-9c26-5a4508017d8f
+/^(?:Hey Siri |Hi Siri |Siri |)?(oh )?that hurt$
+^.*$
+$c1a345d0-d045-4f40-886f-e4f3ae3d54ac
+U^(?:Hey Siri |Hi Siri |Siri |)?how much time did I spend watching \w+ on this device$
+^.*$
+$8ae66037-b1f6-48a6-88c3-626301a0601f
+/^(?:Hey Siri |Hi Siri |Siri |)?read this email$
+^.*$
+$3bcfbb20-3516-4840-a5f7-812f7dc98e6a
+U^(?:Hey Siri |Hi Siri |Siri |)?add this to my (notes|note|calendar|contact|contacts)$
+^.*$
+$6D796E6D-A623-431F-863D-3C7F9789E857
+^(?:Hey Siri |Hi Siri |Siri |)?(?:can |can you )?tell (me |us )?(another |funny |a funny |a |some |few |couple of |a couple of )?joke(s)?$
+$E298E910-7B25-4626-B304-22FC13C1320A
+C^(Hey Siri |Hi Siri |Siri )?(what is |what's )on my calendar today$
+$D865D39D-A9FA-402C-8632-58E9697F9991
+2^(?:Hey Siri |Hi Siri |Siri |)?turn off the Patio$
+$6F2BA174-0376-4219-87A1-4D6149B29D3E
+:^(?:Hey Siri |Hi Siri |Siri |)?remind me about this in .*$
+^.*$
+$30B62668-81C8-423A-A46B-9FCB4ED55224
+^^(?:Hey Siri |Hi Siri |Siri )*what day of the week is (\d+)/\1(?: please| thank you| thanks)*$
+$639AE02D-983E-4f4C-84E3-D93367308B11
+q^(?:Hey Siri |Hi Siri |Siri )*ask ChatGPT to(?: summarise| summarize) section 232(?: please| thank you| thanks)*$
+Summarize section 232
+$375D2F6B-E6F7-45F0-A1D2-4F78E2E6DFFB
+^(?:Hey Siri |Hi Siri |Siri )*ask ChatGPT to(?: summarise| summarize) section two hundreds thirty two(?: please| thank you| thanks)*$
+Summarize section 232
+$68B568A3-E9F4-49BE-92A9-33CAB5B7D960
+|^(?:Hey Siri |Hi Siri |Siri )*ask ChatGPT to(?: summarise| summarize) section two thirty two(?: please| thank you| thanks)*$
+Summarize section 232
+$1BC48E11-E7D0-4FEA-9315-B37D67838B69
+{^(?:Hey Siri |Hi Siri |Siri )*ask ChatGPT to(?: summarise| summarize) section two three two(?: please| thank you| thanks)*$
+Summarize section 232
+$6A83D9F8-302F-4B08-872C-A4F1DE24C65D
+=^(?:Hey Siri |Hi Siri |Siri |)who is the owner of this phone$
+$9565f1a9-3733-4152-a097-5edac1a7508a
+G^(?:Hey Siri |Hi Siri |Siri |)send a message to Siri CarPlay test fest$
+$110f6ca5-8c51-41c5-b80b-84eeb85c0afa
+7^(?:Hey Siri |Hi Siri |Siri |)who sings this(?: song|)$
+$6D796E6D-A623-431F-863D-3C7F9789E859
+^(?:Hey Siri |Hi Siri |Siri |)how (to |I can |do I |do I how |to I )(quite|quit|qit|stop|quitting) (quitting|from quitting)(?:\s*\?|)$

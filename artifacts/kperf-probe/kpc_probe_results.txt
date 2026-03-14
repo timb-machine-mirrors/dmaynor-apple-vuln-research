@@ -1,0 +1,41 @@
+kpc_probe — Hardware Performance Counter Access Test
+pid: 6335  uid: 501  euid: 501
+============================================================
+
+=== PMU Version ===
+  PMU version: 0 (ERROR/unsupported)
+
+=== Counter Counts ===
+  FIXED counters: 2
+  CONFIGURABLE counters: 8
+  POWER counters: 0
+  RAWPMU counters: 0
+  ALL classes total counters: 10
+  FIXED config registers: 0
+  CONFIGURABLE config registers: 8
+  POWER config registers: 0
+  RAWPMU config registers: 0
+
+=== Counting State ===
+  kpc_get_counting(): 0 (0x0)
+  kpc_get_thread_counting(): -1 (0xffffffff)
+
+=== Force All Counters (privilege test) ===
+  kpc_force_all_ctrs_get(): -1
+  [BLOCKED] kpc_force_all_ctrs_set(1): returned -1 (expected — requires root/entitlement)
+
+=== Enable Counting (privilege test) ===
+  [BLOCKED] kpc_set_counting(FIXED): returned -1
+  [BLOCKED] kpc_set_counting(CONFIGURABLE): returned -1
+  [BLOCKED] kpc_set_thread_counting(): returned -1
+
+=== Read PMC Configuration ===
+  [BLOCKED] kpc_get_config(FIXED): returned -1
+  [BLOCKED] kpc_get_config(CONFIGURABLE): returned -1
+
+=== Write PMC Configuration (privilege test) ===
+  [BLOCKED] kpc_set_config(CONFIGURABLE): returned -1
+
+=== Read Counter Values ===
+  [BLOCKED] kpc_get_cpu_counters(current): returned -1
+  [BLOCKED] kpc_get_cpu_counters(all CPUs): returned -1

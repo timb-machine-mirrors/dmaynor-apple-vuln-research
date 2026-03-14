@@ -1,0 +1,57 @@
+kpc_probe2 — Supplementary Tests
+pid: 6455  uid: 501  euid: 501
+============================================================
+
+=== thread_selfcounts (Mach trap) ===
+  Calling thread_selfcounts(1)...
+  thread_selfcounts(1) returned 0 (errno=0)
+  thread_selfcounts(1) #2 returned 0
+  [ACCESSIBLE] thread_selfcounts works from unprivileged!
+  Before work:  instructions=23744876  cycles=22386564
+  After work:   instructions=174134789  cycles=54539118
+  Delta:        instructions=150389913  cycles=32152554
+
+=== Sysctl: kern.kpc namespace ===
+  [BLOCKED] kern.kpc.counter_count: No such file or directory
+  [BLOCKED] kern.kpc.counting: No such file or directory
+  [BLOCKED] kern.kpc.config_count: No such file or directory
+  [BLOCKED] kern.kpc.thread_counting: No such file or directory
+  [BLOCKED] kern.kpc.force_all_ctrs: No such file or directory
+  [BLOCKED] kern.kpc.pmu_version: No such file or directory
+
+  --- sysctl write tests ---
+  [BLOCKED] kern.kpc.counting write: No such file or directory
+  [BLOCKED] kern.kpc.thread_counting write: No such file or directory
+  [BLOCKED] kern.kpc.force_all_ctrs write: No such file or directory
+
+=== Sysctl: kern.kperf namespace ===
+  [BLOCKED] kern.kperf.state: No such file or directory
+  [BLOCKED] kern.kperf.sampling: No such file or directory
+  [BLOCKED] kern.kperf.reset: No such file or directory
+  [BLOCKED] kern.kperf.blessed_pid: No such file or directory
+  [BLOCKED] kern.kperf.blessed_preempt: No such file or directory
+
+=== Sysctl: kern.monotonic namespace ===
+  [PASS] kern.monotonic.task_thread_counting: readable, 4 bytes = 1 (0x1)
+  [PASS] kern.monotonic.supported: readable, 4 bytes = 1 (0x1)
+  [PASS] kern.monotonic.retrograde_updates: readable, 8 bytes = 0 (0x0)
+  [BLOCKED] kern.monotonic.kdebug_test: Invalid argument
+  [PASS] kern.monotonic.pmis: readable, 8 bytes = 6059 (0x17ab)
+  [PASS] kern.monotonic.debug: readable, 4 bytes = 0 (0x0)
+
+=== Sysctl: kern.kdebug namespace ===
+  [BLOCKED] kern.kdebug.oldest_time: No such file or directory
+
+=== kdebug_signpost / kdebug_trace ===
+  kdebug_signpost(): 0 (errno=0: ok)
+  kdebug_trace(): 0 (errno=0: ok)
+
+=== mach_absolute_time (baseline) ===
+  mach_absolute_time delta: 29786 ticks
+
+=== Commpage PMC access ===
+  [INFO] Commpage PMC access requires further reverse engineering
+  [INFO] Known commpage base on arm64: 0xFFFFFC000
+
+============================================================
+kpc_probe2 complete
