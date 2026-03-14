@@ -1,0 +1,8 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-14 19:05:44.838 Df kernel[0:c10] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
+2026-03-14 19:05:44.840 Df kernel[0:1eb18] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-14 19:05:44.842 Df kernel[0:1eb18] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-14 19:05:50.955 Df kernel[0:4da99] udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 0)
+so_gencnt: 168564 so_state: 0x0100 process: Code Helper:66315 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0
+2026-03-14 19:05:50.955 Df kernel[0:4da99] udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 0)
+so_gencnt: 168564 so_state: 0x0100 process: Code Helper:66315 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x)
