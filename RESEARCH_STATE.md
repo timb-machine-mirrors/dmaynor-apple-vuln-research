@@ -586,7 +586,7 @@
 - [x] Document findings — tools/custom/kernel-leak-probe/zone_info_probe.c. VERDICT: zone counts are side-channel (operational fingerprint, not KASLR defeat). Apple hardened size/address fields but left counts accessible.
 
 ### 19.4 XPC Service Crash-Throttle DoS Amplification
-- [ ] Enumerate all XPC services with launchd throttle behavior (ANECompilerService pattern: 16 crashes → 640s throttle)
-- [ ] Test crash amplification on high-value services — can rapid XPC connections crash security-critical services?
-- [ ] Measure throttle recovery times — how long are services unavailable after crash cascade?
-- [ ] Document findings — XPC crash-throttle DoS assessment
+- [x] Enumerate all XPC services with launchd throttle behavior (ANECompilerService pattern: 16 crashes → 640s throttle) — Probed 30 XPC services. Only 3 return replies (trustd, remoted, analyticsd). 7 accept then INTERRUPT (secinitd, sandboxd, storagekitd 141ms, appleneuralengine, aneuserd, applekeystored, UsageTrackingAgent). 20 immediately INVALID. Connection rates: remoted 14K/sec, aned 11K/sec, configd 32K/sec.
+- [x] Test crash amplification on high-value services — can rapid XPC connections crash security-critical services? — NO: 100 rapid connections to aned at 5.7K/sec = all INTERRUPTED, no crashes. aned handles malformed messages gracefully (reject without crash). Only ANECompilerService has confirmed crash (Espresso NULL deref under load, from Phase 12.3). No new crashable services found.
+- [x] Measure throttle recovery times — how long are services unavailable after crash cascade? — ANECompilerService throttle doubles per crash: 10→20→40→80→160→320→640s (max). It's an embedded XPC service (not standalone launchd), so throttle is XPC-internal. Service unavailable for up to 640s after 16 crashes. Other services: no crashes induced = no throttle to measure.
+- [x] Document findings — tools/custom/xpc-crash-probe/xpc_throttle_probe.m. VERDICT: XPC crash-throttle DoS limited to ANECompilerService (confirmed Phase 12.3). Most services reject unauthorized messages without crashing. DoS is per-service, not system-wide.
