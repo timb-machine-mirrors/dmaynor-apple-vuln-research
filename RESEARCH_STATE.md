@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 24 — Continuity Audio, CMIO Preference Injection & IOReport Covert Channel
+## Current Phase: 25 — Continuity Audio Deep Exploitation, CMIO Debug Prefs & Jetsam Window
 
 ---
 
@@ -698,3 +698,23 @@
 - [x] Benchmark channel — Total interrupt deltas: idle ~250K-322K, active I/O ~271K-293K. High variance (~30%) across all channels means total-interrupt approach has poor SNR. NVMe-specific channels not visible in interrupt stats (different group).
 - [x] Assess feasibility — IOReport covert channel FEASIBLE in principle (per Phase 21 findings: per-subsystem deltas show clear activity) but practical channel requires per-device interrupt monitoring (not total). GPU workload modulation (gfx-asc 450-800 idle range) or CPU P-state forcing (ECPU v1-v6) would give better SNR than NVMe I/O.
 - [x] Document findings — tools/custom/ioreport-probe/ioreport_covert_channel.m
+
+## Phase 25: Continuity Audio Deep Exploitation, CMIO Debug Prefs & Jetsam Window
+
+### 25.1 Continuity Audio Device Initialization + Publish Attempt
+- [ ] Build properly-initialized CMContinuityCaptureAudioDevice with initWithCapabilities:publishDevice:compositeDelegate:
+- [ ] Attempt publishDevice with non-nil audioDeviceUID — does it register a fake continuity audio device?
+- [ ] Test if registered device appears in CoreAudio device enumeration
+- [ ] Document findings
+
+### 25.2 CMIO Debug Preference Activation Impact
+- [ ] Set CMIO_Debug/CMIOLogLevel/CMIO_DAL_Debug preferences and restart registerassistantservice — observe behavior change
+- [ ] Set AllowScreenCaptureDevices preference — does it enable screen capture without TCC?
+- [ ] Test if camera-override-history-set-override prefs influence which camera is selected by default
+- [ ] Document findings
+
+### 25.3 IOSurface Jetsam + secinitd Sandbox Initialization Window
+- [ ] Measure time between secinitd kill (via IOSurface memory pressure) and restart
+- [ ] Test if process launched during secinitd downtime starts without sandbox initialization
+- [ ] Monitor sandbox enforcement status of newly-launched processes during window
+- [ ] Document findings
