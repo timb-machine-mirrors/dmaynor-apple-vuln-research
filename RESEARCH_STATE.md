@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 22 — Legacy Plugin Injection, MTP Live Data & WiFi Advanced Features
+## Current Phase: 23 — WiFiAware XPC, LAContext Auth Bypass & CMIO Service Probing
 
 ---
 
@@ -658,3 +658,23 @@
 - [x] Test packet injection IOCTLs — NOT available. No injection symbols in Apple80211.framework. DriverKit architecture prevents direct frame injection via legacy IOCTLs. IOSkywalkInterface all types NotPrivileged.
 - [x] WiFi architecture mapped — 4 WLAN interfaces (Infra/SoftAP/AWDL/LowLatency), 24 IO80211APIUserClient instances, wlan-debug UART, 331 channels (WiFi 6E with 229 6GHz channels). DEV/MFG firmware present but unreachable via IOCTLs.
 - [x] Document findings — findings/os/mt7932-wifi-advanced-features.md, 2 tools in tools/custom/wifi-advanced-probe/
+
+## Phase 23: WiFiAware XPC, LAContext Auth Bypass & CMIO Service Probing
+
+### 23.1 WiFiAware XPC Service Probing (wifid/sharingd)
+- [ ] Build XPC client to probe wifid WiFiAware endpoints — test publish/subscribe/datapath from unprivileged
+- [ ] Test WiFiAwarePublisher.startPublishing flow — what XPC calls does it make, what authorization is checked?
+- [ ] Probe sharingd WiFiAware integration — can unprivileged trigger NAN discovery/data exchange?
+- [ ] Document findings
+
+### 23.2 LAContext Policy 4 WatchOnly Auth Bypass Investigation
+- [ ] Investigate why evaluatePolicy:4 (DeviceOwnerAuthenticationWithWatch) returns YES without paired Watch
+- [ ] Test if Policy 4 success can substitute for Policy 2 (biometric+passcode) in auth flows
+- [ ] Probe LAContext credential APIs — can setCredential with type 0 influence policy evaluation?
+- [ ] Document findings
+
+### 23.3 registerassistantservice CMIO XPC Probing
+- [ ] Reverse-engineer registerassistantservice binary — XPC protocol, message keys, service registration
+- [ ] Test if unprivileged can register virtual camera devices via XPC to registerassistantservice
+- [ ] Probe CMIOObjectCreate/CMIOObjectsPublishedAndDied paths from unprivileged
+- [ ] Document findings
