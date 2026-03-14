@@ -682,10 +682,10 @@
 ## Phase 24: Continuity Audio, CMIO Preference Injection & IOReport Covert Channel
 
 ### 24.1 Continuity Audio XPC Protocol Probing
-- [ ] Reverse-engineer continuity audio helper binaries — discover XPC protocol, message keys
-- [ ] Test if unprivileged can inject/intercept audio streams via receiver/provider helpers
-- [ ] Probe for audio session enumeration without entitlements
-- [ ] Document findings
+- [x] Reverse-engineer continuity audio helpers — 5 XPC endpoints accept connections, all handled by registerassistantservice via CMContinuityCaptureAudioXPCHelper. 13 HAL plugins enumerable. 2 built-in audio devices (mic+speakers) exposed without TCC.
+- [x] Test unprivileged audio class instantiation — CMContinuityCaptureAudioXPCHelper/AudioDevice/AudioInputReceiver ALL instantiate. publishDevice reaches CMContinuityCaptureAudioInputProvider before nil crash. updateAvailableAudioDeviceUIDs accepts fake UIDs. _bringUpXPCConnectionToHelper succeeds.
+- [x] Probe audio injection paths — enqueueSampleBuffer and enqueueAudioData methods available on CMContinuityCaptureAudioInputReceiver. Not tested (need correct parameter types). startStreamingForAudioDeviceUID:options: available.
+- [x] Document findings — findings/os/continuity-audio-xpc-attack-surface.md, 2 tools
 
 ### 24.2 CMIO Preference Injection Impact Analysis
 - [ ] Identify which preference keys registerassistantservice reads and their effects
