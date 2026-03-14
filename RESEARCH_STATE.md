@@ -500,10 +500,10 @@
 - [x] Document findings — Updated RESEARCH_STATE.md, tools/custom/keystore-neo-probe/aks_ungated_probe.c
 
 ### 16.3 configd SCDynamicStore WiFi Info Leak Exploitation
-- [ ] Enumerate all readable SCDynamicStore keys — full WiFi scan cache extraction, BSSID history, proxy config
-- [ ] Test if SCDynamicStoreSetValue can modify network configuration from unprivileged (route injection, DNS hijack)
-- [ ] Test WiFi scan cache timing — can we track device location via BSSID without Location Services permission?
-- [ ] Document findings
+- [x] Enumerate all readable SCDynamicStore keys — 75 keys total (4 WiFi, 44 network, 5 DNS, 3 proxy, 19 other). Router MAC, all IPs, subnet, proxy config, network signature hash all readable.
+- [x] Test if SCDynamicStoreSetValue can modify network configuration from unprivileged (route injection, DNS hijack) — ALL WRITES DENIED. Test key, DNS modification, proxy modification all fail. Requires root or SCHelper entitlement.
+- [x] Test WiFi scan cache timing — can we track device location via BSSID without Location Services permission? — **YES**: CachedScanRecord (6KB NSKeyedArchiver bplist) leaks connected AP's real BSSID (0:5f:67:6f:1b:1d) and SSID ("BigRed") + router model ("Archer AX10000"). CoreWLAN API properly redacts these but SCDynamicStore doesn't. Additionally, 85 nearby WiFi networks' channel+RSSI visible = location fingerprint.
+- [x] Document findings — findings/os/configd-wifi-info-leak.md, 3 tools in tools/custom/configd-probe/
 
 ### 16.4 remoted Device Info Leak & Identity Churn Analysis
 - [ ] Extract full device attestation from get_local_device_description (SerialNumber, UDID, ECID, hardware fuses)

@@ -21,6 +21,15 @@
 - **SEP DoS vector**: 15K calls/sec sustained, NO rate limiting. Each call ties up SEP for ~65us. Could degrade KeyStore responsiveness for legitimate operations (login, biometric auth, keychain access).
 - **Sel 17 lazy init**: First call 5398us (vs ~70us subsequent), confirming SEP session establishment.
 
+**16.3: configd SCDynamicStore WiFi Info Leak — BSSID Privacy Bypass:**
+- **Connected AP BSSID leaked**: CachedScanRecord (6KB NSKeyedArchiver bplist) embeds real BSSID `0:5f:67:6f:1b:1d` and SSID "BigRed". Top-level AirPort state properly zeroes BSSID to `020000000000`, but archived inner data isn't redacted.
+- **Privacy bypass path**: CoreWLAN `cachedScanResults` properly returns null BSSIDs. SCDynamicStore `CachedScanRecord` bypasses this redaction — different code paths, inconsistent privacy enforcement.
+- **85 nearby WiFi networks**: channel + RSSI values readable via CoreWLAN (SSIDs/BSSIDs properly redacted). Location fingerprint possible.
+- **Router details leaked**: model "Archer AX10000", manufacturer "TP-Link", WPS probe response details, security capabilities.
+- **75 SCDynamicStore keys readable**: router MAC, all local IPs, IPv6 addresses, subnet, proxy config, network signature hash.
+- **Write access DENIED**: DNS/proxy/route modification all fail from unprivileged. Requires root or SCHelper entitlement.
+- 3 probe tools built.
+
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
 **15.6: syspolicyd XPC Protocol RE — Protocol Mapped, Auth-Gated:**
