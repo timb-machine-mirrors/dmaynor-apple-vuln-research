@@ -1,0 +1,26 @@
+=== AppleMultitouchDevice Shared Memory Monitor ===
+
+Mapped 65588 bytes at 0x1028b0000
+
+--- Header Analysis ---
+  [0x00] u32: 0x00010004 (65540)
+  [0x04] u32: 0x00000000 (0)
+  [0x08] u32: 0x00000000 (0)
+  [0x0C] u32: 0x00000000 (0)
+  [0x10] u32: 0x00000000 (0)
+
+--- Non-Zero Region Scan ---
+  Non-zero bytes: 2 / 65588
+  First non-zero at: 0x0
+  Last non-zero at: 0x2
+  Non-zero data:
+    [0x0000]=04 [0x0002]=01 
+
+--- Monitoring for Changes (5 seconds) ---
+Touch the trackpad to test...
+
+
+--- Final Non-Zero Scan ---
+  Non-zero bytes: 2 / 65588
+
+=== Complete ===

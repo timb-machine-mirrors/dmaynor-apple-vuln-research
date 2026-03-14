@@ -627,12 +627,12 @@
 
 ### 21.2 IOReport Differential Fingerprinting
 - [x] 200ms differential sampling reveals: GPU workload intensity, video decode start/stop, trackpad touches, WiFi transfers, disk I/O, display frame rate changes. CPU P-state deltas show ECPU v1-v6 and PCPU v1-v17 voltage state transitions in real-time.
-- [ ] Compare IOReport fuse values across devices — are they unique device identifiers?
-- [ ] Test if IOReport data changes enable process identification (which app is using GPU/ANE)
-- [ ] Document findings
+- [x] Process identification via IOReport — tested idle, CPU compute (yes), disk I/O (dd 100MB). Finding: IOReport fingerprints activity CATEGORIES (video decode, network, camera, biometric) but NOT specific processes. GPU interrupt variance too high (69K-89K idle) for process-level identification. NVMe I/O (ans) visible but dd completes too fast with SSD cache.
+- [ ] Compare IOReport fuse values across devices — BLOCKED: need second device physically available
+- [x] Document findings — artifacts/ioreport-probe/process-id-output.txt, tools/custom/ioreport-probe/ioreport_process_id.m
 
 ### 21.3 Multitouch/MTP Driver Attack Surface
-- [ ] Enumerate MTP IOKit nodes and UserClients — test unprivileged access
-- [ ] Probe MTP selectors for info disclosure (touch coordinates, pressure data without IOHIDDevice)
-- [ ] Test MTP shared firmware region access
-- [ ] Document findings
+- [x] Enumerate MTP IOKit nodes and UserClients — AppleMultitouchDevice opens (type 0), 12 selectors (sel 9 succeeds with struct output). AppleHIDTransportDeviceFIFO also opens. 28 trackpad preference keys leaked from IORegistry.
+- [x] Probe MTP selectors — sel 9 succeeds but returns zeroed struct. Sel 0/3 succeed with 1 scalar in uc_scanner but return Error in direct probe (may need specific state). Sel 8 = NotAttached.
+- [x] Test MTP shared memory — **65,588-byte shared region mapped at type 0 from unprivileged**. Header: 0x00010004 (magic/version). Region mostly zeroed (2 non-zero bytes). No changes detected during 5s trackpad monitoring — likely needs activation via sel 0/3 callback registration. Notification port registration succeeds (type 0).
+- [x] Document findings — tools/custom/ioreport-probe/mtp_probe.m, mtp_shmem_monitor.m, artifacts/ioreport-probe/

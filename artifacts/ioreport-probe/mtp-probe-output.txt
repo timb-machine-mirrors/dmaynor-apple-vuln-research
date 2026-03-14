@@ -1,0 +1,84 @@
+=== AppleMultitouchDevice Deep Probe ===
+
+--- IORegistry Properties ---
+  Multitouch ID: @
+  Family ID: @
+  Serial: @
+  Preferences: 28 keys
+    ActuateDetents = 1
+    Clicking = 0
+    DragLock = 0
+    Dragging = 0
+    FirstClickThreshold = 1
+    ForceSuppressed = 0
+    SecondClickThreshold = 1
+    TrackpadCornerSecondaryClick = 0
+    TrackpadFiveFingerPinchGesture = 2
+    TrackpadFourFingerHorizSwipeGesture = 2
+    TrackpadFourFingerPinchGesture = 2
+    TrackpadFourFingerVertSwipeGesture = 2
+    TrackpadHandResting = 1
+    TrackpadHorizScroll = 1
+    TrackpadMomentumScroll = 1
+    TrackpadPinch = 1
+    TrackpadRightClick = 1
+    TrackpadRotate = 1
+    TrackpadScroll = 1
+    TrackpadThreeFingerDrag = 0
+    TrackpadThreeFingerHorizSwipeGesture = 2
+    TrackpadThreeFingerTapGesture = 0
+    TrackpadThreeFingerVertSwipeGesture = 2
+    TrackpadTwoFingerDoubleTapGesture = 1
+    TrackpadTwoFingerFromRightEdgeSwipeGesture = 3
+    USBMouseStopsTrackpad = 0
+    UserPreferences = 1
+    version = 12
+
+Opened connection: 0xe1b
+
+--- Selector 0 (scalar probe) ---
+  v=0 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=1 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=2 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=3 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=4 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=5 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+
+--- Selector 3 (scalar probe) ---
+  v=0 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=1 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=2 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=3 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=4 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  v=5 → 0xe00002c2 (Error) s_out=8 struct_out=4096
+
+--- Selector 9 (universal probe) ---
+  no_args → 0xe00002c2 (Error) s_out=8 struct_out=4096
+  s_in=1 → 0xe00002c2 (Error) s_out=8
+  s_in=2 → 0xe00002c2 (Error) s_out=8
+  s_in=3 → 0xe00002c2 (Error) s_out=8
+  s_in=4 → 0xe00002c2 (Error) s_out=8
+
+  Struct output size probe:
+  req=   4 actual=4 nz=0 → 0x00000000 (SUCCESS)
+  req=  16 actual=16 nz=0 → 0x00000000 (SUCCESS)
+  req=  64 actual=64 nz=0 → 0x00000000 (SUCCESS)
+  req= 256 actual=256 nz=0 → 0x00000000 (SUCCESS)
+  req=1024 actual=1024 nz=0 → 0x00000000 (SUCCESS)
+  req=4096 actual=4096 nz=0 → 0x00000000 (SUCCESS)
+
+--- Selector 8 ---
+  v=0 → 0xe00002c7 (NotAttached)
+  v=1 → 0xe00002c7 (NotAttached)
+  v=2 → 0xe00002c7 (NotAttached)
+  v=3 → 0xe00002c7 (NotAttached)
+
+--- Memory Mapping ---
+  *** type 0: MAPPED at 0x108994000 size 65588 ***
+  DATA: 04000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+--- Notification Port ---
+  SetNotificationPort(0): 0x00000000 (SUCCESS)
+  SetNotificationPort(1): 0xe00002c2 (Error)
+
+=== Complete ===

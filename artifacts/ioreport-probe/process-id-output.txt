@@ -1,0 +1,31 @@
+=== IOReport Process Identification Test ===
+Testing if interrupt profiles can fingerprint activities
+
+--- Idle Baseline ---
+  idle[0]:             gfx=69300 dcp=26096 avd= 128 ans= 236 mtp=  0 pcie=   0 smc=208 aop=1434
+  idle[1]:             gfx=73316 dcp=27535 avd= 147 ans=   0 mtp=  0 pcie=   2 smc=2798 aop=915
+  idle[2]:             gfx=88998 dcp=23820 avd= 156 ans=   0 mtp=265 pcie=   2 smc=674 aop=839
+
+--- CPU Compute (yes > /dev/null) ---
+  cpu[0]:              gfx=74202 dcp=26975 avd= 193 ans= 348 mtp=  0 pcie=   2 smc=133 aop=760
+  cpu[1]:              gfx=69982 dcp=25890 avd= 252 ans= 972 mtp=  0 pcie=   2 smc=24740 aop=504
+  cpu[2]:              gfx=72926 dcp=27774 avd=  79 ans=   0 mtp=231 pcie=   0 smc=342 aop=712
+
+--- Disk I/O (dd 100MB) ---
+  disk[0]:             gfx=75671 dcp=26984 avd= 123 ans=   0 mtp=  0 pcie=   2 smc=2555 aop=600
+  disk[1]:             gfx=88575 dcp=24091 avd= 187 ans=   0 mtp=  0 pcie=   0 smc=400 aop=743
+  disk[2]:             gfx=75246 dcp=27043 avd= 219 ans= 144 mtp=296 pcie=   2 smc=2567 aop=901
+
+--- Post-Activity Recovery ---
+  post[0]:             gfx=74798 dcp=27493 avd= 147 ans= 945 mtp=  0 pcie=   4 smc=2606 aop=816
+  post[1]:             gfx=70795 dcp=28228 avd= 114 ans=   0 mtp=  0 pcie=   2 smc=460 aop=442
+  post[2]:             gfx=81363 dcp=26962 avd= 225 ans= 448 mtp=334 pcie=   6 smc=3863 aop=737
+
+--- Analysis ---
+Compare profiles above:
+  - CPU compute should show minimal change (no HW interrupts for userspace compute)
+  - Disk I/O should show elevated 'ans' (NVMe) interrupts
+  - GPU activity visible via 'gfx' delta changes
+  - Each activity has a distinct interrupt signature
+
+=== Complete ===
