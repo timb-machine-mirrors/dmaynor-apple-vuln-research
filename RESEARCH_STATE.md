@@ -480,7 +480,7 @@
 - [x] Document findings — findings/os/applesmc-userclient-selectors.md
 
 ### 15.6 syspolicyd XPC Protocol Reverse Engineering
-- [~] RE syspolicyd binary to discover valid XPC message keys and command format
-- [ ] Probe with discovered message formats — what operations are accessible from unprivileged?
-- [ ] Test if any operation can query/modify Gatekeeper policy or TCC state
-- [ ] Document findings — findings/os/syspolicyd-xpc-protocol.md
+- [x] RE syspolicyd binary to discover valid XPC message keys and command format — 2 ObjC service classes (ExecManagerService 10 methods, KextManagerService 16 methods), 10+ policy/provenance methods, MIG interface on host-special port 29, 60+ total XPC methods with reply handlers
+- [x] Probe with discovered message formats — what operations are accessible from unprivileged? — .exec endpoint: getFastGatekeeperOverrideModeEnabled returns SUCCESS (enabled=0) before auth kills connection. All other methods 4101/4099. .syspolicy base: immediate 4101. .kext: immediate invalidation.
+- [x] Test if any operation can query/modify Gatekeeper policy or TCC state — NO: write methods (setGatekeeperPolicy, addException, setDeveloperMode) all fail. One-shot read of override mode state only. TCC access requires entitlement.
+- [x] Document findings — findings/os/syspolicyd-xpc-protocol.md

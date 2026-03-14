@@ -4,6 +4,14 @@
 
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
+**15.6: syspolicyd XPC Protocol RE — Protocol Mapped, Auth-Gated:**
+- RE'd syspolicyd binary: 2 ObjC service classes (ExecManagerService + KextManagerService) with 60+ XPC methods
+- Full protocol map: Gatekeeper policy CRUD, kext approval, developer mode, MDM, XProtect scan, provenance
+- **.exec endpoint: `getFastGatekeeperOverrideModeEnabled` returns SUCCESS (enabled=0)** — one-shot state leak before auth kills connection
+- Reply-before-auth pattern: NSXPCConnection dispatches first message before entitlement validation
+- Write operations all properly gated — no Gatekeeper policy modification from unprivileged
+- MIG interface on host-special port 29 returns error -67048 (errSecCSBadDiskImageFormat) for raw XPC
+
 **15.5: AppleSMC UserClient — Init-Gated, Not Exploitable:**
 - All 16 connection types open from unprivileged (unique — most services only allow 1-2 types)
 - 128 selectors scanned: sel 0/1 succeed (empty data), sel 2 (SMC dispatch) NotReady, sel 3-127 Unsupported

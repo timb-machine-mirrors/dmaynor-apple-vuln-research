@@ -1,0 +1,70 @@
+=== syspolicyd XPC Protocol Probe ===
+Phase 15.6 — PID: 72033, UID: 501
+
+========================================
+=== com.apple.security.syspolicy ===
+========================================
+
+--- ExecManagerProtocol ---
+  [getGatekeeperPolicy] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+  [getFastGatekeeperOverrideMode] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+  [isGatekeeperPolicyAllowed:1] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+  [urlHasGatekeeperException:/usr/bin/true] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+
+--- KextManagerProtocol ---
+  [copyCurrentPolicy]   [getApprovalRequiresAdmin] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+  [teamIdentifierIsAllowed:EQHXZ8M8AV] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service with pid 477 named com.apple.security.syspolicy was invalidated from this process." UserInfo={NSDebugDescription=The connection to service with pid 477 named com.apple.security.syspolicy was invalidated from this process.}
+
+--- PolicyProvenanceProtocol ---
+  [isDeveloperModeEnabled]   [isDeveloperToolEnvironment]   [getGatekeeperInsightEnabled] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+  [copyBlockedExecutionPolicyItems] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+  [getAllProvenanceEntries] ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4101 "connection to service with pid 477 named com.apple.security.syspolicy" UserInfo={NSDebugDescription=connection to service with pid 477 named com.apple.security.syspolicy}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service with pid 477 named com.apple.security.syspolicy was invalidated from this process." UserInfo={NSDebugDescription=The connection to service with pid 477 named com.apple.security.syspolicy was invalidated from this process.}
+
+========================================
+=== com.apple.security.syspolicy.exec ===
+========================================
+
+--- ExecManagerProtocol ---
+  [getGatekeeperPolicy]   [getFastGatekeeperOverrideMode]   [isGatekeeperPolicyAllowed:1]   [urlHasGatekeeperException:/usr/bin/true] SUCCESS: enabled=0
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service with pid 477 named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service with pid 477 named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service with pid 477 named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service with pid 477 named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service with pid 477 named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service with pid 477 named com.apple.security.syspolicy.exec was invalidated from this process.}
+
+--- KextManagerProtocol ---
+  [copyCurrentPolicy]   [getApprovalRequiresAdmin]   [teamIdentifierIsAllowed:EQHXZ8M8AV] ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+
+--- PolicyProvenanceProtocol ---
+  [isDeveloperModeEnabled]   [isDeveloperToolEnvironment]   [getGatekeeperInsightEnabled]   [copyBlockedExecutionPolicyItems]   [getAllProvenanceEntries] ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.exec was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.exec was invalidated from this process.}
+
+========================================
+=== com.apple.security.syspolicy.kext ===
+========================================
+
+--- ExecManagerProtocol ---
+  [getGatekeeperPolicy]   [getFastGatekeeperOverrideMode]   [isGatekeeperPolicyAllowed:1]   [urlHasGatekeeperException:/usr/bin/true] ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+
+--- KextManagerProtocol ---
+  [copyCurrentPolicy]   [getApprovalRequiresAdmin]   [teamIdentifierIsAllowed:EQHXZ8M8AV] ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+
+--- PolicyProvenanceProtocol ---
+  [isDeveloperModeEnabled]   [isDeveloperToolEnvironment]   [getGatekeeperInsightEnabled]   [copyBlockedExecutionPolicyItems]   [getAllProvenanceEntries] ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+ERROR: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.security.syspolicy.kext was invalidated from this process." UserInfo={NSDebugDescription=The connection to service named com.apple.security.syspolicy.kext was invalidated from this process.}
+
+=== syspolicyd Probe Complete ===
