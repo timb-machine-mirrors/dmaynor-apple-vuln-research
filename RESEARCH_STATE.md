@@ -548,10 +548,10 @@
 - [x] Document findings — findings/os/intelligence-e2e-chain-validation.md, artifacts/intelligence-e2e/ (planner-override-assets.json, preference-domains.json)
 
 ### 18.2 WindowServer IOSurface Property Consumption Analysis
-- [ ] Trace which IOSurface properties WindowServer reads from user property dict (vs kernel descriptor)
-- [ ] Test if injected properties (protected-content, trust-level, CGSRegion) influence compositor behavior
-- [ ] Build cross-process IOSurface property injection PoC targeting WindowServer
-- [ ] Document findings — findings/os/iosurface-windowserver-injection.md
+- [x] Trace which IOSurface properties WindowServer reads from user property dict (vs kernel descriptor) — 13/13 injected properties accepted by IOSurface, all survive CGSBindSurface. Metal uses immutable kernel descriptor (safe). SLSSetSurfaceProperty accepts arbitrary key-value pairs (err=0). 13/16 SkyLight private functions available.
+- [x] Test if injected properties (protected-content, trust-level, CGSRegion) influence compositor behavior — CGSBindSurface(injected surface) succeeds (err=0). Properties present in composited surface. Dual-storage model prevents dimension corruption. Custom properties (protected-content, SurfaceIsSecure, colorspace) persist but compositor behavior change not directly observed.
+- [x] Build cross-process IOSurface property injection PoC targeting WindowServer — Built 2 tools (iosurface_ws_probe, ws_surface_bind). CGSBindSurface + SLSSetSurfaceProperty + Mach port propagation all confirmed. CALayer exposes attacker properties.
+- [x] Document findings — findings/os/iosurface-windowserver-injection.md, artifacts/iosurface-ws/
 
 ### 18.3 Virtual Camera Injection via CMIOExtensionProvider
 - [ ] Build virtual camera source using CMIOExtensionProvider without TCC
