@@ -4,6 +4,14 @@
 
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
+**15.5: AppleSMC UserClient — Init-Gated, Not Exploitable:**
+- All 16 connection types open from unprivileged (unique — most services only allow 1-2 types)
+- 128 selectors scanned: sel 0/1 succeed (empty data), sel 2 (SMC dispatch) NotReady, sel 3-127 Unsupported
+- Tested 16 known SMC keys with 5 commands — all NotReady (init-gating blocks everything)
+- All 8 IOConnectTraps succeed (no-op fast paths, 0-1us)
+- Historical CVEs (CVE-2019-8781, CVE-2020-9839) NOT reachable — sel 2 blocked without entitlement
+- Init-gating via `com.apple.private.applesmc.user-access` entitlement is newer security improvement
+
 **15.4: Unsandboxed Daemon XPC Expansion — 11 findings across 10 daemons:**
 - Deep probed top 10 most privileged unsandboxed root daemons via raw XPC and framework APIs
 - **AppleSMC UserClient opens from unprivileged** — IOServiceOpen succeeds (readKey sel 5 blocked at selector level)

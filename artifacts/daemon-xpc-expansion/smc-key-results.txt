@@ -1,0 +1,66 @@
+=== AppleSMC Key Probe ===
+Phase 15.5 — PID: 71607, UID: 501
+
+[+] AppleSMC opened (conn=0xc0b)
+
+=== Struct Size Sensitivity (sel 2) ===
+  size=  4: NotReady (0xe00002c2), outSize=256
+  size=  8: NotReady (0xe00002c2), outSize=256
+  size= 16: NotReady (0xe00002c2), outSize=256
+  size= 32: NotReady (0xe00002c2), outSize=256
+  size= 48: NotReady (0xe00002c2), outSize=256
+  size= 52: NotReady (0xe00002c2), outSize=256
+  size= 56: NotReady (0xe00002c2), outSize=256
+  size= 64: NotReady (0xe00002c2), outSize=256
+  size= 80: NotReady (0xe00002c2), outSize=256
+  size= 96: NotReady (0xe00002c2), outSize=256
+  size=128: NotReady (0xe00002c2), outSize=256
+  size=256: NotReady (0xe00002c2), outSize=256
+
+=== SMC Key Read via sel 2 (cmd=READ_BYTES) ===
+  #KEY (key count)              : NotReady (0xe00002c2)
+  TC0P (CPU temp)               : NotReady (0xe00002c2)
+  TC0D (CPU die temp)           : NotReady (0xe00002c2)
+  TC0E (CPU Eff temp)           : NotReady (0xe00002c2)
+  TG0P (GPU temp)               : NotReady (0xe00002c2)
+  TB0T (Battery temp)           : NotReady (0xe00002c2)
+  F0Ac (Fan 0 actual)           : NotReady (0xe00002c2)
+  FS! (Fan control)             : NotReady (0xe00002c2)
+  BCLM (Battery charge limit)   : NotReady (0xe00002c2)
+  DPLM (Display limit)          : NotReady (0xe00002c2)
+  MSWR (Machine SW Reset)       : NotReady (0xe00002c2)
+  REV (Revision)                : NotReady (0xe00002c2)
+  NATJ (GPU utilization)        : NotReady (0xe00002c2)
+  MSLD (Lid state)              : NotReady (0xe00002c2)
+  MSDW (Shutdown cause)         : NotReady (0xe00002c2)
+  AC-W (AC watts)               : NotReady (0xe00002c2)
+
+=== SMC Key Enumeration via READ_INDEX ===
+  Index 0: NotReady (0xe00002c2)
+  Index 1: NotReady (0xe00002c2)
+  Index 2: NotReady (0xe00002c2)
+  Index 3: NotReady (0xe00002c2)
+  Index 4: NotReady (0xe00002c2)
+  Index 5: NotReady (0xe00002c2)
+  Index 6: NotReady (0xe00002c2)
+  Index 7: NotReady (0xe00002c2)
+  Index 8: NotReady (0xe00002c2)
+  Index 9: NotReady (0xe00002c2)
+
+=== Sel 0/1 with SMC struct ===
+  Sel 0 + #KEY READ: SUCCESS (0x0), outSize=51
+    Result: 0, data: 0000000000000000
+  Sel 1 + #KEY READ: SUCCESS (0x0), outSize=51
+    Result: 0, data: 0000000000000000
+
+=== Different Connection Types for sel 2 ===
+  Type 0, sel 2: NotReady (0xe00002c2)
+  Type 0, sel 5: FAIL (0xe00002c7)
+  Type 1, sel 2: NotReady (0xe00002c2)
+  Type 1, sel 5: FAIL (0xe00002c7)
+  Type 2, sel 2: NotReady (0xe00002c2)
+  Type 2, sel 5: FAIL (0xe00002c7)
+  Type 3, sel 2: NotReady (0xe00002c2)
+  Type 3, sel 5: FAIL (0xe00002c7)
+
+=== SMC Key Probe Complete ===

@@ -1,0 +1,156 @@
+=== AppleSMC UserClient Selector Probe ===
+Phase 15.5 — PID: 71553, UID: 501
+
+[+] AppleSMC service found: 0x1103
+
+=== Connection Type Scan ===
+  Type 0: OPEN (conn=0xe1b)
+  Type 1: OPEN (conn=0xe27)
+  Type 2: OPEN (conn=0xe33)
+  Type 3: OPEN (conn=0xe3f)
+  Type 4: OPEN (conn=0xe4b)
+  Type 5: OPEN (conn=0xe57)
+  Type 6: OPEN (conn=0xe63)
+  Type 7: OPEN (conn=0xe6f)
+  Type 8: OPEN (conn=0xe7b)
+  Type 9: OPEN (conn=0xe87)
+  Type 10: OPEN (conn=0xe93)
+  Type 11: OPEN (conn=0xe9f)
+  Type 12: OPEN (conn=0xeab)
+  Type 13: OPEN (conn=0xeb7)
+  Type 14: OPEN (conn=0xec3)
+  Type 15: OPEN (conn=0xecf)
+
+[+] AppleSMC type 0 opened: conn=0xedb
+
+=== Selector Scan (0-127) ===
+Sel  NoArgs               ScalarIn(1)          ScalarIn(2)          StructIn(32B)        Time(us)
+---  ------               -----------          -----------          -------------        --------
+0    SUCCESS              NotReady             NotReady             SUCCESS              28       **SUCCESS**
+1    SUCCESS              NotReady             NotReady             SUCCESS              34       **SUCCESS**
+2    NotReady             NotReady             NotReady             NotReady             8       
+3    Unsupported          Unsupported          Unsupported          Unsupported          3       
+4    Unsupported          Unsupported          Unsupported          Unsupported          3       
+5    Unsupported          Unsupported          Unsupported          Unsupported          2       
+6    Unsupported          Unsupported          Unsupported          Unsupported          2       
+7    Unsupported          Unsupported          Unsupported          Unsupported          3       
+8    Unsupported          Unsupported          Unsupported          Unsupported          3       
+9    Unsupported          Unsupported          Unsupported          Unsupported          3       
+10   Unsupported          Unsupported          Unsupported          Unsupported          3       
+11   Unsupported          Unsupported          Unsupported          Unsupported          3       
+12   Unsupported          Unsupported          Unsupported          Unsupported          2       
+13   Unsupported          Unsupported          Unsupported          Unsupported          2       
+14   Unsupported          Unsupported          Unsupported          Unsupported          3       
+15   Unsupported          Unsupported          Unsupported          Unsupported          3       
+16   Unsupported          Unsupported          Unsupported          Unsupported          2       
+17   Unsupported          Unsupported          Unsupported          Unsupported          2       
+18   Unsupported          Unsupported          Unsupported          Unsupported          3       
+19   Unsupported          Unsupported          Unsupported          Unsupported          3       
+32   Unsupported          Unsupported          Unsupported          Unsupported          2       
+48   Unsupported          Unsupported          Unsupported          Unsupported          3       
+64   Unsupported          Unsupported          Unsupported          Unsupported          3       
+80   Unsupported          Unsupported          Unsupported          Unsupported          3       
+96   Unsupported          Unsupported          Unsupported          Unsupported          2       
+112  Unsupported          Unsupported          Unsupported          Unsupported          2       
+
+[+] Interesting selectors: 2 / 128
+
+=== Scalar Value Sensitivity Test (key selectors) ===
+
+Sel 2:
+  s[0]=0x0: NotReady (0xe00002c2)
+  s[0]=0x1: NotReady (0xe00002c2)
+  s[0]=0x2: NotReady (0xe00002c2)
+  s[0]=0xff: NotReady (0xe00002c2)
+  s[0]=0x100: NotReady (0xe00002c2)
+  s[0]=0xffff: NotReady (0xe00002c2)
+  s[0]=0xffffffff: NotReady (0xe00002c2)
+  s[0]=0x4b455923: NotReady (0xe00002c2)
+
+Sel 5:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+Sel 6:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+Sel 10:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+Sel 11:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+Sel 17:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+Sel 18:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+Sel 255:
+  s[0]=0x0: Unsupported (0xe00002c7)
+  s[0]=0x1: Unsupported (0xe00002c7)
+  s[0]=0x2: Unsupported (0xe00002c7)
+  s[0]=0xff: Unsupported (0xe00002c7)
+  s[0]=0x100: Unsupported (0xe00002c7)
+  s[0]=0xffff: Unsupported (0xe00002c7)
+  s[0]=0xffffffff: Unsupported (0xe00002c7)
+  s[0]=0x4b455923: Unsupported (0xe00002c7)
+
+=== Struct Output Test (selectors that might return data) ===
+  Sel 0: SUCCESS, 256 bytes output
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+  Sel 1: SUCCESS, 256 bytes output
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+
+=== Trap Test ===
+  Trap0: SUCCESS (0x0, 1us)
+  Trap1: SUCCESS (0x0, 1us)
+  Trap2: SUCCESS (0x0, 0us)
+  Trap3: SUCCESS (0x0, 0us)
+  Trap4: SUCCESS (0x0, 0us)
+  Trap5: SUCCESS (0x0, 1us)
+  Trap6: SUCCESS (0x0, 0us)
+  Trap7: SUCCESS (0x0, 0us)
+
+=== AppleSMC Probe Complete ===

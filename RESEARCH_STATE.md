@@ -474,10 +474,10 @@
 - [x] Document findings — findings/os/unsandboxed-daemon-expansion.md
 
 ### 15.5 AppleSMC UserClient Selector Enumeration
-- [~] Enumerate all AppleSMC selectors from unprivileged (UserClient opens — which selectors succeed?)
-- [ ] Test SMC key read/write access per selector
-- [ ] Compare against historical SMC CVEs (CVE-2019-8781 etc.)
-- [ ] Document findings — findings/os/applesmc-userclient-selectors.md
+- [x] Enumerate all AppleSMC selectors from unprivileged (UserClient opens — which selectors succeed?) — All 16 connection types open. 128 selectors scanned: sel 0,1 succeed (empty data), sel 2 (SMC dispatch) returns NotReady (init-gated), sel 3-127 Unsupported. All 8 traps succeed (no-op).
+- [x] Test SMC key read/write access per selector — sel 2 tested with 16 known keys (#KEY, TC0P, TB0T, BCLM, etc.) and 5 commands (READ_BYTES/INDEX/KEYINFO). ALL return NotReady. Requires com.apple.private.applesmc.user-access entitlement for init.
+- [x] Compare against historical SMC CVEs (CVE-2019-8781 etc.) — CVE-2019-8781 and CVE-2020-9839 both require sel 2 access. NOT reachable on A18 Pro from unprivileged. Init-gating is newer security improvement.
+- [x] Document findings — findings/os/applesmc-userclient-selectors.md
 
 ### 15.6 syspolicyd XPC Protocol Reverse Engineering
 - [ ] RE syspolicyd binary to discover valid XPC message keys and command format
