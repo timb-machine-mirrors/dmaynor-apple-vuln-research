@@ -1,0 +1,54 @@
+=== AppleAuthCP IORegistry Data Extraction ===
+
+--- Instance 0 ---
+  AuthPassed: 1
+  AuthFullPass: 1
+  authError: 0
+  authErrorDescription: AuthSuccess
+  AuthMajorVersion: 3
+  AuthMinorVersion: 0
+  DeviceID: 1024
+  DeviceVersion: 7
+  FirmwareVersion: 1
+  InternalComponent: 1
+  isTrusted: 1
+  isTrustedForUI: 1
+  iboot-auth: 1
+  FdrValidationStatus: Pass
+  flags: 196620
+  IDSN: 6 bytes
+    Hex: a8eb65f82b90
+  Challenge: 32 bytes
+    Hex: 3e3415220e7ad70fd2f538f8c6cbd1d6d439d6644f6cf30baf4b5591c534b22a
+  Signature: 64 bytes
+    Hex: 484d56f74790e700015a8a26c1c35df615497f2e4fe63dba0a66399f2aba3cf3c17ef2c7d61ed41b88f6805e8952ba0a6e1e18c724850ceaf4808e7d183ba689
+  AccessoryCertificate: 1130 bytes
+    ASN.1 SEQUENCE length: 1126
+    First 32 bytes: 3082046606092a864886f70d010702a0820457308204530201013100300b0609
+  AccessoryCertificateSerialNumber: 
+
+  === Certificate Chain Analysis ===
+  Outer container: 1126 bytes
+
+  IOClass: AppleAuthCPRelay
+  Parent: MogulAuthSMCRelayInterface
+
+--- Instance 1 ---
+  AuthPassed: 1
+  AuthFullPass: 1
+  authError: 0
+  authErrorDescription: AuthSuccess
+  InternalComponent: 1
+  isTrusted: 1
+  isTrustedForUI: 1
+  FdrValidationStatus: Pass
+  flags: 65544
+  IDSN: 4 bytes
+    Hex: c3d18f0a
+  Signature: 64 bytes
+    Hex: c886cc7738a5cd962495474f7839326e1776d07759560bd3bcf4a40722ec8cf087d8218ec3c7b53a53b7cac67f1c3b556d754f75b081ccb342dbd4ce8361d602
+
+  IOClass: AppleAuthCPRelay
+  Parent: AppleBatteryAuth
+
+=== Extraction Complete (2 instances) ===

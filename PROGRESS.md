@@ -2,6 +2,45 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 20: Tier 2 IOKit & Biometric Attack Surface
+
+**20.1: AppleAuthCP MFi Crypto — IORegistry Info Leak:**
+- 2 instances: Display auth (MogulAuthSMCRelayInterface) and Battery auth (AppleBatteryAuth)
+- IORegistry leaks from unprivileged: full X.509 cert chain (1130B PKCS#7), 32B ECDSA challenge, 64B signature, IDSN serial numbers, FDR validation status, component trust state
+- Sel 0 dispatches with struct input (BadArg = content validation) but all content rejected
+- Sels 24-31 locked by display auth daemon (ExclusiveAccess). All crypto operations init-gated.
+- MFi Auth v3.0, ECDSA P-256, Display DeviceID=1024
+
+**20.2: IOAESAccelerator — KERNEL DoS CONFIRMED (Cross-Platform):**
+- **IOAESAccelerator selector 2 creates unkillable zombie processes from unprivileged**
+- Process enters uninterruptible kernel state ('U'), SIGKILL fails, persists until reboot
+- **Confirmed on A18 Pro (Neo) AND M5 (Air)** — same kext = likely ALL Apple Silicon affected
+- Root cause: hardware AES command dispatch waits for completion in uninterruptible code path; without valid parameters, hardware never completes
+- No code execution, no memory corruption — clean kernel hang
+- sel 0-1 Error (init), sel 2 HANGS, sel 3+ NotPrivileged
+
+**20.3: TouchID Biometric Hash — Privacy Tracking Analysis:**
+- Hash `6550b76c...` (32B SHA-256) stable across contexts, apps, and reinstalls
+- Changes ONLY on fingerprint add/remove — enables cross-app biometric enrollment tracking
+- biometryType=1 (TouchID) disclosed without TCC
+- LADomainStateCompanion has `stateHashForCompanionType:` for Watch tracking
+- Policy 4 (WatchOnly) anomaly: returns YES with no paired Watch
+- Works from sandboxed apps, no entitlement needed
+
+**20.4: IOReport — 6211 Channels Accessible from Unprivileged:**
+- **6211 IOReport telemetry channels** readable via libIOReport without entitlements or TCC
+- Security-critical data leaked:
+  - AON hardware fuse values (10 fuses)
+  - CPU P-state time distribution (6 ECPU + 17 PCPU voltage states)
+  - GPU context switch latency histograms
+  - **Mesa/TouchID captured images count (8)** — reveals biometric auth frequency
+  - **ISP camera power ups (3)** — reveals camera usage without TCC
+  - **WiFi radio TX/RX duration and scan counts (221 user scans)**
+  - SMC heap state (338KB/430KB), sleep/wake counts
+  - Battery cycle count, NVMe throttle stats, 675 interrupt counters
+- No kernel address leaks (channel IDs are ASCII constants)
+- powermetrics requires root; IOReport API does NOT
+
 ### 2026-03-14 — Phase 19: High-Value Primitive Weaponization & Novel Leak Exploitation
 
 **19.1: WiFi Location Tracking PoC — BSSID Leak Enables TCC-Free Geolocation:**

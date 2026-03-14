@@ -1,0 +1,148 @@
+=== IOReport Targeted Security Sampling ===
+
+=== GPU Stats ===
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 0 (<100us) = 18
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 1 (<200us) = 9
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 2 (<300us) = 8
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 3 (<400us) = 3
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 4 (<500us) = 7
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 5 (<1000us) = 17
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 6 (<2000us) = 18
+  [Context Switch Latencies] TA CtxSwitch Latency Histogram Bucket 7 (<4000us) = 8
+  [Context Switch Latencies] 3D CtxSwitch Latency Histogram Bucket 0 (<100us) = 107
+  [Context Switch Latencies] 3D CtxSwitch Latency Histogram Bucket 1 (<200us) = 26
+  --- 167 total, 44 non-zero ---
+
+=== Energy Model ===
+  [] ECPU0 = 691896
+  [] ECPU1 = 610885
+  [] ECPU2 = 520877
+  [] ECPU3 = 442282
+  [] PCPU0 = 3472039
+  [] PCPU1 = 3207628
+  [] ECPM = 696870
+  [] PCPM = 846469
+  [] ECPU0_SRAM = 150999
+  [] ECPU1_SRAM = 131278
+  --- 93 total, 91 non-zero ---
+
+=== SMC ===
+  [IO Reporting statistics] update count = 3
+  [IO Reporting statistics] last update = 94399949329
+  [Power] Duty cycle = 21
+  [Power] Sleep count = 25551881
+  [Power] Wake count = 14777164
+  [Power] Free heap = 338000
+  [Power] Total heap = 430720
+  [Used stack] Used stack(0) = 784
+  [Used stack] Used stack(1) = 1408
+  [Used stack] Used stack(2) = 2240
+  --- 77 total, 34 non-zero ---
+
+=== ISP ===
+  [ISP Events] Total Interrupts = 429
+  [ISP Events] Number Power Ups = 3
+  [ISP Events] Number Power Downs = 4
+  [ISP Events] Memory Alloc Requests = 170
+  [ISP Events] Memory Free Requests = 134
+  [ISP Events] ISPCPU Commands Sent = 128
+  [ISP Events] ISPCPU Responses Received = 125
+  [ISP Events] Allocated Shared Memory = 478120
+  [ISP Events] ISP_CPU_PS On Time (ms) = 6764
+  [ISP Events] ISP_CPU_CORE0_PS On Time (ms) = 6764
+  --- 56 total, 16 non-zero ---
+
+=== Mesa ===
+  [Mesa Events] Total Resets = 11
+  [Mesa Events] Total Interrupts = 201
+  [Mesa Events] Captured Images = 8
+  --- 8 total, 3 non-zero ---
+
+=== Battery ===
+  [] BatteryCycleCount = 2
+  --- 1 total, 1 non-zero ---
+
+=== BatteryAuth ===
+  --- 6 total, 0 non-zero ---
+
+=== MTP ===
+  [IO Reporting statistics] update count = 2
+  [IO Reporting statistics] last update = 94400159933
+  [Power] Sleep count = 7414615
+  [Power] Wake count = 7410628
+  [Power] Free heap = 129440
+  [Power] Total heap = 271360
+  [Used stack] Used stack(0) = 784
+  [Used stack] Used stack(1) = 624
+  [Used stack] Used stack(2) = 784
+  [Used stack] Used stack(3) = 1392
+  --- 273 total, 85 non-zero ---
+
+=== DCP ===
+  [IO Reporting statistics] update count = 441
+  [IO Reporting statistics] last update = 94400203780
+  [Power] Duty cycle = 3
+  [Power] Sleep count = 5198088
+  [Power] Wake count = 4471756
+  [Power] Free heap = 13670608
+  [Power] Total heap = 16777216
+  [Used stack] Used stack(0) = 864
+  [Used stack] Used stack(1) = 1072
+  [Used stack] Used stack(2) = 1312
+  --- 171 total, 106 non-zero ---
+
+=== WLAN Power ===
+  [PM Awake] PM Associated   Dur = 591457
+  [PM Awake] PM Unassociated Dur = 9696
+  [Phy Activity] Radio Tx Dur = 167057847
+  [Phy Activity] Radio Rx Dur = 3439661
+  [Phy Scan] User Scan Count = 221
+  [Phy Scan] User Scan Dur = 117813
+  [Phy Scan] Assoc Scan Count = 1
+  [Phy Scan] Assoc Scan Dur = 125
+  [Phy Scan] Roam Scan Count = 22
+  [Phy Scan] Roam Scan Dur = 74504
+  --- 71 total, 15 non-zero ---
+
+=== Interface en0 ===
+  [Link Rate] Effective Link Rate = 390
+  [Link Rate] Data Transfer Rate = 304
+  [Link Rate] Effective Data Transfer Rate = 251
+  [Link Quality Metric] Link Quality Metric = 100
+  [Data Packets] Tx Packets = 7436569798158066
+  [Data Packets] BE Tx Packets = 1859142452621937
+  [Data Packets] BK Tx Packets = 1859142448510456
+  [Data Packets] VI Tx Packets = 1859142448508380
+  [Data Packets] VO Tx Packets = 1859142448517293
+  [Data Bytes] Tx Bytes = 1926038218
+  --- 107 total, 42 non-zero ---
+
+=== Interrupt Statistics (by index) ===
+  [dock-connect 1]                First Level Interrupt Handler Count = 1
+  [dock-connect 1]               Second Level Interrupt Handler Count = 1
+  [dock-connect 1]    Second Level Interrupt Handler CPU Time (MATUs) = 433
+  [dock-connect 1] Second Level Interrupt Handler System Time (MATUs) = 435
+  [i2c2 0]                First Level Interrupt Handler Count = 504
+  [i2c2 0]               Second Level Interrupt Handler Count = 504
+  [i2c2 0]         First Level Interrupt Handler Time (MATUs) = 2227
+  [i2c2 0]    Second Level Interrupt Handler CPU Time (MATUs) = 48120
+  [i2c2 0] Second Level Interrupt Handler System Time (MATUs) = 49692
+  [wlan 0]                First Level Interrupt Handler Count = 1
+  --- 590 total, 210 non-zero ---
+
+=== Trackpad Power Stats ===
+  [Trackpad Power State Time (ms)] Active = 3317700
+  [Trackpad Power State Time (ms)] Ready = 23428928
+  [Trackpad Power State Time (ms)] Anticip = 91480
+  [Trackpad Power State Time (ms)] ForceOnly = 68339550
+  --- 16 total, 4 non-zero ---
+
+=== NVMe ===
+  [BW Limits] Tier0 BW Scale Factor = 100
+  [BW Limits] Tier1 BW Scale Factor = 100
+  [BW Limits] Tier2 BW Scale Factor = 100
+  [BW Limits] Tier3 BW Scale Factor = 100
+  [Time weighted throttle statistics] Total time elapsed = 26639862314917
+  --- 10 total, 5 non-zero ---
+
+=== Complete ===

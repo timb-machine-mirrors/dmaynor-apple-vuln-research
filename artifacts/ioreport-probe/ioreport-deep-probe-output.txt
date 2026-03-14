@@ -1,0 +1,112 @@
+=== IOReportHub Info Disclosure Deep Dive ===
+
+--- Phase 1: Channel Enumeration ---
+  Got channels, enumerating...
+  [0] group=Interrupt Statistics (by index) name=               First Level Interrupt Handler Count id=0x496e747200000000
+  [1] group=Interrupt Statistics (by index) name=              Second Level Interrupt Handler Count id=0x496e747200000001
+  [2] group=Interrupt Statistics (by index) name=        First Level Interrupt Handler Time (MATUs) id=0x496e747200000002
+  [3] group=Interrupt Statistics (by index) name=   Second Level Interrupt Handler CPU Time (MATUs) id=0x496e747200000003
+  [4] group=Interrupt Statistics (by index) name=Second Level Interrupt Handler System Time (MATUs) id=0x496e747200000004
+  [5] group=Interrupt Statistics (by index) name=               First Level Interrupt Handler Count id=0x496e747200010000
+  [6] group=Interrupt Statistics (by index) name=              Second Level Interrupt Handler Count id=0x496e747200010001
+  [7] group=Interrupt Statistics (by index) name=        First Level Interrupt Handler Time (MATUs) id=0x496e747200010002
+  [8] group=Interrupt Statistics (by index) name=   Second Level Interrupt Handler CPU Time (MATUs) id=0x496e747200010003
+  [9] group=Interrupt Statistics (by index) name=Second Level Interrupt Handler System Time (MATUs) id=0x496e747200010004
+  [10] group=nub-spmi-a0 name=SOC-TxFltr Count id=0x4661756c74303032
+  [11] group=nub-spmi-a0 name=ExtOp-WR Count id=0x4661756c74303033
+  [12] group=nub-spmi-a0 name=ExtOp-RD Count id=0x4661756c74303034
+  [13] group=nub-spmi-a0 name=BusPr-CmdPrty-BOM Count id=0x4661756c74303035
+  [14] group=nub-spmi-a0 name=BusPr-CmdPrty-NoBOM Count id=0x4661756c74303036
+  [15] group=nub-spmi-a0 name=BusPr-AdrPrty Count id=0x4661756c74303037
+  [16] group=nub-spmi-a0 name=BusPr-CmdUnrecog Count id=0x4661756c74303038
+  [17] group=nub-spmi-a0 name=BusPr-ExtColl Count id=0x4661756c74303039
+  [18] group=nub-spmi-a0 name=SOC-WrDis-Fltr Count id=0x4661756c74303130
+  [19] group=nub-spmi-a0 name=SOC-WrDis-Rset Count id=0x4661756c74303131
+  Total channels: 6211
+    AMC Stats: 173
+    AMPDU: 16
+    ANS2: 131
+    AOP: 106
+    AOP endpoint 32: 50
+    AOP endpoint 33: 50
+    AOP endpoint 34: 50
+    AOP endpoint 35: 50
+    AOP endpoint 43: 50
+    AOP2: 1
+    AVMR Offset: 16
+    AWDL Metrics: 4
+    AppleEmbeddedPCIE: 1
+    AppleHIDTransport: 2
+    BT Coex: 26
+    Bandwidth: 2
+    Battery: 1
+    BatteryAuth: 6
+    CPU Stats: 62
+    Channel: 4
+    Chip: 113
+    Chip Frames: 22
+    Codec Input: 21
+    Codec Output: 21
+    Controller: 180
+    Core Performance Level: 2
+    CoreCapture: 68
+    Cursor: 2
+    DCP: 171
+    DCPEXT: 171
+    Digital Mic: 21
+    Energy Model: 93
+    GFX: 1
+    GFX1: 2
+    GPU Discrete Power Zone Engaged: 1
+    GPU Off Abort Counter: 1
+    GPU Stats: 167
+    GPU UT AggD Stats: 80
+    GPU UT Engagement: 16
+    Hub Stats: 34
+    IOHIDDevice Input Report Errors: 13
+    ISP: 56
+    Interface : 3
+    Interface ap1: 31
+    Interface awdl0: 108
+    Interface awdl0 Peer FF:FF:FF:FF:FF:FF: 148
+    Interface en0: 107
+    Interface en0 Peer 00:00:00:00:00:00: 202
+    Interface en0 Peer FF:FF:FF:FF:FF:FF: 196
+    Internal Statistics: 5
+    Interrupt Statistics (by index): 675
+    LEAP Internal Loopback: 23
+    LPMicInjection: 21
+    LPRX: 6
+    Link Events: 62
+    Loopback: 23
+    MTP: 273
+    Mesa: 8
+    Multitouch: 1
+    NVMe: 10
+    PMP: 449
+    PPM Stats: 22
+    Packet Buffer Pool: 96
+    PacketReporters: 11
+    Rate: 352
+    Rx: 60
+    RxET: 2
+    SIO: 92
+    SMC: 77
+    Scans: 28
+    SoC Stats: 538
+    Speaker: 21
+    SpeakerTap: 21
+    Trackpad Power Stats: 16
+    Tx: 60
+    User RX Completion Queue: 20
+    User RX Submission Queue: 13
+    User TX Completion Queue: 25
+    User TX Submission Queue: 195
+    WLAN Power: 71
+    aop-spmi0: 19
+    backlight report: 7
+    nub-spmi-a0: 19
+    nub-spmi0: 19
+    nub-spmi1: 19
+
+=== Probe Complete ===
