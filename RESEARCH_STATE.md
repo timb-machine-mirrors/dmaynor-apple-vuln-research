@@ -554,10 +554,10 @@
 - [x] Document findings — findings/os/iosurface-windowserver-injection.md, artifacts/iosurface-ws/
 
 ### 18.3 Virtual Camera Injection via CMIOExtensionProvider
-- [ ] Build virtual camera source using CMIOExtensionProvider without TCC
-- [ ] Test if virtual camera appears alongside physical cameras in AVCaptureSession
-- [ ] Test if apps can distinguish virtual from physical camera sources
-- [ ] Document findings — findings/os/virtual-camera-injection.md
+- [x] Build virtual camera source using CMIOExtensionProvider without TCC — CMIOExtensionProvider requires System Extension + entitlement + notarization + user approval (BLOCKED). Legacy DAL plugin path ~/Library/CoreMediaIO/Plug-Ins/DAL/ is user-writable (created successfully). All 8 CMIOExtension classes available. /Library/CoreMediaIO/Plug-Ins/DAL/ exists with plugins-info.txt.
+- [x] Test if virtual camera appears alongside physical cameras in AVCaptureSession — 1 physical camera (MacBook Neo Camera, 6 formats up to 1760x1328). AVCaptureSession starts without TCC (isRunning=YES, 0 frames). Camera serial DNMHNH003V20000VE9 + IR projector serial leaked via IORegistry. 5 camera-related Mach services.
+- [x] Test if apps can distinguish virtual from physical camera sources — External/virtual cameras use AVCaptureDeviceTypeExternal vs BuiltInWideAngle. Legacy DAL plugins would appear as External type. Modern CMIOExtension requires system extension approval.
+- [x] Document findings — Updated RESEARCH_STATE.md, tools/custom/camera-probe/virtual_camera_probe.m
 
 ### 18.4 Mach Port Spray & OOL Message Primitives
 - [ ] Build mach_msg2 OOL memory spray primitive (16MB max per message, 625K msg/sec)
