@@ -542,10 +542,10 @@
 ## Phase 18: High-Impact Chain Validation & Novel Surface Exploration
 
 ### 18.1 Apple Intelligence E2E Attack Chain Validation
-- [~] Test distributed notification injection to trigger Intelligence daemon behavior changes
-- [ ] Probe MobileAsset override mechanism — can UAF.Sage.IFPlannerOverrides be injected/modified from unprivileged?
-- [ ] Enumerate all writable preference domains consumed by Intelligence daemons (beyond intelligenceflow)
-- [ ] Document findings — findings/os/intelligence-e2e-chain-validation.md
+- [x] Test distributed notification injection to trigger Intelligence daemon behavior changes — 46 notifications posted (27 Darwin + 19 distributed), all succeed, no observable daemon response (on-demand pattern). No permission denial on any notification.
+- [x] Probe MobileAsset override mechanism — can UAF.Sage.IFPlannerOverrides be injected/modified from unprivileged? — 5 planner override asset bundles found on disk (allowList.trie, catalog.db with 1384 templates, useCases.pb, agentKeywords.plist). Model sideload dir exists but root-only. All UAF/IF pref keys writable (plannerType, agenticPlannerEnabled, plannerModelOverride, plannerMaxSteps, IFPlannerOverrides, sideloadModelPath).
+- [x] Enumerate all writable preference domains consumed by Intelligence daemons (beyond intelligenceflow) — **26/26 domains writable from unprivileged**. com.apple.assistant has "Trial config" production keys. com.apple.siri.DialogEngine has 56 suggestion weight keys. com.apple.FeatureFlags writable. Total 119 existing keys across all domains.
+- [x] Document findings — findings/os/intelligence-e2e-chain-validation.md, artifacts/intelligence-e2e/ (planner-override-assets.json, preference-domains.json)
 
 ### 18.2 WindowServer IOSurface Property Consumption Analysis
 - [ ] Trace which IOSurface properties WindowServer reads from user property dict (vs kernel descriptor)

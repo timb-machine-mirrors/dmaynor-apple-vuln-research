@@ -1,0 +1,42 @@
+{
+  "total_domains": 26,
+  "writable_domains": 26,
+  "writable_percentage": 100,
+  "domains": {
+    "core_intelligence": [
+      {"domain": "com.apple.intelligenceflow", "keys": 0, "writable": true, "risk": "CRITICAL", "notes": "Safety controls: disableToolBoxAllowList, shouldDisableSearchPlusActConfirmation, plannerType, agenticPlannerEnabled"},
+      {"domain": "com.apple.siri.DialogEngine", "keys": 56, "writable": true, "risk": "HIGH", "notes": "Suggestion weights for intent routing, 56 existing keys"},
+      {"domain": "com.apple.humanunderstanding", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Behavior modification"}
+    ],
+    "siri_assistant": [
+      {"domain": "com.apple.assistant", "keys": 33, "writable": true, "risk": "HIGH", "notes": "Trial config keys that disable NL fallback, media entity sync, etc."},
+      {"domain": "com.apple.assistant.backedup", "keys": 8, "writable": true, "risk": "MEDIUM", "notes": "Cloud sync, voice ID settings"},
+      {"domain": "com.apple.assistant.support", "keys": 4, "writable": true, "risk": "MEDIUM", "notes": "Assistant enabled, explicit content"},
+      {"domain": "com.apple.Siri", "keys": 5, "writable": true, "risk": "LOW", "notes": "Voice trigger, grammar checking"},
+      {"domain": "com.apple.siri.generativeassistantsettings", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Generative assistant config"},
+      {"domain": "com.apple.SiriTTS", "keys": 0, "writable": true, "risk": "LOW", "notes": "Text-to-speech config"}
+    ],
+    "generative_ai": [
+      {"domain": "com.apple.generativeexperiencesd", "keys": 0, "writable": true, "risk": "HIGH", "notes": "Stores OpenAI/ChatGPT partner credentials"},
+      {"domain": "com.apple.callintelligenced", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "System-wide audio tap, temporary-sandbox"},
+      {"domain": "com.apple.textcomposerd", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Allows HTTP"},
+      {"domain": "com.apple.writingtools", "keys": 0, "writable": true, "risk": "LOW", "notes": "Writing tools config"},
+      {"domain": "com.apple.WritingTools", "keys": 0, "writable": true, "risk": "LOW", "notes": "Capitalized variant"}
+    ],
+    "model_asset": [
+      {"domain": "com.apple.modelcatalog.ajax", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Model catalog config"},
+      {"domain": "com.apple.modelcatalog", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Model catalog"},
+      {"domain": "com.apple.UnifiedAssetFramework", "keys": 0, "writable": true, "risk": "HIGH", "notes": "Asset override config, planner override path injection"},
+      {"domain": "com.apple.MobileAsset", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Asset management"}
+    ],
+    "context_inference": [
+      {"domain": "com.apple.gms.availability", "keys": 4, "writable": true, "risk": "LOW", "notes": "Feature availability"},
+      {"domain": "com.apple.FeatureFlags", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Feature flag overrides"},
+      {"domain": "com.apple.intelligencecontextd", "keys": 0, "writable": true, "risk": "MEDIUM", "notes": "Context daemon config"},
+      {"domain": "com.apple.uiintelligencesupport", "keys": 0, "writable": true, "risk": "LOW", "notes": "UI intelligence"},
+      {"domain": "com.apple.GenerativeFunctions.GenerativeFunctionsInstrumentation", "keys": 3, "writable": true, "risk": "LOW", "notes": "Instrumentation"},
+      {"domain": "com.apple.appleneuralengine", "keys": 0, "writable": true, "risk": "LOW", "notes": "ANE config"},
+      {"domain": "com.apple.aned", "keys": 0, "writable": true, "risk": "LOW", "notes": "ANE daemon config"}
+    ]
+  }
+}

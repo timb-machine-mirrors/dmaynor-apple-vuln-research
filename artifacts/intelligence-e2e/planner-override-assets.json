@@ -1,0 +1,58 @@
+{
+  "asset_path": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_IF_PlannerOverrides",
+  "asset_count": 5,
+  "assets": [
+    {
+      "hash": "3ac1572d6317912ef6502a527b72e92c365d51a3",
+      "name": "com.apple.if.planner.overrides.uaf.metadata",
+      "version": "4.41.14",
+      "owner": "_nsurlsessiond",
+      "downloaded": true,
+      "data_files": ["metadata.plist"],
+      "description": "Metadata plist for planner override configuration"
+    },
+    {
+      "hash": "41f318489a615d28b8775b7fe68eb487e2a7f12f",
+      "name": "com.apple.if.planner.response_generation.catalog.generic",
+      "version": "4000002.0.0",
+      "owner": "root",
+      "installed_with_os": true,
+      "data_files": ["catalog/catalog.db", "catalog/version.yml", "catalog/Templates/"],
+      "description": "Response generation catalog — 1384 templates for 31 app bundles, SQLite DB"
+    },
+    {
+      "hash": "52e8bf428b8e9d0e70f1fb0a5f779ee4c3c642fe",
+      "name": "com.apple.if.planner.nlrouter.overrides.en_US",
+      "version": "4100000.1763480169.0",
+      "owner": "root",
+      "installed_with_os": true,
+      "data_files": ["agentKeywords.plist", "allowList.trie", "NLRouterMorphunConfig.plist", "useCases.pb", "version.yaml"],
+      "description": "NL router overrides — tool allowList trie, agent keywords (chatgpt/siri/gpt), use case routing protobuf"
+    },
+    {
+      "hash": "92d854f3e9c99114fa80a369111d368a3be0399a",
+      "name": "com.apple.if.planner.nlrouter.overrides.es_US",
+      "version": "4100000.1760128372.0",
+      "owner": "root",
+      "installed_with_os": true,
+      "data_files": ["useCases.pb"],
+      "description": "Spanish (US) NL router overrides — use case routing protobuf"
+    },
+    {
+      "hash": "d9036901bd0f935d7ad56682d7600fc0b59558d0",
+      "name": "com.apple.if.planner.overrides.uaf.metadata (v2)",
+      "version": "4.41.14",
+      "owner": "root",
+      "data_files": ["metadata.plist"],
+      "description": "Second metadata asset (installed with OS)"
+    }
+  ],
+  "security_observations": {
+    "allowList_trie": "Binary trie at en_US/allowList.trie — starts with 'We love Marisa.' easter egg. Controls which tools the planner allows.",
+    "agent_routing": "agentKeywords.plist routes queries to chatgpt/siri based on keyword matching (gpt, chat gpt, openai, chatgpt)",
+    "catalog_db": "SQLite with 1384 response templates covering Mail, Safari, Photos, Notes, Settings, etc. Response types: actionConfirmation, parameterDisambiguation, parameterNeedsValue, success, failure, actionRequirement, parameterConfirmation",
+    "use_cases_pb": "Protobuf with UUID-keyed use cases containing regex patterns for NL routing",
+    "sideload_path": "/private/var/db/com.apple.modelcatalog/sideload exists but NOT writable from unprivileged",
+    "asset_owned_by_nsurlsessiond": "Downloaded asset (3ac...) owned by _nsurlsessiond — MobileAsset download path"
+  }
+}
