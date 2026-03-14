@@ -2,6 +2,31 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
+
+**15.1: AppleKeyStore Neo Extended Probe — CONFIRMED GATE BYPASS:**
+- Scanned all 512 selectors on Neo (A18 Pro). 200 differentiated (0-199), 312 catch-all BadArg (200-511)
+- **Selectors 8 & 32: Entitlement gate bypass confirmed.** The permission check is value-dependent — `s[0]=0` triggers NotPermitted (entitlement check), `s[0]≥1` bypasses the gate entirely and reaches the SEP (80-100us round-trip)
+- Sel 8 first call: 1198us lazy initialization — confirms SEP session establishment from unprivileged
+- Struct input (132 bytes) also reaches SEP through the bypassed gate
+- Selectors 17, 31, 35 reach SEP without any gate at all (ungated SEP access, ~80us)
+- 38 selectors show argument count transitions revealing expected input structures
+- 80 NotPrivileged (root-gated), 3 NotPermitted (entitlement-gated), 3 SUCCESS (0, 1, 16)
+- Tools: 3 probe tools in `tools/custom/keystore-neo-probe/`
+
+**15.2: AppleFDEKeyStore — Well Secured:**
+- 128/128 selectors active. 118 privilege-gated (root), 0 entitlement-gated
+- **No confused deputy possible** — privilege check runs BEFORE argument validation (opposite of AppleKeyStore)
+- Only sel 0 accessible from unprivileged (SUCCESS, likely version query)
+- Design contrast: FDE checks privilege first, AKS checks args first on many selectors
+
+**15.3: IOSurface Cross-Process Property Injection:**
+- **All custom properties persist** — string, int, bool, data, arbitrary keys accepted without validation
+- **Cross-process propagation confirmed** — properties survive both `IOSurfaceLookup(ID)` and `IOSurfaceLookupFromMachPort(port)`
+- Apple-internal properties accepted: `com.apple.iosurface.protected-content`, `trust-level`, `CGSRegion`, `contentType`
+- **Kernel dimensions immutable** — SetValue on Width/Height/AllocSize changes userspace property dict only, NOT actual kernel backing store
+- Impact: property injection vector to any IOSurface consumer (WindowServer, GPU compositor) depending on what they read from property dict
+
 ### 2026-03-14 — Phase 14: High-Value Exploit Refinement & Weaponization Analysis
 
 **14.1: remoted TLS Identity Exploitation — SIGNIFICANT FINDING:**
