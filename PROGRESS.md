@@ -2,6 +2,35 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 27: Sandbox Profile Gaps, kperf Counters & Intelligence Asset Tampering
+
+**27.1: Sandbox Profile Gap Analysis — 9/13 Unsandboxed, mediaremoted Report-Only:**
+- 9/13 target daemons have NO sandbox (7 running as root: alwaysonexclavesd, configd, coreauthd, storagekitd, cryptexd, sandboxd, remoted)
+- **CRITICAL**: mediaremoted (root, PID 324) has `(allow (with report) default)` — sandbox is report-only, NOT enforcing. Bluetooth/AirPlay-facing, XPC accessible from unprivileged
+- **CRITICAL**: secinitd has `(allow file*)` — unrestricted filesystem access. Killed by jetsam (Phase 7.4)
+- registerassistantservice (root) has `(allow file-read*)` unfiltered — reads any file on disk, 6 XPC services
+- remotemanagementd has debug artifact `/private/tmp/rmd_test` sandbox rule — path user-creatable as symlink (race condition)
+- 23 total report-only sandbox profiles (10 are UARP firmware update services), 4 allow-default profiles
+- 50+ daemons read `kCFPreferencesAnyApplication` (writable by any process), 11 can also write it = cross-daemon preference injection chain
+- intelligenceplatformd has `(remote ip)` outbound acknowledged as overpermission (rdar://149009042)
+
+**27.2: kperf/kpc — kern.kpc Sysctls Removed, thread_selfcounts Side Channel:**
+- kpc API properly blocked from unprivileged (all functions return -1)
+- `kern.kpc.*` and `kern.kperf.*` sysctl namespaces **REMOVED** in macOS 26 (hardening improvement)
+- A18 Pro has 2 fixed + 8 configurable = 10 PMCs per CPU
+- `thread_selfcounts` Mach trap has 6 accessible kinds (1-6): instructions, cycles, micro-architectural counters
+- Cross-process timing side channel confirmed: IPC ratios vary with background workload (310 baseline vs 850 with CPU worker)
+- `kdebug_signpost`/`kdebug_trace` callable from unprivileged (trace injection)
+- `kern.monotonic.pmis` leaks system-wide PMI count (6059)
+
+**27.3: Intelligence Planner Asset Tampering — Preference Redirection:**
+- 5 planner override asset bundles in /System/Library/AssetsV2/ — all SIP-protected, not directly writable
+- AEA decryption keys + CDN URLs exposed in world-readable XML manifest
+- catalog.db contains 1384 tool-calling dialog templates for 31 Apple apps, 7 response types
+- All 6 planner preference keys writable from unprivileged: agenticPlannerEnabled, plannerMaxSteps (set to 100), plannerType (set to "agentic"), sideloadModelPath (accepts user-writable paths), IFPlannerOverrides.allowListPath
+- intelligenceflowd runs as user-level LaunchAgent (not system daemon) — reads preference domain directly
+- No MobileAsset override directories exist — attack vector is preference-based path redirection, not direct asset replacement
+
 ### 2026-03-14 — Phase 26: IOPMAssertion DoS, Sysctl Info Leaks & SEP Endpoint Expansion
 
 **26.1: IOPMAssertion Sleep/Lock Prevention — 15/17 Types from Unprivileged:**
