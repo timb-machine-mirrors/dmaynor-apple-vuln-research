@@ -402,3 +402,24 @@
 - [x] Analyze crash logs — NULL pointer dereference (read from 0x0), NOT memory corruption. Race condition in Espresso framework network layer init under load. Call chain: XPC→espresso_plan_add_network→load_network→run_dispatch_v2→NULL deref.
 - [x] Determine if crash affects aned (parent) or only the XPC service — aned (PID 786) survives. Only ANECompilerService crashes. aned can't serve new compile requests until launchd restarts the service (~640s throttle after 16 crashes).
 - [x] Document findings — findings/os/ane-compiler-service-crash.md, 3 crash reports in artifacts/ane-compiler-crash/
+
+## Phase 13: Third-Order Attack Surface & Exploitation Refinement
+
+### 13.1 remoted XPC Deep Probe
+- [~] Reverse-engineer remoted binary to discover valid XPC message keys and protocol
+- [ ] Probe remoted with discovered message formats — test authorization boundaries
+- [ ] Analyze remoted entitlements in detail (keystore, VSOCK, device-admin capabilities)
+- [ ] Document findings
+
+### 13.2 GPU Shared Memory Carveout Gap Testing
+- [ ] Test cross-process GPU shared memory access via Metal (128MB carveout, enforcement disabled)
+- [ ] Probe IOSurface-backed Metal textures for cross-process data leakage
+- [ ] Test GPU side-channel via compute shader timing
+- [ ] Document findings
+
+### 13.3 MobileKeyBag Deeper Exploitation
+- [ ] Test MKBVerifyPasswordWithContext — does it accept password attempts from unprivileged?
+- [ ] Test MKBDeviceSetGracePeriod — can unprivileged modify the auto-lock grace period?
+- [ ] Test MKBKeyBagCreateWithData — custom keybag creation from unprivileged
+- [ ] Monitor lock_status Darwin notification token for real-time lock tracking
+- [ ] Document findings
