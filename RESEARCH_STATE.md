@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 17 — Unexplored Service & Driver Attack Surface Expansion
+## Current Phase: 18 — High-Impact Chain Validation & Novel Surface Exploration
 
 ---
 
@@ -538,3 +538,29 @@
 - [x] Probe NECP policy manipulation via crafted agent registrations — AGENT register returns ENOENT (can't register as fake agent). 27 total actions: 3 succeed (ADD/REMOVE/REMOVE_FLOW), COPY_LIST EPERM, actions 20/23 EPERM, action 25 EAUTH. No policy manipulation possible.
 - [x] Test if spoofed agents appear in legitimate NECP policy queries — COPY_LIST returns EPERM from unprivileged. Can't enumerate other clients. COPY_RESULT leaks 222 bytes including gateway IP (192.168.0.1), interface UUID, route info.
 - [x] Document findings — tools/custom/necp-probe/necp_agent_spoof_v2.c
+
+## Phase 18: High-Impact Chain Validation & Novel Surface Exploration
+
+### 18.1 Apple Intelligence E2E Attack Chain Validation
+- [~] Test distributed notification injection to trigger Intelligence daemon behavior changes
+- [ ] Probe MobileAsset override mechanism — can UAF.Sage.IFPlannerOverrides be injected/modified from unprivileged?
+- [ ] Enumerate all writable preference domains consumed by Intelligence daemons (beyond intelligenceflow)
+- [ ] Document findings — findings/os/intelligence-e2e-chain-validation.md
+
+### 18.2 WindowServer IOSurface Property Consumption Analysis
+- [ ] Trace which IOSurface properties WindowServer reads from user property dict (vs kernel descriptor)
+- [ ] Test if injected properties (protected-content, trust-level, CGSRegion) influence compositor behavior
+- [ ] Build cross-process IOSurface property injection PoC targeting WindowServer
+- [ ] Document findings — findings/os/iosurface-windowserver-injection.md
+
+### 18.3 Virtual Camera Injection via CMIOExtensionProvider
+- [ ] Build virtual camera source using CMIOExtensionProvider without TCC
+- [ ] Test if virtual camera appears alongside physical cameras in AVCaptureSession
+- [ ] Test if apps can distinguish virtual from physical camera sources
+- [ ] Document findings — findings/os/virtual-camera-injection.md
+
+### 18.4 Mach Port Spray & OOL Message Primitives
+- [ ] Build mach_msg2 OOL memory spray primitive (16MB max per message, 625K msg/sec)
+- [ ] Test OOL descriptor limits — how much kernel memory can be pinned via undelivered messages?
+- [ ] Probe port right leaking via mach_port_extract_right from unprivileged
+- [ ] Document findings — findings/os/mach-port-spray-primitives.md
