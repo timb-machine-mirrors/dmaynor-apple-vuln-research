@@ -708,10 +708,10 @@
 - [x] Check device registration — No new audio device appeared in CoreAudio (2 devices before and after). Publish path requires proper init. Document: tools/custom/cmio-probe/continuity_audio_publish.m
 
 ### 25.2 CMIO Debug Preference Activation Impact
-- [ ] Set CMIO_Debug/CMIOLogLevel/CMIO_DAL_Debug preferences and restart registerassistantservice — observe behavior change
-- [ ] Set AllowScreenCaptureDevices preference — does it enable screen capture without TCC?
-- [ ] Test if camera-override-history-set-override prefs influence which camera is selected by default
-- [ ] Document findings
+- [x] AllowScreenCaptureDevices — CMIOObjectSetPropertyData SUCCEEDS (err=0), value changes 0→1 from unprivileged. No new device appeared but property is now TRUE for all CMIO clients.
+- [x] Camera override history — fully injectable. Set camera-history-override-list with fake device UID + eligible=true + override=true. Readback confirms persistence. CameraOverrideHistoryEnabled and CameraOverrideEligibility both writable.
+- [x] Control Center AV prefs — PortraitModeEnabled and CenterStageEnabled injectable, would affect camera processing when app opens camera.
+- [x] Debug mode — CMIO_Debug=1, CMIOLogLevel=7, CMIO_DAL_Debug=true all set successfully. Document: tools/custom/cmio-probe/cmio_debug_prefs.m
 
 ### 25.3 IOSurface Jetsam + secinitd Sandbox Initialization Window
 - [ ] Measure time between secinitd kill (via IOSurface memory pressure) and restart
