@@ -468,7 +468,7 @@
 - [x] Document findings — artifacts/iosurface-props/property-injection-results.txt
 
 ### 15.4 Unsandboxed Daemon XPC Expansion
-- [ ] Deep probe top 10 most privileged unsandboxed daemons (beyond remoted/aned already done)
+- [~] Deep probe top 10 most privileged unsandboxed daemons (beyond remoted/aned already done)
 - [ ] Focus on daemons with file system, keychain, or network entitlements
 - [ ] Test for path traversal, symlink following, info leak patterns
 - [ ] Document findings — findings/os/unsandboxed-daemon-expansion.md
