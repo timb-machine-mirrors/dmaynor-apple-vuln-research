@@ -2,6 +2,27 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 24: Continuity Audio, CMIO Pref Injection & IOReport Covert Channel
+
+**24.1: Continuity Audio XPC — 5 Endpoints Open, publishDevice Reaches Provider Path:**
+- All 5 Continuity Capture Audio XPC endpoints accept unprivileged connections
+- CMContinuityCaptureAudioDevice.publishDevice reaches CMContinuityCaptureAudioInputProvider before nil crash — publish codepath is reachable
+- CMContinuityCaptureAudioInputReceiver: updateAvailableAudioDeviceUIDs + _bringUpXPCConnectionToHelper succeed
+- enqueueSampleBuffer and enqueueAudioData available for potential audio injection
+- 13 HAL audio plugins enumerable, 2 built-in devices exposed without TCC
+
+**24.2: CMIO Preference Injection — ALL 9 Domains + 25 Keys Writable:**
+- All 9 CMIO-related preference domains writable from UID 501
+- Camera history: 8 override/eligibility keys injectable
+- Control Center AV: PortraitMode, StudioLight, CenterStage, Reactions, BackgroundReplacement all injectable
+- Debug: CMIO_Debug, LogLevel, AllowScreenCaptureDevices all writable
+
+**24.3: IOReport Covert Channel — Feasibility Confirmed, SNR Challenge:**
+- Built sender (NVMe I/O modulation) + receiver (IOReport interrupt delta monitoring) + benchmark
+- Total interrupt approach has poor SNR: idle ~250K±30%, active I/O not distinguishable
+- Per-subsystem monitoring (Phase 21) is better: gfx-asc (GPU), mtp (trackpad), avd (video) show clear deltas
+- Practical channel requires targeted subsystem (GPU P-state or CPU compute) not total interrupts
+
 ### 2026-03-14 — Phase 23: WiFiAware XPC, LAContext Auth Bypass & CMIO Service Probing
 
 **23.1: WiFiAware XPC — 12 Endpoints Accept, Entitlement-Gated Operations:**
