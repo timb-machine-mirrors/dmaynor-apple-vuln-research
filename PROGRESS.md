@@ -2,6 +2,38 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 19: High-Value Primitive Weaponization & Novel Leak Exploitation
+
+**19.1: WiFi Location Tracking PoC — BSSID Leak Enables TCC-Free Geolocation:**
+- **SCDynamicStore CachedScanRecord leaks real BSSID** (`0:5f:67:6f:1b:1d`) and SSID ("BigRed") of connected AP — CoreWLAN properly redacts both to null. 38 keys in 6KB archived blob: WPS UUID/serial/manufacturer/model, station count, channel utilization, full HE/VHT capabilities.
+- **Root cause**: NSKeyedArchiver-encoded CachedScanRecord not sanitized by privacy layer — only top-level AirPort dict keys are zeroed, inner archived data leaks originals.
+- **82 nearby APs** visible via CoreWLAN cachedScanResults (channel+RSSI, no BSSIDs) — combined with connected AP BSSID = ~10-50m geolocation via WiFi geolocation APIs, **without Location Services or TCC**.
+- **Router fingerprinting**: manufacturer "TP-Link", model "Archer AX10000", serial "57005", WPS UUID `68a419f6-...` — persistent AP identifier even across BSSID rotation.
+- **Real-time monitoring**: SCDynamicStore change notifications fire on AP transitions for continuous movement tracking.
+- Built `wifi_location_track.m` (continuous tracker) and `wifi_scan_detail.m` (deep CachedScanRecord analysis).
+
+**19.2: SEP DoS via AKS Ungated Selectors — NOT Vulnerable:**
+- SEP handles sustained ungated AKS load (sel 17/31/35) gracefully via internal request queuing.
+- **16K calls/sec single thread**, total throughput plateaus at ~90K regardless of thread count (1/4/8 threads produce same total).
+- Per-thread latency increases linearly (61→234→473 us) but total capacity capped by SEP internal serialization.
+- **Keychain impact negligible**: add latency 1.0-1.4x (within normal jitter), query latency actually improved under some loads.
+- Multi-process (2×4 threads): per-process rate halved to 8K/sec, no functional degradation.
+- **VERDICT**: SEP not DoS-able via ungated AKS selectors. Low-severity finding.
+
+**19.3: Kernel Zone Info Leak — Operational Fingerprint, No KASLR:**
+- **295 kernel zones visible** via mach_zone_info from unprivileged. Element sizes and names accessible.
+- **Size/address fields sanitized** (zeroed) — no heap layout or KASLR information. `mach_memory_info` shows 5 broad VM categories with sizes but no pointers.
+- **Element counts accessible** and security-relevant: `ipc_ports=51090`, `threads=2246`, `proc_task=519`, `IOSurface=623`, `cs_blob=779`, `sandbox.sandboxes=451`, `amfi.OSEntitlements=870`, `iokit.OSSymbol=30508`.
+- **Real-time activity monitoring**: thread count fluctuates (2238-2246 over 5s), ~330us per query. Enables process activity fingerprinting.
+- **VERDICT**: Zone counts = operational side-channel (not KASLR defeat). Apple hardened size/address fields.
+
+**19.4: XPC Crash-Throttle Amplification — Limited to ANECompilerService:**
+- 30 XPC services probed. Only **3 return replies** (trustd, remoted, analyticsd). 7 accept then INTERRUPT (secinitd, sandboxd, storagekitd, appleneuralengine, aneuserd, applekeystored, UsageTrackingAgent). 20 immediately INVALID.
+- **No new crashable services found**: 100 rapid connections to aned at 5.7K/sec = all gracefully rejected. Most services handle malformed messages without crashing.
+- **ANECompilerService remains only confirmed crashable** (Espresso NULL deref from Phase 12.3). Throttle doubles per crash up to 640s.
+- Connection rates: remoted 14K/sec, aned 11K/sec, configd 32K/sec.
+- **VERDICT**: XPC crash-throttle DoS is narrow and not amplifiable. Most services properly handle malformed input.
+
 ### 2026-03-14 — Phase 18: High-Impact Chain Validation & Novel Surface Exploration
 
 **18.1: Apple Intelligence E2E Attack Chain — 26/26 Preference Domains Writable:**
