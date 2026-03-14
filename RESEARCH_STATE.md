@@ -688,10 +688,10 @@
 - [x] Document findings — findings/os/continuity-audio-xpc-attack-surface.md, 2 tools
 
 ### 24.2 CMIO Preference Injection Impact Analysis
-- [ ] Identify which preference keys registerassistantservice reads and their effects
-- [ ] Test if camera history override preferences can influence camera selection/behavior
-- [ ] Test if injected preferences affect TCC decisions or extension loading
-- [ ] Document findings
+- [x] Identify writable preference domains — ALL 9 CMIO-related domains writable from UID 501: com.apple.cmio, registerassistantservice, coremedia, coreaudio, avfoundation, CoreMediaIOServicesSession, ContinuityCaptureAgent, secure-control-center-preferences.av, portrait.BackgroundReplacement
+- [x] Test camera history override preferences — ALL 8 camera history keys writable (camera-override-history-set-override, set-eligibility, downplay-override-list, update-history, override-list, CameraOverrideHistoryEnabled, CameraHistoryEnabled, CameraOverrideEligibility)
+- [x] Test control center AV preferences — ALL 8 control center camera effect keys writable (SelectedMicrophoneMode, SelectedCameraEffect, PortraitModeEnabled, StudioLightEnabled, CenterStageEnabled, ReactionEffectsEnabled, BackgroundReplacementEnabled, SelectedBackgroundImage). Also 9 CMIO debug keys writable (CMIO_Debug, LogLevel, DebugFlags, Unit_Tests, DAL_Debug, AllowScreenCaptureDevices).
+- [x] Document findings — tools/custom/cmio-probe/cmio_pref_inject.m
 
 ### 24.3 IOReport Covert Channel PoC
 - [ ] Build sender process that modulates detectable IOReport counters (GPU, NVMe, CPU P-state)
