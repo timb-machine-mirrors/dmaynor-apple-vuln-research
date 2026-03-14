@@ -2,6 +2,33 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 26: IOPMAssertion DoS, Sysctl Info Leaks & SEP Endpoint Expansion
+
+**26.1: IOPMAssertion Sleep/Lock Prevention — 15/17 Types from Unprivileged:**
+- 15/17 IOPMAssertion types succeed from UID 501 without entitlements
+- PreventSystemSleep and DenySystemSleep (normally root-only) both accessible
+- PreventUserIdleDisplaySleep indirectly prevents idle screen lock (keeps display on → lock timeout never fires)
+- ~10,000 assertions per process with no rate limiting, all properties modifiable
+- UserIsActive/DeclareUserActivity do NOT reset HIDIdleTime (doesn't simulate real input)
+- Lid close sleep NOT prevented by any assertion
+
+**26.2: Kernel Sysctl Info Leak Expansion — 1,738 Readable:**
+- 1,738 sysctls readable from unprivileged, 0 writable
+- Full AMFI enforcement state exposed (19 keys): developer_mode=1, hsp_enable=1, trust_cache_interface=4 (TXM)
+- Code signing config bitfield (0x73FFF000), security_boot_mode_complete=0
+- kern.usrstack64 leaks default stack base (partial ASLR information)
+- kern.drivercorefile reveals DEXT core dump path (/private/var/dextcores/%N.core)
+- 36/40 ARM features present (MTE/SSBS/SPECRES/ECBHB absent), SME/SME2/FPAC confirmed
+- hw.features.allows_security_research=0 (not SRD), kern.development=0 (not dev kernel)
+
+**26.3: SEP Endpoint Expansion — 12 Endpoints, TRM State Leak:**
+- 12 SEP endpoints mapped: cntl, hibe, stac, xars, xarm, pnon, hdcp, sbio, skdl, sse, scrd, sks
+- AppleBiometricServices UserClient opens (type 0) but all 64 selectors gated (0xe00002c7)
+- AppleCredentialManager TRM state leaked via IORegistry: TRM_DeviceLocked, policy timeouts (7 day/3 day/1 day), grace period state, failed auth count, cache miss threshold
+- SEP key generation works from unprivileged: SecKeyCreateRandomKey(SecureEnclave) → P-256 ECDSA, signing success
+- DCDevice.isSupported=YES, DCAppAttestService requires entitlement
+- SEP endpoints properly isolated — no direct access beyond AKS/FDEKeyStore
+
 ### 2026-03-14 — Phase 25: Continuity Audio Deep, CMIO Debug Prefs & Jetsam Window
 
 **25.1: Continuity Audio Publish — startStreaming Succeeds, KVC UID Injection:**

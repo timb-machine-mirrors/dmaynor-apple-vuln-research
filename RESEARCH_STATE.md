@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 25 — Continuity Audio Deep Exploitation, CMIO Debug Prefs & Jetsam Window
+## Current Phase: 26 — IOPMAssertion DoS, Sysctl Info Leaks & SEP Endpoint Expansion
 
 ---
 
