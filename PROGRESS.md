@@ -14,6 +14,13 @@
 - **VERDICT**: Gate bypass is a real confused deputy bug (entitlement check conditional on handle value), but exploitation requires a valid keybag handle that only privileged daemons can create. Useful as chain primitive IF daemon compromise provides handle.
 - Tools: 3 saved (aks_iokit_hook.c, aks_session_probe.c, aks_sel8_verify.c). Artifacts: aks-selector-dispatch-map.json.
 
+**16.2: Ungated SEP Selectors (17, 31, 35) — SEP DoS Vector, No State Access:**
+- **Struct input required**: scalar-only input returns BadArg (2-5us kernel-side). With ANY struct input (4B+), request crosses to SEP (~63-67us).
+- **All three are orphaned**: no aks_*/MKB function calls sel 17, 31, or 35 directly. Like sel 8/32, they exist in kernel dispatch but are unreachable via API.
+- **Uniform SEP rejection**: ALL struct sizes (4-4096B), scalar values (0 to -1), return 0xe00002f0 (NoMemory). No output data, no state changes.
+- **SEP DoS vector**: 15K calls/sec sustained, NO rate limiting. Each call ties up SEP for ~65us. Could degrade KeyStore responsiveness for legitimate operations (login, biometric auth, keychain access).
+- **Sel 17 lazy init**: First call 5398us (vs ~70us subsequent), confirming SEP session establishment.
+
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
 **15.6: syspolicyd XPC Protocol RE — Protocol Mapped, Auth-Gated:**

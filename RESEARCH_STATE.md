@@ -494,10 +494,10 @@
 - [x] Document findings — findings/os/aks-sel8-32-exploitation-analysis.md, artifacts/aks-neo/aks-selector-dispatch-map.json, 3 tools saved
 
 ### 16.2 AppleKeyStore Ungated SEP Selectors (17, 31, 35) Deep Probe
-- [ ] Map sel 17/31/35 to specific AKS operations via framework RE and XNU source analysis
-- [ ] Build structured probes with AKS TLV / keybag format for each ungated selector
-- [ ] Test if ungated paths can read or modify keystore state from unprivileged
-- [ ] Document findings
+- [x] Map sel 17/31/35 to specific AKS operations via framework RE and XNU source analysis — sel 17=updateDeviceState (from Phase 10.3), sel 31/35=unknown orphaned selectors. None called by any aks_*/MKB function. STRUCT INPUT REQUIRED to reach SEP — scalar-only returns BadArg at kernel level.
+- [x] Build structured probes with AKS TLV / keybag format for each ungated selector — All struct sizes (4-4096B) and all scalar values uniformly return 0xe00002f0. First call to sel 17 has 5398us lazy init. No value-dependent or size-dependent differentiation.
+- [x] Test if ungated paths can read or modify keystore state from unprivileged — NO readable/writable state. All outputs zeroed. 15K calls/sec to SEP with NO rate limiting = SEP DoS vector (sustained ~63-67us/call). Sel 31 needs ≥1 scalar for SEP access; sel 17/35 reach SEP with struct input regardless of scalar value.
+- [x] Document findings — Updated RESEARCH_STATE.md, tools/custom/keystore-neo-probe/aks_ungated_probe.c
 
 ### 16.3 configd SCDynamicStore WiFi Info Leak Exploitation
 - [ ] Enumerate all readable SCDynamicStore keys — full WiFi scan cache extraction, BSSID history, proxy config
