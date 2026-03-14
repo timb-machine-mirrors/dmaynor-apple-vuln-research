@@ -2,6 +2,27 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 25: Continuity Audio Deep, CMIO Debug Prefs & Jetsam Window
+
+**25.1: Continuity Audio Publish — startStreaming Succeeds, KVC UID Injection:**
+- `startStreamingForAudioDeviceUID:options:` succeeds with real device UID from unprivileged
+- KVC `setValue:forKey:"audioDeviceUID"` sets arbitrary UID on CMContinuityCaptureAudioDevice
+- `_bringUpXPCConnectionToHelper` and `updateAvailableAudioDeviceUIDs:` succeed without entitlements
+- `initWithCapabilities:` accepts @obj args but NSDictionary causes "dealloc unterminated device" crash
+- Anonymous NSXPCListener with helper delegate created successfully
+
+**25.2: CMIO Debug Prefs — AllowScreenCaptureDevices Settable, Override History Injectable:**
+- `CMIOObjectSetPropertyData(AllowScreenCaptureDevices)` returns err=0, value changes 0→1 from unprivileged
+- Camera override history fully injectable: fake device UIDs with eligible/override/downplay flags persist
+- Control Center AV prefs (PortraitMode, CenterStage) writable and persist
+- CMIO_Debug, CMIOLogLevel, CMIO_DAL_Debug all accepted
+
+**25.3: secinitd Jetsam Window — Tool Built, Baseline Captured:**
+- secinitd baseline: PID 94560, p_flags=0x4004, JetsamPriority=40
+- Measurement tool built with --pressure mode (256MB incompressible IOSurface ramp)
+- Phase 7.4 findings: secinitd killed at 6.5GB pressure, cryptexd killed at 4GB
+- Destructive test NOT run this iteration — tool ready for dedicated test session
+
 ### 2026-03-14 — Phase 24: Continuity Audio, CMIO Pref Injection & IOReport Covert Channel
 
 **24.1: Continuity Audio XPC — 5 Endpoints Open, publishDevice Reaches Provider Path:**

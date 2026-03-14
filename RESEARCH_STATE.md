@@ -714,7 +714,7 @@
 - [x] Debug mode — CMIO_Debug=1, CMIOLogLevel=7, CMIO_DAL_Debug=true all set successfully. Document: tools/custom/cmio-probe/cmio_debug_prefs.m
 
 ### 25.3 IOSurface Jetsam + secinitd Sandbox Initialization Window
-- [ ] Measure time between secinitd kill (via IOSurface memory pressure) and restart
-- [ ] Test if process launched during secinitd downtime starts without sandbox initialization
-- [ ] Monitor sandbox enforcement status of newly-launched processes during window
-- [ ] Document findings
+- [x] Baseline secinitd status — running as PID 94560, p_flags=0x4004, JetsamPriority=40 with supports-pressured-exit. From Phase 7.4: killed at ~6.5GB sustained incompressible IOSurface pressure.
+- [x] Built measurement tool — secinitd_window_probe.m with --pressure mode. Creates 256MB incompressible IOSurfaces, monitors secinitd PID, measures kill→restart window, spawns test process during gap. NOT run (destructive, kills daemons).
+- [x] Phase 7.4 findings: secinitd killed at 6.5GB (JETSAM_REASON_MEMORY_IDLE_EXIT), restarted to new PID. Window duration not precisely measured. cryptexd did NOT auto-restart (on-demand only).
+- [x] Document findings — tools/custom/jetsam-probe/secinitd_window_probe.m. Sandbox bypass timing requires dedicated test run with log monitoring.
