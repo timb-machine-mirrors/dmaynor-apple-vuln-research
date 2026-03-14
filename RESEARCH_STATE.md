@@ -718,3 +718,23 @@
 - [x] Built measurement tool — secinitd_window_probe.m with --pressure mode. Creates 256MB incompressible IOSurfaces, monitors secinitd PID, measures kill→restart window, spawns test process during gap. NOT run (destructive, kills daemons).
 - [x] Phase 7.4 findings: secinitd killed at 6.5GB (JETSAM_REASON_MEMORY_IDLE_EXIT), restarted to new PID. Window duration not precisely measured. cryptexd did NOT auto-restart (on-demand only).
 - [x] Document findings — tools/custom/jetsam-probe/secinitd_window_probe.m. Sandbox bypass timing requires dedicated test run with log monitoring.
+
+## Phase 26: IOPMAssertion DoS, Sysctl Info Leaks & SEP Endpoint Expansion
+
+### 26.1 IOPMAssertion Sleep/Lock Prevention DoS
+- [~] Test IOPMAssertionCreateWithName — can unprivileged process prevent display sleep, system sleep, and screen lock indefinitely?
+- [ ] Enumerate all assertion types and their effects — which prevent idle sleep, lid sleep, screen saver?
+- [ ] Test assertion limits — max concurrent assertions, persistence across logout, resource exhaustion
+- [ ] Document findings
+
+### 26.2 Kernel Sysctl Info Leak Expansion
+- [ ] Enumerate all readable security-relevant sysctls (kern.*, security.*, net.*, hw.*)
+- [ ] Test for undocumented sysctls — OID tree walk, discover hidden/debug sysctls
+- [ ] Analyze info leak value — KASLR, process info, hardware state, crypto config
+- [ ] Document findings
+
+### 26.3 SEP Endpoint Probing Beyond AppleKeyStore
+- [ ] Enumerate all SEP endpoint UserClients accessible from unprivileged (HDCP, SSE, SKS, SBIO, etc.)
+- [ ] Probe SEP CredentialManager / Secure Enclave key operations via Security.framework
+- [ ] Test SEP attestation APIs — can unprivileged request device attestation?
+- [ ] Document findings
