@@ -1,0 +1,4 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-14 17:41:44.735 Df kernel[0:48c] memorystatus: killing (idle) seputil [82131] due to idle-exit (9)
+2026-03-14 17:41:44.735 E  kernel[0:48c] memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 82131, priority 0, count 0
+2026-03-14 17:41:44.739 Df kernel[0:48c] memorystatus: killing_idle_process pid 82131 [seputil] (idle-exit 0 1728s rf:low type:daemon) 1552KB - memorystatus_available_pages: 159220 compressor_size:191208
