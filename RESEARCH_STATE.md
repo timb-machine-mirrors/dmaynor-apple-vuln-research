@@ -427,17 +427,17 @@
 ## Phase 14: High-Value Exploit Refinement & Weaponization Analysis
 
 ### 14.1 remoted TLS Identity Exploitation
-- [~] Extract and analyze TLS private key + certificate from get_local_device_identity
-- [ ] Test device impersonation — can extracted identity be used to MitM CoreDevice connections?
-- [ ] Test identity deletion DoS — delete_local_device_identity impact on active Xcode/CoreDevice sessions
-- [ ] Analyze create_local_device_identity — can attacker inject their own identity?
-- [ ] Document findings
+- [x] Extract and analyze TLS private key + certificate from get_local_device_identity — 3686B X.509 cert with ECDSA P-256, contains full Apple device attestation (SIK, ECID, hardware fuses, attestation chain OIDs 1.2.840.113635.100.6.83/84). Private key is SEP-wrapped (40B wk field), not directly usable for signing.
+- [x] Test device impersonation — can extracted identity be used to MitM CoreDevice connections? — NO: key is SEP-wrapped, SecKey import fails. Cannot sign with extracted key material. Impersonation requires SEP unwrapping.
+- [x] Test identity deletion DoS — delete_local_device_identity impact — CONFIRMED: no auth check, succeeds from unprivileged. Combined with create (also no auth) enables identity churn DoS.
+- [x] Analyze create_local_device_identity — can attacker inject their own identity? — Creates new SEP-generated keypair, replaces existing. Invalidates all existing pairings. Cannot inject arbitrary key (SEP generates internally).
+- [x] Document findings — findings/os/remoted-identity-exploitation.md, artifacts/remoted-xpc/ (key+cert+pubkey)
 
 ### 14.2 MKBVerifyPasswordWithContext Context Key Discovery
-- [ ] Reverse-engineer should_use_memento to identify required context dictionary keys
-- [ ] Test MKBVerifyPasswordWithContext with discovered context keys
-- [ ] Determine if password verification succeeds from unprivileged with correct format
-- [ ] Document findings
+- [x] Reverse-engineer should_use_memento to identify required context dictionary keys — should_use_memento at +32 calls [context objectForKey:] for memento key. Returns 0 on macOS (memento not supported). 28 context key variants tested, all crash at same point.
+- [x] Test MKBVerifyPasswordWithContext with discovered context keys — ALL crash with SIGSEGV at 0x120a8 (NULL+offset in uninitialized keybag state structure). 15 password formats tested. Correct signature confirmed: (CFDictionaryRef context, CFDataRef password).
+- [x] Determine if password verification succeeds from unprivileged with correct format — NO. Function requires keybagd/AKS session state only initialized in privileged daemons (loginwindow, securityd). Crashes before reaching any verification logic.
+- [x] Document findings — findings/os/mkb-verify-password-analysis.md
 
 ### 14.3 aned Espresso Parser Content Extraction
 - [ ] Test Espresso JSON parser error differentiation — do different file contents produce different error codes/timing?
