@@ -738,3 +738,23 @@
 - [x] Probe SEP CredentialManager / Secure Enclave key operations — SecKeyCreateRandomKey(SecureEnclave) SUCCESS, P-256 ECDSA signing SUCCESS (71B sig), ephemeral keys work without keychain storage. AppleCredentialManager closed from unprivileged (all 8 types).
 - [x] Test SEP attestation APIs — DCDevice.isSupported=YES but DCAppAttestService requires entitlement. DeviceCheckInternal.framework loads. NVMeSEPNotifier present (SSD key management).
 - [x] Document findings — findings/os/sep-endpoint-expansion.md, artifacts/sep-probe/sep-endpoint-probe-results.txt
+
+## Phase 27: Sandbox Profile Gap Analysis, kperf Counters & Intelligence Asset Tampering
+
+### 27.1 Sandbox Profile Gap Analysis — High-Value Daemon Profiles
+- [~] Analyze sandbox profiles of security-critical daemons for overly permissive IOKit, Mach, and file access rules
+- [ ] Identify daemons with broad IOKit-open rules (iokit-open-user-client allow) that could be confused deputies
+- [ ] Find sandbox profiles that allow user-preference-read/write across domains (preference injection surface)
+- [ ] Document findings — findings/os/sandbox-profile-gap-analysis.md
+
+### 27.2 kperf/kpc Hardware Performance Counter Access
+- [ ] Test kpc_get_counter_count, kpc_get_counters from unprivileged — which PMC classes are accessible?
+- [ ] Probe kperf_action / kperf_timer APIs — can unprivileged configure performance sampling?
+- [ ] Test if PMC data leaks cross-process information (cache misses, branch mispredictions, TLB)
+- [ ] Document findings
+
+### 27.3 Apple Intelligence Planner Override Asset Tampering
+- [ ] Check file permissions on planner override assets (allowList.trie, catalog.db, useCases.pb) found in Phase 18.1
+- [ ] Test if MobileAsset override directory is writable — can crafted planner configs be injected?
+- [ ] Probe intelligenceflow planner behavior with modified plannerModelOverride and plannerMaxSteps prefs
+- [ ] Document findings
