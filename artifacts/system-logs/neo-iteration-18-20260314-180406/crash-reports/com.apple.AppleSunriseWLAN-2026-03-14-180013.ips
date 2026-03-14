@@ -1,0 +1,142 @@
+{"app_name":"com.apple.AppleSunriseWLAN","timestamp":"2026-03-14 18:00:13.00 -0400","app_version":"1.0","slice_uuid":"5db5db3b-26d7-3cd0-a00e-d34c42dd7b82","build_version":"1","platform":10,"bundleID":"com.apple.AppleSunriseWLAN","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"name":"com.apple.AppleSunriseWLAN","incident_id":"DD58D352-FCA0-4FDB-BAC0-D5101DEB08A0"}
+{
+  "uptime" : 28000,
+  "procRole" : "Default",
+  "version" : 2,
+  "userID" : 270,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 475,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-14 18:00:11.8920 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "DD58D352-FCA0-4FDB-BAC0-D5101DEB08A0",
+  "pid" : 514,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-13 15:15:04.0575 -0400",
+  "procStartAbsTime" : 801829269,
+  "procExitAbsTime" : 686201510533,
+  "procName" : "com.apple.AppleSunriseWLAN",
+  "procPath" : "\/System\/Library\/DriverExtensions\/com.apple.AppleSunriseWLAN.dext\/com.apple.AppleSunriseWLAN",
+  "bundleInfo" : {"CFBundleShortVersionString":"1.0","CFBundleVersion":"1","CFBundleIdentifier":"com.apple.AppleSunriseWLAN"},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.apple.AppleSunriseWLAN",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "lowPowerMode" : 1,
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "throttleTimeout" : 10,
+  "codeSigningID" : "com.apple.AppleSunriseWLAN",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570522385,
+  "codeSigningValidationCategory" : 1,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"fyMD1f17v6n9AwCRRhwAlL8DAJH9e8Go\/w9f1sADX9YQKYDSARAA1A==","atPC":"AwEAVH8jA9X9e7+p\/QMAkTscAJS\/AwCR\/XvBqP8PX9bAA1\/WkCmA0g=="},
+  "bootSessionUUID" : "6C2FF5BD-E3A0-4321-A259-97D4572F33A4",
+  "wakeTime" : 13858,
+  "sleepWakeUUID" : "8D866311-2D97-4F3B-98F6-774E4183DCC4",
+  "sip" : "enabled",
+  "exception" : {"codes":"0x0000000000000000, 0x0000000000000000","rawCodes":[0,0],"type":"EXC_CRASH","signal":"SIGABRT"},
+  "termination" : {"flags":0,"code":6,"namespace":"SIGNAL","indicator":"Abort trap: 6","byProc":"com.apple.AppleSunriseWLAN","byPid":514},
+  "asi" : {"libsystem_c.dylib":["abort() called"]},
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":144,"task_for_pid":45},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 8,
+  "threads" : [{"id":3933,"frames":[{"imageOffset":27696,"symbol":"__sigsuspend_nocancel","symbolLocation":8,"imageIndex":2},{"imageOffset":107860,"symbol":"_dispatch_sigsuspend","symbolLocation":48,"imageIndex":3},{"imageOffset":107812,"symbol":"_dispatch_sig_thread","symbolLocation":56,"imageIndex":3}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6095728576},{"value":6095728704},{"value":419432703},{"value":0},{"value":0},{"value":6095728576},{"value":6095728576},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":410},{"value":7026290056},{"value":0},{"value":6990743648,"symbolLocation":0,"symbol":"_dispatch_sigsuspend.mask"},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6990583124},"cpsr":{"value":536870912},"fp":{"value":6095728544},"sp":{"value":6095728528},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6991322160},"far":{"value":0}}},{"id":3939,"threadState":{"x":[{"value":260},{"value":0},{"value":370271488},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6096874440},{"value":0},{"value":216036096},{"value":927867967291552514},{"value":927867967291552514},{"value":216036096},{"value":0},{"value":927867967291552512},{"value":305},{"value":7026288536},{"value":0},{"value":4388960800},{"value":4388960944},{"value":6096875744},{"value":0},{"value":0},{"value":370271488},{"value":370271489},{"value":370271744},{"value":51862705784},{"value":4377155144,"symbolLocation":0,"symbol":"ucLogSeq"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6992200584},"cpsr":{"value":1610612736},"fp":{"value":6096874560},"sp":{"value":6096874416},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6991319244},"far":{"value":0}},"queue":"WLANMainDispatchQueue","frames":[{"imageOffset":24780,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":2},{"imageOffset":33672,"symbol":"_pthread_cond_wait","symbolLocation":988,"imageIndex":5},{"imageOffset":45116,"symbol":"_IODispatchQueueSleep(IODispatchQueue_LocalIVars*, unsigned long long, void*, timespec)","symbolLocation":272,"imageIndex":6},{"imageOffset":44724,"symbol":"IODispatchQueue::SleepWithDeadline(void*, unsigned long long, unsigned long long)","symbolLocation":292,"imageIndex":6},{"imageOffset":2519804,"symbol":"main_thread","symbolLocation":416,"imageIndex":1},{"imageOffset":869400,"symbol":"__kthread_run_block_invoke","symbolLocation":144,"imageIndex":1},{"imageOffset":43496,"symbol":"IODispatchQueueBlockFunction(void*)","symbolLocation":32,"imageIndex":6},{"imageOffset":43604,"symbol":"invocation function for block in IODispatchQueue::DispatchAsync_f(void*, void (*)(void*))","symbolLocation":76,"imageIndex":6},{"imageOffset":30108,"symbol":"_dispatch_call_block_and_release","symbolLocation":32,"imageIndex":3},{"imageOffset":44104,"symbol":"_dispatch_continuation_pop","symbolLocation":600,"imageIndex":3},{"imageOffset":41656,"symbol":"_dispatch_async_redirect_invoke","symbolLocation":632,"imageIndex":3},{"imageOffset":101844,"symbol":"_dispatch_root_queue_drain","symbolLocation":368,"imageIndex":3},{"imageOffset":103872,"symbol":"_dispatch_worker_thread2","symbolLocation":180,"imageIndex":3},{"imageOffset":26272,"symbol":"_pthread_wqthread","symbolLocation":460,"imageIndex":5},{"imageOffset":55036,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":5}]},{"id":3994,"threadState":{"x":[{"value":260},{"value":0},{"value":112548352},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6098021320},{"value":0},{"value":216036096},{"value":927867967291552514},{"value":927867967291552514},{"value":216036096},{"value":0},{"value":927867967291552512},{"value":305},{"value":7026288536},{"value":0},{"value":4388960800},{"value":4388960880},{"value":6098022624},{"value":0},{"value":0},{"value":112548352},{"value":112548353},{"value":112548608},{"value":51863241384},{"value":1674262}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6992200584},"cpsr":{"value":1610612736},"fp":{"value":6098021440},"sp":{"value":6098021296},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6991319244},"far":{"value":0}},"queue":"WLANMainDispatchQueue","frames":[{"imageOffset":24780,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":2},{"imageOffset":33672,"symbol":"_pthread_cond_wait","symbolLocation":988,"imageIndex":5},{"imageOffset":45116,"symbol":"_IODispatchQueueSleep(IODispatchQueue_LocalIVars*, unsigned long long, void*, timespec)","symbolLocation":272,"imageIndex":6},{"imageOffset":44724,"symbol":"IODispatchQueue::SleepWithDeadline(void*, unsigned long long, unsigned long long)","symbolLocation":292,"imageIndex":6},{"imageOffset":2514564,"symbol":"hif_thread","symbolLocation":396,"imageIndex":1},{"imageOffset":869400,"symbol":"__kthread_run_block_invoke","symbolLocation":144,"imageIndex":1},{"imageOffset":43496,"symbol":"IODispatchQueueBlockFunction(void*)","symbolLocation":32,"imageIndex":6},{"imageOffset":43604,"symbol":"invocation function for block in IODispatchQueue::DispatchAsync_f(void*, void (*)(void*))","symbolLocation":76,"imageIndex":6},{"imageOffset":30108,"symbol":"_dispatch_call_block_and_release","symbolLocation":32,"imageIndex":3},{"imageOffset":44104,"symbol":"_dispatch_continuation_pop","symbolLocation":600,"imageIndex":3},{"imageOffset":41656,"symbol":"_dispatch_async_redirect_invoke","symbolLocation":632,"imageIndex":3},{"imageOffset":101844,"symbol":"_dispatch_root_queue_drain","symbolLocation":368,"imageIndex":3},{"imageOffset":103872,"symbol":"_dispatch_worker_thread2","symbolLocation":180,"imageIndex":3},{"imageOffset":26272,"symbol":"_pthread_wqthread","symbolLocation":460,"imageIndex":5},{"imageOffset":55036,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":5}]},{"id":4009,"threadState":{"x":[{"value":260},{"value":0},{"value":0},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6099741608},{"value":0},{"value":2560},{"value":10995116280322},{"value":10995116280322},{"value":2560},{"value":0},{"value":10995116280320},{"value":305},{"value":7026288536},{"value":0},{"value":4388960800},{"value":4388961200},{"value":6099742944},{"value":0},{"value":0},{"value":0},{"value":1},{"value":256},{"value":542784},{"value":67125248}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6992200584},"cpsr":{"value":1610612736},"fp":{"value":6099741728},"sp":{"value":6099741584},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6991319244},"far":{"value":0}},"queue":"WLANMainDispatchQueue","frames":[{"imageOffset":24780,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":2},{"imageOffset":33672,"symbol":"_pthread_cond_wait","symbolLocation":988,"imageIndex":5},{"imageOffset":45116,"symbol":"_IODispatchQueueSleep(IODispatchQueue_LocalIVars*, unsigned long long, void*, timespec)","symbolLocation":272,"imageIndex":6},{"imageOffset":44724,"symbol":"IODispatchQueue::SleepWithDeadline(void*, unsigned long long, unsigned long long)","symbolLocation":292,"imageIndex":6},{"imageOffset":2517812,"symbol":"hapd_thread","symbolLocation":356,"imageIndex":1},{"imageOffset":869400,"symbol":"__kthread_run_block_invoke","symbolLocation":144,"imageIndex":1},{"imageOffset":43496,"symbol":"IODispatchQueueBlockFunction(void*)","symbolLocation":32,"imageIndex":6},{"imageOffset":43604,"symbol":"invocation function for block in IODispatchQueue::DispatchAsync_f(void*, void (*)(void*))","symbolLocation":76,"imageIndex":6},{"imageOffset":30108,"symbol":"_dispatch_call_block_and_release","symbolLocation":32,"imageIndex":3},{"imageOffset":44104,"symbol":"_dispatch_continuation_pop","symbolLocation":600,"imageIndex":3},{"imageOffset":41656,"symbol":"_dispatch_async_redirect_invoke","symbolLocation":632,"imageIndex":3},{"imageOffset":101844,"symbol":"_dispatch_root_queue_drain","symbolLocation":368,"imageIndex":3},{"imageOffset":103872,"symbol":"_dispatch_worker_thread2","symbolLocation":180,"imageIndex":3},{"imageOffset":26272,"symbol":"_pthread_wqthread","symbolLocation":460,"imageIndex":5},{"imageOffset":55036,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":5}]},{"id":4016,"threadState":{"x":[{"value":260},{"value":0},{"value":0},{"value":0},{"value":0},{"value":160},{"value":0},{"value":0},{"value":6100315080},{"value":0},{"value":2560},{"value":10995116280322},{"value":10995116280322},{"value":2560},{"value":0},{"value":10995116280320},{"value":305},{"value":7026288536},{"value":0},{"value":4388960800},{"value":4388961136},{"value":6100316384},{"value":0},{"value":0},{"value":0},{"value":1},{"value":256},{"value":542704},{"value":5696}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6992200584},"cpsr":{"value":1610612736},"fp":{"value":6100315200},"sp":{"value":6100315056},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6991319244},"far":{"value":0}},"queue":"WLANMainDispatchQueue","frames":[{"imageOffset":24780,"symbol":"__psynch_cvwait","symbolLocation":8,"imageIndex":2},{"imageOffset":33672,"symbol":"_pthread_cond_wait","symbolLocation":988,"imageIndex":5},{"imageOffset":45116,"symbol":"_IODispatchQueueSleep(IODispatchQueue_LocalIVars*, unsigned long long, void*, timespec)","symbolLocation":272,"imageIndex":6},{"imageOffset":44724,"symbol":"IODispatchQueue::SleepWithDeadline(void*, unsigned long long, unsigned long long)","symbolLocation":292,"imageIndex":6},{"imageOffset":2516728,"symbol":"rx_thread","symbolLocation":376,"imageIndex":1},{"imageOffset":869400,"symbol":"__kthread_run_block_invoke","symbolLocation":144,"imageIndex":1},{"imageOffset":43496,"symbol":"IODispatchQueueBlockFunction(void*)","symbolLocation":32,"imageIndex":6},{"imageOffset":43604,"symbol":"invocation function for block in IODispatchQueue::DispatchAsync_f(void*, void (*)(void*))","symbolLocation":76,"imageIndex":6},{"imageOffset":30108,"symbol":"_dispatch_call_block_and_release","symbolLocation":32,"imageIndex":3},{"imageOffset":44104,"symbol":"_dispatch_continuation_pop","symbolLocation":600,"imageIndex":3},{"imageOffset":41656,"symbol":"_dispatch_async_redirect_invoke","symbolLocation":632,"imageIndex":3},{"imageOffset":101844,"symbol":"_dispatch_root_queue_drain","symbolLocation":368,"imageIndex":3},{"imageOffset":103872,"symbol":"_dispatch_worker_thread2","symbolLocation":180,"imageIndex":3},{"imageOffset":26272,"symbol":"_pthread_wqthread","symbolLocation":460,"imageIndex":5},{"imageOffset":55036,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":5}]},{"id":4042,"frames":[{"imageOffset":99492,"symbol":"iokit_user_client_trap","symbolLocation":8,"imageIndex":6},{"imageOffset":47448,"symbol":"IOInterruptDispatchSourceThread(void*)","symbolLocation":420,"imageIndex":6},{"imageOffset":18232,"symbol":"_pthread_start","symbolLocation":140,"imageIndex":5},{"imageOffset":55048,"symbol":"thread_start","symbolLocation":8,"imageIndex":5}],"threadState":{"x":[{"value":18446744073172681451},{"value":0},{"value":462595},{"value":6101462880},{"value":0},{"value":0},{"value":0},{"value":0},{"value":4388929536},{"value":927867967291552514},{"value":927867967291552512},{"value":927867967291552514},{"value":0},{"value":0},{"value":88},{"value":1},{"value":18446744073709551516},{"value":7026291584},{"value":0},{"value":20807049912},{"value":4389052944},{"value":6101462792},{"value":6101462808},{"value":6101462816},{"value":6101462832},{"value":6101462848},{"value":6101462856},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6976031064},"cpsr":{"value":1610612736},"fp":{"value":6101462976},"sp":{"value":6101462784},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6976083108},"far":{"value":0}}},{"id":466709,"frames":[],"threadState":{"x":[{"value":6100889600},{"value":686859},{"value":6100353024},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6100889600},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6992221940},"far":{"value":0}}},{"id":469117,"frames":[],"threadState":{"x":[{"value":6102036480},{"value":412387},{"value":6101499904},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6102036480},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6992221940},"far":{"value":0}}},{"triggered":true,"id":470653,"threadState":{"x":[{"value":0},{"value":0},{"value":0},{"value":0},{"value":18446744027947289192},{"value":32},{"value":18446744072631617535},{"value":18446726482597246976},{"value":3650502324057717990},{"value":3646843144684571878},{"value":2},{"value":1099511627776},{"value":4294967293},{"value":0},{"value":0},{"value":0},{"value":328},{"value":7026288608},{"value":0},{"value":6},{"value":660927},{"value":6095155424},{"value":0},{"value":20808633720},{"value":20808635800},{"value":9273524980105325494},{"value":5},{"value":6095152736},{"value":6051719026115872,"symbolLocation":6051711999279104,"symbol":"_OS_dispatch_mach_msg_vtable"}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6992189156},"cpsr":{"value":1073741824},"fp":{"value":6095149632},"sp":{"value":6095149600},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6991319860,"matchesCrashFrame":1},"far":{"value":0}},"queue":"IO80211APIUserClient-Default","frames":[{"imageOffset":25396,"symbol":"__pthread_kill","symbolLocation":8,"imageIndex":2},{"imageOffset":22244,"symbol":"pthread_kill","symbolLocation":268,"imageIndex":5},{"imageOffset":449572,"symbol":"abort","symbolLocation":124,"imageIndex":7},{"imageOffset":227436,"symbol":"panic","symbolLocation":236,"imageIndex":6},{"imageOffset":227920,"symbol":"__assert_rtn","symbolLocation":88,"imageIndex":6},{"imageOffset":229472,"symbol":"OSMetaClassBase::Invoke(IORPC) (.cold.6)","symbolLocation":44,"imageIndex":6},{"imageOffset":32964,"symbol":"OSMetaClassBase::Invoke(IORPC)","symbolLocation":708,"imageIndex":6},{"imageOffset":74108,"symbol":"Server(void*, mach_msg_header_t*, mach_msg_header_t*)","symbolLocation":484,"imageIndex":6},{"imageOffset":73420,"symbol":"uiomessage(void*)","symbolLocation":244,"imageIndex":6},{"imageOffset":43260,"symbol":"uiomachchannel(void*, dispatch_mach_reason_t, dispatch_mach_msg_s*, int)","symbolLocation":384,"imageIndex":6},{"imageOffset":137776,"symbol":"_dispatch_mach_msg_invoke","symbolLocation":468,"imageIndex":3},{"imageOffset":61252,"symbol":"_dispatch_lane_serial_drain","symbolLocation":336,"imageIndex":3},{"imageOffset":141800,"symbol":"_dispatch_mach_invoke","symbolLocation":856,"imageIndex":3},{"imageOffset":61252,"symbol":"_dispatch_lane_serial_drain","symbolLocation":336,"imageIndex":3},{"imageOffset":64496,"symbol":"_dispatch_lane_invoke","symbolLocation":440,"imageIndex":3},{"imageOffset":69388,"symbol":"_dispatch_workloop_invoke","symbolLocation":1624,"imageIndex":3},{"imageOffset":107192,"symbol":"_dispatch_root_queue_drain_deferred_wlh","symbolLocation":292,"imageIndex":3},{"imageOffset":105384,"symbol":"_dispatch_workloop_worker_thread","symbolLocation":692,"imageIndex":3},{"imageOffset":26220,"symbol":"_pthread_wqthread","symbolLocation":408,"imageIndex":5},{"imageOffset":55036,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":5}]},{"id":471019,"frames":[],"threadState":{"x":[{"value":6103183360},{"value":562627},{"value":6102646784},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6103183360},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6992221940},"far":{"value":0}}},{"id":471156,"frames":[],"threadState":{"x":[{"value":6097448960},{"value":673071},{"value":6096912384},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6097448960},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6992221940},"far":{"value":0}}},{"id":471365,"frames":[],"threadState":{"x":[{"value":6098595840},{"value":565095},{"value":6098059264},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6098595840},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6992221940},"far":{"value":0}}},{"id":471759,"frames":[],"threadState":{"x":[{"value":6096302080},{"value":0},{"value":6095765504},{"value":0},{"value":278532},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6096302080},"esr":{"value":0},"pc":{"value":6992221940},"far":{"value":0}}},{"id":471760,"frames":[],"threadState":{"x":[{"value":6099169280},{"value":0},{"value":6098632704},{"value":0},{"value":278532},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6099169280},"esr":{"value":0},"pc":{"value":6992221940},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4383047680,
+    "size" : 655360,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4372283392,
+    "CFBundleShortVersionString" : "1.0",
+    "CFBundleIdentifier" : "com.apple.AppleSunriseWLAN",
+    "size" : 4751360,
+    "uuid" : "5db5db3b-26d7-3cd0-a00e-d34c42dd7b82",
+    "path" : "\/System\/Library\/DriverExtensions\/com.apple.AppleSunriseWLAN.dext\/com.apple.AppleSunriseWLAN",
+    "name" : "com.apple.AppleSunriseWLAN",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6991294464,
+    "size" : 247240,
+    "uuid" : "28c367e2-e99d-3636-8a86-3142a624e9bf",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6990475264,
+    "size" : 298140,
+    "uuid" : "0ba9da93-8b41-3206-82c2-503c8cbcda3a",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libdispatch.dylib",
+    "name" : "libdispatch.dylib"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6992166912,
+    "size" : 62160,
+    "uuid" : "c0748a14-fbe7-3d43-91ee-d7fadd656ba3",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6975983616,
+    "size" : 278542,
+    "uuid" : "aae4b070-5e40-3650-95f6-1848b8cdf985",
+    "path" : "\/System\/DriverKit\/System\/Library\/Frameworks\/DriverKit.framework\/DriverKit",
+    "name" : "DriverKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6990815232,
+    "size" : 477716,
+    "uuid" : "f2c70add-6299-3e40-81af-e383620a5f15",
+    "path" : "\/System\/DriverKit\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  }
+],
+  "sharedCache" : {
+  "base" : 6975717376,
+  "size" : 90914816,
+  "uuid" : "b324918e-7a58-3ce2-b265-a92c04b0840c"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=18.7M resident=0K(0%) swapped_out_or_unallocated=18.7M(100%)\nWritable regions: Total=46.8M written=160K(0%) resident=160K(0%) swapped_out=0K(0%) unallocated=46.6M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nKernel Alloc Once                   32K        1 \nMALLOC                            36.7M       13 \nMALLOC guard page                 3440K        4 \nSTACK GUARD                        224K       14 \nStack                             7648K       15 \nStack Guard                       64.0M        2 \nVM_ALLOCATE                        432K       16 \n__AUTH                              46K       10 \n__AUTH_CONST                       282K       24 \n__DATA                            2305K       26 \n__DATA_CONST                       166K       24 \n__DATA_DIRTY                        22K        4 \n__LINKEDIT                        7120K        3 \n__TEXT                            11.7M       26 \n__TPRO_CONST                       144K        2 \npage table in kernel               160K        1 \n===========                     =======  ======= \nTOTAL                            133.9M      185 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "IO80211APIUserClient-Default"
+  }
+},
+  "logWritingSignature" : "510b552ababb20f733560176ec73d8811be6253a",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 1
+}
