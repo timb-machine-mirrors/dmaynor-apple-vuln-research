@@ -480,7 +480,7 @@
 - [x] Document findings — findings/os/applesmc-userclient-selectors.md
 
 ### 15.6 syspolicyd XPC Protocol Reverse Engineering
-- [ ] RE syspolicyd binary to discover valid XPC message keys and command format
+- [~] RE syspolicyd binary to discover valid XPC message keys and command format
 - [ ] Probe with discovered message formats — what operations are accessible from unprivileged?
 - [ ] Test if any operation can query/modify Gatekeeper policy or TCC state
 - [ ] Document findings — findings/os/syspolicyd-xpc-protocol.md
