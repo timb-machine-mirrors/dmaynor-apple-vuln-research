@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 23 — WiFiAware XPC, LAContext Auth Bypass & CMIO Service Probing
+## Current Phase: 24 — Continuity Audio, CMIO Preference Injection & IOReport Covert Channel
 
 ---
 
@@ -678,3 +678,23 @@
 - [x] Test if unprivileged can register virtual camera devices — CMIOObjectCreate returns 0x6E6F7465 (kCMIOHardwareIllegalOperationError). CMIOExtensionProvider.startExtensionProviderWithSource:machServiceName: exists but requires System Extension. Cannot register virtual devices from unprivileged.
 - [x] Probe CMIO C API — Camera device enumerable (ID 35, UID 6C707041-05AC-0011-0005-000000000001, model "MacBook Neo Camera"). CMIOObjectShow dumps system object tree. com.apple.cmio preferences writable from UID 501.
 - [x] Document findings — findings/os/cmio-registerassistant-xpc.md, tools/custom/cmio-probe/cmio_register_probe.m
+
+## Phase 24: Continuity Audio, CMIO Preference Injection & IOReport Covert Channel
+
+### 24.1 Continuity Audio XPC Protocol Probing
+- [ ] Reverse-engineer continuity audio helper binaries — discover XPC protocol, message keys
+- [ ] Test if unprivileged can inject/intercept audio streams via receiver/provider helpers
+- [ ] Probe for audio session enumeration without entitlements
+- [ ] Document findings
+
+### 24.2 CMIO Preference Injection Impact Analysis
+- [ ] Identify which preference keys registerassistantservice reads and their effects
+- [ ] Test if camera history override preferences can influence camera selection/behavior
+- [ ] Test if injected preferences affect TCC decisions or extension loading
+- [ ] Document findings
+
+### 24.3 IOReport Covert Channel PoC
+- [ ] Build sender process that modulates detectable IOReport counters (GPU, NVMe, CPU P-state)
+- [ ] Build receiver process that reads IOReport deltas to decode modulated signal
+- [ ] Measure channel capacity (bits/sec) and error rate
+- [ ] Document findings
