@@ -2,6 +2,38 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 18: High-Impact Chain Validation & Novel Surface Exploration
+
+**18.1: Apple Intelligence E2E Attack Chain — 26/26 Preference Domains Writable:**
+- **ALL 26 Intelligence preference domains writable from unprivileged** — no integrity checking. Covers intelligenceflow, DialogEngine, humanunderstanding, assistant, generativeexperiencesd, callintelligenced, textcomposerd, writingtools, modelcatalog, UAF, MobileAsset, FeatureFlags, and more.
+- **5 planner override MobileAsset bundles found** at `/System/Library/AssetsV2/com_apple_MobileAsset_UAF_IF_PlannerOverrides/`: tool allowList trie (binary trie starting with "We love Marisa."), response generation catalog (SQLite, 1384 templates for 31 apps), NL router use case protobuf, agent keyword routing (chatgpt/siri/gpt/openai).
+- **All planner config keys injectable**: plannerType, agenticPlannerEnabled, plannerModelOverride, plannerMaxSteps, plannerToolTimeout, IFPlannerOverrides, sideloadModelPath — all writable.
+- **Model sideload directory exists** at `/private/var/db/com.apple.modelcatalog/sideload` but root-owned.
+- **46 notification injection tests**: all post successfully, no observable daemon response (on-demand activation pattern).
+- **com.apple.assistant has production "Trial config" keys**: disable NL Server Fallback, bypass Home Automation Server Flow — pre-existing feature degradation keys.
+
+**18.2: IOSurface → WindowServer Property Injection — CGSBindSurface Accepts Injected Properties:**
+- **CGSBindSurface successfully binds IOSurface with 5 attacker properties to WindowServer** (err=0). SLSSetSurfaceProperty also accepts arbitrary key-value pairs (err=0).
+- **All 13 tested property injections accepted**: protected-content, trust-level, CGSRegion, content type, color space, compositor opacity, blend mode, compression, secure, protected, hardware-only, CALayer hint, Metal private dict.
+- **Cross-process Mach port transfer preserves all injected properties** (confirmed).
+- **Metal safely uses kernel descriptor, NOT user property dict** — pixel format and storage mode from descriptor override injected values.
+- **13/16 SkyLight private surface functions available** via dlsym for direct WindowServer manipulation.
+- **CALayer.contents exposes attacker properties** — visible to any code accessing the layer's backing surface.
+
+**18.3: Virtual Camera Injection — Legacy DAL Path User-Writable:**
+- CMIOExtensionProvider properly gated (System Extension + entitlement + notarization + user approval).
+- **Legacy DAL plugin path ~/Library/CoreMediaIO/Plug-Ins/DAL/ is user-writable** — directory creation succeeds. This was used by OBS/Snap Camera; macOS 26 may still scan it.
+- AVCaptureSession starts without TCC (isRunning=YES, 0 frames delivered).
+- Camera serial DNMHNH003V20000VE9 + IR projector serial leaked via IORegistry.
+- All 8 CMIOExtension classes available at runtime.
+
+**18.4: Mach OOL Spray Primitives — 128MB Max, COW Limits Physical Pinning:**
+- **Max OOL per message: 128MB** (corrected from previously-noted 16MB). All sizes 4KB-128MB succeed.
+- **MACH_MSG_VIRTUAL_COPY uses COW**: 5000 × 1MB messages = 5GB virtual, but only ~464KB wired (29 pages). Physical pinning requires PHYSICAL_COPY or receiver read.
+- **Port right extraction works from unprivileged**: MAKE_SEND and COPY_SEND succeed on own ports AND bootstrap port.
+- Port overhead: ~5.4KB kernel memory per port. Queue limit: 5 messages/port.
+- Port space: 12 in-use ports, table size 32, genno_mask 0xFF.
+
 ### 2026-03-14 — Phase 17: Unexplored Service & Driver Attack Surface Expansion
 
 **17.1: LAContext Private Credential API — Biometric Hash Tracking:**
