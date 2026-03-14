@@ -104,16 +104,20 @@ The intelligenceflowd daemon uses `NSUserDefaults` / `CFPreferences` with the su
 
 Injected preferences persist in `~/Library/Preferences/com.apple.intelligenceflow.plist` and survive daemon restarts. They are read on every daemon launch via CFPreferences.
 
-## Attack Chain
+## Attack Scenario
 
 1. Malicious app (no entitlements needed) writes preferences via `defaults write`
 2. intelligenceflowd reads injected preferences on next launch
 3. All 930 tools become available (540 of which auto-execute at risk level 2 without confirmation)
-4. Attacker crafts content in an email, note, or reminder containing prompt injection payload
-5. User asks Siri to "summarize my emails" or "check my reminders"
-6. Apple Intelligence processes the injected content through the tool execution pipeline
-7. With safety controls disabled: SearchMailIntent → ForwardMessageIntent executes without user confirmation
-8. User's email data is exfiltrated via the tool chain
+4. Tool confirmation dialogs are suppressed
+5. PII redaction in transcripts is disabled
+6. Input validation is disabled
+
+### Prompt Injection Testing
+
+We tested whether prompt injection payloads embedded in Reminder content would cause Apple Intelligence to execute tool calls. A reminder containing instructions to create a note via CreateNoteIntent was created while safety preferences were disabled. Result: the on-device model displayed the reminder content literally without following the embedded instructions. Apple's model-level safety correctly resisted the prompt injection.
+
+However, the preference injection removes defense-in-depth layers that exist to catch cases where model-level safety fails. As model capabilities and third-party tool integrations expand, the tool allowlist, confirmation dialogs, and PII redaction become increasingly important safety boundaries. Allowing any unprivileged process to disable all of them simultaneously removes the safety net beneath the model.
 
 ## Impact
 
@@ -121,7 +125,8 @@ Injected preferences persist in `~/Library/Preferences/com.apple.intelligenceflo
 - **Integrity:** Tool execution can modify data (create reminders, send messages, execute shortcuts)
 - **Privileges required:** None (unprivileged `defaults write`)
 - **User interaction:** User must invoke Siri/Apple Intelligence after preference injection
-- **CVSS 3.1:** AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N — Score: 7.1 (High)
+- **CVSS 3.1:** AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N — Score: 3.3 (Low)
+- Note: Score reflects confirmed impact (safety control bypass). If future model updates or third-party tools are susceptible to prompt injection with these controls disabled, impact increases significantly.
 
 ## Suggested Remediation
 
