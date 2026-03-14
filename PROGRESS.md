@@ -2,6 +2,18 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 16: AKS Confused Deputy Exploitation & Primitive Refinement
+
+**16.1: AppleKeyStore Sel 8/32 Exploitation Analysis — Gate Bypass CONFIRMED but UNEXPLOITABLE:**
+- **Complete AKS dispatch map via IOConnectCallMethod interposition**: sel 0=init, 1=getKeyBagInfo, 5=setSystem(5 scalars), 7=getLockState, 19=obliterateClassD, 43=ref_key_ops(multiplexed). 22 C functions resolved.
+- **Sel 8 and 32 are ORPHANED SELECTORS**: no aks_* C function, MKB function, or Swift AKS method calls them. They exist in the kernel dispatch table but are unreachable via any discovered API.
+- **Gate bypass confirmed**: s[0]=0 triggers entitlement check (NotReadable), s[0]≥1 bypasses gate and reaches SEP (70-95us). First call has 5410us lazy init.
+- **SEP uniformly rejects**: all keybag handles (1-65535, -1), all struct sizes (4-512B), all TLV formats return 0xe00002f0 (NoMemory). Handle validation fails before struct parsing.
+- **No valid handle obtainable from unprivileged**: MKBKeyBagGetAKSHandle crashes (SIGSEGV), aks_ref_key_create denied (-536870207), AKSHandle.systemKeychain requires Swift runtime, sel 0/1 return all zeros.
+- **Architecture insight**: aks_get_system uses XPC (not IOKit). All aks_ref_key_* operations multiplex through sel 43. 5 functions are local-only (no IOKit call).
+- **VERDICT**: Gate bypass is a real confused deputy bug (entitlement check conditional on handle value), but exploitation requires a valid keybag handle that only privileged daemons can create. Useful as chain primitive IF daemon compromise provides handle.
+- Tools: 3 saved (aks_iokit_hook.c, aks_session_probe.c, aks_sel8_verify.c). Artifacts: aks-selector-dispatch-map.json.
+
 ### 2026-03-14 — Phase 15: Deep IOKit & Daemon Exploitation
 
 **15.6: syspolicyd XPC Protocol RE — Protocol Mapped, Auth-Gated:**

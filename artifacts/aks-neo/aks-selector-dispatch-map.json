@@ -1,0 +1,138 @@
+{
+  "description": "AKS UserClient selector-to-function mapping via IOConnectCallMethod interposition",
+  "date": "2026-03-14",
+  "target": "MacBook Neo (Mac17,5), A18 Pro t8140, macOS 26 Tahoe 25D2140",
+  "method": "DYLD_INSERT_LIBRARIES interposer on IOConnectCallMethod/IOConnectCallStructMethod",
+  "mappings": {
+    "sel_0": {
+      "operation": "init/version",
+      "callers": ["aks_get_lock_state (init step)", "aks_system_key_get_public (init step)"],
+      "input_scalars": 0,
+      "input_struct_size": 0,
+      "output": "SUCCESS, all zeros",
+      "auth": "none"
+    },
+    "sel_1": {
+      "operation": "getKeyBagInfo",
+      "callers": ["manual"],
+      "input_scalars": 1,
+      "scalar_meaning": "keybag_handle",
+      "output": "SUCCESS, all zeros from unprivileged",
+      "auth": "none"
+    },
+    "sel_5": {
+      "operation": "setSystem",
+      "callers": ["aks_set_system"],
+      "input_scalars": 5,
+      "scalar_meaning": "handle, flags, ?, ?, ?",
+      "output": "NotPrivileged from unprivileged",
+      "auth": "privilege (root)"
+    },
+    "sel_7": {
+      "operation": "getLockState",
+      "callers": ["aks_get_lock_state"],
+      "input_scalars": 1,
+      "scalar_meaning": "keybag_handle",
+      "output": "BadArg (no valid handle from unprivileged)",
+      "auth": "none (handle-dependent)"
+    },
+    "sel_8": {
+      "operation": "UNKNOWN (orphaned)",
+      "callers": [],
+      "input_scalars": 1,
+      "scalar_meaning": "keybag_handle (0=gate, ≥1=bypass)",
+      "output": "NotReadable(s[0]=0), NoMemory(s[0]≥1)",
+      "auth": "entitlement-gated but BYPASSED with s[0]≥1",
+      "sep_interaction": true,
+      "latency_us": "70-95 (5410 first call)"
+    },
+    "sel_14": {
+      "operation": "getSystemKeybag",
+      "callers": ["manual (historical)"],
+      "input_scalars": 0,
+      "output": "BadArg",
+      "auth": "unknown"
+    },
+    "sel_17": {
+      "operation": "updateDeviceState",
+      "callers": ["aks_update_device_state (not found in shared cache)"],
+      "input_scalars": "0-1",
+      "output": "NoMemory (reaches SEP ungated)",
+      "auth": "NONE",
+      "sep_interaction": true,
+      "latency_us": "70-100"
+    },
+    "sel_19": {
+      "operation": "obliterateClassD",
+      "callers": ["aks_obliterate_class_d"],
+      "input_scalars": 0,
+      "output": "NotPermitted from unprivileged",
+      "auth": "entitlement"
+    },
+    "sel_31": {
+      "operation": "UNKNOWN (ungated SEP)",
+      "callers": [],
+      "input_scalars": 1,
+      "scalar_meaning": "any value reaches SEP",
+      "output": "BadArg(0 scalars), NoMemory(1+ scalars)",
+      "auth": "NONE",
+      "sep_interaction": true,
+      "latency_us": "70-85"
+    },
+    "sel_32": {
+      "operation": "UNKNOWN (orphaned, same as sel 8)",
+      "callers": [],
+      "input_scalars": 1,
+      "scalar_meaning": "keybag_handle (0=gate, ≥1=bypass)",
+      "output": "NotReadable(s[0]=0), NoMemory(s[0]≥1)",
+      "auth": "entitlement-gated but BYPASSED with s[0]≥1",
+      "sep_interaction": true,
+      "latency_us": "70-80"
+    },
+    "sel_35": {
+      "operation": "UNKNOWN (ungated SEP)",
+      "callers": [],
+      "input_scalars": "0-1",
+      "output": "NoMemory (reaches SEP ungated)",
+      "auth": "NONE",
+      "sep_interaction": true,
+      "latency_us": "70-92"
+    },
+    "sel_43": {
+      "operation": "ref_key_operations (multiplexed)",
+      "callers": [
+        "aks_ref_key_create (s[0]=handle, 29B struct)",
+        "aks_system_key_get_public (s[0]=-1, 34B struct)",
+        "aks_ref_key_delete", "aks_ref_key_wrap", "aks_ref_key_unwrap",
+        "aks_ref_key_sign", "aks_ref_key_encrypt", "aks_ref_key_decrypt",
+        "aks_ref_key_ecies_encrypt", "aks_ref_key_ecies_decrypt",
+        "aks_ref_key_ecies_transcode", "aks_ref_key_transcrypt",
+        "aks_ref_key_compute_key", "aks_ref_key_attest"
+      ],
+      "input_scalars": 1,
+      "scalar_meaning": "keybag_handle (-1 for system key operations)",
+      "input_struct": "serialized AKSRefKeyParams (TLV format, 29-34B typical)",
+      "output": "NotPrivileged from unprivileged (aks_ref_key_create returns -536870207)",
+      "auth": "privilege (root) or entitlement"
+    }
+  },
+  "aks_c_functions_resolved": 22,
+  "aks_c_functions_list": [
+    "aks_ref_key_create", "aks_ref_key_delete", "aks_ref_key_wrap",
+    "aks_ref_key_unwrap", "aks_ref_key_sign", "aks_ref_key_encrypt",
+    "aks_ref_key_decrypt", "aks_ref_key_ecies_encrypt", "aks_ref_key_ecies_decrypt",
+    "aks_ref_key_ecies_transcode", "aks_ref_key_transcrypt",
+    "aks_ref_key_compute_key", "aks_ref_key_get_public_key",
+    "aks_ref_key_get_external_data", "aks_ref_key_attest",
+    "aks_ref_key_create_with_blob", "aks_ref_key_get_blob",
+    "aks_ref_key_get_type", "aks_ref_key_get_version",
+    "aks_system_key_get_public", "aks_get_system", "aks_get_lock_state",
+    "aks_obliterate_class_d", "aks_set_system"
+  ],
+  "xpc_path_functions": ["aks_get_system"],
+  "local_only_functions": [
+    "aks_ref_key_get_blob", "aks_ref_key_get_public_key",
+    "aks_ref_key_get_external_data", "aks_ref_key_get_type",
+    "aks_ref_key_get_version"
+  ]
+}

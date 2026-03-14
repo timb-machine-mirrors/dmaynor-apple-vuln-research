@@ -488,10 +488,10 @@
 ## Phase 16: AKS Confused Deputy Exploitation & High-Value Primitive Refinement
 
 ### 16.1 AppleKeyStore Sel 8/32 Struct Format RE & SEP Operation Mapping
-- [~] Reverse-engineer sel 8 and sel 32 AKS operation from AppleKeyStore.framework — map to specific aks_* function, identify struct format
-- [ ] Build struct-aware probe for sel 8/32 with correct AKS input structs through bypassed gate (s[0]≥1)
-- [ ] Test if valid struct input can read key metadata, keybag state, or trigger SEP operations from unprivileged
-- [ ] Document findings
+- [x] Reverse-engineer sel 8 and sel 32 AKS operation from AppleKeyStore.framework — **ORPHANED SELECTORS**: no aks_* C function, MKB function, or Swift method calls sel 8 or 32. Complete dispatch map: sel 0=init, 1=getKeyBagInfo, 5=setSystem, 7=getLockState, 19=obliterateClassD, 43=ref_key_ops (multiplexed). 22 C functions + XPC path for aks_get_system. IOConnectCallMethod interposer confirmed all mappings.
+- [x] Build struct-aware probe for sel 8/32 with correct AKS input structs through bypassed gate (s[0]≥1) — All struct sizes (4-512B), TLV formats, handle values (0-65535, -1) uniformly return 0xe00002f0 (NoMemory) from SEP. Struct content is irrelevant — SEP rejects at handle validation before parsing struct.
+- [x] Test if valid struct input can read key metadata, keybag state, or trigger SEP operations from unprivileged — NO: no valid keybag handle obtainable from unprivileged (MKBKeyBagGetAKSHandle crashes, aks_ref_key_create denied, AKSHandle.systemKeychain requires Swift runtime). Gate bypass is CONFIRMED but UNEXPLOITABLE without valid handle.
+- [x] Document findings — findings/os/aks-sel8-32-exploitation-analysis.md, artifacts/aks-neo/aks-selector-dispatch-map.json, 3 tools saved
 
 ### 16.2 AppleKeyStore Ungated SEP Selectors (17, 31, 35) Deep Probe
 - [ ] Map sel 17/31/35 to specific AKS operations via framework RE and XNU source analysis
