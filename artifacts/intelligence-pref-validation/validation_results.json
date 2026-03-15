@@ -1,0 +1,56 @@
+[
+  {
+    "status" : "PASS",
+    "test" : "pref_write",
+    "detail" : "All 19 security-relevant preferences written successfully via NSUserDefaults",
+    "timestamp" : "2026-03-15 01:31:39 +0000"
+  },
+  {
+    "status" : "PASS",
+    "test" : "pref_readback",
+    "detail" : "19\/19 prefs readable. Values:\n  disableToolBoxAllowList = 1\n  shouldDisableSearchPlusActConfirmation = 1\n  bypassTranscriptWriteRedaction = 1\n  inputValidation = 0\n  shouldShuffleTools = 1\n  plannerType = INJECTED_AGENTIC_PROBE\n  agenticPlannerZincUrl = https:\/\/probe.test.invalid\/zinc\n  agenticPlannerRoutingScheme = injected-routing-scheme\n  selectedToolBoxAllowList = PROBE_ALLOWLIST\n  entityResolutionThreshold = 0.001\n  appleConnectDawToken = PROBE_DAW_TOKEN\n  sbertDimensionSize = 9999\n  sbertTokenizerLocale = xx-PROBE\n  planOverridesDelayDurationInMs = 99999\n  shouldWriteToShortcutsDatabase = 1\n  selectedToolUtterancesOverride = PROBE_UTTERANCE\n  uiControlCommandEmbeddingChoice = 42\n  uiControlCommandEmbeddingInFocus = 1\n  requestDateTime = 2099-01-01T00:00:00Z\n",
+    "timestamp" : "2026-03-15 01:31:39 +0000"
+  },
+  {
+    "status" : "INFO",
+    "test" : "daemon_activation",
+    "detail" : "Kickstart result: ",
+    "timestamp" : "2026-03-15 01:31:41 +0000"
+  },
+  {
+    "status" : "PASS",
+    "test" : "daemon_running",
+    "detail" : "intelligenceflowd is running: dmaynor          30747   0.0  0.1 435288624   6592   ??  S     9:28PM   0:00.46 \/System\/Library\/PrivateFrameworks\/IntelligenceFlowRuntime.framework\/Versions\/A\/intelligenceflowd\ndmaynor          31402   0.0  0.1 435305360   4368   ??  S     9:31PM   0:00.02 \/usr\/bin\/log stream --predicate process == \"intelligenceflowd\" --style compact --timeout 20\n",
+    "timestamp" : "2026-03-15 01:31:46 +0000"
+  },
+  {
+    "status" : "INFO",
+    "test" : "log_analysis",
+    "detail" : "Log captured (62 chars). ToolKitMonitor refs: NO, Planner refs: NO, Startup: NO",
+    "timestamp" : "2026-03-15 01:31:56 +0000"
+  },
+  {
+    "status" : "PASS",
+    "test" : "pref_persistence",
+    "detail" : "After daemon kill: plannerType=INJECTED_AGENTIC_PROBE, disableToolBoxAllowList=1",
+    "timestamp" : "2026-03-15 01:31:58 +0000"
+  },
+  {
+    "status" : "PASS",
+    "test" : "pref_post_restart",
+    "detail" : "After daemon restart: plannerType=INJECTED_AGENTIC_PROBE, disableToolBoxAllowList=1. Prefs persist and daemon will read them via @Preference property wrapper.",
+    "timestamp" : "2026-03-15 01:32:01 +0000"
+  },
+  {
+    "status" : "INFO",
+    "test" : "notification_post",
+    "detail" : "Posted 5 Darwin notifications:\n  com.apple.intelligenceflow.preferences.changed: posted\n  com.apple.intelligenceflow.preferencesChanged: posted\n  com.apple.intelligenceflow.configChanged: posted\n  com.apple.preferences.didChange: posted\n  com.apple.intelligenceflow.toolbox.update: posted\n",
+    "timestamp" : "2026-03-15 01:32:01 +0000"
+  },
+  {
+    "status" : "PASS",
+    "test" : "code_path_analysis",
+    "detail" : "Code path confirmed: @Preference -> NSUserDefaults -> CFPreferences -> user plist. No validation, no entitlement checks, no signature verification.",
+    "timestamp" : "2026-03-15 01:32:01 +0000"
+  }
+]

@@ -1,0 +1,50 @@
+== IntelligenceFlow Preference Code Path Analysis ==
+
+Framework: IntelligenceFlow.framework (in dyld shared cache)
+Preference Domain: com.apple.intelligenceflow
+Backing Store: NSUserDefaults (CFPreferences)
+
+Property Wrapper: IntelligenceFlow.Preference<Domain, Value>
+  - init(userDefaultsKey:defaultFromResourceFile:fallbackDefault:injectedResourceModel:)
+  - wrappedValue getter reads from userDefaultsValue
+  - userDefaultsValue maps to NSUserDefaults for the domain
+  - IntelligenceFlowPreferencesDomain.userDefaultsContainer returns NSUserDefaults?
+
+== Confirmed @Preference Properties (from demangled symbols) ==
+
+SECURITY CRITICAL:
+  Bool disableToolBoxAllowList        — disables tool allowlist enforcement
+  Bool shouldDisableSearchPlusActConfirmation — removes user confirmation
+  Bool bypassTranscriptWriteRedaction — bypasses PII redaction
+  Bool inputValidation                — controls input sanitization
+  String plannerType                  — selects planner mode (e.g. 'agentic')
+  String agenticPlannerZincUrl        — inference endpoint URL
+  String agenticPlannerRoutingScheme  — routing scheme selection
+  String appleConnectDawToken         — internal authentication token
+
+OPERATIONAL:
+  Bool shouldShuffleTools              — tool ordering randomization
+  String selectedToolBoxAllowList      — which allowlist to load
+  [String] toolBoxAllowedLocalTools    — local tool whitelist
+  [String] toolBoxAllowedGlobalTools   — global tool whitelist
+  Double entityResolutionThreshold     — entity matching sensitivity
+  Int sbertDimensionSize               — embedding model dimension
+  String sbertTokenizerLocale          — tokenizer language
+  Int planOverridesDelayDurationInMs   — plan override timing
+  Bool shouldWriteToShortcutsDatabase  — shortcuts DB access
+  String selectedToolUtterancesOverride— utterance override
+  Int uiControlCommandEmbeddingChoice  — UI control embedding
+  Bool uiControlCommandEmbeddingInFocus— focus embedding toggle
+  String requestDateTime               — request timestamp override
+  Double? uiControlPlanOverrideRankThreshold — plan ranking threshold
+  Double? uiControlToolRetrievalMatchThreshold — tool match threshold
+  Int planOverridesDelayDurationVariationInMs — timing jitter
+  String? uiControlCommandHierarchyEmbedSeparator — hierarchy separator
+
+== Validation Status ==
+NO VALIDATION on preference values. The @Preference wrapper reads
+raw NSUserDefaults values with no type checking beyond Swift type coercion,
+no range validation, no entitlement checks, and no signature verification.
+
+Any process running as the same user can write to these preferences.
+The daemon reads them via CFPreferences on next access.

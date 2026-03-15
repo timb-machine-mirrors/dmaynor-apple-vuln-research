@@ -1,0 +1,85 @@
+2026-03-14 21:23:49.409 settings_appex_probe[28744:669305] Settings .appex Confused Deputy Probe
+2026-03-14 21:23:49.409 settings_appex_probe[28744:669305] PID: 28744, UID: 501, EUID: 501
+2026-03-14 21:23:49.409 settings_appex_probe[28744:669305] Process: settings_appex_probe
+2026-03-14 21:23:49.409 settings_appex_probe[28744:669305] === TEST 1: URL Scheme Activation ===
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [SecurityPrivacy] URL: x-apple.systempreferences:com.apple.settings.PrivacySecurity -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.preference.security -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [Sharing] URL: x-apple.systempreferences:com.apple.Sharing-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.preferences.sharing -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [UsersGroups] URL: x-apple.systempreferences:com.apple.Users-Groups-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.preferences.users -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [Network] URL: x-apple.systempreferences:com.apple.Network-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.preference.network -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [WiFi] URL: x-apple.systempreferences:com.apple.wifi-settings-extension -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.preference.network -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [TouchID] URL: x-apple.systempreferences:com.apple.Touch-ID-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [StartupDisk] URL: x-apple.systempreferences:com.apple.Startup-Disk-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.preference.startupdisk -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [TimeMachine] URL: x-apple.systempreferences:com.apple.Time-Machine-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305]   Legacy URL: x-apple.systempreferences:com.apple.prefs.backup -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [LockScreen] URL: x-apple.systempreferences:com.apple.Lock-Screen-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] [Firewall(Network)] URL: x-apple.systempreferences:com.apple.Network-Settings -> Handler: System Settings.app
+2026-03-14 21:23:49.419 settings_appex_probe[28744:669305] 
+=== TEST 2: Extension Discovery ===
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] EXAppExtensionBrowserViewController available: NO
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] EXHostViewController available: NO
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] EXExtensionPointIdentifier available: NO
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] 
+=== TEST 3: LaunchServices Discovery ===
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] [SecurityPrivacy] LS lookup 'com.apple.settings.PrivacySecurity.extension': NOT FOUND
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] [Sharing] LS lookup 'com.apple.Sharing-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] [UsersGroups] LS lookup 'com.apple.Users-Groups-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] [Network] LS lookup 'com.apple.Network-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] [WiFi] LS lookup 'com.apple.wifi-settings-extension': NOT FOUND
+2026-03-14 21:23:49.420 settings_appex_probe[28744:669305] [TouchID] LS lookup 'com.apple.Touch-ID-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] [StartupDisk] LS lookup 'com.apple.Startup-Disk-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] [TimeMachine] LS lookup 'com.apple.Time-Machine-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] [LockScreen] LS lookup 'com.apple.Lock-Screen-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] [Firewall(Network)] LS lookup 'com.apple.Network-Settings.extension': NOT FOUND
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] System Settings app: /System/Applications/System Settings.app
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] 
+=== TEST 4: XPC Connection Attempts ===
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] --- Attempting writeconfig XPC connection ---
+2026-03-14 21:23:49.421 settings_appex_probe[28744:669305] NSXPCConnection created for com.apple.writeconfig
+2026-03-14 21:23:49.426 settings_appex_probe[28744:669319] writeconfig connection INVALIDATED
+2026-03-14 21:23:49.426 settings_appex_probe[28744:669305] writeconfig proxy obtained: YES
+2026-03-14 21:23:50.436 settings_appex_probe[28744:669305] 
+--- Attempting extension XPC connections ---
+2026-03-14 21:23:50.436 settings_appex_probe[28744:669321]   [SecurityPrivacy] XPC connection INVALIDATED
+2026-03-14 21:23:50.944 settings_appex_probe[28744:669319]   [Sharing] XPC connection INVALIDATED
+2026-03-14 21:23:51.453 settings_appex_probe[28744:669319]   [UsersGroups] XPC connection INVALIDATED
+2026-03-14 21:23:51.961 settings_appex_probe[28744:669319]   [Network] XPC connection INVALIDATED
+2026-03-14 21:23:52.470 settings_appex_probe[28744:669319]   [WiFi] XPC connection INVALIDATED
+2026-03-14 21:23:52.978 settings_appex_probe[28744:669319]   [TouchID] XPC connection INVALIDATED
+2026-03-14 21:23:53.487 settings_appex_probe[28744:669321]   [StartupDisk] XPC connection INVALIDATED
+2026-03-14 21:23:53.995 settings_appex_probe[28744:669319]   [TimeMachine] XPC connection INVALIDATED
+2026-03-14 21:23:54.504 settings_appex_probe[28744:669320]   [LockScreen] XPC connection INVALIDATED
+2026-03-14 21:23:55.012 settings_appex_probe[28744:669320]   [Firewall(Network)] XPC connection INVALIDATED
+2026-03-14 21:23:55.520 settings_appex_probe[28744:669305] 
+=== TEST 5: Mach Service Discovery ===
+2026-03-14 21:23:55.828 settings_appex_probe[28744:669305]   Mach service 'com.apple.writeconfig': INVALIDATED
+2026-03-14 21:23:56.137 settings_appex_probe[28744:669305]   Mach service 'com.apple.SystemAdministration.writeconfig': INVALIDATED
+2026-03-14 21:23:56.445 settings_appex_probe[28744:669305]   Mach service 'com.apple.systempreferences': INVALIDATED
+2026-03-14 21:23:56.754 settings_appex_probe[28744:669305]   Mach service 'com.apple.settings.PrivacySecurity.extension': INVALIDATED
+2026-03-14 21:23:57.062 settings_appex_probe[28744:669305]   Mach service 'com.apple.Sharing-Settings.extension': INVALIDATED
+2026-03-14 21:23:57.371 settings_appex_probe[28744:669305]   Mach service 'com.apple.Network-Settings.extension': INVALIDATED
+2026-03-14 21:23:57.371 settings_appex_probe[28744:669305] 
+=== TEST 6: URL Trigger Tests (check only, no actual open) ===
+2026-03-14 21:23:57.371 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.settings.PrivacySecurity           Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.security                Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preferences.sharing                Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preferences.users                  Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.network                 Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.startupdisk             Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.Network-Settings                   Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.Sharing-Settings                   Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.wifi-settings-extension            Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.security?General        Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preferences.sharing?Services_ARDService Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preferences.sharing?Services_sshd  Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305]   URL: x-apple.systempreferences:com.apple.preference.security?FDE            Handler: System Settings.app
+2026-03-14 21:23:57.372 settings_appex_probe[28744:669305] 
+=== PROBE COMPLETE ===

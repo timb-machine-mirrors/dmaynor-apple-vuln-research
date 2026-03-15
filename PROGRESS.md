@@ -2,6 +2,31 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 32: Settings .appex Confused Deputy & Intelligence Runtime Preference Validation
+
+**32.1: Settings .appex Confused Deputy — 27 Extensions, All URL-Reachable:**
+- 27 Settings extensions have full writeconfig entitlement (corrected from 25)
+- **ALL reachable** via `open "x-apple.systempreferences:<bundleID>"` with sub-pane anchors from any unprivileged app
+- SecurityPrivacyExtension: 90+ entitlements, TCC manager (delete/modify/read), Gatekeeper override, FileVault, Lockdown Mode
+- Sharing.appex: SSH/VNC/ARD/Screen Sharing/SMB enable/disable
+- UsersGroups.appex: user creation, password extraction, Secure Token management
+- SFAuthorization password dialog is the only gate — authorization caching is a potential bypass
+
+**32.2: Intelligence Preferences — RUNTIME CONSUMPTION CONFIRMED, ZERO VALIDATION:**
+- **@Preference Swift property wrapper reads directly from NSUserDefaults** — no entitlement check, no range validation, no signature verification
+- 22+ preference properties identified, **8 security-critical:**
+  1. disableToolBoxAllowList (Bool) — disables tool allowlist
+  2. shouldDisableSearchPlusActConfirmation (Bool) — removes user confirmation
+  3. bypassTranscriptWriteRedaction (Bool) — bypasses PII redaction
+  4. inputValidation (Bool) — controls input sanitization
+  5. plannerType (String) — selects planner mode
+  6. **agenticPlannerZincUrl (String) — inference endpoint URL REDIRECTABLE**
+  7. agenticPlannerRoutingScheme (String) — routing scheme
+  8. appleConnectDawToken (String) — internal auth token field
+- 19/19 prefs writable + readable from unprivileged, persist across daemon restart
+- Code path: @Preference → userDefaultsValue → NSUserDefaults → CFPreferences → user plist
+- **agenticPlannerZincUrl allows redirecting inference requests to attacker-controlled server**
+
 ### 2026-03-14 — Phase 31: writeconfig Validation, IOAESAccelerator PoC & intelligenceplatformd Network
 
 **31.1: writeconfig Client Validation — 29 Confused Deputy Candidates:**

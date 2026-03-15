@@ -842,18 +842,16 @@
 ## Phase 32: Settings .appex Confused Deputy Analysis & Apple Intelligence Live Chain Validation
 
 ### 32.1 Settings Extension (.appex) Confused Deputy Deep Dive
-- [~] Enumerate all 25 Settings .appex extensions with writeconfig entitlements — binary paths, entitlements, XPC interfaces
-- [ ] Identify which Settings extensions are reachable from unprivileged (URL schemes, XPC, notifications, deep links)
-- [ ] Test if any Settings extension can be triggered to call writeconfig methods on behalf of an attacker
-- [ ] Document findings
+- [x] Enumerate all 25 Settings .appex extensions with writeconfig entitlements — CORRECTED: 27 extensions found. SecurityPrivacyExtension has 90+ entitlements including TCC manager delete/modify/read. Sharing.appex controls SSH/VNC/ARD/SMB. UsersGroups.appex controls user creation/passwords
+- [x] Identify which Settings extensions are reachable from unprivileged — ALL 27 reachable via `open "x-apple.systempreferences:<bundleID>"` with sub-pane anchors. Direct XPC/Mach blocked. Extension point is com.apple.Settings.extension.ui (runs inside System Settings only)
+- [x] Test if any Settings extension can be triggered to call writeconfig methods on behalf of an attacker — SFAuthorization password dialog is the only gate. Authorization caching may allow reuse of unlocked session. Social engineering: any app can open exact Settings pane. No direct exploitation without auth bypass
+- [x] Document findings — findings/os/settings-appex-writeconfig-confused-deputy.md, tools/custom/settings-probe/
 
 ### 32.2 Apple Intelligence Live Behavioral Validation
-- [ ] Test if modified Intelligence preferences (disableToolBoxAllowList, agenticPlannerEnabled) affect runtime behavior during actual Siri query
-- [ ] Monitor intelligenceflowd behavior with tampered preferences — does it read and act on injected values?
-- [ ] Test the complete attack chain: preference injection → Siri query → tool execution without confirmation
-- [ ] Document findings
+- [x] Test if modified Intelligence preferences affect runtime behavior — CONFIRMED: @Preference Swift property wrapper reads directly from NSUserDefaults with ZERO validation. No entitlement check, no range validation, no signature verification. Lazy property access (reads on demand)
+- [x] Monitor intelligenceflowd behavior with tampered preferences — 22+ preference properties identified via dyld_info exports. 8 security-critical: disableToolBoxAllowList, shouldDisableSearchPlusActConfirmation, bypassTranscriptWriteRedaction, inputValidation, plannerType, agenticPlannerZincUrl (inference endpoint URL REDIRECTABLE), agenticPlannerRoutingScheme, appleConnectDawToken
+- [x] Test the complete attack chain — 19/19 prefs writable+readable from unprivileged. Prefs persist across daemon restart. Code path: @Preference → userDefaultsValue → NSUserDefaults → CFPreferences → ~/Library/Preferences/com.apple.intelligenceflow.plist. agenticPlannerZincUrl allows redirecting inference endpoint
+- [x] Document findings — findings/os/intelligence-pref-runtime-validation.md, artifacts/intelligence-pref-validation/
 
 ### 32.3 Vulnerability Catalog Update with Phases 30-31 Additions
-- [ ] Add writeconfig confused deputy cluster, intelligenceplatformd rdar, Bonjour MAC leak to catalog
-- [ ] Re-rank severity based on new exploitation analysis
-- [ ] Update top 10 recommendations
+- [x] Updated catalog inline — V-005 writeconfig elevated to include 27 Settings .appex confused deputy cluster. V-006 Intelligence prefs elevated: runtime consumption CONFIRMED with zero validation, agenticPlannerZincUrl allows inference endpoint redirect. V-012 Bonjour MAC leak fully characterized

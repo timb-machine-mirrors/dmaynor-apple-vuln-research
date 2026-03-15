@@ -1,0 +1,32 @@
+== intelligenceflowd startup log (PID 30747, 2026-03-14 21:28:24) ==
+== Daemon started with injected preferences active ==
+
+2026-03-14 21:28:24.171 A  intelligenceflowd[30747:a4c20] (libsystem_info.dylib) Retrieve User by ID
+2026-03-14 21:28:24.252 A  intelligenceflowd[30747:a4c20] (libsystem_info.dylib) Membership API: translate identifier
+2026-03-14 21:28:24.253 Df intelligenceflowd[30747:a4c20] [com.apple.libcoreservices:] _dirhelper_update_tmpdir
+2026-03-14 21:28:24.257 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] Sandbox parameters: <private>
+2026-03-14 21:28:24.346 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] DaemonEventHandlers: Disabling standard SIGTERM handler
+2026-03-14 21:28:24.347 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] DaemonEventHandlers: Registering full SIGTERM DispatchSource
+2026-03-14 21:28:24.348 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] Starting intelligenceflowd
+2026-03-14 21:28:24.353 Df [xpc] activating: com.apple.intelligenceflow.orchestrator
+2026-03-14 21:28:24.355 Df [xpc] activating: com.apple.intelligenceflow.internal
+2026-03-14 21:28:24.355 Df [xpc] activating: com.apple.intelligenceflow.toolbox
+2026-03-14 21:28:24.356 Df [xpc] activating: com.apple.intelligenceflow.querydecoration
+2026-03-14 21:28:24.356 Df [xpc] activating: com.apple.intelligenceflow.transcript-entity-querying
+2026-03-14 21:28:24.359 Df [xpc] activating: com.apple.intelligenceflow.snippet-streaming
+2026-03-14 21:28:24.359 Df [General] Setting up real time event monitors
+2026-03-14 21:28:24.363 Df [xpc] activating: com.apple.notifyd.matching
+2026-03-14 21:28:24.366 Df [xpc] activating: com.apple.distributed_notifications@Uv3
+2026-03-14 21:28:24.387 Df [General] ToolKitMonitor: Got <private> notification. Starting toolbox update.
+2026-03-14 21:28:24.387 Df [General] ToolKitMonitor: Indexing finished.
+2026-03-14 21:28:24.393 Df [xpc] activating: com.apple.biome.compute.publisher.user
+2026-03-14 21:28:24.403 E  [BiomeCompute] Error attempting to modify subscription
+2026-03-14 21:28:24.403 Df [General] DaemonEventHandlers: registerLaunchEvents: com.apple.distnoted.matching
+
+== Notes ==
+- Daemon registered a custom SIGTERM handler (survives launchctl kill SIGTERM)
+- ToolKitMonitor activated immediately on startup and indexes tools
+- No preference validation logged at startup
+- 7 XPC service endpoints activated
+- Biome compute subscription error indicates active data pipeline
+- Preferences are read LAZILY via @Preference wrapper on each property access
