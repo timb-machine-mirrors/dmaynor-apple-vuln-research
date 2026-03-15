@@ -59,13 +59,11 @@
 
 | Step | Primitive | Confirmed? |
 |------|-----------|------------|
-| 1 | `sysctlbyname("vm.panic_ws_crash", 1)` — set panic-on-WS-crash flag | **CONFIRMED** writable from unprivileged (Air V-03) |
+| 1 | `sysctlbyname("vm.panic_ws_crash", 1)` — set panic-on-WS-crash flag | **CONFIRMED** writable from UID 501 (Air V-03 + Neo V&S.14) |
 | 2 | NECP: allocate 56K+ clients/sec → memory pressure → working set crash | **CONFIRMED** |
 | 3 | Kernel panics due to vm.panic_ws_crash=1 | **THEORETICAL** — not tested for obvious reasons |
 
-**Cross-platform:** Needs verification on Neo. Sysctl may be present on all macOS 26.
-
-**New finding:** Discovered on Air, not in Neo catalog. Must verify sysctl exists on Neo.
+**Cross-platform:** YES — confirmed writable on BOTH A18 Pro (Neo) and M5 (Air). Write 0→0 verified on Neo (V&S.14), full write confirmed on Air.
 
 ---
 

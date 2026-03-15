@@ -2,7 +2,13 @@
 
 ## Timeline
 
-### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Continued
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 12+
+
+**V&S.13-14: ANECompilerService Crash Cascade, sandbox.audio_active Deep Verification:**
+- **ANECompilerService crash cascade:** 18 consecutive crashes (not 4) discovered spanning 12+ hours (Mar 13 17:52 → Mar 14 06:01). All identical NULL deref in `Espresso::run_dispatch_v2()+4080`. Root XPC service (UID 0). Exponential backoff: 10s→1200s cap. Already cataloged as V-024 in Phase 12.3 — updated with full 18-crash timeline.
+- **sandbox.audio_active (V-042):** Confirmed writable BOTH directions from UID 501 (0→1 AND 1→0). Critical architectural insight: hardware mic/camera LED indicator controlled by ExclaveIndicatorController in SecureOS — immune to sysctl. Sysctl controls MACF sandbox policy decisions for audio, not the hardware LED. V-042 severity revised from HIGH to MEDIUM.
+- **vm.panic_ws_crash (V-041):** Confirmed writable from UID 501 on Neo (write 0→0). Cross-platform verification complete — writable on both A18 Pro and M5. Chain 3 (2-step kernel panic) now fully confirmed on both devices.
+- **New crash triage:** JetsamEvent (Mar 15, informational), spotlightknowledged CPU resource (70% for 129s, normal indexing). No new vulnerabilities.
 
 **V&S.11-12: System State Check, Crash Analysis & Report Candidacy:**
 - **Residual hijack check:** CLEAN — Phase 36 networksetup test settings properly cleaned up. DNS resolver pointing to router (192.168.0.1), all proxies disabled.
