@@ -1,0 +1,52 @@
+V-003 IOAESAccelerator Kernel DoS — Re-verification Log
+========================================================
+Date: 2026-03-15 18:48:33 UTC (14:48:33 EDT)
+Host: Davids-MacBook.local (MacBook Neo, Mac17,5)
+OS:   macOS 26.3.2 (25D2140), kernel 25.3.0, arm64
+User: uid=501(dmaynor), no entitlements on test binary
+
+Test: Open-only (IOServiceOpen + IOServiceClose, NO selectors called)
+Tool: artifacts/v003-reverify/aes_open_only.c (compiled ad-hoc, unsigned)
+
+--- System Context ---
+Chip:  Apple A18 Pro (t8140)
+Kext:  com.apple.driver.AppleS8000AES
+Class: AppleS8000AESAccelerator
+UC:    IOAESAcceleratorUserClient
+
+--- ioreg confirmation ---
+AppleS8000AESAccelerator present in IORegistry:
+  IOClass = AppleS8000AESAccelerator
+  IOUserClientClass = IOAESAcceleratorUserClient
+  IONameMatch = aes,s8000
+  IOMatchedAtBoot = Yes
+  No entitlement gates listed in IORegistry properties.
+
+--- Test Output ---
+=== V-003 Re-verification: IOAESAccelerator open-only test ===
+PID: 10354  UID: 501  EUID: 501
+
+[OK] Service found: AppleS8000AESAccelerator (handle: 0xe03)
+[OK] IOServiceOpen succeeded (connection: 0xd1b)
+  No entitlements required. Unprivileged UserClient access confirmed.
+  V-003 precondition STILL PRESENT.
+
+[OK] IOServiceClose completed. No selectors were invoked.
+
+RESULT: IOAESAccelerator remains accessible from unprivileged (uid=501).
+
+--- Timing ---
+Start: 2026-03-15 18:48:33.651076000 UTC
+End:   2026-03-15 18:48:33.887903000 UTC
+Duration: ~237ms (includes process startup)
+
+--- Zombie Check ---
+No AES-related zombie or hung processes found after test. Clean exit.
+
+--- Conclusion ---
+CONFIRMED: V-003 precondition remains present on macOS 26.3.2 (25D2140).
+IOAESAcceleratorUserClient can be opened by unprivileged user (uid 501)
+with no entitlements. IOServiceOpen(type=0) succeeds immediately.
+
+The hang-triggering selector 2 was NOT called during this test.
+No system impact from this verification run.

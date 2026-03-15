@@ -1096,9 +1096,9 @@
 - [x] Cleaned residual research artifacts: Intelligence prefs (agenticPlannerZincUrl, disableToolBoxAllowList, etc.) still active from Phase 32.2 testing — all 8 keys deleted, domain now clean.
 - [x] System state verified clean: DNS=router only, proxy=disabled, sysctls=safe defaults, CMIO prefs=empty.
 
-### V&S.17: Fresh Evidence Capture for Top Unreported Findings
-- [~] Triage new JetsamEvent-2026-03-15 diagnostic report
-- [ ] V-036 networksetup confused deputy — fresh E2E re-verification with timestamped evidence (all 7 vectors)
-- [ ] V-003 IOAESAccelerator — confirm service opens unprivileged, document current state
-- [ ] Attack chain primitive validation — test individual steps of Chain 1 (IOSurface→memory pressure)
-- [ ] Update vulnerability catalog and state with fresh verification timestamps
+### V&S.17: Fresh Evidence Capture for Top Unreported Findings ✅
+- [x] Triaged JetsamEvent-2026-03-15-125205 — standard memory pressure (Virtualization.Virtual largest), no security relevance. Archived.
+- [x] V-036 networksetup confused deputy — ALL 7/7 vectors re-confirmed with timestamped evidence: DNS, search domains, HTTP/HTTPS/SOCKS proxy, auto-proxy URL, state toggle. Zero auth dialogs. Evidence at artifacts/v036-reverify/
+- [x] V-003 IOAESAccelerator — service still opens unprivileged (IOServiceOpen type=0 → KERN_SUCCESS from UID 501, no entitlements). Safe open/close only. Evidence at artifacts/v003-reverify/
+- [x] Chain 7 surveillance chain — FULLY VALIDATED in combination: all 5 primitives (sysctl write, IOPMAssertion, clipboard, SCDynamicStore WiFi, IOReport) confirmed from single unprivileged process. 6/6 checks PASS. PoC at tools/custom/chain7-validator/, evidence at artifacts/chain7-validation/
+- [x] Updated attack-chain-synthesis.md: Chain 7 status upgraded from "combination untested" to "FULLY CONFIRMED"

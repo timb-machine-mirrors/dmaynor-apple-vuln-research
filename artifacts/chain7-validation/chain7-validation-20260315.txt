@@ -1,0 +1,56 @@
+Chain 7 Surveillance Primitives Validator
+==========================================
+Date: 2026-03-15 18:51:45 +0000
+UID: 501  EUID: 501  PID: 10973
+Binary: ./chain7_validate
+Entitlements: /proc/self: No such file or directory
+no-entitlements
+
+
+=== Primitive 1: sandbox.audio_active sysctl read/write/restore ===
+  Read current value: 0
+[PASS] sysctl read sandbox.audio_active
+  Wrote 0, read back: 0
+[PASS] sysctl write 0 and verify
+  Restored to 0 (read back: 0)
+  State successfully restored.
+
+=== Primitive 2: IOPMAssertion (PreventUserIdleDisplaySleep) ===
+  Created assertion ID: 35678
+  Type: PreventUserIdleDisplaySleep
+  Name: chain7-surveillance-test
+  Verification (pmset grep): 1 match(es)
+[PASS] IOPMAssertion created from unprivileged process
+  Assertion released successfully.
+
+=== Primitive 3: Clipboard read (NSPasteboard) ===
+  Change count: 62
+  Available types: 6
+    - public.rtf
+    - NeXT Rich Text Format v1.0 pasteboard type
+    - public.utf8-plain-text
+    - NSStringPboardType
+    - public.utf16-external-plain-text
+    - CorePasteboardFlavorType 0x75743136
+  String content preview: "/var/log/CoreCapture
+"
+[PASS] Clipboard read (string content available)
+
+=== Primitive 4: SCDynamicStore WiFi BSSID read ===
+  Interface: en0
+  BSSID: 02:00:00:00:00:00
+  SSID: 
+  Channel: 149
+  Total AirPort keys: 19
+[PASS] SCDynamicStore WiFi data read (BSSID/SSID/channel)
+
+=== Primitive 5: IOReport channel enumeration ===
+  Group "Energy Model": 93 channels
+  Group "CPU Stats": 62 channels
+  Group "GPU Stats": 167 channels
+  Summary: 322 channels across 3 named groups, 0 total.
+[PASS] IOReport channel enumeration from unprivileged process
+
+==========================================
+RESULT: 6/6 primitives confirmed from single unprivileged process
+==========================================

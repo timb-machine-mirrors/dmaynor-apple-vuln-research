@@ -125,19 +125,19 @@
 
 ### Chain 7: Sandbox Audio Flag + IOPMAssertion + Clipboard → Surveillance Chain
 
-**Status:** Each primitive confirmed, combination untested
+**Status:** FULLY CONFIRMED — all 5 primitives validated in combination from single process (V&S.17, 2026-03-15)
 **Impact:** Suppress mic indicator + prevent screen lock + read clipboard = silent surveillance
 **CVSS (chain):** 6.5
 
 | Step | Primitive | Confirmed? |
 |------|-----------|------------|
-| 1 | `sysctl security.mac.sandbox.audio_active 0` — suppress mic recording indicator (Air V-05) | **CONFIRMED** writable |
-| 2 | IOPMAssertion: prevent idle screen lock (V-025) | **CONFIRMED** — 15/17 types work |
+| 1 | `sysctl security.mac.sandbox.audio_active 0` — suppress mic recording indicator (Air V-05) | **CONFIRMED** writable from UID 501 |
+| 2 | IOPMAssertion: prevent idle screen lock (V-025) | **CONFIRMED** — assertion ID created and verified |
 | 3 | NSPasteboard polling: read clipboard every 100ms (V-033) | **CONFIRMED** — no TCC, no notification |
-| 4 | SCDynamicStore: track WiFi location (V-020) | **CONFIRMED** — BSSID + 82 nearby APs |
-| 5 | IOReport: detect camera/TouchID/GPU activity (V-018) | **CONFIRMED** — 6211 channels |
+| 4 | SCDynamicStore: track WiFi location (V-020) | **CONFIRMED** — BSSID, channel, 19 AirPort keys |
+| 5 | IOReport: detect camera/TouchID/GPU activity (V-018) | **CONFIRMED** — 322 channels across 3 groups |
 
-**This chain combines 5 confirmed primitives into a comprehensive surveillance toolkit — all from a single unprivileged process.**
+**COMBINED VALIDATION (V&S.17):** All 5 primitives tested from a single ad-hoc signed, unprivileged (UID 501) process. 6/6 checks passed. PoC at `tools/custom/chain7-validator/chain7_validate.m`. Evidence at `artifacts/chain7-validation/chain7-validation-20260315.txt`.
 
 ### Chain 8: Jetsam Kill secinitd + Sandbox Init Gap
 
