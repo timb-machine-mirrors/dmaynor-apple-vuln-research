@@ -1,0 +1,7 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 16:32:11.533 Df kernel[0:1351b3] process spotlightknowled [38698] crossed memory high watermark (25 MB); EXC_RESOURCE
+2026-03-15 16:32:11.533 Df kernel[0:1351b3] spotlightknowledged[38698] Corpse allowed 2 of 5
+2026-03-15 16:32:11.534 Df kernel[0:1351b3] [com.apple.xnu:virtual-memory] vm: WARNING truncating corpse footprint buffer (26576 KiB) to maximum size (8192 KiB) -- footprint data may be lost
+2026-03-15 16:32:11.586 Df kernel[0:1351b3] Full corpse enqueued for spotlightknowledged
+2026-03-15 16:32:11.586 Df kernel[0:1351b3] memorystatus: spotlightknowledged [38698] exceeded mem limit: ActiveSoft 25 MB (non-fatal)
+2026-03-15 16:32:11.627 Df kernel[0:1351b0] Corpse released, count at 1
