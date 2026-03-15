@@ -2,6 +2,33 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 28: mediaremoted XPC, registerassistantservice File Oracle & UARP Audit
+
+**28.1: mediaremoted XPC — 150 Handlers, C API Bypasses Validation:**
+- 150 handler methods, 323 MRXPC constants, 390 MRD classes, 20+ XPC protocols
+- Raw XPC rejected by NSXPCConnection validation, but MediaRemote.framework C API bypasses it
+- From unprivileged: playback state queryable, media commands accepted (play/pause/like/dislike/bookmark)
+- Can register as now-playing app, passive notification monitoring for real-time track info
+- Some operations entitlement-gated (com.apple.nowplaying.entitlement)
+- No crashes found — daemon stayed at PID 324 throughout all testing
+
+**28.2: registerassistantservice — Root File Read Primitive (Code-Signed Gate):**
+- `get-preference-image` + `preference-image-url` confirmed as root file read primitive (CIImage imageWithContentsOfURL: with (allow file-read*) sandbox)
+- BLOCKED: requires valid code-signed bundle ID (SecCodeCopyGuestWithAttributes validation)
+- Extension endpoint accepts connections but interrupts before message processing
+- No timing oracle for file existence (all ~58ms uniform)
+- CFUserNotification creation succeeds from UID 501 (UI spoofing vector)
+- Preference injection writable but daemon reads container-scoped NSUserDefaults
+
+**28.3: UARP Firmware Update Services — All 15 Report-Only, Unsandboxed bless Exec:**
+- ALL 15 UARP sandbox profiles are report-only — some with commented-out deny-default since 2017
+- **CRITICAL**: accessoryupdaterd can fork/exec bless and mount WITHOUT sandbox (with no-sandbox)
+- NVRAM write to tbt-options (Thunderbolt boot config) + delete ThorUpdateResult
+- 4 XPC endpoints accept from unprivileged: observer, accessories.hid, btleserver, TrustedAccessory
+- Asset URL override strings in uarpassetmanagerd (assetURLOverride, MobileAssetTokenOverride)
+- USB-C PD raw address space writes via accMode7AddressSpaceWrite (AppleHPMUserClient)
+- /var/db/accessoryupdater/uarpd/ world-readable (leaks accessory state)
+
 ### 2026-03-14 — Phase 27: Sandbox Profile Gaps, kperf Counters & Intelligence Asset Tampering
 
 **27.1: Sandbox Profile Gap Analysis — 9/13 Unsandboxed, mediaremoted Report-Only:**
