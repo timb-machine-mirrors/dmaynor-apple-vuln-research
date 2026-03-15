@@ -1,0 +1,15 @@
+No new crash reports since V&S.23 — all existing reports have been triaged.
+
+**Status: All actionable research tasks are exhausted.**
+
+Here's the current state:
+- **44 vulnerabilities** cataloged and manually verified (5C/10H/16M/13L)
+- **4 reports** filed with Apple Security Research
+- **73 custom tools** built and registered
+- **V&S.1–V&S.24** all complete — verification, synthesis, attack chains, gap analysis, RESEARCH_PLAN_V2, final summary
+- **6 remaining tasks** all BLOCKED on M5 Air physical setup (human action required)
+
+The loop is in a clean idle state. To make further progress, you'd need to:
+1. **Set up the M5 Air** — enables cross-platform diff (Phase 4 tasks + IOReport fuse comparison)
+2. **File additional reports** — V-036 (networksetup), V-003 (IOAESAccelerator), V-041 (vm.panic_ws_crash) are report-ready with fresh PoC evidence
+3. **Start RESEARCH_PLAN_V2** — the hindsight-optimized 40-phase plan is at `docs/RESEARCH_PLAN_V2.md`
