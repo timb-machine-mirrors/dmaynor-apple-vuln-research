@@ -778,3 +778,23 @@
 - [x] Test if accessory firmware update services accept crafted update packages from unprivileged — accessoryupdaterd can fork/exec bless+mount WITHOUT sandbox (critical). NVRAM write to tbt-options (Thunderbolt boot config). Asset URL override strings in uarpassetmanagerd. USB-C PD raw address space writes via AppleHPMUserClient
 - [x] Check for path traversal in firmware download/staging paths — /var/db/accessoryupdater/uarpd/ subdirs world-readable (assets, cachedassets, device, pcapfiles). Writes restricted to _accessoryupdater user. No symlink race found
 - [x] Document findings — findings/os/uarp-firmware-update-audit.md, artifacts/uarp-probe/
+
+## Phase 29: UARP bless Exploitation, remotemanagementd Symlink Race & MediaRemote Passive Monitoring
+
+### 29.1 accessoryupdaterd bless/mount Exploitation Path
+- [~] Reverse-engineer accessoryupdaterd binary — find where bless/mount are invoked and what arguments come from XPC
+- [ ] Probe the 4 accessible XPC endpoints (observer, accessories.hid, btleserver, TrustedAccessory) with crafted messages
+- [ ] Determine if any XPC message path can influence bless arguments or mount paths
+- [ ] Document findings
+
+### 29.2 remotemanagementd Symlink Race Testing
+- [ ] Monitor remotemanagementd for /private/tmp/rmd_test access patterns (fs_usage or dtrace)
+- [ ] Test symlink race: create /private/tmp/rmd_test as symlink, trigger MDM-related operations
+- [ ] Check if remotemanagementd writes to /private/tmp/rmd_test during device enrollment or profile management
+- [ ] Document findings
+
+### 29.3 MediaRemote Passive Information Monitoring
+- [ ] Build continuous MediaRemote notification listener — capture all now-playing changes, volume events, device routing
+- [ ] Test what private data is exposed via MRMediaRemoteRegisterForNowPlayingNotifications
+- [ ] Check if AirPlay device enumeration reveals network topology from unprivileged
+- [ ] Document findings
