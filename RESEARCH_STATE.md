@@ -1141,3 +1141,6 @@
   - final-research-summary sandbox.audio_active: HIGH "mic suppression"→MEDIUM "MACF policy manipulation, hardware LED Exclave-protected"
   - confused-deputy-unified-analysis.md Vector 1: removed erroneous V-005 reference (V-005 is writeconfig, not networksetup)
   - CLAUDE.md: tool count 71→73, vuln count 35→44 (all manually verified)
+  - V-006 catalog entry: preference count 22+/8→26/19 (matching Phase 32 synthesis)
+  - final-research-summary: AI preference counts reconciled to 26 domains/19 security-critical
+  - PROGRESS.md: severity/cross-platform counts reconciled with catalog
