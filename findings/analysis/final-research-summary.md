@@ -50,14 +50,14 @@
 
 | Severity | Neo Count | Air Count | Cross-Platform | Reported |
 |----------|-----------|-----------|----------------|----------|
-| Critical | 6 | 3 | 5/6 | 2 |
+| Critical | 5 | 3 | 3/5 | 2 |
 | High | 10 | 4 | 9/10 | 2 |
-| Medium | 15 | 10 | 12/15 | 0 |
+| Medium | 16 | 10 | 13/16 | 0 |
 | Low | 13 | 8 | 9/13 | 0 |
-| **Total** | **44** | **25** | **35/44** | **4** |
+| **Total** | **44** | **25** | **34/44** | **4** |
 
-**Verification Status (post V&S.1-20):** ALL 44 vulnerabilities MANUALLY VERIFIED as of 2026-03-15.
-Catalog severity corrected to 5C/10H/16M/13L after V&S.20 reconciliation:
+**Verification Status (post V&S.1-22):** ALL 44 vulnerabilities MANUALLY VERIFIED as of 2026-03-15.
+Catalog severity corrected after V&S.20 reconciliation:
 - V-005 (writeconfig) CRITICAL→MEDIUM (no bypass found, V&S.19)
 - V-041 (vm.panic_ws_crash) moved to CRITICAL (kernel panic enabler)
 - V-042/043/044 moved to MEDIUM (matching stated impact)
@@ -80,7 +80,7 @@ Catalog severity corrected to 5C/10H/16M/13L after V&S.20 reconciliation:
 | V-003: IOAESAccelerator hang | CRITICAL | Confirmed 2 devices | Cross-platform, unkillable zombie |
 | V-038: Device fingerprint (1168 bits) | HIGH | PoC built | Privacy bypass, survives all resets |
 | Chain 3: vm.panic_ws_crash + NECP | CRITICAL | Each step confirmed | 2-step unprivileged kernel panic |
-| Air V-05: sandbox.audio_active writable | HIGH | Confirmed both | Mic indicator suppression |
+| V-042: sandbox.audio_active writable | MEDIUM | Confirmed both | Sandbox MACF policy manipulation (hardware LED Exclave-protected, not suppressible) |
 
 ### Attack Chains
 
@@ -170,13 +170,13 @@ Catalog severity corrected to 5C/10H/16M/13L after V&S.20 reconciliation:
 
 ---
 
-## 7. Verification & Synthesis Summary (V&S.1-19)
+## 7. Verification & Synthesis Summary (V&S.1-22)
 
-The V&S phase (19 tasks, post-Phase 36) added significant confidence and corrected errors:
+The V&S phase (22 tasks, post-Phase 36) added significant confidence and corrected errors:
 
 ### Key Outcomes
 - **ALL 44 vulnerabilities** manually verified (V&S.1, V&S.10)
-- **Catalog corrections**: V-014 downgraded LOW (NECP not persistent), V-005 no bypass found, severity table corrected 6C/10H/15M/13L (V&S.16)
+- **Catalog corrections**: V-014 downgraded LOW (NECP not persistent), V-005 CRITICAL→MEDIUM (no bypass), severity table corrected to 5C/10H/16M/13L (V&S.20)
 - **Chain upgrades**: Chain 3 (vm.panic_ws_crash) elevated CRITICAL, Chain 7 (surveillance) FULLY CONFIRMED with PoC
 - **sandbox.audio_active refined** (V&S.14): controls MACF sandbox policy, NOT hardware LED (Exclave-protected)
 - **73 tools registered** in tool registry (was 0 at V&S.4)

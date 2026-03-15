@@ -1130,8 +1130,14 @@
 - [x] Triaged crash reports — no new crashes since V&S.21. System stable.
 - [x] Cross-platform sysctl status: all 4 writable sysctls (vm.panic_ws_crash, sandbox.audio_active, debug.toggle_address_reuse, vfs.nspace.prevent_materialization) now CONFIRMED on BOTH Neo and Air.
 
-### V&S.23: Jetsam Triage, Fresh PoC Evidence & Consistency Audit
-- [~] Triage JetsamEvent-2026-03-15-125205.ips — check for security-relevant process kills
-- [ ] Fresh PoC evidence capture on top unreported findings (V-036, V-003, V-041, V-042)
-- [ ] Cross-document consistency audit: catalog vs final-summary vs attack-chain-synthesis
-- [ ] Update catalog statistics and commit
+### V&S.23: Jetsam Triage, Fresh PoC Evidence & Consistency Audit ✅
+- [x] Triage JetsamEvent-2026-03-15-125205.ips — routine memory snapshot, 0 processes killed, 1807 processes listed, all security daemons healthy, largest process com.apple.Virtualization.Virtual
+- [x] Fresh PoC evidence capture: V-036 networksetup DNS write/revert E2E confirmed (UID 501, no auth), V-003 IOAESAccelerator kext loaded + no entitlement gate confirmed, V-041/042/043/044 all 4 sysctls writable from UID 501 (0→0 safe writes confirmed)
+- [x] Cross-document consistency audit — 7 discrepancies found and fixed:
+  - final-research-summary severity table: 6C/15M→5C/16M (matching catalog post-V&S.20)
+  - final-research-summary cross-platform count: 35/44→34/44 (matching catalog)
+  - final-research-summary V&S section: "V&S.1-19, 19 tasks"→"V&S.1-22, 22 tasks"
+  - final-research-summary severity reference: corrected to "5C/10H/16M/13L"
+  - final-research-summary sandbox.audio_active: HIGH "mic suppression"→MEDIUM "MACF policy manipulation, hardware LED Exclave-protected"
+  - confused-deputy-unified-analysis.md Vector 1: removed erroneous V-005 reference (V-005 is writeconfig, not networksetup)
+  - CLAUDE.md: tool count 71→73, vuln count 35→44 (all manually verified)

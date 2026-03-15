@@ -15,7 +15,7 @@ Four macOS system utilities act as confused deputies — Apple-signed binaries w
 | Settings `.appex` (27) | writeconfig + TCC manager (varies) | Password dialog | Social engineering | TCC bypass, SSH/VNC enable, user mgmt |
 | `writeconfig` XPC | TCC manager, file ops, NVRAM | 3-layer (sig + path + entitlement) | SIP-disabled only | Root file ops, TCC grants, kill processes |
 
-## Vector 1: networksetup (V-005, V-036 — VERIFIED)
+## Vector 1: networksetup (V-036 — VERIFIED)
 
 ### Mechanism
 `/usr/sbin/networksetup` is Apple-signed with `com.apple.private.admin.writeconfig` and `com.apple.private.AuthorizationServices`. It calls `SCPreferencesCreateWithAuthorization()` which checks authorization rule `system.services.systemconfiguration.network`.
