@@ -15,6 +15,13 @@
 - Updated tool registry: added 2 missing tools (air-m5-exclave-probe, chain7-validator), corrected count 72→73.
 - All crash reports archived at `artifacts/custom-tool-crash-triage/`.
 
+**V&S.19: writeconfig V-005 Manual Verification:**
+- Tested writeconfig XPC service (com.apple.systemadministration.writeconfig) from unprivileged process.
+- All 3 protocol connections (XPCWriteConfigSync, XPCWriteConfigProtocol, VoiceOver) rejected at `shouldAcceptNewConnection:` — connection interrupted within ~45ms.
+- Path bypass via `/usr/local/`: NOT exploitable on Apple Silicon. Homebrew is at `/opt/homebrew/`, `/usr/local/bin` doesn't exist, creating it requires sudo. SIP fallback requires `CSR_ALLOW_UNRESTRICTED_FS`.
+- All sync protocol methods still require `authorization:` parameter — no auth-free methods.
+- V-005 downgraded from LOOP-CONFIRMED to MANUALLY VERIFIED (architecture confirmed, no direct bypass). Confused deputy via 25 Settings extensions remains theoretical.
+
 ---
 
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 13

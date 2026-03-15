@@ -1106,3 +1106,6 @@
 ### V&S.18: Custom Tool Crash Triage & Tool Registry Update ✅
 - [x] Triaged 20 crash reports across 9 unique crash types (2026-03-14 to 2026-03-15). 4 tool bugs, 1 launch constraint enforcement, 1 syscall guard confirmation, 3 Apple framework fragility findings (MediaRemote NULL-unsafety, ContinuityCapture nil key bug, IOPMlib API fragility). Archived at artifacts/custom-tool-crash-triage/. Findings at findings/os/custom-tool-crash-triage-vs18.md.
 - [x] Updated tool registry: added 2 missing tools (air-m5-exclave-probe, chain7-validator), count corrected from 72→73, Air M5 variants 13→14. Registry now complete.
+
+### V&S.19: writeconfig V-005 Manual Verification ✅
+- [x] Tested writeconfig XPC service from unprivileged process (/Users/ path). All 3 protocol connections + VoiceOver rejected at shouldAcceptNewConnection. Path bypass via /usr/local/ NOT exploitable on Apple Silicon (Homebrew at /opt/homebrew, /usr/local/bin doesn't exist, requires sudo). All sync protocol methods still require authorization: parameter — no auth-free methods found. V-005 downgraded from LOOP-CONFIRMED to MANUALLY VERIFIED (no bypass). Confused deputy via 25 Settings.appex remains theoretical.
