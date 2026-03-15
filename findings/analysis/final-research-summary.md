@@ -69,7 +69,7 @@ Catalog severity corrected after V&S.20 reconciliation:
 |---|---------|----------|--------|
 | 1 | V-002: AMFI sel 16 → TXM kernel panic | CRITICAL | Submitted |
 | 2 | V-001: BT DEXT cascade → kernel panic (3 vectors) | CRITICAL | Submitted |
-| 3 | V-006: Apple Intelligence preference injection (22+ keys, zero validation) | HIGH | Submitted |
+| 3 | V-006: Apple Intelligence preference injection (26 writable domains, 19 security-critical, zero validation) | HIGH | Submitted |
 | 4 | Siri XPC crash DoS (3 services, infinite loop) | MEDIUM | Submitted |
 
 ### Additional Report Candidates (Post-Verification)
@@ -100,7 +100,7 @@ Catalog severity corrected after V&S.20 reconciliation:
 
 2. **MediaTek MT7932 BT** (Phases 6-8) — First MediaTek wireless in a Mac, shipped with `allow-any-userclient-access=true`, `test-driver=true`, no app-sandbox requirement. Three distinct crash vectors. Apple's Centauri (M5) does none of this.
 
-3. **Apple Intelligence preferences** (Phases 6, 7, 18, 27, 32) — @Preference property wrapper reads NSUserDefaults with zero validation. 22+ security-critical preferences writable by any process. Fundamental architectural flaw.
+3. **Apple Intelligence preferences** (Phases 6, 7, 18, 27, 32) — @Preference property wrapper reads NSUserDefaults with zero validation. 26 writable preference domains, 19 security-critical properties writable by any process. Fundamental architectural flaw.
 
 4. **IOKit UserClient access control gaps** — 21 of 73 tested classes open without entitlements. AppleKeyStore, IOAESAccelerator, AMFI all accessible. Only 7 entitlements gate any UserClients.
 
