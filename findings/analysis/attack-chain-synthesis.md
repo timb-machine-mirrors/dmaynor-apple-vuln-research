@@ -248,7 +248,7 @@
 |-------|------------|--------|----------|
 | Chain 1: AI Compromise | MEDIUM (needs user interaction) | CRITICAL | **#1** |
 | Chain 2: Security Daemon Kill | HIGH (fully confirmed) | HIGH | **#2** |
-| Chain 3: 2-Step Kernel Panic | HIGH (needs Neo verification) | CRITICAL | **#3** |
+| Chain 3: 2-Step Kernel Panic | CRITICAL (cross-platform confirmed) | CRITICAL | **#3** |
 | Chain 4: Network MitM | HIGH (fully confirmed E2E) | HIGH | **#4** |
 | Chain 5: BT Firmware | LOW (assertion blocker) | CRITICAL | #5 |
 | Chain 6: TCC Grant | LOW (client validation) | CRITICAL | #6 |

@@ -1,6 +1,6 @@
 # Unreported Finding Assessment — Apple Report Candidates
 
-## Date: 2026-03-15
+## Date: 2026-03-15 (updated V&S.15)
 ## Context: 4 reports already filed (V-001 BT panic, V-002 AMFI/TXM panic, V-006 AI prefs, Siri XPC DoS)
 
 ---
@@ -10,9 +10,9 @@
 ### V-003: IOAESAccelerator Uninterruptible Kernel Hang
 - **CVSS estimate**: 6.5 (DoS, local, unprivileged)
 - **Why report**: Trivial single IOKit call → unkillable zombie process, SIGKILL ineffective, requires reboot. Cross-platform (ALL Apple Silicon). No entitlement gate. PoC exists.
-- **Strength**: Confirmed on 2 devices (A18 Pro + M5), clear reproduction, no ambiguity
+- **Strength**: Confirmed on 2 devices (A18 Pro + M5), clear reproduction, no ambiguity. RE-VERIFIED V&S.15: service still opens unprivileged, selector behavior unchanged.
 - **Weakness**: Per-process DoS (not system-wide), requires multiple zombies for significant impact
-- **Verdict**: REPORT — clear unambiguous kernel DoS from unprivileged
+- **Verdict**: REPORT — clear unambiguous kernel DoS from unprivileged. PoC ready at tools/custom/aes-probe/aes_hang_poc.c
 
 ### V-036: networksetup DNS/Proxy Hijack (Confused Deputy)
 - **CVSS estimate**: 7.1 (Network hijack, local privilege escalation via confused deputy)
@@ -22,11 +22,11 @@
 - **Verdict**: REPORT — strongest unreported finding, clear security boundary violation
 
 ### V-042: security.mac.sandbox.audio_active Writable Sysctl
-- **CVSS estimate**: 5.5 (Privacy bypass, system-wide impact)
-- **Why report**: Global kernel flag controlling mic recording indicator, writable from unprivileged. Could suppress mic indicator for ALL sandboxed processes.
-- **Strength**: Cross-platform (A18 + M5 confirmed), clear privacy impact, simple PoC
-- **Weakness**: Impact needs fuller validation (does writing actually suppress indicator?), sysctl path is a known class
-- **Verdict**: REPORT (with caveat: test actual indicator suppression first or note as potential impact)
+- **CVSS estimate**: 4.3 (revised down — sandbox policy manipulation, not indicator suppression)
+- **Why report**: Global MACF sandbox flag writable BOTH directions (0→1 and 1→0) from UID 501. Controls sandbox audio policy decisions.
+- **Strength**: Cross-platform (A18 + M5 confirmed), bi-directional write confirmed (V&S.14)
+- **Weakness**: Hardware mic/camera LED is Exclave-controlled (ExclaveIndicatorController) — immune to this attack. Software orange dot behavior unknown. Impact is sandbox policy manipulation, NOT indicator suppression.
+- **Verdict**: REPORT — but frame as sandbox policy bypass, not indicator suppression. Lower priority than V-036/V-003/V-041.
 
 ---
 
@@ -34,9 +34,10 @@
 
 ### V-041: vm.panic_ws_crash — Kernel Panic Enabler
 - **CVSS estimate**: 7.7 (combined with NECP/IOSurface memory pressure = kernel panic)
-- **Why report**: If writable from unprivileged → 2-step kernel panic (set flag, then pressure memory). Confirmed readable on both devices.
+- **Why report**: WRITABLE from UID 501 confirmed on BOTH devices (V&S.14). 2-step kernel panic: (1) sysctl -w vm.panic_ws_crash=1, (2) trigger memory pressure via NECP/IOSurface.
 - **Risk**: Writing 1 then triggering memory pressure WILL kernel panic. Cannot safely E2E test.
-- **Verdict**: REPORT — but note that write-to-1 not tested due to safety. Document the chain.
+- **Strength**: Write confirmed (0→0 safe test). Cross-platform. Chain 3 elevated to CRITICAL in attack-chain-synthesis.md.
+- **Verdict**: REPORT — strong candidate. Note write-to-1 not tested for obvious safety reasons, but write capability confirmed.
 
 ### V-038: Comprehensive Device Fingerprint
 - **CVSS estimate**: 5.3 (Privacy, tracking)

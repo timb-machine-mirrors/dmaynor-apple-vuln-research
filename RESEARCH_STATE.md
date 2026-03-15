@@ -1082,3 +1082,9 @@
 - [x] Found ExclaveIndicatorControllerVariables framework in ExclaveOS shared cache — hardware-enforced indicator cannot be spoofed/suppressed from XNU
 - [x] Key finding: sysctl controls MACF sandbox policy decisions (allow/deny audio recording), NOT the hardware LED. Impact is potential sandbox audio policy bypass, not indicator suppression.
 - [x] Updated vulnerability catalog and finding notes
+
+### V&S.15: Report Candidate Fresh Verification ✅
+- [x] V-003 IOAESAccelerator: PoC (--check mode) re-verified — service opens unprivileged, selectors 0-4 match expected behavior, sel 2 (hang trigger) confirmed accessible. Ready for Apple report.
+- [x] V-041 vm.panic_ws_crash: Write confirmed on Neo (0→0), completing cross-platform verification. Chain 3 elevated to CRITICAL.
+- [x] V-042 sandbox.audio_active: Bi-directional write confirmed, severity refined to MEDIUM (hardware LED Exclave-protected).
+- [x] Updated unreported-findings-assessment.md with fresh verification data
