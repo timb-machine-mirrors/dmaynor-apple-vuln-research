@@ -2019,5 +2019,27 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 | 2026-03-12 | Restart-with-state loop | Fresh context per iteration beats one long degrading session |
 | 2026-03-12 | Build tools as needed | Custom tools get registered and documented for reuse |
 
+### 2026-03-15 — All Defined Tasks Complete (Phases 1-36)
+
+**Status: All tasks through Phase 36 are complete.** Only blocked tasks remain:
+- Phase 4 (Cross-Platform Diff): BLOCKED — M5 Air physically unopened, requires human hardware setup
+- Phase 21.3 (IOReport fuse comparison): BLOCKED — needs second device physically available
+
+**Research Summary — 36 Phases Completed:**
+- **40 vulnerabilities cataloged** (5 critical, 12 high, 15 medium, 8 low)
+- **32/40 cross-platform** (affect both Mac and iPhone via shared A18 Pro silicon)
+- **Top findings:** networksetup DNS/proxy hijack (no auth), ~1168-bit device fingerprint (no permissions), AKS keystore confused deputy, IOSurface memory exhaustion, clipboard/keychain/Spotlight data leaks
+- **3 kernel panics triggered** (AppleSunriseBluetooth DEXT crashes, AMFI TXM panic) — all documented with crash logs
+- **Attack surfaces mapped:** 240+ UserClients, 29+ Apple Intelligence services, 16+ Exclave services, 21 DART units, MediaTek WiFi/BT, ANE, ISP, video codecs, AGX GPU
+- **Custom tools built:** IOKit scanner, fingerprint aggregator, IOReport monitors, preference injection testers
+
+**What Remains Unexplored (for human review):**
+1. Cross-platform diff (M5 vs A18 Pro) — needs M5 setup
+2. Hardware-layer probing (JTAG, logic analyzer, power analysis) — software-first approach exhausted relevant OS surface
+3. Active exploitation / weaponization of documented primitives
+4. Deeper Exclave/TXM firmware RE (partially blocked by SIP)
+5. Full MediaTek MT7932 firmware extraction and RE
+6. Apple Intelligence model poisoning / prompt injection via tool-calling framework
+
 ## Dead Ends
 (Documented so we don't revisit them)
