@@ -1023,3 +1023,8 @@
 - [x] IOKit blocklist from Phase 1, dual-machine from Phase 1, verify inline
 - [x] Human checkpoints every 10 phases
 - [x] Budget: enum(1-10), probe(11-20), exploit(21-30), verify(31-35), report(36-40)
+
+### V&S.8: Gap Closure — Synthesis Documents ✅
+- [x] Created findings/analysis/apple-intelligence-e2e-synthesis.md — unified 11 AI Intelligence finding files into single threat model with architecture, 5 vulnerability classes, E2E attack chain, cross-platform matrix, safety infrastructure assessment
+- [x] Created findings/analysis/confused-deputy-unified-analysis.md — unified 4 confused deputy vectors (networksetup, scutil, Settings .appex, writeconfig) with mechanisms, exploit chains, and cross-platform notes
+- [x] Updated tools/registry/TOOL_REGISTRY.md — registered all 72 custom tools with categories, languages, and purposes (was stale at 0 registered)

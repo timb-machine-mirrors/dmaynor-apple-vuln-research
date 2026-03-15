@@ -43,6 +43,11 @@
 - `findings/analysis/final-research-summary.md` — full campaign analysis
 - `docs/RESEARCH_PLAN_V2.md` — hindsight-optimized 40-phase plan
 
+**V&S.8: Gap Closure — 3 Synthesis Documents:**
+- `findings/analysis/apple-intelligence-e2e-synthesis.md` — unified 11 AI Intelligence finding files: complete service inventory (29+ daemons), 5 vulnerability classes (preference injection, content injection, tool execution, network exfil, asset tampering), E2E attack chain with feasibility assessment, cross-platform matrix, safety infrastructure audit
+- `findings/analysis/confused-deputy-unified-analysis.md` — unified 4 confused deputy vectors: networksetup (7/7 hijack vectors, no auth), scutil (read-only), Settings .appex (27 extensions, password gate), writeconfig XPC (3-layer validation, SIP-disabled bypass). Includes attack chains and cross-platform notes
+- `tools/registry/TOOL_REGISTRY.md` — registered all 72 custom tools (was 0). Categorized: 32 C, 37 ObjC, 3 Shell across analyzers/probes, fuzzers, exploit PoCs, memory primitives, verification tools
+
 ## Campaign Summary
 
 **Campaign:** Apple Silicon Vulnerability Research (A18 Pro / M5)

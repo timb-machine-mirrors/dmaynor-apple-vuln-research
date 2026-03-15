@@ -94,19 +94,123 @@ echo "=== CLAUDE ===" && cat /tmp/claude-opinion.txt
 | llvm | Homebrew LLVM (provides libFuzzer runtime) | Yes |
 | pyimg4 | IM4P firmware extraction (pip3) | Yes |
 
-## Custom Tools (71 — built during campaign)
+## Custom Tools (72 — built during campaign)
 
-See `tools/custom/` for full inventory. Key tools:
+### IOKit & Kernel Probes (C)
 
-| Tool | Location | Purpose |
-|------|----------|---------|
-| uc-scanner | tools/custom/uc-scanner/ | IOKit UserClient scanner with blocklist |
-| iokit_fuzz | tools/custom/iokit-fuzz/ | Structure-aware IOKit fuzzer (libFuzzer + manual) |
-| necp-exploit | tools/custom/necp-exploit/ | NECP kernel info leak + resource exhaustion |
-| amfi-probe | tools/custom/amfi-probe/ | AMFI selector isolation (single-selector test) |
-| amfi-flush-race | tools/custom/amfi-flush-race/ | AMFI validation cache race tester |
-| necp-leak-test | tools/custom/necp-leak-test/ | NECP memory lifecycle verification |
-| siri_xpc_crash | tools/custom/verify/ | Siri XPC crash PoC (3 services) |
-| ai_exfil_chain | tools/custom/verify/ | Apple Intelligence preference injection chain |
-| ai_pref_injection_e2e | tools/custom/verify/ | End-to-end preference injection demo |
-| dcp_windowserver_dos | tools/custom/verify/ | DCP notification port starvation PoC |
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| uc-scanner | tools/custom/uc-scanner/ | C | IOKit UserClient scanner with service blocklist |
+| agx-probe | tools/custom/agx-probe/ | C | AGXDeviceUserClient probe for A18 Pro GPU |
+| bt-probe | tools/custom/bt-probe/ | C | MediaTek MT7932 Bluetooth DEXT selector probe |
+| centauri-probe | tools/custom/centauri-probe/ | C | AppleCentauriBeta Bluetooth DEXT IOKit probe |
+| exclave-probe | tools/custom/exclave-probe/ | C | _exclaves_ctl_trap opcode systematic prober |
+| mach-trap-probe | tools/custom/mach-trap-probe/ | C | mach_msg2_trap deep probe for A18 Pro |
+| wifi-probe | tools/custom/wifi-probe/ | C | MediaTek MT7932 WiFi IOCTL probe |
+| kperf-probe | tools/custom/kperf-probe/ | C | kpc/kperf thread_selfcounts + sysctl testing |
+| skywalk-probe | tools/custom/skywalk-probe/ | C | Deep NECP analysis for A18 Pro (Neo) |
+| necp-probe | tools/custom/necp-probe/ | C | NECP kernel heap grooming primitive characterization |
+| necp-exploit | tools/custom/necp-exploit/ | C | NECP kernel info leak + resource exhaustion |
+| necp-leak-test | tools/custom/necp-leak-test/ | C | NECP memory lifecycle verification |
+| amfi-probe | tools/custom/amfi-probe/ | C | AMFI UserClient struct-aware probe (BLOCKED — panic risk) |
+| amfi-flush-race | tools/custom/amfi-flush-race/ | C | AMFI validation cache race tester |
+| aes-probe | tools/custom/aes-probe/ | C | IOAESAccelerator uninterruptible hang PoC (V-003) |
+| keystore-neo-probe | tools/custom/keystore-neo-probe/ | C | AppleKeyStore selector gate bypass verification |
+
+### IOKit & Kernel Probes (Air M5 variants)
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| air-m5-agx-probe | tools/custom/air-m5-agx-probe/ | C | AGXDeviceUserClient probe (Air M5 baseline) |
+| air-m5-apfs-probe | tools/custom/air-m5-apfs-probe/ | C | AppleAPFSContainer UserClient selector probe |
+| air-m5-centauri-control-probe | tools/custom/air-m5-centauri-control-probe/ | C | CentauriControl WiFi UserClient probe |
+| air-m5-centauri-wifi-probe | tools/custom/air-m5-centauri-wifi-probe/ | C | CentauriAlpha WiFi UserClient probe |
+| air-m5-dcp-probe | tools/custom/air-m5-dcp-probe/ | C | DCP Display Coprocessor deep probe |
+| air-m5-gpu-memory-probe | tools/custom/air-m5-gpu-memory-probe/ | C | Mach port namespace and bootstrap service probing |
+| air-m5-syscall-probe | tools/custom/air-m5-syscall-probe/ | C | Syscall investigation probe |
+| air-m5-sysctl-probe | tools/custom/air-m5-sysctl-probe/ | C | Security-relevant sysctl writability testing |
+| air-m5-uc-test | tools/custom/air-m5-uc-test/ | C | Extended AppleKeyStore selector enumeration |
+| air-m5-userclient-sweep | tools/custom/air-m5-userclient-sweep/ | C | Extended AppleKeyStore selector sweep |
+| air-m5-resource-exhaustion | tools/custom/air-m5-resource-exhaustion/ | C | Sysctl writability and panic_ws_crash testing |
+| air-m5-fuzzing | tools/custom/air-m5-fuzzing/ | C | DER decoder fuzzer for securityd ops 107-108 |
+| air-m5-videotoolbox-probe | tools/custom/air-m5-videotoolbox-probe/ | ObjC | VideoToolbox-mediated AVE2 attack surface |
+
+### Framework & Daemon Probes (Objective-C)
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| aks-probe | tools/custom/aks-probe/ | ObjC | AppleAuthCP MFi Crypto deep probe |
+| ane-probe | tools/custom/ane-probe/ | ObjC | ANE DirectPath IOConnectTrap probe |
+| authcp-probe | tools/custom/authcp-probe/ | ObjC | AppleAuthCP authentication crypto probe |
+| cmio-probe | tools/custom/cmio-probe/ | ObjC | CF-XPC bridge encoding/decoding debug probe |
+| configd-probe | tools/custom/configd-probe/ | ObjC | configd daemon deep probe and framework API |
+| ioreport-probe | tools/custom/ioreport-probe/ | ObjC | IOReport framework attack surface enumeration |
+| isp-probe | tools/custom/isp-probe/ | ObjC | ISP camera frame capture without TCC |
+| xpc-probe | tools/custom/xpc-probe/ | ObjC | Unsandboxed daemon XPC service probing |
+| camera-probe | tools/custom/camera-probe/ | ObjC | Virtual camera injection via CMIOExtensionProvider |
+| da-probe | tools/custom/da-probe/ | ObjC | DiskArbitration eject/mount probing |
+| fingerprint-probe | tools/custom/fingerprint-probe/ | ObjC | Combined device fingerprint from unprivileged sources |
+| gpu-carveout-probe | tools/custom/gpu-carveout-probe/ | ObjC | GPU shared memory cross-process data leakage |
+| iosurface-property-probe | tools/custom/iosurface-property-probe/ | ObjC | IOSurface property enumeration |
+| iosurface-ws-probe | tools/custom/iosurface-ws-probe/ | ObjC | IOSurface WindowServer integration |
+| jetsam-probe | tools/custom/jetsam-probe/ | ObjC | Memory jetsam pressure testing |
+| jpeg-probe | tools/custom/jpeg-probe/ | ObjC | JPEG codec attack surface |
+| keychain-probe | tools/custom/keychain-probe/ | ObjC | Keychain service access testing |
+| lacontext-probe | tools/custom/lacontext-probe/ | ObjC | LocalAuthentication context testing |
+| mediaremote-probe | tools/custom/mediaremote-probe/ | ObjC | MediaRemote XPC service probe |
+| mtp-shmem-probe | tools/custom/mtp-shmem-probe/ | ObjC | MTP shared memory attack surface |
+| pasteboard-probe | tools/custom/pasteboard-probe/ | ObjC | Clipboard access from unprivileged process |
+| power-probe | tools/custom/power-probe/ | ObjC | IOPMLib power management surface |
+| procinfo-probe | tools/custom/procinfo-probe/ | ObjC | Process information enumeration |
+| remoted-probe | tools/custom/remoted-probe/ | ObjC | remoted service deep probe |
+| sep-probe | tools/custom/sep-probe/ | ObjC | SEP (Secure Enclave) attack surface |
+| settings-probe | tools/custom/settings-probe/ | ObjC | Settings daemon probe |
+| spotlight-probe | tools/custom/spotlight-probe/ | ObjC | Spotlight search daemon probe |
+| sysctl-probe | tools/custom/sysctl-probe/ | ObjC | Sysctl enumeration (Objective-C variant) |
+| uarp-probe | tools/custom/uarp-probe/ | ObjC | UARP (User Application Restart Protocol) |
+| wifi-advanced-probe | tools/custom/wifi-advanced-probe/ | ObjC | Advanced WiFi IOCTL testing |
+| writeconfig-probe | tools/custom/writeconfig-probe/ | ObjC | Write configuration probe |
+| avd-probe | tools/custom/avd-probe/ | ObjC | AVD video decoder fuzzing and attack surface |
+| xpc-crash-probe | tools/custom/xpc-crash-probe/ | ObjC | Rapid XPC connections and crash amplification |
+
+### Memory & Exploitation Primitives
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| kernel-leak-probe | tools/custom/kernel-leak-probe/ | C | Kernel zone info leak analysis |
+| mach-spray | tools/custom/mach-spray/ | C | Mach port spray memory primitive |
+| voucher-probe | tools/custom/voucher-probe/ | C | Mach voucher exploitation primitive research |
+| iosurface-jetsam | tools/custom/iosurface-jetsam/ | C | IOSurface jetsam bypass DoS research |
+
+### Fuzzers
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| iokit-fuzz | tools/custom/iokit-fuzz/ | C | Structure-aware IOKit fuzzer (libFuzzer + manual) |
+| air-m5-fuzzing | tools/custom/air-m5-fuzzing/ | C | DER decoder fuzzer for securityd |
+
+### Verification PoCs
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| verify/ (siri_xpc_crash) | tools/custom/verify/ | C | Siri XPC crash PoC — 3 services (REPORTED) |
+| verify/ (ai_exfil_chain) | tools/custom/verify/ | ObjC | Apple Intelligence preference injection chain |
+| verify/ (ai_pref_injection_e2e) | tools/custom/verify/ | ObjC | End-to-end preference injection demo |
+| verify/ (dcp_windowserver_dos) | tools/custom/verify/ | C | DCP notification port starvation PoC |
+
+### Scripts
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| dal-plugin-probe | tools/custom/dal-plugin-probe/ | Shell | DAL plugin enumeration |
+| intelligence-probe | tools/custom/intelligence-probe/ | Shell | Apple Intelligence research automation |
+| networksetup-probe | tools/custom/networksetup-probe/ | Shell | networksetup testing automation |
+
+### Summary
+
+- **Total:** 72 custom tools
+- **C:** 32 (44%) — kernel-level probes, fuzzers, low-level syscall testing
+- **Objective-C:** 37 (51%) — framework-level testing, daemon interaction, XPC
+- **Shell:** 3 (4%) — script-based orchestration
+- **Air M5 variants:** 13 tools for cross-platform comparison
+- **Blocklisted services:** AppleSunriseBluetooth, AMFI (panic risk)
