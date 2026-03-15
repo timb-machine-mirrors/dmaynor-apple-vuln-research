@@ -1,0 +1,18 @@
+## Iteration Summary
+
+Completed **V&S.13, V&S.14, and V&S.15** in verification/synthesis mode:
+
+**V&S.13 — ANECompilerService Crash Cascade:**
+- Discovered 18 crash reports (not 4) — full cascade from CC#1 to CC#18 over 12+ hours
+- All identical: NULL deref in `Espresso::run_dispatch_v2()+4080`, root XPC service
+- Exponential backoff: 10s → 1200s cap. Updated V-024 and archived all 18 reports
+
+**V&S.14 — sandbox.audio_active Deep Verification:**
+- Confirmed writable BOTH directions (0→1 and 1→0) from UID 501
+- Key architectural finding: hardware mic/camera LED controlled by **ExclaveIndicatorController** (SecureOS) — immune to sysctl manipulation
+- V-042 severity revised HIGH → MEDIUM (hardware LED unaffected)
+- `vm.panic_ws_crash` confirmed writable on Neo — Chain 3 elevated to CRITICAL, cross-platform verified
+
+**V&S.15 — Report Candidate Fresh Verification:**
+- V-003 IOAESAccelerator: PoC re-verified, service opens unprivileged, ready for Apple report
+- Updated unreported-findings-assessment with fresh verification data
