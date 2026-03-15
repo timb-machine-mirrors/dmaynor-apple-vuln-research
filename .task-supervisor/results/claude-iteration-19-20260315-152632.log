@@ -1,0 +1,24 @@
+Minor stale references in two files. These are in raw review output and an older finding file — not critical synthesis documents, so they don't need fixing. The multi-model review raw output should stay as-is (it's a snapshot from when it was generated).
+
+The research state is clean and consistent. All V&S.23 work is done. Let me do a final summary of this iteration.
+
+## V&S.23 Summary (Iteration 19)
+
+**Jetsam Triage:** JetsamEvent-2026-03-15-125205.ips — routine memory snapshot, 0 processes killed, 1807 processes listed. All security daemons healthy. No research impact.
+
+**Fresh PoC Evidence:**
+- V-036: networksetup DNS write/revert E2E confirmed from UID 501, no auth prompt
+- V-003: IOAESAccelerator kext loaded, no entitlement gate
+- V-041/042/043/044: all 4 writable sysctls confirmed from UID 501
+
+**Cross-Document Consistency Audit — 10 fixes applied:**
+1. final-research-summary severity table: 6C/15M → 5C/16M
+2. Cross-platform count: 35/44 → 34/44
+3. V&S section heading: 19 → 22 tasks
+4. Severity reference text corrected
+5. sandbox.audio_active: HIGH → MEDIUM with corrected description
+6. confused-deputy Vector 1: removed erroneous V-005 reference
+7. CLAUDE.md: 71→73 tools, 35→44 vulns
+8. V-006 catalog: 22+/8 → 26/19 preferences
+9. final-research-summary AI pref counts reconciled
+10. PROGRESS.md severity/cross-platform counts reconciled
