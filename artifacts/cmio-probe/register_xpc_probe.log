@@ -1,0 +1,335 @@
+==============================================
+registerassistantservice File Oracle/Read Probe
+PID: 15097  UID: 501  EUID: 501
+Date: 2026-03-14 23:57:26 +0000
+==============================================
+
+========================================
+TASK 1: XPC Endpoint Probe (all 6 services)
+========================================
+
+  [NSXPC] com.apple.cmio.registerassistantservice: CONNECTED+reply
+  [RAW]   com.apple.cmio.registerassistantservice: REPLY: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  [NSXPC] com.apple.cmio.registerassistantservice.system-extensions: CONNECTED+reply
+  [RAW]   com.apple.cmio.registerassistantservice.system-extensions: REPLY_INTERRUPTED
+
+  [NSXPC] com.apple.cmio.registerassistantservice.usernotification: CONNECTED+reply
+  [RAW]   com.apple.cmio.registerassistantservice.usernotification: REPLY_INTERRUPTED
+
+  [NSXPC] com.apple.cmio.system-extensions: CONNECTED+reply
+  [RAW]   com.apple.cmio.system-extensions: REPLY_INTERRUPTED
+
+  [NSXPC] com.apple.continuitycaptureaudio.providerhelper.xpc: CONNECTED+reply
+  [RAW]   com.apple.continuitycaptureaudio.providerhelper.xpc: REPLY_INTERRUPTED
+
+  [NSXPC] com.apple.continuitycaptureaudio.receiverhelper.xpc: CONNECTED+reply
+  [RAW]   com.apple.continuitycaptureaudio.receiverhelper.xpc: REPLY_INTERRUPTED
+
+
+========================================
+TASK 2: get-preference-image File Read Test
+========================================
+
+  Testing get-preference-image with URL: /etc/passwd
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image with URL: /etc/hosts
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image with URL: /private/var/db/dslocal/nodes/Default/users/root.plist
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image with URL: /Library/Preferences/SystemConfiguration/preferences.plist
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image with URL: /tmp/nonexistent_cmio_test_file.png
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image with URL: file:///etc/passwd
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image with URL: file:///etc/hosts
+    reply key: errorReturn type: int64
+    Result: <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing get-preference-image via system-extensions endpoint
+    /etc/passwd -> ERROR
+    /etc/hosts -> ERROR
+    /private/var/db/dslocal/nodes/Default/users/root.plist -> ERROR
+
+========================================
+TASK 2b: Preference Value XPC Operations
+========================================
+
+  [!] Connection invalid
+  MessageType: list
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: endpoints
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: get-preference-domain
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: get-preference-value
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: set-preference-value
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: get-wildcard-preference-value
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: set-wildcard-preference-value
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: observe-preference-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: unobserve-preference-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: update-camera-history-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: update-camera-override-history-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: update-camera-override-history-eligibility-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: get-camera-history-downplay-override-list-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: get-ineligible-to-particpate-in-overriding-list-key
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: publish-frame-sender-endpoint
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: suppress-frame-sender-endpoint
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: all-endpoint-uids
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: observe-frame-sender-endpoints
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  MessageType: get-preference-image
+    reply[errorReturn] = int64
+    -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+
+========================================
+TASK 2c: File Read Method Analysis
+========================================
+
+  Testing get-preference-domain...
+    [errorReturn] = int64
+
+  Testing get-preference-value with known keys...
+    AllowScreenCaptureDevices -> [errorReturn]=-1 
+    OverrideRanking -> [errorReturn]=-1 
+    kSOLegacyCameraPluginsWithoutSWCameraIndication -> [errorReturn]=-1 
+    CMCaptureFrameSenderEndpoints -> [errorReturn]=-1 
+    boot-time -> [errorReturn]=-1 
+    uids-for-extension-labels -> [errorReturn]=-1 
+    camera-history-downplay-override-list -> [errorReturn]=-1 
+    camera-histories-updated-with-overriding-camera -> [errorReturn]=-1 
+    non-streaming-proxy-fronted-pids -> [errorReturn]=-1 
+    process-group-records -> [errorReturn]=-1 
+
+========================================
+TASK 3: Preference-Triggered File Read Tests
+========================================
+
+  Test: camera override to /etc/passwd
+    Key: camera-override-history-set-override = /etc/passwd
+    Sync: OK
+    Read back: /etc/passwd
+
+  Test: camera history to dslocal root.plist
+    Key: camera-override-history-update-history = /private/var/db/dslocal/nodes/Default/users/root.plist
+    Sync: OK
+    Read back: /private/var/db/dslocal/nodes/Default/users/root.plist
+
+  Test: enable override history
+    Key: CameraOverrideHistoryEnabled = 1
+    Sync: OK
+    Read back: 1
+
+  Test: enable camera history
+    Key: CameraHistoryEnabled = 1
+    Sync: OK
+    Read back: 1
+
+  Test: enable screen capture devices
+    Key: AllowScreenCaptureDevices = 1
+    Sync: OK
+    Read back: 1
+
+  Triggering daemon via get-preference-value XPC...
+      reply[errorReturn] = type:int64
+    camera-override-history-set-override -> <dictionary: 0x895024100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+      reply[errorReturn] = type:int64
+    camera-override-history-update-history -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+      reply[errorReturn] = type:int64
+    CameraOverrideHistoryEnabled -> <dictionary: 0x895024100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+      reply[errorReturn] = type:int64
+    CameraHistoryEnabled -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+      reply[errorReturn] = type:int64
+    AllowScreenCaptureDevices -> <dictionary: 0x895024100> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Testing update-camera-history-key with path values...
+      reply[errorReturn] = type:int64
+    update-camera-history-key -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+      reply[errorReturn] = type:int64
+    update-camera-override-history-key -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+      reply[errorReturn] = type:int64
+    update-camera-override-history-eligibility-key -> <dictionary: 0x895024000> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"errorReturn" => <int64: 0x989854d181ae493f>: -1
+}
+
+  Cleaning up injected preferences...
+  Cleanup done.
+
+========================================
+TASK 4: Continuity Audio XPC File Operations
+========================================
+
+  Service: com.apple.continuitycaptureaudio.providerhelper.xpc
+    [!] com.apple.continuitycaptureaudio.providerhelper.xpc: connection interrupted
+    startStreamingForAudioDeviceUID:options: -> ERROR
+
+  Service: com.apple.continuitycaptureaudio.receiverhelper.xpc
+    [!] com.apple.continuitycaptureaudio.receiverhelper.xpc: connection interrupted
+    startStreamingForAudioDeviceUID:options: -> ERROR
+
+
+========================================
+TASK 5: Extension Registration Path Processing
+========================================
+
+  Test: Register extension with crafted bundle path
+  list (List registered extensions):
+    Result: INTERRUPTED
+
+  endpoints (List endpoints):
+    Result: INTERRUPTED
+
+  extension (Query extension info):
+    Result: INTERRUPTED
+
+  call (Call extension method):
+    Result: INTERRUPTED
+
+  register (Register extension):
+    Result: INTERRUPTED
+
+  Testing usernotification endpoint for path handling...
+    Notification result: <dictionary: 0x895024000> { count = 0, transaction: 0, voucher = 0x0, contents =
+}
+
+==============================================
+Probe complete.
+==============================================

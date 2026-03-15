@@ -1,0 +1,77 @@
+==============================================
+CMIO CF-XPC Format Probe
+PID: 15412  UID: 501
+Date: 2026-03-15 00:01:57 +0000
+==============================================
+  CF-XPC bridge: cfToXPC=0x188fa8f6c xpcToCF=0x188fa94bc
+
+=== Extension Endpoint with CF-encoded messages ===
+
+--- get-preference-domain (CF format) ---
+  Message: <dictionary: 0xa3f038180> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"MessageType" => <string: 0xa3f034030> { string cache = 0x0, length = 21, contents = "get-preference-domain" }
+}
+  Reply:
+    (null reply)
+
+--- get-preference-value (CF format) ---
+  AllowScreenCaptureDevices:
+    (null reply)
+  CameraHistoryEnabled:
+    (null reply)
+  CameraOverrideHistoryEnabled:
+    (null reply)
+
+--- set + get preference (CF format) ---
+  set _cmio_cftest:
+    (null reply)
+  get _cmio_cftest:
+    (null reply)
+
+--- get-preference-image (CF format) ---
+  Step 1: set preference to file URL
+  set result:
+    (null reply)
+  Step 2: request image for that preference
+  image result:
+    (null reply)
+
+  Step 3: preference-image-url in message
+  file:///etc/passwd:
+    (null reply)
+  file:///etc/hosts:
+    (null reply)
+  file:///System/Library/CoreServices/SystemVersion.plist:
+    (null reply)
+  file:///System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/AlertCautionIcon.icns:
+    (null reply)
+
+  Step 4: PNG data as preference value
+  set PNG data:
+    (null reply)
+  get PNG image:
+    (null reply)
+
+--- list (CF format) ---
+  (null reply)
+
+--- endpoints (CF format) ---
+  (null reply)
+
+--- all-endpoint-uids (CF format) ---
+  (null reply)
+
+--- Timing Oracle (CF format) ---
+  file:///etc/passwd [EXISTS] avg=58.43ms
+  file:///etc/hosts [EXISTS] avg=58.14ms
+  file:///etc/shadow [NOEXIST] avg=58.37ms
+  file:///tmp/NONEXISTENT_7382917.png [NOEXIST] avg=58.22ms
+  file:///System/Library/CoreServices/SystemVersion.plist [EXISTS] avg=58.34ms
+  file:///private/var/db/dslocal/nodes/Default/users/root.plist [EXISTS] avg=58.26ms
+  file:///private/var/db/dslocal/nodes/Default/users/FAKE_USER_99.plist [NOEXIST] avg=58.30ms
+
+--- Cleanup ---
+
+==============================================
+Probe complete.
+==============================================

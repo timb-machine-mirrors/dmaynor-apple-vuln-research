@@ -1,0 +1,103 @@
+==============================================
+CMIO Extension Endpoint Deep Probe
+PID: 15308  UID: 501  EUID: 501
+Date: 2026-03-15 00:00:14 +0000
+==============================================
+
+=== Extension Endpoint (system-extensions) ===
+
+  [+] Connected to system-extensions endpoint
+
+--- get-preference-domain ---
+  (null)
+
+--- get-preference-value ---
+  key=AllowScreenCaptureDevices:
+    (null)
+  key=CameraHistoryEnabled:
+    (null)
+  key=CameraOverrideHistoryEnabled:
+    (null)
+  key=camera-override-history-set-override:
+    (null)
+
+--- set-preference-value + read back ---
+  set result:
+    (null)
+  get result:
+    (null)
+
+--- get-preference-image (FILE READ TEST) ---
+  Approach 1: Set preference to file URL, request image
+    (null)
+  Image result:
+    (null)
+
+  Approach 2: preference-image-url in message
+  URL: file:///etc/passwd
+    (null)
+  URL: file:///etc/hosts
+    (null)
+  URL: file:///Library/Preferences/SystemConfiguration/preferences.plist
+    (null)
+  URL: file:///tmp/nonexistent_test_file.png
+    (null)
+  URL: /etc/passwd
+    (null)
+
+  Approach 3: Write image data as preference, then get-preference-image
+  Set PNG data:
+    (null)
+  Get PNG image:
+    (null)
+
+--- list ---
+  (null)
+
+--- endpoints ---
+  (null)
+
+--- all-endpoint-uids ---
+  (null)
+
+--- observe-preference-key ---
+  (null)
+
+--- get-wildcard-preference-value ---
+  (null)
+
+--- publish-frame-sender-endpoint ---
+  (null)
+
+--- Cleanup ---
+
+=== Main Endpoint (with bundle_id) ===
+
+  Test: send bundle_id in message
+  list with bundle_id:
+    [errorReturn] = -1
+
+  Test: CMIOHardwareAssistantServiceNames
+    [errorReturn] = -1
+
+=== UserNotification Endpoint ===
+
+  Test: notifications-msgtype-create
+  Create result:
+
+  Test: notifications-msgtype-read-response
+    (null)
+
+=== Timing Oracle Test ===
+
+  file:///etc/passwd [expect=EXISTS] avg=58.17ms
+  file:///etc/hosts [expect=EXISTS] avg=58.53ms
+  file:///etc/shadow [expect=NOEXIST] avg=58.03ms
+  file:///tmp/nonexistent_random_ABC123.png [expect=NOEXIST] avg=58.49ms
+  file:///System/Library/CoreServices/SystemVersion.plist [expect=EXISTS] avg=58.24ms
+  file:///private/var/db/dslocal/nodes/Default/users/root.plist [expect=EXISTS] avg=58.34ms
+  file:///private/var/db/dslocal/nodes/Default/users/NONEXISTENT_USER.plist [expect=NOEXIST] avg=58.30ms
+
+==============================================
+Probe complete.
+==============================================

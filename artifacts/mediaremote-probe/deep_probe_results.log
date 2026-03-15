@@ -1,0 +1,55 @@
+================================================================
+mediaremoted Deep Probe
+Date: 2026-03-14 23:49:21 +0000
+PID: 14542  UID: 501
+================================================================
+
+--- Registering for notifications ---
+  Registered for NowPlaying notifications
+
+--- Step 1: Opening Music app to trigger now-playing state ---
+  Launched Music.app, waiting 3s...
+
+--- Step 2: Querying all info ---
+
+[QUERY] Now Playing Info:
+  (empty or nil)
+
+[QUERY] Now Playing App PID:
+  PID = 0
+
+[QUERY] Is Playing:
+  IsPlaying = NO
+
+[QUERY] Supported Commands:
+  (none)
+
+[QUERY] Pickable Routes:
+
+[QUERY] NowPlaying Client:
+  (none)
+
+[QUERY] Local Origin:
+  􁊸 LOCL (Mac)
+
+[QUERY] Additional APIs:
+  PlaybackState for local origin = 0
+
+--- Step 3: Testing command acceptance ---
+  Command  2 (TogglePlayPause     ): SKIPPED (would affect playback)
+  Command  4 (NextTrack           ): SKIPPED (would affect playback)
+  Command  5 (PreviousTrack       ): SKIPPED (would affect playback)
+  Command  6 (ToggleShuffle       ): SKIPPED (would affect playback)
+  Command  7 (ToggleRepeat        ): SKIPPED (would affect playback)
+  Command 21 (RateTrack           ): ACCEPTED
+  Command 22 (LikeTrack           ): ACCEPTED
+  Command 23 (DislikeTrack        ): ACCEPTED
+  Command 24 (BookmarkTrack       ): ACCEPTED
+
+================================================================
+DEEP PROBE RESULTS SUMMARY
+================================================================
+Notifications received: 0
+
+All queries and tests completed.
+See above for data returned by each API call.

@@ -1,0 +1,92 @@
+================================================================
+mediaremoted API Probe Tool (via MediaRemote.framework)
+Date: 2026-03-14 23:48:09 +0000
+PID: 14466  UID: 501  EUID: 501
+================================================================
+
+--- Loading MediaRemote.framework symbols ---
+  MRMediaRemoteGetNowPlayingInfo                          OK
+  MRMediaRemoteGetNowPlayingApplicationPID                OK
+  MRMediaRemoteGetNowPlayingApplicationIsPlaying          OK
+  MRMediaRemoteGetNowPlayingApplicationDisplayName        OK
+  MRMediaRemoteSendCommand                                OK
+  MRMediaRemoteRegisterForNowPlayingNotifications         OK
+  MRMediaRemoteGetSupportedCommands                       OK
+  MRMediaRemoteCopyPickableRoutes                         OK
+  MRMediaRemoteGetLocalOrigin                             OK
+  MRMediaRemoteGetNowPlayingClient                        OK
+  MRNowPlayingClientGetBundleIdentifier                   OK
+  MRNowPlayingClientGetDisplayName                        OK
+  MRMediaRemoteSetCanBeNowPlayingApplication              OK
+  kMRMediaRemoteNowPlayingInfoTitle                       OK
+  kMRMediaRemoteNowPlayingInfoArtist                      OK
+  kMRMediaRemoteNowPlayingInfoAlbum                       OK
+  kMRMediaRemoteNowPlayingInfoDuration                    OK
+  kMRMediaRemoteNowPlayingInfoElapsedTime                 OK
+  kMRMediaRemoteNowPlayingInfoPlaybackRate                OK
+  kMRMediaRemoteNowPlayingInfoArtworkData                 OK
+  kMRMediaRemoteNowPlayingInfoDidChangeNotification       OK
+  kMRMediaRemoteNowPlayingApplicationDidChangeNotification OK
+  kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification OK
+
+=== TEST: Query Now Playing Info ===
+  (Can unprivileged process see what's playing?)
+
+  No now-playing info returned (nothing playing or access denied)
+
+=== TEST: Query Now Playing Application PID ===
+  No now-playing app PID returned (pid=0)
+
+=== TEST: Query IsPlaying State ===
+  ** INFO LEAK: IsPlaying = NO **
+
+=== TEST: Query Now Playing Client ===
+  No now-playing client returned
+
+=== TEST: Query Supported Commands ===
+  ** INFO LEAK: Got 0 supported commands **
+
+=== TEST: Query Pickable Routes (AirPlay Targets) ===
+  (Can we see nearby AirPlay devices without TCC?)
+
+
+=== TEST: Get Local Origin ===
+  ** INFO LEAK: Local origin = 􁊸 LOCL (Mac) **
+
+=== TEST: Send Command Capability ===
+  (Testing if unprivileged process can send media commands)
+
+  Testing MRMediaRemoteSendCommand(kMRRateTrack, nil)...
+  Result: ACCEPTED (command was dispatched!)
+  ** FINDING: Unprivileged process can send media remote commands! **
+  ** This allows: play/pause, next/prev track, seek, volume control **
+
+=== TEST: SetCanBeNowPlayingApplication ===
+  (Can we register as a now-playing app?)
+
+  Called SetCanBeNowPlayingApplication(true)
+  (If accepted, we can inject fake now-playing info)
+  Called SetCanBeNowPlayingApplication(false) to clean up
+
+=== TEST: Register for NowPlaying Notifications ===
+  (Can we passively monitor what user is playing?)
+
+  Registered for NowPlayingInfoDidChange
+  Registered for NowPlayingAppDidChange
+  Registered for IsPlayingDidChange
+  ** Registered for NowPlaying notifications from daemon **
+  Waiting 3 seconds for any notifications...
+  Received 0 notifications during monitoring period
+
+================================================================
+PROBE COMPLETE
+================================================================
+
+Key question: does mediaremoted gate any of the above on entitlements?
+If now-playing info, app PID, pickable routes return data from an
+unprivileged process (UID 501), this is an info leak since:
+  - Track info reveals user listening habits
+  - App PID reveals running applications
+  - Pickable routes reveal nearby AirPlay devices (network topology)
+  - Notification monitoring enables passive surveillance
+  - Command sending enables unauthorized media control

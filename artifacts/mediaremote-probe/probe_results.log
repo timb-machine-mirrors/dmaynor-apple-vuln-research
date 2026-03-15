@@ -1,0 +1,2030 @@
+================================================================
+mediaremoted XPC Probe Tool
+Date: 2026-03-14 23:49:40 +0000
+PID: 14573  UID: 501  EUID: 501
+================================================================
+
+=== Testing connectivity to com.apple.mediaremoted.xpc ===
+
+[TEST] Empty dictionary message
+  Result: ERROR - <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+
+[TEST] Ping message (messageType=67)
+  Result: ERROR - <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+
+=== Testing connectivity to com.apple.mediacontrol.xpc ===
+  [EVENT] Connection invalid
+
+[TEST] Empty dictionary message
+  [EVENT] Connection interrupted
+  Result: ERROR - <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+
+[TEST] Ping message (messageType=67)
+  [EVENT] Connection interrupted
+  Result: ERROR - <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+
+=== Testing NSXPCConnection to mediaremoted ===
+  [EVENT] Connection invalid
+  [NSXPCConnection] mediaremoted.xpc: connected (PID: 0)
+  [NSXPCConnection] Got proxy object: 0x1047bc530
+  [NSXPCConnection] mediaremoted.xpc: invalidated
+  [NSXPCConnection] mediacontrol.xpc: connected (PID: 0)
+
+=== Scanning known message types on com.apple.mediaremoted.xpc ===
+  [NSXPCConnection] mediacontrol.xpc: invalidated
+  [  1] GetNowPlayingClient                      ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  2] GetNowPlayingClients                     ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  3] GetNowPlayingPlayer                      ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  4] GetNowPlayingPlayers                     ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  5] GetPlaybackState                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  6] GetSupportedCommands                     ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  7] GetSystemVolume                          ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  8] GetSystemIsMuted                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [  9] GetDeviceInfo                            ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 10] GetPickableRoutes                        ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 11] GetClientProperties                      ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 12] GetActiveOrigin                          ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 13] GetAvailableOrigins                      ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 14] GetAnyAppIsPlaying                       ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 15] GetElectedPlayerPath                     ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 16] GetNowPlayingState                       ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 17] GetPlayerProperties                      ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 18] GetAirPlaySecuritySettings               ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 19] GetExternalDevice                        ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 20] GetVirtualOutputDevices                  ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 21] GetRecentAVOutputDeviceUIDs              ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 22] GetActiveSystemEndpointUIDs              ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 23] GetAirplayStatus                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 24] GetLastPlayingDate                       ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 25] GetPendingCommands                       ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 26] GetUIServerEndpoint                      ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 27] GetUIServiceRelayEndpoint                ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 28] GetExternalScreenType                    ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 29] GetUserIdentityForDSID                   ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 30] GetMediaSuggestionDeviceUID              ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 50] SendCommand                              ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 51] SetSystemVolume                          ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 52] SetSystemIsMuted                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 53] SetPlaybackState                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 54] SetPickedRoute                           ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 55] SetRouteDiscoveryMode                    ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 61] PostNotification                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 62] BroadcastCommand                         ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 63] AdjustSystemVolume                       ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 64] AdjustSystemVolumeByStep                 ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 65] DismissMediaControls                     ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 66] PresentMediaControls                     ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 67] HandlePing                               ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 68] SetKeepAlive                             ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 69] WakeMediaApp                             ... INTERRUPTED
+  [EVENT] Connection invalid
+  [ 70] WakePlayerService                        ... INTERRUPTED
+  [EVENT] Connection invalid
+  [130] CollectDiagnostic                        ... INTERRUPTED
+  [EVENT] Connection invalid
+  [131] CollectClientDiagnostics                 ... INTERRUPTED
+  [EVENT] Connection invalid
+
+=== Scanning known message types on com.apple.mediacontrol.xpc ===
+  [EVENT] Connection invalid
+  [  1] GetNowPlayingClient                      ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  2] GetNowPlayingClients                     ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  3] GetNowPlayingPlayer                      ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  4] GetNowPlayingPlayers                     ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  5] GetPlaybackState                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  6] GetSupportedCommands                     ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  7] GetSystemVolume                          ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  8] GetSystemIsMuted                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [  9] GetDeviceInfo                            ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 10] GetPickableRoutes                        ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 11] GetClientProperties                      ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 12] GetActiveOrigin                          ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 13] GetAvailableOrigins                      ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 14] GetAnyAppIsPlaying                       ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 15] GetElectedPlayerPath                     ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 16] GetNowPlayingState                       ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 17] GetPlayerProperties                      ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 18] GetAirPlaySecuritySettings               ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 19] GetExternalDevice                        ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 20] GetVirtualOutputDevices                  ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 21] GetRecentAVOutputDeviceUIDs              ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 22] GetActiveSystemEndpointUIDs              ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 23] GetAirplayStatus                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 24] GetLastPlayingDate                       ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 25] GetPendingCommands                       ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 26] GetUIServerEndpoint                      ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 27] GetUIServiceRelayEndpoint                ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 28] GetExternalScreenType                    ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 29] GetUserIdentityForDSID                   ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 30] GetMediaSuggestionDeviceUID              ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 50] SendCommand                              ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 51] SetSystemVolume                          ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 52] SetSystemIsMuted                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 53] SetPlaybackState                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 54] SetPickedRoute                           ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 55] SetRouteDiscoveryMode                    ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 61] PostNotification                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 62] BroadcastCommand                         ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 63] AdjustSystemVolume                       ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 64] AdjustSystemVolumeByStep                 ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 65] DismissMediaControls                     ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 66] PresentMediaControls                     ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 67] HandlePing                               ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 68] SetKeepAlive                             ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 69] WakeMediaApp                             ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [ 70] WakePlayerService                        ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [130] CollectDiagnostic                        ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+  [131] CollectClientDiagnostics                 ...   [EVENT] Connection interrupted
+INTERRUPTED
+  [EVENT] Connection invalid
+
+=== Testing info leak potential on com.apple.mediaremoted.xpc ===
+  [EVENT] Connection invalid
+
+--- GetSystemVolume (type=7) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetSystemIsMuted (type=8) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetDeviceInfo (type=9) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetPickableRoutes (type=10) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetAnyAppIsPlaying (type=14) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetNowPlayingState (type=16) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetNowPlayingClient (type=1) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetNowPlayingClients (type=2) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetPlaybackState (type=5) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetRecentAVOutputDeviceUIDs (type=21) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetActiveSystemEndpointUIDs (type=22) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetAirplayStatus (type=23) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetLastPlayingDate (type=24) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetAirPlaySecuritySettings (type=18) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- GetExternalScreenType (type=28) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+--- CollectDiagnostic (type=130) ---
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+=== Testing control actions on com.apple.mediaremoted.xpc ===
+  [EVENT] Connection invalid
+
+[TEST] AdjustSystemVolume by 0.0 (no-op probe)
+  INTERRUPTED (rejected)
+  [EVENT] Connection invalid
+
+[TEST] PostNotification (test notification injection)
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+[TEST] SetRouteDiscoveryMode (can we trigger AirPlay discovery?)
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+[TEST] SendCommand (play/pause, command=0)
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+[TEST] WakeMediaApp
+  INTERRUPTED
+  [EVENT] Connection invalid
+
+=== Brute-force message type scan (0-200) on com.apple.mediaremoted.xpc ===
+  [EVENT] Connection invalid
+  [  0] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  1] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  2] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  3] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  4] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  5] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  6] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  7] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  8] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [  9] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 10] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 11] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 12] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 13] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 14] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 15] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 16] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 17] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 18] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 19] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 20] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 21] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 22] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 23] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 24] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 25] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 26] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 27] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 28] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 29] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 30] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 31] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 32] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 33] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 34] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 35] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 36] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 37] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 38] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 39] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 40] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 41] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 42] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 43] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 44] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 45] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 46] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 47] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 48] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 49] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 50] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 51] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 52] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 53] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 54] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 55] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 56] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 57] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 58] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 59] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 60] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 61] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 62] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 63] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 64] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 65] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 66] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 67] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 68] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 69] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 70] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 71] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 72] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 73] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 74] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 75] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 76] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 77] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 78] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 79] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 80] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 81] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 82] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 83] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 84] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 85] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 86] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 87] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 88] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 89] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 90] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 91] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 92] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 93] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 94] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 95] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 96] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 97] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 98] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [ 99] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [100] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [101] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [102] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [103] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [104] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [105] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [106] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [107] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [108] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [109] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [110] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [111] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [112] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [113] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [114] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [115] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [116] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [117] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [118] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [119] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [120] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [121] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [122] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [123] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [124] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [125] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [126] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [127] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [128] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [129] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [130] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [131] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [132] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [133] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [134] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [135] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [136] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [137] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [138] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [139] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [140] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [141] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [142] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [143] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [144] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [145] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [146] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [147] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [148] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [149] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [150] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [151] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [152] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [153] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [154] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [155] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [156] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [157] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [158] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [159] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [160] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [161] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [162] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [163] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [164] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [165] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [166] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [167] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [168] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [169] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [170] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [171] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [172] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [173] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [174] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [175] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [176] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [177] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [178] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [179] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [180] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [181] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [182] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [183] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [184] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [185] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [186] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [187] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [188] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [189] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [190] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [191] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [192] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [193] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [194] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [195] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [196] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [197] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [198] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [199] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [200] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+
+  Summary: 0 replies, 0 errors, 0 timeouts, 201 interrupts
+
+=== Brute-force message type scan (0-200) on com.apple.mediacontrol.xpc ===
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  0] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  1] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  2] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  3] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  4] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  5] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  6] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  7] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  8] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [  9] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 10] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 11] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 12] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 13] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 14] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 15] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 16] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 17] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 18] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 19] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 20] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 21] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 22] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 23] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 24] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 25] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 26] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 27] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 28] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 29] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 30] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 31] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 32] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 33] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 34] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 35] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 36] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 37] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 38] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 39] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 40] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 41] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 42] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 43] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 44] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 45] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 46] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 47] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 48] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 49] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 50] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 51] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 52] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 53] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 54] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 55] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 56] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 57] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 58] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 59] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 60] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 61] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 62] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 63] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 64] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 65] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 66] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 67] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 68] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 69] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 70] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 71] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 72] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 73] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 74] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 75] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 76] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 77] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 78] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 79] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 80] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 81] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 82] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 83] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 84] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 85] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 86] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 87] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 88] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 89] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 90] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 91] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 92] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 93] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 94] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 95] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 96] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 97] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 98] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [ 99] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [100] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [101] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [102] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [103] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [104] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [105] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [106] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [107] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [108] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [109] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [110] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [111] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [112] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [113] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [114] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [115] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [116] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [117] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [118] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [119] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [120] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [121] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [122] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [123] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [124] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [125] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [126] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [127] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [128] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [129] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [130] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [131] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [132] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [133] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [134] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [135] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [136] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [137] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [138] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [139] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [140] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [141] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [142] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [143] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [144] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [145] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [146] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [147] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [148] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [149] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [150] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [151] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [152] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [153] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [154] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [155] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [156] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [157] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [158] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [159] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [160] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [161] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [162] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [163] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [164] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [165] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [166] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [167] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [168] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [169] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [170] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [171] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [172] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [173] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [174] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [175] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [176] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [177] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [178] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [179] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [180] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [181] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [182] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [183] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [184] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [185] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [186] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [187] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [188] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [189] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [190] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [191] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [192] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [193] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [194] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [195] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [196] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [197] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [198] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [199] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+  [EVENT] Connection interrupted
+  [200] INTERRUPTED (possible crash or reject)
+  [EVENT] Connection invalid
+
+  Summary: 0 replies, 0 errors, 0 timeouts, 201 interrupts
+
+=== Testing malformed messages on com.apple.mediaremoted.xpc ===
+  [EVENT] Connection invalid
+
+  [FUZZ] negative messageType ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] huge messageType ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] messageType as string ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] messageType=0 + null message_id ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume as string ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume = NaN ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume = -999 ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume = +infinity ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] oversized data payload (64KB) ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] oversized data payload (1MB) ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] deeply nested dict ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] empty string keys ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] format string in notification name ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] command with INT64_MAX options ... ** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  Fuzz summary: 14 potential crashes out of 14 test cases
+
+=== Testing malformed messages on com.apple.mediacontrol.xpc ===
+  [EVENT] Connection invalid
+
+  [FUZZ] negative messageType ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] huge messageType ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] messageType as string ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] messageType=0 + null message_id ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume as string ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume = NaN ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume = -999 ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] volume = +infinity ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] oversized data payload (64KB) ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] oversized data payload (1MB) ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] deeply nested dict ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] empty string keys ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] format string in notification name ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  [FUZZ] command with INT64_MAX options ...   [EVENT] Connection interrupted
+** INTERRUPTED (possible crash!) **
+  [EVENT] Connection invalid
+
+  Fuzz summary: 14 potential crashes out of 14 test cases
+
+================================================================
+SUMMARY
+================================================================
+Total recorded results: 512
+
+  [EVENT] Connection invalid
+Messages with REPLY: 0
+Messages INTERRUPTED: 498
+Potential crashes: 10
+
+Detailed results:
+  [  0] empty_dict                               ERROR        <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+  [ 67] HandlePing                               ERROR        <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+  [  0] empty_dict                               ERROR        <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+  [ 67] HandlePing                               ERROR        <dictionary: 0x1f67dc570> { count = 1, transaction: 0, voucher = 0x0, contents =
+	"XPCErrorDescription" => <string: 0x1f67dc6f0> { string cache = 0x0, length = 22, contents = "Connection interrupted" }
+}
+  [  1] GetNowPlayingClient                      INTERRUPTED  com.apple.mediaremoted.xpc
+  [  2] GetNowPlayingClients                     INTERRUPTED  com.apple.mediaremoted.xpc
+  [  3] GetNowPlayingPlayer                      INTERRUPTED  com.apple.mediaremoted.xpc
+  [  4] GetNowPlayingPlayers                     INTERRUPTED  com.apple.mediaremoted.xpc
+  [  5] GetPlaybackState                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [  6] GetSupportedCommands                     INTERRUPTED  com.apple.mediaremoted.xpc
+  [  7] GetSystemVolume                          INTERRUPTED  com.apple.mediaremoted.xpc
+  [  8] GetSystemIsMuted                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [  9] GetDeviceInfo                            INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 10] GetPickableRoutes                        INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 11] GetClientProperties                      INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 12] GetActiveOrigin                          INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 13] GetAvailableOrigins                      INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 14] GetAnyAppIsPlaying                       INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 15] GetElectedPlayerPath                     INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 16] GetNowPlayingState                       INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 17] GetPlayerProperties                      INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 18] GetAirPlaySecuritySettings               INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 19] GetExternalDevice                        INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 20] GetVirtualOutputDevices                  INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 21] GetRecentAVOutputDeviceUIDs              INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 22] GetActiveSystemEndpointUIDs              INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 23] GetAirplayStatus                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 24] GetLastPlayingDate                       INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 25] GetPendingCommands                       INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 26] GetUIServerEndpoint                      INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 27] GetUIServiceRelayEndpoint                INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 28] GetExternalScreenType                    INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 29] GetUserIdentityForDSID                   INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 30] GetMediaSuggestionDeviceUID              INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 50] SendCommand                              INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 51] SetSystemVolume                          INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 52] SetSystemIsMuted                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 53] SetPlaybackState                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 54] SetPickedRoute                           INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 55] SetRouteDiscoveryMode                    INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 61] PostNotification                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 62] BroadcastCommand                         INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 63] AdjustSystemVolume                       INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 64] AdjustSystemVolumeByStep                 INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 65] DismissMediaControls                     INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 66] PresentMediaControls                     INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 67] HandlePing                               INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 68] SetKeepAlive                             INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 69] WakeMediaApp                             INTERRUPTED  com.apple.mediaremoted.xpc
+  [ 70] WakePlayerService                        INTERRUPTED  com.apple.mediaremoted.xpc
+  [130] CollectDiagnostic                        INTERRUPTED  com.apple.mediaremoted.xpc
+  [131] CollectClientDiagnostics                 INTERRUPTED  com.apple.mediaremoted.xpc
+  [  1] GetNowPlayingClient                      INTERRUPTED  com.apple.mediacontrol.xpc
+  [  2] GetNowPlayingClients                     INTERRUPTED  com.apple.mediacontrol.xpc
+  [  3] GetNowPlayingPlayer                      INTERRUPTED  com.apple.mediacontrol.xpc
+  [  4] GetNowPlayingPlayers                     INTERRUPTED  com.apple.mediacontrol.xpc
+  [  5] GetPlaybackState                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [  6] GetSupportedCommands                     INTERRUPTED  com.apple.mediacontrol.xpc
+  [  7] GetSystemVolume                          INTERRUPTED  com.apple.mediacontrol.xpc
+  [  8] GetSystemIsMuted                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [  9] GetDeviceInfo                            INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 10] GetPickableRoutes                        INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 11] GetClientProperties                      INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 12] GetActiveOrigin                          INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 13] GetAvailableOrigins                      INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 14] GetAnyAppIsPlaying                       INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 15] GetElectedPlayerPath                     INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 16] GetNowPlayingState                       INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 17] GetPlayerProperties                      INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 18] GetAirPlaySecuritySettings               INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 19] GetExternalDevice                        INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 20] GetVirtualOutputDevices                  INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 21] GetRecentAVOutputDeviceUIDs              INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 22] GetActiveSystemEndpointUIDs              INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 23] GetAirplayStatus                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 24] GetLastPlayingDate                       INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 25] GetPendingCommands                       INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 26] GetUIServerEndpoint                      INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 27] GetUIServiceRelayEndpoint                INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 28] GetExternalScreenType                    INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 29] GetUserIdentityForDSID                   INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 30] GetMediaSuggestionDeviceUID              INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 50] SendCommand                              INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 51] SetSystemVolume                          INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 52] SetSystemIsMuted                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 53] SetPlaybackState                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 54] SetPickedRoute                           INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 55] SetRouteDiscoveryMode                    INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 61] PostNotification                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 62] BroadcastCommand                         INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 63] AdjustSystemVolume                       INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 64] AdjustSystemVolumeByStep                 INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 65] DismissMediaControls                     INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 66] PresentMediaControls                     INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 67] HandlePing                               INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 68] SetKeepAlive                             INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 69] WakeMediaApp                             INTERRUPTED  com.apple.mediacontrol.xpc
+  [ 70] WakePlayerService                        INTERRUPTED  com.apple.mediacontrol.xpc
+  [130] CollectDiagnostic                        INTERRUPTED  com.apple.mediacontrol.xpc
+  [131] CollectClientDiagnostics                 INTERRUPTED  com.apple.mediacontrol.xpc
+  [  0] brute_scan                               INTERRUPTED  type=0
+  [  1] brute_scan                               INTERRUPTED  type=1
+  [  2] brute_scan                               INTERRUPTED  type=2
+  [  3] brute_scan                               INTERRUPTED  type=3
+  [  4] brute_scan                               INTERRUPTED  type=4
+  [  5] brute_scan                               INTERRUPTED  type=5
+  [  6] brute_scan                               INTERRUPTED  type=6
+  [  7] brute_scan                               INTERRUPTED  type=7
+  [  8] brute_scan                               INTERRUPTED  type=8
+  [  9] brute_scan                               INTERRUPTED  type=9
+  [ 10] brute_scan                               INTERRUPTED  type=10
+  [ 11] brute_scan                               INTERRUPTED  type=11
+  [ 12] brute_scan                               INTERRUPTED  type=12
+  [ 13] brute_scan                               INTERRUPTED  type=13
+  [ 14] brute_scan                               INTERRUPTED  type=14
+  [ 15] brute_scan                               INTERRUPTED  type=15
+  [ 16] brute_scan                               INTERRUPTED  type=16
+  [ 17] brute_scan                               INTERRUPTED  type=17
+  [ 18] brute_scan                               INTERRUPTED  type=18
+  [ 19] brute_scan                               INTERRUPTED  type=19
+  [ 20] brute_scan                               INTERRUPTED  type=20
+  [ 21] brute_scan                               INTERRUPTED  type=21
+  [ 22] brute_scan                               INTERRUPTED  type=22
+  [ 23] brute_scan                               INTERRUPTED  type=23
+  [ 24] brute_scan                               INTERRUPTED  type=24
+  [ 25] brute_scan                               INTERRUPTED  type=25
+  [ 26] brute_scan                               INTERRUPTED  type=26
+  [ 27] brute_scan                               INTERRUPTED  type=27
+  [ 28] brute_scan                               INTERRUPTED  type=28
+  [ 29] brute_scan                               INTERRUPTED  type=29
+  [ 30] brute_scan                               INTERRUPTED  type=30
+  [ 31] brute_scan                               INTERRUPTED  type=31
+  [ 32] brute_scan                               INTERRUPTED  type=32
+  [ 33] brute_scan                               INTERRUPTED  type=33
+  [ 34] brute_scan                               INTERRUPTED  type=34
+  [ 35] brute_scan                               INTERRUPTED  type=35
+  [ 36] brute_scan                               INTERRUPTED  type=36
+  [ 37] brute_scan                               INTERRUPTED  type=37
+  [ 38] brute_scan                               INTERRUPTED  type=38
+  [ 39] brute_scan                               INTERRUPTED  type=39
+  [ 40] brute_scan                               INTERRUPTED  type=40
+  [ 41] brute_scan                               INTERRUPTED  type=41
+  [ 42] brute_scan                               INTERRUPTED  type=42
+  [ 43] brute_scan                               INTERRUPTED  type=43
+  [ 44] brute_scan                               INTERRUPTED  type=44
+  [ 45] brute_scan                               INTERRUPTED  type=45
+  [ 46] brute_scan                               INTERRUPTED  type=46
+  [ 47] brute_scan                               INTERRUPTED  type=47
+  [ 48] brute_scan                               INTERRUPTED  type=48
+  [ 49] brute_scan                               INTERRUPTED  type=49
+  [ 50] brute_scan                               INTERRUPTED  type=50
+  [ 51] brute_scan                               INTERRUPTED  type=51
+  [ 52] brute_scan                               INTERRUPTED  type=52
+  [ 53] brute_scan                               INTERRUPTED  type=53
+  [ 54] brute_scan                               INTERRUPTED  type=54
+  [ 55] brute_scan                               INTERRUPTED  type=55
+  [ 56] brute_scan                               INTERRUPTED  type=56
+  [ 57] brute_scan                               INTERRUPTED  type=57
+  [ 58] brute_scan                               INTERRUPTED  type=58
+  [ 59] brute_scan                               INTERRUPTED  type=59
+  [ 60] brute_scan                               INTERRUPTED  type=60
+  [ 61] brute_scan                               INTERRUPTED  type=61
+  [ 62] brute_scan                               INTERRUPTED  type=62
+  [ 63] brute_scan                               INTERRUPTED  type=63
+  [ 64] brute_scan                               INTERRUPTED  type=64
+  [ 65] brute_scan                               INTERRUPTED  type=65
+  [ 66] brute_scan                               INTERRUPTED  type=66
+  [ 67] brute_scan                               INTERRUPTED  type=67
+  [ 68] brute_scan                               INTERRUPTED  type=68
+  [ 69] brute_scan                               INTERRUPTED  type=69
+  [ 70] brute_scan                               INTERRUPTED  type=70
+  [ 71] brute_scan                               INTERRUPTED  type=71
+  [ 72] brute_scan                               INTERRUPTED  type=72
+  [ 73] brute_scan                               INTERRUPTED  type=73
+  [ 74] brute_scan                               INTERRUPTED  type=74
+  [ 75] brute_scan                               INTERRUPTED  type=75
+  [ 76] brute_scan                               INTERRUPTED  type=76
+  [ 77] brute_scan                               INTERRUPTED  type=77
+  [ 78] brute_scan                               INTERRUPTED  type=78
+  [ 79] brute_scan                               INTERRUPTED  type=79
+  [ 80] brute_scan                               INTERRUPTED  type=80
+  [ 81] brute_scan                               INTERRUPTED  type=81
+  [ 82] brute_scan                               INTERRUPTED  type=82
+  [ 83] brute_scan                               INTERRUPTED  type=83
+  [ 84] brute_scan                               INTERRUPTED  type=84
+  [ 85] brute_scan                               INTERRUPTED  type=85
+  [ 86] brute_scan                               INTERRUPTED  type=86
+  [ 87] brute_scan                               INTERRUPTED  type=87
+  [ 88] brute_scan                               INTERRUPTED  type=88
+  [ 89] brute_scan                               INTERRUPTED  type=89
+  [ 90] brute_scan                               INTERRUPTED  type=90
+  [ 91] brute_scan                               INTERRUPTED  type=91
+  [ 92] brute_scan                               INTERRUPTED  type=92
+  [ 93] brute_scan                               INTERRUPTED  type=93
+  [ 94] brute_scan                               INTERRUPTED  type=94
+  [ 95] brute_scan                               INTERRUPTED  type=95
+  [ 96] brute_scan                               INTERRUPTED  type=96
+  [ 97] brute_scan                               INTERRUPTED  type=97
+  [ 98] brute_scan                               INTERRUPTED  type=98
+  [ 99] brute_scan                               INTERRUPTED  type=99
+  [100] brute_scan                               INTERRUPTED  type=100
+  [101] brute_scan                               INTERRUPTED  type=101
+  [102] brute_scan                               INTERRUPTED  type=102
+  [103] brute_scan                               INTERRUPTED  type=103
+  [104] brute_scan                               INTERRUPTED  type=104
+  [105] brute_scan                               INTERRUPTED  type=105
+  [106] brute_scan                               INTERRUPTED  type=106
+  [107] brute_scan                               INTERRUPTED  type=107
+  [108] brute_scan                               INTERRUPTED  type=108
+  [109] brute_scan                               INTERRUPTED  type=109
+  [110] brute_scan                               INTERRUPTED  type=110
+  [111] brute_scan                               INTERRUPTED  type=111
+  [112] brute_scan                               INTERRUPTED  type=112
+  [113] brute_scan                               INTERRUPTED  type=113
+  [114] brute_scan                               INTERRUPTED  type=114
+  [115] brute_scan                               INTERRUPTED  type=115
+  [116] brute_scan                               INTERRUPTED  type=116
+  [117] brute_scan                               INTERRUPTED  type=117
+  [118] brute_scan                               INTERRUPTED  type=118
+  [119] brute_scan                               INTERRUPTED  type=119
+  [120] brute_scan                               INTERRUPTED  type=120
+  [121] brute_scan                               INTERRUPTED  type=121
+  [122] brute_scan                               INTERRUPTED  type=122
+  [123] brute_scan                               INTERRUPTED  type=123
+  [124] brute_scan                               INTERRUPTED  type=124
+  [125] brute_scan                               INTERRUPTED  type=125
+  [126] brute_scan                               INTERRUPTED  type=126
+  [127] brute_scan                               INTERRUPTED  type=127
+  [128] brute_scan                               INTERRUPTED  type=128
+  [129] brute_scan                               INTERRUPTED  type=129
+  [130] brute_scan                               INTERRUPTED  type=130
+  [131] brute_scan                               INTERRUPTED  type=131
+  [132] brute_scan                               INTERRUPTED  type=132
+  [133] brute_scan                               INTERRUPTED  type=133
+  [134] brute_scan                               INTERRUPTED  type=134
+  [135] brute_scan                               INTERRUPTED  type=135
+  [136] brute_scan                               INTERRUPTED  type=136
+  [137] brute_scan                               INTERRUPTED  type=137
+  [138] brute_scan                               INTERRUPTED  type=138
+  [139] brute_scan                               INTERRUPTED  type=139
+  [140] brute_scan                               INTERRUPTED  type=140
+  [141] brute_scan                               INTERRUPTED  type=141
+  [142] brute_scan                               INTERRUPTED  type=142
+  [143] brute_scan                               INTERRUPTED  type=143
+  [144] brute_scan                               INTERRUPTED  type=144
+  [145] brute_scan                               INTERRUPTED  type=145
+  [146] brute_scan                               INTERRUPTED  type=146
+  [147] brute_scan                               INTERRUPTED  type=147
+  [148] brute_scan                               INTERRUPTED  type=148
+  [149] brute_scan                               INTERRUPTED  type=149
+  [150] brute_scan                               INTERRUPTED  type=150
+  [151] brute_scan                               INTERRUPTED  type=151
+  [152] brute_scan                               INTERRUPTED  type=152
+  [153] brute_scan                               INTERRUPTED  type=153
+  [154] brute_scan                               INTERRUPTED  type=154
+  [155] brute_scan                               INTERRUPTED  type=155
+  [156] brute_scan                               INTERRUPTED  type=156
+  [157] brute_scan                               INTERRUPTED  type=157
+  [158] brute_scan                               INTERRUPTED  type=158
+  [159] brute_scan                               INTERRUPTED  type=159
+  [160] brute_scan                               INTERRUPTED  type=160
+  [161] brute_scan                               INTERRUPTED  type=161
+  [162] brute_scan                               INTERRUPTED  type=162
+  [163] brute_scan                               INTERRUPTED  type=163
+  [164] brute_scan                               INTERRUPTED  type=164
+  [165] brute_scan                               INTERRUPTED  type=165
+  [166] brute_scan                               INTERRUPTED  type=166
+  [167] brute_scan                               INTERRUPTED  type=167
+  [168] brute_scan                               INTERRUPTED  type=168
+  [169] brute_scan                               INTERRUPTED  type=169
+  [170] brute_scan                               INTERRUPTED  type=170
+  [171] brute_scan                               INTERRUPTED  type=171
+  [172] brute_scan                               INTERRUPTED  type=172
+  [173] brute_scan                               INTERRUPTED  type=173
+  [174] brute_scan                               INTERRUPTED  type=174
+  [175] brute_scan                               INTERRUPTED  type=175
+  [176] brute_scan                               INTERRUPTED  type=176
+  [177] brute_scan                               INTERRUPTED  type=177
+  [178] brute_scan                               INTERRUPTED  type=178
+  [179] brute_scan                               INTERRUPTED  type=179
+  [180] brute_scan                               INTERRUPTED  type=180
+  [181] brute_scan                               INTERRUPTED  type=181
+  [182] brute_scan                               INTERRUPTED  type=182
+  [183] brute_scan                               INTERRUPTED  type=183
+  [184] brute_scan                               INTERRUPTED  type=184
+  [185] brute_scan                               INTERRUPTED  type=185
+  [186] brute_scan                               INTERRUPTED  type=186
+  [187] brute_scan                               INTERRUPTED  type=187
+  [188] brute_scan                               INTERRUPTED  type=188
+  [189] brute_scan                               INTERRUPTED  type=189
+  [190] brute_scan                               INTERRUPTED  type=190
+  [191] brute_scan                               INTERRUPTED  type=191
+  [192] brute_scan                               INTERRUPTED  type=192
+  [193] brute_scan                               INTERRUPTED  type=193
+  [194] brute_scan                               INTERRUPTED  type=194
+  [195] brute_scan                               INTERRUPTED  type=195
+  [196] brute_scan                               INTERRUPTED  type=196
+  [197] brute_scan                               INTERRUPTED  type=197
+  [198] brute_scan                               INTERRUPTED  type=198
+  [199] brute_scan                               INTERRUPTED  type=199
+  [200] brute_scan                               INTERRUPTED  type=200
+  [  0] brute_scan                               INTERRUPTED  type=0
+  [  1] brute_scan                               INTERRUPTED  type=1
+  [  2] brute_scan                               INTERRUPTED  type=2
+  [  3] brute_scan                               INTERRUPTED  type=3
+  [  4] brute_scan                               INTERRUPTED  type=4
+  [  5] brute_scan                               INTERRUPTED  type=5
+  [  6] brute_scan                               INTERRUPTED  type=6
+  [  7] brute_scan                               INTERRUPTED  type=7
+  [  8] brute_scan                               INTERRUPTED  type=8
+  [  9] brute_scan                               INTERRUPTED  type=9
+  [ 10] brute_scan                               INTERRUPTED  type=10
+  [ 11] brute_scan                               INTERRUPTED  type=11
+  [ 12] brute_scan                               INTERRUPTED  type=12
+  [ 13] brute_scan                               INTERRUPTED  type=13
+  [ 14] brute_scan                               INTERRUPTED  type=14
+  [ 15] brute_scan                               INTERRUPTED  type=15
+  [ 16] brute_scan                               INTERRUPTED  type=16
+  [ 17] brute_scan                               INTERRUPTED  type=17
+  [ 18] brute_scan                               INTERRUPTED  type=18
+  [ 19] brute_scan                               INTERRUPTED  type=19
+  [ 20] brute_scan                               INTERRUPTED  type=20
+  [ 21] brute_scan                               INTERRUPTED  type=21
+  [ 22] brute_scan                               INTERRUPTED  type=22
+  [ 23] brute_scan                               INTERRUPTED  type=23
+  [ 24] brute_scan                               INTERRUPTED  type=24
+  [ 25] brute_scan                               INTERRUPTED  type=25
+  [ 26] brute_scan                               INTERRUPTED  type=26
+  [ 27] brute_scan                               INTERRUPTED  type=27
+  [ 28] brute_scan                               INTERRUPTED  type=28
+  [ 29] brute_scan                               INTERRUPTED  type=29
+  [ 30] brute_scan                               INTERRUPTED  type=30
+  [ 31] brute_scan                               INTERRUPTED  type=31
+  [ 32] brute_scan                               INTERRUPTED  type=32
+  [ 33] brute_scan                               INTERRUPTED  type=33
+  [ 34] brute_scan                               INTERRUPTED  type=34
+  [ 35] brute_scan                               INTERRUPTED  type=35
+  [ 36] brute_scan                               INTERRUPTED  type=36
+  [ 37] brute_scan                               INTERRUPTED  type=37
+  [ 38] brute_scan                               INTERRUPTED  type=38
+  [ 39] brute_scan                               INTERRUPTED  type=39
+  [ 40] brute_scan                               INTERRUPTED  type=40
+  [ 41] brute_scan                               INTERRUPTED  type=41
+  [ 42] brute_scan                               INTERRUPTED  type=42
+  [ 43] brute_scan                               INTERRUPTED  type=43
+  [ 44] brute_scan                               INTERRUPTED  type=44
+  [ 45] brute_scan                               INTERRUPTED  type=45
+  [ 46] brute_scan                               INTERRUPTED  type=46
+  [ 47] brute_scan                               INTERRUPTED  type=47
+  [ 48] brute_scan                               INTERRUPTED  type=48
+  [ 49] brute_scan                               INTERRUPTED  type=49
+  [ 50] brute_scan                               INTERRUPTED  type=50
+  [ 51] brute_scan                               INTERRUPTED  type=51
+  [ 52] brute_scan                               INTERRUPTED  type=52
+  [ 53] brute_scan                               INTERRUPTED  type=53
+  [ 54] brute_scan                               INTERRUPTED  type=54
+  [ 55] brute_scan                               INTERRUPTED  type=55
+  [ 56] brute_scan                               INTERRUPTED  type=56
+  [ 57] brute_scan                               INTERRUPTED  type=57
+  [ 58] brute_scan                               INTERRUPTED  type=58
+  [ 59] brute_scan                               INTERRUPTED  type=59
+  [ 60] brute_scan                               INTERRUPTED  type=60
+  [ 61] brute_scan                               INTERRUPTED  type=61
+  [ 62] brute_scan                               INTERRUPTED  type=62
+  [ 63] brute_scan                               INTERRUPTED  type=63
+  [ 64] brute_scan                               INTERRUPTED  type=64
+  [ 65] brute_scan                               INTERRUPTED  type=65
+  [ 66] brute_scan                               INTERRUPTED  type=66
+  [ 67] brute_scan                               INTERRUPTED  type=67
+  [ 68] brute_scan                               INTERRUPTED  type=68
+  [ 69] brute_scan                               INTERRUPTED  type=69
+  [ 70] brute_scan                               INTERRUPTED  type=70
+  [ 71] brute_scan                               INTERRUPTED  type=71
+  [ 72] brute_scan                               INTERRUPTED  type=72
+  [ 73] brute_scan                               INTERRUPTED  type=73
+  [ 74] brute_scan                               INTERRUPTED  type=74
+  [ 75] brute_scan                               INTERRUPTED  type=75
+  [ 76] brute_scan                               INTERRUPTED  type=76
+  [ 77] brute_scan                               INTERRUPTED  type=77
+  [ 78] brute_scan                               INTERRUPTED  type=78
+  [ 79] brute_scan                               INTERRUPTED  type=79
+  [ 80] brute_scan                               INTERRUPTED  type=80
+  [ 81] brute_scan                               INTERRUPTED  type=81
+  [ 82] brute_scan                               INTERRUPTED  type=82
+  [ 83] brute_scan                               INTERRUPTED  type=83
+  [ 84] brute_scan                               INTERRUPTED  type=84
+  [ 85] brute_scan                               INTERRUPTED  type=85
+  [ 86] brute_scan                               INTERRUPTED  type=86
+  [ 87] brute_scan                               INTERRUPTED  type=87
+  [ 88] brute_scan                               INTERRUPTED  type=88
+  [ 89] brute_scan                               INTERRUPTED  type=89
+  [ 90] brute_scan                               INTERRUPTED  type=90
+  [ 91] brute_scan                               INTERRUPTED  type=91
+  [ 92] brute_scan                               INTERRUPTED  type=92
+  [ 93] brute_scan                               INTERRUPTED  type=93
+  [ 94] brute_scan                               INTERRUPTED  type=94
+  [ 95] brute_scan                               INTERRUPTED  type=95
+  [ 96] brute_scan                               INTERRUPTED  type=96
+  [ 97] brute_scan                               INTERRUPTED  type=97
+  [ 98] brute_scan                               INTERRUPTED  type=98
+  [ 99] brute_scan                               INTERRUPTED  type=99
+  [100] brute_scan                               INTERRUPTED  type=100
+  [101] brute_scan                               INTERRUPTED  type=101
+  [102] brute_scan                               INTERRUPTED  type=102
+  [103] brute_scan                               INTERRUPTED  type=103
+  [104] brute_scan                               INTERRUPTED  type=104
+  [105] brute_scan                               INTERRUPTED  type=105
+  [106] brute_scan                               INTERRUPTED  type=106
+  [107] brute_scan                               INTERRUPTED  type=107
+  [108] brute_scan                               INTERRUPTED  type=108
+  [109] brute_scan                               INTERRUPTED  type=109
+  [110] brute_scan                               INTERRUPTED  type=110
+  [111] brute_scan                               INTERRUPTED  type=111
+  [112] brute_scan                               INTERRUPTED  type=112
+  [113] brute_scan                               INTERRUPTED  type=113
+  [114] brute_scan                               INTERRUPTED  type=114
+  [115] brute_scan                               INTERRUPTED  type=115
+  [116] brute_scan                               INTERRUPTED  type=116
+  [117] brute_scan                               INTERRUPTED  type=117
+  [118] brute_scan                               INTERRUPTED  type=118
+  [119] brute_scan                               INTERRUPTED  type=119
+  [120] brute_scan                               INTERRUPTED  type=120
+  [121] brute_scan                               INTERRUPTED  type=121
+  [122] brute_scan                               INTERRUPTED  type=122
+  [123] brute_scan                               INTERRUPTED  type=123
+  [124] brute_scan                               INTERRUPTED  type=124
+  [125] brute_scan                               INTERRUPTED  type=125
+  [126] brute_scan                               INTERRUPTED  type=126
+  [127] brute_scan                               INTERRUPTED  type=127
+  [128] brute_scan                               INTERRUPTED  type=128
+  [129] brute_scan                               INTERRUPTED  type=129
+  [130] brute_scan                               INTERRUPTED  type=130
+  [131] brute_scan                               INTERRUPTED  type=131
+  [132] brute_scan                               INTERRUPTED  type=132
+  [133] brute_scan                               INTERRUPTED  type=133
+  [134] brute_scan                               INTERRUPTED  type=134
+  [135] brute_scan                               INTERRUPTED  type=135
+  [136] brute_scan                               INTERRUPTED  type=136
+  [137] brute_scan                               INTERRUPTED  type=137
+  [138] brute_scan                               INTERRUPTED  type=138
+  [139] brute_scan                               INTERRUPTED  type=139
+  [140] brute_scan                               INTERRUPTED  type=140
+  [141] brute_scan                               INTERRUPTED  type=141
+  [142] brute_scan                               INTERRUPTED  type=142
+  [143] brute_scan                               INTERRUPTED  type=143
+  [144] brute_scan                               INTERRUPTED  type=144
+  [145] brute_scan                               INTERRUPTED  type=145
+  [146] brute_scan                               INTERRUPTED  type=146
+  [147] brute_scan                               INTERRUPTED  type=147
+  [148] brute_scan                               INTERRUPTED  type=148
+  [149] brute_scan                               INTERRUPTED  type=149
+  [150] brute_scan                               INTERRUPTED  type=150
+  [151] brute_scan                               INTERRUPTED  type=151
+  [152] brute_scan                               INTERRUPTED  type=152
+  [153] brute_scan                               INTERRUPTED  type=153
+  [154] brute_scan                               INTERRUPTED  type=154
+  [155] brute_scan                               INTERRUPTED  type=155
+  [156] brute_scan                               INTERRUPTED  type=156
+  [157] brute_scan                               INTERRUPTED  type=157
+  [158] brute_scan                               INTERRUPTED  type=158
+  [159] brute_scan                               INTERRUPTED  type=159
+  [160] brute_scan                               INTERRUPTED  type=160
+  [161] brute_scan                               INTERRUPTED  type=161
+  [162] brute_scan                               INTERRUPTED  type=162
+  [163] brute_scan                               INTERRUPTED  type=163
+  [164] brute_scan                               INTERRUPTED  type=164
+  [165] brute_scan                               INTERRUPTED  type=165
+  [166] brute_scan                               INTERRUPTED  type=166
+  [167] brute_scan                               INTERRUPTED  type=167
+  [168] brute_scan                               INTERRUPTED  type=168
+  [169] brute_scan                               INTERRUPTED  type=169
+  [170] brute_scan                               INTERRUPTED  type=170
+  [171] brute_scan                               INTERRUPTED  type=171
+  [172] brute_scan                               INTERRUPTED  type=172
+  [173] brute_scan                               INTERRUPTED  type=173
+  [174] brute_scan                               INTERRUPTED  type=174
+  [175] brute_scan                               INTERRUPTED  type=175
+  [176] brute_scan                               INTERRUPTED  type=176
+  [177] brute_scan                               INTERRUPTED  type=177
+  [178] brute_scan                               INTERRUPTED  type=178
+  [179] brute_scan                               INTERRUPTED  type=179
+  [180] brute_scan                               INTERRUPTED  type=180
+  [181] brute_scan                               INTERRUPTED  type=181
+  [182] brute_scan                               INTERRUPTED  type=182
+  [183] brute_scan                               INTERRUPTED  type=183
+  [184] brute_scan                               INTERRUPTED  type=184
+  [185] brute_scan                               INTERRUPTED  type=185
+  [186] brute_scan                               INTERRUPTED  type=186
+  [187] brute_scan                               INTERRUPTED  type=187
+  [188] brute_scan                               INTERRUPTED  type=188
+  [189] brute_scan                               INTERRUPTED  type=189
+  [190] brute_scan                               INTERRUPTED  type=190
+  [191] brute_scan                               INTERRUPTED  type=191
+  [192] brute_scan                               INTERRUPTED  type=192
+  [193] brute_scan                               INTERRUPTED  type=193
+  [194] brute_scan                               INTERRUPTED  type=194
+  [195] brute_scan                               INTERRUPTED  type=195
+  [196] brute_scan                               INTERRUPTED  type=196
+  [197] brute_scan                               INTERRUPTED  type=197
+  [198] brute_scan                               INTERRUPTED  type=198
+  [199] brute_scan                               INTERRUPTED  type=199
+  [200] brute_scan                               INTERRUPTED  type=200
+  [  0] negative messageType                     CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  1] huge messageType                         CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  2] messageType as string                    CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  3] messageType=0 + null message_id          CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  4] volume as string                         CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  5] volume = NaN                             CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  6] volume = -999                            CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  7] volume = +infinity                       CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  8] oversized data payload (64KB)            CRASH_CANDIDATE com.apple.mediaremoted.xpc
+  [  9] oversized data payload (1MB)             CRASH_CANDIDATE com.apple.mediaremoted.xpc

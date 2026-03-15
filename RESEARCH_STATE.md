@@ -762,16 +762,16 @@
 ## Phase 28: mediaremoted XPC Exploitation, registerassistantservice File Oracle & UARP Audit
 
 ### 28.1 mediaremoted XPC Interface Probing (Root, Report-Only Sandbox)
-- [~] Reverse-engineer mediaremoted binary — discover XPC message keys, protocol classes, handler methods
-- [ ] Probe com.apple.mediaremoted.xpc and com.apple.mediacontrol.xpc from unprivileged — which messages get processed?
-- [ ] Test for info leak, crash, or state manipulation via XPC messages
-- [ ] Document findings
+- [x] Reverse-engineer mediaremoted binary — discover XPC message keys, protocol classes, handler methods — 150 handler methods, 323 MRXPC constants, 390 MRD classes, 20+ XPC protocols, 150+ message types
+- [x] Probe com.apple.mediaremoted.xpc and com.apple.mediacontrol.xpc from unprivileged — which messages get processed? — Raw XPC rejected (NSXPCConnection validation), MediaRemote.framework C API bypasses this. IsPlaying state queryable, media commands accepted (play/pause/like/dislike), can register as now-playing app, passive notification monitoring
+- [x] Test for info leak, crash, or state manipulation via XPC messages — No crashes (PID stable). Info: playback state, "LOCL (Mac)" device type. Entitlement-gated: command routing, restrict clients, modify output. CFUserNotification creation succeeds (UI spoofing vector)
+- [x] Document findings — findings/os/mediaremoted-xpc-analysis.md, 3 tools in tools/custom/mediaremote-probe/
 
 ### 28.2 registerassistantservice File Path Oracle
-- [ ] Probe registerassistantservice XPC endpoints for path-based operations — can attacker-specified paths trigger file reads?
-- [ ] Test camera override history injection — does daemon load files from injected paths?
-- [ ] Check if CMIO preference injection (com.apple.cmio domain) triggers new behavior
-- [ ] Document findings
+- [x] Probe registerassistantservice XPC endpoints for path-based operations — can attacker-specified paths trigger file reads? — Main endpoint requires valid code-signed bundle ID (SecCodeCopyGuestWithAttributes). Extension endpoint accepts connections but interrupts before message processing. get-preference-image + preference-image-url is CONFIRMED root file read primitive (CIImage imageWithContentsOfURL:) but unreachable from unsigned callers
+- [x] Test camera override history injection — does daemon load files from injected paths? — Prefs writable from UID 501 but daemon reads container-scoped NSUserDefaults (separate path). Injected paths don't reach daemon. No timing oracle (all ~58ms uniform)
+- [x] Check if CMIO preference injection (com.apple.cmio domain) triggers new behavior — UserNotification endpoint partially accessible (CFUserNotification created from UID 501, UI spoofing vector). Continuity audio endpoints reject immediately
+- [x] Document findings — artifacts/cmio-probe/registerassistant_probe_results.md, 4 tools in tools/custom/cmio-probe/
 
 ### 28.3 UARP Firmware Update Service Audit (10 Report-Only Profiles)
 - [ ] Enumerate which UARP services are running and their XPC endpoints
