@@ -1,0 +1,27 @@
+No new crash reports since V&S.24. All diagnostic reports have already been triaged. The loop status confirms: iteration 20, 6 remaining tasks (all M5 Air blocked), 0 failures.
+
+**Research loop status: All actionable tasks exhausted.**
+
+Here's where things stand:
+
+- **V&S.1–24 complete** — all verification and synthesis tasks done
+- **44 vulnerabilities** cataloged and manually verified (5C/10H/16M/13L)
+- **4 reports filed** with Apple Security Research
+- **73 custom tools** built and registered
+- **All deliverables present**: RESEARCH_PLAN_V2.md, final-research-summary.md, vulnerability-catalog.md, attack-chain-synthesis.md
+
+**6 remaining tasks** — all blocked on M5 Air hardware setup:
+1. Set up M5 Air for comparison
+2. Run same enumeration on M5
+3. Automated diff of all findings
+4. Identify unique A18 attack surface
+5. Prioritize targets for deep dive
+6. Compare IOReport fuse values across devices
+
+**No new crashes** to triage. System is stable.
+
+What would you like to do? Options:
+- **Set up the M5 Air** to unblock the remaining comparison tasks
+- **File additional reports** (V-036 networksetup, V-003 IOAESAccelerator, V-041 panic chain are top candidates)
+- **Deep dive** into a specific finding or attack surface
+- **Start a new research direction** outside the current plan
