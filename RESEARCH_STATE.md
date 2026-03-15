@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 33 — Confused Deputy CLI Tools, USB-C PD Controller, CoreBluetooth & DiskArbitration
+## Current Phase: 34 — system_profiler Leaks, Entitled CLI Deputies & DiskArbitration Impact
 
 ---
 
@@ -885,3 +885,24 @@
 - [x] Test DADiskClaim — can unprivileged claim exclusive access to a disk? — **YES**: DADiskClaim succeeds on disk0 (physical SSD!), disk5 (DMG), AND disk3s5 (system Data volume). No auth required for any disk.
 - [x] Check for race conditions in mount point path handling — DADiskRename called but no callback received (may require auth internally). Mount point manipulation not tested (would disrupt system).
 - [x] Document findings — tools/custom/da-probe/ (da_probe.m, da_claim_test.m). KEY FINDINGS: unprivileged eject of mounted DMGs confirmed, claim on physical SSD confirmed, full disk topology + UUIDs leaked
+
+## Phase 34: system_profiler Leaks, Entitled CLI Deputies & DiskArbitration Impact
+
+### 34.1 system_profiler Sensitive Data Leak Expansion
+- [ ] Enumerate all SPDataTypes and test which leak sensitive data without TCC
+- [ ] Test SPUSBDataType, SPThunderboltDataType, SPStorageDataType for device serial leaks
+- [ ] Test SPSoftwareDataType, SPApplicationsDataType for installed software enumeration
+- [ ] Test SPDiagnosticsDataType, SPLogsDataType for crash/log data access
+- [ ] Document findings
+
+### 34.2 Entitled CLI Tools Confused Deputy Scan
+- [ ] Enumerate /usr/bin and /usr/sbin binaries with AuthorizationServices or writeconfig entitlements
+- [ ] Test scutil, airport, dscl, security, defaults for unprivileged write operations
+- [ ] Check authorization database for other k-of-n:1 rules with "entitled" option
+- [ ] Document findings
+
+### 34.3 DADiskClaim System Impact Testing
+- [ ] Test if DADiskClaim on disk0 blocks diskutil or APFS operations
+- [ ] Test claim duration — does claim persist after process exit?
+- [ ] Test if claimed disk prevents legitimate mount/eject operations
+- [ ] Document findings
