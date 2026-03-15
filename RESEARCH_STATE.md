@@ -1075,3 +1075,10 @@
 - [x] Analyze spotlightknowledged CPU resource report (Mar 15 12:55) — CPU spike 70% over 129s, no crash, no security relevance. Standard Spotlight indexing load.
 - [x] Archive all new crash reports — 18 ANECompilerService reports to artifacts/ane-compiler-crash/, JetsamEvent to artifacts/jetsam-events/, spotlightknowledged to artifacts/misc-crashes/
 - [x] Update vulnerability catalog — V-024 updated with full 18-crash cascade, 12-hour DoS window, 1200s max throttle, MANUALLY VERIFIED status
+
+### V&S.14: sandbox.audio_active Deep Verification ✅
+- [x] Confirmed sysctl writable BOTH DIRECTIONS from UID 501: 0→1 AND 1→0 (V&S.2 only tested 0→0)
+- [x] Architecture analysis: hardware indicator (camera/mic LED) controlled by ExclaveIndicatorController in SecureOS — immune to sysctl manipulation. Software indicator (orange dot) may be separate.
+- [x] Found ExclaveIndicatorControllerVariables framework in ExclaveOS shared cache — hardware-enforced indicator cannot be spoofed/suppressed from XNU
+- [x] Key finding: sysctl controls MACF sandbox policy decisions (allow/deny audio recording), NOT the hardware LED. Impact is potential sandbox audio policy bypass, not indicator suppression.
+- [x] Updated vulnerability catalog and finding notes
