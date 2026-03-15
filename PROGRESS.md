@@ -2,6 +2,21 @@
 
 ## Timeline
 
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 16
+
+**V&S.18: Custom Tool Crash Triage & Tool Registry Update:**
+- Triaged 20 untriaged crash reports from custom research tools (9 unique crash types):
+  - **MediaRemote.framework NULL-unsafety:** 6 crashes across `MRMediaRemoteGetNowPlayingApplicationDisplayNameForClient` and `MRAVRoutingClientController fetchPickableRoutesForCategory:`. Framework doesn't null-check when no active media client or AirPlay routes exist.
+  - **ContinuityCapture framework bug:** `CMContinuityCaptureAudioInputProvider publishDeviceForClientDeviceUID:` inserts nil key into NSMutableDictionary — bug is in Apple's code, not the caller. Potential daemon crash if XPC client sends nil parameters.
+  - **IOPMlib API fragility:** `IOPMAssertionDeclareNotificationEvent` SIGSEGV at offset 0x1e from NULL on bad input.
+  - **Syscall guard confirmation:** `proc_pidinfo` (syscall 336) blocked by `debug_syscall_reject` on production kernel.
+  - **Launch constraint enforcement:** `rmdinspect` killed before first instruction — confirms launch constraints active for MDM tools.
+  - **Tool bugs:** chain7_validate (NSData/NSString confusion), kpc_probe (lock ordering), continuity_audio_publish (wrong init sequence), idle_test2 (bad params).
+- Updated tool registry: added 2 missing tools (air-m5-exclave-probe, chain7-validator), corrected count 72→73.
+- All crash reports archived at `artifacts/custom-tool-crash-triage/`.
+
+---
+
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 13
 
 **V&S.16: Catalog Consistency Audit & State Cleanup:**

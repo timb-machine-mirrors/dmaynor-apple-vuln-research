@@ -111,7 +111,7 @@ echo "=== COPILOT ===" && cat /tmp/copilot-opinion.txt
 | llvm | Homebrew LLVM (provides libFuzzer runtime) | Yes |
 | pyimg4 | IM4P firmware extraction (pip3) | Yes |
 
-## Custom Tools (72 — built during campaign)
+## Custom Tools (73 — built during campaign)
 
 ### IOKit & Kernel Probes (C)
 
@@ -151,6 +151,7 @@ echo "=== COPILOT ===" && cat /tmp/copilot-opinion.txt
 | air-m5-resource-exhaustion | tools/custom/air-m5-resource-exhaustion/ | C | Sysctl writability and panic_ws_crash testing |
 | air-m5-fuzzing | tools/custom/air-m5-fuzzing/ | C | DER decoder fuzzer for securityd ops 107-108 |
 | air-m5-videotoolbox-probe | tools/custom/air-m5-videotoolbox-probe/ | ObjC | VideoToolbox-mediated AVE2 attack surface |
+| air-m5-exclave-probe | tools/custom/air-m5-exclave-probe/ | C/ObjC | Exclave daemon XPC probe, corespeechd fuzzer, crash verifier |
 
 ### Framework & Daemon Probes (Objective-C)
 
@@ -214,6 +215,7 @@ echo "=== COPILOT ===" && cat /tmp/copilot-opinion.txt
 | verify/ (ai_exfil_chain) | tools/custom/verify/ | ObjC | Apple Intelligence preference injection chain |
 | verify/ (ai_pref_injection_e2e) | tools/custom/verify/ | ObjC | End-to-end preference injection demo |
 | verify/ (dcp_windowserver_dos) | tools/custom/verify/ | C | DCP notification port starvation PoC |
+| chain7-validator | tools/custom/chain7-validator/ | ObjC | Chain 7 surveillance primitive combination validator (V&S.17) |
 
 ### Scripts
 
@@ -225,9 +227,10 @@ echo "=== COPILOT ===" && cat /tmp/copilot-opinion.txt
 
 ### Summary
 
-- **Total:** 72 custom tools
+- **Total:** 73 custom tools
 - **C:** 32 (44%) — kernel-level probes, fuzzers, low-level syscall testing
 - **Objective-C:** 37 (51%) — framework-level testing, daemon interaction, XPC
+- **C/ObjC mixed:** 1 (1%) — multi-component probe
 - **Shell:** 3 (4%) — script-based orchestration
-- **Air M5 variants:** 13 tools for cross-platform comparison
+- **Air M5 variants:** 14 tools for cross-platform comparison (incl. exclave-probe)
 - **Blocklisted services:** AppleSunriseBluetooth, AMFI (panic risk)
