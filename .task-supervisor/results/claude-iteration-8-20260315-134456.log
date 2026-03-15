@@ -1,0 +1,12 @@
+
+
+The exclave daemon XPC probe background task completed (it was killed earlier and produced empty output — already documented as "hung").
+
+All V&S work is committed. Let me evaluate this session for extractable knowledge per the claudeception protocol.
+
+**Evaluation:**
+- Did this require non-obvious investigation? **Yes** — discovering that NECP leak test results differ between single-process (no leak) and multi-process (apparent leak on first run, noise on second run) required careful methodology. Also, the discovery that 9/10 UARP sandbox profiles have `(deny default)` as a Scheme *comment* (triple semicolons) rather than an active rule is a non-obvious finding about Apple's sandbox configuration.
+- Would this help in future similar situations? **Yes** — the pattern of "run built-but-undocumented tools to close verification gaps" and the specific methodology of verifying vulnerability severity via empirical testing (rather than assuming from architecture review) is reusable.
+- Not immediately obvious from documentation? **Yes** — the NECP memory reclamation behavior, UARP sandbox comment pattern, and IOSurface cross-process property propagation details aren't documented.
+
+However, these are research findings specific to this project rather than reusable *skill* knowledge. The methodology patterns (verification workflow, tool exercise strategy) are useful but straightforward. I'll skip claudeception for this session — the findings are well-documented in the research artifacts themselves, and the patterns used (run tools, save artifacts, update catalog) are standard research loop operations rather than non-obvious debugging discoveries that would form a good skill.
