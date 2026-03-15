@@ -1,0 +1,3568 @@
+=== AppleSTDP2700BootstrapService ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "English"
+  "CFBundleDisplayName" => "AppleSTDP2700BootstrapService"
+  "CFBundleExecutable" => "AppleSTDP2700BootstrapService"
+  "CFBundleIdentifier" => "com.apple.MobileAccessoryUpdater.AppleSTDP2700BootstrapService"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "AppleSTDP2700BootstrapService"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2118"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2118"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "AutomaticallyInstallFirmware" => "NO"
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.AppleSTDP2700BootstrapService"
+        "DeviceClassName" => "AppleSTDP2700"
+        "MatchingDictionary" => {
+          "BranchDeviceID" => "pHDMIe"
+          "BranchIEEEOUI" => 16388096
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IODPDevice"
+          "Updated" => false
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 168
+  }
+  "NSPrincipalClass" => "AppleSTDP2700Bootstrap"
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== EAUpdaterService ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "AppleEAAccessoryUpdater"
+  "CFBundleExecutable" => "EAUpdaterService"
+  "CFBundleIdentifier" => "com.apple.MobileAccessoryUpdater.EAUpdaterService"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "EAUpdaterService"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2114"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2114"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "AutomaticallyInstallFirmware" => true
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1468.8"
+        "DeviceClassName" => "Lightning to 30-pin Adapter"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.8"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      1 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1468.8"
+        "DeviceClassName" => "Lightning to 30-pin Adapter"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.8"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      2 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1450.9"
+        "DeviceClassName" => "Lightning to 30-pin Adapter"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.9"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      3 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1450.9"
+        "DeviceClassName" => "Lightning to 30-pin Adapter"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.9"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      4 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1520.11"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.11"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      5 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1520.11"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.11"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      6 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1505.10"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.10"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      7 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1505.10"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.10"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      8 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.X90.12"
+        "DeviceClassName" => "Lightning Audio Accessory"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.12"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      9 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.X90.12"
+        "DeviceClassName" => "Lightning Audio Accessory"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.12"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      10 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1585.16"
+        "DeviceClassName" => "iPhone Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.16"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      11 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1585.16"
+        "DeviceClassName" => "iPhone Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.16"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      12 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1605.17"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.17"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      13 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1605.17"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.17"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      14 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1570.18"
+        "DeviceClassName" => "Watch Charger"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.18"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      15 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1570.18"
+        "DeviceClassName" => "Watch Charger"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.18"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      16 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1598.19"
+        "DeviceClassName" => "Watch Charger"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.19"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      17 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1598.19"
+        "DeviceClassName" => "Watch Charger"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.19"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      18 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1647.22"
+        "DeviceClassName" => "Watch Charger"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.22"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      19 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1647.22"
+        "DeviceClassName" => "Watch Charger"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.22"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      20 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1619.21"
+        "DeviceClassName" => "Apple USB Camera Adapter"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.21"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      21 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1619.21"
+        "DeviceClassName" => "Apple USB Camera Adapter"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.21"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      22 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1595.20"
+        "DeviceClassName" => "Apple SD Card Reader"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.20"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      23 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1595.20"
+        "DeviceClassName" => "Apple SD Card Reader"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.20"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      24 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.X533.26"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.26"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      25 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.X533.26"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.26"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      26 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1717.29"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.29"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      27 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1717.29"
+        "DeviceClassName" => "iPhone Dock"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.29"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      28 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.X533b.31"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.31"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      29 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.X533b.31"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.31"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      30 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1765.30"
+        "DeviceClassName" => "iPhone Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.30"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      31 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1765.30"
+        "DeviceClassName" => "iPhone Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.30"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      32 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1766.32"
+        "DeviceClassName" => "iPhone Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.32"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      33 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1766.32"
+        "DeviceClassName" => "iPhone Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.32"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      34 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.X533c.33"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.33"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      35 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.X533c.33"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.33"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      36 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.AM003.69"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.69"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      37 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.AM003.69"
+        "DeviceClassName" => "Smart Connector Accessory"
+        "ExcludeUniqueAccessoryCheck" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.69"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      38 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1747.45"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.45"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      39 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1747.45"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.45"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      40 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1763.46"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.46"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      41 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1763.46"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.46"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      42 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1796.37"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.37"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      43 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1796.37"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.37"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      44 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.F8J198.38"
+        "DeviceClassName" => "Lightning Audio + Charge"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.38"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      45 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.F8J198.38"
+        "DeviceClassName" => "Lightning Audio + Charge"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.38"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+      }
+      46 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.AM001.48"
+        "DeviceClassName" => "Lightning Passthrough Module"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.48"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      47 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.AM001.48"
+        "DeviceClassName" => "Lightning Passthrough Module"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.48"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsPeriodicFirmwareCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      48 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.AM002.49"
+        "DeviceClassName" => "Lightning Passthrough Module"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.49"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      49 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.AM002.49"
+        "DeviceClassName" => "Lightning Passthrough Module"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.49"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      50 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1830.53"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.53"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      51 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1830.53"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.53"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      52 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A1914.51"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.51"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      53 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1914.51"
+        "DeviceClassName" => "Bluetooth Headset"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.51"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      54 => {
+        "AlternateAssetTypes" => [
+          0 => "com.apple.MobileAsset.MobileAccessoryUpdate.A1999-19G.EA"
+          1 => "com.apple.MobileAsset.MobileAccessoryUpdate.A1999-19F.EA"
+        ]
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1999.90"
+        "DeviceClassName" => "Pro Display XDR"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A1999.90"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.90"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "MultipleManifests" => {
+          "Baobab" => 128
+          "DMC" => 64
+        }
+        "NeedsBootstrapping" => false
+        "NeedsPersonalization" => true
+        "PersonalizationResponseFormat" => 0
+        "RestartRequiresUIOnly" => true
+        "skipDFUMode" => true
+        "UpdateRequiresSuperBinary" => true
+      }
+      55 => {
+        "AlternateAssetTypes" => [
+          0 => "com.apple.MobileAsset.MobileAccessoryUpdate.A1999-19G-dev.EA"
+          1 => "com.apple.MobileAsset.MobileAccessoryUpdate.A1999-19F-dev.EA"
+        ]
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1999-dev.90-dev"
+        "DeviceClassName" => "Pro Display XDR-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A1999-dev.90-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.90-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "MultipleManifests" => {
+          "Baobab" => 128
+          "DMC" => 64
+        }
+        "NeedsBootstrapping" => false
+        "NeedsPersonalization" => true
+        "PersonalizationResponseFormat" => 0
+        "RestartRequiresUIOnly" => true
+        "skipDFUMode" => true
+        "UpdateRequiresSuperBinary" => true
+      }
+      56 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A1999-factory.90-factory"
+        "DeviceClassName" => "Pro Display XDR-factory"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A1999-factory.90-factory"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.90-factory"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "MultipleManifests" => {
+          "Baobab" => 128
+          "DMC" => 64
+        }
+        "NeedsBootstrapping" => false
+        "NeedsPersonalization" => true
+        "PersonalizationResponseFormat" => 0
+        "RestartRequiresUIOnly" => true
+        "skipDFUMode" => true
+        "UpdateRequiresSuperBinary" => true
+      }
+      57 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EAHelper.app.A1999.90"
+        "DeviceClassName" => "Display"
+        "EAOverHID" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "DeviceUsage" => 56
+          "DeviceUsagePage" => 65280
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "ProductID" => 37443
+          "Transport" => "USB"
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "NeedsInstallerCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      58 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A2070.62"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.62"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      59 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A2070.62"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.62"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      60 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A2071.63"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.63"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      61 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A2071.63"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.63"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      62 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A2121.64"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.64"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      63 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A2121.64"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.64"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      64 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A2183.74"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.74"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      65 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A2183.74"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.74"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      66 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A2184.75"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.75"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      67 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A2184.75"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.75"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+      68 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.dfu.A2180.76"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.76"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      69 => {
+        "DeviceClass" => "com.apple.MobileAccessoryUpdater.EA.app.A2180.76"
+        "DeviceClassName" => "Smart Battery Case"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.76"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 24
+  }
+  "NSPrincipalClass" => "EAAccessoryUpdater"
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== GenericKextUpdaterService ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "GenericKextUpdaterService"
+  "CFBundleExecutable" => "GenericKextUpdaterService"
+  "CFBundleIdentifier" => "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "GenericKextUpdaterService"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2114"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2114"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.mau.plugin.generickext.notifyd"
+        "DeviceClassName" => "Generic Kext Sample Accessory notifyd"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.fud.generic.kext.updater.sample.1"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+      }
+      1 => {
+        "DeviceClass" => "com.apple.mau.plugin.generickext.iokit"
+        "DeviceClassName" => "Generic Kext IOKit USB Drive Lacie"
+        "MatchingDictionary" => {
+          "idProduct" => 4135
+          "idVendor" => 1439
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOUSBMassStorageInterfaceNub"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+      }
+      2 => {
+        "DeviceClass" => "com.apple.mau.plugin.generickext"
+        "DeviceClassName" => "Generic Kext"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOPropertyMatch" => {
+            "Need FUD Download" => 1
+          }
+          "IOProviderClass" => "AppleFirmwareUpdateKext"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 24
+  }
+  "NSHumanReadableCopyright" => "Copyright © 2016 Apple Inc. All rights reserved."
+  "NSPrincipalClass" => "FGKUPlugin"
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== StandaloneHIDAudService ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "English"
+  "CFBundleExecutable" => "StandaloneHIDAudService"
+  "CFBundleIdentifier" => "com.apple.MobileAccessoryUpdater.StandaloneHIDAudService"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "StandaloneHIDAudService"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "9000.2"
+  "CFBundleSignature" => "????"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "9000.2"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2110"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.1"
+        "DeviceClassName" => "MacBook Pro Trackpad (13 inch)"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleHSSPIHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 630
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+            0 => 631
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad1_2"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad1"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.1.2"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => true
+          "SendSDPQueryNotification" => false
+          "STFWFirst" => true
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      1 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.2"
+        "DeviceClassName" => "MacBook Pro Trackpad (13 inch)"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleHSSPIHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 631
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+            0 => 630
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad1_2"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad2"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.1.2"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => true
+          "SendSDPQueryNotification" => false
+          "STFWFirst" => true
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      2 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.3"
+        "DeviceClassName" => "MacBook Pro Trackpad (15 inch)"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleHSSPIHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 632
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad3"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad3"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.3"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => true
+          "SendSDPQueryNotification" => false
+          "STFWFirst" => true
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      3 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.4"
+        "DeviceClassName" => "MacBook Trackpad"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleHSSPIHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 629
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad4"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad4"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.4"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => true
+          "SendSDPQueryNotification" => false
+          "STFWFirst" => true
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      4 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.5"
+        "DeviceClassName" => "MacBook Trackpad"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleHSSPIHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 633
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad5"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad5"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.5"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => true
+          "SendSDPQueryNotification" => false
+          "STFWFirst" => true
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      5 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.externalkeyboard.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUSBTopCaseHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 620
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard4"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "MagicKeyboard"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.ExternalKeyboardFirmware"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      6 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.externalkeyboard.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 620
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard4"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "MagicKeyboard"
+          "MinBatteryDevice" => 8
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.ExternalKeyboardFirmware"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      7 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.5.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUSBTopCaseHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 615
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard5"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard5"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.5"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      8 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.5.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 615
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard5"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard5"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.5"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      9 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.6.usb"
+        "DeviceClassName" => "Magic Trackpad"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUSBTopCaseHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 613
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad6"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad6"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.6"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      10 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.6.bt"
+        "DeviceClassName" => "Magic Trackpad"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 613
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad6"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Trackpad6"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.6"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      11 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.mouse.1.usb"
+        "DeviceClassName" => "Magic Mouse"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUSBTopCaseHIDDriver"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 617
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/mouse1"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Mouse1"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.MouseFirmware.1"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      12 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.mouse.1.bt"
+        "DeviceClassName" => "Magic Mouse"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 617
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/mouse1"
+          "FWSource" => 0
+          "InactivityDelay" => 300
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Mouse1"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.MouseFirmware.1"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      13 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.6.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUserHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 666
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard6"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard6"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.6"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      14 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.6.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 666
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard6"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard6"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.6"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      15 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.8.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUserHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 668
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard8"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard8"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.8"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      16 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.8.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 668
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard8"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard8"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.8"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      17 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.10.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "AppleUserHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 671
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard10"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard10"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.10"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      18 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.10.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 671
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 3
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard10"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard10"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.10"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      19 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.mouse.2.usb"
+        "DeviceClassName" => "Magic Mouse"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 803
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/mouse2"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Mouse2"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.MouseFirmware.2"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      20 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.mouse.2.bt"
+        "DeviceClassName" => "Magic Mouse"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 803
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/mouse2"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Mouse2"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.MouseFirmware.2"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      21 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.7.usb"
+        "DeviceClassName" => "Magic Trackpad"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 804
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad7"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Trackpad7"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.7"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      22 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.trackpad.7.bt"
+        "DeviceClassName" => "Magic Trackpad"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 804
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/trackpad7"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Trackpad7"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.TrackpadFirmware.7"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      23 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.11.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 800
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard11"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard11"
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.11"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      24 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.11.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 800
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 5
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard11"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard11"
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.11"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 0
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      25 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.12.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 801
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard12"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard12"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.12"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      26 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.12.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 801
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard12"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard12"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.12"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      27 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.13.usb"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 802
+          "VendorID" => 1452
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => false
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 0
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard13"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => true
+          "LoggingIdentifier" => "Keyboard13"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 0
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.13"
+          "NeedsBluetoothReconnect" => false
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+      28 => {
+        "DeviceClass" => "com.apple.mau.plugin.standalonehiddevice.keyboard.13.bt"
+        "DeviceClassName" => "Magic Keyboard"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOHIDDevice"
+          "PrimaryUsage" => 11
+          "PrimaryUsagePage" => 65280
+          "ProductID" => 802
+          "VendorID" => 76
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsPeriodicFirmwareCheck" => true
+        "Policy" => {
+          "AllowDowngrade" => false
+          "BatteryCheckDevice" => true
+          "BatteryCheckHost" => false
+          "BluetoothReconnectDelay" => 15
+          "BootstrapDelay" => 10
+          "CompatibilityVersion" => 2
+          "EquivalentPIDs" => [
+          ]
+          "FeatureReportDelay" => 0
+          "FirmwareDirectory" => "/usr/standalone/firmware/keyboard13"
+          "FWSource" => 0
+          "InactivityDelay" => 120
+          "InactivityDelayPreflight" => false
+          "LoggingIdentifier" => "Keyboard13"
+          "ManifestCount" => 2
+          "MinBatteryDevice" => 5
+          "MinBatteryHost" => 0
+          "MobileAssetType" => "com.apple.MobileAsset.MobileAccessoryUpdate.KeyboardFirmware.13"
+          "NeedsBluetoothReconnect" => true
+          "NetworkDelay" => 300
+          "ResetEveryFWPayload" => false
+          "SendSDPQueryNotification" => true
+          "STFWFirst" => false
+          "VersionCheckDelay" => 10
+        }
+        "SilentUpdateNoUI" => true
+        "StopOnBootstrapFailure" => true
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 24
+  }
+  "NSHumanReadableCopyright" => "Copyright © 2013 Apple, Inc. All rights reserved."
+  "NSPrincipalClass" => "SHFUPluginProxy"
+  "XPCService" => {
+    "ServiceType" => "Application"
+  }
+}
+
+=== ThunderboltAccessoryUpdaterService ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "ThunderboltAccessoryUpdaterService"
+  "CFBundleExecutable" => "ThunderboltAccessoryUpdaterService"
+  "CFBundleIdentifier" => "com.apple.MobileAccessoryUpdater.ThunderboltAccessoryUpdaterService"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "ThunderboltAccessoryUpdaterService"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "0.4"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "0.4"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2110"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.MobileAsset.MobileAccessoryUpdate.ThunderboltType3Switch"
+        "DeviceClassName" => "Thunderbolt 3 Interface"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOThunderboltSwitchType3"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "SilentUpdateNoUI" => false
+      }
+      1 => {
+        "DeviceClass" => "com.apple.MobileAsset.MobileAccessoryUpdate.ThunderboltTypeSwitchOS"
+        "DeviceClassName" => "Thunderbolt Interface"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOThunderboltSwitchOS"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "SilentUpdateNoUI" => false
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 48
+  }
+  "NSHumanReadableCopyright" => "Copyright © 2019 Apple Inc. All rights reserved."
+  "NSPrincipalClass" => "ThunderboltAccessoryFirmwareUpdater"
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== UARPUpdaterServiceAFU ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "com.apple.UARPUpdaterServiceAFU"
+  "CFBundleExecutable" => "UARPUpdaterServiceAFU"
+  "CFBundleIdentifier" => "com.apple.UARPUpdaterServiceAFU"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "UARPUpdaterServiceAFU"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2114"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2114"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MatchingDevices" => [
+    0 => {
+      "Identifier" => "com.apple.mau.plugin.generickext.notifyd"
+      "MatchingDictionary" => {
+        "Notification" => "com.apple.fud.generic.kext.updater.sample.1"
+      }
+      "MatchingType" => "com.apple.notifyd.matching"
+    }
+    1 => {
+      "Identifier" => "com.apple.mau.plugin.generickext.iokit"
+      "MatchingDictionary" => {
+        "idProduct" => 4135
+        "idVendor" => 1439
+        "IOMatchLaunchStream" => true
+        "IOProviderClass" => "IOUSBMassStorageInterfaceNub"
+      }
+      "MatchingType" => "com.apple.iokit.matching"
+    }
+    2 => {
+      "Identifier" => "com.apple.mau.plugin.generickext"
+      "MatchingDictionary" => {
+        "IOMatchLaunchStream" => true
+        "IOPropertyMatch" => {
+          "Need FUD Download" => 1
+        }
+        "IOProviderClass" => "AppleFirmwareUpdateKext"
+      }
+      "MatchingType" => "com.apple.iokit.matching"
+    }
+  ]
+  "NSHumanReadableCopyright" => "Copyright © 2016 Apple Inc. All rights reserved."
+  "UARP Updater" => true
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== UARPUpdaterServiceDisplay ===
+{
+  "AccessoriesNeedingConsent" => [
+    0 => "Apple Studio Display"
+  ]
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "UARPDisplayUpdaterService"
+  "CFBundleExecutable" => "UARPUpdaterServiceDisplay"
+  "CFBundleIdentifier" => "com.apple.uarpupdaterservice.display"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "UARPUpdaterServiceDisplay"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2110"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "UARP Updater" => true
+  "XPCService" => {
+    "JoinExistingSession" => false
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== UARPUpdaterServiceHID ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "UARPUpdaterServiceHID"
+  "CFBundleExecutable" => "UARPUpdaterServiceHID"
+  "CFBundleIdentifier" => "com.apple.UARPUpdaterServiceHID"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "UARPUpdaterServiceHID"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2114"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2114"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "UARP Updater" => true
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== UARPUpdaterServiceLegacyAudio ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "UARPUpdaterServiceLegacyAudio"
+  "CFBundleExecutable" => "UARPUpdaterServiceLegacyAudio"
+  "CFBundleIdentifier" => "com.apple.UARPUpdaterServiceLegacyAudio"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "UARPUpdaterServiceLegacyAudio"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2114"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2114"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "AutomaticallyInstallFirmware" => true
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.UARP.EA.dfu.A1523.39"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.39"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+      }
+      1 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A1523.39"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.39"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+      }
+      2 => {
+        "DeviceClass" => "com.apple.UARP.EA.dfu.A1722.41"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.41"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+      }
+      3 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A1722.41"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.41"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+      }
+      4 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2032.61"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2032.61"
+          1 => "com.apple.UARP.EA.app.A2032.61"
+        ]
+        "DeviceClassName" => "AirPods"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2032.61"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.61"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      5 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2032-dev.61-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2032.61"
+          1 => "com.apple.UARP.EA.app.A2032-dev.61-dev"
+        ]
+        "DeviceClassName" => "AirPods-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2032-dev.61-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.61-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      6 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2032-insec.61-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2032.61"
+          1 => "com.apple.UARP.EA.app.A2032-insec.61-insec"
+        ]
+        "DeviceClassName" => "AirPods-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2032-insec.61-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.61-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      7 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2032.61"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2032.61"
+        "NeedsBootstrapping" => false
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      8 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2032.61"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2032.61"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      9 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2564.70"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2564.70"
+          1 => "com.apple.UARP.EA.app.A2564.70"
+        ]
+        "DeviceClassName" => "AirPods"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2564.70"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.70"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      10 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2564-dev.70-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2564.70"
+          1 => "com.apple.UARP.EA.app.A2564-dev.70-dev"
+        ]
+        "DeviceClassName" => "AirPods-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2564-dev.70-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.70-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      11 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2564-insec.70-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2564.70"
+          1 => "com.apple.UARP.EA.app.A2564-insec.70-insec"
+        ]
+        "DeviceClassName" => "AirPods-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2564-insec.70-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.70-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      12 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2564.70"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2564.70"
+        "NeedsBootstrapping" => false
+        "NeedsMultiUpdateCheck" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      13 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2564.70"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2564.70"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "NeedsMultiUpdateCheck" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      14 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2096.56"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2096.56"
+          1 => "com.apple.UARP.EA.app.A2096-ANC.56-ANC"
+          2 => "com.apple.UARP.EA.app.A2096.56"
+        ]
+        "DeviceClassName" => "AirPods"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2096.56"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.56"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      15 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2096-dev.56-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2096.56"
+          1 => "com.apple.UARP.EA.app.A2096-ANC.56-ANC"
+          2 => "com.apple.UARP.EA.app.A2096-dev.56-dev"
+        ]
+        "DeviceClassName" => "AirPods-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2096-dev.56-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.56-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      16 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2096-insec.56-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2096.56"
+          1 => "com.apple.UARP.EA.app.A2096-ANC.56-ANC"
+          2 => "com.apple.UARP.EA.app.A2096-insec.56-insec"
+        ]
+        "DeviceClassName" => "AirPods-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2096-insec.56-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.56-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      17 => {
+        "closeEASession" => true
+        "DeviceClass" => "com.apple.UARP.EA.app.A2096-ANC.56-ANC"
+        "DeviceClassName" => "AirPods-ANC"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2096-ANC.56-ANC"
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+        "skipReconnect" => true
+      }
+      18 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2096.56"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2096.56"
+        "NeedsBootstrapping" => false
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      19 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2096.56"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2096.56"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      20 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A3184.83"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A3184.83"
+          1 => "com.apple.UARP.EA.app.A3184-ANC.83-ANC"
+          2 => "com.apple.UARP.EA.app.A3184.83"
+        ]
+        "DeviceClassName" => "AirPods"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3184.83"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.83"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      21 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A3184-dev.83-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A3184.83"
+          1 => "com.apple.UARP.EA.app.A3184-ANC.83-ANC"
+          2 => "com.apple.UARP.EA.app.A3184-dev.83-dev"
+        ]
+        "DeviceClassName" => "AirPods-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3184-dev.83-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.83-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      22 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A3184-insec.83-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A3184.83"
+          1 => "com.apple.UARP.EA.app.A3184-ANC.83-ANC"
+          2 => "com.apple.UARP.EA.app.A3184-insec.83-insec"
+        ]
+        "DeviceClassName" => "AirPods-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3184-insec.83-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.83-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      23 => {
+        "closeEASession" => true
+        "DeviceClass" => "com.apple.UARP.EA.app.A3184-ANC.83-ANC"
+        "DeviceClassName" => "AirPods-ANC"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3184-ANC.83-ANC"
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+        "skipReconnect" => true
+      }
+      24 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A3184.83"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A3184.83"
+        "NeedsBootstrapping" => false
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      25 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A3184.83"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A3184.83"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      26 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2084.60"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2084.60"
+          1 => "com.apple.UARP.EA.app.A2084-ANC.60-ANC"
+          2 => "com.apple.UARP.EA.app.A2084.60"
+        ]
+        "DeviceClassName" => "AirPods"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2084.60"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.60"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      27 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2084-dev.60-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2084.60"
+          1 => "com.apple.UARP.EA.app.A2084-ANC.60-ANC"
+          2 => "com.apple.UARP.EA.app.A2084-dev.60-dev"
+        ]
+        "DeviceClassName" => "AirPods-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2084-dev.60-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.60-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      28 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2084-insec.60-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2084.60"
+          1 => "com.apple.UARP.EA.app.A2084-ANC.60-ANC"
+          2 => "com.apple.UARP.EA.app.A2084-insec.60-insec"
+        ]
+        "DeviceClassName" => "AirPods-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2084-insec.60-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.60-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      29 => {
+        "closeEASession" => true
+        "DeviceClass" => "com.apple.UARP.EA.app.A2084-ANC.60-ANC"
+        "DeviceClassName" => "AirPods-ANC"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2084-ANC.60-ANC"
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+        "skipReconnect" => true
+      }
+      30 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2084.60"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2084.60"
+        "NeedsBootstrapping" => false
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      31 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2084.60"
+        "DeviceClassName" => "AirPods"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2084.60"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "NeedsMultiUpdateCheck" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      32 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A1881.58"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A1881.58"
+          1 => "com.apple.UARP.EA.app.A1881.58"
+        ]
+        "DeviceClassName" => "Solo"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A1881.58"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.58"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsPersonalization" => true
+        "PersonalizationResponseAlign" => 4096
+        "PersonalizationResponseFormat" => 1
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+        "skipReconnect" => true
+        "WhitelistedPersonalizationFields" => 383
+      }
+      33 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A1881.58"
+        "DeviceClassName" => "Solo"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A1881.58"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      34 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A1881.58"
+        "DeviceClassName" => "Solo"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A1881.58"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      35 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2015.59"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2015.59"
+          1 => "com.apple.UARP.EA.app.A2015.59"
+        ]
+        "DeviceClassName" => "Powerbeats"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2015.59"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.59"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NeedsPersonalization" => true
+        "PersonalizationResponseAlign" => 4096
+        "PersonalizationResponseFormat" => 1
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+        "skipReconnect" => true
+        "WhitelistedPersonalizationFields" => 383
+      }
+      36 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2015.59"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2015.59"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      37 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2015.59"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2015.59"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      38 => {
+        "DeviceClass" => "com.apple.UARP.EA.dfu.A2295.72"
+        "DeviceClassName" => "Beats X"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.dfu.72"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      39 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2295.72"
+        "DeviceClassName" => "Beats X"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.72"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+      }
+      40 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2048.57"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2048.57"
+          1 => "com.apple.UARP.EA.app.A2048.57"
+        ]
+        "DeviceClassName" => "Powerbeats"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2048.57"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.57"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      41 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2048-dev.57-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2048.57"
+          1 => "com.apple.UARP.EA.app.A2048-dev.57-dev"
+        ]
+        "DeviceClassName" => "Powerbeats-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2048-dev.57-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.57-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      42 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2048-insec.57-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2048.57"
+          1 => "com.apple.UARP.EA.app.A2048-insec.57-insec"
+        ]
+        "DeviceClassName" => "Powerbeats-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2048-insec.57-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.57-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      43 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2048.57"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2048.57"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      44 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2048.57"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2048.57"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      45 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2577.78"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2577.78"
+          1 => "com.apple.UARP.EA.app.A2577.78"
+        ]
+        "DeviceClassName" => "Powerbeats"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2577.78"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.78"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      46 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2577-dev.78-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2577.78"
+          1 => "com.apple.UARP.EA.app.A2577-dev.78-dev"
+        ]
+        "DeviceClassName" => "Powerbeats-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2577-dev.78-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.78-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      47 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A2577-insec.78-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A2577.78"
+          1 => "com.apple.UARP.EA.app.A2577-insec.78-insec"
+        ]
+        "DeviceClassName" => "Powerbeats-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A2577-insec.78-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.78-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      48 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2577.78"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2577.78"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      49 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A2577.78"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A2577.78"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      50 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A3476.87"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A3476.87"
+          1 => "com.apple.UARP.EA.app.A3476.87"
+        ]
+        "DeviceClassName" => "Powerbeats"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3476.87"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.87"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      51 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A3476-dev.87-dev"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A3476.87"
+          1 => "com.apple.UARP.EA.app.A3476-dev.87-dev"
+        ]
+        "DeviceClassName" => "Powerbeats-dev"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3476-dev.87-dev"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.87-dev"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      52 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.A3476-insec.87-insec"
+        "DeviceClasses" => [
+          0 => "com.apple.UARP.EA.app.multiasset.A3476.87"
+          1 => "com.apple.UARP.EA.app.A3476-insec.87-insec"
+        ]
+        "DeviceClassName" => "Powerbeats-insec"
+        "disableByteEscaping" => true
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.A3476-insec.87-insec"
+        "MatchingDictionary" => {
+          "EAMatchConnection" => true
+          "EAMatchingProtocol" => "com.apple.accessory.updater.app.A3476-insec"
+        }
+        "MatchingType" => "com.apple.ExternalAccessory.matching"
+        "NeedsAUDeveloperSettings" => true
+        "NeedsBootstrapping" => false
+        "NeedsMADownloadOnCellular" => true
+        "NoPowerAssertion" => true
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      53 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A3476.87"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A3476.87"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+      54 => {
+        "DeviceClass" => "com.apple.UARP.EA.app.multiasset.A3476.87"
+        "DeviceClassName" => "Powerbeats"
+        "ExclusionGroup" => "com.apple.AppleEAAccessoryUpdater.app.multiasset.A3476.87"
+        "MatchingDictionary" => {
+          "Notification" => "com.apple.corespeech.voicetriggerassetchange"
+        }
+        "MatchingType" => "com.apple.notifyd.matching"
+        "NeedsBootstrapping" => false
+        "SilentUpdateNoUI" => true
+        "skipDFUMode" => true
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 24
+  }
+  "NSHumanReadableCopyright" => "Copyright © 2021 Apple. All rights reserved."
+  "UARP Updater" => true
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+
+=== UARPUpdaterServiceUSBPD ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "UARPUpdaterServiceUSBPD"
+  "CFBundleExecutable" => "UARPUpdaterServiceUSBPD"
+  "CFBundleIdentifier" => "com.apple.UARPUpdaterServiceUSBPD"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "UARPUpdaterServiceUSBPD"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25D2114"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2114"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "NSHumanReadableCopyright" => "Copyright © 2021 Apple. All rights reserved."
+  "UARP Updater" => true
+  "XPCService" => {
+    "ServiceType" => "Application"
+  }
+}
+
+=== USBCAccessoryUpdaterService ===
+{
+  "BuildMachineOSBuild" => "23A344017"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "USBCAccessoryUpdaterService"
+  "CFBundleExecutable" => "USBCAccessoryUpdaterService"
+  "CFBundleIdentifier" => "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "USBCAccessoryUpdaterService"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "0.4"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleVersion" => "0.4"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.3"
+  "DTSDKBuild" => "25D2110"
+  "DTSDKName" => "macosx26.3.internal"
+  "DTXcode" => "2600"
+  "DTXcodeBuild" => "17A6264l"
+  "LSMinimumSystemVersion" => "26.3"
+  "MobileAccessoryUpdaterProperties" => {
+    "Groups" => [
+      0 => "Modal UI"
+    ]
+    "MatchingDevices" => [
+      0 => {
+        "DeviceClass" => "com.apple.mau.plugin.usbcupdater.ThunderboltType1Switch"
+        "DeviceClassName" => "Thunderbolt 3 (USB-C) to Thunderbolt 2 Adapter"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOThunderboltSwitchType1"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "SilentUpdateNoUI" => true
+      }
+      1 => {
+        "DeviceClass" => "com.apple.mau.plugin.usbcupdater.ThunderboltType2Switch"
+        "DeviceClassName" => "Thunderbolt 3 (USB-C) to Thunderbolt 2 Adapter"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOProviderClass" => "IOThunderboltSwitchType2"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "SilentUpdateNoUI" => true
+      }
+      2 => {
+        "DeviceClass" => "com.apple.mau.plugin.usbcupdater.USBCBillboard-HDMI"
+        "DeviceClassName" => "USB-C Digital AV Multiport Adapter"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOPropertyMatch" => {
+            "idProduct" => 5216
+            "idVendor" => 1452
+          }
+          "IOProviderClass" => "IOUSBDevice"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "SilentUpdateNoUI" => true
+      }
+      3 => {
+        "DeviceClass" => "com.apple.mau.plugin.usbcupdater.USBCBillboard-VGA"
+        "DeviceClassName" => "USB-C VGA Multiport Adapter"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOPropertyMatch" => {
+            "idProduct" => 5217
+            "idVendor" => 1452
+          }
+          "IOProviderClass" => "IOUSBDevice"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "SilentUpdateNoUI" => true
+      }
+      4 => {
+        "DeviceClass" => "com.apple.mau.plugin.usbcupdater.USBCHDMIAdapter"
+        "DeviceClassName" => "USBCHDMIAdapter"
+        "MatchingDictionary" => {
+          "IOMatchLaunchStream" => true
+          "IOPropertyMatch" => {
+            "idProduct" => 4119
+            "idVendor" => 1452
+          }
+          "IOProviderClass" => "IOUSBHostDevice"
+        }
+        "MatchingType" => "com.apple.iokit.matching"
+        "NeedsBootstrapping" => true
+        "NeedsDeviceIdleCheck" => true
+        "SilentUpdateNoUI" => true
+      }
+    ]
+    "RemoteFirmwareCheckInterval" => 48
+  }
+  "NSHumanReadableCopyright" => "Copyright © 2019 Apple Inc. All rights reserved."
+  "NSPrincipalClass" => "USBCAccessoryFirmwareUpdater"
+  "XPCService" => {
+    "RunLoopType" => "NSRunLoop"
+    "ServiceType" => "Application"
+  }
+}
+

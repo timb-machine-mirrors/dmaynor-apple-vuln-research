@@ -1,0 +1,1651 @@
+================================================================
+AirPlay Device Enumeration Probe
+Date: 2026-03-15 00:40:23 +0000
+PID: 20052  UID: 501  EUID: 501
+================================================================
+
+=== CoreAudio Device Enumeration ===
+  ** Found 2 audio devices **
+
+  Device 0 (ID=71):
+    Name: MacBook Neo Microphone
+    UID: BuiltInMicrophoneDevice
+    Model UID: Digital Mic
+    Manufacturer: Apple Inc.
+    Transport: 'bltn' (0x626c746e)
+    Input channels: 1
+    Alive: YES
+    Running: NO
+
+  Device 1 (ID=76):
+    Name: MacBook Neo Speakers
+    UID: BuiltInSpeakerDevice
+    Model UID: Speaker
+    Manufacturer: Apple Inc.
+    Transport: 'bltn' (0x626c746e)
+    Output channels: 2
+    Alive: YES
+    Running: NO
+
+  --- Default Output Device ---
+  Default output device ID: 76
+  Default input device ID: 71
+
+=== MediaRemote Route Enumeration ===
+
+--- MRMediaRemoteCopyPickableRoutes ---
+  ** 6 pickable routes found **
+
+  Route 0:
+  [Route0] NSDictionary (6 keys):
+    ObjectID: 67
+    InputRoute: 1
+    UniqueID: HUReachableHearingAidsDeviceUID
+    Name: 
+    Picked: 0
+    OutputRoute: 1
+
+  Route 1:
+  [Route1] NSDictionary (6 keys):
+    ObjectID: 71
+    InputRoute: 1
+    UniqueID: BuiltInMicrophoneDevice
+    Name: MacBook Neo Microphone
+    Picked: 1
+    OutputRoute: 0
+
+  Route 2:
+  [Route2] NSDictionary (6 keys):
+    ObjectID: 76
+    InputRoute: 0
+    UniqueID: BuiltInSpeakerDevice
+    Name: MacBook Neo Speakers
+    Picked: 1
+    OutputRoute: 1
+
+  Route 3:
+  [Route3] NSDictionary (6 keys):
+    ObjectID: 57
+    InputRoute: 0
+    UniqueID: com.apple.accessibility.audioPlugin.AXSpeech.output
+    Name: com.apple.accessibility.audioPlugin.AXSpeech.output
+    Picked: 0
+    OutputRoute: 1
+
+  Route 4:
+  [Route4] NSDictionary (6 keys):
+    ObjectID: 67
+    InputRoute: 1
+    UniqueID: HUReachableHearingAidsDeviceUID
+    Name: 
+    Picked: 0
+    OutputRoute: 1
+
+  Route 5:
+  [Route5] NSDictionary (6 keys):
+    ObjectID: 48
+    InputRoute: 1
+    UniqueID: com.apple.accessibility.audioPlugin.AXSpeech.input
+    Name: Transcriptions Text-To-Speech
+    Picked: 0
+    OutputRoute: 0
+
+--- MRMediaRemoteCopyPickableRoutesForCategory ---
+  Category 0: 6 routes
+  [Cat0-Route0] NSDictionary (6 keys):
+    ObjectID: 67
+    InputRoute: 1
+    UniqueID: HUReachableHearingAidsDeviceUID
+    Name: 
+    Picked: 0
+    OutputRoute: 1
+  [Cat0-Route1] NSDictionary (6 keys):
+    ObjectID: 71
+    InputRoute: 1
+    UniqueID: BuiltInMicrophoneDevice
+    Name: MacBook Neo Microphone
+    Picked: 1
+    OutputRoute: 0
+  [Cat0-Route2] NSDictionary (6 keys):
+    ObjectID: 76
+    InputRoute: 0
+    UniqueID: BuiltInSpeakerDevice
+    Name: MacBook Neo Speakers
+    Picked: 1
+    OutputRoute: 1
+  [Cat0-Route3] NSDictionary (6 keys):
+    ObjectID: 57
+    InputRoute: 0
+    UniqueID: com.apple.accessibility.audioPlugin.AXSpeech.output
+    Name: com.apple.accessibility.audioPlugin.AXSpeech.output
+    Picked: 0
+    OutputRoute: 1
+  [Cat0-Route4] NSDictionary (6 keys):
+    ObjectID: 67
+    InputRoute: 1
+    UniqueID: HUReachableHearingAidsDeviceUID
+    Name: 
+    Picked: 0
+    OutputRoute: 1
+  [Cat0-Route5] NSDictionary (6 keys):
+    ObjectID: 48
+    InputRoute: 1
+    UniqueID: com.apple.accessibility.audioPlugin.AXSpeech.input
+    Name: Transcriptions Text-To-Speech
+    Picked: 0
+    OutputRoute: 0
+  (Skipping categories 1+ — causes segfault, invalid param range)
+
+--- Additional route symbols ---
+  MRMediaRemoteGetRouteDescription: not found
+  MRMediaRemoteGetOutputDeviceUID:  not found
+  MRMediaRemoteGetActiveRoute:      not found
+
+--- Scanning for MR* route/airplay/device classes ---
+  Total ObjC classes in process: 19052
+
+  Found class: MRVirtualVoiceInputDeviceDescriptor
+    - protobuf
+    - supportedFormats
+    - initWithData:
+    - description
+    - data
+    - defaultFormat
+    - initWithProtobuf:
+    - .cxx_destruct
+    - copyWithZone:
+    - mutableCopyWithZone:
+    - _copyWithZone:usingConcreteClass:
+
+  Found class: MRMutableVirtualVoiceInputDeviceDescriptor
+    - setDefaultFormat:
+    - setSupportedFormats:
+
+  Found class: MRGroupSessionHandoffDevice
+    - identifier
+    - bluetoothAddress
+    - .cxx_destruct
+
+  Found class: MRDeviceInfoRequest
+
+  Found class: MRVirtualTouchDeviceDescriptor
+    - screenSize
+    - copyWithZone:
+    - isAbsolute
+    - mutableCopyWithZone:
+    - isIntegratedDisplay
+
+  Found class: MRMutableVirtualTouchDeviceDescriptor
+    - setScreenSize:
+    - setAbsolute:
+    - setIntegratedDisplay:
+
+  Found class: MRDeviceIdentifierSymbolProvider
+    - cache
+    - init
+    - .cxx_destruct
+    - lock
+    - symbolNameForProductIdentifier:
+    - symbolNameForModelID:
+
+  Found class: MRAVOutputDeviceSymbolProvider
+
+  Found class: MRNowPlayingOriginClientManager
+    - debugDescription
+    - activeSystemEndpointOutputDeviceUIDForType:
+    - restoreNowPlayingClientState
+    - playerClientForPlayerPath:
+    - createNewPlayerCallback
+    - handleActiveSystemEndpointOutputDeviceUIDForType:queue:completion:
+    - playbackQueueDataSourceOperationQueue
+    - originClients
+    - init
+    - originClientForPlayerPath:
+    - clearActiveSystemEndpointsWithReason:
+    - existingOriginClientRequestsForPlayerPath:
+    - playerClientRequestsForPlayerPath:
+    - updateActiveSystemEndpointOutputDeviceUID:forType:reason:
+    - originClientRequests
+    - clientForPlayerPath:
+    - removeOrigin:
+    - .cxx_destruct
+    - destroyPlayerCallback
+    - setGeneratePlayerIDCallback:
+    - localOriginClient
+    - removeOriginRequests:
+    - setCreateNewPlayerCallback:
+    - createCustomOriginClientForOrigin:routingContextID:
+    - setDestroyPlayerCallback:
+    - generatePlayerIDCallback
+    - resolveActiveSystemEndpointWithType:timeout:queue:completion:
+    - originClientRequestsForPlayerPath:
+    - existingClientRequestsForPlayerPath:
+    - clientRequestsForPlayerPath:
+    - existingPlayerClientRequestsForPlayerPath:
+    - originClientForOrigin:
+
+  Found class: MRActiveRoutesObserverOutputDeviceRemovedSnapshot
+    - date
+    - setEndpoint:
+    - .cxx_destruct
+    - setDate:
+    - endpoint
+
+  Found class: MRActiveRoutesObserver
+    - setWorkerQueue:
+    - workerQueue
+    - .cxx_destruct
+    - _handleActiveDeviceInfoDidChange:
+    - _handleActiveSystemEndpointDidAddOutputDevice:
+    - _handleActiveSystemEndpointDidChange:
+    - _handleActiveSystemEndpointDidRemoveOutputDevice:
+    - _onWorkerQueue_reevaluateAPA
+    - _onWorkerQueue_reevaluateASE
+    - _onWorkerQueue_reevaluateWithEndpoint:
+    - _reevaluateAPA
+    - _reevaluateASE
+    - _reevaluateWithEndpoint:
+    - activeEndpoint
+    - activeEndpointSnapshot
+    - activeRouteIDs
+    - activeRouteIDsChangedCallback
+    - deviceRemovedSnapshot
+    - deviceRemovedWaitInterval
+    - deviceRemovedWaitIntervalTimer
+    - initWithActiveRouteIDsChangedCallback:
+    - initWithActiveRouteIDsChangedCallback:isLocalDeviceAirplayActiveChangedCallback:
+    - isLocalDeviceAirPlayActive
+    - isLocalDeviceAirPlayActiveCallback
+    - lastFetchAttemptToken
+    - setActiveEndpoint:
+    - setActiveEndpointSnapshot:
+    - setActiveRouteIDs:
+    - setActiveRouteIDsChangedCallback:
+    - setDeviceRemovedSnapshot:
+    - setDeviceRemovedWaitInterval:
+    - setDeviceRemovedWaitIntervalTimer:
+    - setIsLocalDeviceAirPlayActive:
+    - setIsLocalDeviceAirPlayActiveCallback:
+    - setLastFetchAttemptToken:
+    - setSupportNonLocalDevices:
+    - supportNonLocalDevices
+
+  Found class: MRIRRoute
+    - description
+    - .cxx_destruct
+    - isEqual:
+    - nodes
+    - setNodes:
+    - routeIdentifier
+    - setRouteIdentifier:
+    - donateAsCandidate
+    - setDonateAsCandidate:
+
+  Found class: MRNowPlayingOriginClient
+    - removeAllClients
+    - setPlaybackSessionMigrateEndCallback:
+    - endLyricsEventCallback
+    - inputMode
+    - overrideApp
+    - playbackSessionMigratePostCallback
+    - debugDescription
+    - setEndLyricsEventCallback:
+    - existingNowPlayingClientForPlayerPath:
+    - playbackSessionMigrateRequestCallback
+    - nowPlayingClientForPlayerPath:
+    - restoreNowPlayingClientState
+    - setVolume:
+    - volume
+    - playbackSessionMigrateFinalizeCallback
+    - applicationPickedRoutes
+    - playbackSessionMigrateBeginCallback
+    - volumeCapabilities
+    - setVolumeCapabilities:
+    - playbackSessionMigrateEndCallback
+    - isOverrideApp
+    - _prepareToRestoreClientStateWithCompletion:
+    - setBeginLyricsEventCallback:
+    - setCommandCallback:
+    - nowPlayingClients
+    - playbackSessionCallback
+    - beginLyricsEventCallback
+    - setPlaybackSessionMigrateFinalizeCallback:
+    - setPlaybackSessionMigrateBeginCallback:
+    - setPlaybackSessionMigratePostCallback:
+    - setInputMode:
+    - setPlaybackSessionMigrateRequestCallback:
+    - removeClient:
+    - setPlaybackSessionCallback:
+    - setPlaybackQueueCallback:
+    - description
+    - activity
+    - playbackQueueCallback
+    - origin
+    - setActivity:
+    ... and 18 more methods
+
+  Found class: MRHeadphonesRouteDetectorDataSource
+    - relevantRouteDetector:isEndpointRelevant:
+    - relevantRouteDetector:isOutputDeviceRelevant:
+
+  Found class: MRRelevantRouteDetector
+    - _stopMonitoring
+    - stopMonitoring
+    - dataSource
+    - debugDescription
+    - discoverySession
+    - setDelegate:
+    - delegate
+    - startMonitoring
+    - _handleEndpointDidDisconnectNotification:
+    - description
+    - isMonitoring
+    - setDiscoverySession:
+    - .cxx_destruct
+    - _handleOutputDevicesDidChangeNotification:
+    - dealloc
+    - setQueue:
+    - delegateQueue
+    - queue
+    - initiator
+    - setIsMonitoring:
+    - _isEndpointRelevant:
+    - _isOutputDeviceRelevant:
+    - _onQueue_addRelevantEndpoints:withReason:
+    - _onQueue_reevaluateWithReason:
+    - _onQueue_relevantRouteCurrentlyDetected
+    - _onQueue_startMonitoring
+    - _registerForNotificationsForEndpoint:
+    - _unregisterForNotificationsForEndpoint:
+    - initWithInitiator:delegate:dataSource:delegateQueue:
+    - relevantEndpoints
+    - relevantRouteDetected
+    - setRelevantEndpoints:
+    - setRelevantRouteDetected:
+
+  Found class: MRActiveSystemEndpointAssertion
+    - init
+    - acquireAssertion
+    - dealloc
+    - releaseAssertion
+    - isValid
+    - handleDidRestoreConnectionNotification:
+
+  Found class: MRUpdateActiveSystemEndpointRequest
+    - setClientBundleIdentifier:
+    - setType:
+    - type
+    - clientBundleIdentifier
+    - protobuf
+    - setChangeType:
+    - suppressPairedDeviceSync
+    - previousOutputDeviceUID
+    - description
+    - setSuppressPairedDeviceSync:
+    - setReason:
+    - setPreviousOutputDeviceUID:
+    - perform:completion:
+    - disableDuration
+    - initWithProtobuf:
+    - setPairedDeviceSync:
+    - .cxx_destruct
+    - initWithOutputDeviceUID:reason:
+    - isPairedDeviceSync
+    - demoteWhenSyncingToCompanion
+    - copyWithZone:
+    - setDemoteWhenSyncingToCompanion:
+    - reason
+    - setOutputDeviceUID:
+    - changeType
+    - setDisableDuration:
+    - initWithOutputDeviceUID:type:reason:
+    - outputDeviceUID
+
+  Found class: MRUpdateActiveSystemEndpointResponse
+    - initWithError:
+    - error
+    - description
+    - .cxx_destruct
+
+  Found class: MRExternalDeviceController
+    - isDiscovering
+    - setDelegate:
+    - delegate
+    - netServiceBrowser:didRemoveService:moreComing:
+    - netServiceBrowser:didFindService:moreComing:
+    - .cxx_destruct
+    - dealloc
+    - netService:didUpdateTXTRecordData:
+    - netServiceDidResolveAddress:
+    - bonjourServiceType
+    - _isManagedConfigIDAllowed:
+    - beginDiscovery
+    - endDiscovery
+    - initWithBonjourServiceType:
+
+  Found class: MRAVDistantExternalDeviceFactory
+    - description
+    - init
+    - .cxx_destruct
+    - externalDevices
+    - _withLock_createDistantExternalDeviceForEndpoint:
+    - _withLock_purgeCache
+    - distantExternalDeviceForEndpoint:
+
+  Found class: MRVirtualVoiceInputDevice
+    - setDescriptor:
+    - descriptor
+    - initWithData:
+    - description
+    - data
+    - initWithDeviceID:
+    - .cxx_destruct
+    - deviceID
+    - recordingState
+    - setRecordingState:
+
+  Found class: MRExternalDeviceTransportConnectionHandle
+    - description
+    - deviceInfo
+    - connection
+    - .cxx_destruct
+    - initWithConnection:deviceInfo:
+
+  Found class: MRNowPlayingOriginClientRequests
+    - removeAllClients
+    - lastPlayingDate
+    - debugDescription
+    - nowPlayingClientRequestsForPlayerPath:
+    - restoreNowPlayingClientState
+    - setVolume:
+    - volume
+    - volumeCapabilities
+    - setVolumeCapabilities:
+    - setDeviceInfo:
+    - initWithOrigin:
+    - handleLastPlayingDateRequestWithCompletion:
+    - removeClient:
+    - setLastPlayingDate:
+    - playerPath
+    - deviceInfo
+    - origin
+    - handleDeviceInfoRequestWithCompletion:
+    - .cxx_destruct
+    - handleVolumeRequestWithCompletion:
+    - dealloc
+    - nowPlayingClientRequests
+    - existingNowPlayingClientRequestsForPlayerPath:
+    - handleVolumeCapabilitiesRequestWithCompletion:
+
+  Found class: MRExternalDeviceMessageMetricsEntry
+    - min
+    - max
+    - setMax:
+    - description
+    - init
+    - setValues:
+    - values
+    - updateWithValue:
+    - .cxx_destruct
+    - total
+    - setMin:
+    - setAvg:
+    - setTotal:
+    - avg
+
+  Found class: MRExternalDeviceMessageMetrics
+    - write
+    - initWithPath:
+    - .cxx_destruct
+    - dealloc
+    - addMessage:data:
+
+  Found class: MRExternalDeviceConnectionDetails
+    - setRequestID:
+    - qos
+    - startDate
+    - completion
+    - description
+    - setCompletion:
+    - requestID
+    - setReason:
+    - setQos:
+    - setStartDate:
+    - .cxx_destruct
+    - reason
+
+  Found class: MRAVEndpointObserver
+    - begin
+    - debugDescription
+    - end
+    - initWithOutputDeviceUID:
+    - description
+    - label
+    - .cxx_destruct
+    - dealloc
+    - endpoint
+    - outputDeviceUID
+    - _handleOutputContextDidChangeNotification
+    - endpointChangedCallback
+    - initWithOutputDeviceUID:label:callback:
+    - setEndpointChangedCallback:
+
+  Found class: MRMigrationDevice
+    - initWithUID:
+    - setController:
+    - controller:didLoadResponse:
+    - controller
+    - setDelegate:
+    - delegate
+    - dictionaryRepresentation
+    - description
+    - isPrepared
+    - prepare
+    - setDeviceState:
+    - uid
+    - .cxx_destruct
+    - dealloc
+    - controller:didFailWithError:
+    - controllerWillReloadForInvalidation:
+    - setQueue:
+    - endpoint
+    - deviceState
+    - queue
+    - _checkIfAirPlayPossible
+    - _notifyDelegateOfPlayerStateChange
+    - _notifyDelegateOfStateChange
+    - controller:didUpdateResponse:
+    - playerState
+    - prepareError
+    - preparedForAirPlay
+    - setPrepareError:
+    - setPreparedForAirPlay:
+
+  Found class: MRAVOutputDeviceSourceInfo
+    - sourceType
+    - description
+    - initWithMultipleBuiltInDevices:sourceType:
+    - isEqual:
+    - multipleBuiltInDevices
+
+  Found class: MRExternalDeviceManager
+    - clearDevices
+    - init
+    - .cxx_destruct
+    - allDevices
+    - deviceWithIdentifier:
+    - registerDevice:
+
+  Found class: MRDeviceInfo
+    - linkAgent
+    - hasProtocolVersion
+    - setHasDeviceClass:
+    - isClusterLeader
+    - hasSupportsMultiplayer
+    - setHasProtocolVersion:
+    - supportsOutputContextSync
+    - setHasIsClusterLeader:
+    - setSupportsExtendedMotion:
+    - setGroupUID:
+    - hasSupportsSharedQueue
+    - tightSyncUID
+    - setHasSupportsOutputContextSync:
+    - isClusterAware
+    - setClusterType:
+    - hasConnected
+    - setBluetoothAddress:
+    - deviceSubtype
+    - supportsSystemPairing
+    - setSystemMediaApplication:
+    - clusteredDevices
+    - routingContextID
+    - setPreferredEncoding:
+    - setHasSupportsSystemPairing:
+    - clusterID
+    - hasDeviceClass
+    - groupedDevices
+    - setHasConfiguredClusterSize:
+    - setClusterID:
+    - containsLocalDevice
+    - setHasSupportsACL:
+    - hasIsClusterAware
+    - setLocalizedModelName:
+    - bundleVersion
+    - senderDefaultGroupUID
+    - deviceClass
+    - setBundleVersion:
+    - hasSupportsSystemPairing
+    - setGroupLeader:
+    - setGroupName:
+    ... and 171 more methods
+
+  Found class: MRExternalDevice
+    - modifyTopologyWithRequest:withReplyQueue:completion:
+    - isPaired
+    - personalOutputDevices
+    - setConversationDetectionEnabled:outputDeviceUID:queue:completion:
+    - port
+    - isConnected
+    - deviceInfo
+    - requestGroupSessionWithDetails:queue:completion:
+    - name
+    - uid
+    - _init
+    - .cxx_destruct
+    - connectionState
+    - setListeningMode:outputDeviceUID:queue:completion:
+    - groupSessionToken
+    - hostName
+    - isValid
+    - createHostedEndpointWithOutputDeviceUIDs:details:queue:completion:
+    - disconnect:
+    - setOutputDeviceVolume:outputDeviceUID:details:queue:completion:
+    - adjustOutputDeviceVolume:outputDeviceUID:details:queue:completion:
+    - connectWithOptions:
+    - connectWithOptions:userInfo:
+    - connectWithOptions:userInfo:completion:
+    - connectionRecoveryBehavior
+    - currentClientUpdatesConfigMessage
+    - customOrigin
+    - disconnectWhenUndiscoverable
+    - discoveryDescription
+    - errorForCurrentState
+    - externalOutputContext
+    - isUsingSystemPairing
+    - lastConnectionError
+    - muteOutputDeviceVolume:outputDeviceUID:details:queue:completion:
+    - notifyDiscoveryOutputDevicesChanged:forConfiguration:
+    - outputDeviceVolume:queue:completion:
+    - outputDeviceVolumeControlCapabilities:queue:completion:
+    - ping:callback:withQueue:
+    - registerDiscoveryTokenForConfiguration:
+    - removeFromParentGroup:queue:completion:
+    ... and 40 more methods
+
+  Found class: MRTelevisionDevice
+    - wake
+    - .cxx_destruct
+    - performDocumentRequest:completion:
+    - handleTextActionPayload:
+    - gameControllerInputModeCallback
+    - setRecordingStateCallbackQueue:
+    - setRtiCallback:
+    - clearActiveTextEditingSessionData
+    - currentClientUpdatesConfigMessage
+    - deleteBackwardInActiveTextEditingSession
+    - exitHiliteMode
+    - gameControllerInputMode
+    - gameControllerInputModeCallbackQueue
+    - gameControllerPropertiesCallback
+    - gameControllerPropertiesCallbackQueue
+    - getRTISessionWithReplyQueue:completion:
+    - getTextEditingSessionWithReplyQueue:completion:
+    - hiliteMode
+    - hiliteModeCallback
+    - hiliteModeCallbackQueue
+    - insertTextIntoActiveTextEditingSessionWithText:
+    - processVoiceInputAudioDataForDeviceID:withBuffer:time:gain:
+    - recordingStateCallback
+    - recordingStateCallbackQueue
+    - registerGameControllerWithProperties:queue:completion:
+    - registerTouchDeviceWithDescriptor:replyQueue:completion:
+    - registerVoiceInputDeviceWithDescriptor:replyQueue:completion:
+    - rtiCallback
+    - rtiCallbackQueue
+    - sendGameControllerEvent:controllerID:
+    - sendTouchEvent:toVirtualDeviceWithID:
+    - setGameControllerInputMode:
+    - setGameControllerInputModeCallback:
+    - setGameControllerInputModeCallback:withQueue:
+    - setGameControllerInputModeCallbackQueue:
+    - setGameControllerPropertiesCallback:
+    - setGameControllerPropertiesCallback:withQueue:
+    - setGameControllerPropertiesCallbackQueue:
+    - setHiliteModeCallback:
+    - setHiliteModeCallback:withQueue:
+    ... and 12 more methods
+
+  Found class: MRDistantExternalDevice
+    - modifyTopologyWithRequest:withReplyQueue:completion:
+    - listenerEndpoint
+    - isPaired
+    - debugDescription
+    - personalOutputDevices
+    - setConversationDetectionEnabled:outputDeviceUID:queue:completion:
+    - setDeviceInfo:
+    - port
+    - description
+    - deviceInfo
+    - requestGroupSessionWithDetails:queue:completion:
+    - name
+    - uid
+    - callbacks
+    - .cxx_destruct
+    - connectionState
+    - dealloc
+    - setListeningMode:outputDeviceUID:queue:completion:
+    - groupSessionToken
+    - notifications
+    - hostName
+    - isValid
+    - createHostedEndpointWithOutputDeviceUIDs:details:queue:completion:
+    - disconnect:
+    - distantEndpoint
+    - setOutputDeviceVolume:outputDeviceUID:details:queue:completion:
+    - adjustOutputDeviceVolume:outputDeviceUID:details:queue:completion:
+    - connectWithOptions:userInfo:completion:
+    - connectionStateCallback
+    - connectionStateCallbackQueue
+    - customDataCallback
+    - customDataCallbackQueue
+    - customOrigin
+    - discoveryOutputDevicesChanged:forConfiguration:
+    - externalOutputContext
+    - hasEverAttemptedToConnect
+    - hostedExternalDeviceConnection
+    - hostedExternalDeviceConnectionStateDidChange:withError:
+    - hostedExternalDeviceDeviceInfoDidChange:
+    - hostedExternalDeviceDidAddOutputDevice:
+    ... and 51 more methods
+
+  Found class: MRContentItemMetadataAudioRoute
+    - setType:
+    - type
+    - protobuf
+    - dictionaryRepresentation
+    - name
+    - setHasType:
+    - hasType
+    - initWithProtobuf:
+    - .cxx_destruct
+    - copyWithZone:
+    - isEqual:
+    - setName:
+    - hasSpatializationEnabled
+    - hasSupportsSpatialization
+    - isSpatializationEnabled
+    - setHasSpatializationEnabled:
+    - setHasSupportsSpatialization:
+    - setSpatializationEnabled:
+    - setSupportsSpatialization:
+    - supportsSpatialization
+
+  Found class: MRAVOutputDevice
+    - isClusterLeader
+    - deviceSubtype
+    - roomID
+    - clusterID
+    - containsUID:
+    - setVolume:details:
+    - adjustVolume:details:
+    - isLocalDevice
+    - MACAddress
+    - supportsHeadTrackedSpatialAudio
+    - requiresAuthorization
+    - supportsBluetoothSharing
+    - groupID
+    - setDescriptor:
+    - isCarPlayVideoAllowed
+    - headTrackedSpatialAudioMode
+    - canAccessiCloudMusicLibrary
+    - isAirPlayReceiverSessionActive
+    - groupContainsGroupLeader
+    - supportsSharePlayHandoff
+    - isCarPlayVideoActive
+    - isAppleAccessory
+    - supportsConversationDetection
+    - roomName
+    - producesLowFidelityAudio
+    - clusterType
+    - tightSyncID
+    - isVolumeMuted
+    - hostDeviceClass
+    - isPickedOnPairedDevice
+    - modelSpecificInfo
+    - isActivatedForContinuityScreen
+    - canAccessRemoteAssets
+    - playingPairedDeviceName
+    - parentGroupIdentifier
+    - supportsMultiplayer
+    - airPlayGroupID
+    - hasBatteryLevel
+    - supportsHAP
+    - parentGroupContainsDiscoverableLeader
+    ... and 113 more methods
+
+  Found class: MRAVConcreteOutputDevice
+    - isClusterLeader
+    - deviceSubtype
+    - clusterID
+    - containsUID:
+    - setVolume:details:
+    - adjustVolume:details:
+    - isLocalDevice
+    - MACAddress
+    - supportsHeadTrackedSpatialAudio
+    - requiresAuthorization
+    - supportsBluetoothSharing
+    - isCarPlayVideoAllowed
+    - headTrackedSpatialAudioMode
+    - canAccessiCloudMusicLibrary
+    - isAirPlayReceiverSessionActive
+    - groupContainsGroupLeader
+    - supportsSharePlayHandoff
+    - isCarPlayVideoActive
+    - isAppleAccessory
+    - supportsConversationDetection
+    - producesLowFidelityAudio
+    - clusterType
+    - tightSyncID
+    - isVolumeMuted
+    - isPickedOnPairedDevice
+    - modelSpecificInfo
+    - isActivatedForContinuityScreen
+    - canAccessRemoteAssets
+    - playingPairedDeviceName
+    - parentGroupIdentifier
+    - setCurrentBluetoothListeningMode:error:
+    - supportsMultiplayer
+    - airPlayGroupID
+    - hasBatteryLevel
+    - supportsHAP
+    - parentGroupContainsDiscoverableLeader
+    - setAllowsHeadTrackedSpatialAudio:error:
+    - batteryLevel
+    - supportsRapportRemoteControlTransport
+    - dnsNames
+    ... and 52 more methods
+
+  Found class: MRAVRoomOutputDevice
+    - deviceSubtype
+    - roomID
+    - containsUID:
+    - setVolume:details:
+    - adjustVolume:details:
+    - roomName
+    - clusterType
+    - isVolumeMuted
+    - clusterComposition
+    - volume
+    - deviceType
+    - volumeCapabilities
+    - parentUID
+    - localizedName
+    - primaryID
+    - outputDevice
+    - label
+    - name
+    - uid
+    - .cxx_destruct
+    - isPickable
+    - debugName
+    - setVolumeMuted:details:
+    - modelID
+    - concreteOutputDevice
+    - initWithOutputDevice:memberOutputDevices:
+    - roomMemberOutputDevice
+    - roomMemberOutputDevices
+
+  Found class: MRAVVirtualOutputDevice
+    - deviceSubtype
+    - isLocalDevice
+    - MACAddress
+    - requiresAuthorization
+    - supportsBluetoothSharing
+    - groupID
+    - canAccessiCloudMusicLibrary
+    - isAirPlayReceiverSessionActive
+    - groupContainsGroupLeader
+    - isPickedOnPairedDevice
+    - modelSpecificInfo
+    - canAccessRemoteAssets
+    - playingPairedDeviceName
+    - parentGroupIdentifier
+    - hasBatteryLevel
+    - parentGroupContainsDiscoverableLeader
+    - batteryLevel
+    - availableBluetoothListeningModes
+    - firmwareVersion
+    - sourceInfo
+    - canFetchMediaDataFromSender
+    - currentBluetoothListeningMode
+    - isRemoteControllable
+    - canRelayCommunicationChannel
+    - volume
+    - logicalDeviceID
+    - supportsExternalScreen
+    - bluetoothID
+    - canPlayEncryptedProgressiveDownloadAssets
+    - isGroupable
+    - isDeviceGroupable
+    - deviceType
+    - isGroupLeader
+    - isAddedToHomeKit
+    - presentsOptimizedUserInterfaceWhenPlayingFetchedAudioOnlyAssets
+    - canAccessAppleMusic
+    - isUsingJSONProtocol
+    - supportsBufferedAirPlay
+    - supportsRapport
+    - isProxyGroupPlayer
+    ... and 8 more methods
+
+  Found class: MRAVDistantOutputDevice
+    - isClusterLeader
+    - deviceSubtype
+    - roomID
+    - clusterID
+    - isLocalDevice
+    - MACAddress
+    - supportsHeadTrackedSpatialAudio
+    - requiresAuthorization
+    - supportsBluetoothSharing
+    - groupID
+    - headTrackedSpatialAudioMode
+    - canAccessiCloudMusicLibrary
+    - isAirPlayReceiverSessionActive
+    - groupContainsGroupLeader
+    - supportsSharePlayHandoff
+    - isAppleAccessory
+    - supportsConversationDetection
+    - roomName
+    - producesLowFidelityAudio
+    - clusterType
+    - tightSyncID
+    - isVolumeMuted
+    - hostDeviceClass
+    - isPickedOnPairedDevice
+    - modelSpecificInfo
+    - canAccessRemoteAssets
+    - playingPairedDeviceName
+    - parentGroupIdentifier
+    - initWithDescriptor:
+    - supportsMultiplayer
+    - airPlayGroupID
+    - hasBatteryLevel
+    - supportsHAP
+    - parentGroupContainsDiscoverableLeader
+    - batteryLevel
+    - supportsRapportRemoteControlTransport
+    - dnsNames
+    - availableBluetoothListeningModes
+    - firmwareVersion
+    - sourceInfo
+    ... and 54 more methods
+
+  Found class: MRDeviceInfoOutputDevice
+    - initWithDeviceInfo:
+    - initWithDeviceInfo:fallbackOutputDevice:forExporting:
+    - initWithDeviceInfo:forExporting:
+    - shouldBeLocallyHosted
+
+  Found class: MRExternalDeviceTransportConnection
+    - dataSource
+    - transportType
+    - allObservers
+    - setObservers:
+    - setDataSource:
+    - close
+    - destinationOutputDeviceUID
+    - error
+    - setLabel:
+    - addObserver:
+    - label
+    - closeWithError:
+    - .cxx_destruct
+    - initWithDataSource:
+    - removeObserver:
+    - isValid
+    - observers
+    - connectUserInfo
+    - exportEndpoint:
+    - _notifyDelegateDidCloseWithError:
+    - _notifyDelegateDidReceiveData:
+    - _notifyDelegateHasSpaceAvailable
+    - connectOptions
+    - destinationGroupUID
+    - exportEndpoints:
+    - exportOutputDevice:endpoint:
+    - exportOutputDevices:endpoint:
+    - hasAccessToPlayerPath:
+    - isAllowedToSendCommand:
+    - isAllowedToSendMessageType:
+    - sendTransportData:options:
+    - setConnectOptions:
+    - setConnectUserInfo:
+    - setDestinationGroupUID:
+    - setDestinationOutputDeviceUID:
+
+  Found class: MRAirPlayTransportConnection
+    - debugDescription
+    - description
+    - dateCreated
+    - _init
+    - setTransaction:
+    - closeWithError:
+    - .cxx_destruct
+    - isValid
+    - transaction
+    - setDateCreated:
+    - initWithAPCommunicationChannel:
+    - _sendTransportData:
+    - apCommunicationChannel
+    - channelClosed
+    - communicationChannel:didReceiveData:
+    - communicationChannelDidClose:
+    - effectiveChannel
+    - ingestData:
+    - initWithOutputContextCommunicationChannel:outputContext:
+    - initWithOutputDeviceCommunicationChannel:
+    - mostRecentMessageReceivedDate
+    - mostRecentMessageSentDate
+    - outputContextCommunicationChannel
+    - outputDeviceCommunicationChannel
+    - sendTransportData:options:
+    - setChannelClosed:
+    - setMostRecentMessageReceivedDate:
+    - setMostRecentMessageSentDate:
+    - setTotalBytesReceivedCount:
+    - setTotalBytesSentCount:
+    - setTotalMessagesReceivedCount:
+    - setTotalMessagesSentCount:
+    - totalBytesReceivedCount
+    - totalBytesSentCount
+    - totalMessagesReceivedCount
+    - totalMessagesSentCount
+    - transportTypeForTransport:
+
+  Found class: MRStaticRouteBannerRequest
+    - description
+    - .cxx_destruct
+    - initWithCoder:
+    - encodeWithCoder:
+    - routeIdentifier
+    - routeName
+    - setRouteIdentifier:
+    - setRouteName:
+    - routeSymbolName
+    - setSoloModelID:
+    - actionImageName
+    - outputDeviceNames
+    - setActionImageName:
+    - setOutputDeviceNames:
+    - setRouteSymbolName:
+    - setSoloDeviceEnclosureColor:
+    - setUserSelectedDeviceNames:
+    - soloDeviceEnclosureColor
+    - soloModelID
+    - userSelectedDeviceNames
+
+  Found class: MRRouteBannerRequest
+    - description
+    - .cxx_destruct
+    - initWithCoder:
+    - encodeWithCoder:
+    - bannerType
+    - setBannerType:
+    - routeIdentifier
+    - setRouteIdentifier:
+    - initWithRouteIdentifier:staticRequest:
+    - setStaticRequest:
+    - staticRequest
+
+  Found class: MRAVEndpoint
+    - modifyTopologyWithRequest:withReplyQueue:completion:
+    - outputDeviceForUID:
+    - outputDeviceUIDs
+    - groupLeader
+    - isCarPlayVideoAllowed
+    - isCarPlayVideoActive
+    - shortDescription
+    - isVolumeMuted
+    - predictedOutputDevice
+    - setAllowsHeadTrackedSpatialAudio:outputDeviceUID:queue:completion:
+    - uniqueIdentifier
+    - debugDescription
+    - _modifyTopologyWithRequest:withReplyQueue:completion:
+    - groupSessionInfo
+    - setCarPlayVideoActive:completion:
+    - volume
+    - isGroupable
+    - personalOutputDevices
+    - designatedGroupLeader
+    - volumeCapabilities
+    - outputDevices
+    - setConversationDetectionEnabled:outputDeviceUID:queue:completion:
+    - descriptor
+    - isLocalEndpoint
+    - isEqualToEndpoint:
+    - setLocalizedName:
+    - isProxyGroupPlayer
+    - canModifyGroupMembership
+    - connectionType
+    - isEligibleForHostingGroupSessionExcludingAcknowledgements
+    - isConnected
+    - externalDevice
+    - localizedName
+    - description
+    - deviceInfo
+    - createHostedEndpointWithOutputDeviceUIDs:details:queue:groupUIDCompletion:
+    - predictedOutputDeviceUIDs
+    - origin
+    - requestGroupSessionWithDetails:queue:completion:
+    - _init
+    ... and 98 more methods
+
+  Found class: MRAVDistantEndpoint
+    - initWithDescriptor:
+    - uniqueIdentifier
+    - debugDescription
+    - groupSessionInfo
+    - personalOutputDevices
+    - designatedGroupLeader
+    - outputDevices
+    - _handleConnectionStateDidChangeNotification:
+    - _handleDeviceInfoDidChangeNotification:
+    - distantExternalDevice
+    - distantOutputDevices
+    - setLocalizedName:
+    - canModifyGroupMembership
+    - connectionType
+    - isEligibleForHostingGroupSessionExcludingAcknowledgements
+    - isConnected
+    - externalDevice
+    - localizedName
+    - setExternalDeviceQueue:
+    - initWithDescriptor:xpcEndpointListener:
+    - setDistantGroupLeader:
+    - setDistantPersonalOutputDevices:
+    - .cxx_destruct
+    - initWithCoder:
+    - externalDeviceQueue
+    - externalDeviceListenerEndpoint
+    - dealloc
+    - setDistantOutputDevices:
+    - setUniqueIdentifier:
+    - distantPersonalOutputDevices
+    - setDistantExternalDevice:
+    - distantGroupLeader
+    - encodeWithCoder:
+    - setExternalDeviceListenerEndpoint:
+
+  Found class: MRAVOutputContextEndpoint
+    - predictedOutputDevice
+    - setOutputDevices:
+    - setAllowsHeadTrackedSpatialAudio:outputDeviceUID:queue:completion:
+    - uniqueIdentifier
+    - _modifyTopologyWithRequest:withReplyQueue:completion:
+    - personalOutputDevices
+    - designatedGroupLeader
+    - outputDevices
+    - setConversationDetectionEnabled:outputDeviceUID:queue:completion:
+    - canModifyGroupMembership
+    - connectionType
+    - isConnected
+    - deviceInfo
+    - _handleDeviceInfoDidChange:
+    - predictedOutputDeviceUIDs
+    - outputContextController
+    - origin
+    - requestGroupSessionWithDetails:queue:completion:
+    - setOutputContextController:
+    - setOrigin:
+    - groupContainsDiscoverableGroupLeader
+    - _adjustOutputDeviceVolume:outputDevice:details:queue:completion:
+    - setOutputContext:
+    - .cxx_destruct
+    - removeOutputDeviceFromParentGroup:queue:completion:
+    - isRealized
+    - initWithCoder:
+    - dealloc
+    - resetPredictedOutputDevice
+    - setListeningMode:outputDeviceUID:queue:completion:
+    - _setOutputDeviceVolume:outputDevice:details:queue:completion:
+    - outputContext
+    - _muteOutputDeviceVolume:outputDevice:details:queue:completion:
+    - _externalOutputContext
+    - setHeadTrackedSpatialAudioMode:outputDeviceUID:queue:completion:
+    - connectToExternalDeviceWithOptions:userInfo:completion:
+    - encodeWithCoder:
+    - initWithOutputContext:uniqueIdentifier:
+    - outputContextDataSourceReloaded:
+
+  Found class: MRAVLocalEndpoint
+    - groupLeader
+    - groupSessionInfo
+    - setCarPlayVideoActive:completion:
+    - audioDiscoverySession
+    - canModifyGroupMembership
+    - isEligibleForHostingGroupSessionExcludingAcknowledgements
+    - groupSessionEligibilityMonitor
+    - createHostedEndpointWithOutputDeviceUIDs:details:queue:groupUIDCompletion:
+    - requestGroupSessionWithDetails:queue:completion:
+    - handleActiveGroupSessionDidChangeNotification:
+    - groupContainsDiscoverableGroupLeader
+    - groupSessionMonitor:statusDidChangeFrom:to:
+    - createHostedEndpointWithOutputDeviceUIDs:details:queue:completion:
+
+  Found class: MRConcreteEndpoint
+    - setOutputDevices:
+    - uniqueIdentifier
+    - designatedGroupLeader
+    - outputDevices
+    - _handleConnectionStateDidChangeNotification:
+    - _handleDeviceInfoDidChangeNotification:
+    - canModifyGroupMembership
+    - connectionType
+    - externalDevice
+    - .cxx_destruct
+    - setExternalDevice:
+    - initWithDesignatedGroupLeader:outputDevices:preferredSuffix:
+    - initWithDesignatedGroupLeader:outputDevices:preferredSuffix:connectionType:
+
+  Found class: MRExternalDeviceTransport
+    - hostname
+    - connectionType
+    - port
+    - error
+    - deviceInfo
+    - name
+    - uid
+    - .cxx_destruct
+    - resetWithError:
+    - isValid
+    - createConnectionWithUserInfo:
+    - requiresCustomPairing
+    - setShouldUseSystemAuthenticationPrompt:
+    - shouldUseSystemAuthenticationPrompt
+    - subscribedPlayerPaths
+    - supportsIdleDisconnection
+    - supportsReconnection
+
+  Found class: MRAVOutputDeviceTransport
+    - hostname
+    - debugDescription
+    - port
+    - error
+    - initWithOutputDeviceUID:
+    - description
+    - deviceInfo
+    - name
+    - uid
+    - .cxx_destruct
+    - resetWithError:
+    - setError:
+    - createConnectionWithUserInfo:
+    - initWithOutputDevice:groupID:connectionType:
+    - requiresCustomPairing
+    - setShouldUseSystemAuthenticationPrompt:
+    - shouldUseSystemAuthenticationPrompt
+
+  Found class: MRExternalDevicePairingSession
+    - initWithDevice:
+    - isPaired
+    - setDelegate:
+    - close
+    - state
+    - open
+    - .cxx_destruct
+    - setPairingDelegate:
+    - pairingDelegate
+    - isValid
+    - pairedDevices
+    - handlePairingFailureWithStatus:
+    - decryptData:withError:
+    - deleteIdentityWithError:
+    - encryptData:withError:
+    - handlePairingExchangeData:completion:
+    - hasExchangedMessage
+    - isUsingSystemPairing
+    - pairingSession
+    - removePeer
+    - setPairingSession:
+    - updatePeer
+
+  Found class: MRAVDistantOutputDeviceDescriptionImpl
+    - isClusterLeader
+    - deviceSubtype
+    - roomID
+    - roomName
+    - clusterType
+    - initWithDescriptor:
+    - supportsEngageOnClusterActivation
+    - deviceType
+    - descriptor
+    - name
+    - uid
+    - .cxx_destruct
+    - modelID
+    - subComponents
+
+  Found class: MRAVConcreteOutputDeviceDescriptionImpl
+    - isClusterLeader
+    - deviceSubtype
+    - roomID
+    - roomName
+    - clusterType
+    - supportsEngageOnClusterActivation
+    - deviceType
+    - name
+    - uid
+    - .cxx_destruct
+    - modelID
+    - avDescription
+    - initWithAVDescription:
+    - subComponents
+
+  Found class: MRAVOutputDeviceDescription
+    - isClusterLeader
+    - deviceSubtype
+    - roomID
+    - containsUID:
+    - roomName
+    - clusterType
+    - setImpl:
+    - initWithDescriptor:
+    - supportsEngageOnClusterActivation
+    - deviceType
+    - descriptor
+    - impl
+    - description
+    - name
+    - uid
+    - .cxx_destruct
+    - isEqual:
+    - hash
+    - modelID
+    - composedTypeDescription
+    - initWithAVDescription:
+    - initWithDeviceType:deviceSubtype:uid:
+    - initWithDeviceType:deviceSubtype:uid:name:
+    - initWithDeviceType:deviceSubtype:uid:name:modelID:
+    - setSubComponents:
+    - subComponents
+
+  Found class: MRCreateHostedEndpointResponseMessage
+    - type
+    - groupUID
+    - initWithGroupUID:
+
+  Found class: MRRegisterHIDDeviceMessage
+    - type
+    - .cxx_destruct
+    - deviceDescriptor
+    - initWithDeviceDescriptor:
+
+  Found class: MRPresentRouteAuthorizationStatusMessage
+    - route
+    - type
+    - .cxx_destruct
+    - status
+    - initWithRoute:status:
+
+  Found class: MRPromptForRouteAuthorizationResponseMessage
+    - type
+    - response
+    - initWithResponse:
+
+  Found class: MRPromptForRouteAuthorizationMessage
+    - route
+    - type
+    - .cxx_destruct
+    - inputType
+    - initWithRoute:inputType:
+
+  Found class: MROriginClientPropertiesMessage
+    - lastPlayingDate
+    - type
+    - devicePlaybackSessionID
+    - initWithLastPlayingDate:devicePlaybackSessionID:
+
+  Found class: MRRegisterHIDDeviceResultMessage
+    - type
+    - deviceIdentifier
+    - errorCode
+    - initWithErrorCode:deviceIdentifier:
+
+  Found class: MRDiscoveryUpdateOutputDevicesMessage
+    - type
+    - outputDevices
+    - initWithUnderlyingCodableMessage:error:
+    - .cxx_destruct
+    - configuration
+    - initWithOutputDevices:configuration:
+
+  Found class: MRDiscoveryUpdateEndpointsMessage
+    - type
+    - initWithUnderlyingCodableMessage:error:
+    - .cxx_destruct
+    - configuration
+    - endpoints
+    - initWithEndpoints:configuration:
+
+  Found class: MRRegisterVoiceInputDeviceResponseMessage
+    - type
+    - errorCode
+    - deviceID
+    - initWithDeviceID:errorCode:
+
+  Found class: MRRegisterVoiceInputDeviceMessage
+    - initWithDescriptor:
+    - type
+    - descriptor
+    - .cxx_destruct
+
+  Found class: MRGetVoiceInputDevicesResponseMessage
+    - type
+    - errorCode
+    - deviceIDs
+    - initWithDeviceIDs:errorCode:
+
+  Found class: MRGetVoiceInputDevicesMessage
+    - type
+
+  Found class: MRDeviceInfoMessage
+    - type
+    - deviceInfo
+    - .cxx_destruct
+    - encryptionType
+    - initWithDeviceInfo:
+    - supportedProtocolMessages
+
+  Found class: MRDeviceInfoUpdateMessage
+    - type
+
+  Found class: MRCreateHostedEndpointRequestMessage
+    - outputDeviceUIDs
+    - type
+    - initWithOutputDeviceUIDs:
+
+  Found class: MRWakeDeviceMessage
+    - type
+    - init
+
+  Found class: MRRemoveSyncedEndpointsMessage
+    - type
+    - endpointUIDs
+    - initWithEndpointUIDs:
+
+  Found class: MRUpdateSyncedEndpointsMessage
+    - features
+    - type
+    - .cxx_destruct
+    - endpoints
+    - initWithEndpoints:endpointFeature:
+
+  Found class: MRUpdateActiveSystemEndpointMessage
+    - request
+    - initWithRequest:
+    - type
+    - initWithUnderlyingCodableMessage:error:
+    - .cxx_destruct
+
+  Found class: MRRemoveSyncedOutputDevicesMessage
+    - outputDeviceUIDs
+    - type
+    - initWithOutputDeviceUID:
+    - initWithOutputDeviceUIDs:
+
+  Found class: MRSyncOutputDevicesMessage
+    - type
+    - outputDevices
+    - .cxx_destruct
+    - initWithOutputDevices:forClientWithDeviceInfo:
+    - shouldVerboselyLog
+
+  Found class: MROrigin
+    - isLocal
+    - skeleton
+    - setType:
+    - debugDescription
+    - setDisplayName:
+    - setLocal:
+    - type
+    - protobuf
+    - displayName
+    - identifier
+    - initWithIdentifier:type:displayName:
+    - isHosted
+    - initWithData:
+    - description
+    - playerPath
+    - data
+    - setIdentifier:
+    - initWithProtobuf:
+    - .cxx_destruct
+    - isLocallyHosted
+    - initWithCoder:
+    - copyWithZone:
+    - setLocallyHosted:
+    - isEqual:
+    - hash
+    - encodeWithCoder:
+
+  Total MR route/device classes found: 79
+
+=== AVFoundation Audio Route Probe ===
+  AVAudioSession is available
+  [AVAudioSession] Class: AVAudioSession
+    isPrimary: 1
+    hash: 39334741280
+    superclass: NSObject
+    description: <AVAudioSession: 0x928888520>
+    debugDescription: <AVAudioSession: 0x928888520>
+    otherAudioPlaying: 0
+    secondaryAudioShouldBeSilencedHint: 0
+    outputVolume: 1
+    promptStyle: 1852796517
+    availableInputs: (
+    "<AVAudioSessionPortDescription: 0x1013e2860, type = MicrophoneBuiltIn; name = MacBook Neo Microphone; UID = BuiltInMicrophoneDevice; selectedDataSource = (null)>"
+)
+    currentRoute: <AVAudioSessionRouteDescription: 0x1013e4360, 
+inputs = (
+    "<AVAudioSessionPortDescription: 0x1013e35e0, type = MicrophoneBuiltIn; name = MacBook Neo Microphone; UID = BuiltInMicrophoneDevice; selectedDataSource = (null)>"
+); 
+outputs = (
+    "<AVAudioSessionPortDescription: 0x1013f8520, type = Speaker; name = MacBook Neo Speakers; UID = BuiltInSpeakerDevice; selectedDataSource = (null)>"
+)>
+    supportsMultichannelContent: 0
+    prefersInterruptionOnRouteDisconnect: 1
+    preferredRouteSharingPolicy: 0
+    canBeNowPlayingApp: 0
+    preferredSampleRate: 0
+    preferredIOBufferDuration: 0
+    preferredInputNumberOfChannels: 0
+    preferredOutputNumberOfChannels: 0
+    preferredInputOrientation: 0
+    inputOrientation: 0
+    maximumInputNumberOfChannels: 1
+    maximumOutputNumberOfChannels: 2
+    inputGain: 1
+    inputGainSettable: 0
+    inputAvailable: 1
+    inputDataSources: (null)
+    inputDataSource: (null)
+    outputDataSources: (null)
+    outputDataSource: (null)
+    sampleRate: 48000
+    inputNumberOfChannels: 1
+    outputNumberOfChannels: 2
+    inputLatency: 0
+    outputLatency: 0.0014375
+    IOBufferDuration: 0.01066666666666667
+    supportedOutputChannelLayouts: (
+)
+    isActive: 0
+    audioFormats: (
+    1819304813
+)
+    audioFormat: 1819304813
+    isDolbyDigitalEncoderAvailable: 0
+    isDolbyAtmosAvailable: 0
+    isEarpieceActiveNoiseCancelationEnabled: 0
+    isPiPAvailable: 0
+    forceSoundCheck: 0
+    eligibleForBTSmartRoutingConsideration: 1
+    preferredOutputAudioScoreForSmartRouting: (null)
+    participatesInInterruptions: 1
+    recordingFromRemoteInput: 0
+    iAmTheAssistant: 0
+    allowAllBuiltInDataSources: 0
+    hardwareFormatFixedToMultiChannel: 0
+    defaultChatMode: AVAudioSessionModeDefault
+    inputSafetyOffset: 0
+    outputSafetyOffset: 0
+    preferredIOBufferFrameSize: 0
+    IOBufferFrameSize: 512
+    isSessionInputMuted: 0
+    inputMuted: 0
+    opaqueSessionID: 2031626
+    sessionType: 1886546285
+    isAllowedToActivate: 0
+    interruptionPriority: 0
+    lastActivationStoppedNowPlayingApp: 0
+    isExpanseMediaSession: 0
+    reporterID: 86122684219393
+    routingContextUID: 9FF3A19E-9347-44BE-9999-3527693EBD42
+    voiceProcessingRoutingEnabled: 0
+    isMicrophoneInjectionServiceEnabledByUser: 0
+    delegate: (null)
+    inputIsAvailable: 1
+    currentHardwareSampleRate: 48000
+    currentHardwareInputNumberOfChannels: 1
+    currentHardwareOutputNumberOfChannels: 2
+    preferredHardwareSampleRate: 0
+    reporter: <CAReporter: 0x928894780>
+    availableCategories: (
+    AVAudioSessionCategoryAmbient,
+    AVAudioSessionCategorySoloAmbient,
+    AVAudioSessionCategoryPlayback,
+    AVAudioSessionCategoryPlayAndRecord,
+    AVAudioSessionCategoryRecord,
+    AVAudioSessionCategoryMultiRoute,
+    AVAudioSessionCategoryAudioProcessing
+)
+    category: AVAudioSessionCategorySoloAmbient
+    categoryOptions: 0
+    routeSharingPolicy: 0
+    availableModes: (
+    AVAudioSessionModeDefault,
+    AVAudioSessionModeVoiceChat,
+    AVAudioSessionModeVideoRecording,
+    AVAudioSessionModeMeasurement,
+    AVAudioSessionModeMoviePlayback,
+    AVAudioSessionModeVideoChat,
+    AVAudioSessionModeSpokenAudio,
+    AVAudioSessionModeVoicePrompt
+)
+    mode: AVAudioSessionModeDefault
+    allowHapticsAndSystemSoundsDuringRecording: 0
+    recordPermission: 1970168948
+    preferredInput: (null)
+    prefersNoInterruptionsFromSystemAlerts: 0
+    renderingMode: 0
+    prefersEchoCancelledInput: 0
+    isEchoCancelledInputEnabled: 0
+    isEchoCancelledInputAvailable: 0
+    outputMuted: 0
+
+--- AVAudioEngine ---
+  Output node: <AVAudioOutputNode: 0x928889920>
+  [OutputNode] Class: AVAudioOutputNode
+    intendedSpatialExperience: (null)

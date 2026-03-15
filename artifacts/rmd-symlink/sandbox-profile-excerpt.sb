@@ -1,0 +1,7 @@
+;; Excerpt from /System/Library/Sandbox/Profiles/com.apple.remotemanagementd.sb
+;; Lines 200-203 — the vulnerable rule
+
+;; Read/write access to /tmp/rmd_test for making use of the file conduit
+(allow file-read* file-write*
+    (subpath "/private/tmp/rmd_test")
+)

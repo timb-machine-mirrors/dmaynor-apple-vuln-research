@@ -1,0 +1,21 @@
+{
+  "EnablePressuredExit" => true
+  "GroupName" => "_accessoryupdater"
+  "Label" => "com.apple.accessoryupdaterd"
+  "MachServices" => {
+    "com.apple.accessoryupdater.launchauhelper" => true
+    "com.apple.accessoryupdater.observer" => true
+    "com.apple.accessoryupdater.uarp" => true
+    "com.apple.accessoryupdater.uarp.standaloneCommandListener" => true
+    "com.apple.MobileAccessoryUpdater" => true
+    "com.apple.MobileAccessoryUpdater.defaultClient" => true
+    "com.apple.uarppersonalization" => true
+  }
+  "ProcessType" => "Adaptive"
+  "ProgramArguments" => [
+    0 => "/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd"
+    1 => "120"
+  ]
+  "RunAtLoad" => true
+  "UserName" => "_accessoryupdater"
+}

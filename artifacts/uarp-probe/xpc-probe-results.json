@@ -1,24 +1,212 @@
-{
-  "probe_date": "2026-03-14",
-  "probe_uid": 501,
-  "results": {
-    "com.apple.accessoryupdater.uarp": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.accessoryupdater.observer": {"status": "TIMEOUT", "accepts_unprivileged": true},
-    "com.apple.accessoryupdater.uarp.standaloneCommandListener": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.accessoryupdater.launchauhelper": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarpassetmanager.uarp": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarpassetmanager.settings": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarppersonalization": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarp.endpoint.control": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarp.endpoint.transport": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarp.asset.personalization.complete": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.MobileAccessoryUpdater": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.MobileAccessoryUpdater.defaultClient": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.accessories.hid": {"status": "TIMEOUT", "accepts_unprivileged": true},
-    "com.apple.accessories.transport-server": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.accessories.externalaccessory-server": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.accessories.connection-info-server": {"status": "INTERRUPTED", "accepts_unprivileged": false},
-    "com.apple.uarppersonalization.btleserver": {"status": "TIMEOUT", "accepts_unprivileged": true},
-    "com.apple.TrustedAccessory.XPC": {"status": "TIMEOUT", "accepts_unprivileged": true}
+[
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessoryupdater.observer",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessories.hid",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.TrustedAccessory.XPC",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.uarppersonalization.btleserver",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.MobileAccessoryUpdater",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.uarppersonalization",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.MobileAccessoryUpdater",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.uarppersonalization",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.uarppersonalization",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper.entitled",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "CONNECTION_INVALID",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper.entitled",
+    "test" : "event",
+    "detail" : "Service rejected connection (entitlement\/sandbox)"
+  },
+  {
+    "result" : "CONNECTION_INVALID",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper.entitled",
+    "test" : "empty_dict",
+    "detail" : "Rejected"
+  },
+  {
+    "result" : "INVALIDATED",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper.entitled",
+    "test" : "nsxpc",
+    "detail" : "Connection rejected\/invalidated"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessoryupdater.observer",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.uarppersonalization",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.uarppersonalization.btleserver",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.MobileAccessoryUpdater",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.TrustedAccessory.XPC",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessories.hid",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
   }
-}
+]

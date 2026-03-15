@@ -782,19 +782,19 @@
 ## Phase 29: UARP bless Exploitation, remotemanagementd Symlink Race & MediaRemote Passive Monitoring
 
 ### 29.1 accessoryupdaterd bless/mount Exploitation Path
-- [~] Reverse-engineer accessoryupdaterd binary — find where bless/mount are invoked and what arguments come from XPC
-- [ ] Probe the 4 accessible XPC endpoints (observer, accessories.hid, btleserver, TrustedAccessory) with crafted messages
-- [ ] Determine if any XPC message path can influence bless arguments or mount paths
-- [ ] Document findings
+- [x] Reverse-engineer accessoryupdaterd binary — find where bless/mount are invoked and what arguments come from XPC — BlessUpdateArguments builds "/usr/sbin/bless --nextonly -mount / -firmware <path> -payload <payload> -options -g -o -u". BlessResetArguments similar. Arguments from bundled Config.plist (hardcoded ThorUtil.efi), NOT from XPC messages
+- [x] Probe the 4 accessible XPC endpoints (observer, accessories.hid, btleserver, TrustedAccessory) with crafted messages — 10/11 endpoints accept connections (only launchauhelper.entitled rejects). observer, accessories.hid, TrustedAccessory, btleserver all ALIVE. Additional: accessoryupdater.uarp, MobileAccessoryUpdater, defaultClient, uarppersonalization, standaloneCommandListener, launchauhelper
+- [x] Determine if any XPC message path can influence bless arguments or mount paths — LOW: bless args from hardcoded Config.plist + hardware matching. Best vector is malicious USB/Thunderbolt accessory injecting crafted device metadata. NVRAM tbt-options=4 hardcoded. FudStateMachine 5-stage flow (bootstrap→find→download→prepare→apply)
+- [x] Document findings — findings/os/accessoryupdaterd-bless-analysis.md, artifacts/uarp-probe/
 
 ### 29.2 remotemanagementd Symlink Race Testing
-- [ ] Monitor remotemanagementd for /private/tmp/rmd_test access patterns (fs_usage or dtrace)
-- [ ] Test symlink race: create /private/tmp/rmd_test as symlink, trigger MDM-related operations
-- [ ] Check if remotemanagementd writes to /private/tmp/rmd_test during device enrollment or profile management
-- [ ] Document findings
+- [x] Monitor remotemanagementd for /private/tmp/rmd_test access patterns (fs_usage or dtrace) — daemon is DORMANT (not running, on-demand only). No filesystem access to /private/tmp/rmd_test observed. Feature-gated: RMFileConduit controlled by RMFeatureFlags isFileConduitEnabled (returns false on unenrolled device)
+- [x] Test symlink race: create /private/tmp/rmd_test as symlink, trigger MDM-related operations — symlink creation SUCCESS from UID 501. Subdirectory creation through symlink SUCCESS. No O_NOFOLLOW/realpath/lstat in binary = no symlink protection
+- [x] Check if remotemanagementd writes to /private/tmp/rmd_test during device enrollment or profile management — hardcoded URL "file:///tmp/rmd_test/Status" for DDM file conduit sync. Currently gated behind feature flag + MDM enrollment. Vulnerability pattern CONFIRMED but dormant
+- [x] Document findings — artifacts/rmd-symlink/
 
 ### 29.3 MediaRemote Passive Information Monitoring
-- [ ] Build continuous MediaRemote notification listener — capture all now-playing changes, volume events, device routing
-- [ ] Test what private data is exposed via MRMediaRemoteRegisterForNowPlayingNotifications
-- [ ] Check if AirPlay device enumeration reveals network topology from unprivileged
-- [ ] Document findings
+- [x] Build continuous MediaRemote notification listener — capture all now-playing changes, volume events, device routing — built listener tool, registered for 20+ notification channels. SetCanBeNowPlayingApplication + SetNowPlayingInfo accepted. 6 media commands work (RateTrack, LikeTrack, DislikeTrack, BookmarkTrack, WatchLater, AddToLibrary)
+- [x] Test what private data is exposed via MRMediaRemoteRegisterForNowPlayingNotifications — playback state, app PID, route info. 5-6 pickable audio routes including AXSpeech TTS and hearing aid UIDs exposed. CopyPickableRoutesForCategory(>0) segfaults
+- [x] Check if AirPlay device enumeration reveals network topology from unprivileged — YES: Bonjour scan reveals Apple TV "Entertainment Room" (AppleTV14,1) at 192.168.0.46, WiFi MAC (82:0F:0F:78:35:7B), BT MAC (69:1F:7C:7C:4F:F7), public key, OS version 26.3, feature flags. RAOP names embed MAC addresses. No TCC or entitlement needed
+- [x] Document findings — findings/os/mediaremote-listener-probe.md, 3 tools in tools/custom/mediaremote-probe/

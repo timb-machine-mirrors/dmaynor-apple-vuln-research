@@ -1,0 +1,18 @@
+remotemanagementd entitlements (security-relevant subset):
+
+com.apple.ManagedClient.cloudconfigurationd-access = true
+com.apple.appattest.spi = true
+com.apple.authkit.client.private = true
+com.apple.keystore.sik.access = true
+com.apple.managedconfiguration.teslad-access = true
+com.apple.mobileactivationd.bridge = true
+com.apple.mobileactivationd.device-identifiers = true
+com.apple.mobileactivationd.eda = true
+com.apple.mobileactivationd.spi = true
+com.apple.private.AuthorizationServices = [com.apple.trust-settings.user, com.apple.trust-settings.admin]
+com.apple.private.MobileContainerManager.otherIdLookup = true
+com.apple.private.MobileGestalt.AllowedProtectedKeys = [SerialNumber, UniqueChipID]
+com.apple.private.accounts.allaccounts = true
+com.apple.private.applecredentialmanager.allow = true
+com.apple.private.aps-connection-initiate = true
+com.apple.private.managedclient.configurationprofiles = true

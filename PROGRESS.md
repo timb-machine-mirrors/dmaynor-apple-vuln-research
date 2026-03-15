@@ -2,6 +2,30 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 29: UARP bless Exploitation, remotemanagementd Symlink & MediaRemote Monitoring
+
+**29.1: accessoryupdaterd bless/mount — Arguments from Config.plist, Not XPC:**
+- Bless invocation: `/usr/sbin/bless --nextonly -mount / -firmware <ThorUtil.efi> -payload <payload> -options -g -o -u`
+- Arguments from hardcoded Config.plist, NOT from XPC messages — direct exploitation LOW
+- 10/11 XPC endpoints accept connections from unprivileged (only launchauhelper.entitled rejects)
+- Best vector: malicious USB/Thunderbolt accessory with crafted device metadata
+- FudStateMachine 5-stage flow: bootstrap → find → download → prepare → apply
+
+**29.2: remotemanagementd — Symlink Race Confirmed, Currently Dormant:**
+- Symlink creation at /private/tmp/rmd_test SUCCESS from UID 501
+- No O_NOFOLLOW, realpath, or lstat in binary = no symlink protection
+- Hardcoded URL "file:///tmp/rmd_test/Status" for DDM (Declarative Device Management) file conduit
+- DORMANT: gated by `RMFeatureFlags isFileConduitEnabled` (false on unenrolled device)
+- If enabled, daemon follows symlink with _rmd privileges + keychain + network + trust settings access
+- "rmd_test" naming confirms debug/test artifact shipped to production
+
+**29.3: MediaRemote Passive Monitoring — AirPlay Leaks Device Info:**
+- Bonjour AirPlay scan leaks: Apple TV name ("Entertainment Room"), IP (192.168.0.46), WiFi/BT MAC addresses, public key, OS version (26.3), feature flags — NO TCC or entitlement needed
+- RAOP service names embed WiFi MAC addresses directly
+- 5-6 pickable audio routes exposed including AXSpeech TTS and hearing aid UIDs
+- 6 media commands injectable from unprivileged (RateTrack, LikeTrack, DislikeTrack, BookmarkTrack)
+- CopyPickableRoutesForCategory(>0) segfaults — potential crash bug
+
 ### 2026-03-14 — Phase 28: mediaremoted XPC, registerassistantservice File Oracle & UARP Audit
 
 **28.1: mediaremoted XPC — 150 Handlers, C API Bypasses Validation:**

@@ -1,0 +1,69 @@
+================================================================
+Bonjour AirPlay Device Enumeration
+Date: 2026-03-15 00:44:xx UTC
+Performed from: unprivileged UID 501, no entitlements, no TCC
+================================================================
+
+=== AirPlay Service Discovery (_airplay._tcp.) ===
+  - "David's MacBook" (local, interface 1 + 5)
+  - "Entertainment Room" (interface 5, remote device)
+
+=== RAOP Service Discovery (_raop._tcp.) ===
+  - "1E4A25B48BC2@David's MacBook" (local, interface 1 + 5)
+    ** MAC ADDRESS LEAKED: 1E:4A:25:B4:8B:C2 **
+  - "820F0F78357B@Entertainment Room" (interface 5)
+    ** MAC ADDRESS LEAKED: 82:0F:0F:78:35:7B **
+
+=== Companion Link Discovery (_companion-link._tcp.) ===
+  - "Entertainment Room" (interface 5)
+  - "David's MacBook" (interface 1 + 5)
+
+=== Device Resolution: Entertainment Room ===
+  Hostname: Entertainment-Room.local.
+  Port: 7000
+  ** IP ADDRESS LEAKED: 192.168.0.46 **
+  Model: AppleTV14,1 (Apple TV)
+  OS Version: 26.3
+  Source Version: 935.7.1
+  ** Bluetooth Address LEAKED: 69:1F:7C:7C:4F:F7 **
+  ** Device ID LEAKED: 82:0F:0F:78:35:7B **
+  ** Group ID LEAKED: 6B977990-627D-4C4C-875D-37E82F4FDD58 **
+  ** Public Key LEAKED: 35924ec378cb8eaa30086a3c2c97b4df93195d3575d828df09d7d572c8bb88b9 **
+  ** Pairing ID: 2bd5d7e8-d10f-4cd7-9c65-9d6656dba16c **
+  Features: 0x4A7FDFD5,0x3C177FDE
+  Flags: 0x644
+  ACL: 0
+  Proto Version: 1.1
+
+=== RAOP Resolution: Entertainment Room ===
+  Codecs: cn=0,1,2,3 (PCM, ALAC, AAC, AAC-ELD)
+  Encryption Types: et=0,3,5 (none, FairPlay, MFi-SAP)
+  Metadata Types: md=0,1,2
+  Transport: UDP
+
+================================================================
+SECURITY FINDINGS
+================================================================
+
+1. ** NO TCC/ENTITLEMENT REQUIRED ** — Any unprivileged process can:
+   - Enumerate all AirPlay devices on the local network
+   - Learn device names, model numbers, OS versions
+   - Obtain Bluetooth MAC addresses
+   - Obtain WiFi MAC addresses (from RAOP service name)
+   - Resolve IP addresses
+   - Learn public keys and pairing identifiers
+   - Determine device capabilities and supported codecs
+
+2. ** PRIVACY IMPLICATIONS **:
+   - Device names reveal user identity ("David's MacBook")
+   - IP addresses reveal network topology
+   - MAC addresses enable device tracking across networks
+   - Bluetooth addresses enable proximity tracking
+   - Device model reveals hardware inventory
+   - OS version reveals patch level
+
+3. ** ATTACK SURFACE **:
+   - Port 7000 on AirPlay devices is directly accessible
+   - Public keys and pairing IDs could aid impersonation
+   - No authentication needed for service discovery
+   - Combined with MediaRemote command injection, could redirect audio

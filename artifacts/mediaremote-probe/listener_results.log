@@ -1,0 +1,94 @@
+================================================================
+MediaRemote Passive Notification Listener + State Query
+Date: 2026-03-15 00:43:47 +0000
+PID: 20309  UID: 501  EUID: 501
+================================================================
+MediaRemote.framework loaded successfully
+  Called MRMediaRemoteRegisterForNowPlayingNotifications
+
+--- Registering notification observers ---
+  Registered (distributed): kMRMediaRemoteNowPlayingInfoDidChangeNotification
+  Registered (distributed): kMRMediaRemoteNowPlayingApplicationDidChangeNotification
+  Registered (distributed): kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification
+  Registered (distributed): kMRPlaybackQueueContentItemsChangedNotification
+  Registered (distributed): kMRMediaRemotePickableRoutesDidChangeNotification
+  Registered (distributed): kMRMediaRemoteRouteStatusDidChangeNotification
+  Registered (distributed): kMRMediaRemoteOriginNowPlayingApplicationDidChangeNotification
+  Registered (distributed): kMRMediaRemoteNowPlayingApplicationClientStateDidChange
+  Registered (distributed): kMRMediaRemoteNowPlayingApplicationPlaybackStateDidChangeNotification
+  Registered (darwin): com.apple.mediaremoted.nowPlayingInfoDidChange
+  Registered (darwin): com.apple.mediaremoted.nowPlayingApplicationDidChange
+  Registered (darwin): com.apple.mediaremoted.nowPlayingApplicationIsPlayingDidChange
+  Registered (darwin): com.apple.mediaremoted.playbackQueueDidChange
+  Registered (darwin): com.apple.mediaremoted.routeStatusDidChange
+  Registered (darwin): com.apple.mediaremoted.systemVolumeDidChange
+  Registered (darwin): com.apple.mediaremoted.outputDevicesDidChange
+  Registered (darwin): com.apple.mediaremoted.activeSystemRouteDidChange
+  Registered (local): kMRMediaRemoteNowPlayingInfoDidChangeNotification
+  Registered (local): kMRMediaRemoteNowPlayingApplicationDidChangeNotification
+  Registered (local): kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification
+
+================================================================
+PART 1: CURRENT STATE QUERY
+================================================================
+
+--- Now Playing App PID ---
+
+--- Is Playing ---
+  IsPlaying = NO
+
+--- Now Playing Client ---
+  No now-playing client
+  No now-playing app (PID=0)
+
+--- Pickable Routes ---
+
+--- Supported Commands ---
+  No supported commands
+  ** 5 pickable routes **
+  Route 0: Name=MacBook Neo Speakers, UID=BuiltInSpeakerDevice, ObjectID=76, Picked=1
+  Route 1: Name=, UID=HUReachableHearingAidsDeviceUID, ObjectID=67, Picked=0
+
+--- Now Playing Info ---
+  Route 2: Name=com.apple.accessibility.audioPlugin.AXSpeech.output, UID=com.apple.accessibility.audioPlugin.AXSpeech.output, ObjectID=57, Picked=0
+  No now-playing info (nothing playing or no permission)
+  Route 3: Name=Transcriptions Text-To-Speech, UID=com.apple.accessibility.audioPlugin.AXSpeech.input, ObjectID=48, Picked=0
+  Route 4: Name=MacBook Neo Microphone, UID=BuiltInMicrophoneDevice, ObjectID=71, Picked=1
+
+--- All NowPlaying Clients ---
+  No clients registered
+
+================================================================
+PART 2: MEDIA COMMAND INJECTION TEST
+================================================================
+  SetCanBeNowPlayingApplication(YES) — ACCEPTED
+  ** Injected fake now-playing info **
+    Title: SECURITY_TEST_TRACK
+    Artist: SECURITY_RESEARCHER
+    Album: VULN_RESEARCH_ALBUM
+
+--- Verifying injection ---
+  Injection not reflected in query (may need active playback)
+
+--- Command acceptance test (safe commands only) ---
+  Command 21 (RateTrack           ): ACCEPTED
+  Command 22 (LikeTrack           ): ACCEPTED
+  Command 23 (DislikeTrack        ): ACCEPTED
+  Command 24 (BookmarkTrack       ): ACCEPTED
+  Command 38 (WatchLater          ): ACCEPTED
+  Command 46 (AddToLibrary        ): ACCEPTED
+  Cleaned up: SetCanBeNowPlayingApplication(NO)
+
+================================================================
+PART 3: PASSIVE MONITORING (10 seconds)
+================================================================
+  Listening for notifications... play/pause media to trigger events.
+
+================================================================
+SUMMARY
+================================================================
+Total notifications captured: 0
+
+================================================================
+LISTENER COMPLETE
+================================================================
