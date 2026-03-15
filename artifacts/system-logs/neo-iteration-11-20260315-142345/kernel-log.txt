@@ -1,0 +1,10 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 14:23:58.392 Df kernel[0:c10] sh[4598] triggered unnest of range 0x1ee000000->0x1f0000000 of DYLD shared region in VM map 0x258dfca49d6a4f1f. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+2026-03-15 14:23:58.392 Df kernel[0:c10] sh[4598] triggered unnest of range 0x1f0000000->0x1f2000000 of DYLD shared region in VM map 0x258dfca49d6a4f1f. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+2026-03-15 14:23:58.393 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 14:23:59.066 Df kernel[0:1139ef] udp connect: [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 0)
+so_gencnt: 330801 so_state: 0x0100 process: Claude Helper:74147 bytes in/out: 0/0 pkts in/out: 0/0 error: 65 so_error: 0 svc/tc: 0 flow: 0x0
+2026-03-15 14:23:59.066 Df kernel[0:1139ef] udp_connection_summary [<IPv6-redacted>:0<-><IPv6-redacted>:0] interface:  (skipped: 0)
+so_gencnt: 330801 so_state: 0x0100 process: Claude Helper:74147 Duration: 0.000 sec Conn_Time: 0.000 sec bytes in/out: 0/0 pkts in/out: 0/0 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x0 flowctl: 0us (0x)
+2026-03-15 14:23:59.066 Df kernel[0:1139ef] udp connect: [<IPv4-redacted>:50757<-><IPv4-redacted>:443] interface:  (skipped: 0)
+so_gencnt: 330802 so_state: 0x0102 process: Claude Helper:74147 bytes in/out: 0/0 pkts in/out: 0/0 error: 0 so_error: 0 svc/tc: 0 flow: 0x9f292585

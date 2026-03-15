@@ -1,0 +1,17 @@
+All tasks complete for this iteration. Here's the summary:
+
+## Iteration Summary
+
+**V&S.11: System State Check & Crash Analysis**
+- Residual networksetup hijack settings: **CLEAN** (all Phase 36 test settings properly removed)
+- **New finding**: AppleSunriseWLAN DEXT spontaneous crash (SIGABRT in `OSMetaClassBase::Invoke(IORPC)`) — same DriverKit IORPC layer as BT DEXT crashes. NOT research-triggered. Strengthens MT7932 driver stack fragility thesis for both WiFi and BT.
+- Firmware logs captured: 9 files (~34MB) with MediaTek internal function names and state machine data
+- JetsamEvent: low memory (133MB free), no processes killed
+
+**V&S.12: Report Candidacy Assessment**
+- **V-036 (networksetup DNS/proxy hijack)** is the strongest unreported finding — silent network MitM from any unprivileged process, 7/7 vectors E2E validated
+- **V-003 (IOAESAccelerator hang)** — clear kernel DoS, cross-platform, trivial
+- **V-042 (sandbox.audio_active)** — mic indicator suppression from unprivileged
+- **V-041 (vm.panic_ws_crash)** — 2-step kernel panic from unprivileged (write not tested for safety)
+
+**Catalog verified**: 44 vulnerabilities, all MANUALLY VERIFIED, statistics consistent (6C/13H/16M/9L).
