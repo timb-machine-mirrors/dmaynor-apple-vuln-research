@@ -2,7 +2,7 @@
 ## MacBook Neo (A18 Pro) + MacBook Air (M5) | macOS 26 Tahoe
 
 **Date:** 2026-03-15
-**Sources:** 40 Neo vulnerabilities (V-001 to V-040), 25 Air vulnerabilities (V-01 to V-25), 67+ findings files, 8 chain analyses
+**Sources:** 44 Neo vulnerabilities (V-001 to V-044), 25 Air vulnerabilities (V-01 to V-25), 67+ findings files, 8 chain analyses
 **Prior analysis:** `combined-primitive-chains.md` (Phases 3-9), Air `vulnerability-synthesis.md`
 
 ---
