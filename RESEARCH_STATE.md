@@ -1180,3 +1180,13 @@
 - [x] All 6 remaining tasks confirmed still BLOCKED on M5 Air hardware setup (lines 106-110, 630)
 - [x] All V&S deliverables intact: vulnerability catalog (44 vulns, all verified), attack-chain-synthesis (10 chains), final-research-summary, RESEARCH_PLAN_V2.md
 - **LOOP STATUS: All actionable tasks exhausted. Awaiting M5 Air setup for remaining work. Clean exit.**
+
+### V&S.29: BT DEXT Spontaneous Crash Cascade Triage (Iteration 5) ✅
+- [x] Discovered 3 new AppleSunriseBluetooth DEXT crashes (17:47, 18:09, 18:13) — all SIGABRT at SendImage+1064
+- [x] Crash cascade: PID 511 (50.5h uptime) → PID 58135 (21min) → PID 60734 (4min) — ACCELERATING failure
+- [x] Same exact bug as V-001 Report #2, but triggered spontaneously (not by research tools)
+- [x] Kernel panic risk: 3 BT + 1 WiFi DEXT crashes = 4 total, approaching IOUserServer threshold (~5)
+- [x] Archived 3 crash reports to artifacts/bt-dext-spontaneous-crash-cascade/
+- [x] Created findings/os/bt-dext-spontaneous-crash-cascade.md
+- [x] All 6 remaining tasks still BLOCKED on M5 Air hardware setup (lines 106-110, 630)
+- **LOOP STATUS: New finding documented. All other actionable tasks exhausted. Clean exit.**
