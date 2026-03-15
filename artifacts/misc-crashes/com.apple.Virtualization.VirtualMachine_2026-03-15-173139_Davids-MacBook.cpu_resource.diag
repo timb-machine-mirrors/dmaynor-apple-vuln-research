@@ -1,0 +1,365 @@
+Date/Time:        2026-03-15 17:29:18.620 -0400
+End time:         2026-03-15 17:31:37.724 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 648E702D-2813-41BB-B1D2-85893FD0C612
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+Shared Cache:     B324918E-7A58-3CE2-B265-A92C04B0840C slid base address 0x18c830000, slide 0xc830000
+
+Command:          com.apple.Virtualization.VirtualMachine
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Resource Coalition: "com.apple.Terminal"(629)
+On Behalf Of:     1 sample UNKNOWN [53262] (1 sample originated by UNKNOWN [53262])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              53248
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 139 seconds (65% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     139s
+Duration:         139.10s
+Duration Sampled: 134.67s (event starts 2.22s before samples, event ends 2.22s after samples)
+Steps:            112 (12 gigacycles/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.39% (397.05 MB / 5369.62 MB)
+
+Time Since Boot:  180891s
+Time Awake Since Boot: 95911s
+Time Since Wake:  18265s
+
+Total CPU Time:   221.164s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  256.14 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 65.62% (79537/121211)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  43  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+  43  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+  43  ??? (com.apple.Virtualization.VirtualMachine + 872196) [0x104db4f04]
+  43  ??? (com.apple.Virtualization.VirtualMachine + 872808) [0x104db5168]
+  43  Hv::Vcpu::run() + 100 (Hypervisor + 39088) [0x22ffb48b0]
+  43  hv_trap + 8 (Hypervisor + 54684) [0x22ffb859c]
+
+
+Powerstats for:   com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248] [unique pid 252525]
+UUID:             CAAC536D-08A7-3A4A-B027-A07EE149167E
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+Resource Coalition: 48 samples "com.apple.Terminal"(629)
+On Behalf Of:     1 sample UNKNOWN [53262] (1 sample originated by UNKNOWN [53262])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              501
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        3135.47 MB -> 4189.97 MB (+1054.50 MB)
+Pageins:          51 pages
+Start time:       2026-03-15 17:29:24.180 -0400
+End time:         2026-03-15 17:31:35.502 -0400
+Num samples:      48 (43%)
+Num threads:      6
+Primary state:    47 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 48 samples Active
+Power Source:     0 samples on Battery, 48 samples on AC
+  43  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+    43  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+      43  ??? (com.apple.Virtualization.VirtualMachine + 872196) [0x104db4f04]
+        43  ??? (com.apple.Virtualization.VirtualMachine + 872808) [0x104db5168]
+          43  Hv::Vcpu::run() + 100 (Hypervisor + 39088) [0x22ffb48b0]
+            43  hv_trap + 8 (Hypervisor + 54684) [0x22ffb859c]
+              2   <e-core>
+  5   start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    5   _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      5   _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        5   _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          3   _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x188d77fc4]
+            3   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+              3   _dispatch_source_invoke + 844 (libdispatch.dylib + 99556) [0x188d854e4]
+                3   _dispatch_source_latch_and_call + 396 (libdispatch.dylib + 104464) [0x188d86810]
+                  3   _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x188d736e4]
+                    3   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                      2   __vmnet_interface_set_event_callback_block_invoke_3 + 132 (vmnet + 13672) [0x239b45568]
+                        2   ??? (com.apple.Virtualization.VirtualMachine + 500552) [0x104d5a348]
+                          2   ??? (com.apple.Virtualization.VirtualMachine + 1742616) [0x104e89718]
+                            2   ??? (com.apple.Virtualization.VirtualMachine + 1737264) [0x104e88230]
+                              2   ??? (com.apple.Virtualization.VirtualMachine + 2553728) [0x104f4f780]
+                                2   ??? (com.apple.Virtualization.VirtualMachine + 2193208) [0x104ef7738]
+                                  2   $_0::operator()() const::'lambda0'(unsigned long, std::__type_descriptor_t)::__invoke(unsigned long, std::__type_descriptor_t) + 16 (libc++abi.dylib + 84564) [0x188ee1a54]
+                                    2   _xzm_xzone_malloc_tiny + 260 (libsystem_malloc.dylib + 189060) [0x188d4f284]
+                      1   ??? (com.apple.Virtualization.VirtualMachine + 2510932) [0x104f45054]
+                        1   ??? (com.apple.Virtualization.VirtualMachine + 1969988) [0x104ec0f44]
+                          1   ??? (com.apple.Virtualization.VirtualMachine + 2553208) [0x104f4f578]
+                            1   ??? (com.apple.Virtualization.VirtualMachine + 2445168) [0x104f34f70]
+                              1   $_0::operator()() const::'lambda0'(unsigned long, std::__type_descriptor_t)::__invoke(unsigned long, std::__type_descriptor_t) + 16 (libc++abi.dylib + 84564) [0x188ee1a54]
+                                1   <deduplicated_symbol> + 0 (libsystem_malloc.dylib + 171040) [0x188d4ac20]
+                                  1   <e-core>
+          2   _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+            2   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+              1   _dispatch_mach_msg_async_reply_invoke + 340 (libdispatch.dylib + 129784) [0x188d8caf8]
+                1   <deduplicated_symbol> + 16 (libdispatch.dylib + 113412) [0x188d88b04]
+                  1   _xpc_connection_call_reply_async + 96 (libxpc.dylib + 64872) [0x188c0cd68]
+                    1   _xpc_connection_reply_callout + 124 (libxpc.dylib + 65140) [0x188c0ce74]
+                      1   __88-[NSXPCConnection _sendInvocation:orArguments:count:methodSignature:selector:withProxy:]_block_invoke_3 + 188 (Foundation + 12054604) [0x18b33d04c]
+                        1   -[NSXPCConnection _decodeAndInvokeReplyBlockWithEvent:sequence:replyInfo:] + 248 (Foundation + 12037492) [0x18b338d74]
+                          1   -[NSXPCDecoder _decodeReplyFromXPCObject:forSelector:] + 76 (Foundation + 12096132) [0x18b347284]
+                            1   -[NSXPCDecoder __decodeXPCObject:allowingSimpleMessageSend:outInvocation:outArguments:outArgumentsMaxCount:outMethodSignature:outSelector:isReply:replySelector:] + 688 (Foundation + 12096864) [0x18b347560]
+                              1   _NSXPCSerializationDecodeInvocationArgumentArray + 248 (Foundation + 62084) [0x18a7cd284]
+                                1   -[NSMethodSignature _argInfo:] + 24 (CoreFoundation + 1553396) [0x1890e63f4]
+                                  1   _getFrameDescriptor + 72 (CoreFoundation + 1553116) [0x1890e62dc]
+                                    1   <e-core>
+              1   _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x188d8c104]
+                1   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+                  1   _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x188d8b39c]
+                    1   _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x188d88b1c]
+                      1   _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x188c09f80]
+                        1   _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x188c0b6f0]
+                          1   message_handler + 152 (Foundation + 66476) [0x18a7ce3ac]
+                            1   message_handler_message + 88 (Foundation + 12046720) [0x18b33b180]
+                              1   -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 476 (Foundation + 12039460) [0x18b339524]
+                                1   -[NSXPCDecoder dealloc] + 220 (Foundation + 65752) [0x18a7ce0d8]
+                                  1   -[NSXPCCoder dealloc] + 84 (Foundation + 60904) [0x18a7ccde8]
+                                    1   mach_absolute_time + 108 (libsystem_kernel.dylib + 4348) [0x188ee90fc]
+                                      1   <on behalf of UNKNOWN [53262] (originated by UNKNOWN [53262]), Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+
+  Binary Images:
+           0x104ce0000 -        0x10514ffff  com.apple.Virtualization.VirtualMachine 1.0 (259.4.2) <CAAC536D-08A7-3A4A-B027-A07EE149167E>  /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+           0x188bfd000 -        0x188c5207f  libxpc.dylib (3089.80.10)                             <3B264F68-2825-3790-8796-4B49581D6425>  /usr/lib/system/libxpc.dylib
+           0x188d21000 -        0x188d6cc67  libsystem_malloc.dylib (792.80.2)                     <102061AD-AC62-30E9-A960-0CC2E38A2D5D>  /usr/lib/system/libsystem_malloc.dylib
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)                          <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188ecd000 -        0x188ee792f  libc++abi.dylib (2000.67)                             <580BCE60-F6A6-3764-BFE9-57A0DB800C54>  /usr/lib/libc++abi.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)                   <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                    <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f6b000 -        0x1894b42bf  com.apple.CoreFoundation 6.9 (4302)                   <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18a7be000 -        0x18b761c1f  com.apple.Foundation 6.9 (4302)                       <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x22ffab000 -        0x23002b21d  com.apple.Hypervisor 1.0 (1)                          <6E9AAE43-FA6E-339C-B414-8EEFED976C20>  /System/Library/Frameworks/Hypervisor.framework/Versions/A/Hypervisor
+           0x239b42000 -        0x239b48223  com.apple.framework.vmnet 1.0 (1)                     <037ACFD4-4718-3BDB-AFFE-C69E2A2500FA>  /System/Library/Frameworks/vmnet.framework/Versions/A/vmnet
+
+
+Powerstats for:   kernel_task
+UUID:             8365D670-A6E0-35E6-99D4-276540517BD3
+Path:             /System/Library/Kernels/kernel.release.t8140
+Version:          Darwin Kernel Version 25.3.0: Wed Jan 28 20:56:11 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T8140
+Resource Coalition: 39 samples 1
+Architecture:     arm64
+Start time:       2026-03-15 17:29:20.836 -0400
+End time:         2026-03-15 17:31:35.090 -0400
+Num samples:      39 (35%)
+Primary state:    39 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 39 samples Active
+Power Source:     0 samples on Battery, 39 samples on AC
+ *22  ??? (kernel.release.t8140 + 758200) [0xfffffe00088211b8]
+   *22  ??? (kernel.release.t8140 + 757680) [0xfffffe0008820fb0]
+     *20  ??? (kernel.release.t8140 + 2003340) [0xfffffe000895118c]
+        3   <p-core>
+     *1   ??? (kernel.release.t8140 + 2047016) [0xfffffe000895bc28]
+     *1   ??? (kernel.release.t8140 + 2003200) [0xfffffe0008951100]
+ *9   ??? (kernel.release.t8140 + 1207412) [0xfffffe000888ec74]
+   *4   ??? (kernel.release.t8140 + 1209668) [0xfffffe000888f544]
+     *2   ??? (kernel.release.t8140 + 1218592) [0xfffffe0008891820]
+       *2   ??? (kernel.release.t8140 + 1223948) [0xfffffe0008892d0c]
+         *1   memcpy + 108 (kernel.release.t8140 + 10044668) [0xfffffe00090fc4fc]
+         *1   memcpy + 92 (kernel.release.t8140 + 10044652) [0xfffffe00090fc4ec]
+     *2   ??? (kernel.release.t8140 + 1218516) [0xfffffe00088917d4]
+       *1   ??? (kernel.release.t8140 + 1222896) [0xfffffe00088928f0]
+         *1   memcpy + 92 (kernel.release.t8140 + 10044652) [0xfffffe00090fc4ec]
+       *1   ??? (kernel.release.t8140 + 1222736) [0xfffffe0008892850]
+         *1   ??? (kernel.release.t8140 + 1332188) [0xfffffe00088ad3dc]
+           *1   ??? (kernel.release.t8140 + 1660112) [0xfffffe00088fd4d0]
+             *1   ??? (kernel.release.t8140 + 1642280) [0xfffffe00088f8f28]
+               *1   ??? (kernel.release.t8140 + 1643904) [0xfffffe00088f9580]
+                 *1   ??? (kernel.release.t8140 + 588680) [0xfffffe00087f7b88]
+   *2   ??? (kernel.release.t8140 + 1207848) [0xfffffe000888ee28]
+     *2   ??? (kernel.release.t8140 + 1213468) [0xfffffe000889041c]
+       *2   ??? (kernel.release.t8140 + 605740) [0xfffffe00087fbe2c]
+   *1   ??? (kernel.release.t8140 + 1211020) [0xfffffe000888fa8c]
+     *1   ??? (kernel.release.t8140 + 605740) [0xfffffe00087fbe2c]
+   *1   ??? (kernel.release.t8140 + 1209564) [0xfffffe000888f4dc]
+     *1   ??? (kernel.release.t8140 + 1217140) [0xfffffe0008891274]
+   *1   ??? (kernel.release.t8140 + 1208620) [0xfffffe000888f12c]
+     *1   ??? (kernel.release.t8140 + 1214476) [0xfffffe000889080c]
+       *1   ??? (kernel.release.t8140 + 1217488) [0xfffffe00088913d0]
+         *1   ??? (kernel.release.t8140 + 1224188) [0xfffffe0008892dfc]
+           *1   ??? (kernel.release.t8140 + 1334364) [0xfffffe00088adc5c]
+             *1   ??? (kernel.release.t8140 + 1938888) [0xfffffe00089415c8]
+               *1   ??? (kernel.release.t8140 + 1926988) [0xfffffe000893e74c]
+                 *1   ??? [0xfffffe000be29288]
+ *5   ??? (kernel.release.t8140 + 1559236) [0xfffffe00088e4ac4]
+   *4   ??? (kernel.release.t8140 + 1550500) [0xfffffe00088e28a4]
+     *3   ??? (kernel.release.t8140 + 1246972) [0xfffffe00088986fc]
+       *3   ??? (kernel.release.t8140 + 1240392) [0xfffffe0008896d48]
+         *3   ??? (kernel.release.t8140 + 1242624) [0xfffffe0008897600]
+           *3   ??? (kernel.release.t8140 + 602320) [0xfffffe00087fb0d0]
+             *1   ??? (kernel.release.t8140 + 603524) [0xfffffe00087fb584]
+             *1   ??? (kernel.release.t8140 + 603324) [0xfffffe00087fb4bc]
+             *1   ??? (kernel.release.t8140 + 603320) [0xfffffe00087fb4b8]
+     *1   ??? (kernel.release.t8140 + 1246912) [0xfffffe00088986c0]
+       *1   ??? (kernel.release.t8140 + 1246280) [0xfffffe0008898448]
+   *1   ??? (kernel.release.t8140 + 1550356) [0xfffffe00088e2814]
+     *1   ??? (kernel.release.t8140 + 1513996) [0xfffffe00088d9a0c]
+       *1   ??? (kernel.release.t8140 + 1246556) [0xfffffe000889855c]
+         *1   ??? (kernel.release.t8140 + 575232) [0xfffffe00087f4700]
+           *1   ??? (kernel.release.t8140 + 1045536) [0xfffffe0008867420]
+ *1   ??? (kernel.release.t8140 + 3390468) [0xfffffe0008aa3c04]
+   *1   ??? (kernel.release.t8140 + 3387552) [0xfffffe0008aa30a0]
+     *1   ??? (kernel.release.t8140 + 3389336) [0xfffffe0008aa3798]
+       *1   ??? (kernel.release.t8140 + 3418016) [0xfffffe0008aaa7a0]
+         *1   proto_input + 260 (kernel.release.t8140 + 3747872) [0xfffffe0008afb020]
+           *1   ??? (kernel.release.t8140 + 4796932) [0xfffffe0008bfb204]
+             *1   ??? (kernel.release.t8140 + 4805492) [0xfffffe0008bfd374]
+               *1   ??? (kernel.release.t8140 + 4798700) [0xfffffe0008bfb8ec]
+                 *1   ??? (kernel.release.t8140 + 4819384) [0xfffffe0008c009b8]
+                   *1   ??? (kernel.release.t8140 + 4827388) [0xfffffe0008c028fc]
+                     *1   ??? (kernel.release.t8140 + 4315944) [0xfffffe0008b85b28]
+                       *1   ??? (kernel.release.t8140 + 4316604) [0xfffffe0008b85dbc]
+                         *1   ??? (kernel.release.t8140 + 4186028) [0xfffffe0008b65fac]
+                           *1   ??? (kernel.release.t8140 + 4187492) [0xfffffe0008b66564]
+                             *1   ??? (kernel.release.t8140 + 4185452) [0xfffffe0008b65d6c]
+                               *1   ??? (kernel.release.t8140 + 6772308) [0xfffffe0008ddd654]
+ *1   ??? (kernel.release.t8140 + 2044760) [0xfffffe000895b358]
+ *1   ??? (kernel.release.t8140 + 757468) [0xfffffe0008820edc]
+    1   <p-core>
+
+  Binary Images:
+   *0xfffffe0008768000 - 0xfffffe00090fffff  kernel.release.t8140 (25.3.0) <8365D670-A6E0-35E6-99D4-276540517BD3>__TEXT_EXEC  /System/Library/Kernels/kernel.release.t8140
+
+
+Powerstats for:   MTLCompilerService
+UUID:             2FA0D98A-167A-353B-8F3B-FA595E814C1E
+Path:             /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+Identifier:       com.apple.MTLCompilerService
+Version:          371.5 (371.5)
+Build Version:    956
+Project Name:     Metal
+Source Version:   371005000000000
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+Resource Coalition: 6 samples "com.apple.Terminal"(629)
+On Behalf Of:     4 samples com.apple.gpusw.ParavirtualizedGraphicsGPUTask (com.apple.gpusw.ParavirtualizedGraphicsGPUTask) [53298] (4 samples originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248]), 2 samples UNKNOWN [53262, 53309] (2 samples originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])
+Architecture:     arm64e
+Start time:       2026-03-15 17:29:43.453 -0400
+End time:         2026-03-15 17:31:00.078 -0400
+Num samples:      6 (5%)
+Primary state:    6 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 6 samples Active
+Power Source:     0 samples on Battery, 6 samples on AC
+  6  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    6  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      6  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        6  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          6  _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x188d8c104]
+            6  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+              6  _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x188d8b39c]
+                6  _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x188d88b1c]
+                  6  _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x188c09f80]
+                    6  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x188c0b6f0]
+                      6  MTLCompilerService::messageHandler(NSObject<OS_xpc_object>*) + 932 (MTLCompilerService + 8664) [0x1009ee1d8]
+                        6  compileRequestMain + 140 (MTLCompilerService + 4168) [0x1009ed048]
+                          6  MTLCodeGenServiceBuildRequest + 324 (MTLCompiler + 587028) [0x25e2bb514]
+                            6  split_stack_call + 24 (MTLCompiler + 640588) [0x25e2c864c]
+                              6  MTLCompilerObject::buildRequest(unsigned int, unsigned int, void const*, unsigned long, void (unsigned int, void const*, unsigned long, char const*) block_pointer) + 824 (MTLCompiler + 602372) [0x25e2bf104]
+                                5  MTLCompilerObject::backendCompileExecutableRequest(BinaryRequestData&) + 560 (MTLCompiler + 585848) [0x25e2bb078]
+                                  5  MTLCompilerObject::backendCompileModule(BinaryRequestData&, BackendCompilationOutput&, unsigned long long, std::__1::vector<CompileTimeData, std::__1::allocator<CompileTimeData>>&) + 792 (MTLCompiler + 561356) [0x25e2b50cc]
+                                    5  MTLCompilerPluginInterface::airntEmitPipelineImage(void*, llvm::Module*, unsigned int, unsigned int, unsigned int, unsigned int, AIRFunctionScript const*, char**, unsigned long*, char**, unsigned long*, char**) + 132 (MTLCompiler + 583908) [0x25e2ba8e4]
+                                      5  AIRNTEmitPipelineImageWithModuleRef + 164 (AGXCompilerCore + 2077084) [0x1b4b7819c]
+                                        3  AIRNTEmitPipelineImageInternal(void*, void*, unsigned int, std::__1::unique_ptr<AGCModuleAccessor, std::__1::default_delete<AGCModuleAccessor>>, unsigned int, unsigned int, AIRFunctionScript const*, char const*, char**, unsigned long*, char**, unsigned long*, char**) + 3276 (AGXCompilerCore + 2051236) [0x1b4b71ca4]
+                                          3  AGCModule<AGX::Impl::VertexProgramKey>::compileLLVMObject(AGCTargetContext*, char**, unsigned long*, char**, char**, unsigned long*) + 1020 (AGXCompilerCore + 2053856) [0x1b4b726e0]
+                                            2  AGCLLVMUserObject::compile() + 256 (AGXCompilerCore + 910464) [0x1b4a5b480]
+                                              2  AGCLLVMCtx::compile(AGCLLVMObject*, llvm::Module&, AGCFastMathFlags, llvm::AGX::PipelineType, llvm::AGX::CodeGenOptions&, bool) + 1368 (AGXCompilerCore + 1530328) [0x1b4af29d8]
+                                                2  llvm::AGX::AGXCompilePlan::execute(llvm::AGX::CompileRequest&) + 172 (libLLVM.dylib + 6653320) [0x24c768588]
+                                                  2  ??? (libLLVM.dylib + 6624692) [0x24c7615b4]
+                                                    2  ??? (libLLVM.dylib + 6649960) [0x24c767868]
+                                                      1  llvm::legacy::PassManagerImpl::run(llvm::Module&) + 784 (libLLVM.dylib + 13392424) [0x24cdd5a28]
+                                                        1  ??? (libLLVM.dylib + 7030480) [0x24c7c46d0]
+                                                          1  llvm::FPPassManager::doInitialization(llvm::Module&) + 92 (libLLVM.dylib + 13411724) [0x24cdda58c]
+                                                            1  llvm::Pass::getAdjustedAnalysisPointer(void const*) + 0 (libLLVM.dylib + 13525840) [0x24cdf6350]
+                                                              1  <on behalf of com.apple.gpusw.ParavirtualizedGraphicsGPUTask (com.apple.gpusw.ParavirtualizedGraphicsGPUTask) [53298] (originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])>
+                                                      1  llvm::legacy::PassManagerImpl::run(llvm::Module&) + 676 (libLLVM.dylib + 13392316) [0x24cdd59bc]
+                                                        1  llvm::PMDataManager::initializeAnalysisImpl(llvm::Pass*) + 48 (libLLVM.dylib + 13403452) [0x24cdd853c]
+                                                          1  llvm::PMTopLevelManager::findAnalysisUsage(llvm::Pass*) + 112 (libLLVM.dylib + 13396000) [0x24cdd6820]
+                                                            1  <on behalf of com.apple.gpusw.ParavirtualizedGraphicsGPUTask (com.apple.gpusw.ParavirtualizedGraphicsGPUTask) [53298] (originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])>
+                                            1  AGCLLVMUserObject::compile() + 28 (AGXCompilerCore + 910236) [0x1b4a5b39c]
+                                              1  AGCLLVMUserObject::translatorCompile() + 8772 (AGXCompilerCore + 919372) [0x1b4a5d74c]
+                                                1  llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 352 (libLLVM.dylib + 13529968) [0x24cdf7370]
+                                                  1  TranslatorLegacyPass::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 15448 (AGXCompilerCore + 2241960) [0x1b4ba05a8]
+                                                    1  AGCLLVMUserObject::linkHelperRuntime(AGCLLVMCtx::RuntimeLibrary) + 180 (AGXCompilerCore + 986088) [0x1b4a6dbe8]
+                                                      1  AGCLLVMCtx::loadMetalRuntime(AGCLLVMObject*, llvm::Module*, AGCLLVMCtx::RuntimeLibrary, std::__1::optional<llvm::Triple>) + 2060 (AGXCompilerCore + 1523132) [0x1b4af0dbc]
+                                                        1  loadRuntime(char const*, llvm::Module*) + 292 (AGXCompilerCore + 1523508) [0x1b4af0f34]
+                                                          1  ??? (libLLVM.dylib + 23973676) [0x24d7ecf2c]
+                                                            1  llvm::sys::fs::openNativeFileForRead(llvm::Twine const&, llvm::sys::fs::OpenFlags, llvm::SmallVectorImpl<char>*) + 44 (libLLVM.dylib + 24266696) [0x24d8347c8]
+                                                              1  llvm::sys::fs::openFileForRead(llvm::Twine const&, int&, llvm::sys::fs::OpenFlags, llvm::SmallVectorImpl<char>*) + 68 (libLLVM.dylib + 24259560) [0x24d832be8]
+                                                                1  llvm::sys::fs::openFile(llvm::Twine const&, int&, llvm::sys::fs::CreationDisposition, llvm::sys::fs::FileAccess, llvm::sys::fs::OpenFlags, unsigned int) + 212 (libLLVM.dylib + 24266256) [0x24d834610]
+                                                                  1  __open + 8 (libsystem_kernel.dylib + 5764) [0x188ee9684]
+                                                                    1  <on behalf of com.apple.gpusw.ParavirtualizedGraphicsGPUTask (com.apple.gpusw.ParavirtualizedGraphicsGPUTask) [53298] (originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])>
+                                        1  AIRNTEmitPipelineImageInternal(void*, void*, unsigned int, std::__1::unique_ptr<AGCModuleAccessor, std::__1::default_delete<AGCModuleAccessor>>, unsigned int, unsigned int, AIRFunctionScript const*, char const*, char**, unsigned long*, char**, unsigned long*, char**) + 4292 (AGXCompilerCore + 2052252) [0x1b4b7209c]
+                                          1  AGCModule<AGX::Impl::ComputeProgramKey>::compileLLVMObject(AGCTargetContext*, char**, unsigned long*, char**, char**, unsigned long*) + 1024 (AGXCompilerCore + 2058748) [0x1b4b739fc]
+                                            1  AGCLLVMUserObject::compile() + 256 (AGXCompilerCore + 910464) [0x1b4a5b480]
+                                              1  AGCLLVMCtx::compile(AGCLLVMObject*, llvm::Module&, AGCFastMathFlags, llvm::AGX::PipelineType, llvm::AGX::CodeGenOptions&, bool) + 1368 (AGXCompilerCore + 1530328) [0x1b4af29d8]
+                                                1  llvm::AGX::AGXCompilePlan::execute(llvm::AGX::CompileRequest&) + 172 (libLLVM.dylib + 6653320) [0x24c768588]
+                                                  1  ??? (libLLVM.dylib + 6624692) [0x24c7615b4]
+                                                    1  ??? (libLLVM.dylib + 6649960) [0x24c767868]
+                                                      1  llvm::legacy::PassManagerImpl::run(llvm::Module&) + 784 (libLLVM.dylib + 13392424) [0x24cdd5a28]
+                                                        1  ??? (libLLVM.dylib + 7031400) [0x24c7c4a68]
+                                                          1  llvm::LegacyInlinerBase::inlineCalls(llvm::CallGraphSCC&) + 3736 (libLLVM.dylib + 16765140) [0x24d10d0d4]
+                                                            1  llvm::InlineFunction(llvm::CallBase&, llvm::InlineFunctionInfo&, llvm::AAResults*, bool, llvm::Function*) + 5336 (libLLVM.dylib + 24731400) [0x24d8a5f08]
+                                                              1  llvm::CloneAndPruneIntoFromInst(llvm::Function*, llvm::Function const*, llvm::Instruction const*, llvm::ValueMap<llvm::Value const*, llvm::WeakTrackingVH, llvm::ValueMapConfig<llvm::Value const*, llvm::sys::SmartMutex<false>>>&, bool, llvm::SmallVectorImpl<llvm::ReturnInst*>&, char const*, llvm::ClonedCodeInfo*) + 152 (libLLVM.dylib + 24587476) [0x24d882cd4]
+                                                                1  ??? (libLLVM.dylib + 24596196) [0x24d884ee4]
+                                                                  1  ??? (libLLVM.dylib + 25639008) [0x24d983860]
+                                                                    1  <on behalf of com.apple.gpusw.ParavirtualizedGraphicsGPUTask (com.apple.gpusw.ParavirtualizedGraphicsGPUTask) [53298] (originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])>
+                                        1  AIRNTEmitPipelineImageInternal(void*, void*, unsigned int, std::__1::unique_ptr<AGCModuleAccessor, std::__1::default_delete<AGCModuleAccessor>>, unsigned int, unsigned int, AIRFunctionScript const*, char const*, char**, unsigned long*, char**, unsigned long*, char**) + 3868 (AGXCompilerCore + 2051828) [0x1b4b71ef4]
+                                          1  AGCModule<AGX::Impl::FragmentProgramKey>::compileLLVMObject(AGCTargetContext*, char**, unsigned long*, char**, char**, unsigned long*) + 1012 (AGXCompilerCore + 2056364) [0x1b4b730ac]
+                                            1  AGCLLVMUserObject::compile() + 256 (AGXCompilerCore + 910464) [0x1b4a5b480]
+                                              1  AGCLLVMCtx::compile(AGCLLVMObject*, llvm::Module&, AGCFastMathFlags, llvm::AGX::PipelineType, llvm::AGX::CodeGenOptions&, bool) + 1368 (AGXCompilerCore + 1530328) [0x1b4af29d8]
+                                                1  llvm::AGX::AGXCompilePlan::execute(llvm::AGX::CompileRequest&) + 172 (libLLVM.dylib + 6653320) [0x24c768588]
+                                                  1  ??? (libLLVM.dylib + 6624692) [0x24c7615b4]
+                                                    1  ??? (libLLVM.dylib + 6649960) [0x24c767868]
+                                                      1  llvm::legacy::PassManagerImpl::run(llvm::Module&) + 784 (libLLVM.dylib + 13392424) [0x24cdd5a28]
+                                                        1  ??? (libLLVM.dylib + 7031120) [0x24c7c4950]
+                                                          1  llvm::FPPassManager::runOnFunction(llvm::Function&) + 700 (libLLVM.dylib + 13390076) [0x24cdd50fc]
+                                                            1  llvm::MachineFunctionPass::runOnFunction(llvm::Function&) + 392 (libLLVM.dylib + 10637160) [0x24cb34f68]
+                                                              1  ??? (libLLVM.dylib + 12201324) [0x24ccb2d6c]
+                                                                1  <on behalf of UNKNOWN [53262] (originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])>
+                                1  MTLCompilerObject::backendCompileExecutableRequest(BinaryRequestData&) + 972 (MTLCompiler + 586260) [0x25e2bb214]
+                                  1  MTLCompilerObject::serializeBackendCompilationOutput(unsigned int, BinaryRequestData const&, FrameworkPassesOutput const&, BackendCompilationOutput&, std::__1::vector<CompileTimeData, std::__1::allocator<CompileTimeData>>&, unsigned long, unsigned long) + 736 (MTLCompiler + 564188) [0x25e2b5bdc]
+                                    1  xpc_connection_send_message + 136 (libxpc.dylib + 55376) [0x188c0a850]
+                                      1  _xpc_connection_enqueue + 272 (libxpc.dylib + 55760) [0x188c0a9d0]
+                                        1  _xpc_connection_release_message + 88 (libxpc.dylib + 51032) [0x188c09758]
+                                          1  _xpc_serializer_cleanup + 148 (libxpc.dylib + 29704) [0x188c04408]
+                                            1  _xpc_transaction_end + 60 (libxpc.dylib + 206092) [0x188c2f50c]
+                                              1  _xpc_transaction_end_impl + 104 (libxpc.dylib + 113852) [0x188c18cbc]
+                                                1  __proc_info + 8 (libsystem_kernel.dylib + 8444) [0x188eea0fc]
+                                                  1  <on behalf of UNKNOWN [53309] (originated by com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [53248])>
+
+  Binary Images:
+           0x1009ec000 -        0x1009fbfff  com.apple.MTLCompilerService 371.5 (371.5)    <2FA0D98A-167A-353B-8F3B-FA595E814C1E>  /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService
+           0x188bfd000 -        0x188c5207f  libxpc.dylib (3089.80.10)                     <3B264F68-2825-3790-8796-4B49581D6425>  /usr/lib/system/libxpc.dylib
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)                  <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)           <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)            <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x1b497d000 -        0x1b4bff91f  com.apple.AGXCompilerCore 345.20.4 (345.20.4) <3E06FC0C-CC59-31FE-AF95-ADC033492877>  /System/Library/PrivateFrameworks/AGXCompilerCore.framework/Versions/A/AGXCompilerCore
+           0x24c110000 -        0x2506bcf27  libLLVM.dylib (32023.864)                     <BC3FE391-AC61-38C5-A2A2-1337ED566CF1>  /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libLLVM.dylib
+           0x25e22c000 -        0x25e2e9abf  com.apple.MTLCompiler 371.5 (371.5)           <37533E8D-863F-34FA-94D5-142FAFAC5056>  /System/Library/PrivateFrameworks/MTLCompiler.framework/Versions/32024/MTLCompiler

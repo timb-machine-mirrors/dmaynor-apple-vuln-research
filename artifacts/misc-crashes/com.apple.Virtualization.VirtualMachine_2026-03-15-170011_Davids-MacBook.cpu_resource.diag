@@ -1,0 +1,257 @@
+Date/Time:        2026-03-15 16:57:24.696 -0400
+End time:         2026-03-15 17:00:10.088 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 88A5655D-482B-4ABA-97EA-2CC3E6B6D2CE
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+
+Command:          com.apple.Virtualization.VirtualMachine
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Resource Coalition: "com.apple.Terminal"(629)
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              48401
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 165 seconds (54% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     165s
+Duration:         165.39s
+Duration Sampled: 163.01s (event ends 2.30s after samples)
+Steps:            143 (12 gigacycles/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 4.46% (239.45 MB / 5369.62 MB)
+
+Time Since Boot:  178974s
+Time Awake Since Boot: 93995s
+Time Since Wake:  16349s
+
+Total CPU Time:   197.242s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  262.39 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 66.26% (80312/121211)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  44  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+  44  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+  44  ??? (com.apple.Virtualization.VirtualMachine + 872196) [0x10481cf04]
+  44  ??? (com.apple.Virtualization.VirtualMachine + 872808) [0x10481d168]
+  41  Hv::Vcpu::run() + 100 (Hypervisor + 39088) [0x22ffb48b0]
+  38  hv_trap + 8 (Hypervisor + 54684) [0x22ffb859c]
+
+
+Powerstats for:   com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine) [48401] [unique pid 247678]
+UUID:             CAAC536D-08A7-3A4A-B027-A07EE149167E
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Resource Coalition: 57 samples "com.apple.Terminal"(629)
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              501
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        18.20 MB -> 4041.06 MB (+4022.86 MB)
+Pageins:          124 pages
+Start time:       2026-03-15 16:57:28.476 -0400
+End time:         2026-03-15 17:00:02.697 -0400
+Num samples:      57 (40%)
+Num threads:      12
+Primary state:    53 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 57 samples Active
+Power Source:     0 samples on Battery, 57 samples on AC
+  44  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+    44  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+      44  ??? (com.apple.Virtualization.VirtualMachine + 872196) [0x10481cf04]
+        44  ??? (com.apple.Virtualization.VirtualMachine + 872808) [0x10481d168]
+          41  Hv::Vcpu::run() + 100 (Hypervisor + 39088) [0x22ffb48b0]
+            38  hv_trap + 8 (Hypervisor + 54684) [0x22ffb859c]
+              6   <e-core>
+            3   Hv::Vcpu::run_once(bool) + 236 (Hypervisor + 38868) [0x22ffb47d4]
+              3   Hv::Vcpu::handle_exception_exit() + 304 (Hypervisor + 19780) [0x22ffafd44]
+                3   HvCore::Hypervisor::VcpuStateManager::handle_exception_exit(Base::Bitfield<Arm::EsrElx>, Arm::VirtualAddress, HvCore::PhysicalAddress) + 1052 (Hypervisor + 329872) [0x22fffb890]
+                  3   HvCore::Hypervisor::VcpuStateManager::handle_system_register_access_exit(Base::Bitfield<Arm::IssTrappedMsrMrsOrSystemInstructionExecution>) + 5316 (Hypervisor + 351724) [0x230000dec]
+                    3   Arm::Emulator::write_icc_sgi1r_el1(Base::Bitfield<Arm::IccSgi1rEl1>) + 472 (Hypervisor + 96564) [0x22ffc2934]
+                      3   HvCore::Hypervisor::Gic::write_icc_sgi1r_el1(unsigned int, Base::Bitfield<Arm::IccSgi1rEl1>) + 772 (Hypervisor + 220180) [0x22ffe0c14]
+                        3   HvCore::Hypervisor::Gic::generate_sgis(unsigned int, Arm::SystemRegister, Base::DynamicBitSet<unsigned long long, 1ul> const&) + 536 (Hypervisor + 219216) [0x22ffe0850]
+                          3   Hv::Vm::interrupt_cpus(Base::DynamicBitSet<unsigned long long, 1ul> const&) + 200 (Hypervisor + 49840) [0x22ffb72b0]
+                            3   Hv::Vcpu::interrupt() + 28 (Hypervisor + 40040) [0x22ffb4c68]
+                              3   HvCore::Hypervisor::VcpuStateManager::interrupt() + 68 (Hypervisor + 337532) [0x22fffd67c]
+                                2   __psynch_cvsignal + 8 (libsystem_kernel.dylib + 23116) [0x188eeda4c]
+                                1   __psynch_cvsignal + 4 (libsystem_kernel.dylib + 23112) [0x188eeda48]
+          2   Hv::Vcpu::run() + 64 (Hypervisor + 39052) [0x22ffb488c]
+            1   DYLD-STUB$$pthread_mutex_unlock + 0 (Hypervisor + 492128) [0x230023260]
+            1   HvCore::Hypervisor::VcpuStateManager::wait_for_interrupt() + 1012 (Hypervisor + 338772) [0x22fffdb54]
+              1   __psynch_cvwait + 8 (libsystem_kernel.dylib + 17656) [0x188eec4f8]
+          1   Hv::Vcpu::run() + 84 (Hypervisor + 39072) [0x22ffb48a0]
+            1   HvCore::Hypervisor::VcpuStateManager::update_host_hcr_el2() + 188 (Hypervisor + 332540) [0x22fffc2fc]
+              1   HvCore::Hypervisor::EmulatedVgic::get_interrupt() + 128 (Hypervisor + 198488) [0x22ffdb758]
+  9   start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    6   _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      6   _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        6   _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          6   _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x188d77fc4]
+            3   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+              3   _dispatch_source_invoke + 844 (libdispatch.dylib + 99556) [0x188d854e4]
+                3   _dispatch_source_latch_and_call + 396 (libdispatch.dylib + 104464) [0x188d86810]
+                  3   _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x188d736e4]
+                    3   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                      2   ??? (com.apple.Virtualization.VirtualMachine + 2510744) [0x1049acf98]
+                        2   mach_msg + 24 (libsystem_kernel.dylib + 4020) [0x188ee8fb4]
+                          2   mach_msg_overwrite + 484 (libsystem_kernel.dylib + 39308) [0x188ef198c]
+                            2   mach_msg2_trap + 8 (libsystem_kernel.dylib + 3124) [0x188ee8c34]
+                              1   <e-core>
+                      1   ??? (com.apple.Virtualization.VirtualMachine + 2510932) [0x1049ad054]
+                        1   ??? (com.apple.Virtualization.VirtualMachine + 2376364) [0x10498c2ac]
+                          1   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                            1   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                              1   ??? (com.apple.Virtualization.VirtualMachine + 2405924) [0x104993624]
+                                1   ??? (com.apple.Virtualization.VirtualMachine + 2397836) [0x10499168c]
+                                  1   -[IOUSBHostCIEndpointStateMachine enqueueTransferCompletionForMessage:status:transferLength:error:] + 2740 (IOUSBHost + 25624) [0x1a0ea9418]
+                                    1   -[IOUSBHostControllerInterface enqueueInterrupts:count:expedite:error:] + 636 (IOUSBHost + 56664) [0x1a0eb0d58]
+                                      1   -[IOUSBHostControllerInterface deliverInterrupts] + 280 (IOUSBHost + 57804) [0x1a0eb11cc]
+                                        1   IOConnectCallStructMethod + 56 (IOKit + 15728) [0x18d26ed70]
+                                          1   IOConnectCallMethod + 176 (IOKit + 11652) [0x18d26dd84]
+                                            1   io_connect_method + 520 (IOKit + 12276) [0x18d26dff4]
+                                              1   mach_msg2_trap + 8 (libsystem_kernel.dylib + 3124) [0x188ee8c34]
+                                                1   <e-core>
+            2   _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+              2   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                1   _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                  1   -[IOUSBHostControllerInterface doorbellAsyncCallbacKWithResult:length:error:] + 808 (IOUSBHost + 59976) [0x1a0eb1a48]
+                    1   IOConnectCallAsyncScalarMethod + 40 (IOKit + 19608) [0x18d26fc98]
+                      1   IOConnectCallAsyncMethod + 224 (IOKit + 47012) [0x18d2767a4]
+                        1   io_connect_async_method + 600 (IOKit + 20220) [0x18d26fefc]
+                          1   mach_msg2_trap + 8 (libsystem_kernel.dylib + 3124) [0x188ee8c34]
+                            1   <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive>
+                1   ??? (com.apple.Virtualization.VirtualMachine + 2373576) [0x10498b7c8]
+                  1   _platform_memmove + 144 (libsystem_platform.dylib + 13328) [0x188f35410]
+            1   _dispatch_lane_serial_drain + 900 (libdispatch.dylib + 42376) [0x188d77588]
+              1   _dispatch_event_loop_drain + 340 (libdispatch.dylib + 149448) [0x188d917c8]
+                1   __bzero + 68 (libsystem_platform.dylib + 12436) [0x188f35094]
+    3   _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x188f27e10]
+      3   _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x188d81784]
+        3   _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x188d80fc8]
+          3   _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x188d72d58]
+            3   _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x188d736e4]
+              3   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                3   _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                  3   io_rings_consumer_single_sqe_execute + 84 (DiskImages2 + 726708) [0x24905d6b4]
+                    3   io_rings_di_subscriber_t::io_rings_di_subscriber_t(io_rings_desc_t*, diskimage_uio::details::diskimage_impl&, std::__1::function<diskimage_uio::expected_ns::std::experimental::fundamentals_v3::expected<std::__1::unique_ptr<DiskImage::Context, std::__1::default_delete<DiskImage::Context>>, std::__1::error_code> ()> const&)::$_1::__invoke(io_rings_subscriber_t*, io_rings_sqe_t const*) + 60 (DiskImages2 + 689840) [0x2490546b0]
+                      2   diskimage_uio::details::setup_sync_subscriber(io_rings_subscriber_sync_t&)::$_1::__invoke(io_rings_subscriber_sync_t*, void*, iovec const*, unsigned int, unsigned long long, unsigned long) + 324 (DiskImages2 + 706696) [0x249058888]
+                        2   DiskImage::Context::read(sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 176 (DiskImages2 + 514984) [0x249029ba8]
+                          1   DiskImageRaw::read(DiskImage::Context&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 320 (DiskImages2 + 270852) [0x248fee204]
+                            1   preadv + 8 (libsystem_kernel.dylib + 64340) [0x188ef7b54]
+                          1   DiskImageRaw::read(DiskImage::Context&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 232 (DiskImages2 + 270764) [0x248fee1ac]
+                            1   io_result_t for_each_sg_in_vec<DiskImageRaw::read(DiskImage::Context&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&)::'lambda'(auto const&)>(auto&&, sg_vec_ns::details::sg_vec_iterator, sg_vec_ns::details::sg_vec_iterator, unsigned long) + 232 (DiskImages2 + 272836) [0x248fee9c4]
+                              1   io_result_t details::for_each_sg_in_vec_internal<DiskImageRaw::read(DiskImage::Context&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&)::'lambda'(auto const&)>(auto&&, sg_vec_ns::details::sg_vec_iterator, sg_vec_ns::details::sg_vec_iterator, unsigned long, bool) + 504 (DiskImages2 + 273952) [0x248feee20]
+                                1   sg_vec_ns::details::sg_vec_iterator::operator+=(bytes_t) + 88 (DiskImages2 + 1828328) [0x24916a5e8]
+                                  1   sg_vec_ns::details::sg_vec_iterator::make_val(sg_vec_ns::details::sg_vec_iterator const&) + 48 (DiskImages2 + 1825776) [0x249169bf0]
+                                    1   sg_vec_ns::details::sg_vec_iterator::operator==(sg_vec_ns::details::sg_vec_iterator const&) const + 56 (DiskImages2 + 1826300) [0x249169dfc]
+                      1   diskimage_uio::details::setup_sync_subscriber(io_rings_subscriber_sync_t&)::$_3::__invoke(io_rings_subscriber_sync_t*, void*, iovec const*, unsigned int, unsigned long long, unsigned long) + 324 (DiskImages2 + 708352) [0x249058f00]
+                        1   DiskImage::Context::write(sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 176 (DiskImages2 + 409716) [0x249010074]
+                          1   DiskImageRaw::write(DiskImage::Context&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 396 (DiskImages2 + 271496) [0x248fee488]
+                            1   pwritev + 8 (libsystem_kernel.dylib + 64472) [0x188ef7bd8]
+  4   start_wqthread + 0 (libsystem_pthread.dylib + 7060) [0x188f26b94]
+    2   <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive>
+    1   <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, e-core>
+
+  Binary Images:
+           0x104748000 -        0x104bb7fff  com.apple.Virtualization.VirtualMachine 1.0 (259.4.2) <CAAC536D-08A7-3A4A-B027-A07EE149167E>  /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)                          <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)                   <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                    <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f32000 -        0x188f3a4af  libsystem_platform.dylib (359.80.2)                   <62C9CD37-272D-3D2D-9A1C-6F4EF24F7EC7>  /usr/lib/system/libsystem_platform.dylib
+           0x18d26b000 -        0x18d35563f  com.apple.framework.IOKit 2.0.2 (100222.80.4)         <D3872802-A97B-3B16-B110-3828CD151702>  /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+           0x1a0ea3000 -        0x1a0ec715f  com.apple.iokit.usb.framework.IOUSBHost 1.0 (1)       <79F2CC9C-0A27-355A-A6E8-9B68E64804F5>  /System/Library/Frameworks/IOUSBHost.framework/Versions/A/IOUSBHost
+           0x22ffab000 -        0x23002b21d  com.apple.Hypervisor 1.0 (1)                          <6E9AAE43-FA6E-339C-B414-8EEFED976C20>  /System/Library/Frameworks/Hypervisor.framework/Versions/A/Hypervisor
+           0x248fac000 -        0x2491e2f7f  com.apple.DiskImages2 514.80.3 (514.80.3)             <DB1239DB-1666-3132-89C6-21FCC70A853B>  /System/Library/PrivateFrameworks/DiskImages2.framework/Versions/A/DiskImages2
+
+
+Powerstats for:   kernel_task
+UUID:             8365D670-A6E0-35E6-99D4-276540517BD3
+Path:             /System/Library/Kernels/kernel.release.t8140
+Version:          Darwin Kernel Version 25.3.0: Wed Jan 28 20:56:11 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T8140
+Resource Coalition: 66 samples 1
+Architecture:     arm64
+Start time:       2026-03-15 16:57:50.476 -0400
+End time:         2026-03-15 17:00:05.558 -0400
+Num samples:      66 (46%)
+Primary state:    66 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 66 samples Active
+Power Source:     0 samples on Battery, 66 samples on AC
+ *58  ??? (kernel.release.t8140 + 758200) [0xfffffe00088211b8]
+   *57  ??? (kernel.release.t8140 + 757680) [0xfffffe0008820fb0]
+     *55  ??? (kernel.release.t8140 + 2003340) [0xfffffe000895118c]
+        15  <p-core>
+     *1   ??? (kernel.release.t8140 + 2003372) [0xfffffe00089511ac]
+     *1   ??? (kernel.release.t8140 + 2003348) [0xfffffe0008951194]
+   *1   ??? (kernel.release.t8140 + 2044696) [0xfffffe000895b318]
+      1   <p-core>
+ *3   ??? (kernel.release.t8140 + 2044760) [0xfffffe000895b358]
+ *2   IOWorkLoop::threadMain() + 104 (kernel.release.t8140 + 8839472) [0xfffffe0008fd6130]
+   *2   IOWorkLoop::runEventSources() + 188 (kernel.release.t8140 + 8836520) [0xfffffe0008fd55a8]
+     *2   IOInterruptEventSource::checkForWork() + 276 (kernel.release.t8140 + 8852644) [0xfffffe0008fd94a4]
+       *1   IONVMeController::HandleInterruptRequest(IOInterruptEventSource*, int) + 224 (IONVMeFamily + 175804) [0xfffffe000afe649c]
+         *1   IONVMeController::ProcessCompletionQueue(AppleNVMeCompletionQueue*) + 1180 (IONVMeFamily + 186688) [0xfffffe000afe8f20]
+           *1   IONVMeBlockStorageDevice::CompleteAsyncRequest(AppleNVMeRequest*) + 288 (IONVMeFamily + 237176) [0xfffffe000aff5458]
+             *1   IOBlockStorageDriver::prepareRequestCompletion(void*, void*, int, unsigned long long) + 412 (IOStorageFamily + 31396) [0xfffffe000b1ce8f4]
+               *1   buf_biodone + 908 (kernel.release.t8140 + 2609536) [0xfffffe00089e5180]
+                 *1   apfs_iodone + 912 (apfs + 439164) [0xfffffe000bac952c]
+                   *1   ??? (kernel.release.t8140 + 2664064) [0xfffffe00089f2680]
+                     *1   ubc_upl_commit_range + 96 (kernel.release.t8140 + 6718652) [0xfffffe0008dd04bc]
+                       *1   ??? (kernel.release.t8140 + 1743824) [0xfffffe0008911bd0]
+                         *1   ??? (kernel.release.t8140 + 1658572) [0xfffffe00088fcecc]
+                           *1   ??? (kernel.release.t8140 + 1646380) [0xfffffe00088f9f2c]
+                             *1   ??? (kernel.release.t8140 + 1640080) [0xfffffe00088f8690]
+                               *1   ??? (kernel.release.t8140 + 1539448) [0xfffffe00088dfd78]
+                                  1   <p-core>
+       *1   EXDisplayPipe::interrupt_handler_wrapper(IOInterruptEventSource*, int) + 144 (EXDisplayPipeH17P + 9288) [0xfffffe000a5d3ad8]
+         *1   EXDisplayPipe::handleInterrupt(int) + 384 (EXDisplayPipeH17P + 9728) [0xfffffe000a5d3c90]
+           *1   exdisplaypipecompanioninterface_exdisplaypipecompanioninterface_handleinterrupt + 208 (EXDisplayPipeH17P + 33308) [0xfffffe000a5d98ac]
+             *1   tb_connection_send_query + 252 (kernel.release.t8140 + 9950948) [0xfffffe00090e56e4]
+               *1   ??? (kernel.release.t8140 + 9964636) [0xfffffe00090e8c5c]
+                 *1   ??? (kernel.release.t8140 + 359416) [0xfffffe00087bfbf8]
+                   *1   ??? (kernel.release.t8140 + 426064) [0xfffffe00087d0050]
+                     *1   ??? (kernel.release.t8140 + 364988) [0xfffffe00087c11bc]
+                       *1   ??? (kernel.release.t8140 + 16680) [0xfffffe000876c128]
+ *1   ??? (kernel.release.t8140 + 1559236) [0xfffffe00088e4ac4]
+   *1   ??? (kernel.release.t8140 + 1550500) [0xfffffe00088e28a4]
+     *1   ??? (kernel.release.t8140 + 1246972) [0xfffffe00088986fc]
+       *1   ??? (kernel.release.t8140 + 1241084) [0xfffffe0008896ffc]
+ *1   ??? (kernel.release.t8140 + 1549580) [0xfffffe00088e250c]
+   *1   ??? (kernel.release.t8140 + 1540296) [0xfffffe00088e00c8]
+     *1   ??? (kernel.release.t8140 + 607256) [0xfffffe00087fc418]
+       *1   ??? (kernel.release.t8140 + 601360) [0xfffffe00087fad10]
+ *1   ??? (kernel.release.t8140 + 736112) [0xfffffe000881bb70]
+    1   <p-core>
+
+  Binary Images:
+   *0xfffffe0008768000 - 0xfffffe00090fffff  kernel.release.t8140 (25.3.0)              <8365D670-A6E0-35E6-99D4-276540517BD3>__TEXT_EXEC  /System/Library/Kernels/kernel.release.t8140
+   *0xfffffe000a5d1690 - 0xfffffe000a5db983  com.apple.driver.EXDisplayPipeH17P (1.0.0) <68A840B8-A8F5-39FF-8CF4-012A9E788DD7>__TEXT_EXEC  /System/Library/Extensions/EXDisplayPipeH17P.kext/Contents/MacOS/EXDisplayPipeH17P
+   *0xfffffe000afbb5e0 - 0xfffffe000b01aedf  com.apple.iokit.IONVMeFamily (2.1.0)       <A4A2C043-07B0-3BA2-92D2-941FB00AD917>__TEXT_EXEC  /System/Library/Extensions/IONVMeFamily.kext/Contents/MacOS/IONVMeFamily
+   *0xfffffe000b1c6e50 - 0xfffffe000b1e8bc3  com.apple.iokit.IOStorageFamily (2.1)      <3CC20805-6E02-3C35-9568-C2B099D9B3B8>__TEXT_EXEC  /System/Library/Extensions/IOStorageFamily.kext/Contents/MacOS/IOStorageFamily
+   *0xfffffe000ba5e1b0 - 0xfffffe000bbd9717  com.apple.filesystems.apfs (2632.80.1)     <83489E4F-E5B9-39B8-B96C-7190C77ACEB0>__TEXT_EXEC  /System/Library/Extensions/apfs.kext/Contents/MacOS/apfs

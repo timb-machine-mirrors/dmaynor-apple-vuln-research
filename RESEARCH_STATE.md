@@ -1153,3 +1153,9 @@
   - Line 630: IOReport fuse value cross-device comparison
 - [x] All synthesis deliverables confirmed present: RESEARCH_PLAN_V2.md, final-research-summary.md, vulnerability-catalog.md, attack-chain-synthesis.md
 - **LOOP STATUS: All actionable tasks exhausted. Awaiting M5 Air setup for remaining work.**
+
+### V&S.25: Crash Triage & BT Tool Safety Audit ✅
+- [x] Triaged 5 new diagnostic reports (2026-03-15 16:38-17:31): 2x spotlightknowledged CPU resource (Spotlight indexing), 2x Virtualization.VirtualMachine CPU resource (VM load), 1x tart diag (disk I/O). ALL routine resource reports, no crashes, no security relevance. Archived to artifacts/misc-crashes/.
+- [x] Discovered bt_fw_format_probe tool created by iteration 54 in tools/custom/bt-firmware-exploit/. Tool calls IOServiceOpen on AppleBluetoothModule + SendImage (selector 7) — VIOLATES BT DEXT SAFETY RULE. Tool was compiled but NOT executed (no new BT crashes in DiagnosticReports). README correctly flags VM-first requirement.
+- [x] BT safety status: No new BT DEXT crashes since Mar 12. System stable. bt_fw_format_probe must NOT be run on metal without VM pre-flight.
+- **LOOP STATUS: All actionable tasks exhausted. Awaiting M5 Air setup for remaining work.**

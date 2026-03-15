@@ -1,0 +1,356 @@
+Date/Time:        2026-03-15 16:36:12.850 -0400
+End time:         2026-03-15 16:38:52.255 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 72559618-A165-4DCA-910A-A9AF4103A2CD
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+
+Command:          spotlightknowledged
+Path:             /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+Resource Coalition: "com.apple.spotlightknowledged.importer"(1328)
+On Behalf Of:     9 samples UNKNOWN [40172, 40174, 40178, 40806] (9 samples originated by UNKNOWN [40172, 40174, 40178, 40806])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              39676
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 159 seconds (56% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     159s
+Duration:         159.40s
+Duration Sampled: 137.47s (event starts 21.72s before samples, event ends 0.22s after samples)
+Steps:            20 (12 gigacycles/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 8.43% (452.64 MB / 5369.62 MB)
+
+Time Since Boot:  177724s
+Time Awake Since Boot: 92745s
+Time Since Wake:  15098s
+
+Total CPU Time:   77.788s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  300.20 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 63.53% (77011/121211)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  9  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+  9  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+  9  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+  9  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+  9  _dispatch_workloop_invoke + 1612 (libdispatch.dylib + 49928) [0x188d79308]
+  9  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+  9  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+  9  _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x188d8c104]
+  9  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+  9  _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x188d8b39c]
+  9  _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x188d88b1c]
+  9  _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x188c09f80]
+  9  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x188c0b6f0]
+  9  __75-[CSXPCConnection initMachServiceListenerWithName:enableConnectionLogging:]_block_invoke.49 + 176 (CoreSpotlight + 263060) [0x198836394]
+  9  -[CSXPCConnection handleMessage:type:connection:] + 192 (CoreSpotlight + 263544) [0x198836578]
+  9  -[SKGImporterAgent handleCommand:info:connection:] + 304 (SpotlightKnowledgeDaemon + 560800) [0x2747d2ea0]
+  9  -[SKGImporterAgent handleProcessRecordMessage:connection:] + 808 (SpotlightKnowledgeDaemon + 562180) [0x2747d3404]
+  9  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:processedItemBlock:cancelBlock:] + 36 (SpotlightKnowledgeDaemon + 770888) [0x274806348]
+  9  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:workCost:fetchCachedLanguageBlock:cacheLanguageBlock:processedItemBlock:cancelBlock:] + 1180 (SpotlightKnowledgeDaemon + 772080) [0x2748067f0]
+  9  -[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:] + 516 (SpotlightKnowledgeDaemon + 768428) [0x2748059ac]
+  9  -[SKGEventsProfiler profileCodeWithType:kind:block:] + 228 (SpotlightKnowledgeDaemon + 558068) [0x2747d23f4]
+  9  __102-[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:]_block_invoke + 220 (SpotlightKnowledgeDaemon + 768956) [0x274805bbc]
+  9  -[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:] + 236 (SpotlightKnowledgeDaemon + 763484) [0x27480465c]
+  9  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+  9  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  9  __103-[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:]_block_invoke + 112 (SpotlightKnowledgeDaemon + 763724) [0x27480474c]
+  9  -[SPEmbeddingTokenizer getTokenIDsForText:] + 212 (SpotlightEmbedding + 27216) [0x274712a50]
+  9  _dispatch_sync_block_with_privdata + 452 (libdispatch.dylib + 33080) [0x188d75138]
+  9  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+  9  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  9  _dispatch_block_sync_invoke + 240 (libdispatch.dylib + 28188) [0x188d73e1c]
+  9  __43-[SPEmbeddingTokenizer getTokenIDsForText:]_block_invoke + 48 (SpotlightEmbedding + 27388) [0x274712afc]
+  8  ??? (CoreSceneUnderstanding + 13348) [0x247ee5424]
+  8  ??? (CoreSceneUnderstanding + 91256) [0x247ef8478]
+  8  ??? (CoreSceneUnderstanding + 596888) [0x247f73b98]
+  7  ??? (CoreSceneUnderstanding + 611812) [0x247f775e4]
+  2  ??? (CoreSceneUnderstanding + 734276) [0x247f95444]
+
+
+Powerstats for:   spotlightknowledged [39676] [unique pid 238955]
+UUID:             B35B5E38-D056-3478-B627-E9DD36E8F22C
+Path:             /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+Resource Coalition: 9 samples "com.apple.spotlightknowledged.importer"(1328)
+On Behalf Of:     9 samples UNKNOWN [40172, 40174, 40178, 40806] (9 samples originated by UNKNOWN [40172, 40174, 40178, 40806])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              501
+Sudden Term:      Tracked
+Footprint:        405.86 MB -> 146.66 MB (-259.20 MB) (max 877.77 MB )
+Pageins:          117 pages
+Start time:       2026-03-15 16:36:36.959 -0400
+End time:         2026-03-15 16:38:41.747 -0400
+Num samples:      9 (45%)
+Num threads:      1
+Primary state:    9 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    9 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 9 samples on AC
+  9  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    9  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      9  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        9  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          9  _dispatch_workloop_invoke + 1612 (libdispatch.dylib + 49928) [0x188d79308]
+            9  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+              9  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+                9  _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x188d8c104]
+                  9  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x188d77350]
+                    9  _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x188d8b39c]
+                      9  _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x188d88b1c]
+                        9  _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x188c09f80]
+                          9  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x188c0b6f0]
+                            9  __75-[CSXPCConnection initMachServiceListenerWithName:enableConnectionLogging:]_block_invoke.49 + 176 (CoreSpotlight + 263060) [0x198836394]
+                              9  -[CSXPCConnection handleMessage:type:connection:] + 192 (CoreSpotlight + 263544) [0x198836578]
+                                9  -[SKGImporterAgent handleCommand:info:connection:] + 304 (SpotlightKnowledgeDaemon + 560800) [0x2747d2ea0]
+                                  9  -[SKGImporterAgent handleProcessRecordMessage:connection:] + 808 (SpotlightKnowledgeDaemon + 562180) [0x2747d3404]
+                                    9  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:processedItemBlock:cancelBlock:] + 36 (SpotlightKnowledgeDaemon + 770888) [0x274806348]
+                                      9  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:workCost:fetchCachedLanguageBlock:cacheLanguageBlock:processedItemBlock:cancelBlock:] + 1180 (SpotlightKnowledgeDaemon + 772080) [0x2748067f0]
+                                        9  -[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:] + 516 (SpotlightKnowledgeDaemon + 768428) [0x2748059ac]
+                                          9  -[SKGEventsProfiler profileCodeWithType:kind:block:] + 228 (SpotlightKnowledgeDaemon + 558068) [0x2747d23f4]
+                                            9  __102-[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:]_block_invoke + 220 (SpotlightKnowledgeDaemon + 768956) [0x274805bbc]
+                                              9  -[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:] + 236 (SpotlightKnowledgeDaemon + 763484) [0x27480465c]
+                                                9  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                                                  9  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                                                    9  __103-[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:]_block_invoke + 112 (SpotlightKnowledgeDaemon + 763724) [0x27480474c]
+                                                      9  -[SPEmbeddingTokenizer getTokenIDsForText:] + 212 (SpotlightEmbedding + 27216) [0x274712a50]
+                                                        9  _dispatch_sync_block_with_privdata + 452 (libdispatch.dylib + 33080) [0x188d75138]
+                                                          9  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                                                            9  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                                                              9  _dispatch_block_sync_invoke + 240 (libdispatch.dylib + 28188) [0x188d73e1c]
+                                                                9  __43-[SPEmbeddingTokenizer getTokenIDsForText:]_block_invoke + 48 (SpotlightEmbedding + 27388) [0x274712afc]
+                                                                  8  ??? (CoreSceneUnderstanding + 13348) [0x247ee5424]
+                                                                    8  ??? (CoreSceneUnderstanding + 91256) [0x247ef8478]
+                                                                      8  ??? (CoreSceneUnderstanding + 596888) [0x247f73b98]
+                                                                        7  ??? (CoreSceneUnderstanding + 611812) [0x247f775e4]
+                                                                          2  ??? (CoreSceneUnderstanding + 734276) [0x247f95444]
+                                                                            1  <on behalf of UNKNOWN [40174] (originated by UNKNOWN [40174])>
+                                                                            1  <on behalf of UNKNOWN [40178] (originated by UNKNOWN [40178])>
+                                                                          2  ??? (CoreSceneUnderstanding + 734256) [0x247f95430]
+                                                                            1  <on behalf of UNKNOWN [40174] (originated by UNKNOWN [40174])>
+                                                                            1  <on behalf of UNKNOWN [40178] (originated by UNKNOWN [40178])>
+                                                                          1  ??? (CoreSceneUnderstanding + 734284) [0x247f9544c]
+                                                                            1  <on behalf of UNKNOWN [40172] (originated by UNKNOWN [40172])>
+                                                                          1  ??? (CoreSceneUnderstanding + 734244) [0x247f95424]
+                                                                            1  <on behalf of UNKNOWN [40178] (originated by UNKNOWN [40178])>
+                                                                          1  ??? (CoreSceneUnderstanding + 733876) [0x247f952b4]
+                                                                            1  <on behalf of UNKNOWN [40172] (originated by UNKNOWN [40172])>
+                                                                        1  ??? (CoreSceneUnderstanding + 611724) [0x247f7758c]
+                                                                          1  ??? (CoreSceneUnderstanding + 574068) [0x247f6e274]
+                                                                            1  ??? (CoreSceneUnderstanding + 731424) [0x247f94920]
+                                                                              1  <on behalf of UNKNOWN [40178] (originated by UNKNOWN [40178])>
+                                                                  1  ??? (CoreSceneUnderstanding + 13092) [0x247ee5324]
+                                                                    1  -[NSString lowercaseStringWithLocale:] + 72 (Foundation + 11099956) [0x18b253f34]
+                                                                      1  CFStringLowercase + 684 (CoreFoundation + 264120) [0x188fab7b8]
+                                                                        1  CFUniCharMapCaseTo + 1048 (CoreFoundation + 453424) [0x188fd9b30]
+                                                                          1  <on behalf of UNKNOWN [40806] (originated by UNKNOWN [40806])>
+
+  Binary Images:
+           0x104c70000 -                ???  spotlightknowledged                                  <B35B5E38-D056-3478-B627-E9DD36E8F22C>  /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+           0x188bfd000 -        0x188c5207f  libxpc.dylib (3089.80.10)                            <3B264F68-2825-3790-8796-4B49581D6425>  /usr/lib/system/libxpc.dylib
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)                         <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                   <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f6b000 -        0x1894b42bf  com.apple.CoreFoundation 6.9 (4302)                  <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18a7be000 -        0x18b761c1f  com.apple.Foundation 6.9 (4302)                      <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x1987f6000 -        0x1989432bf  com.apple.CoreSpotlight 1.0 (2400.22.400)            <43AB53AF-3B6B-3A31-B0B3-F50A609A61F1>  /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+           0x247ee2000 -        0x247fe8cff  com.apple.CoreSceneUnderstanding 1.74.0 (1.74.0)     <1F892AA5-30B1-329D-A2E7-50AE11EF67EB>  /System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/Versions/A/CoreSceneUnderstanding
+           0x27470c000 -        0x27471691f  com.apple.SpotlightEmbedding 1.0 (2400.22.400)       <53C831C5-D14E-32CC-92DA-6B5B9F240CD9>  /System/Library/PrivateFrameworks/SpotlightEmbedding.framework/Versions/A/SpotlightEmbedding
+           0x27474a000 -        0x2748d895f  com.apple.SpotlightKnowledgeDaemon 1.0 (2400.22.400) <401C6270-981D-32AF-8CAE-F59B875D033A>  /System/Library/PrivateFrameworks/SpotlightKnowledgeDaemon.framework/Versions/A/SpotlightKnowledgeDaemon
+
+
+Powerstats for:   log
+UUID:             F571AEC6-417A-3223-9EC3-07A67F6151DA
+Path:             /usr/bin/log
+Codesigning ID:   com.apple.log
+Resource Coalition: 6 samples "com.apple.Terminal"(629)
+Architecture:     arm64
+Start time:       2026-03-15 16:36:34.569 -0400
+End time:         2026-03-15 16:38:44.461 -0400
+Num samples:      6 (30%)
+Primary state:    6 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, p-core
+User Activity:    6 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 6 samples on AC
+  6  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    6  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      6  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        6  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          6  _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x188d77fc4]
+            6  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+              6  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                6  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                  6  __94-[OSLogEventStream _activateStreamFromDate:toDate:useMemEffic:catalogCacheSize:dataCacheSize:]_block_invoke + 432 (LoggingSupport + 199328) [0x1b5829aa0]
+                    6  -[OSLogEventStream _activateStreamInRange:useMemEffic:catalogCacheSize:dataCacheSize:] + 588 (LoggingSupport + 200060) [0x1b5829d7c]
+                      6  -[_OSLogIndex enumerateEntriesInRange:options:usingCatalogFilter:catalogCacheSize:dataCacheSize:usingBlock:] + 680 (LoggingSupport + 136796) [0x1b581a65c]
+                        4  -[_OSLogIndexEnumerator enumerateTracepointsInRange:timesync:options:usingBlock:] + 4184 (LoggingSupport + 133348) [0x1b58198e4]
+                          4  -[_BaseTracepointBuffer enumerateEventsFromTime:to:options:usingBlock:] + 188 (LoggingSupport + 145244) [0x1b581c75c]
+                            4  __81-[_OSLogIndexEnumerator enumerateTracepointsInRange:timesync:options:usingBlock:]_block_invoke + 76 (LoggingSupport + 134088) [0x1b5819bc8]
+                              4  __108-[_OSLogIndex enumerateEntriesInRange:options:usingCatalogFilter:catalogCacheSize:dataCacheSize:usingBlock:]_block_invoke + 440 (LoggingSupport + 137320) [0x1b581a868]
+                                3  __86-[OSLogEventStream _activateStreamInRange:useMemEffic:catalogCacheSize:dataCacheSize:]_block_invoke + 152 (LoggingSupport + 200588) [0x1b5829f8c]
+                                  3  ??? (log + 106504) [0x1005be008]
+                                    1  ??? (log + 162584) [0x1005cbb18]
+                                      1  _compose_log_message + 836 (LoggingSupport + 38984) [0x1b5802848]
+                                        1  os_log_fmt_compose + 216 (LoggingSupport + 39596) [0x1b5802aac]
+                                          1  strcspn + 32 (libsystem_c.dylib + 74704) [0x188dc93d0]
+                                    1  ??? (log + 162796) [0x1005cbbec]
+                                      1  -[OSLogTermDumper puts:] + 48 (LoggingSupport + 174452) [0x1b5823974]
+                                    1  ??? (log + 162560) [0x1005cbb00]
+                                      1  ??? (log + 31228) [0x1005ab9fc]
+                                        1  -[OSLogEventProxy processImagePath] + 44 (LoggingSupport + 32720) [0x1b5800fd0]
+                                          1  _resolve_uuid_slow + 372 (LoggingSupport + 33108) [0x1b5801154]
+                                            1  +[NSString stringWithUTF8String:] + 72 (Foundation + 11089976) [0x18b251838]
+                                              1  __CFStringCreateImmutableFunnel3 + 2080 (CoreFoundation + 11732) [0x188f6ddd4]
+                                                1  __CFSearchStringROM + 68 (CoreFoundation + 13144) [0x188f6e358]
+                                1  __86-[OSLogEventStream _activateStreamInRange:useMemEffic:catalogCacheSize:dataCacheSize:]_block_invoke + 72 (LoggingSupport + 200508) [0x1b5829f3c]
+                                  1  -[NSCompoundPredicate evaluateWithObject:substitutionVariables:] + 244 (Foundation + 9953212) [0x18b13bfbc]
+                                    1  -[NSCompoundPredicateOperator evaluatePredicates:withObject:substitutionVariables:] + 360 (Foundation + 9954720) [0x18b13c5a0]
+                                      1  -[NSComparisonPredicate evaluateWithObject:substitutionVariables:] + 280 (Foundation + 9945096) [0x18b13a008]
+                                        1  -[NSBlockExpression expressionValueWithObject:context:] + 336 (Foundation + 11531508) [0x18b2bd4f4]
+                                          1  __61+[_OSLogPredicateCompiler expressionForOSLogEventProxyBlock:]_block_invoke + 80 (LoggingSupport + 154484) [0x1b581eb74]
+                                            1  -[OSLogEventProxy sender] + 16 (LoggingSupport + 90816) [0x1b580f2c0]
+                                              1  -[OSLogEventProxy senderImagePath] + 44 (LoggingSupport + 90884) [0x1b580f304]
+                                                1  _resolve_uuid_slow + 452 (LoggingSupport + 33188) [0x1b58011a4]
+                                                  1  uuidpath_resolve_fd + 164 (LoggingSupport + 55224) [0x1b58067b8]
+                                                    1  uuidpath_map_header_fd + 104 (LoggingSupport + 33856) [0x1b5801440]
+                                                      1  _os_trace_mmap_at + 40 (libsystem_trace.dylib + 52096) [0x188c5fb80]
+                                                        1  __openat + 8 (libsystem_kernel.dylib + 9628) [0x188eea59c]
+                        1  -[_OSLogIndexEnumerator enumerateTracepointsInRange:timesync:options:usingBlock:] + 2956 (LoggingSupport + 132120) [0x1b5819418]
+                          1  -[_OSLogEnumeratorCatalogSubchunk enumerateChunksUsingBlock:] + 160 (LoggingSupport + 192972) [0x1b58281cc]
+                            1  -[_OSLogChunkStore enumerateChunksInRange:usingBlock:] + 216 (LoggingSupport + 122944) [0x1b5817040]
+                              1  __54-[_OSLogChunkStore enumerateChunksInRange:usingBlock:]_block_invoke + 368 (LoggingSupport + 123428) [0x1b5817224]
+                                1  __61-[_OSLogEnumeratorCatalogSubchunk enumerateChunksUsingBlock:]_block_invoke + 140 (LoggingSupport + 193164) [0x1b582828c]
+                                  1  enumerateAndDecompressSubchunk + 440 (LoggingSupport + 28864) [0x1b58000c0]
+                                    1  __enumerateAndDecompressSubchunk_block_invoke + 56 (LoggingSupport + 29300) [0x1b5800274]
+                                      1  enumerateAndDecompressSubchunk + 132 (LoggingSupport + 28556) [0x1b57fff8c]
+                                        1  ___oie_advance_cursor_open_subchunk_block_invoke + 328 (LoggingSupport + 29668) [0x1b58003e4]
+                                          1  -[_BaseTracepointBuffer insertTracepoints:chunkOffset:chunkSetStartAddr:subchunk:options:] + 560 (LoggingSupport + 146816) [0x1b581cd80]
+                                            1  __90-[_BaseTracepointBuffer insertTracepoints:chunkOffset:chunkSetStartAddr:subchunk:options:]_block_invoke + 340 (LoggingSupport + 147272) [0x1b581cf48]
+                                              1  -[__NSOrderedSetM insertObject:atIndex:] + 212 (CoreFoundation + 1290340) [0x1890a6064]
+                                                1  CFBasicHashAddValue + 332 (CoreFoundation + 133804) [0x188f8baac]
+                                                  1  CFStringHashCharacters + 72 (CoreFoundation + 138432) [0x188f8ccc0]
+                        1  -[_OSLogIndexEnumerator enumerateTracepointsInRange:timesync:options:usingBlock:] + 2300 (LoggingSupport + 131464) [0x1b5819188]
+                          1  -[_OSLogCatalogFilter isKeptCatalog:] + 276 (LoggingSupport + 191528) [0x1b5827c28]
+                            1  _os_trace_str_map_for_each + 72 (LoggingSupport + 70448) [0x1b580a330]
+                              1  __37-[_OSLogCatalogFilter isKeptCatalog:]_block_invoke.42 + 68 (LoggingSupport + 191924) [0x1b5827db4]
+                                1  -[_OSLogCatalogFilter containsSubsystemSubstr:] + 160 (LoggingSupport + 191088) [0x1b5827a70]
+                                  1  -[NSString localizedStandardContainsString:] + 76 (Foundation + 11096184) [0x18b253078]
+                                    1  -[NSString rangeOfString:options:range:locale:] + 268 (Foundation + 11093288) [0x18b252528]
+                                      1  CFStringFindWithOptionsAndLocale + 3676 (CoreFoundation + 42108) [0x188f7547c]
+                                        1  objc_msgSend + 128 (libobjc.A.dylib + 39040) [0x188add880]
+
+  Binary Images:
+           0x1005a4000 -        0x1005f7fff  log (1815.80.2)                          <F571AEC6-417A-3223-9EC3-07A67F6151DA>  /usr/bin/log
+           0x188ad4000 -        0x188b274bb  libobjc.A.dylib (951.1)                  <9E66CFF2-3EBD-3242-8166-D5D0C204755B>  /usr/lib/libobjc.A.dylib
+           0x188c53000 -        0x188c7395f  libsystem_trace.dylib (1815.80.2)        <2CE5667A-97C5-35F3-8124-BB48185D0D3D>  /usr/lib/system/libsystem_trace.dylib
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)             <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188db7000 -        0x188e39047  libsystem_c.dylib (1725.40.4)            <EB569350-0696-3397-838E-0344948107C0>  /usr/lib/system/libsystem_c.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)      <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)       <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f6b000 -        0x1894b42bf  com.apple.CoreFoundation 6.9 (4302)      <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18a7be000 -        0x18b761c1f  com.apple.Foundation 6.9 (4302)          <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x1b57f9000 -        0x1b5885f1f  com.apple.LoggingSupport 1.0 (1815.80.2) <3B369836-295B-3C26-A2DA-A8036FDE4774>  /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+
+
+Powerstats for:   bash
+UUID:             C68EA7D0-1C27-3D6D-87C5-DD375A6F1D02
+Path:             /bin/bash
+Codesigning ID:   com.apple.bash
+Resource Coalition: 2 samples "com.apple.Terminal"(629)
+Architecture:     arm64
+Start time:       2026-03-15 16:37:50.822 -0400
+End time:         2026-03-15 16:37:51.131 -0400
+Num samples:      2 (10%)
+Primary state:    2 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, p-core
+User Activity:    2 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 2 samples on AC
+  2  start + 7184 (dyld + 36180) [0x188b61d54]
+    2  ??? (bash + 7152) [0x10407dbf0]
+      2  ??? (bash + 122624) [0x104099f00]
+        2  ??? (bash + 123880) [0x10409a3e8]
+          2  ??? (bash + 125744) [0x10409ab30]
+            1  ??? (bash + 129524) [0x10409b9f4]
+              1  ??? (bash + 242968) [0x1040b7518]
+                1  ??? (bash + 226108) [0x1040b333c]
+                  1  ??? (bash + 228232) [0x1040b3b88]
+                    1  ??? (bash + 227736) [0x1040b3998]
+                      1  ??? (bash + 228620) [0x1040b3d0c]
+                        1  ??? (bash + 230888) [0x1040b45e8]
+                          1  ??? (bash + 246644) [0x1040b8374]
+                            1  ??? (bash + 237916) [0x1040b615c]
+                              1  ??? (bash + 75200) [0x10408e5c0]
+                                1  ??? (bash + 125744) [0x10409ab30]
+                                  1  ??? (bash + 130840) [0x10409bf18]
+                                    1  ??? (bash + 139812) [0x10409e224]
+                                      1  ??? (bash + 125916) [0x10409abdc]
+                                        1  ??? (bash + 125588) [0x10409aa94]
+                                          1  ??? (bash + 136872) [0x10409d6a8]
+                                            1  ??? (bash + 123880) [0x10409a3e8]
+                                              1  ??? (bash + 125588) [0x10409aa94]
+                                                1  ??? (bash + 136872) [0x10409d6a8]
+                                                  1  ??? (bash + 123880) [0x10409a3e8]
+                                                    1  ??? (bash + 125588) [0x10409aa94]
+                                                      1  ??? (bash + 136872) [0x10409d6a8]
+                                                        1  ??? (bash + 123880) [0x10409a3e8]
+                                                          1  ??? (bash + 125588) [0x10409aa94]
+                                                            1  ??? (bash + 136872) [0x10409d6a8]
+                                                              1  ??? (bash + 123880) [0x10409a3e8]
+                                                                1  ??? (bash + 125588) [0x10409aa94]
+                                                                  1  ??? (bash + 125744) [0x10409ab30]
+                                                                    1  ??? (bash + 129524) [0x10409b9f4]
+                                                                      1  ??? (bash + 242968) [0x1040b7518]
+                                                                        1  ??? (bash + 226108) [0x1040b333c]
+                                                                          1  ??? (bash + 228232) [0x1040b3b88]
+                                                                            1  ??? (bash + 227736) [0x1040b3998]
+                                                                              1  ??? (bash + 228620) [0x1040b3d0c]
+                                                                                1  ??? (bash + 231584) [0x1040b48a0]
+                                                                                  1  ??? (bash + 230888) [0x1040b45e8]
+                                                                                    1  ??? (bash + 249288) [0x1040b8dc8]
+                                                                                      1  ??? (bash + 257016) [0x1040babf8]
+                                                                                        1  ??? (bash + 239328) [0x1040b66e0]
+                                                                                          1  wcslen + 4 (libsystem_c.dylib + 149828) [0x188ddb944]
+            1  ??? (bash + 130840) [0x10409bf18]
+              1  ??? (bash + 139812) [0x10409e224]
+                1  ??? (bash + 125916) [0x10409abdc]
+                  1  ??? (bash + 125588) [0x10409aa94]
+                    1  ??? (bash + 137120) [0x10409d7a0]
+                      1  ??? (bash + 123880) [0x10409a3e8]
+                        1  ??? (bash + 125744) [0x10409ab30]
+                          1  ??? (bash + 129524) [0x10409b9f4]
+                            1  ??? (bash + 241980) [0x1040b713c]
+                              1  ??? (bash + 231584) [0x1040b48a0]
+                                1  ??? (bash + 230888) [0x1040b45e8]
+                                  1  ??? (bash + 246644) [0x1040b8374]
+                                    1  ??? (bash + 237916) [0x1040b615c]
+                                      1  ??? (bash + 75200) [0x10408e5c0]
+                                        1  ??? (bash + 125744) [0x10409ab30]
+                                          1  ??? (bash + 130548) [0x10409bdf4]
+                                            1  ??? (bash + 164680) [0x1040a4348]
+                                              1  fork + 112 (libsystem_c.dylib + 146768) [0x188ddad50]
+                                                1  libSystem_atfork_parent + 32 (libSystem.B.dylib + 4632) [0x1989fc218]
+                                                  1  _malloc_fork_parent + 116 (libsystem_malloc.dylib + 70884) [0x188d324e4]
+                                                    1  _xzm_foreach_lock + 448 (libsystem_malloc.dylib + 175904) [0x188d4bf20]
+
+  Binary Images:
+           0x10407c000 -        0x104113fff  bash (142)                        <C68EA7D0-1C27-3D6D-87C5-DD375A6F1D02>  /bin/bash
+           0x188b59000 -        0x188bf8713  dyld (1340)                       <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x188d21000 -        0x188d6cc67  libsystem_malloc.dylib (792.80.2) <102061AD-AC62-30E9-A960-0CC2E38A2D5D>  /usr/lib/system/libsystem_malloc.dylib
+           0x188db7000 -        0x188e39047  libsystem_c.dylib (1725.40.4)     <EB569350-0696-3397-838E-0344948107C0>  /usr/lib/system/libsystem_c.dylib
+           0x1989fb000 -        0x1989fccf3  libSystem.B.dylib (1356)          <44B9EC51-9AC9-3D3B-A7F8-DEB02133130A>  /usr/lib/libSystem.B.dylib

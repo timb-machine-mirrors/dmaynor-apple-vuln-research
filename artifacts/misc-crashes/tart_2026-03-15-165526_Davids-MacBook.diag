@@ -1,0 +1,113 @@
+Date/Time:        2026-03-14 21:42:28.284 -0400
+End time:         2026-03-15 16:55:25.460 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 5DC0C896-B05A-4682-8438-972F555651C8
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+
+Command:          tart
+Path:             /opt/homebrew/*/tart.app/Contents/MacOS/tart
+Identifier:       org.cirruslabs.tart
+Version:          2.31.0 (???)
+Codesigning ID:   tart
+Team ID:          9M2P8L4D89
+Is First Party:   No
+Beta Identifier:  C5102CD8-20DA-5CEA-957F-72A54A63849D
+Resource Coalition: "com.apple.Terminal"(629)
+Architecture:     arm64
+Parent:           UNKNOWN [47926]
+PID:              47930
+
+Event:            disk writes
+Action taken:     none
+Writes:           34.37 GB of file backed memory dirtied over 69177 seconds (496.81 KB per second average), exceeding limit of 397.68 KB per second over 86400 seconds
+Writes limit:     34.36 GB
+Limit duration:   86400s
+Writes caused:    34.37 GB
+Writes duration:  69177s
+Duration:         69177.18s
+Duration Sampled: 123.10s (event starts 69053.89s before samples)
+Steps:            587 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 9.42% (505.98 MB / 5369.62 MB)
+
+Time Since Boot:  178732s
+Time Awake Since Boot: 93753s
+Time Since Wake:  16106s
+
+Total CPU Time:   56.110s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 0, Combined -> 2
+Free disk space:  289.79 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 66.83% (81008/121211)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  587  completeTaskAndRelease(swift::AsyncContext*, swift::SwiftError*) + 0 (libswift_Concurrency.dylib + 447516) [0x28839f41c]
+  587  specialized thunk for @escaping @convention(thin) @async () -> () + 0 (tart + 9826736) [0x10380b1b0]
+  587  specialized static Root.main() + 0 (tart + 9832272) [0x10380c750]
+  587  protocol witness for AsyncParsableCommand.run() in conformance Create + 0 (tart + 9401144) [0x1037a3338]
+  587  Create.run() + 0 (tart + 9392480) [0x1037a1160]
+  587  withTaskCancellationHandler<A>(operation:onCancel:isolation:) + 0 (libswift_Concurrency.dylib + 188636) [0x2883600dc]
+  587  partial apply for closure #1 in Create.run() + 0 (tart + 9402132) [0x1037a3714]
+  587  closure #1 in Create.run() + 0 (tart + 9397220) [0x1037a23e4]
+  587  VM.init(vmDir:ipswURL:diskSizeGB:diskFormat:network:additionalStorageDevices:directorySharingDevices:serialPorts:) + 0 (tart + 10007592) [0x103837428]
+  587  static VM.retrieveIPSW(remoteURL:) + 468 (tart + 10002124) [0x103835ecc]
+  587  NSFileHandle.write<A>(contentsOf:) + 944 (Foundation + 932672) [0x18a8a1b40]
+  587  specialized NSFileHandle.write<A>(contentsOf:) + 2080 (Foundation + 930288) [0x18a8a11f0]
+  587  write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+
+
+Powerstats for:   tart (Tart) [47930] [unique pid 247207]
+UUID:             D90A93D1-DD33-39F7-BD27-751DAF049D37
+Path:             /opt/homebrew/*/tart.app/Contents/MacOS/tart
+Identifier:       org.cirruslabs.tart
+Version:          2.31.0 (???)
+Codesigning ID:   tart
+Team ID:          9M2P8L4D89
+Is First Party:   No
+Beta Identifier:  C5102CD8-20DA-5CEA-957F-72A54A63849D
+Resource Coalition: 587 samples "com.apple.Terminal"(629)
+Architecture:     arm64
+Parent:           UNKNOWN [47926]
+UID:              501
+Footprint:        27.53 MB -> 334.53 MB (+307 MB) (max 1053.41 MB )
+Pageins:          3 pages
+Start time:       2026-03-15 16:53:22.176 -0400
+End time:         2026-03-15 16:55:25.277 -0400
+Num samples:      587 (100%)
+Num threads:      4
+Primary state:    587 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 587 samples Active
+Power Source:     0 samples on Battery, 587 samples on AC
+  587  completeTaskAndRelease(swift::AsyncContext*, swift::SwiftError*) + 0 (libswift_Concurrency.dylib + 447516) [0x28839f41c]
+    587  specialized thunk for @escaping @convention(thin) @async () -> () + 0 (tart + 9826736) [0x10380b1b0]
+      587  specialized static Root.main() + 0 (tart + 9832272) [0x10380c750]
+        587  protocol witness for AsyncParsableCommand.run() in conformance Create + 0 (tart + 9401144) [0x1037a3338]
+          587  Create.run() + 0 (tart + 9392480) [0x1037a1160]
+            587  withTaskCancellationHandler<A>(operation:onCancel:isolation:) + 0 (libswift_Concurrency.dylib + 188636) [0x2883600dc]
+              587  partial apply for closure #1 in Create.run() + 0 (tart + 9402132) [0x1037a3714]
+                587  closure #1 in Create.run() + 0 (tart + 9397220) [0x1037a23e4]
+                  587  VM.init(vmDir:ipswURL:diskSizeGB:diskFormat:network:additionalStorageDevices:directorySharingDevices:serialPorts:) + 0 (tart + 10007592) [0x103837428]
+                    587  static VM.retrieveIPSW(remoteURL:) + 468 (tart + 10002124) [0x103835ecc]
+                      587  NSFileHandle.write<A>(contentsOf:) + 944 (Foundation + 932672) [0x18a8a1b40]
+                        587  specialized NSFileHandle.write<A>(contentsOf:) + 2080 (Foundation + 930288) [0x18a8a11f0]
+                          587  write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                            107  <p-core>
+
+  Binary Images:
+           0x102eac000 -        0x103c23fff  org.cirruslabs.tart 2.31.0 (0)         <D90A93D1-DD33-39F7-BD27-751DAF049D37>  /opt/homebrew/*/tart.app/Contents/MacOS/tart
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)    <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x18a7be000 -        0x18b761c1f  com.apple.Foundation 6.9 (4302)        <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x288332000 -        0x2883bb71f  libswift_Concurrency.dylib (6.2.4.1.4) <9910770A-7FB2-36CC-8370-971A86578FD7>  /usr/lib/swift/libswift_Concurrency.dylib
