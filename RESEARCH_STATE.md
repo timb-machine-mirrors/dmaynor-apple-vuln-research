@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-15
-## Current Phase: 35 — Privacy Boundary Testing — Keychain, Pasteboard, Spotlight & Process Sniffing
+## Current Phase: 36 — Network Hijack Validation, DiskArbitration DoS & Comprehensive Fingerprinting
 
 ---
 
@@ -937,3 +937,38 @@
 - [x] Test libproc for process details — proc_pidpath works for ALL processes regardless of UID (145 root daemon full paths visible). proc_pidinfo gated to same-UID only for detailed info.
 - [x] Enumerate process visibility — 579 processes, 38 unique UIDs, 145 root daemons with full paths. Process hierarchy, flags, comm names all visible cross-UID. Only detailed info (FDs, args, regions) gated.
 - [x] Document findings — KEY: Full daemon inventory (paths, PIDs, UIDs) from unprivileged. Same-UID FD paths leak (TCC.db). Cross-UID isolation works for detailed info but not enumeration.
+
+## Phase 36: Network Hijack Validation, DiskArbitration DoS & Comprehensive Fingerprinting
+## Current Phase: 36
+
+### 36.1 networksetup DNS/Proxy Hijack End-to-End Validation
+- [~] Validate DNS hijack — set DNS to attacker-controlled server, verify resolution changes system-wide
+- [ ] Validate web proxy hijack — set HTTP/HTTPS proxy, verify traffic routing
+- [ ] Test SOCKS proxy injection — set SOCKS proxy, verify application traffic routed
+- [ ] Test auto-proxy URL injection — set PAC URL, verify clients fetch and apply
+- [ ] Measure persistence — do settings survive reboot, user re-login, network change?
+- [ ] Document findings with E2E attack chain — findings/os/networksetup-hijack-validation.md
+
+### 36.2 DiskArbitration Eject DoS Impact Characterization
+- [ ] Characterize which disk types can be ejected — DMG, external USB, Time Machine, network shares
+- [ ] Test if eject of developer tools disk (Xcode DMG) disrupts build workflows
+- [ ] Test rapid mount+eject cycle DoS on removable media
+- [ ] Check if eject triggers data loss on volumes with pending writes
+- [ ] Document findings — findings/os/diskarbitration-eject-dos.md
+
+### 36.3 Combined Device Fingerprint PoC
+- [ ] Build aggregation tool combining: system_profiler (serial, UUID, MACs), Bonjour (network topology), keychain (WiFi history, accounts), Spotlight (app inventory, document search), process sniffing (daemon inventory), IOReport (hardware fuses, counters), SCDynamicStore (BSSID/SSID)
+- [ ] Calculate fingerprint entropy — how many bits of unique identification?
+- [ ] Test fingerprint stability across reboots and network changes
+- [ ] Document findings — findings/analysis/combined-device-fingerprint.md
+
+### 36.4 Vulnerability Catalog Update — Phases 33-35
+- [ ] Add V-036: networksetup DNS/proxy hijack (all writes from UID 501 without auth)
+- [ ] Add V-037: DiskArbitration unprivileged eject + claim
+- [ ] Add V-038: system_profiler comprehensive device fingerprint (49 data types, no TCC)
+- [ ] Add V-039: Keychain metadata leak (72 items, WiFi/BT/account history)
+- [ ] Add V-040: macOS clipboard monitoring (no TCC, no notification)
+- [ ] Add V-041: Spotlight full-text content search from unprivileged
+- [ ] Add V-042: scutil hostname modification without auth
+- [ ] Add V-043: CoreBluetooth/system_profiler BT device inventory bypass
+- [ ] Update catalog severity rankings and cross-platform applicability
