@@ -21,10 +21,16 @@ source "$REPO_DIR/scripts/task-supervisor.sh"
 # Cleanup stale supervised tasks from previous runs
 cleanup_stale 2>/dev/null || true
 
-consecutive_failures=0
+consecutive_failures=${LOOP_RESTART_FAILURES:-0}
 successful_since_push=0
 MAX_CONSECUTIVE_FAILURES=3
 BACKOFF_SECONDS=300
+
+# If re-execed from hot-reload, restore iteration counter
+if [[ -n "${LOOP_RESTART_ITERATION:-}" ]]; then
+    echo "[$(date)] ♻ Resumed from hot-reload at iteration $LOOP_RESTART_ITERATION"
+    unset LOOP_RESTART_ITERATION LOOP_RESTART_FAILURES
+fi
 
 mkdir -p "$LOG_DIR"
 
@@ -32,7 +38,7 @@ caffeinate -dims -w $$ &
 CAFFEINATE_PID=$!
 trap "kill $CAFFEINATE_PID 2>/dev/null; exit" EXIT INT TERM
 
-iteration=0
+iteration=${LOOP_RESTART_ITERATION:-0}
 
 echo "╔══════════════════════════════════════════════════════╗"
 echo "║  Research Loop — MacBook Neo (A18 Pro)              ║"
@@ -45,12 +51,32 @@ echo ""
 echo "[$(date)] Loop PID: $$ | caffeinate PID: $CAFFEINATE_PID"
 echo ""
 
+SELF_HASH=$(md5 -q "$0" 2>/dev/null || md5sum "$0" | awk '{print $1}')
+SUPERVISOR_HASH=$(md5 -q "$REPO_DIR/scripts/task-supervisor.sh" 2>/dev/null || echo "none")
+
 while true; do
     iteration=$((iteration + 1))
 
     if [[ "$MAX_ITERATIONS" -gt 0 ]] && [[ "$iteration" -gt "$MAX_ITERATIONS" ]]; then
         echo "[$(date)] Max iterations ($MAX_ITERATIONS) reached. Stopping."
         break
+    fi
+
+    # Hot-reload check: re-source supervisor if changed
+    NEW_SUPERVISOR_HASH=$(md5 -q "$REPO_DIR/scripts/task-supervisor.sh" 2>/dev/null || echo "none")
+    if [[ "$NEW_SUPERVISOR_HASH" != "$SUPERVISOR_HASH" ]]; then
+        echo "[$(date)] ♻ task-supervisor.sh changed — hot-reloading"
+        source "$REPO_DIR/scripts/task-supervisor.sh"
+        SUPERVISOR_HASH="$NEW_SUPERVISOR_HASH"
+    fi
+
+    # Hot-reload check: re-exec self if loop script changed
+    NEW_SELF_HASH=$(md5 -q "$REPO_DIR/scripts/research-loop-neo.sh" 2>/dev/null || md5sum "$REPO_DIR/scripts/research-loop-neo.sh" | awk '{print $1}')
+    if [[ "$NEW_SELF_HASH" != "$SELF_HASH" ]]; then
+        echo "[$(date)] ♻ research-loop-neo.sh changed — re-executing with current state"
+        export LOOP_RESTART_ITERATION="$iteration"
+        export LOOP_RESTART_FAILURES="$consecutive_failures"
+        exec "$REPO_DIR/scripts/research-loop-neo.sh" "$MAX_ITERATIONS" "$COOLDOWN"
     fi
 
     # Stash any dirty state, pull, then pop
