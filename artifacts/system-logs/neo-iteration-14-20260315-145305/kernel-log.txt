@@ -1,0 +1,5 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 14:53:17.272 Df kernel[0:11b30a] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
+2026-03-15 14:53:17.276 Df kernel[0:11b30b] sh[11274] triggered unnest of range 0x1ee000000->0x1f0000000 of DYLD shared region in VM map 0x3c001be4c61f9819. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+2026-03-15 14:53:17.282 Df kernel[0:11b30b] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 14:53:17.289 Df kernel[0:11b30c] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash

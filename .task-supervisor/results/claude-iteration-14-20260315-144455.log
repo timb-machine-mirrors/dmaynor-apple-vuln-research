@@ -1,0 +1,12 @@
+V&S.17 complete. Here's the summary:
+
+**V&S.17: Fresh Evidence Capture — All items done**
+
+| Task | Result |
+|------|--------|
+| JetsamEvent triage | Memory pressure (VM largest process), not security-relevant. Archived. |
+| V-036 networksetup | **7/7 vectors re-confirmed** — DNS, search domains, HTTP/HTTPS/SOCKS proxy, auto-proxy URL, state toggle. Zero auth dialogs on any vector. Timestamped evidence captured. |
+| V-003 IOAESAccelerator | **Still opens unprivileged** — `IOServiceOpen(type=0)` returns `KERN_SUCCESS` from UID 501, no entitlements. |
+| Chain 7 surveillance | **FULLY VALIDATED in combination** — all 5 primitives (sysctl write, IOPMAssertion, clipboard read, WiFi tracking, IOReport telemetry) work from a single ad-hoc signed process. 6/6 checks PASS. Chain status upgraded from "untested" to "FULLY CONFIRMED". |
+
+The research is now 3 commits ahead of origin. All V&S tasks through V&S.17 are complete. The top unreported findings (V-036, V-003) have fresh timestamped evidence ready for report preparation when you decide to proceed.
