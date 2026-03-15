@@ -3,7 +3,7 @@
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
 ## Last Updated: 2026-03-14
-## Current Phase: 26 — IOPMAssertion DoS, Sysctl Info Leaks & SEP Endpoint Expansion
+## Current Phase: 33 — Confused Deputy CLI Tools, USB-C PD Controller, CoreBluetooth & DiskArbitration
 
 ---
 
@@ -855,3 +855,33 @@
 
 ### 32.3 Vulnerability Catalog Update with Phases 30-31 Additions
 - [x] Updated catalog inline — V-005 writeconfig elevated to include 27 Settings .appex confused deputy cluster. V-006 Intelligence prefs elevated: runtime consumption CONFIRMED with zero validation, agenticPlannerZincUrl allows inference endpoint redirect. V-012 Bonjour MAC leak fully characterized
+
+## Phase 33: Confused Deputy CLI Tools, USB-C PD Controller, CoreBluetooth & DiskArbitration
+
+### 33.1 systemsetup/networksetup Confused Deputy Testing
+- [~] Test if systemsetup/networksetup can be invoked from unprivileged to perform writeconfig operations
+- [ ] Enumerate all systemsetup subcommands and which require auth vs succeed without
+- [ ] Enumerate all networksetup subcommands and which require auth vs succeed without
+- [ ] Test if any successful operations route through writeconfig XPC (privilege escalation via confused deputy)
+- [ ] Document findings
+
+### 33.2 AppleHPMUserClient USB-C PD Controller Deep Probe
+- [ ] Enumerate AppleHPMUserClient IOKit nodes, connection types, and selectors
+- [ ] Test unprivileged access — which selectors succeed?
+- [ ] Analyze USB-C PD raw address space read/write capability (ref: UARP Phase 28.3)
+- [ ] Test if PD controller operations can influence USB-C power negotiation or data role
+- [ ] Document findings
+
+### 33.3 CoreBluetooth High-Level API Attack Surface (Safe — No DEXT)
+- [ ] Enumerate CoreBluetooth framework APIs accessible without entitlements
+- [ ] Test CBCentralManager scanning — device discovery, service enumeration without BT permission
+- [ ] Test CBPeripheralManager — can unprivileged advertise BLE services?
+- [ ] Test L2CAP channel operations from unprivileged
+- [ ] Document findings
+
+### 33.4 DiskArbitration Unprivileged Disk Operations
+- [ ] Enumerate DiskArbitration framework APIs — mount, unmount, claim, rename
+- [ ] Test if DADiskMount/DADiskUnmount succeed from unprivileged on non-system volumes
+- [ ] Test DADiskClaim — can unprivileged claim exclusive access to a disk?
+- [ ] Check for race conditions in mount point path handling
+- [ ] Document findings
