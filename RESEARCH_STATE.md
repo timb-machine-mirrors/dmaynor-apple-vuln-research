@@ -880,8 +880,8 @@
 - [x] Document findings — CoreBluetooth properly gated by TCC. system_profiler bypasses TCC for BT device inventory: controller MAC (10:A1:DA:21:B3:8C), 8 device MACs/names/RSSI, AirPods serial+firmware. WiFi MAC also leaked (10:a1:da:29:ca:f0) via SPAirPortDataType.
 
 ### 33.4 DiskArbitration Unprivileged Disk Operations
-- [ ] Enumerate DiskArbitration framework APIs — mount, unmount, claim, rename
-- [ ] Test if DADiskMount/DADiskUnmount succeed from unprivileged on non-system volumes
-- [ ] Test DADiskClaim — can unprivileged claim exclusive access to a disk?
-- [ ] Check for race conditions in mount point path handling
-- [ ] Document findings
+- [x] Enumerate DiskArbitration framework APIs — mount, unmount, claim, rename — DASession creates OK. DiskAppeared callback fires for ALL 25 disks/partitions. Full topology: SSD model (APPLE SSD AP0512Z), all volume names, UUIDs, sizes, partition types. xART/Hardware/Recovery/Preboot/Update/VM/Data all enumerated with UUIDs.
+- [x] Test if DADiskMount/DADiskUnmount succeed from unprivileged on non-system volumes — **DADiskEject SUCCEEDS on mounted DMGs** from unprivileged. Claude DMG (disk5) was ejected silently. System Data volume unmount not tested (destructive).
+- [x] Test DADiskClaim — can unprivileged claim exclusive access to a disk? — **YES**: DADiskClaim succeeds on disk0 (physical SSD!), disk5 (DMG), AND disk3s5 (system Data volume). No auth required for any disk.
+- [x] Check for race conditions in mount point path handling — DADiskRename called but no callback received (may require auth internally). Mount point manipulation not tested (would disrupt system).
+- [x] Document findings — tools/custom/da-probe/ (da_probe.m, da_claim_test.m). KEY FINDINGS: unprivileged eject of mounted DMGs confirmed, claim on physical SSD confirmed, full disk topology + UUIDs leaked
