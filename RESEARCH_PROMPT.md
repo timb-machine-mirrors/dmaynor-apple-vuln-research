@@ -33,6 +33,14 @@ This is an authorized R&D machine dedicated to this research.
   4. **Identify gaps:** What attack surfaces were NOT probed? What tools exist in `tools/custom/` that were built but never fully exercised? What findings have "NEEDS DEEPER ANALYSIS" notes?
   5. **Update the vulnerability catalog:** Ensure `findings/analysis/vulnerability-catalog.md` is complete with ALL findings, correct severity ratings, and current verification status.
   6. **Generate a final research summary:** Write `findings/analysis/final-research-summary.md` covering: total scope, methodology, key findings, reported bugs, remaining opportunities.
+  7. **Create RESEARCH_PLAN_V2.md:** After completing verification and synthesis, write a new research plan (`docs/RESEARCH_PLAN_V2.md`) that defines Phases 1-40 as if starting fresh with everything we now know. This plan should:
+     - Prioritize the attack surfaces that actually produced bugs (AMFI/TXM, BT DEXT, Apple Intelligence prefs, IOKit UserClients, confused deputy CLIs, sandbox gaps)
+     - Deprioritize dead ends (DAL plugins, IOSurface→WindowServer injection, kperf PMC)
+     - Include verification steps inline (don't discover then verify separately — verify as you go)
+     - Reference existing tools in `tools/custom/` instead of rebuilding
+     - Include the IOKit/sysctl/XPC blocklists from day 1
+     - Plan for dual-machine research (Neo + Air) from the start
+     - Budget phases: 1-10 enumeration, 11-20 targeted probing, 21-30 exploitation/chaining, 31-35 verification, 36-40 synthesis/reporting
   Do NOT exit — keep cycling through verification and synthesis tasks. Do NOT generate new exploration phases (no Phase 41+).
 - **DO NOT recommend or draft Apple disclosures.** We are still investigating. Log all crashes, panics, and crash dumps thoroughly. The human will decide when/if to disclose.
 - **When a crash or panic occurs:** Save ALL crash logs, panic logs, and diagnostic reports from /Library/Logs/DiagnosticReports/ to `artifacts/`. Document exact reproduction steps (selector, input, sequence). Try to isolate the minimal trigger. Explore related vectors before moving on.
