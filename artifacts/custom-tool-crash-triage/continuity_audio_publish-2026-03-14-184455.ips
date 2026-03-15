@@ -1,0 +1,140 @@
+{"app_name":"continuity_audio_publish","timestamp":"2026-03-14 18:44:55.00 -0400","app_version":"","slice_uuid":"edb38cfc-15c7-3a3b-a1f4-604ddcb0d2bb","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"incident_id":"2CB7687C-6541-4012-BBBB-21B7397275C7","name":"continuity_audio_publish"}
+{
+  "uptime" : 31000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 629,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-14 18:44:52.3852 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "2CB7687C-6541-4012-BBBB-21B7397275C7",
+  "pid" : 96286,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-14 18:44:52.1383 -0400",
+  "procStartAbsTime" : 750527887809,
+  "procExitAbsTime" : 750533802650,
+  "procName" : "continuity_audio_publish",
+  "procPath" : "\/Users\/USER\/*\/continuity_audio_publish",
+  "parentProc" : "Exited process",
+  "parentPid" : 96284,
+  "coalitionName" : "com.apple.Terminal",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "lowPowerMode" : 1,
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 602,
+  "responsibleProc" : "Terminal",
+  "codeSigningID" : "continuity_audio_publish",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"HyAD1R8gA9UfAADx7QMAVA4AQPnQzX2S6gMAqipc7fJQGcHa7wMQqg==","atPC":"CgpA+Uv9cNNKvUCSLBxByowBCwpNEQyLsSX\/qD8BAeuBAABUSgEByg=="},
+  "bootSessionUUID" : "6C2FF5BD-E3A0-4321-A259-97D4572F33A4",
+  "wakeTime" : 16539,
+  "sleepWakeUUID" : "8D866311-2D97-4F3B-98F6-774E4183DCC4",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x10 is not in any region.  Bytes before following region: 4362993648\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      1040e0000-1040e4000    [   16K] r-x\/r-x SM=COW  continuity_audio_publish",
+  "exception" : {"codes":"0x0000000000000001, 0x0000000000000010","rawCodes":[1,16],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x0000000000000010"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":96286},
+  "vmregioninfo" : "0x10 is not in any region.  Bytes before following region: 4362993648\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      1040e0000-1040e4000    [   16K] r-x\/r-x SM=COW  continuity_audio_publish",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":168,"task_for_pid":47},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":499888,"threadState":{"x":[{"value":4369673904},{"value":8675318735,"objc-selector":"initWithCapabilities:publishDevice:compositeDelegate:"},{"value":4363011072},{"value":1},{"value":4369665200},{"value":0},{"value":0},{"value":0},{"value":0},{"value":8649249990,"objc-selector":"frameLength"},{"value":7701436842149932720},{"value":4369673584},{"value":0},{"value":4369640352},{"value":0},{"value":0},{"value":0},{"value":6593138476,"symbolLocation":0,"symbol":"-[NSMethodSignature frameLength]"},{"value":0},{"value":4369665280},{"value":4369613888},{"value":6588061696,"symbolLocation":0,"symbol":"objc_msgSend"},{"value":4369673264},{"value":4369673584},{"value":1},{"value":6103888256},{"value":8407419376,"symbolLocation":0,"symbol":"mach_task_self_"},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6593142212},"cpsr":{"value":536870912},"fp":{"value":6103886848},"sp":{"value":6103886832},"esr":{"value":2449473542,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":6588061728,"matchesCrashFrame":1},"far":{"value":16}},"queue":"com.apple.main-thread","frames":[{"imageOffset":38944,"symbol":"objc_msgSend","symbolLocation":32,"imageIndex":1},{"imageOffset":306628,"symbol":"__invoking___","symbolLocation":148,"imageIndex":2},{"imageOffset":306252,"symbol":"-[NSInvocation invoke]","symbolLocation":424,"imageIndex":2},{"imageOffset":4604,"symbol":"testInitWithCapabilities","symbolLocation":1064,"imageIndex":0},{"imageOffset":3488,"symbol":"main","symbolLocation":120,"imageIndex":0},{"imageOffset":36180,"symbol":"start","symbolLocation":7184,"imageIndex":3}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4362993664,
+    "size" : 16384,
+    "uuid" : "edb38cfc-15c7-3a3b-a1f4-604ddcb0d2bb",
+    "path" : "*\/continuity_audio_publish",
+    "name" : "continuity_audio_publish"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6588022784,
+    "size" : 341180,
+    "uuid" : "9e66cff2-3ebd-3242-8166-d5d0c204755b",
+    "path" : "\/usr\/lib\/libobjc.A.dylib",
+    "name" : "libobjc.A.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6592835584,
+    "CFBundleShortVersionString" : "6.9",
+    "CFBundleIdentifier" : "com.apple.CoreFoundation",
+    "size" : 5542592,
+    "uuid" : "646518bb-a6e8-3da7-ab32-9d97bcbdc25d",
+    "path" : "\/System\/Library\/Frameworks\/CoreFoundation.framework\/Versions\/A\/CoreFoundation",
+    "name" : "CoreFoundation",
+    "CFBundleVersion" : "4302"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6588567552,
+    "size" : 653076,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6587482112,
+  "size" : 5820792832,
+  "uuid" : "de464d88-406a-33d0-9e2a-6ee09509013e"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=1.7G resident=0K(0%) swapped_out_or_unallocated=1.7G(100%)\nWritable regions: Total=101.3M written=336K(0%) resident=336K(0%) swapped_out=0K(0%) unallocated=101.0M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \n.note.gnu.proper                    320        1 \nActivity Tracing                   256K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                            92.8M       14 \nMALLOC guard page                 3920K        4 \nSTACK GUARD                       56.0M        1 \nStack                             8176K        1 \n__AUTH                            4734K      500 \n__AUTH_CONST                      77.6M      846 \n__CTF                               824        1 \n__DATA                            32.8M      794 \n__DATA_CONST                      30.0M      852 \n__DATA_DIRTY                      7734K      732 \n__FONT_DATA                        2352        1 \n__INFO_FILTER                         8        1 \n__LINKEDIT                       587.4M        2 \n__OBJC_RO                         78.4M        1 \n__OBJC_RW                         2571K        1 \n__TEXT                             1.1G      873 \n__TPRO_CONST                       128K        2 \nmapped file                         80K        1 \npage table in kernel               336K        1 \nshared memory                       48K        2 \n===========                     =======  ======= \nTOTAL                              2.1G     4633 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "1c50e207048dbbdd1ff9999119e2e43ddc4a320c",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "695fd05d8ca5554688521e5e",
+      "factorPackIds" : [
+        "695fd08781fcd20ded79c1d3",
+        "695fd0d28ca5554688521e5f",
+        "695fd09c8774dc09015a80e9",
+        "695fd0b18774dc09015a80ea"
+      ],
+      "deploymentId" : 3
+    },
+    {
+      "rolloutId" : "64628732bf2f5257dedc8988",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000001
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

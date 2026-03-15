@@ -1,0 +1,130 @@
+{"app_name":"idle_test2","timestamp":"2026-03-14 18:56:41.00 -0400","app_version":"","slice_uuid":"ed07c352-b738-3d06-8664-2c583075cb79","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"incident_id":"E86B74FF-F32E-4529-A04C-C67B617AFA41","name":"idle_test2"}
+{
+  "uptime" : 31000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 629,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-14 18:56:40.2119 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "E86B74FF-F32E-4529-A04C-C67B617AFA41",
+  "pid" : 97762,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-14 18:56:39.9332 -0400",
+  "procStartAbsTime" : 767514984309,
+  "procExitAbsTime" : 767521544582,
+  "procName" : "idle_test2",
+  "procPath" : "\/private\/tmp\/idle_test2",
+  "parentProc" : "Exited process",
+  "parentPid" : 97756,
+  "coalitionName" : "com.apple.Terminal",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "lowPowerMode" : 1,
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 602,
+  "responsibleProc" : "Terminal",
+  "codeSigningID" : "idle_test2",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"AGAfkYXFNNCl4BGR5jMAkQIAgNIDAIDSBACA0vn3\/ZdzAAC06A9AuQ==","atPC":"aAIAuf17Qqn0T0Gp\/8MAkf8PX9Z\/IwPV\/0MB0fhfAan2VwKp9E8DqQ=="},
+  "bootSessionUUID" : "6C2FF5BD-E3A0-4321-A259-97D4572F33A4",
+  "wakeTime" : 17246,
+  "sleepWakeUUID" : "8D866311-2D97-4F3B-98F6-774E4183DCC4",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x1e is not in any region.  Bytes before following region: 4332797922\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      102414000-102418000    [   16K] r-x\/r-x SM=COW  \/tmp\/idle_test2",
+  "exception" : {"codes":"0x0000000000000001, 0x000000000000001e","rawCodes":[1,30],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x000000000000001e"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":97762},
+  "vmregioninfo" : "0x1e is not in any region.  Bytes before following region: 4332797922\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      102414000-102418000    [   16K] r-x\/r-x SM=COW  \/tmp\/idle_test2",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":180,"task_for_pid":48},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":508453,"threadState":{"x":[{"value":3758097089},{"value":1681},{"value":1681},{"value":3},{"value":4340436672},{"value":0},{"value":16140904092514910464},{"value":0},{"value":0},{"value":556985131846860832},{"value":4340410640},{"value":3},{"value":15572814216908207102},{"value":3363},{"value":52},{"value":9900033835179},{"value":10570229804755583024},{"value":5777},{"value":0},{"value":30},{"value":8407405256,"symbolLocation":0,"symbol":"lsl::sMemoryManagerBuffer"},{"value":8404602320,"symbolLocation":3376,"symbol":"lsl::sPoolBytes"},{"value":18446744073709551600},{"value":8407419360,"symbolLocation":0,"symbol":"vm_page_mask"},{"value":1},{"value":6134084096},{"value":8407419376,"symbolLocation":0,"symbol":"mach_task_self_"},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6663686788},"cpsr":{"value":1610612736},"fp":{"value":6134083408},"sp":{"value":6134083376},"esr":{"value":2449473606,"description":"(Data Abort) byte write Translation fault"},"pc":{"value":6663686796,"matchesCrashFrame":1},"far":{"value":30}},"queue":"com.apple.main-thread","frames":[{"imageOffset":596620,"symbol":"IOPMAssertionDeclareNotificationEvent","symbolLocation":76,"imageIndex":1},{"imageOffset":2224,"symbol":"main","symbolLocation":584,"imageIndex":0},{"imageOffset":36180,"symbol":"start","symbolLocation":7184,"imageIndex":2}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4332797952,
+    "size" : 16384,
+    "uuid" : "ed07c352-b738-3d06-8664-2c583075cb79",
+    "path" : "\/tmp\/idle_test2",
+    "name" : "idle_test2"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6663090176,
+    "CFBundleShortVersionString" : "2.0.2",
+    "CFBundleIdentifier" : "com.apple.framework.IOKit",
+    "size" : 960064,
+    "uuid" : "d3872802-a97b-3b16-b110-3828cd151702",
+    "path" : "\/System\/Library\/Frameworks\/IOKit.framework\/Versions\/A\/IOKit",
+    "name" : "IOKit"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6588567552,
+    "size" : 653076,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6587482112,
+  "size" : 5820792832,
+  "uuid" : "de464d88-406a-33d0-9e2a-6ee09509013e"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=869.5M resident=0K(0%) swapped_out_or_unallocated=869.5M(100%)\nWritable regions: Total=89.3M written=240K(0%) resident=240K(0%) swapped_out=0K(0%) unallocated=89.0M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                            80.8M       11 \nMALLOC guard page                 3664K        4 \nSTACK GUARD                       56.0M        1 \nStack                             8176K        1 \n__AUTH                            1310K      147 \n__AUTH_CONST                      17.1M      338 \n__CTF                               824        1 \n__DATA                            4104K      294 \n__DATA_CONST                      15.1M      338 \n__DATA_DIRTY                      1301K      282 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       587.4M        2 \n__OBJC_RO                         78.4M        1 \n__OBJC_RW                         2571K        1 \n__TEXT                           282.2M      347 \n__TPRO_CONST                       128K        2 \nmapped file                         80K        1 \npage table in kernel               240K        1 \nshared memory                       48K        2 \n===========                     =======  ======= \nTOTAL                              1.1G     1777 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "4c8513ca38b714b83e1f09bbbf4a31c1deb91888",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "695fd05d8ca5554688521e5e",
+      "factorPackIds" : [
+        "695fd08781fcd20ded79c1d3",
+        "695fd0d28ca5554688521e5f",
+        "695fd09c8774dc09015a80e9",
+        "695fd0b18774dc09015a80ea"
+      ],
+      "deploymentId" : 3
+    },
+    {
+      "rolloutId" : "64628732bf2f5257dedc8988",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000001
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}

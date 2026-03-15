@@ -1,0 +1,140 @@
+{"app_name":"mediaremote_listener","timestamp":"2026-03-14 20:41:29.00 -0400","app_version":"","slice_uuid":"2593ecc4-a927-3742-9ac2-7ce537360fa4","build_version":"","platform":1,"share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.3.2 (25D2140)","roots_installed":0,"incident_id":"D8EFF60A-CA3C-4436-8C0F-4E5E6AF91410","name":"mediaremote_listener"}
+{
+  "uptime" : 38000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 629,
+  "osVersion" : {
+    "train" : "macOS 26.3.2",
+    "build" : "25D2140",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-03-14 20:41:28.6802 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "D8EFF60A-CA3C-4436-8C0F-4E5E6AF91410",
+  "pid" : 20126,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-03-14 20:41:24.4101 -0400",
+  "procStartAbsTime" : 918342529371,
+  "procExitAbsTime" : 918444986966,
+  "procName" : "mediaremote_listener",
+  "procPath" : "\/Users\/USER\/*\/mediaremote_listener",
+  "parentProc" : "Exited process",
+  "parentPid" : 20124,
+  "coalitionName" : "com.apple.Terminal",
+  "crashReporterKey" : "D1DE7106-500D-6671-5ABC-1137BFE8FCE7",
+  "lowPowerMode" : 1,
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 602,
+  "responsibleProc" : "Terminal",
+  "codeSigningID" : "mediaremote_listener",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570556929,
+  "codeSigningValidationCategory" : 10,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"cX3k8hEKH9dhAz3wIeAJkX4HABQ\/4wAUKA4AFMADX9YAAADqzf\/\/VA==","atPC":"EABA+RGufZIxEkD5kf0XNvD+BzYR\/nfT8f7\/tBEg4NIRAhGrYv7\/VA=="},
+  "bootSessionUUID" : "6C2FF5BD-E3A0-4321-A259-97D4572F33A4",
+  "wakeTime" : 23535,
+  "sleepWakeUUID" : "8D866311-2D97-4F3B-98F6-774E4183DCC4",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x120a8 is not in any region.  Bytes before following region: 4378074968\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      104f54000-104f64000    [   64K] r-x\/r-x SM=COW  mediaremote_listener",
+  "exception" : {"codes":"0x0000000000000001, 0x00000000000120a8","rawCodes":[1,73896],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x00000000000120a8"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":20126},
+  "vmregioninfo" : "0x120a8 is not in any region.  Bytes before following region: 4378074968\n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      __TEXT                      104f54000-104f64000    [   64K] r-x\/r-x SM=COW  mediaremote_listener",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":180,"task_for_pid":48},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 0,
+  "threads" : [{"triggered":true,"id":634668,"threadState":{"x":[{"value":73896},{"value":8407431680,"symbolLocation":0,"symbol":"_dispatch_main_q"},{"value":6088731240},{"value":73896},{"value":4378192704},{"value":6088725568},{"value":10},{"value":18446726482597246976},{"value":7126605732,"symbolLocation":0,"symbol":"MRMediaRemoteGetNowPlayingApplicationDisplayName"},{"value":4384549360},{"value":8407419744,"symbolLocation":0,"symbol":"_NSConcreteStackBlock"},{"value":1099511627776},{"value":4294967293},{"value":0},{"value":0},{"value":0},{"value":6588054040,"symbolLocation":0,"symbol":"objc_retain"},{"value":8430180720},{"value":0},{"value":6088731240},{"value":8407431680,"symbolLocation":0,"symbol":"_dispatch_main_q"},{"value":0},{"value":18446744073709551600},{"value":8407419360,"symbolLocation":0,"symbol":"vm_page_mask"},{"value":1},{"value":6088733056},{"value":8407419376,"symbolLocation":0,"symbol":"mach_task_self_"},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":7126605488},"cpsr":{"value":0},"fp":{"value":6088725552},"sp":{"value":6088725472},"esr":{"value":2449473542,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":6588054048,"matchesCrashFrame":1},"far":{"value":73896}},"queue":"com.apple.main-thread","frames":[{"imageOffset":31264,"symbol":"objc_retain","symbolLocation":8,"imageIndex":1},{"imageOffset":1248944,"symbol":"MRMediaRemoteGetNowPlayingApplicationDisplayNameForClient","symbolLocation":44,"imageIndex":2},{"imageOffset":12328,"symbol":"main","symbolLocation":9984,"imageIndex":0},{"imageOffset":36180,"symbol":"start","symbolLocation":7184,"imageIndex":3}]},{"id":634678,"frames":[],"threadState":{"x":[{"value":6089289728},{"value":5903},{"value":6088753152},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6089289728},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6592555924},"far":{"value":0}}},{"id":634679,"frames":[],"threadState":{"x":[{"value":6089863168},{"value":8195},{"value":6089326592},{"value":0},{"value":409604},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6089863168},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6592555924},"far":{"value":0}}},{"id":634681,"frames":[],"threadState":{"x":[{"value":6090436608},{"value":0},{"value":6089900032},{"value":0},{"value":278532},{"value":18446744073709551615},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":0},"cpsr":{"value":0},"fp":{"value":0},"sp":{"value":6090436608},"esr":{"value":0},"pc":{"value":6592555924},"far":{"value":0}}}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64",
+    "base" : 4378148864,
+    "size" : 65536,
+    "uuid" : "2593ecc4-a927-3742-9ac2-7ce537360fa4",
+    "path" : "*\/mediaremote_listener",
+    "name" : "mediaremote_listener"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6588022784,
+    "size" : 341180,
+    "uuid" : "9e66cff2-3ebd-3242-8166-d5d0c204755b",
+    "path" : "\/usr\/lib\/libobjc.A.dylib",
+    "name" : "libobjc.A.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 7125356544,
+    "CFBundleShortVersionString" : "1.0",
+    "CFBundleIdentifier" : "com.apple.MediaRemote",
+    "size" : 4213184,
+    "uuid" : "17eea984-d5b9-343b-9848-44a685308626",
+    "path" : "\/System\/Library\/PrivateFrameworks\/MediaRemote.framework\/Versions\/A\/MediaRemote",
+    "name" : "MediaRemote",
+    "CFBundleVersion" : "1"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6588567552,
+    "size" : 653076,
+    "uuid" : "044cd67e-3a0a-3ca4-8bb3-a9687d5328fe",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  }
+],
+  "sharedCache" : {
+  "base" : 6587482112,
+  "size" : 5820792832,
+  "uuid" : "de464d88-406a-33d0-9e2a-6ee09509013e"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=928.8M resident=0K(0%) swapped_out_or_unallocated=928.8M(100%)\nWritable regions: Total=102.9M written=336K(0%) resident=336K(0%) swapped_out=0K(0%) unallocated=102.6M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nKernel Alloc Once                   32K        1 \nMALLOC                            92.8M       14 \nMALLOC guard page                 3296K        4 \nSTACK GUARD                       56.1M        4 \nStack                             9808K        4 \n__AUTH                            1540K      186 \n__AUTH_CONST                      28.9M      407 \n__CTF                               824        1 \n__DATA                            5695K      363 \n__DATA_CONST                      20.0M      410 \n__DATA_DIRTY                      1540K      345 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       587.4M        2 \n__OBJC_RO                         78.4M        1 \n__OBJC_RW                         2571K        1 \n__TEXT                           341.4M      421 \n__TPRO_CONST                       128K        2 \nmapped file                       32.9M        3 \npage table in kernel               336K        1 \nshared memory                       80K        4 \n===========                     =======  ======= \nTOTAL                              1.2G     2176 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.main-thread"
+  }
+},
+  "logWritingSignature" : "c85ae2d630ad2fade0b18db4f88d3525850d4fbe",
+  "bug_type" : "309",
+  "roots_installed" : 0,
+  "trmStatus" : 1,
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "695fd05d8ca5554688521e5e",
+      "factorPackIds" : [
+        "695fd08781fcd20ded79c1d3",
+        "695fd0d28ca5554688521e5f",
+        "695fd09c8774dc09015a80e9",
+        "695fd0b18774dc09015a80ea"
+      ],
+      "deploymentId" : 3
+    },
+    {
+      "rolloutId" : "64628732bf2f5257dedc8988",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000001
+    }
+  ],
+  "experiments" : [
+
+  ]
+}
+}
