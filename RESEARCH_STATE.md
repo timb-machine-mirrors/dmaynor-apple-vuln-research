@@ -798,3 +798,23 @@
 - [x] Test what private data is exposed via MRMediaRemoteRegisterForNowPlayingNotifications — playback state, app PID, route info. 5-6 pickable audio routes including AXSpeech TTS and hearing aid UIDs exposed. CopyPickableRoutesForCategory(>0) segfaults
 - [x] Check if AirPlay device enumeration reveals network topology from unprivileged — YES: Bonjour scan reveals Apple TV "Entertainment Room" (AppleTV14,1) at 192.168.0.46, WiFi MAC (82:0F:0F:78:35:7B), BT MAC (69:1F:7C:7C:4F:F7), public key, OS version 26.3, feature flags. RAOP names embed MAC addresses. No TCC or entitlement needed
 - [x] Document findings — findings/os/mediaremote-listener-probe.md, 3 tools in tools/custom/mediaremote-probe/
+
+## Phase 30: Bonjour Network Recon, writeconfig Exploit Surface & Comprehensive Vulnerability Catalog
+
+### 30.1 Bonjour Service Enumeration — Full Network Topology Leak
+- [~] Enumerate ALL Bonjour service types discoverable from unprivileged — what devices, services, and metadata are exposed?
+- [ ] Test for sensitive data in TXT records (serial numbers, MAC addresses, firmware versions, device types)
+- [ ] Build network topology map from Bonjour alone — what can an unprivileged app learn about the local network?
+- [ ] Document findings
+
+### 30.2 writeconfig Allow-Default Sandbox Analysis
+- [ ] Analyze writeconfig binary — System Preferences helper with (allow default) sandbox
+- [ ] Identify what operations writeconfig performs and how it's triggered
+- [ ] Test if unprivileged can trigger writeconfig to perform privileged file operations
+- [ ] Document findings
+
+### 30.3 Comprehensive Vulnerability Catalog & Severity Ranking
+- [ ] Compile all confirmed vulnerabilities from Phases 1-29 into a structured catalog
+- [ ] Rank by severity (CVSS-like), exploitability, and cross-platform applicability
+- [ ] Identify top 10 findings worthy of further exploitation development
+- [ ] Document in findings/analysis/vulnerability-catalog.md
