@@ -233,6 +233,19 @@ When an autonomous research loop exhausts its defined tasks:
 - **Quality gate:** If >30% of findings in self-generated phases are LOW VALUE, stop immediately
 - **Rationale:** Neo loop generated 25 self-directed phases (10→34). Assessment showed 40% diminishing returns after Phase 26.
 
+### Task Supervisor Integration (Added 2026-03-15)
+
+The Neo research loop now runs with a **task supervisor** that provides:
+- **Timeout enforcement:** Per-task time limits prevent runaway research phases
+- **Partial capture:** If a task times out, partial findings are saved (not discarded)
+- **Health tracking:** Supervisor monitors loop health, logs to agent-monitor.log
+- **Auto-retry:** Failed tasks are retried once with fresh context before being marked failed
+- **Hot-reload:** Loop detects changes to scripts/ and re-execs without full restart
+
+The task supervisor wraps the existing research loop and does NOT modify SENTINEL's
+safety constraints. All IOKit blocklists, sysctl blocklists, and sandbox policies
+remain enforced at the inner loop level.
+
 ---
 
 ## §1.28 Addendum: macOS Tool Selection Equivalence Groups

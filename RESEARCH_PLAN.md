@@ -1,4 +1,10 @@
-# Apple Silicon Vulnerability Research — Master Plan
+# Apple Silicon Vulnerability Research — Master Plan (V1, Pre-Research)
+
+> **Note:** This is the v1 research plan, written before the campaign began on 2026-03-12.
+> A hindsight-optimized **RESEARCH_PLAN_V2.md** will be auto-generated after Phase 40
+> (the autonomous loop phase cap). V2 will incorporate lessons learned from 36+ phases
+> of execution, including which attack surfaces yielded results, which were dead ends,
+> and the optimal ordering for future campaigns.
 
 ## Overview
 
@@ -6,7 +12,7 @@
 
 **Targets:**
 - MacBook Neo — Apple A18 Pro (t8140), 8GB, macOS 26 Tahoe (25D2140) — PRIMARY
-- MacBook Air — Apple M5 (T8142), 24GB, macOS 26.3.1 (25D2128) — BASELINE/COMPARISON
+- MacBook Air — Apple M5 (T8142), 24GB, macOS 26.3.1 (25D2128) — BASELINE/COMPARISON (**Original bricked by TXM panic; replacement acquired, not yet set up**)
 
 **Key insight:** A18 Pro is identical silicon to iPhone 16 Pro. MacBook Neo removes guardrails (no app sandbox, dtrace/lldb available, SIP can be disabled, DriverKit debuggable in userspace).
 
@@ -309,9 +315,13 @@ See `findings-air-m5/hw/bt-m5-critical-correction.md`.
 
 ---
 
-## Phase 9: Report & Disclosure Preparation
+## Phase 9: Report & Disclosure Preparation ✅ PARTIALLY COMPLETE
 
-**DO NOT START WITHOUT EXPLICIT HUMAN APPROVAL.**
+**4 reports submitted to Apple Security Research on 2026-03-14:**
+1. TXM kernel panic via AMFI sel 16 (CVSS 7.7) — bricked M5 Air
+2. BT DEXT kernel panic, 3 vectors (CVSS 7.5) — MT7932 only
+3. Apple Intelligence preference injection (CVSS 3.3) — debug keys in prod
+4. Siri XPC crash DoS, 3 services (CVSS 4.0)
 
 ### 9.1 Technical Write-up
 - [ ] Full vulnerability descriptions with root cause analysis

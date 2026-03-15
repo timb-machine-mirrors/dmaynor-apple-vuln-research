@@ -2,8 +2,13 @@
 
 ## Status
 
-Phase 4.2 (enumeration) is **COMPLETE**. The Air now runs its own research loop
-targeting Apple Centauri wireless deep dives, Thunderbolt 4, and MTE4 analysis.
+> **2026-03-15 UPDATE:** The original M5 Air was **bricked by a TXM kernel panic**
+> (AMFI selector 16 probe triggered SPTM GL0 fault, unrecoverable). It has been
+> returned to Apple. A **replacement Air has been acquired but is not yet set up**.
+> The instructions below are preserved for when the replacement is configured.
+
+Phase 4.2 (enumeration) was **COMPLETE** on the original unit before it was bricked.
+The replacement Air will need fresh setup before resuming research.
 
 ## Starting the Research Loop
 
@@ -71,7 +76,49 @@ See `RESEARCH_STATE_AIR.md` for the full task list:
 4. **Phase 8.6:** ANE comparison (M5 vs Neo access model)
 5. **Phase 6.4:** Apple Intelligence tool execution PoC (shared target)
 
-## Key Finding from Enumeration
+## Safety Warnings for Replacement Air Setup
+
+**CRITICAL: Apply these blocklists BEFORE running any autonomous research loop.**
+
+### TXM Panic Blocklist (IOKit)
+
+The following IOServiceOpen calls caused unrecoverable TXM panics on the original Air.
+These MUST be in RESEARCH_PROMPT_AIR.md before the loop starts:
+
+```
+IOKIT_BLOCKLIST = [
+    "AppleSunriseBluetooth",    # Kernel panic (IOUserServer.cpp:4295)
+    "AppleBluetoothModule",     # Same driver, different matching name
+    "AppleMobileFileIntegrity", # TXM kernel panic (code 0x1A) — BRICKED original Air
+    "*Sunrise*",                # All MediaTek Sunrise variants
+    "*HCI_IPC*",                # BT HCI transport channels
+]
+```
+
+### Sysctl Write Blocklist
+
+The original Air entered a boot loop after the loop wrote to `vm.panic_ws_crash`.
+These MUST be blocked:
+
+```
+SYSCTL_WRITE_BLOCKLIST = [
+    "vm.panic_ws_crash",            # Enables kernel panic on working set pressure
+    "kern.panic_on_*",              # Any panic trigger
+    "security.mac.sandbox.*",       # Global sandbox flags
+    "debug.toggle_address_reuse",   # Disables ASLR
+]
+```
+
+### Setup Checklist for Replacement
+
+1. Complete initial macOS setup, enable FileVault
+2. Install Xcode, Homebrew, research toolchain
+3. Clone apple-vuln-research repo
+4. Copy blocklists into RESEARCH_PROMPT_AIR.md BEFORE starting any loop
+5. Verify `csrutil status` shows SIP enabled
+6. Run enumeration baseline (Phases 1-3) before deep dives
+
+## Key Finding from Enumeration (Original Air)
 
 **The Neo BT bugs do NOT affect the Air.** The M5 uses Apple Centauri N1 (CentauriBeta.dext),
 not MediaTek Sunrise. CentauriBeta has NO `allow-any-userclient-access`, NO `test-driver`,

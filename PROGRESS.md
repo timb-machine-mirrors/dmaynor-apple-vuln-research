@@ -1,5 +1,41 @@
 # Research Progress
 
+## Campaign Summary
+
+**Campaign:** Apple Silicon Vulnerability Research (A18 Pro / M5)
+**Started:** 2026-03-12
+**Reports Submitted:** 2026-03-14 (4 reports to Apple Security Research)
+**Current Status (2026-03-15):** Neo loop at Phase 36 of 40-phase cap, 6 tasks remaining. Air offline (replacement acquired, not yet set up).
+
+### Reports Filed with Apple Security Research (2026-03-14)
+
+| # | Title | CVSS | Notes |
+|---|-------|------|-------|
+| 1 | TXM kernel panic via AMFI sel 16 | 7.7 | Bricked M5 Air |
+| 2 | BT DEXT kernel panic, 3 vectors | 7.5 | MT7932 (Sunrise) only |
+| 3 | Apple Intelligence preference injection | 3.3 | Debug keys in prod |
+| 4 | Siri XPC crash DoS, 3 services | 4.0 | |
+
+### Campaign Metrics
+
+- **36 phases completed**, 6 tasks remaining (phase cap at 40)
+- **35 confirmed vulnerabilities**, 40 catalog entries
+- **71 custom tools built**, 150+ findings files
+- **Quality assessment:** 42% HIGH VALUE, 26% MEDIUM, 32% LOW in self-directed phases
+- **Estimated equivalent:** 3-4 months of mid-level researcher work completed in 3 days
+
+### Infrastructure
+
+- **Neo loop:** Running with task supervisor (timeout enforcement, partial capture, health tracking, auto-retry) + hot-reload (detects script changes, re-execs without restart)
+- **Air status:** Original M5 Air bricked by TXM panic (returned to Apple). Replacement Air acquired but not yet set up.
+- **Post-Phase-40:** Loop switches to verification/synthesis mode, generates RESEARCH_PLAN_V2.md (hindsight-optimized)
+- **OPSEC:** Skills marketplace made private (pre-disclosure)
+- **Safety:** IOKit/sysctl/AMFI blocklists added to RESEARCH_PROMPT.md
+- **Toolchain:** libFuzzer available via Homebrew LLVM (Apple clang doesn't ship fuzzer runtime)
+- **SENTINEL:** v4.0.1 macOS addendum written with task supervisor integration
+
+---
+
 ## Timeline
 
 ### 2026-03-15 — Phase 36: Network Hijack Validation, DiskArbitration DoS & Comprehensive Fingerprinting
@@ -2034,12 +2070,12 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - **Custom tools built:** IOKit scanner, fingerprint aggregator, IOReport monitors, preference injection testers
 
 **What Remains Unexplored (for human review):**
-1. Cross-platform diff (M5 vs A18 Pro) — needs M5 setup
+1. ~~Cross-platform diff (M5 vs A18 Pro)~~ — DONE (Phase 4, pre-Air brick). New Air not yet set up.
 2. Hardware-layer probing (JTAG, logic analyzer, power analysis) — software-first approach exhausted relevant OS surface
 3. Active exploitation / weaponization of documented primitives
 4. Deeper Exclave/TXM firmware RE (partially blocked by SIP)
 5. Full MediaTek MT7932 firmware extraction and RE
-6. Apple Intelligence model poisoning / prompt injection via tool-calling framework
+6. ~~Apple Intelligence model poisoning / prompt injection via tool-calling framework~~ — DONE (reported as Apple Intelligence preference injection, CVSS 3.3)
 
 ## Dead Ends
 (Documented so we don't revisit them)

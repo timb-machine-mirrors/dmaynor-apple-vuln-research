@@ -46,7 +46,7 @@ State files:
 
 ## Hardware
 - **Target:** MacBook Neo (Mac17,5) — Apple A18 Pro (t8140), 6 cores (2P+4E), 8GB RAM, macOS 26 Tahoe (25D2140)
-- **Baselines:** MacBook Air M5 (clean, unopened), MacBook Air M3
+- **Baselines:** MacBook Air M5 (replacement unit — original bricked by TXM panic, returned to Apple; new unit acquired, not yet set up), MacBook Air M3
 - **Lab equipment:** Saleae 16/16, Rigol oscilloscope, Tigard, Bus Pirate v3/v5, Dreamscope
 
 ## Cross-Platform Research Strategy
@@ -57,15 +57,43 @@ The A18 Pro (t8140) is identical silicon to iPhone 16 Pro. MacBook Neo serves as
 - **Mac-only surfaces**: MediaTek MT7932 WiFi/BT (iPhone uses Broadcom)
 - **Strategy**: develop and test IOKit/Mach/kernel primitives on Mac where you have visibility, then assess iPhone applicability
 
-## Priority Attack Surfaces
-1. 240 unprotected UserClients (only 7 entitlements gate any)
-2. MediaTek MT7932 WiFi/BT (first MTK in Mac, test-driver entitlement in prod BT)
-3. Apple Intelligence (29+ services, 12+ daemons, tool-calling framework)
-4. Exclave framework (16+ services, active development)
-5. 21 DART units (all `dart,t8110` — single bug affects all coprocessors)
-6. ISP (67MB MMIO, 7 DARTs, firmware loads pre-kernel)
-7. Video codecs AVE2+AVD (1.6MB combined, historical targets)
-8. AGXDeviceUserClient (45 instances, complex GPU interface)
+## Reports Filed (2026-03-14)
+
+4 reports submitted to Apple Security Research:
+1. TXM kernel panic via AMFI sel 16 (CVSS 7.7) — bricked M5 Air
+2. BT DEXT kernel panic, 3 vectors (CVSS 7.5) — MT7932 only
+3. Apple Intelligence preference injection (CVSS 3.3) — debug keys in prod
+4. Siri XPC crash DoS, 3 services (CVSS 4.0)
+
+## Phase Cap & Loop Status
+
+- **Neo loop:** Phase 36 of 40 (cap), 6 tasks remaining
+- **Phase cap at 40:** After Phase 40, loop switches to verification/synthesis mode
+- **Post-Phase-40:** Auto-generates RESEARCH_PLAN_V2.md (hindsight-optimized)
+- **Quality:** 42% HIGH, 26% MEDIUM, 32% LOW in self-directed phases
+- **Output:** 71 custom tools, 150+ findings files, 35 confirmed vulnerabilities
+
+## Priority Attack Surfaces (Updated 2026-03-15)
+
+**Confirmed high-value (reports filed or bugs found):**
+1. MediaTek MT7932 BT — 3 kernel panic vectors, firmware upload path (REPORTED)
+2. Apple Intelligence preferences — 19 injectable prefs, debug keys in prod (REPORTED)
+3. AMFI/TXM — sel 16 panic, bricked Air (REPORTED)
+4. Siri XPC services — 3 crashable services (REPORTED)
+5. networksetup confused deputy — unprivileged DNS/proxy hijack, no auth dialog
+
+**Still under investigation:**
+6. 240 unprotected UserClients (only 7 entitlements gate any)
+7. Exclave framework (16+ services, alwaysonexclavesd unsandboxed root)
+8. 21 DART units (all `dart,t8110` — single bug affects all coprocessors)
+9. IOAESAccelerator — unkillable zombie DoS, cross-platform confirmed
+10. ANE DirectPathClient — any app access on Neo (entitlement-gated on Air)
+
+**Deprioritized (properly gated or limited impact):**
+- ISP (67MB MMIO, but ExclusiveAccess locked by cameracaptured)
+- MT7932 WiFi IOCTLs (kernel-gated by IOUserNetworkWLAN despite allow-any-userclient-access)
+- Video codecs AVE2+AVD (limited surface from unprivileged)
+- AGXDeviceUserClient (complex but well-validated)
 
 ## Safety Rules
 - Don't brick the machine. Observe first, modify carefully.
