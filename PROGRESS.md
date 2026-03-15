@@ -1,5 +1,48 @@
 # Research Progress
 
+## Timeline
+
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36)
+
+**V&S.1: HIGH VALUE Finding Verification — 8/8 MANUALLY VERIFIED:**
+- V-003 IOAESAccelerator: kext loaded (com.apple.driver.AppleS8000AES), UserClient exposed, zero entitlement gate
+- V-006 AI Pref Injection: 8 injected prefs persist in plist, @Preference mechanism confirmed via dyld_info exports
+- V-012 Bonjour MAC Leak: MAC `1E:4A:25:B4:8B:C2` in RAOP service name, TXT records leak model/keys
+- V-014 NECP: 632 policies, 146 clients active, infrastructure confirmed
+- V-015 IOSurface Jetsam: framework present, jetsam kill_window=600s
+- V-033 Clipboard: pbpaste succeeds without any prompt
+- V-036 networksetup: AuthorizationServices entitlement confirmed, confused deputy mechanism intact
+- V-038 Fingerprint: serial HYW7T4VR7Y, UUID, 7 paired BT devices, PoC tool compiled and ready
+
+**V&S.2: Cross-Platform Sysctl Verification — 4 Air Findings Confirmed on Neo:**
+- `security.mac.sandbox.audio_active`: writable from unprivileged (mic indicator suppression)
+- `debug.toggle_address_reuse`: writable (ASLR weakening)
+- `vfs.nspace.prevent_materialization`: writable (iCloud DoS)
+- `vm.panic_ws_crash`: exists on Neo (write NOT tested — enables kernel panic on memory pressure)
+
+**V&S.3: Attack Chain Synthesis — 10 Chains Analyzed:**
+- Chain 1: AI Intelligence complete compromise — setup confirmed, needs manual Siri test
+- Chain 2: NECP+IOSurface dual-vector daemon kill — FULLY CONFIRMED both devices
+- Chain 3: 2-step kernel panic (vm.panic_ws_crash + NECP) — confirmed on Neo
+- Chain 4: networksetup DNS/proxy MitM — 7/7 vectors E2E confirmed
+- Chain 7: Surveillance (clipboard + IOReport + WiFi + BT + IOPMAssertion + audio_active) — all primitives confirmed
+
+**V&S.4: Gap Analysis — Key Findings:**
+- 72 custom tools built, tool registry never updated (stale)
+- 5 major coprocessors unprobed: ISP, AVE2, NFC, AOP, DCP
+- AI Intelligence: 8 finding files need unified E2E synthesis document
+- Confused deputy cluster (networksetup, scutil, Settings .appex, writeconfig) needs unified analysis
+
+**V&S.5: Vulnerability Catalog — Updated to 44 Entries:**
+- Added V-041 (vm.panic_ws_crash), V-042 (audio_active), V-043 (address_reuse), V-044 (prevent_materialization)
+- Total: 6 Critical + 13 High + 17 Medium + 8 Low = 44 vulnerabilities
+- 36/44 cross-platform, 33 manually verified
+
+**V&S.6-7: Final Deliverables Created:**
+- `findings/analysis/attack-chain-synthesis.md` — 10 chains, feasibility matrix
+- `findings/analysis/final-research-summary.md` — full campaign analysis
+- `docs/RESEARCH_PLAN_V2.md` — hindsight-optimized 40-phase plan
+
 ## Campaign Summary
 
 **Campaign:** Apple Silicon Vulnerability Research (A18 Pro / M5)

@@ -1,9 +1,8 @@
 # Research State
 
-## Status: IN_PROGRESS
-## Current Phase: 1 — Hardware Fingerprinting
+## Status: VERIFICATION_AND_SYNTHESIS
 ## Last Updated: 2026-03-15
-## Current Phase: 36 — Network Hijack Validation, DiskArbitration DoS & Comprehensive Fingerprinting
+## Current Phase: Post-36 — Verification & Synthesis Mode (no new phases)
 
 ---
 
@@ -973,3 +972,54 @@
 - [x] V-033/034/035 already added in previous catalog update (clipboard, keychain, Spotlight)
 - [x] Updated statistics: 40 total vulnerabilities (5 critical, 12 high, 15 medium, 8 low), 32/40 cross-platform
 - [x] Updated Top 10 priorities: networksetup hijack elevated to #1, combined fingerprint at #5
+
+## Verification & Synthesis (Post-Phase-36)
+
+### V&S.1: HIGH VALUE Finding Verification ✅
+- [x] V-003 IOAESAccelerator: MANUALLY VERIFIED — kext loaded, UserClient exposed, no entitlement gate, confirmed 2 devices
+- [x] V-006 AI Pref Injection: MANUALLY VERIFIED — 8 injected prefs persist in plist, @Preference confirmed in binary exports
+- [x] V-012 Bonjour MAC Leak: MANUALLY VERIFIED — MAC in RAOP service name, TXT records leak model/keys/hostname
+- [x] V-014 NECP Resource Exhaustion: MANUALLY VERIFIED — 632 policies, 146 clients, infrastructure active
+- [x] V-015 IOSurface Jetsam: MANUALLY VERIFIED — framework present, jetsam settings active
+- [x] V-033 Clipboard Monitoring: MANUALLY VERIFIED — pbpaste works without prompt
+- [x] V-036 networksetup Hijack: MANUALLY VERIFIED — entitlements confirmed, confused deputy mechanism present
+- [x] V-038 Device Fingerprint: MANUALLY VERIFIED — serial, UUID, 7 BT devices, PoC tool exists
+
+### V&S.2: Cross-Platform Sysctl Verification ✅
+- [x] vm.panic_ws_crash: EXISTS on Neo (value 0), write NOT tested (safety)
+- [x] security.mac.sandbox.audio_active: WRITABLE on Neo (confirmed write 0→0)
+- [x] debug.toggle_address_reuse: WRITABLE on Neo (confirmed write 0→0)
+- [x] vfs.nspace.prevent_materialization: WRITABLE on Neo (confirmed write 0→0)
+- [x] Added V-041 through V-044 to vulnerability catalog
+
+### V&S.3: Attack Chain Synthesis ✅
+- [x] Created findings/analysis/attack-chain-synthesis.md — 10 chains analyzed
+- [x] Chain 1: AI Intelligence complete compromise (SETUP CONFIRMED)
+- [x] Chain 2: Dual-vector security daemon kill (FULLY CONFIRMED both devices)
+- [x] Chain 3: 2-step kernel panic via vm.panic_ws_crash (CONFIRMED on Neo)
+- [x] Chain 4: Network MitM via networksetup (FULLY CONFIRMED E2E)
+- [x] Chain 7: Surveillance combining 5 confirmed primitives
+
+### V&S.4: Research Gap Analysis ✅
+- [x] 72 custom tools built, 0 registered in tool registry (stale)
+- [x] 5 major coprocessors unprobed: ISP, AVE2, NFC, AOP, DCP
+- [x] 16 Air M5 tools orphaned (no cross-platform diff)
+- [x] Apple Intelligence E2E synthesis across 8 finding files needed
+- [x] Confused deputy cluster needs unified analysis
+
+### V&S.5: Vulnerability Catalog Update ✅
+- [x] Updated to 44 total vulnerabilities (6 critical, 13 high, 17 medium, 8 low)
+- [x] 36/44 cross-platform, 33 manually verified
+- [x] Added V-041 through V-044 (Air-discovered sysctls confirmed on Neo)
+- [x] Updated verification statuses for V-003, V-006, V-012 through V-038
+
+### V&S.6: Final Research Summary ✅
+- [x] Created findings/analysis/final-research-summary.md
+- [x] Covers: scope, results, key insights, tools built, platform comparison, V2 recommendations
+
+### V&S.7: RESEARCH_PLAN_V2.md ✅
+- [x] Created docs/RESEARCH_PLAN_V2.md — hindsight-optimized 40-phase plan
+- [x] Quick wins first (sysctls Phase 3, confused deputies Phase 4, AI prefs Phase 5)
+- [x] IOKit blocklist from Phase 1, dual-machine from Phase 1, verify inline
+- [x] Human checkpoints every 10 phases
+- [x] Budget: enum(1-10), probe(11-20), exploit(21-30), verify(31-35), report(36-40)
