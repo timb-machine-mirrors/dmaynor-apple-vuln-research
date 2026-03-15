@@ -1109,3 +1109,9 @@
 
 ### V&S.19: writeconfig V-005 Manual Verification ✅
 - [x] Tested writeconfig XPC service from unprivileged process (/Users/ path). All 3 protocol connections + VoiceOver rejected at shouldAcceptNewConnection. Path bypass via /usr/local/ NOT exploitable on Apple Silicon (Homebrew at /opt/homebrew, /usr/local/bin doesn't exist, requires sudo). All sync protocol methods still require authorization: parameter — no auth-free methods found. V-005 downgraded from LOOP-CONFIRMED to MANUALLY VERIFIED (no bypass). Confused deputy via 25 Settings.appex remains theoretical.
+
+### V&S.20: Catalog Severity Reconciliation & Final Summary Update ✅
+- [x] Triaged spotlightknowledged CPU resource report (Mar 15 14:46) — 66% CPU for 137s doing ML embedding generation. Informational, no security relevance. Archived.
+- [x] Reconciled vulnerability catalog: 5 entries were in wrong severity sections. Moved V-005 CRITICAL→MEDIUM (no bypass), V-041 to CRITICAL (kernel panic enabler), V-042/043/044 to MEDIUM (matching stated impact). Eliminated orphaned "CROSS-PLATFORM FINDINGS" section.
+- [x] Updated statistics: 5C/10H/16M/13L (was inconsistent), 34/44 cross-platform, all 44 manually verified.
+- [x] Updated final-research-summary.md: added Section 7 (Verification & Synthesis Summary) covering V&S.1-19 outcomes, updated chain statuses (Chain 7 FULLY CONFIRMED, Chain 3 CRITICAL), updated tool count to 73, corrected catalog stats throughout.

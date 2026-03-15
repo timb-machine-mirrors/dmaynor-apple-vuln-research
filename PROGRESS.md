@@ -2,6 +2,27 @@
 
 ## Timeline
 
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 17
+
+**V&S.20: Catalog Severity Reconciliation & Final Summary Update:**
+- Triaged 1 new diagnostic report: spotlightknowledged CPU spike (66% for 137s, ML embedding, informational).
+- **Major catalog fix**: 5 vulnerabilities were in wrong severity sections after multiple edits across V&S.7-19:
+  - V-005 (writeconfig): CRITICAL → MEDIUM (no bypass found per V&S.19)
+  - V-041 (vm.panic_ws_crash): moved to CRITICAL (kernel panic enabler, was in orphaned section)
+  - V-042 (sandbox.audio_active): moved to MEDIUM (was in orphaned section)
+  - V-043 (ASLR weakening): moved to MEDIUM (was in orphaned section)
+  - V-044 (iCloud DoS): moved to MEDIUM (was in orphaned section)
+- Eliminated orphaned "CROSS-PLATFORM FINDINGS" section — all entries now in severity sections.
+- **Final counts**: 5C/10H/16M/13L = 44 total, 34/44 cross-platform, ALL 44 manually verified.
+- Updated `final-research-summary.md` with new Section 7 covering all V&S.1-19 outcomes:
+  - Chain 7 (surveillance): FULLY CONFIRMED with PoC
+  - Chain 3 (kernel panic): elevated CRITICAL
+  - Chain 6 (writeconfig TCC): now BLOCKED (no path bypass)
+  - Tool registry: 73 tools registered (was 0 at V&S.4)
+  - All verification status changes documented in table
+
+---
+
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 16
 
 **V&S.18: Custom Tool Crash Triage & Tool Registry Update:**
