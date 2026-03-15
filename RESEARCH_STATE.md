@@ -838,3 +838,22 @@
 - [x] Analyze what data the daemon can access and exfiltrate — TCC-overridable: contacts, calendar, location, photos, HomeKit. 41 Biome behavioral streams (location history, app usage, health, financial, social). globalKnowledge.db = 50.7MB aggregated behavioral profile. 11 Mach services for data IPC
 - [x] Check if rdar://149009042 fix has landed — NO: (remote ip) still active in macOS 26.2 build 25D2140. Comment acknowledges Sports Action needs own extension. 8+ months unfixed. No destination allowlisting, no cert pinning
 - [x] Document findings — findings/os/intelligenceplatformd-network-exfiltration.md, artifacts/intelligence-network/
+
+## Phase 32: Settings .appex Confused Deputy Analysis & Apple Intelligence Live Chain Validation
+
+### 32.1 Settings Extension (.appex) Confused Deputy Deep Dive
+- [~] Enumerate all 25 Settings .appex extensions with writeconfig entitlements — binary paths, entitlements, XPC interfaces
+- [ ] Identify which Settings extensions are reachable from unprivileged (URL schemes, XPC, notifications, deep links)
+- [ ] Test if any Settings extension can be triggered to call writeconfig methods on behalf of an attacker
+- [ ] Document findings
+
+### 32.2 Apple Intelligence Live Behavioral Validation
+- [ ] Test if modified Intelligence preferences (disableToolBoxAllowList, agenticPlannerEnabled) affect runtime behavior during actual Siri query
+- [ ] Monitor intelligenceflowd behavior with tampered preferences — does it read and act on injected values?
+- [ ] Test the complete attack chain: preference injection → Siri query → tool execution without confirmation
+- [ ] Document findings
+
+### 32.3 Vulnerability Catalog Update with Phases 30-31 Additions
+- [ ] Add writeconfig confused deputy cluster, intelligenceplatformd rdar, Bonjour MAC leak to catalog
+- [ ] Re-rank severity based on new exploitation analysis
+- [ ] Update top 10 recommendations
