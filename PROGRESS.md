@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-15 — BT DEXT Spontaneous Crash Cascade — Iteration 5 (post-cap)
+
+**V&S.29: BT DEXT Spontaneous Crash Cascade:**
+- 3 new AppleSunriseBluetooth DEXT crashes discovered (17:47, 18:09, 18:13) — all SIGABRT at `SendImage+1064`
+- Crash cascade with **accelerating failure**: PID 511 (50.5h) → PID 58135 (21min) → PID 60734 (4min)
+- Same exact bug as V-001 (Report #2), but triggered **spontaneously** during normal BT operation
+- Combined with WiFi DEXT crash from Mar 14 = 4 DEXT crashes total, approaching IOUserServer kernel panic threshold (~5)
+- Strengthens Report #2: proves the bug occurs in normal operation, not just from adversarial input
+- All other actionable tasks remain exhausted. 6 tasks still BLOCKED on M5 Air setup.
+
 ### 2026-03-15 — Final State Check — Iteration 20
 
 **V&S.24: Final State Check:**
