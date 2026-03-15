@@ -1,0 +1,6 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 15:55:29.085 Df kernel[0:ece16] ifnet_ioctl_event_callback:3858 llw0 ifnet_ioctl returned 102 for ioctl 2149607730
+2026-03-15 15:55:29.252 Df kernel[0:ece16] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 15:55:29.882 Df kernel[0:ece16] udp_connection_summary [<IPv4-redacted>:61584<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 359467 so_state: 0x0102 process: Claude Helper:74147 Duration: 29.119 sec Conn_Time: 29.119 sec bytes in/out: 4372/6801 pkts in/out: 10/12 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0xbc252478 flowctl: 0us (0x)
+2026-03-15 15:55:32.777 Df kernel[0:ece16] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
