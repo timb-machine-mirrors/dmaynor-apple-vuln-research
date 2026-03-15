@@ -1041,3 +1041,16 @@
 - [x] Run agx_probe on Neo — AGXAcceleratorG17G not found (different GPU gen), all GPU UserClients properly gated.
 - [x] Run exclave_probe on Neo — 13 wrapper functions, all opcodes blocked (ret=53/4). Identical to Air M5. exclave_daemon_xpc_probe hung (killed).
 - [x] Run mtp_hid_monitor — 0 HID events received. IOHIDManager touch events require TCC Input Monitoring. Properly gated.
+
+### V&S.10: Remaining Vulnerability Manual Verification ✅
+- [x] V-008 UARP: 10 sandbox profiles on disk, 9/10 have deny-default COMMENTED OUT (report-only). uarppersonalizationd running.
+- [x] V-009 secinitd: PID 90190 running, launchctl priority -9 (jetsam-eligible).
+- [x] V-010 registerassistantservice: demand-launched, architecture confirmed from XPC probing.
+- [x] V-011 remotemanagementd: not running, feature gate inactive on non-MDM device.
+- [x] V-016 NECP Info Leak: scutil shows gateway/interface, system_profiler leaks router MAC.
+- [x] V-018 IOReport: 192 IOReportGroupNames via ioreg, queryable from UID 501.
+- [x] V-020 WiFi Location: 802.11ax ch149/5GHz/80MHz visible via system_profiler.
+- [x] V-021 remoted: accepts connections at 16K/sec per xpc_throttle_probe.
+- [x] V-030 Kernel Zones: zone_info_probe confirms 295 zones, 53K ports, 585 tasks.
+- [x] V-032 AirPlay: dns-sd finds 3 devices including owner name.
+- [x] Updated vulnerability catalog: ALL 44 vulnerabilities now MANUALLY VERIFIED.
