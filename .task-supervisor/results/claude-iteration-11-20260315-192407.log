@@ -1,0 +1,18 @@
+The research loop has reached steady state — all actionable tasks are complete, and the loop has been doing clean state checks (V&S.46-49) confirming nothing new.
+
+**Current status:**
+- **All tasks exhausted.** The only remaining `- [ ]` items are Phase 4 (lines 106-110) and IOReport comparison (line 630), all blocked on M5 Air hardware setup.
+- **All V&S deliverables are complete:** vulnerability catalog (44 vulns), attack-chain-synthesis (10 chains), final-research-summary, RESEARCH_PLAN_V2.md
+- **4 reports filed with Apple** (TXM/AMFI, BT DEXT, Apple Intelligence prefs, Siri XPC)
+- **System stable** — no new crashes or panics
+
+**To move forward, you need to:**
+1. **Set up the M5 Air** — unbox it, run baseline enumeration, enable cross-platform diffing
+2. **Or** add new tasks to RESEARCH_STATE.md if you want to investigate something specific
+
+The autonomous loop should probably be paused since it's just burning iterations confirming nothing changed. You can stop it with:
+```
+tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh
+```
+
+Want me to do anything specific — add new research tasks, investigate a particular attack surface deeper, or help set up the M5 Air comparison workflow?

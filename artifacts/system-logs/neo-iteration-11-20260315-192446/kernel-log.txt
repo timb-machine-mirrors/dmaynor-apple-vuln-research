@@ -1,0 +1,8 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 19:24:29.876 Df kernel[0:c10] udp_connection_summary [<IPv4-redacted>:7203<-><IPv4-redacted>:53] interface: en0 (skipped: 0)
+so_gencnt: 452502 so_state: 0x0102 process: Code Helper:66315 Duration: 0.013 sec Conn_Time: 0.013 sec bytes in/out: 206/37 pkts in/out: 1/1 rxnospace pkts/bytes: 0/0 so_error: 0 svc/tc: 0 flow: 0x9926e626 flowctl: 0us (0x)
+2026-03-15 19:24:29.877 Df kernel[0:c10] SK[2]: flow_entry_alloc               fe "0 proc kernel_task(0)Code Helper nx_port 1 flow_uuid 994D6F76-B227-4FE7-A2CE-2D704B59218C flags 0x14120<CONNECTED,QOS_MARKING,EXT_PORT,EXT_FLOWID> ipver=4,src=<IPv4-redacted>.55434,dst=<IPv4-redacted>.443,proto=0x06 mask=0x0000003f,hash=0x08487bad tp_proto=0x06"
+2026-03-15 19:24:29.877 Df kernel[0:c10] tcp connect outgoing: [<IPv4-redacted>:55434<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 452503 t_state: SYN_SENT process: Code Helper:66315 SYN in/out: 0/1 bytes in/out: 0/0 pkts in/out: 0/0 rtt: 0.0 ms rttvar: 250.0 ms base_rtt: 0 ms error: 0 so_error: 0 svc/tc: 0 flow: 0x97504177
+2026-03-15 19:24:45.818 Df kernel[0:c10] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
+2026-03-15 19:24:45.821 Df kernel[0:c10] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
