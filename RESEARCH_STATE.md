@@ -859,11 +859,11 @@
 ## Phase 33: Confused Deputy CLI Tools, USB-C PD Controller, CoreBluetooth & DiskArbitration
 
 ### 33.1 systemsetup/networksetup Confused Deputy Testing
-- [~] Test if systemsetup/networksetup can be invoked from unprivileged to perform writeconfig operations
-- [ ] Enumerate all systemsetup subcommands and which require auth vs succeed without
-- [ ] Enumerate all networksetup subcommands and which require auth vs succeed without
-- [ ] Test if any successful operations route through writeconfig XPC (privilege escalation via confused deputy)
-- [ ] Document findings
+- [x] Test if systemsetup/networksetup can be invoked from unprivileged to perform writeconfig operations — systemsetup requires admin immediately. networksetup: **ALL network config write operations succeed from UID 501 without auth**. DNS hijack, web/SOCKS/auto proxy, computer name, WiFi power, IPv6 disable, location create/delete ALL work silently.
+- [x] Enumerate all systemsetup subcommands and which require auth vs succeed without — ALL require admin ("You need administrator access to run this tool... exiting!"). Not exploitable.
+- [x] Enumerate all networksetup subcommands and which require auth vs succeed without — ALL read + ALL write operations succeed from UID 501. No auth dialog. 8+ network hijack operations, 5+ system config operations, 7+ info leak operations. Authorization: `system.services.systemconfiguration.network` with `k-of-n:1` accepting `entitled` (binary's AuthorizationServices entitlement satisfies).
+- [x] Test if any successful operations route through writeconfig XPC (privilege escalation via confused deputy) — NO: networksetup uses SCPreferencesCreateWithAuthorization (SystemConfiguration framework), NOT writeconfig XPC. The authorization entitlement on the binary itself bypasses the password dialog. A plain binary gets "Permission denied" from SCPreferencesLock.
+- [x] Document findings — findings/os/networksetup-confused-deputy.md, tools/custom/networksetup-probe/networksetup_audit.sh, artifacts/networksetup-probe/
 
 ### 33.2 AppleHPMUserClient USB-C PD Controller Deep Probe
 - [ ] Enumerate AppleHPMUserClient IOKit nodes, connection types, and selectors

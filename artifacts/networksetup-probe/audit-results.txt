@@ -1,0 +1,113 @@
+=== networksetup Unprivileged Access Audit ===
+Date: 2026-03-15T01:42:37Z
+User: dmaynor (UID 501)
+
+--- READ OPERATIONS ---
+
+[getcomputername]
+David's MacBook
+
+[listallnetworkservices]
+An asterisk (*) denotes that a network service is disabled.
+Wi-Fi
+
+[listallhardwareports]
+
+Hardware Port: Wi-Fi
+Device: en0
+Ethernet Address: 10:a1:da:29:ca:f0
+
+VLAN Configurations
+===================
+
+[getmacaddress en0]
+Ethernet Address: 10:a1:da:29:ca:f0 (Device: en0)
+
+[getinfo Wi-Fi]
+DHCP Configuration
+IP address: 192.168.0.93
+Subnet mask: 255.255.255.0
+Router: 192.168.0.1
+Client ID: 
+IPv6: Automatic
+IPv6 IP address: none
+IPv6 Router: none
+Wi-Fi ID: 10:a1:da:29:ca:f0
+
+[getdnsservers Wi-Fi]
+There aren't any DNS Servers set on Wi-Fi.
+
+[getwebproxy Wi-Fi]
+Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+
+[getsecurewebproxy Wi-Fi]
+Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+
+[getsocksfirewallproxy Wi-Fi]
+Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+
+[getsearchdomains Wi-Fi]
+There aren't any Search Domains set on Wi-Fi.
+
+[getautoproxyurl Wi-Fi]
+URL: http://attacker.com/proxy.pac
+Enabled: No
+
+[getproxybypassdomains Wi-Fi]
+*.local
+169.254/16
+
+[getproxyautodiscovery Wi-Fi]
+Auto Proxy Discovery: Off
+
+[getairportpower en0]
+Wi-Fi Power (en0): On
+
+[listpreferredwirelessnetworks en0]
+Preferred networks on en0:
+	BigRed
+	LockedAndCocked
+	BigRed-Top
+	gulacreek22
+	gulacreek
+	Soundwave-Superior-Autobots-Infe
+	BigLiz
+	Childs Wifi
+	patsynet
+	iPhone
+	tns_guest
+	gulacreek32
+
+[listlocations]
+Automatic
+
+[getcurrentlocation]
+Automatic
+
+[getnetworkserviceenabled Wi-Fi]
+Enabled
+
+[getMTU en0]
+Active MTU: 1500 (Current Setting: 1500)
+
+[getmedia en0]
+Current: autoselect
+Active: autoselect
+
+--- INFO LEAK SUMMARY ---
+Real MAC: 10:a1:da:29:ca:f0
+IP: 192.168.0.93
+Router: 192.168.0.1
+Router:
+Computer Name: David's MacBook
+Preferred Networks: 12
+
