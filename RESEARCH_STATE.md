@@ -1129,3 +1129,9 @@
 - [x] Updated loop-finding-quality-assessment.md: all 6 HIGH VALUE findings with "NEEDS VERIFICATION" now verified — networksetup (7/7 vectors), AES accelerator (service opens unprivileged), configd WiFi leak (BSSID/channel/PHY via system_profiler), IOReport (192 groups from UID 501), mediaremoted report-only sandbox (`(allow (with report) default)`), intelligenceplatformd (com.apple.security.network.client entitlement, deny-default sandbox, running UID 501).
 - [x] Triaged crash reports — no new crashes since V&S.21. System stable.
 - [x] Cross-platform sysctl status: all 4 writable sysctls (vm.panic_ws_crash, sandbox.audio_active, debug.toggle_address_reuse, vfs.nspace.prevent_materialization) now CONFIRMED on BOTH Neo and Air.
+
+### V&S.23: Jetsam Triage, Fresh PoC Evidence & Consistency Audit
+- [~] Triage JetsamEvent-2026-03-15-125205.ips — check for security-relevant process kills
+- [ ] Fresh PoC evidence capture on top unreported findings (V-036, V-003, V-041, V-042)
+- [ ] Cross-document consistency audit: catalog vs final-summary vs attack-chain-synthesis
+- [ ] Update catalog statistics and commit
