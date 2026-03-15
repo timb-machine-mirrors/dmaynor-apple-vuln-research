@@ -2,6 +2,40 @@
 
 ## Timeline
 
+### 2026-03-15 — Phase 36: Network Hijack Validation, DiskArbitration DoS & Comprehensive Fingerprinting
+
+**36.1: networksetup DNS/Proxy Hijack — 7/7 Vectors E2E Validated:**
+- DNS hijack: `scutil --dns` shows attacker-controlled nameserver immediately after `networksetup -setdnsservers`
+- Web/HTTPS/SOCKS proxy: `scutil --proxy` confirms active routing through attacker proxy
+- Auto-proxy URL: PAC URL set and enabled, system fetches from attacker
+- Search domains: resolver search path modified (short names resolve via attacker domain)
+- All settings persist in `/Library/Preferences/SystemConfiguration/preferences.plist`
+- Residual attacker config from Phase 33.1 still present (persistence confirmed)
+- **No UI notification to user at any point**
+
+**36.2: DiskArbitration Eject — DMGs Ejectable, System Protected:**
+- `diskutil eject` succeeds on mounted DMGs from UID 501 without auth
+- Cross-process: child can eject DMGs mounted by any process
+- Works even with open file handles on the volume
+- Internal APFS volumes properly protected: all 20 entries show `ejectable=NO`
+- `DADiskEject` API returns `kDAReturnBusy` (0xc010) when caller holds handles; `diskutil` bypasses this
+
+**36.3: Combined Device Fingerprint — ~1168 bits, GLOBALLY UNIQUE:**
+- 22 data points across 6 sources, zero permissions required
+- **Hardware IDs**: Serial HYW7T4VR7Y, UUID C3F96F7D-..., board ID, UDID
+- **Location history**: 12 WiFi SSIDs (BigRed, gulacreek32, BigLiz, etc.)
+- **Social graph**: 23 BT device entries with MAC addresses
+- **Software profile**: 320 installed apps, 72 keychain items
+- **Network**: Router IP, DNS, computer name
+- Survives IDFA reset, cookie clear, MAC randomization
+- Hash changes between runs due to volatile fields (process count, ASLR) but stable identifiers are deterministic
+
+**36.4: Vulnerability Catalog Updated to 40 Entries:**
+- Added V-036 (networksetup hijack, HIGH), V-037 (DA eject, LOW), V-038 (fingerprint, HIGH), V-039 (scutil, LOW), V-040 (BT inventory, LOW)
+- Total: 5 Critical + 12 High + 15 Medium + 8 Low = 40 vulnerabilities
+- 32/40 cross-platform applicable
+- networksetup hijack elevated to Top 10 priority #1
+
 ### 2026-03-15 — Phase 35: Privacy Boundary Testing — Keychain, Pasteboard, Spotlight & Process Sniffing
 
 **35.1: Keychain — 72 Items Enumerable Without TCC:**

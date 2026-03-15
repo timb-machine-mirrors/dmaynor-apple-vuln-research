@@ -964,13 +964,12 @@
 - [x] Test fingerprint stability — Stable identifiers (serial, UUID, WiFi SSIDs, BT MACs) are deterministic across runs. Volatile fields (process_count, usrstack64) change per invocation.
 - [x] Document findings — findings/analysis/combined-device-fingerprint.md. KEY: Serial HYW7T4VR7Y + UUID + 12 WiFi SSIDs + 23 BT device MACs + 320 apps = comprehensive device+user profile without any permission.
 
-### 36.4 Vulnerability Catalog Update — Phases 33-35
-- [ ] Add V-036: networksetup DNS/proxy hijack (all writes from UID 501 without auth)
-- [ ] Add V-037: DiskArbitration unprivileged eject + claim
-- [ ] Add V-038: system_profiler comprehensive device fingerprint (49 data types, no TCC)
-- [ ] Add V-039: Keychain metadata leak (72 items, WiFi/BT/account history)
-- [ ] Add V-040: macOS clipboard monitoring (no TCC, no notification)
-- [ ] Add V-041: Spotlight full-text content search from unprivileged
-- [ ] Add V-042: scutil hostname modification without auth
-- [ ] Add V-043: CoreBluetooth/system_profiler BT device inventory bypass
-- [ ] Update catalog severity rankings and cross-platform applicability
+### 36.4 Vulnerability Catalog Update — Phases 33-36 ✅
+- [x] Add V-036: networksetup DNS/proxy hijack — HIGH, all writes from UID 501, E2E validated, report candidate
+- [x] Add V-037: DiskArbitration unprivileged DMG eject — LOW, cross-process eject confirmed, system volumes protected
+- [x] Add V-038: Combined device fingerprint — HIGH, ~1168 bits, 22 data points, 6 sources, globally unique
+- [x] Add V-039: scutil hostname modification — LOW, ComputerName/LocalHostName/HostName writable from UID 501
+- [x] Add V-040: system_profiler BT device inventory — LOW, 8 MACs + AirPods serial without TCC
+- [x] V-033/034/035 already added in previous catalog update (clipboard, keychain, Spotlight)
+- [x] Updated statistics: 40 total vulnerabilities (5 critical, 12 high, 15 medium, 8 low), 32/40 cross-platform
+- [x] Updated Top 10 priorities: networksetup hijack elevated to #1, combined fingerprint at #5
