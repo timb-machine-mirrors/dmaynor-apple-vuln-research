@@ -774,7 +774,7 @@
 - [x] Document findings — artifacts/cmio-probe/registerassistant_probe_results.md, 4 tools in tools/custom/cmio-probe/
 
 ### 28.3 UARP Firmware Update Service Audit (10 Report-Only Profiles)
-- [ ] Enumerate which UARP services are running and their XPC endpoints
-- [ ] Test if accessory firmware update services accept crafted update packages from unprivileged
-- [ ] Check for path traversal in firmware download/staging paths
-- [ ] Document findings
+- [x] Enumerate which UARP services are running and their XPC endpoints — ALL 15 UARP sandbox profiles are report-only. 4 XPC endpoints accept unprivileged: accessoryupdater.observer, accessories.hid, uarppersonalization.btleserver, TrustedAccessory.XPC. Most check com.apple.private.accessoryupdater.client entitlement
+- [x] Test if accessory firmware update services accept crafted update packages from unprivileged — accessoryupdaterd can fork/exec bless+mount WITHOUT sandbox (critical). NVRAM write to tbt-options (Thunderbolt boot config). Asset URL override strings in uarpassetmanagerd. USB-C PD raw address space writes via AppleHPMUserClient
+- [x] Check for path traversal in firmware download/staging paths — /var/db/accessoryupdater/uarpd/ subdirs world-readable (assets, cachedassets, device, pcapfiles). Writes restricted to _accessoryupdater user. No symlink race found
+- [x] Document findings — findings/os/uarp-firmware-update-audit.md, artifacts/uarp-probe/

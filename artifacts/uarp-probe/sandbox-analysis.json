@@ -1,0 +1,30 @@
+{
+  "analysis_date": "2026-03-14",
+  "total_profiles": 15,
+  "report_only_count": 15,
+  "enforced_count": 0,
+  "profiles": [
+    {"name": "com.apple.accessoryupdaterd.sb", "mode": "report-only", "year": 2017, "critical": ["process-exec-no-sandbox:bless", "process-exec-no-sandbox:mount", "nvram-set:tbt-options", "network:80,443", "iokit:AppleFirmwareUpdateUserClient,AppleHPMUserClient,IOHIDLibUserClient"]},
+    {"name": "com.apple.uarpd.sb", "mode": "report-only", "year": 2024, "critical": ["file-rw:/var/db/accessoryupdater/"]},
+    {"name": "com.apple.uarpassetmanagerd.sb", "mode": "report-only", "year": 2023, "critical": ["seatbelt-profiles:temporary-sandbox", "keychain:apple"]},
+    {"name": "com.apple.uarphidd.sb", "mode": "report-only", "year": 2024, "critical": []},
+    {"name": "com.apple.uarppersonalizationd.sb", "mode": "report-only", "year": 2024, "critical": []},
+    {"name": "com.apple.UARPUpdaterServiceUSBPD.sb", "mode": "report-only", "year": 2020, "critical": ["iokit:AppleHPMUserClient", "file-rw:/var/db/fud,/var/db/accessoryupdater,/var/run/fudinit"]},
+    {"name": "com.apple.UARPUpdaterServiceAFU.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.UARPUpdaterServiceHID.sb", "mode": "report-only", "year": 2020, "critical": ["iokit:AppleHPMUserClient"]},
+    {"name": "com.apple.UARPUpdaterServiceLegacyAudio.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.UARPAssetManagerServiceMobileAsset.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.MobileAccessoryUpdater.EAUpdaterService.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.MobileAccessoryUpdater.GenericKextUpdaterService.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.MobileAccessoryUpdater.ThunderboltAccessoryUpdaterService.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.MobileAccessoryUpdater.USBCAccessoryUpdaterService.sb", "mode": "report-only", "year": 2020, "critical": []},
+    {"name": "com.apple.uarpupdaterservice.display.sb", "mode": "report-only", "year": 2017, "critical": []}
+  ],
+  "hardware": {
+    "usbc_pd_controllers": 4,
+    "pd_chip": "SN201202x",
+    "pd_bus": "SPMI",
+    "pd_iokit_class": "AppleHPMARMSPMI",
+    "pd_userclient": "AppleHPMUserClient"
+  }
+}
