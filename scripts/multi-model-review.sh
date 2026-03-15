@@ -44,20 +44,21 @@ started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 pid=$$
 EOF
 
-# The review prompt fed to the orchestrating Claude instance
-REVIEW_PROMPT=$(cat <<'PROMPT'
+# Write review prompt to temp file (avoids heredoc quoting issues in bash)
+REVIEW_PROMPT_FILE=$(mktemp)
+cat > "$REVIEW_PROMPT_FILE" << 'ENDPROMPT'
 You are the orchestrator of a multi-model security research review.
 You have access to three external AI agents via shell commands:
 
 TOOLS:
-- codex exec "prompt"                           # OpenAI Codex (no stdin, content in prompt)
-- echo "content" | gemini --prompt "question"   # Google Gemini (stdin + --prompt)
-- echo "content" | copilot -p "question" --yolo # GitHub Copilot (stdin + -p + --yolo)
+- codex exec "prompt"                           -- OpenAI Codex (no stdin, content in prompt)
+- echo "content" | gemini --prompt "question"   -- Google Gemini (stdin + --prompt)
+- echo "content" | copilot -p "question" --yolo -- GitHub Copilot (stdin + -p + --yolo)
 
 YOUR TASK:
 Review the apple-vuln-research campaign in two phases.
 
-## PHASE 1: HIGH-LEVEL REVIEW
+PHASE 1: HIGH-LEVEL REVIEW
 
 For each of the 3 external agents, send the research brief and ask:
 1. Overall methodology assessment
@@ -71,22 +72,22 @@ Send relevant sections to each agent. Collect responses.
 Write the consolidated high-level review to:
   findings/analysis/multi-model-review/high-level-review.md
 
-## PHASE 2: ATOMIC FINDING REVIEW
+PHASE 2: ATOMIC FINDING REVIEW
 
 For EACH of the top 10 findings in the vulnerability catalog:
 1. Read the finding file
 2. Send the finding text to all 3 agents asking:
    - Is the severity rating correct?
    - Is the PoC sufficient for a vendor report?
-   - What's missing from the analysis?
-   - Would you report this? Why/why not?
+   - What is missing from the analysis?
+   - Would you report this? Why or why not?
 3. Collect all 3 responses
 4. Write a per-finding review to:
-   findings/analysis/multi-model-review/finding-V{NNN}-review.md
+   findings/analysis/multi-model-review/finding-VNNN-review.md
 
-Include a consensus table in each review showing where models agree/disagree.
+Include a consensus table in each review showing where models agree or disagree.
 
-## PHASE 3: SYNTHESIS
+PHASE 3: SYNTHESIS
 
 After both phases, write:
   findings/analysis/multi-model-review/synthesis.md
@@ -98,38 +99,22 @@ This should contain:
 - Recommended next 5 reports to file (ranked by model consensus)
 - Overall campaign grade (A-F) from each model
 
-## RULES
+RULES:
 - Run agents in parallel where possible (background with & and wait)
 - Save raw agent responses to findings/analysis/multi-model-review/raw/
-- If an agent times out (>60s), skip it and note "TIMEOUT" in the review
+- If an agent times out (>60s), skip it and note TIMEOUT in the review
 - Commit findings after each phase
 - Update .review-heartbeat with current phase
-- Do NOT modify any existing findings — this is review only
-
-## OUTPUT FORMAT
-Each review file should have:
-```
-# [Title]
-## Model Assessments
-### Codex
-[response]
-### Gemini
-[response]
-### Copilot
-[response]
-## Consensus
-| Question | Codex | Gemini | Copilot | Agreement |
-## Human Action Items
-[what the human should do based on this review]
-```
-PROMPT
-)
+- Do NOT modify any existing findings -- this is review only
+ENDPROMPT
 
 echo "[$(date)] Launching Claude orchestrator..."
-echo "$REVIEW_PROMPT" | env -u CLAUDECODE claude --print \
+cat "$REVIEW_PROMPT_FILE" | env -u CLAUDECODE claude --print \
     --dangerously-skip-permissions \
     --verbose \
     2>&1 | tee "$LOG_FILE"
+
+rm -f "$REVIEW_PROMPT_FILE"
 
 EXIT_CODE=${PIPESTATUS[0]}
 echo "[$(date)] Review complete (exit: $EXIT_CODE)"
