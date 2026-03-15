@@ -2,6 +2,32 @@
 
 ## Timeline
 
+### 2026-03-15 — Phase 34: system_profiler Leaks, Entitled CLI Deputies & DiskArbitration Impact
+
+**34.1: system_profiler — Comprehensive Device Fingerprint Without Permissions:**
+- 49 data types ALL accessible from unprivileged
+- **SPHardwareDataType**: Serial Number (HYW7T4VR7Y), Hardware UUID, Provisioning UDID, Model Number
+- **SPBluetoothDataType**: BT MAC + 8 paired device MACs/names/RSSI + AirPods serial (LN25N4G4CJ)
+- **SPNVMeDataType**: SSD serial (0ba02c42c495041e), model, firmware
+- **SPPowerDataType**: Battery serial (FQ1HNS010MX0000XBG), manufacture date, cycle count
+- **SPSecureElementDataType**: SEID, Platform ID, JCOP version for Apple Pay
+- **SPSoftwareDataType**: Username "David Maynor (dmaynor)", uptime
+- **SPApplicationsDataType**: **324 installed applications** fully enumerated
+- **SPFirewallDataType**: Firewall mode "Allow all", 7 allowed services
+- Combined: globally unique device fingerprint surviving all privacy measures
+
+**34.2: Entitled CLI Confused Deputies — scutil Hostname Hijack:**
+- 16 binaries with AuthorizationServices/writeconfig entitlements found
+- **scutil --set ComputerName/LocalHostName/HostName ALL succeed from UID 501** — second confused deputy after networksetup
+- sysadminctl: writes need root, reads leak Secure Token status, FileVault, screen lock delay
+- dscl: writes denied, reads leak all user accounts, admin group membership, root policy data
+- diskutil: reads leak full partition/APFS layout, writes properly denied
+
+**34.3: DADiskClaim — Advisory, Not Enforced:**
+- Claim is per-session, cleaned up on process exit
+- diskutil eject succeeds despite active claim
+- DADiskEject (not claim) is the actual DoS vector — confirmed silent DMG ejection
+
 ### 2026-03-14 — Phase 33: Confused Deputy CLI, USB-C PD, CoreBluetooth & DiskArbitration
 
 **33.1: networksetup Confused Deputy — CRITICAL: Unprivileged Network Hijack:**

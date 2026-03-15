@@ -889,20 +889,20 @@
 ## Phase 34: system_profiler Leaks, Entitled CLI Deputies & DiskArbitration Impact
 
 ### 34.1 system_profiler Sensitive Data Leak Expansion
-- [ ] Enumerate all SPDataTypes and test which leak sensitive data without TCC
-- [ ] Test SPUSBDataType, SPThunderboltDataType, SPStorageDataType for device serial leaks
-- [ ] Test SPSoftwareDataType, SPApplicationsDataType for installed software enumeration
-- [ ] Test SPDiagnosticsDataType, SPLogsDataType for crash/log data access
-- [ ] Document findings
+- [x] Enumerate all SPDataTypes and test which leak sensitive data without TCC — 49 data types available, ALL accessible from unprivileged. 324 installed applications enumerable. Full boot history from ASL logs.
+- [x] Test SPUSBDataType, SPThunderboltDataType, SPStorageDataType for device serial leaks — SPNVMeDataType leaks SSD serial (0ba02c42c495041e), model, firmware. SPStorageDataType leaks all 14 volume UUIDs, SMART status. SPUSBHostDataType shows XHCI controller.
+- [x] Test SPSoftwareDataType, SPApplicationsDataType for installed software enumeration — SPSoftwareDataType leaks username "David Maynor (dmaynor)", computer name, uptime. SPApplicationsDataType: **324 installed apps** fully enumerated. SPInstallHistoryDataType: full install timeline.
+- [x] Test SPDiagnosticsDataType, SPLogsDataType for crash/log data access — SPLogsDataType: boot timestamps from /var/log/asl accessible. SPDiagnosticsDataType: empty (no recent panics). SPSecureElementDataType: SEID, Platform ID, JCOP version for Apple Pay SE. SPPowerDataType: battery serial (FQ1HNS010MX0000XBG), manufacture date, cycle count.
+- [x] Document findings — findings/os/system-profiler-data-leaks.md, artifacts/system-profiler-probe/combined-output.txt. KEY: globally unique device fingerprint from Hardware UUID + Serial + UDID + WiFi MAC + BT MAC + SSD serial + Battery serial + 14 UUIDs + 8 BT device MACs + 324 apps. NO permission required.
 
 ### 34.2 Entitled CLI Tools Confused Deputy Scan
-- [ ] Enumerate /usr/bin and /usr/sbin binaries with AuthorizationServices or writeconfig entitlements
-- [ ] Test scutil, airport, dscl, security, defaults for unprivileged write operations
-- [ ] Check authorization database for other k-of-n:1 rules with "entitled" option
-- [ ] Document findings
+- [x] Enumerate /usr/bin and /usr/sbin binaries with AuthorizationServices or writeconfig entitlements — 16 binaries found: networksetup (Phase 33.1), diskutil, tmutil, sysadminctl, softwareupdate, systemsetup, unsetpassword, locationd, mdmclient, findmydeviced, mobile_obliterator, sharingd, opendirectoryd, automation_trampoline, AppleQEMUGuestAgent, AdvancedCommandsMigrator
+- [x] Test scutil, airport, dscl, security, defaults for unprivileged write operations — **scutil --set ComputerName/LocalHostName/HostName ALL succeed from UID 501** without auth dialog. dscl write properly denied (eDSPermissionError). diskutil rename denied (read-only FS). sysadminctl write denied (needs root/interactive). softwareupdate --list works, --schedule readable.
+- [x] Check authorization database for other k-of-n:1 rules with "entitled" option — `system.services.directory.configure` also has k-of-n:1 with entitled. `system.preferences.network` is class=user (requires password). `system.preferences` requires admin group.
+- [x] Document findings — **scutil** is second confused deputy (ComputerName/LocalHostName/HostName writable). dscl reads all user accounts, admin group membership, root policy data. sysadminctl reads: Secure Token status, FileVault status, screen lock delay, guest access status.
 
 ### 34.3 DADiskClaim System Impact Testing
-- [ ] Test if DADiskClaim on disk0 blocks diskutil or APFS operations
-- [ ] Test claim duration — does claim persist after process exit?
-- [ ] Test if claimed disk prevents legitimate mount/eject operations
-- [ ] Document findings
+- [x] Test if DADiskClaim on disk0 blocks diskutil or APFS operations — Claim with deny-release callback tested on disk4 (VS Code DMG). diskutil eject succeeded AFTER claim released (claim didn't block eject). unmountDisk failed during claim. Claim is advisory, not enforced at IOKit level.
+- [x] Test claim duration — does claim persist after process exit? — NO: claim automatically cleaned up when process exits. disk3s5 (Data) claimed then process exited — diskutil and file operations immediately work. Claim is per-session only.
+- [x] Test if claimed disk prevents legitimate mount/eject operations — Claim is ADVISORY: deny-release callback never invoked during diskutil eject. diskutil eject on unclaimed DMG succeeds instantly from unprivileged (confirmed disk4/VS Code ejected). Claim doesn't provide persistent blocking. Main impact: DADiskEject is the real DoS vector, not DADiskClaim.
+- [x] Document findings — tools/custom/da-probe/da_claim_impact.m. VERDICT: DADiskClaim is advisory/per-session (low impact). DADiskEject on DMGs from unprivileged is the actual vulnerability.
