@@ -1,0 +1,19 @@
+No more LOOP-CONFIRMED entries — V-005 was the last one. All findings now have a definitive status.
+
+Here's a summary of this iteration's work:
+
+## V&S.18: Custom Tool Crash Triage & Registry Update
+- **Triaged 20 crash reports** across 9 unique crash types from custom research tools
+- **3 Apple framework fragility findings:**
+  - MediaRemote.framework: NULL-unsafe APIs in NowPlaying and AirPlay routing (6 crashes)
+  - ContinuityCapture: framework code inserts nil key into NSDictionary (Apple's bug)
+  - IOPMlib: NULL deref in `IOPMAssertionDeclareNotificationEvent` on bad input
+- **2 security enforcement confirmations:** syscall guard blocks proc_pidinfo, launch constraints block rmdinspect
+- **Tool registry completed:** Added 2 missing tools (air-m5-exclave-probe, chain7-validator), 72 → 73
+
+## V&S.19: writeconfig V-005 Manual Verification
+- **Tested from unprivileged process** — all 3 XPC protocols + VoiceOver rejected
+- **Path bypass NOT exploitable** on Apple Silicon (Homebrew at /opt/homebrew, /usr/local/bin doesn't exist)
+- **No auth-free methods found** — all sync protocol methods require authorization: parameter
+- **V-005 downgraded** from LOOP-CONFIRMED to MANUALLY VERIFIED (no bypass found)
+- **Zero remaining LOOP-CONFIRMED findings** — all 44 vulns now have definitive verification status
