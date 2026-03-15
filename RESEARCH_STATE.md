@@ -1028,3 +1028,11 @@
 - [x] Created findings/analysis/apple-intelligence-e2e-synthesis.md — unified 11 AI Intelligence finding files into single threat model with architecture, 5 vulnerability classes, E2E attack chain, cross-platform matrix, safety infrastructure assessment
 - [x] Created findings/analysis/confused-deputy-unified-analysis.md — unified 4 confused deputy vectors (networksetup, scutil, Settings .appex, writeconfig) with mechanisms, exploit chains, and cross-platform notes
 - [x] Updated tools/registry/TOOL_REGISTRY.md — registered all 72 custom tools with categories, languages, and purposes (was stale at 0 registered)
+
+### V&S.9: Unexercised Tool Verification & Remaining Vuln Verification
+- [~] Run necp-leak-test to determine V-014 severity (persistent kernel leak vs same-process DoS)
+- [ ] Run zone_info_probe to document kernel zone configuration on A18 Pro
+- [ ] Run MTP shared memory probes (mtp_activate, mtp_hid_monitor) — test touch data leakage
+- [ ] Run xpc_throttle_probe for ANE service connection DoS limits
+- [ ] Run iosurface_prop_inject to test cross-process property propagation to WindowServer
+- [ ] Update vulnerability catalog with new verification results
