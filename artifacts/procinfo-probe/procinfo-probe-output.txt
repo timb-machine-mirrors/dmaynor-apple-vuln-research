@@ -1,0 +1,353 @@
+Process Info Probe — Phase 35.4
+UID: 501  PID: 72387
+
+=== All Visible Processes ===
+[+] 579 processes visible
+  root(0): 145  user(501): 358  other: 76
+  Unique UIDs: 38
+    uid=501 (dmaynor): 358 procs
+    uid=0 (root): 145 procs
+    uid=262 (_cmiodalassistants): 9 procs
+    uid=205 (_locationd): 7 procs
+    uid=270 (_driverkit): 5 procs
+    uid=265 (_fpsd): 4 procs
+    uid=301 (_modelmanagerd): 4 procs
+    uid=278 (_accessoryupdater): 4 procs
+    uid=202 (_coreaudiod): 3 procs
+    uid=200 (_softwareupdate): 3 procs
+    uid=260 (_applepay): 3 procs
+    uid=89 (_spotlight): 2 procs
+    uid=55 (_appleevents): 2 procs
+    uid=274 (_installcoordinationd): 2 procs
+    uid=294 (_audiomxd): 2 procs
+    uid=306 (_corespeechd): 2 procs
+    uid=88 (_windowserver): 2 procs
+    uid=242 (_nsurlsessiond): 2 procs
+    uid=65 (_mdnsresponder): 1 procs
+    uid=296 (_neuralengine): 1 procs
+    uid=308 (_mds_stores): 1 procs
+    uid=24 (_networkd): 1 procs
+    uid=213 (_usbmuxd): 1 procs
+    uid=261 (_hidd): 1 procs
+    uid=268 (_nearbyd): 1 procs
+    uid=263 (_analyticsd): 1 procs
+    uid=222 (_netbios): 1 procs
+    uid=92 (_securityagent): 1 procs
+    uid=240 (_iconservices): 1 procs
+    uid=258 (_captiveagent): 1 procs
+    uid=282 (_trustd): 1 procs
+    uid=235 (_assetcache): 1 procs
+    uid=247 (_gamecontrollerd): 1 procs
+    uid=241 (_distnote): 1 procs
+    uid=259 (_ctkd): 1 procs
+    uid=277 (_rmd): 1 procs
+    uid=289 (_biome): 1 procs
+    uid=266 (_timed): 1 procs
+
+  Root daemon details:
+    pid=72265  comm=cfprefsd  path=/usr/sbin/cfprefsd  ppid=1  pgid=72265  flags=0x4004
+    pid=71571  comm=seputil  path=/usr/libexec/seputil  ppid=1  pgid=71571  flags=0x4004
+    pid=71123  comm=modelcatalogd  path=/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd  ppid=1  pgid=71123  flags=0x4004
+    pid=71120  comm=CloudTelemetrySe  path=/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService  ppid=1  pgid=71120  flags=0x4004
+    pid=71119  comm=XProtectBridgeSe  path=/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService  ppid=1  pgid=71119  flags=0x4004
+    pid=71023  comm=coresymbolicatio  path=/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd  ppid=1  pgid=71023  flags=0x4004
+    pid=71021  comm=ReportCrash  path=/System/Library/CoreServices/ReportCrash  ppid=1  pgid=71021  flags=0x4004
+    pid=71020  comm=XprotectService  path=/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService  ppid=1  pgid=71020  flags=0x4004
+    pid=70891  comm=com.apple.audio.  path=/System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper  ppid=1  pgid=70891  flags=0x4004
+    pid=70890  comm=systemsoundserve  path=/usr/sbin/systemsoundserverd  ppid=1  pgid=70890  flags=0x4004
+    pid=70879  comm=wifivelocityd  path=/usr/libexec/wifivelocityd  ppid=1  pgid=70879  flags=0x4004
+    pid=65810  comm=misagent  path=/usr/libexec/misagent  ppid=1  pgid=65810  flags=0x4004
+    pid=65756  comm=assetsubscriptio  path=/usr/libexec/assetsubscriptiond  ppid=1  pgid=65756  flags=0x4004
+    pid=65663  comm=AudioComponentRe  path=/System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar  ppid=1  pgid=65663  flags=0x4004
+    pid=65604  comm=amfid  path=/usr/libexec/amfid  ppid=1  pgid=65604  flags=0x4004
+    pid=65518  comm=writeconfig  path=/System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig  ppid=1  pgid=65518  flags=0x4004
+    pid=65512  comm=dirhelper  path=/usr/libexec/dirhelper  ppid=1  pgid=65512  flags=0x4004
+    pid=65509  comm=logd_helper  path=/usr/libexec/logd_helper  ppid=1  pgid=65509  flags=0x4004
+    pid=65494  comm=CloudTelemetrySe  path=/System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/XPCServices/CloudTelemetryService.xpc/Contents/MacOS/CloudTelemetryService  ppid=1  pgid=65494  flags=0x4004
+    pid=65493  comm=symptomsd-diag  path=/usr/libexec/symptomsd-diag  ppid=1  pgid=65493  flags=0x4004
+    pid=65492  comm=PerfPowerService  path=/usr/libexec/PerfPowerServices  ppid=1  pgid=65492  flags=0x4004
+    pid=65461  comm=smd  path=/usr/libexec/smd  ppid=1  pgid=65461  flags=0x4004
+    pid=65444  comm=fskitd  path=/usr/libexec/fskitd  ppid=1  pgid=65444  flags=0x4004
+    pid=65439  comm=com.apple.AppSto  path=/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/XPCServices/com.apple.AppStoreDaemon.StorePrivilegedODRService.xpc/Contents/MacOS/com.apple.AppStoreDaemon.StorePrivilegedODRService  ppid=1  pgid=65439  flags=0x4004
+    pid=65433  comm=storagekitd  path=/usr/libexec/storagekitd  ppid=1  pgid=65433  flags=0x4004
+    pid=65427  comm=corekdld  path=/System/Library/PrivateFrameworks/CoreKDL.framework/Support/corekdld  ppid=1  pgid=65427  flags=0x4004
+    pid=65426  comm=MTLCompilerServi  path=/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService  ppid=1  pgid=65426  flags=0x4004
+    pid=65424  comm=mobileactivation  path=/usr/libexec/mobileactivationd  ppid=1  pgid=65424  flags=0x4004
+    pid=65421  comm=containermanager  path=/usr/libexec/containermanagerd_system  ppid=1  pgid=65421  flags=0x4004
+    pid=65419  comm=findmydeviced  path=/usr/libexec/findmydeviced  ppid=1  pgid=65419  flags=0x4004
+    pid=65394  comm=com.apple.hiserv  path=/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice  ppid=1  pgid=65394  flags=0x4004
+    pid=65378  comm=osanalyticshelpe  path=/System/Library/CoreServices/osanalyticshelper  ppid=1  pgid=65378  flags=0x4004
+    pid=65376  comm=AssetCacheTether  path=/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/Versions/A/XPCServices/AssetCacheTetheratorService.xpc/Contents/MacOS/AssetCacheTetheratorService  ppid=1  pgid=65376  flags=0x4004
+    pid=65374  comm=cloudd  path=/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd  ppid=1  pgid=65374  flags=0x4004
+    pid=65372  comm=system_installd  path=/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/system_installd  ppid=1  pgid=65372  flags=0x4004
+    pid=65371  comm=installd  path=/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/installd  ppid=1  pgid=65371  flags=0x4004
+    pid=65369  comm=triald_system  path=/usr/libexec/triald_system  ppid=1  pgid=65369  flags=0x4004
+    pid=65368  comm=deleted_helper  path=/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper  ppid=1  pgid=65368  flags=0x4004
+    pid=65363  comm=rtcreportingd  path=/usr/libexec/rtcreportingd  ppid=1  pgid=65363  flags=0x4004
+    pid=65358  comm=countryd  path=/usr/libexec/countryd  ppid=1  pgid=65358  flags=0x4004
+    pid=65351  comm=trustdFileHelper  path=/usr/libexec/trustdFileHelper  ppid=1  pgid=65351  flags=0x4004
+    pid=65345  comm=AppSSODaemon  path=/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon  ppid=1  pgid=65345  flags=0x4004
+    pid=65344  comm=GSSCred  path=/System/Library/Frameworks/GSS.framework/Helpers/GSSCred  ppid=1  pgid=65344  flags=0x4004
+    pid=65333  comm=sysextd  path=/System/Library/Frameworks/SystemExtensions.framework/Versions/A/Helpers/sysextd  ppid=1  pgid=65333  flags=0x4004
+    pid=65316  comm=audioanalyticsd  path=/usr/libexec/audioanalyticsd  ppid=1  pgid=65316  flags=0x4004
+    pid=65317  comm=AppleDeviceQuery  path=/System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/XPCServices/AppleDeviceQueryService.xpc/Contents/MacOS/AppleDeviceQueryService  ppid=1  pgid=65317  flags=0x4004
+    pid=65314  comm=bluetoothd  path=/usr/sbin/bluetoothd  ppid=1  pgid=65314  flags=0x4004
+    pid=65313  comm=spindump  path=/usr/sbin/spindump  ppid=1  pgid=65313  flags=0x4004
+    pid=65311  comm=nesessionmanager  path=/usr/libexec/nesessionmanager  ppid=1  pgid=65311  flags=0x4004
+    pid=65310  comm=PowerUIAgent  path=/usr/libexec/PowerUIAgent  ppid=1  pgid=65310  flags=0x4004
+    pid=65304  comm=com.apple.Mobile  path=/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Versions/A/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/Contents/MacOS/com.apple.MobileSoftwareUpdate.CleanupPreparePathService  ppid=1  pgid=65304  flags=0x4004
+    pid=65303  comm=findmybeaconingd  path=/usr/libexec/findmybeaconingd  ppid=1  pgid=65303  flags=0x4004
+    pid=65299  comm=sandboxd  path=/usr/libexec/sandboxd  ppid=1  pgid=65299  flags=0x4004
+    pid=65289  comm=backupd-helper  path=/System/Library/CoreServices/TimeMachine/backupd-helper  ppid=1  pgid=65289  flags=0x4004
+    pid=65290  comm=biometrickitd  path=/usr/libexec/biometrickitd  ppid=1  pgid=65290  flags=0x4004
+    pid=65288  comm=coreduetd  path=/usr/libexec/coreduetd  ppid=1  pgid=65288  flags=0x4004
+    pid=65285  comm=AppleCredentialM  path=/System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon  ppid=1  pgid=65285  flags=0x4004
+    pid=65201  comm=powerexperienced  path=/usr/libexec/powerexperienced  ppid=1  pgid=65201  flags=0x4004
+    pid=65177  comm=BTLEServer  path=/usr/sbin/BTLEServer  ppid=1  pgid=65177  flags=0x4004
+    pid=65176  comm=com.apple.CodeSi  path=/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper  ppid=1  pgid=65176  flags=0x4004
+    pid=65108  comm=ospredictiond  path=/usr/libexec/ospredictiond  ppid=1  pgid=65108  flags=0x4004
+    pid=65106  comm=online-auth-agen  path=/usr/libexec/online-auth-agent  ppid=1  pgid=65106  flags=0x4004
+    pid=65105  comm=accessoryd  path=/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd  ppid=1  pgid=65105  flags=0x4004
+    pid=65100  comm=liquiddetectiond  path=/System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond  ppid=1  pgid=65100  flags=0x4004
+    pid=65088  comm=keybagd  path=/usr/libexec/keybagd  ppid=1  pgid=65088  flags=0x4004
+    pid=65055  comm=historicalaudiod  path=/usr/libexec/historicalaudiod  ppid=1  pgid=65055  flags=0x4004
+    pid=65054  comm=tracd  path=/usr/libexec/tracd  ppid=1  pgid=65054  flags=0x4004
+    pid=64102  comm=sysmond  path=/usr/libexec/sysmond  ppid=1  pgid=64102  flags=0x4004
+    pid=63665  comm=wifip2pd  path=/usr/libexec/wifip2pd  ppid=1  pgid=63665  flags=0x4004
+    pid=63524  comm=backgroundtaskma  path=/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd  ppid=1  pgid=63524  flags=0x4004
+    pid=62127  comm=usermanagerd  path=/usr/libexec/usermanagerd  ppid=1  pgid=62127  flags=0x4004
+    pid=61932  comm=mobileassetd  path=/usr/libexec/mobileassetd  ppid=1  pgid=61932  flags=0x4004
+    pid=59047  comm=securityd_system  path=/usr/libexec/securityd_system  ppid=1  pgid=59047  flags=0x4004
+    pid=55320  comm=backupd  path=/System/Library/CoreServices/TimeMachine/backupd  ppid=1  pgid=55320  flags=0x4004
+    pid=32766  comm=applekeystored  path=/usr/libexec/applekeystored  ppid=1  pgid=32766  flags=0x4004
+    pid=21319  comm=taskgated  path=/usr/libexec/taskgated  ppid=1  pgid=21319  flags=0x4004
+    pid=1065  comm=managedappdistri  path=/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributiond  ppid=1  pgid=1065  flags=0x4004
+    pid=1010  comm=CrashReporterSup  path=/System/Library/CoreServices/CrashReporterSupportHelper  ppid=1  pgid=1010  flags=0x4004
+    pid=971  comm=systemstats  path=/usr/sbin/systemstats  ppid=327  pgid=327  flags=0x4004
+    pid=788  comm=SubmitDiagInfo  path=/System/Library/CoreServices/SubmitDiagInfo  ppid=1  pgid=788  flags=0x4004
+    pid=898  comm=automountd  path=/usr/libexec/automountd  ppid=1  pgid=898  flags=0x4004
+    pid=886  comm=cron  path=/usr/sbin/cron  ppid=1  pgid=886  flags=0x4004
+    pid=859  comm=wifianalyticsd  path=/usr/libexec/wifianalyticsd  ppid=1  pgid=859  flags=0x4004
+    pid=826  comm=ctkahp  path=/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp  ppid=1  pgid=826  flags=0x4004
+    pid=786  comm=aned  path=/usr/libexec/aned  ppid=1  pgid=786  flags=0x4004
+    pid=753  comm=CVMServer  path=/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer  ppid=1  pgid=753  flags=0x4004
+    pid=703  comm=login  path=/usr/bin/login  ppid=602  pgid=703  flags=0x4106
+    pid=700  comm=login  path=/usr/bin/login  ppid=602  pgid=700  flags=0x4106
+    pid=692  comm=login  path=/usr/bin/login  ppid=602  pgid=692  flags=0x4106
+    pid=667  comm=gamepolicyd  path=/usr/libexec/gamepolicyd  ppid=1  pgid=667  flags=0x4004
+    pid=633  comm=filecoordination  path=/usr/sbin/filecoordinationd  ppid=1  pgid=633  flags=0x4004
+    pid=557  comm=coreauthd  path=/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd  ppid=1  pgid=557  flags=0x4004
+    pid=543  comm=mDNSResponderHel  path=/usr/sbin/mDNSResponderHelper  ppid=1  pgid=543  flags=0x4004
+    pid=536  comm=searchpartyd  path=/usr/libexec/searchpartyd  ppid=1  pgid=536  flags=0x4004
+    pid=526  comm=suhelperd  path=/System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd  ppid=1  pgid=526  flags=0x4004
+    pid=508  comm=WirelessRadioMan  path=/usr/sbin/WirelessRadioManagerd  ppid=1  pgid=508  flags=0x4004
+    pid=506  comm=audioclocksyncd  path=/usr/libexec/audioclocksyncd  ppid=1  pgid=506  flags=0x4004
+    pid=453  comm=distnoted  path=/usr/sbin/distnoted  ppid=1  pgid=453  flags=0x4004
+    pid=477  comm=syspolicyd  path=/usr/libexec/syspolicyd  ppid=1  pgid=477  flags=0x4004
+    pid=475  comm=authd  path=/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd  ppid=1  pgid=475  flags=0x4004
+    pid=456  comm=airportd  path=/usr/libexec/airportd  ppid=1  pgid=456  flags=0x4004
+    pid=430  comm=eligibilityd  path=/usr/libexec/eligibilityd  ppid=1  pgid=430  flags=0x4004
+    pid=427  comm=systemstatusd  path=/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd  ppid=1  pgid=427  flags=0x4004
+    pid=424  comm=socketfilterfw  path=/usr/libexec/ApplicationFirewall/socketfilterfw  ppid=1  pgid=424  flags=0x4004
+    pid=414  comm=nehelper  path=/usr/libexec/nehelper  ppid=1  pgid=414  flags=0x4004
+    pid=407  comm=apfsd  path=/usr/libexec/apfsd  ppid=1  pgid=407  flags=0x4004
+    pid=410  comm=corecaptured  path=/usr/libexec/corecaptured  ppid=1  pgid=410  flags=0x4004
+    pid=403  comm=lsd  path=/usr/libexec/lsd  ppid=1  pgid=403  flags=0x4004
+    pid=399  comm=runningboardd  path=/usr/libexec/runningboardd  ppid=1  pgid=399  flags=0x4004
+    pid=397  comm=coreservicesd  path=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Support/coreservicesd  ppid=1  pgid=397  flags=0x4004
+    pid=395  comm=cfprefsd  path=/usr/sbin/cfprefsd  ppid=1  pgid=395  flags=0x4004
+    pid=394  comm=tccd  path=/System/Library/PrivateFrameworks/TCC.framework/Support/tccd  ppid=1  pgid=394  flags=0x4004
+    pid=334  comm=IOMFB_bics_daemo  path=/usr/libexec/IOMFB_bics_daemon  ppid=1  pgid=334  flags=0x4004
+    pid=358  comm=contextstored  path=/System/Library/PrivateFrameworks/CoreDuetContext.framework/Versions/A/Resources/contextstored  ppid=1  pgid=358  flags=0x4004
+    pid=380  comm=revisiond  path=/System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond  ppid=1  pgid=380  flags=0x4004
+    pid=324  comm=mediaremoted  path=/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted  ppid=1  pgid=324  flags=0x4004
+    pid=363  comm=launchservicesd  path=/System/Library/CoreServices/launchservicesd  ppid=1  pgid=363  flags=0x4004
+    pid=390  comm=com.apple.cmio.r  path=/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/com.apple.cmio.registerassistantservice  ppid=1  pgid=390  flags=0x4004
+    pid=327  comm=systemstats  path=/usr/sbin/systemstats  ppid=1  pgid=327  flags=0x4004
+    pid=333  comm=powerd  path=/System/Library/CoreServices/powerd.bundle/powerd  ppid=1  pgid=333  flags=0x4004
+    pid=355  comm=syslogd  path=/usr/sbin/syslogd  ppid=1  pgid=355  flags=0x4004
+    pid=338  comm=remoted  path=/usr/libexec/remoted  ppid=1  pgid=338  flags=0x4004
+    pid=331  comm=configd  path=/usr/libexec/configd  ppid=1  pgid=331  flags=0x400c
+    pid=371  comm=autofsd  path=/usr/libexec/autofsd  ppid=1  pgid=371  flags=0x4004
+    pid=323  comm=fseventsd  path=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd  ppid=1  pgid=323  flags=0x4004
+    pid=360  comm=opendirectoryd  path=/usr/libexec/opendirectoryd  ppid=1  pgid=360  flags=0x4004
+    pid=372  comm=dasd  path=/usr/libexec/dasd  ppid=1  pgid=372  flags=0x4004
+    pid=357  comm=thermalmonitord  path=/usr/libexec/thermalmonitord  ppid=1  pgid=357  flags=0x4004
+    pid=366  comm=securityd  path=/usr/sbin/securityd  ppid=1  pgid=366  flags=0x4004
+    pid=379  comm=logind  path=/System/Library/CoreServices/logind  ppid=1  pgid=379  flags=0x4004
+    pid=344  comm=watchdogd  path=/usr/libexec/watchdogd  ppid=1  pgid=344  flags=0x4004
+    pid=319  comm=logd  path=/usr/libexec/logd  ppid=1  pgid=319  flags=0x4004
+    pid=348  comm=mds  path=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds  ppid=1  pgid=348  flags=0x1004004
+    pid=362  comm=apsd  path=/System/Library/PrivateFrameworks/ApplePushService.framework/apsd  ppid=1  pgid=362  flags=0x4004
+    pid=388  comm=corebrightnessd  path=/usr/libexec/corebrightnessd  ppid=1  pgid=388  flags=0x4004
+    pid=381  comm=KernelEventAgent  path=/usr/sbin/KernelEventAgent  ppid=1  pgid=381  flags=0x4004
+    pid=386  comm=notifyd  path=/usr/sbin/notifyd  ppid=1  pgid=386  flags=0x4004
+    pid=351  comm=diskarbitrationd  path=/usr/libexec/diskarbitrationd  ppid=1  pgid=351  flags=0x4004
+    pid=350  comm=kernelmanagerd  path=/usr/libexec/kernelmanagerd  ppid=1  pgid=350  flags=0x4004
+    pid=373  comm=corerepaird  path=/usr/libexec/corerepaird  ppid=1  pgid=373  flags=0x4004
+    pid=359  comm=xprotectd  path=/usr/libexec/xprotectd  ppid=1  pgid=359  flags=0x4004
+    pid=389  comm=AirPlayXPCHelper  path=/usr/libexec/AirPlayXPCHelper  ppid=1  pgid=389  flags=0x4004
+    pid=321  comm=UserEventAgent  path=/usr/libexec/UserEventAgent  ppid=1  pgid=321  flags=0x4004
+    pid=1  comm=launchd  path=/sbin/launchd  ppid=0  pgid=1  flags=0x4004
+    pid=0  comm=kernel_task  ppid=0  pgid=0  flags=0x204
+
+--- Target: launchd (pid=1, uid=0) ---
+
+=== Process Args: pid=1 (launchd) ===
+  [!] KERN_PROCARGS2 size failed: Invalid argument (errno=22)
+
+=== File Descriptors: pid=1 (launchd) ===
+  [!] PROC_PIDLISTFDS failed: Operation not permitted (ret=0)
+
+=== Task Info: pid=1 (launchd) ===
+  [!] PROC_PIDTASKINFO failed: Operation not permitted
+
+=== Region Info: pid=1 (launchd) ===
+  [!] No regions accessible
+
+--- Target: kernel_task (pid=0, uid=0) ---
+
+=== Process Args: pid=0 (kernel_task) ===
+  [!] KERN_PROCARGS2 size failed: Invalid argument (errno=22)
+
+=== File Descriptors: pid=0 (kernel_task) ===
+  [!] PROC_PIDLISTFDS failed: Operation not permitted (ret=0)
+
+=== Task Info: pid=0 (kernel_task) ===
+  [!] PROC_PIDTASKINFO failed: Operation not permitted
+
+=== Region Info: pid=0 (kernel_task) ===
+  [!] No regions accessible
+
+--- Target: securityd (pid=366, uid=0) ---
+
+=== Process Args: pid=366 (securityd) ===
+  [!] KERN_PROCARGS2 size failed: Invalid argument (errno=22)
+
+=== File Descriptors: pid=366 (securityd) ===
+  [!] PROC_PIDLISTFDS failed: Operation not permitted (ret=0)
+
+=== Task Info: pid=366 (securityd) ===
+  [!] PROC_PIDTASKINFO failed: Operation not permitted
+
+=== Region Info: pid=366 (securityd) ===
+  [!] No regions accessible
+
+--- Target: trustd (pid=65360, uid=262) ---
+
+=== Process Args: pid=65360 (trustd) ===
+  [!] KERN_PROCARGS2 size failed: Invalid argument (errno=22)
+
+=== File Descriptors: pid=65360 (trustd) ===
+  [!] PROC_PIDLISTFDS failed: Operation not permitted (ret=0)
+
+=== Task Info: pid=65360 (trustd) ===
+  [!] PROC_PIDTASKINFO failed: Operation not permitted
+
+=== Region Info: pid=65360 (trustd) ===
+  [!] No regions accessible
+
+--- Target: loginwindow (pid=396, uid=501) ---
+
+=== Process Args: pid=396 (loginwindow) ===
+  [+] argc=2  bufsize=156
+  exec: /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  args: [0]=/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow [1]=console
+  env:
+  Total env vars: 0
+
+=== File Descriptors: pid=396 (loginwindow) ===
+  [+] 9 file descriptors
+  vnodes=8 sockets=1 pipes=0 kqueues=0 other=0
+    fd=0 vnode path=/dev/null
+    fd=1 vnode path=/dev/null
+    fd=2 vnode path=/dev/null
+    fd=3 socket family=1 type=2 proto=0
+    fd=6 vnode path=/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib
+    fd=8 vnode path=/private/var/folders/8f/_xfs1wbn21z202vkb_xmr2ww0000gn/C/com.apple.loginwindow/com.apple.metal/16777235_323/functions.data
+    fd=9 vnode path=/private/var/folders/8f/_xfs1wbn21z202vkb_xmr2ww0000gn/C/com.apple.loginwindow/com.apple.metal/16777235_323/functions.list
+    fd=10 vnode path=/private/var/folders/8f/_xfs1wbn21z202vkb_xmr2ww0000gn/C/com.apple.loginwindow/com.apple.metal/32024/libraries.data
+    fd=11 vnode path=/private/var/folders/8f/_xfs1wbn21z202vkb_xmr2ww0000gn/C/com.apple.loginwindow/com.apple.metal/32024/libraries.list
+
+=== Task Info: pid=396 (loginwindow) ===
+  [+] virtual_size=425488 MB  resident_size=22 MB
+      total_user=0.64s  total_system=0.33s
+      threads_user=454994265  threads_system=128667279
+      faults=184004  pageins=11487  cow_faults=619
+      messages_sent=155995  messages_received=87610
+      syscalls_mach=584248  syscalls_unix=297711
+      csw=227922  threadnum=4  numrunning=0  priority=48
+
+=== Region Info: pid=396 (loginwindow) ===
+  0x102034000-0x10217c000 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  0x1021a0000-0x1021c0000 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  0x102214000-0x102228000 /Library/Preferences/Logging/.plist-cache.D29PgCoW
+  0x10223c000-0x10225c000 /System/Volumes/Preboot/Cryptexes/OS/usr/lib/libLaunchServicesSupport.dylib
+  0x102260000-0x102264000 /System/Volumes/Preboot/Cryptexes/OS/usr/lib/libLaunchServicesSupport.dylib
+  0x102264000-0x10227c000 /System/Volumes/Preboot/Cryptexes/OS/usr/lib/libLaunchServicesSupport.dylib
+  ... (showing first 20 regions)
+
+--- Target: WindowServer (pid=393, uid=88) ---
+
+=== Process Args: pid=393 (WindowServer) ===
+  [!] KERN_PROCARGS2 size failed: Invalid argument (errno=22)
+
+=== File Descriptors: pid=393 (WindowServer) ===
+  [!] PROC_PIDLISTFDS failed: Operation not permitted (ret=0)
+
+=== Task Info: pid=393 (WindowServer) ===
+  [!] PROC_PIDTASKINFO failed: Operation not permitted
+
+=== Region Info: pid=393 (WindowServer) ===
+  [!] No regions accessible
+
+--- Target: aned (pid=786, uid=0) ---
+
+=== Process Args: pid=786 (aned) ===
+  [!] KERN_PROCARGS2 size failed: Invalid argument (errno=22)
+
+=== File Descriptors: pid=786 (aned) ===
+  [!] PROC_PIDLISTFDS failed: Operation not permitted (ret=0)
+
+=== Task Info: pid=786 (aned) ===
+  [!] PROC_PIDTASKINFO failed: Operation not permitted
+
+=== Region Info: pid=786 (aned) ===
+  [!] No regions accessible
+
+--- Target: tccd (pid=640, uid=501) ---
+
+=== Process Args: pid=640 (tccd) ===
+  [+] argc=1  bufsize=129
+  exec: /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  args: [0]=/System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  env:
+  Total env vars: 0
+
+=== File Descriptors: pid=640 (tccd) ===
+  [+] 4 file descriptors
+  vnodes=4 sockets=0 pipes=0 kqueues=0 other=0
+    fd=0 vnode path=/dev/null
+    fd=1 vnode path=/dev/null
+    fd=2 vnode path=/dev/null
+    fd=3 vnode path=/Users/dmaynor/Library/Application Support/com.apple.TCC/TCC.db
+
+=== Task Info: pid=640 (tccd) ===
+  [+] virtual_size=425131 MB  resident_size=7 MB
+      total_user=0.34s  total_system=0.40s
+      threads_user=749473  threads_system=139660
+      faults=74698  pageins=437  cow_faults=119
+      messages_sent=84369  messages_received=100367
+      syscalls_mach=237480  syscalls_unix=1480418
+      csw=187803  threadnum=2  numrunning=0  priority=4
+
+=== Region Info: pid=640 (tccd) ===
+  0x100da8000-0x100e48000 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  0x100e60000-0x100e74000 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  0x100f4c000-0x100f60000 /Library/Preferences/Logging/.plist-cache.D29PgCoW
+  0x101010000-0x10104c000 /private/var/db/timezone/tz/2025c.1.0/icutz/icutz44l.dat
+  0x101054000-0x101068000 /System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/UnknownFSObjectIcon.icns
+  0x101068000-0x101070000 /private/var/db/mds/messages/501/se_SecurityMessages
+  ... (showing first 20 regions)
+
+=== DONE ===

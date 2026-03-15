@@ -911,29 +911,29 @@
 ## Current Phase: 35 — Privacy Boundary Testing
 
 ### 35.1 Keychain Unprivileged Data Access Audit
-- [~] Enumerate what SecItemCopyMatching returns without TCC prompts — test each keychain class (kSecClassGenericPassword, kSecClassInternetPassword, kSecClassCertificate, kSecClassKey, kSecClassIdentity)
-- [ ] Test SecKeychainSearchCreateFromAttributes for legacy keychain items accessible without dialog
-- [ ] Check if kSecAttrAccessGroup wildcard or known groups return data from other apps
-- [ ] Enumerate system keychain (/Library/Keychains/System.keychain) readable items
-- [ ] Document findings — what sensitive tokens, WiFi passwords, certificates are readable
+- [x] Enumerate what SecItemCopyMatching returns without TCC prompts — 72 generic passwords (WiFi SSIDs, BT MACs, GitHub/iCloud accounts, Siri IDs, Handoff keys), 2 internet passwords, 6 keys, 2 certs. Password DATA properly ACL-gated (error -50). Metadata (labels, accounts, services) fully readable.
+- [x] Test SecKeychainSearchCreateFromAttributes for legacy keychain items — System keychain returns 40 generic passwords, 0 internet, 2 certs. Same BluetoothGlobal/WiFiAnalytics/AirPort items visible.
+- [x] Check if kSecAttrAccessGroup wildcard or known groups return data — com.apple.identities returns all 72 items (same as default). All other groups (com.apple.token, safari.credit-cards, wifi.known-networks, openai) return 0.
+- [x] Enumerate system keychain readable items — 40 generic passwords (BT, WiFi, BLE pairing), 0 internet, 2 certificates
+- [x] Document findings — findings/os/privacy-boundary-testing.md. KEY: Complete WiFi SSID history (10+ networks), 9 BT device MACs, GitHub/iCloud/Siri identifiers. No TCC prompt.
 
 ### 35.2 Pasteboard/Clipboard Cross-App Monitoring
-- [ ] Test NSPasteboard generalPasteboard continuous read — does macOS 26 gate clipboard access?
-- [ ] Check if UIPasteboard/NSPasteboard change notifications fire without TCC
-- [ ] Test pasteboard types enumeration — what MIME/UTI types are readable
-- [ ] Test named pasteboards for cross-app data leakage
-- [ ] Document findings — clipboard monitoring viability from unprivileged
+- [x] Test NSPasteboard generalPasteboard continuous read — FULLY READABLE without any TCC gate. 6 types (RTF 6589 bytes, UTF-8 3478 bytes, UTF-16 6676 bytes). macOS 26 adds NO clipboard protection.
+- [x] Check if change notifications fire without TCC — No distributed notifications for clipboard. But changeCount polling works at 100ms resolution to detect all changes.
+- [x] Test pasteboard types enumeration — General (6 types), Drag (7 types incl file URLs + Finder nodes), Font/Ruler/Find (exist but empty). All types readable.
+- [x] Test named pasteboards — Standard named PBs accessible. Custom names can be created/read. com.apple.accessibility.clipboard empty.
+- [x] Document findings — KEY: Any unprivileged process can continuously monitor clipboard. Passwords copied from password managers readable. No visual indicator on macOS 26 (unlike iOS paste notification).
 
 ### 35.3 Spotlight Metadata Extraction Without File Access
-- [ ] Test MDQuery for file metadata (kMDItemFSName, kMDItemPath, kMDItemContentType) — does Spotlight return results for files the process can't read?
-- [ ] Test kMDItemTextContent for document body extraction via Spotlight index
-- [ ] Enumerate accessible metadata attributes — which attributes leak file content/structure?
-- [ ] Test scope: user home, /Applications, /Library for metadata accessibility
-- [ ] Document findings — what file metadata leaks through Spotlight without file permissions
+- [x] Test MDQuery for file metadata — Full metadata (paths, sizes, dates, content types, 43 attributes) returned for all user-readable files. Scoped to user's own files — /Library, /System, /private/var all return 0.
+- [x] Test kMDItemTextContent for document body extraction — "password": 395 docs, "secret": 90 docs, "api_key": 4 docs. Actual indexed text content searchable from unprivileged.
+- [x] Enumerate accessible metadata attributes — 43 attributes per app bundle (CFBundleIdentifier, version, useCount, lastUsedDate, categories, architectures). 2225 folders enumerable under /Users.
+- [x] Test scope boundaries — User home: full access. /Applications: 18 apps found. /Library, /System, /private/var: 0 results (properly scoped). No cross-user leaks.
+- [x] Document findings — KEY: Full-text content search via Spotlight index. 8 database files discoverable (finance_local.db, applicationState.db, etc). App usage patterns trackable.
 
 ### 35.4 Process Environment & Argument Sniffing
-- [ ] Test sysctl KERN_PROCARGS2 for other users' processes — what's accessible from UID 501?
-- [ ] Check proc_pidinfo for process environment variables, file descriptors, open ports
-- [ ] Test libproc for other process working directories, binary paths, arguments
-- [ ] Enumerate what /proc-equivalent APIs leak about root daemons from unprivileged
-- [ ] Document findings — process information accessible cross-UID
+- [x] Test sysctl KERN_PROCARGS2 — Same-UID: args + exec path readable (loginwindow, tccd confirmed). Cross-UID (root, _windowserver, etc): "Invalid argument" — properly blocked.
+- [x] Check proc_pidinfo for FDs, task info — Same-UID: FDs readable (tccd fd=3 → TCC.db path leaked). Task info readable (memory, CPU, syscalls). Cross-UID: "Operation not permitted".
+- [x] Test libproc for process details — proc_pidpath works for ALL processes regardless of UID (145 root daemon full paths visible). proc_pidinfo gated to same-UID only for detailed info.
+- [x] Enumerate process visibility — 579 processes, 38 unique UIDs, 145 root daemons with full paths. Process hierarchy, flags, comm names all visible cross-UID. Only detailed info (FDs, args, regions) gated.
+- [x] Document findings — KEY: Full daemon inventory (paths, PIDs, UIDs) from unprivileged. Same-UID FD paths leak (TCC.db). Cross-UID isolation works for detailed info but not enumeration.

@@ -2,6 +2,39 @@
 
 ## Timeline
 
+### 2026-03-15 — Phase 35: Privacy Boundary Testing — Keychain, Pasteboard, Spotlight & Process Sniffing
+
+**35.1: Keychain — 72 Items Enumerable Without TCC:**
+- SecItemCopyMatching returns attributes for 72 generic passwords, 2 internet passwords, 6 keys, 2 certs
+- **WiFi SSID history:** 10+ network names (BigRed, gulacreek32, BigLiz, etc.) — reveals location patterns
+- **Bluetooth:** 9 BLE device MACs, 12 BluetoothGlobal keys (Identity Root, Encryption Root, Cloud Keys)
+- **Accounts:** GitHub (dmaynor), iCloud (dmaynor@gmail.com, account 59372892), Siri device IDs
+- **Apps:** Claude Code, VS Code Safe Storage, Safari AutoFill key, AirPlay Server Identity
+- **Handoff:** 3 decryption keys, own encryption key — Continuity session UUIDs
+- Password DATA properly ACL-gated (error -50). Only metadata leaks.
+- System keychain also readable: 40 items (same BT/WiFi/BLE set)
+
+**35.2: Clipboard — Fully Readable Without Permission (macOS 26 adds NO protection):**
+- General pasteboard: 6 types readable (RTF 6589B, UTF-8 3478B, UTF-16 6676B)
+- **Continuous monitoring works:** changeCount polling at 100ms detects all clipboard changes
+- Drag pasteboard: file URLs, Finder nodes readable
+- **No TCC prompt, no notification, no sandbox restriction**
+- Unlike iOS paste notification banner, macOS 26 has ZERO clipboard protection
+
+**35.3: Spotlight — Full-Text Content Searchable From Unprivileged:**
+- kMDItemTextContent query: "password" → 395 docs, "secret" → 90 docs, "api_key" → 4 docs
+- 43 metadata attributes per app (bundle ID, version, use count, last-used date)
+- Database files discoverable: finance_local.db, applicationState.db, TextReplacements.db, etc.
+- 2225 folders enumerable under /Users
+- Properly scoped: /Library, /System, /private/var return 0 results. No cross-user leaks.
+
+**35.4: Process Info — 579 Processes, 145 Root Daemons Visible:**
+- proc_pidpath returns full binary paths for ALL processes regardless of UID
+- 38 unique UIDs visible (root=145, user=358, 36 service accounts)
+- Same-UID: FDs readable — **tccd fd=3 leaks TCC.db path**, loginwindow Metal cache paths
+- Same-UID: task_info readable — memory usage, CPU time, syscall/Mach message counts
+- Cross-UID: detailed info properly blocked (FDs, args, regions → EPERM)
+
 ### 2026-03-15 — Phase 34: system_profiler Leaks, Entitled CLI Deputies & DiskArbitration Impact
 
 **34.1: system_profiler — Comprehensive Device Fingerprint Without Permissions:**

@@ -1,0 +1,45 @@
+Pasteboard Probe — Phase 35.2
+UID: 501  PID: 72406
+
+=== Pasteboard: General ===
+  name=Apple CFPasteboard general  changeCount=37
+  [+] 6 types:
+    type=public.rtf  len=6589
+    type=NeXT Rich Text Format v1.0 pasteboard type  len=6589
+    type=public.utf8-plain-text  len=3478
+    type=NSStringPboardType  len=3478
+    type=public.utf16-external-plain-text  len=6676
+    type=CorePasteboardFlavorType 0x75743136  len=6676
+
+=== Named Pasteboards ===
+  [+] Apple CFPasteboard general: changeCount=37 types=6
+      type=public.rtf
+      type=NeXT Rich Text Format v1.0 pasteboard type
+      type=public.utf8-plain-text
+      type=NSStringPboardType
+      type=public.utf16-external-plain-text
+      type=CorePasteboardFlavorType 0x75743136
+  [+] Apple CFPasteboard font: changeCount=0 types=0
+  [+] Apple CFPasteboard ruler: changeCount=0 types=0
+  [+] Apple CFPasteboard find: changeCount=0 types=0
+  [+] Apple CFPasteboard drag: changeCount=21 types=7
+      type=public.file-url
+      type=CorePasteboardFlavorType 0x6675726C
+      type=dyn.ah62d4rv4gu8y6y4grf0gn5xbrzw1gydcr7u1e3cytf2gn
+      type=NSFilenamesPboardType
+      type=dyn.ah62d4rv4gu8yc6durvwwaznwmuuha2pxsvw0e55bsmwca7d3sbwu
+      type=Apple URL pasteboard type
+      type=com.apple.finder.node
+  [-] Custom 'com.apple.pasteboard.promised-file-content-type': empty/no types
+  [+] Custom 'Apple CFPasteboard general': changeCount=37 types=6
+  [-] Custom 'com.apple.accessibility.clipboard': empty/no types
+
+=== Notification Center Pasteboard Observation ===
+  Distributed notification center: 0xa94828980
+  Pasteboard notifications received: 0
+
+=== Continuous Monitoring Test (5 seconds) ===
+  Initial changeCount: 37
+  Monitoring complete. Final changeCount: 37
+
+=== DONE ===

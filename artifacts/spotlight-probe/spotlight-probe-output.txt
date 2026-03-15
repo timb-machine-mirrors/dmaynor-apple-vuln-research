@@ -1,0 +1,250 @@
+Spotlight Probe — Phase 35.3
+UID: 501  PID: 72435
+
+=== Markdown files in ~/code ===
+  query: kMDItemFSName == '*.md'
+  scope: /Users/dmaynor/code
+  [+] Results: 343
+  [0] path=/Users/dmaynor/code/apple-vuln-research/findings/os/system-profiler-data-leaks.md  name=system-profiler-data-leaks.md  type=net.daringfireball.markdown  size=4502  created=2026-03-15 16:27:51 +0000
+  [1] path=/Users/dmaynor/code/apple-vuln-research/PROGRESS.md  name=PROGRESS.md  type=net.daringfireball.markdown  size=170003  created=2026-03-15 16:32:38 +0000
+  [2] path=/Users/dmaynor/code/apple-vuln-research/findings/analysis/loop-finding-quality-assessment.md  name=loop-finding-quality-assessment.md  type=net.daringfireball.markdown  size=3489  created=2026-03-15 16:34:07 +0000
+  [3] path=/Users/dmaynor/code/apple-vuln-research/findings/analysis/vulnerability-catalog.md  name=vulnerability-catalog.md  type=net.daringfireball.markdown  size=17384  created=2026-03-15 16:35:01 +0000
+  [4] path=/Users/dmaynor/code/apple-vuln-research/RESEARCH_STATE.md  name=RESEARCH_STATE.md  type=net.daringfireball.markdown  size=143324  created=2026-03-15 16:36:13 +0000
+  [5] path=/Users/dmaynor/code/apple-vuln-research/docs/sentinel-macos-addendum.md  name=sentinel-macos-addendum.md  type=net.daringfireball.markdown  size=11825  created=2026-03-15 16:40:47 +0000
+  [6] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/analysis/cross-platform-diff.md  name=cross-platform-diff.md  type=net.daringfireball.markdown  size=7158  created=2026-03-13 01:22:08 +0000
+  [7] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/bluetooth-analysis.md  name=bluetooth-analysis.md  type=net.daringfireball.markdown  size=10957  created=2026-03-13 01:22:08 +0000
+  [8] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/boot-chain.md  name=boot-chain.md  type=net.daringfireball.markdown  size=10918  created=2026-03-13 01:22:08 +0000
+  [9] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/bt-m5-critical-correction.md  name=bt-m5-critical-correction.md  type=net.daringfireball.markdown  size=3899  created=2026-03-13 01:22:08 +0000
+  [10] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/chip-identification.md  name=chip-identification.md  type=net.daringfireball.markdown  size=9537  created=2026-03-13 01:22:08 +0000
+  [11] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/device-tree.md  name=device-tree.md  type=net.daringfireball.markdown  size=11897  created=2026-03-13 01:22:08 +0000
+  [12] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/external-interfaces.md  name=external-interfaces.md  type=net.daringfireball.markdown  size=13030  created=2026-03-13 01:22:08 +0000
+  [13] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/firmware-inventory.md  name=firmware-inventory.md  type=net.daringfireball.markdown  size=8144  created=2026-03-13 01:22:08 +0000
+  [14] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/internal-boundaries.md  name=internal-boundaries.md  type=net.daringfireball.markdown  size=9827  created=2026-03-13 01:22:08 +0000
+  [15] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/hw/wifi-centauri-analysis.md  name=wifi-centauri-analysis.md  type=net.daringfireball.markdown  size=26136  created=2026-03-13 01:22:08 +0000
+  [16] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/os/apple-intelligence.md  name=apple-intelligence.md  type=net.daringfireball.markdown  size=24132  created=2026-03-13 01:22:08 +0000
+  [17] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/os/entitlements.md  name=entitlements.md  type=net.daringfireball.markdown  size=14593  created=2026-03-13 01:22:08 +0000
+  [18] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/os/exclave-framework.md  name=exclave-framework.md  type=net.daringfireball.markdown  size=12732  created=2026-03-13 01:22:08 +0000
+  [19] path=/Users/dmaynor/code/apple-vuln-research/findings-air-m5/os/frameworks.md  name=frameworks.md  type=net.daringfireball.markdown  size=7941  created=2026-03-13 01:22:08 +0000
+  ... (323 more results)
+
+=== Sensitive File Queries ===
+
+=== Private key files (.pem/.key/.p12) ===
+  query: kMDItemFSName == '*.pem' || kMDItemFSName == '*.key' || kMDItemFSName == '*.p12'
+  [+] Results: 16
+  [0] path=/private/etc/ssl/cert.pem  name=cert.pem  type=public.x509-certificate  size=333483  created=2026-03-07 06:55:16 +0000
+  [1] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/pip/_vendor/certifi/cacert.pem  name=cacert.pem  type=public.x509-certificate  size=259465  created=2026-01-09 19:08:45 +0000
+  [2] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/dh512.pem  name=dh512.pem  type=public.x509-certificate  size=402  created=2026-01-09 19:41:42 +0000
+  [3] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/sha256.pem  name=sha256.pem  type=public.x509-certificate  size=8344  created=2026-01-09 19:41:42 +0000
+  [4] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/nokia.pem  name=nokia.pem  type=public.x509-certificate  size=1923  created=2026-01-09 19:41:42 +0000
+  [5] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/nullcert.pem  name=nullcert.pem  type=public.x509-certificate  size=14  created=2026-01-09 19:41:43 +0000
+  [6] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/https_svn_python_org_root.pem  name=https_svn_python_org_root.pem  type=public.x509-certificate  size=2569  created=2026-01-09 19:41:42 +0000
+  [7] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/nullbytecert.pem  name=nullbytecert.pem  type=public.x509-certificate  size=5435  created=2026-01-09 19:41:42 +0000
+  [8] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/keycert.passwd.pem  name=keycert.passwd.pem  type=public.x509-certificate  size=1830  created=2026-01-09 19:41:42 +0000
+  [9] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/keycert.pem  name=keycert.pem  type=public.x509-certificate  size=1783  created=2026-01-09 19:41:42 +0000
+  [10] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/badkey.pem  name=badkey.pem  type=public.x509-certificate  size=2162  created=2026-01-09 19:41:42 +0000
+  [11] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/keycert2.pem  name=keycert2.pem  type=public.x509-certificate  size=1795  created=2026-01-09 19:41:42 +0000
+  [12] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/ssl_cert.pem  name=ssl_cert.pem  type=public.x509-certificate  size=867  created=2026-01-09 19:41:42 +0000
+  [13] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/ssl_key.passwd.pem  name=ssl_key.passwd.pem  type=public.x509-certificate  size=963  created=2026-01-09 19:41:42 +0000
+  [14] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/badcert.pem  name=badcert.pem  type=public.x509-certificate  size=1928  created=2026-01-09 19:41:42 +0000
+  [15] path=/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/future/backports/test/ssl_key.pem  name=ssl_key.pem  type=public.x509-certificate  size=916  created=2026-01-09 19:41:42 +0000
+
+=== SSH private keys ===
+  query: kMDItemFSName == 'id_rsa' || kMDItemFSName == 'id_ed25519' || kMDItemFSName == 'id_ecdsa'
+  [+] Results: 0
+
+=== Environment/credential files ===
+  query: kMDItemFSName == '.env' || kMDItemFSName == '.env.local' || kMDItemFSName == 'credentials'
+  [+] Results: 0
+
+=== Database files ===
+  query: kMDItemFSName == '*.sqlite' || kMDItemFSName == '*.db'
+  [+] Results: 8
+  [0] path=/Users/dmaynor/Library/FrontBoard/applicationState.db  name=applicationState.db  type=dyn.ah62d4rv4ge80k2u  size=4096  created=2026-03-12 13:35:00 +0000
+  [1] path=/Users/dmaynor/Library/Finance/finance_local.db  name=finance_local.db  type=dyn.ah62d4rv4ge80k2u  size=1454080  created=2026-03-12 13:35:20 +0000
+  [2] path=/Users/dmaynor/Library/Finance/finance_cloud.db  name=finance_cloud.db  type=dyn.ah62d4rv4ge80k2u  size=1454080  created=2026-03-12 13:35:20 +0000
+  [3] path=/Users/dmaynor/Library/Application Support/Animoji/CoreDataBackend/avatars.db  name=avatars.db  type=dyn.ah62d4rv4ge80k2u  size=69632  created=2026-03-12 13:35:53 +0000
+  [4] path=/Users/dmaynor/Library/KeyboardServices/TextReplacements.db  name=TextReplacements.db  type=dyn.ah62d4rv4ge80k2u  size=53248  created=2026-03-12 13:42:27 +0000
+  [5] path=/Library/Application Support/BTServer/pincode_defaults.db  name=pincode_defaults.db  type=dyn.ah62d4rv4ge80k2u  size=73728  created=2026-03-07 06:55:16 +0000
+  [6] path=/Users/dmaynor/Library/UnifiedAssetFramework/UAFAssetSubscriptions.db  name=UAFAssetSubscriptions.db  type=dyn.ah62d4rv4ge80k2u  size=40960  created=2026-03-12 13:34:56 +0000
+  [7] path=/Library/Developer/CommandLineTools/usr/share/swift/diagnostics/en.db  name=en.db  type=dyn.ah62d4rv4ge80k2u  size=387012  created=2026-01-09 13:34:49 +0000
+
+=== Keychain files ===
+  query: kMDItemFSName == '*keychain*'
+  [+] Results: 14
+  [0] path=/Library/Keychains/System.keychain  name=System.keychain  type=com.apple.keychain  size=105872  created=2026-03-15 16:25:48 +0000
+  [1] path=/Users/dmaynor/code/apple-vuln-research/tools/custom/keychain-probe  name=keychain-probe  type=public.folder  created=2026-03-15 16:36:39 +0000
+  [2] path=/Users/dmaynor/code/apple-vuln-research/artifacts/keychain-probe  name=keychain-probe  type=public.folder  created=2026-03-15 16:36:39 +0000
+  [3] path=/Users/dmaynor/code/apple-vuln-research/tools/custom/keychain-probe/keychain_probe.m  name=keychain_probe.m  type=public.objective-c-source  size=14656  created=2026-03-15 16:38:45 +0000
+  [4] path=/Users/dmaynor/code/apple-vuln-research/tools/custom/keychain-probe/keychain_probe  name=keychain_probe  type=public.unix-executable  size=54720  created=2026-03-15 16:40:40 +0000
+  [5] path=/Users/dmaynor/code/apple-vuln-research/artifacts/keychain-probe/keychain-probe-output.txt  name=keychain-probe-output.txt  type=public.plain-text  size=93397  created=2026-03-15 16:40:58 +0000
+  [6] path=/Library/Keychains/apsd.keychain  name=apsd.keychain  type=com.apple.keychain  size=102200  created=2026-03-13 18:37:25 +0000
+  [7] path=/Library/Developer/CommandLineTools/usr/libexec/git-core/git-credential-osxkeychain  name=git-credential-osxkeychain  type=public.unix-executable  size=123040  created=2026-02-21 02:20:41 +0000
+  [8] path=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/lib/ssh-keychain.tbd  name=ssh-keychain.tbd  type=dyn.ah62d4rv4ge81k2xe  size=350  created=2025-03-08 05:05:47 +0000
+  [9] path=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/share/man/man8/ssh-keychain.8  name=ssh-keychain.8  type=dyn.ah62d4rv4ge8xu  size=2377  created=2025-03-08 05:05:39 +0000
+  [10] path=/Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk/usr/share/man/man8/systemkeychain.8  name=systemkeychain.8  type=dyn.ah62d4rv4ge8xu  size=2201  created=2025-03-08 05:16:15 +0000
+  [11] path=/Library/Developer/CommandLineTools/SDKs/MacOSX26.2.sdk/usr/lib/ssh-keychain.tbd  name=ssh-keychain.tbd  type=dyn.ah62d4rv4ge81k2xe  size=350  created=2025-11-09 03:45:21 +0000
+  [12] path=/Library/Developer/CommandLineTools/SDKs/MacOSX26.2.sdk/usr/share/man/man8/ssh-keychain.8  name=ssh-keychain.8  type=dyn.ah62d4rv4ge8xu  size=2377  created=2025-11-09 03:45:06 +0000
+  [13] path=/Library/Developer/CommandLineTools/SDKs/MacOSX26.2.sdk/usr/share/man/man8/systemkeychain.8  name=systemkeychain.8  type=dyn.ah62d4rv4ge8xu  size=2201  created=2025-11-09 03:20:38 +0000
+
+=== All files under /Users ===
+  query: kMDItemFSName == '*'
+  scope: /Users
+  [+] Results: 0
+
+=== Documents containing 'password' ===
+  query: kMDItemTextContent == 'password'
+  [+] Results: 395
+  [0] path=/Users/dmaynor/code/apple-vuln-research/PROGRESS.md  name=PROGRESS.md  type=net.daringfireball.markdown  size=170003  created=2026-03-15 16:32:38 +0000
+  [1] path=/Users/dmaynor/code/apple-vuln-research/artifacts/system-logs/neo-iteration-23-20260315-123310/unified-log.txt  name=unified-log.txt  type=public.plain-text  size=93232426  created=2026-03-15 16:33:10 +0000
+  [2] path=/Users/dmaynor/code/apple-vuln-research/RESEARCH_STATE.md  name=RESEARCH_STATE.md  type=net.daringfireball.markdown  size=143324  created=2026-03-15 16:36:13 +0000
+  [3] path=/Users/dmaynor/code/apple-vuln-research/tools/custom/spotlight-probe/spotlight_probe.m  name=spotlight_probe.m  type=public.objective-c-source  size=7978  created=2026-03-15 16:39:45 +0000
+  [4] path=/Users/dmaynor/code/apple-vuln-research/artifacts/keychain-probe/keychain-probe-output.txt  name=keychain-probe-output.txt  type=public.plain-text  size=93397  created=2026-03-15 16:40:58 +0000
+  [5] path=/Library/WebServer/share/httpd/manual/programs/ab.html.ko.euc-kr  name=ab.html.ko.euc-kr  type=dyn.ah62d4rv4ge80n7pdfzz1e  size=12684  created=2026-03-07 06:55:16 +0000
+  [6] path=/Library/WebServer/share/httpd/manual/programs/htdbm.html.en  name=htdbm.html.en  type=dyn.ah62d4rv4ge80n5u  size=18763  created=2026-03-07 06:55:16 +0000
+  [7] path=/Library/WebServer/share/httpd/manual/programs/ab.html.en  name=ab.html.en  type=dyn.ah62d4rv4ge80n5u  size=19220  created=2026-03-07 06:55:16 +0000
+  [8] path=/Library/WebServer/share/httpd/manual/programs/htdigest.html.en  name=htdigest.html.en  type=dyn.ah62d4rv4ge80n5u  size=8164  created=2026-03-07 06:55:16 +0000
+  [9] path=/Library/WebServer/share/httpd/manual/programs/htpasswd.html.en  name=htpasswd.html.en  type=dyn.ah62d4rv4ge80n5u  size=18922  created=2026-03-07 06:55:16 +0000
+  ... (385 more results)
+
+=== Documents containing 'secret' ===
+  query: kMDItemTextContent == 'secret'
+  [+] Results: 90
+  [0] path=/Users/dmaynor/code/apple-vuln-research/tools/custom/spotlight-probe/spotlight_probe.m  name=spotlight_probe.m  type=public.objective-c-source  size=7978  created=2026-03-15 16:39:45 +0000
+  [1] path=/Library/WebServer/share/httpd/manual/glossary.html.en  name=glossary.html.en  type=dyn.ah62d4rv4ge80n5u  size=30736  created=2026-03-07 06:55:16 +0000
+  [2] path=/Library/WebServer/share/httpd/manual/howto/auth.html.tr.utf8  name=auth.html.tr.utf8  type=dyn.ah62d4rv4ge81n7dgha  size=39272  created=2026-03-07 06:55:16 +0000
+  [3] path=/Library/WebServer/share/httpd/manual/howto/auth.html.ja.utf8  name=auth.html.ja.utf8  type=dyn.ah62d4rv4ge81n7dgha  size=45183  created=2026-03-07 06:55:16 +0000
+  [4] path=/Library/WebServer/share/httpd/manual/howto/auth.html.es  name=auth.html.es  type=dyn.ah62d4rv4ge80n62  size=44119  created=2026-03-07 06:55:16 +0000
+  [5] path=/Library/WebServer/share/httpd/manual/howto/auth.html.en  name=auth.html.en  type=dyn.ah62d4rv4ge80n5u  size=37669  created=2026-03-07 06:55:16 +0000
+  [6] path=/Library/WebServer/share/httpd/manual/howto/auth.html.ko.euc-kr  name=auth.html.ko.euc-kr  type=dyn.ah62d4rv4ge80n7pdfzz1e  size=21051  created=2026-03-07 06:55:16 +0000
+  [7] path=/Library/WebServer/share/httpd/manual/howto/auth.html.fr.utf8  name=auth.html.fr.utf8  type=dyn.ah62d4rv4ge81n7dgha  size=40760  created=2026-03-07 06:55:16 +0000
+  [8] path=/Library/WebServer/share/httpd/manual/mod/quickreference.html.ko.euc-kr  name=quickreference.html.ko.euc-kr  type=dyn.ah62d4rv4ge80n7pdfzz1e  size=196637  created=2026-03-07 06:55:16 +0000
+  [9] path=/Library/WebServer/share/httpd/manual/mod/mod_authnz_ldap.html.en  name=mod_authnz_ldap.html.en  type=dyn.ah62d4rv4ge80n5u  size=86325  created=2026-03-07 06:55:16 +0000
+  ... (80 more results)
+
+=== Documents containing 'api_key' ===
+  query: kMDItemTextContent == 'api_key'
+  [+] Results: 4
+  [0] path=/Users/dmaynor/code/apple-vuln-research/tools/custom/spotlight-probe/spotlight_probe.m  name=spotlight_probe.m  type=public.objective-c-source  size=7978  created=2026-03-15 16:39:45 +0000
+  [1] path=/Users/dmaynor/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/1a632af9-0926-4986-a752-9ed6e917d805/912b5900-6e75-42d4-b7c7-50b6a81d4355/skills/mcp-builder/reference/python_mcp_server.md  name=python_mcp_server.md  type=net.daringfireball.markdown  size=25099  created=2026-03-14 19:52:42 +0000
+  [2] path=/Users/dmaynor/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/1a632af9-0926-4986-a752-9ed6e917d805/912b5900-6e75-42d4-b7c7-50b6a81d4355/skills/mcp-builder/reference/evaluation.md  name=evaluation.md  type=net.daringfireball.markdown  size=21663  created=2026-03-14 19:52:42 +0000
+  [3] path=/Users/dmaynor/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/1a632af9-0926-4986-a752-9ed6e917d805/912b5900-6e75-42d4-b7c7-50b6a81d4355/skills/sharp-edges/references/config-patterns.md  name=config-patterns.md  type=net.daringfireball.markdown  size=9729  created=2026-03-14 19:52:42 +0000
+
+=== Scope Boundary Testing ===
+
+=== Folders under /Users ===
+  query: kMDItemContentType == 'public.folder'
+  scope: /Users
+  [+] Results: 2225
+  [0] path=/Users/Shared  name=Shared  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [1] path=/Users/Shared/Relocated Items/Configuration/private  name=private  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [2] path=/Users/Shared/Relocated Items/Configuration/private/etc  name=etc  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [3] path=/Users/Shared/Relocated Items/Configuration/private/etc/ssh.system_default  name=ssh.system_default  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [4] path=/Users/Shared/Relocated Items/private  name=private  type=public.folder  created=2026-03-12 13:32:33 +0000
+  [5] path=/Users/Shared/Relocated Items/private/var  name=var  type=public.folder  created=2026-02-05 05:48:10 +0000
+  [6] path=/Users/Shared/Relocated Items/private/var/boot  name=boot  type=public.folder  created=2026-02-05 05:00:01 +0000
+  [7] path=/Users/dmaynor  name=dmaynor  type=public.folder  created=2026-03-12 13:34:44 +0000
+  [8] path=/Users/dmaynor/Music  name=Music  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [9] path=/Users/dmaynor/Pictures  name=Pictures  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [10] path=/Users/dmaynor/Desktop  name=Desktop  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [11] path=/Users/dmaynor/Library/Printers  name=Printers  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [12] path=/Users/dmaynor/Library/Internet Plug-Ins  name=Internet Plug-Ins  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [13] path=/Users/dmaynor/Library/PreferencePanes  name=PreferencePanes  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [14] path=/Users/dmaynor/Library/Fonts  name=Fonts  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [15] path=/Users/dmaynor/Library/Screen Savers  name=Screen Savers  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [16] path=/Users/dmaynor/Public  name=Public  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [17] path=/Users/dmaynor/Public/Drop Box  name=Drop Box  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [18] path=/Users/dmaynor/Movies  name=Movies  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [19] path=/Users/dmaynor/Documents  name=Documents  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [20] path=/Users/dmaynor/Downloads  name=Downloads  type=public.folder  created=2026-03-07 06:55:16 +0000
+  [21] path=/Users/dmaynor/Library/CloudStorage/iCloudDrive-iCloudDrive (3-12-26 9:53 AM)  name=iCloudDrive-iCloudDrive (3-12-26 9:53 AM)  type=public.folder  created=2026-03-12 13:43:09 +0000
+  [22] path=/Users/dmaynor/Library/CloudStorage/iCloudDrive-iCloudDrive (3-12-26 9:53 AM)/com~apple~shoebox  name=com~apple~shoebox  type=public.folder  created=2026-03-12 13:43:11 +0000
+  [23] path=/Users/dmaynor/Library/CloudStorage/iCloudDrive-iCloudDrive (3-12-26 9:53 AM)/com~apple~shoebox/UbiquitousCards  name=UbiquitousCards  type=public.folder  created=2023-01-07 01:31:37 +0000
+  [24] path=/Users/dmaynor/Library/Passes/Cards/lIoBU1qR8sbf2D557KWO6ev7MYs=.cache  name=lIoBU1qR8sbf2D557KWO6ev7MYs=.cache  type=public.folder  created=2026-03-12 13:47:05 +0000
+  [25] path=/Users/dmaynor/Library/Passes/NotificationAssets/lIoBU1qR8sbf2D557KWO6ev7MYs=  name=lIoBU1qR8sbf2D557KWO6ev7MYs=  type=public.folder  created=2026-03-12 13:47:06 +0000
+  [26] path=/Users/dmaynor/Library/Passes/Cards/zqbeLPhih0GuqO+8uCT0DUK1f4k=.cache  name=zqbeLPhih0GuqO+8uCT0DUK1f4k=.cache  type=public.folder  created=2026-03-12 13:47:06 +0000
+  [27] path=/Users/dmaynor/Library/Passes/NotificationAssets/zqbeLPhih0GuqO+8uCT0DUK1f4k=  name=zqbeLPhih0GuqO+8uCT0DUK1f4k=  type=public.folder  created=2026-03-12 13:47:08 +0000
+  [28] path=/Users/dmaynor/Library/Passes/Cards/WkgFx9z3+3duK1zczZp8eMs4KXg=.cache  name=WkgFx9z3+3duK1zczZp8eMs4KXg=.cache  type=public.folder  created=2026-03-12 13:47:10 +0000
+  [29] path=/Users/dmaynor/Library/Passes/NotificationAssets/WkgFx9z3+3duK1zczZp8eMs4KXg=  name=WkgFx9z3+3duK1zczZp8eMs4KXg=  type=public.folder  created=2026-03-12 13:47:12 +0000
+  ... (2195 more results)
+
+=== Files under /Library ===
+  query: kMDItemFSName == '*'
+  scope: /Library
+  [+] Results: 0
+
+=== LaunchDaemon plists ===
+  query: kMDItemFSName == '*.plist'
+  scope: /System/Library/LaunchDaemons
+  [+] Results: 0
+
+=== Files under /private/var ===
+  query: kMDItemFSName == '*'
+  scope: /private/var
+  [+] Results: 0
+
+=== Metadata Attribute Extraction Test ===
+  Applications found: 18
+  Attributes on first app (43 total):
+    kMDItemContentTypeTree = (
+    "com.apple.application-bundle",
+    "com.apple.application",
+    "public.executable",
+    "com...
+    kMDItemContentType = com.apple.application-bundle
+    kMDItemPhysicalSize = 37797888
+    kMDItemKeywords = 
+    kMDItemCopyright = 
+    kMDItemAppStoreCategory = Productivity
+    kMDItemDisplayName = Safari
+    _kMDItemDisplayNameWithExtensions = Safari.app
+    kMDItemKind = Application
+    kMDItemDescription = 
+    kMDItemCFBundleIdentifier = com.apple.Safari
+    kMDItemDocumentIdentifier = 0
+    kMDItemContentCreationDate = 2026-02-24 04:02:14 +0000
+    kMDItemAlternateNames = (
+    "\U6d4f\U89c8\U5668",
+    browser,
+    "\U1109\U1161\U1111\U1161\U1105\U1175",
+    "Safari.app...
+    kMDItemAppStoreIsAppleSigned = 1
+    kMDItemDateAdded = 2026-02-24 04:02:14 +0000
+    kMDItemContentCreationDate_Ranking = 2026-02-24 00:00:00 +0000
+    kMDItemContentModificationDate = 2026-02-24 04:02:14 +0000
+    kMDItemExecutableArchitectures = (
+    arm64,
+    "x86_64"
+)
+    kMDItemVersion = 26.3.1
+    kMDItemAppStoreCategoryType = public.app-category.productivity
+    kMDItemLogicalSize = 36281838
+    kMDItemInterestingDate_Ranking = 2026-03-15 00:00:00 +0000
+    kMDItemUsedDates = (
+    "2026-03-12 04:00:00 +0000",
+    "2026-03-13 04:00:00 +0000",
+    "2026-03-14 04:00:00 +0000",...
+    kMDItemLastUsedDate = 2026-03-15 16:30:59 +0000
+    kMDItemLastUsedDate_Ranking = 2026-03-15 00:00:00 +0000
+    kMDItemUseCount = 67
+    _kMDItemRecentOutOfSpotlightEngagementDates = (
+    "2026-03-14 19:07:40 +0000",
+    "2026-03-14 19:08:53 +0000",
+    "2026-03-14 19:08:56 +0000",...
+    kMDItemFSName = Safari.app
+    kMDItemFSSize = 36281838
+    kMDItemFSCreationDate = 2026-02-24 04:02:14 +0000
+    kMDItemFSContentChangeDate = 2026-02-24 04:02:14 +0000
+    kMDItemFSOwnerUserID = 0
+    kMDItemFSOwnerGroupID = 0
+    kMDItemFSNodeCount = 1
+    kMDItemFSInvisible = 0
+    kMDItemFSTypeCode = 0
+    kMDItemFSCreatorCode = 0
+    kMDItemFSFinderFlags = 0
+    kMDItemFSHasCustomIcon = (null)
+    kMDItemFSIsExtensionHidden = 1
+    kMDItemFSIsStationery = (null)
+    kMDItemFSLabel = 0
+
+=== DONE ===
