@@ -67,7 +67,8 @@ The A18 Pro (t8140) is identical silicon to iPhone 16 Pro. MacBook Neo serves as
 
 ## Phase Cap & Loop Status
 
-- **Neo loop:** Phase 36 of 40 (cap), 6 tasks remaining
+- **Neo loop:** Phase 36+ of 40 (cap), verification/synthesis tasks in progress
+- **Multi-model review:** `scripts/multi-model-review.sh` runs in tmux session `review` — Claude orchestrates Codex, Gemini, Copilot for 4-agent finding review. Both loops can run simultaneously.
 - **Phase cap at 40:** After Phase 40, loop switches to verification/synthesis mode
 - **Post-Phase-40:** Auto-generates RESEARCH_PLAN_V2.md (hindsight-optimized)
 - **Quality:** 42% HIGH, 26% MEDIUM, 32% LOW in self-directed phases
