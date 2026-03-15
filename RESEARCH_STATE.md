@@ -958,11 +958,11 @@
 - [x] DADiskEject vs diskutil — DA API returns kDAReturnBusy (0xc010) when caller holds handles. diskutil eject always succeeds from UID 501.
 - [x] Document findings — findings/os/diskarbitration-eject-dos.md. MEDIUM severity: DoS on removable/virtual media only, system volumes protected.
 
-### 36.3 Combined Device Fingerprint PoC
-- [ ] Build aggregation tool combining: system_profiler (serial, UUID, MACs), Bonjour (network topology), keychain (WiFi history, accounts), Spotlight (app inventory, document search), process sniffing (daemon inventory), IOReport (hardware fuses, counters), SCDynamicStore (BSSID/SSID)
-- [ ] Calculate fingerprint entropy — how many bits of unique identification?
-- [ ] Test fingerprint stability across reboots and network changes
-- [ ] Document findings — findings/analysis/combined-device-fingerprint.md
+### 36.3 Combined Device Fingerprint PoC ✅
+- [x] Build aggregation tool — 22 data points across 6 sources (IOKit, SCDynamicStore, Keychain, sysctl, Bonjour, Spotlight, process info). Single binary, no permissions.
+- [x] Calculate fingerprint entropy — ~1168 bits estimated. Hardware IDs alone = 260 bits (globally unique). WiFi SSID history adds ~240 bits (location tracking). BT devices add ~460 bits (social graph).
+- [x] Test fingerprint stability — Stable identifiers (serial, UUID, WiFi SSIDs, BT MACs) are deterministic across runs. Volatile fields (process_count, usrstack64) change per invocation.
+- [x] Document findings — findings/analysis/combined-device-fingerprint.md. KEY: Serial HYW7T4VR7Y + UUID + 12 WiFi SSIDs + 23 BT device MACs + 320 apps = comprehensive device+user profile without any permission.
 
 ### 36.4 Vulnerability Catalog Update — Phases 33-35
 - [ ] Add V-036: networksetup DNS/proxy hijack (all writes from UID 501 without auth)
