@@ -1,0 +1,230 @@
+Kernel Info Leak Analysis — Phase 19.3
+apple-vuln-research
+=========================================
+
+=== mach_zone_info ===
+
+Zone count: 295
+
+Zone Name                                  ElemSz    CurSize    MaxSize      Alloc       Free
+---------------------------------------- -------- ---------- ---------- ---------- ----------
+
+=== Zone Statistics ===
+Total zones: 295
+Total current size: 0 MB
+Total max size: 0 MB
+
+=== Address Leak Analysis ===
+  No kernel addresses leaked via zone info fields
+
+=== Security-Relevant Zones ===
+  threads_ro                               elem=88 cur=0 max=0 count=2359
+  proc_ro                                  elem=136 cur=0 max=0 count=582
+  cs_blob zone                             elem=248 cur=0 max=0 count=1023
+  sandbox.sandboxes                        elem=96 cur=0 max=0 count=720
+  sandbox.profiles                         elem=184 cur=0 max=0 count=342
+  sandbox.autobox.index                    elem=40 cur=0 max=0 count=5
+  sandbox.syscallmasks                     elem=72 cur=0 max=0 count=254
+  amfi.OSEntitlements                      elem=112 cur=0 max=0 count=1179
+  pmap                                     elem=176 cur=0 max=0 count=446
+  ipc ports                                elem=144 cur=0 max=0 count=53282
+  ipc port sets                            elem=56 cur=0 max=0 count=1474
+  ipc kmsgs                                elem=256 cur=0 max=0 count=3354
+  ipc vouchers                             elem=56 cur=0 max=0 count=287
+  proc_task                                elem=3672 cur=0 max=0 count=581
+  threads                                  elem=2168 cur=0 max=0 count=2359
+  fileproc                                 elem=32 cur=0 max=0 count=4997
+  data.kalloc.16                           elem=16 cur=0 max=0 count=31464
+  data.kalloc.32                           elem=32 cur=0 max=0 count=17
+  data.kalloc.48                           elem=48 cur=0 max=0 count=39
+  data.kalloc.64                           elem=64 cur=0 max=0 count=0
+  data.kalloc.96                           elem=96 cur=0 max=0 count=3057
+  data.kalloc.128                          elem=128 cur=0 max=0 count=6158
+  data.kalloc.192                          elem=192 cur=0 max=0 count=37
+  data.kalloc.256                          elem=256 cur=0 max=0 count=33
+  data.kalloc.384                          elem=384 cur=0 max=0 count=88
+  data.kalloc.512                          elem=512 cur=0 max=0 count=24
+  data.kalloc.768                          elem=768 cur=0 max=0 count=1
+  data.kalloc.1024                         elem=1024 cur=0 max=0 count=12
+  data.kalloc.1536                         elem=1536 cur=0 max=0 count=1
+  data.kalloc.2048                         elem=2048 cur=0 max=0 count=6
+  data.kalloc.3072                         elem=3072 cur=0 max=0 count=0
+  data.kalloc.4096                         elem=4096 cur=0 max=0 count=3
+  data.kalloc.6144                         elem=6144 cur=0 max=0 count=1
+  data.kalloc.8192                         elem=8192 cur=0 max=0 count=0
+  data.kalloc.12288                        elem=12288 cur=0 max=0 count=0
+  data.kalloc.16384                        elem=16384 cur=0 max=0 count=0
+  data.kalloc.24576                        elem=24576 cur=0 max=0 count=0
+  data.kalloc.32768                        elem=32768 cur=0 max=0 count=0
+  data_shared.kalloc.16                    elem=16 cur=0 max=0 count=204300
+  data_shared.kalloc.32                    elem=32 cur=0 max=0 count=66736
+  data_shared.kalloc.48                    elem=48 cur=0 max=0 count=39332
+  data_shared.kalloc.64                    elem=64 cur=0 max=0 count=46938
+  data_shared.kalloc.96                    elem=96 cur=0 max=0 count=30838
+  data_shared.kalloc.128                   elem=128 cur=0 max=0 count=6245
+  data_shared.kalloc.192                   elem=192 cur=0 max=0 count=3156
+  data_shared.kalloc.256                   elem=256 cur=0 max=0 count=1133
+  data_shared.kalloc.384                   elem=384 cur=0 max=0 count=1436
+  data_shared.kalloc.512                   elem=512 cur=0 max=0 count=336
+  data_shared.kalloc.768                   elem=768 cur=0 max=0 count=281
+  data_shared.kalloc.1024                  elem=1024 cur=0 max=0 count=1647
+  data_shared.kalloc.1536                  elem=1536 cur=0 max=0 count=281
+  data_shared.kalloc.2048                  elem=2048 cur=0 max=0 count=344
+  data_shared.kalloc.3072                  elem=3072 cur=0 max=0 count=321
+  data_shared.kalloc.4096                  elem=4096 cur=0 max=0 count=625
+  data_shared.kalloc.6144                  elem=6144 cur=0 max=0 count=302
+  data_shared.kalloc.8192                  elem=8192 cur=0 max=0 count=138
+  data_shared.kalloc.12288                 elem=12288 cur=0 max=0 count=64
+  data_shared.kalloc.16384                 elem=16384 cur=0 max=0 count=136
+  data_shared.kalloc.24576                 elem=24576 cur=0 max=0 count=696
+  data_shared.kalloc.32768                 elem=32768 cur=0 max=0 count=222
+  early.kalloc.16                          elem=16 cur=0 max=0 count=5399
+  early.kalloc.32                          elem=32 cur=0 max=0 count=3250
+  early.kalloc.48                          elem=48 cur=0 max=0 count=1981
+  early.kalloc.64                          elem=64 cur=0 max=0 count=1931
+  early.kalloc.96                          elem=96 cur=0 max=0 count=3147
+  early.kalloc.128                         elem=128 cur=0 max=0 count=1631
+  early.kalloc.192                         elem=192 cur=0 max=0 count=1421
+  early.kalloc.256                         elem=256 cur=0 max=0 count=738
+  early.kalloc.384                         elem=384 cur=0 max=0 count=218
+  early.kalloc.512                         elem=512 cur=0 max=0 count=366
+  early.kalloc.768                         elem=768 cur=0 max=0 count=341
+  early.kalloc.1024                        elem=1024 cur=0 max=0 count=45
+  early.kalloc.1536                        elem=1536 cur=0 max=0 count=7
+  early.kalloc.2048                        elem=2048 cur=0 max=0 count=20
+  early.kalloc.3072                        elem=3072 cur=0 max=0 count=3
+  early.kalloc.4096                        elem=4096 cur=0 max=0 count=51
+  early.kalloc.6144                        elem=6144 cur=0 max=0 count=16
+  early.kalloc.8192                        elem=8192 cur=0 max=0 count=18
+  early.kalloc.12288                       elem=12288 cur=0 max=0 count=33
+  early.kalloc.16384                       elem=16384 cur=0 max=0 count=12
+  early.kalloc.24576                       elem=24576 cur=0 max=0 count=3
+  early.kalloc.32768                       elem=32768 cur=0 max=0 count=5
+  kalloc.16                                elem=16 cur=0 max=0 count=38962
+  kalloc.32                                elem=32 cur=0 max=0 count=158752
+  kalloc.48                                elem=48 cur=0 max=0 count=63390
+  kalloc.64                                elem=64 cur=0 max=0 count=27541
+  kalloc.80                                elem=80 cur=0 max=0 count=4630
+  early.kalloc.80                          elem=80 cur=0 max=0 count=856
+  kalloc.96                                elem=96 cur=0 max=0 count=24839
+  kalloc.128                               elem=128 cur=0 max=0 count=22695
+  kalloc.160                               elem=160 cur=0 max=0 count=11236
+  early.kalloc.160                         elem=160 cur=0 max=0 count=797
+  kalloc.192                               elem=192 cur=0 max=0 count=45202
+  kalloc.224                               elem=224 cur=0 max=0 count=1506
+  early.kalloc.224                         elem=224 cur=0 max=0 count=574
+  kalloc.256                               elem=256 cur=0 max=0 count=13694
+  kalloc.288                               elem=288 cur=0 max=0 count=9316
+  early.kalloc.288                         elem=288 cur=0 max=0 count=325
+  kalloc.368                               elem=368 cur=0 max=0 count=4848
+  early.kalloc.368                         elem=368 cur=0 max=0 count=235
+  kalloc.400                               elem=400 cur=0 max=0 count=669
+  early.kalloc.400                         elem=400 cur=0 max=0 count=32
+  kalloc.512                               elem=512 cur=0 max=0 count=10783
+  kalloc.576                               elem=576 cur=0 max=0 count=1181
+  early.kalloc.576                         elem=576 cur=0 max=0 count=94
+  kalloc.768                               elem=768 cur=0 max=0 count=2426
+  kalloc.1024                              elem=1024 cur=0 max=0 count=1207
+  kalloc.1152                              elem=1152 cur=0 max=0 count=82
+  early.kalloc.1152                        elem=1152 cur=0 max=0 count=10
+  kalloc.1280                              elem=1280 cur=0 max=0 count=10
+  early.kalloc.1280                        elem=1280 cur=0 max=0 count=7
+  kalloc.1664                              elem=1664 cur=0 max=0 count=240
+  early.kalloc.1664                        elem=1664 cur=0 max=0 count=41
+  kalloc.2048                              elem=2048 cur=0 max=0 count=483
+  kalloc.4096                              elem=4096 cur=0 max=0 count=346
+  kalloc.6144                              elem=6144 cur=0 max=0 count=186
+  kalloc.8192                              elem=8192 cur=0 max=0 count=536
+  kalloc.12288                             elem=12288 cur=0 max=0 count=81
+  kalloc.16384                             elem=16384 cur=0 max=0 count=268
+  kalloc.24576                             elem=24576 cur=0 max=0 count=25
+  kalloc.32768                             elem=32768 cur=0 max=0 count=87
+  kalloc.384                               elem=384 cur=0 max=0 count=9400
+  kalloc.1536                              elem=1536 cur=0 max=0 count=846
+  kalloc.3072                              elem=3072 cur=0 max=0 count=461
+  iokit.OSSymbol                           elem=32 cur=0 max=0 count=30637
+  task_apt_token                           elem=8 cur=0 max=0 count=0
+  ipc kobject labels                       elem=16 cur=0 max=0 count=2597
+  audit_mac_label_zone                     elem=1024 cur=0 max=0 count=0
+  ipc spaces                               elem=128 cur=0 max=0 count=443
+  ipc_service_port_label                   elem=32 cur=0 max=0 count=2760
+  workq.threadreq                          elem=32 cur=0 max=0 count=0
+  ipc importance inherit                   elem=72 cur=0 max=0 count=120
+  ipc task importance                      elem=128 cur=0 max=0 count=553
+  bank_task                                elem=160 cur=0 max=0 count=519
+  mac_audit_data_zone                      elem=1024 cur=0 max=0 count=0
+  task_id_token                            elem=40 cur=0 max=0 count=99
+  thread_groups                            elem=832 cur=0 max=0 count=626
+  Per-task ledger                          elem=2200 cur=0 max=0 count=442
+  Per-task ledger.c                        elem=192 cur=0 max=0 count=442
+  Coalition task ledgers.c                 elem=192 cur=0 max=0 count=0
+  Coalition task ledgers                   elem=2200 cur=0 max=0 count=677
+  Coalition task ledgers.c                 elem=192 cur=0 max=0 count=677
+  Per-thread ledger                        elem=72 cur=0 max=0 count=2359
+  iokit.OSArray                            elem=40 cur=0 max=0 count=32847
+  iokit.OSData                             elem=40 cur=0 max=0 count=8499
+  iokit.OSDictionary                       elem=40 cur=0 max=0 count=24406
+  iokit.OSNumber                           elem=24 cur=0 max=0 count=58598
+  iokit.OSSet                              elem=32 cur=0 max=0 count=6658
+  iokit.OSString                           elem=24 cur=0 max=0 count=49199
+  iokit.IOCommandGate                      elem=80 cur=0 max=0 count=1300
+  iokit.IOBufferMemoryDescriptor           elem=232 cur=0 max=0 count=2168
+  iokit.IODMACommand                       elem=120 cur=0 max=0 count=4105
+  iokit.IOGeneralMemoryDescriptor          elem=176 cur=0 max=0 count=2027
+  iokit.IOMemoryMap                        elem=88 cur=0 max=0 count=11169
+  iokit.IOGuardPageMemoryDescript          elem=192 cur=0 max=0 count=0
+  iokit.IOMachPort                         elem=40 cur=0 max=0 count=4743
+  iokit.IOSKMemoryBuffer                   elem=288 cur=0 max=0 count=921
+  iokit.OSEntitlements                     elem=40 cur=0 max=0 count=1179
+  iokit.IOSurface                          elem=992 cur=0 max=0 count=652
+
+=== mach_memory_info ===
+
+Memory info entries: 8 (from 388 raw)
+
+Name                                             Site         Size         Free    Flags
+---------------------------------------- ------------ ------------ ------------ --------
+VM_KERN_MEMORY_OSFMK                     0x00000001      3260416            0 0x0500
+VM_KERN_MEMORY_IOKIT                     0x00000003     15663104            0 0x0500
+VM_KERN_MEMORY_LIBKERN                   0x00000004      1327104            0 0x0500
+VM_KERN_MEMORY_OSKEXT                    0x00000005        49152            0 0x0500
+VM_KERN_MEMORY_IPC                       0x00000007        81920            0 0x0500
+
+Kernel address leaks found: 0
+
+=== host_zone_info (alternative) ===
+
+Host: 6 CPUs, 8192 MB memory
+VM: free=8837 active=133528 inactive=131564 wired=122819 (pages)
+    compressor=97891 compressed=614825
+
+=== Zone Occupancy Timing Analysis ===
+
+Polling mach_zone_info 5 times at 1s intervals...
+
+  [0] 80 us | ports=0 tasks=0 threads=2359 zones=295
+  [1] 554 us | ports=0 tasks=0 threads=2362 zones=295
+  [2] 112 us | ports=0 tasks=0 threads=2495 zones=295
+  [3] 178 us | ports=0 tasks=0 threads=2508 zones=295
+  [4] 195 us | ports=0 tasks=0 threads=2527 zones=295
+
+=== Kernel sysctl Address Leak Check ===
+
+  kern.boottime                            = 1773429280
+  kern.version                             = Darwin Kernel Version 25.3.0: Wed Jan 28 20:56:11 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T8140
+  kern.osversion                           = 25D2140
+  kern.uuid                                = 8365D670-A6E0-35E6-99D4-276540517BD3
+  kern.bootsessionuuid                     = 6C2FF5BD-E3A0-4321-A259-97D4572F33A4
+  vm.loadavg                               = 5117
+  hw.memsize                               = 8589934592
+  machdep.cpu.brand_string                 = Apple A18 Pro
+  security.mac.sandbox.enabled             = (error -1)
+  kern.maxproc                             = 2000
+  kern.maxfiles                            = 30720
+  kern.maxfilesperproc                     = 10240
+
+  Security-relevant sysctls:
+  security.codesigning.security_boot_mode_complete   = 0
+  security.mac.amfi.developer_mode_status            = 1
+  kern.hv_vmm_present                                = 0
+  kern.secure_kernel                                 = 0

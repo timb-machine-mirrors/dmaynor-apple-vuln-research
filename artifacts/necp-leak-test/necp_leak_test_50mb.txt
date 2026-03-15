@@ -1,0 +1,19 @@
+NECP Kernel Memory Leak Test
+============================
+Target: ~50 MB of NECP clients
+
+1. Wired memory before: 469 MB
+2. Forking child to allocate NECP clients...
+3. Child exited (status=0)
+4. Wired memory after child exit: 469 MB
+5. Waiting 5s for kernel GC...
+6. Wired memory after 5s GC: 465 MB
+7. Waiting 10s more...
+8. Wired memory final: 483 MB
+
+=== RESULTS ===
+Delta after child exit:  +0 MB
+Delta after 5s GC:      -3 MB
+Delta after 15s total:  +14 MB
+
+VERDICT: PARTIAL LEAK — some memory not reclaimed (14 MB retained)

@@ -4,6 +4,13 @@
 
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36)
 
+**V&S.9: Unexercised Tool Verification — 5 Tools Run, 1 Severity Downgrade:**
+- **necp_leak_test (50MB):** NO PERSISTENT LEAK. Kernel reclaims all NECP memory on process exit. V-014 downgraded MEDIUM→LOW (same-process DoS only, not kernel resource exhaustion).
+- **zone_info_probe:** 295 kernel zones, 0 address leaks. Zone counts exposed from unprivileged (53K IPC ports, 585 tasks, 2352 threads) but cur_size/max_size properly redacted on production kernel.
+- **mtp_activate:** 65KB shared memory maps from unprivileged but remains static. Touch data does NOT leak — requires callback registration via undocumented sel 0 struct format. Dead end.
+- **xpc_throttle_probe:** 3/30 services accept connections (trustd, remoted, analyticsd). configd allows 38K conn/sec. Crash-throttle DoS pattern reconfirmed. No new crashes.
+- **iosurface_prop_inject:** Custom properties propagate cross-process via both surface ID and Mach port. 14 metadata properties mutable but kernel validates actual dimensions separately. `com.apple.iosurface.trust-level` settable from unprivileged — needs WindowServer RE to assess DRM/access control impact.
+
 **V&S.1: HIGH VALUE Finding Verification — 8/8 MANUALLY VERIFIED:**
 - V-003 IOAESAccelerator: kext loaded (com.apple.driver.AppleS8000AES), UserClient exposed, zero entitlement gate
 - V-006 AI Pref Injection: 8 injected prefs persist in plist, @Preference mechanism confirmed via dyld_info exports

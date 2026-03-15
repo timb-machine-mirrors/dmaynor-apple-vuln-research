@@ -1,0 +1,122 @@
+================================================================
+  IOSurface Cross-Process Property Injection Probe
+  Target: MacBook Neo (Mac17,5), t8140, macOS 26 Tahoe
+================================================================
+
+=== Test 1: Property Storage & Retrieval ===
+
+Created IOSurface ID: 50, size: 16384 bytes
+
+Setting custom properties...
+  IOSurfacePropertyTestString              (string): set=PERSISTED (exact match)
+  IOSurfacePropertyTestInt                 (integer): set=PERSISTED (exact match)
+  IOSurfacePropertyTestBool                (boolean): set=PERSISTED (exact match)
+  IOSurfacePropertyTestData                (data): set=PERSISTED (exact match)
+  IOSurfaceAllocSize                       (override alloc size): set=PERSISTED (exact match)
+  IOSurfacePurgeWhenNotInUse               (purgeable hint): set=PERSISTED (exact match)
+  IOSurfaceCacheMode                       (cache mode): set=PERSISTED (exact match)
+  IOSurfaceIsGlobal                        (global flag): set=PERSISTED (exact match)
+  IOSurfaceName                            (surface name): set=PERSISTED (exact match)
+  IOSurfaceOffset                          (offset override): set=PERSISTED (exact match)
+  IOSurfacePlaneOffset                     (plane offset): set=PERSISTED (exact match)
+  com.apple.iosurface.protected            (protected flag): set=PERSISTED (exact match)
+  com.apple.iosurface.trust-level          (trust level): set=PERSISTED (exact match)
+  CGSRegion                                (CG region): set=PERSISTED (exact match)
+
+  AllocSize after override attempt: 16384 (original: 16384)
+
+=== Test 2: Cross-Process Property Propagation ===
+
+Created surface ID: 50
+Looked up surface by ID. Same ref? NO (different ref)
+  InjectedProp via lookup: EVIL_VALUE
+  InjectedInt via lookup:  3405691582
+  Mach port: 0x220b
+  InjectedProp via Mach port: EVIL_VALUE
+
+=== Test 3: Kernel-Side Property Injection via IOKit ===
+
+IOSurfaceRootUserClient opened (conn=0x240f)
+
+Scanning IOSurfaceRoot selectors 0-31:
+  sel 0  : 0xe00002c2 BadArg
+  sel 1  : 0xe00002c2 BadArg
+  sel 2  : 0xe00002c2 BadArg
+  sel 3  : 0xe00002c2 BadArg
+  sel 4  : 0xe00002c2 BadArg
+  sel 5  : 0xe00002c2 BadArg
+  sel 6  : 0xe00002c2 BadArg
+  sel 7  : 0xe00002c2 BadArg
+  sel 8  : 0xe00002c2 BadArg
+  sel 9  : 0xe00002c2 BadArg
+  sel 10 : 0xe00002c2 BadArg
+  sel 11 : 0xe00002c2 BadArg
+  sel 12 : 0xe00002c2 BadArg
+  sel 13 : 0xe00002c2 BadArg
+  sel 14 : 0xe00002c2 BadArg
+  sel 15 : 0xe00002c2 BadArg
+  sel 16 : 0xe00002c2 BadArg
+  sel 17 : 0xe00002c2 BadArg
+  sel 18 : 0xe00002c2 BadArg
+  sel 19 : 0xe00002c2 BadArg
+  sel 20 : 0xe00002c2 BadArg
+  sel 21 : 0xe00002c2 BadArg
+  sel 22 : 0xe00002c2 BadArg
+  sel 23 : 0xe00002c2 BadArg
+  sel 24 : 0xe00002c2 BadArg
+  sel 25 : 0xe00002c2 BadArg
+  sel 26 : 0xe00002c2 BadArg
+  sel 27 : 0xe00002c2 BadArg
+  sel 28 : 0xe00002c2 BadArg
+  sel 29 : 0xe00002c2 BadArg
+  sel 30 : 0xe00002c2 BadArg
+  sel 31 : 0xe00002c2 BadArg
+
+=== Test 4: Exhaustive Property Type Testing ===
+
+Property key         Before set  After set   Actual value changed?
+---                  ----------  ---------   --------------------
+  IOSurfaceAllocSize   nil          57005        YES (MUTABLE!)
+  IOSurfaceWidth       nil          57005        YES (MUTABLE!)
+  IOSurfaceHeight      nil          57005        YES (MUTABLE!)
+  IOSurfaceBytesPerRow nil          57005        YES (MUTABLE!)
+  IOSurfaceBytesPerElement nil          57005        YES (MUTABLE!)
+  IOSurfaceElementWidth nil          57005        YES (MUTABLE!)
+  IOSurfaceElementHeight nil          57005        YES (MUTABLE!)
+  IOSurfacePixelFormat nil          57005        YES (MUTABLE!)
+  IOSurfacePlaneCount  nil          57005        YES (MUTABLE!)
+  IOSurfaceAddress     nil          57005        YES (MUTABLE!)
+  IOSurfacePurgeWhenNotInUse nil          57005        YES (MUTABLE!)
+  IOSurfaceIsGlobal    nil          57005        YES (MUTABLE!)
+  IOSurfaceCacheMode   nil          57005        YES (MUTABLE!)
+  IOSurfaceSubsampling nil          57005        YES (MUTABLE!)
+
+  Actual width after Width=0xDEAD: 16
+  Actual height after Height=0xDEAD: 16
+  Actual alloc after AllocSize=0xDEAD: 16384
+  Actual BPR after BPR=0xDEAD: 128
+
+=== Test 5: WindowServer Surface Property Visibility ===
+
+Created 800x600 BGRA surface ID: 50
+  IOSurfaceIsGlobal: NOT SET
+  Wrote pattern to surface base: 0x100e54000
+  Mach port for sharing: 0x241b
+
+  All properties on this surface:
+    CreationProperties = {
+    IOSurfaceBytesPerElement = 4;
+    IOSurfaceHeight = 600;
+    IOSurfaceIsGlobal = 1;
+    IOSurfaceName = "iosurface_prop_inject";
+    IOSurfacePixelFormat = 1111970369;
+    IOSurfacePixelSizeCastingAllowed = 1;
+    IOSurfaceWidth = 800;
+}
+    com.apple.iosurface.contentType = window
+    com.apple.iosurface.layer = 1
+    com.apple.iosurface.protected-content = 1
+    HorizontalDisparityAdjustment = 0
+    IOSurfaceName = iosurface_prop_inject
+
+Analysis complete.

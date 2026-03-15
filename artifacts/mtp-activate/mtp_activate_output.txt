@@ -1,0 +1,56 @@
+=== MTP Shared Memory Activation Probe ===
+Phase 22.2 — Touch Trackpad During Monitoring
+
+[+] Opened AppleMultitouchDevice (conn=0x1713)
+[+] Opened AppleHIDTransportDeviceFIFO (conn=0xe13)
+
+--- Step 1: Notification Port Setup ---
+  SetNotificationPort(type=0): SUCCESS
+  SetNotificationPort(type=1): Error
+  SetNotificationPort(type=2): Error
+  SetNotificationPort(type=3): Error
+
+--- Step 2: Map Shared Memory ---
+[+] Mapped 65588 bytes at 0x100810000
+  Header: 0400010000000000000000000000000000000000000000000000000000000000
+
+--- Step 3: Activation Attempts ---
+  Sel 0 probing:
+  Sel 0 with struct input:
+    struct(8B,enable=1): Error sout=8
+    scalar(port,1): Error sout=8
+  Sel 3 probing:
+  Sel 1 probing:
+    v=0 → Error
+    v=1 → Error
+    v=2 → Error
+    v=3 → Error
+  Sel 2 probing:
+    v=0 → Error
+    v=1 → Error
+    v=2 → Error
+    v=3 → Error
+  Sel 4-7 probing:
+    sel=4 v=0 → Error
+    sel=5 v=0 → Error
+    sel=6 v=0 → Error
+    sel=7 v=0 → Error
+  Sel 10-11 probing:
+    sel=10 v=0 → Error
+    sel=11 v=0 → 0xe00002cd
+
+--- Step 4: Monitor Shared Memory (15 seconds) ---
+>>> TOUCH THE TRACKPAD NOW <<<
+
+
+--- Summary ---
+  Total change events: 0 / 300 intervals (0%)
+  Notification events: 0
+  Non-zero bytes: 2 / 65588 (0.0%)
+  Final header: 0400010000000000000000000000000000000000000000000000000000000000
+
+  [-] Shared memory remained static
+  Activation requires a specific sel 0 callback struct or
+  the UserClient may need to be opened with a different type.
+
+=== Complete ===

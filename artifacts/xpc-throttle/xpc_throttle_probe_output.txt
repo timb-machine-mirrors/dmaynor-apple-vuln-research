@@ -1,0 +1,75 @@
+=== XPC Crash-Throttle DoS Amplification Analysis ===
+Phase 19.4 — apple-vuln-research
+
+Probing 30 XPC services for connection behavior...
+
+Service                                        Accepts  Reply     Time(us) Notes
+--------------------------------------------- -------- ------ ------------ -----
+com.apple.ANECompilerService                        no     no           33 INVALID
+com.apple.securityd                                 no     no           28 INVALID
+com.apple.trustd                                   YES    YES           92 dict reply OK
+com.apple.secinitd                                  no     no          231 INTERRUPTED
+com.apple.sandboxd                                  no     no          177 INTERRUPTED
+com.apple.intelligenceflowd                         no     no           27 INVALID
+com.apple.textcomposerd                             no     no           24 INVALID
+com.apple.callintelligenced                         no     no           25 INVALID
+com.apple.generativeexperiencesd                    no     no           24 INVALID
+com.apple.writingtools                              no     no           24 INVALID
+com.apple.alwaysonexclavesd                         no     no           24 INVALID
+com.apple.aonsensed                                 no     no           24 INVALID
+com.apple.remoted                                  YES    YES          218 dict reply OK
+com.apple.WirelessRadioManagerd                     no     no           13 INVALID
+com.apple.liquiddetectiond                          no     no           19 INVALID
+com.apple.syspolicyd.exec                           no     no            4 INVALID
+com.apple.storagekitd                               no     no         2379 INTERRUPTED
+com.apple.powerd                                    no     no           30 INVALID
+com.apple.configd                                   no     no           25 INVALID
+com.apple.coreauthd                                 no     no           23 INVALID
+com.apple.appleneuralengine                         no     no          317 INTERRUPTED
+com.apple.aneuserd                                  no     no          264 INTERRUPTED
+com.apple.applekeystored                            no     no          181 INTERRUPTED
+com.apple.keybagd                                   no     no            6 INVALID
+com.apple.coreduetd                                 no     no            6 INVALID
+com.apple.UsageTrackingAgent                        no     no          381 INTERRUPTED
+com.apple.symptomsd                                 no     no            5 INVALID
+com.apple.analyticsd                               YES    YES          100 dict reply with error
+com.apple.locationd                                 no     no            5 INVALID
+com.apple.corespotlightd                            no     no            7 INVALID
+
+=== Summary ===
+  Accepts connection: 3
+  Returns reply:      3
+  Interrupted:        7
+
+=== Launchd Throttle State ===
+
+  launchctl state for com.apple.ANECompilerService:
+
+  launchctl state for com.apple.appleneuralengine:
+
+  launchctl state for com.apple.securityd:
+    	state = running
+
+  launchctl state for com.apple.intelligenceflowd:
+
+  launchctl state for com.apple.remoted:
+    	state = running
+
+=== Rapid Connection Rate Test ===
+
+Testing connection rate to responsive services...
+
+  com.apple.remoted                             15940 conns/sec (avg 62 us/conn)
+  com.apple.appleneuralengine                   12919 conns/sec (avg 77 us/conn)
+  com.apple.configd                             37412 conns/sec (avg 26 us/conn)
+
+=== Assessment ===
+
+XPC crash-throttle DoS requires:
+  1. Service must accept unprivileged connections
+  2. Specific message must trigger crash (not just disconnect)
+  3. launchd throttle increases after each crash
+  4. Throttle period makes service unavailable to legitimate users
+
+Known pattern: ANECompilerService — 16 crashes → 640s throttle
+Each crash doubles the throttle: 10s→20s→40s→80s→160s→320s→640s
