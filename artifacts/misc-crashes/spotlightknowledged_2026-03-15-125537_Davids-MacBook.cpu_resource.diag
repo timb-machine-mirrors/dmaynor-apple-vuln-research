@@ -1,0 +1,381 @@
+Date/Time:        2026-03-15 12:53:25.694 -0400
+End time:         2026-03-15 12:55:34.922 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: E5F5A2B1-AF53-487D-BF61-CEE31E360225
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+
+Command:          spotlightknowledged
+Path:             /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+Resource Coalition: "com.apple.spotlightknowledged"(1232)
+On Behalf Of:     7 samples UNKNOWN [348] (7 samples originated by UNKNOWN [372])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              72624
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 129 seconds (70% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     129s
+Duration:         129.23s
+Duration Sampled: 115.62s (event starts 8.38s before samples, event ends 5.23s after samples)
+Steps:            29 (12 gigacycles/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.79% (418.05 MB / 5369.62 MB)
+
+Time Since Boot:  164344s
+Time Awake Since Boot: 79365s
+Time Since Wake:  1718s
+
+Total CPU Time:   85.888s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 0, Combined -> 2
+Free disk space:  318.94 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 59.86% (72562/121211)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  7  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+  7  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x188f27e10]
+  7  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x188d81784]
+  7  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x188d80fc8]
+  7  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x188d72d58]
+  7  _dispatch_continuation_pop + 208 (libdispatch.dylib + 25952) [0x188d73560]
+  7  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+  7  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+  7  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  7  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+  7  __NSOQSchedule_f + 164 (Foundation + 118640) [0x18a7daf70]
+  7  __NSOPERATIONQUEUE_IS_STARTING_AN_OPERATION__ + 16 (Foundation + 118912) [0x18a7db080]
+  7  -[NSOperation start] + 640 (Foundation + 119560) [0x18a7db308]
+  7  __NSOPERATION_IS_INVOKING_MAIN__ + 16 (Foundation + 120536) [0x18a7db6d8]
+  7  -[NSBlockOperation main] + 96 (Foundation + 120640) [0x18a7db740]
+  7  __NSBLOCKOPERATION_IS_CALLING_OUT_TO_A_BLOCK__ + 24 (Foundation + 120952) [0x18a7db878]
+  7  ___CFXRegistrationPost_block_invoke + 92 (CoreFoundation + 765780) [0x189025f54]
+  7  __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 128 (CoreFoundation + 353408) [0x188fc1480]
+  7  __57-[CSSearchQuery initMDQueryWithQueryString:queryContext:]_block_invoke + 160 (CoreSpotlight + 659440) [0x198896ff0]
+  7  -[CSSearchQuery processMDQueryItems] + 344 (CoreSpotlight + 652988) [0x1988956bc]
+  7  -[CSSearchQuery handleFoundItems:] + 492 (CoreSpotlight + 679252) [0x19889bd54]
+  7  __123-[SKGJob(Updates) _runMDTextProcessingForQueryString:queryContext:flags:batchProcessedBlock:batchUpdatedBlock:cancelBlock:]_block_invoke + 1260 (SpotlightKnowledgeDaemon + 624736) [0x2747e2860]
+  7  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:processedItemBlock:cancelBlock:] + 36 (SpotlightKnowledgeDaemon + 770888) [0x274806348]
+  7  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:workCost:fetchCachedLanguageBlock:cacheLanguageBlock:processedItemBlock:cancelBlock:] + 1180 (SpotlightKnowledgeDaemon + 772080) [0x2748067f0]
+  7  -[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:] + 516 (SpotlightKnowledgeDaemon + 768428) [0x2748059ac]
+  7  -[SKGEventsProfiler profileCodeWithType:kind:block:] + 228 (SpotlightKnowledgeDaemon + 558068) [0x2747d23f4]
+  7  __102-[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:]_block_invoke + 220 (SpotlightKnowledgeDaemon + 768956) [0x274805bbc]
+  7  -[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:] + 236 (SpotlightKnowledgeDaemon + 763484) [0x27480465c]
+  7  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+  7  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  7  __103-[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:]_block_invoke + 112 (SpotlightKnowledgeDaemon + 763724) [0x27480474c]
+  7  -[SPEmbeddingTokenizer getTokenIDsForText:] + 212 (SpotlightEmbedding + 27216) [0x274712a50]
+  7  _dispatch_sync_block_with_privdata + 452 (libdispatch.dylib + 33080) [0x188d75138]
+  7  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+  7  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  7  _dispatch_block_sync_invoke + 240 (libdispatch.dylib + 28188) [0x188d73e1c]
+  7  __43-[SPEmbeddingTokenizer getTokenIDsForText:]_block_invoke + 48 (SpotlightEmbedding + 27388) [0x274712afc]
+  7  ??? (CoreSceneUnderstanding + 13348) [0x247ee5424]
+  7  ??? (CoreSceneUnderstanding + 91256) [0x247ef8478]
+  7  ??? (CoreSceneUnderstanding + 596888) [0x247f73b98]
+  7  ??? (CoreSceneUnderstanding + 611812) [0x247f775e4]
+  2  ??? (CoreSceneUnderstanding + 734528) [0x247f95540]
+
+
+Powerstats for:   spotlightknowledged [72624] [unique pid 172243]
+UUID:             B35B5E38-D056-3478-B627-E9DD36E8F22C
+Path:             /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+Resource Coalition: 7 samples "com.apple.spotlightknowledged"(1232)
+On Behalf Of:     7 samples UNKNOWN [348] (7 samples originated by UNKNOWN [372])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              501
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        872.83 MB -> 963.88 MB (+91.05 MB)
+Pageins:          5171 pages
+Start time:       2026-03-15 12:54:03.402 -0400
+End time:         2026-03-15 12:55:12.632 -0400
+Num samples:      7 (24%)
+Num threads:      1
+Primary state:    7 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Background, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 7 samples Active
+Power Source:     0 samples on Battery, 7 samples on AC
+  7  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    7  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x188f27e10]
+      7  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x188d81784]
+        7  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x188d80fc8]
+          7  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x188d72d58]
+            7  _dispatch_continuation_pop + 208 (libdispatch.dylib + 25952) [0x188d73560]
+              7  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+                7  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+                  7  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                    7  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                      7  __NSOQSchedule_f + 164 (Foundation + 118640) [0x18a7daf70]
+                        7  __NSOPERATIONQUEUE_IS_STARTING_AN_OPERATION__ + 16 (Foundation + 118912) [0x18a7db080]
+                          7  -[NSOperation start] + 640 (Foundation + 119560) [0x18a7db308]
+                            7  __NSOPERATION_IS_INVOKING_MAIN__ + 16 (Foundation + 120536) [0x18a7db6d8]
+                              7  -[NSBlockOperation main] + 96 (Foundation + 120640) [0x18a7db740]
+                                7  __NSBLOCKOPERATION_IS_CALLING_OUT_TO_A_BLOCK__ + 24 (Foundation + 120952) [0x18a7db878]
+                                  7  ___CFXRegistrationPost_block_invoke + 92 (CoreFoundation + 765780) [0x189025f54]
+                                    7  __CFNOTIFICATIONCENTER_IS_CALLING_OUT_TO_AN_OBSERVER__ + 128 (CoreFoundation + 353408) [0x188fc1480]
+                                      7  __57-[CSSearchQuery initMDQueryWithQueryString:queryContext:]_block_invoke + 160 (CoreSpotlight + 659440) [0x198896ff0]
+                                        7  -[CSSearchQuery processMDQueryItems] + 344 (CoreSpotlight + 652988) [0x1988956bc]
+                                          7  -[CSSearchQuery handleFoundItems:] + 492 (CoreSpotlight + 679252) [0x19889bd54]
+                                            7  __123-[SKGJob(Updates) _runMDTextProcessingForQueryString:queryContext:flags:batchProcessedBlock:batchUpdatedBlock:cancelBlock:]_block_invoke + 1260 (SpotlightKnowledgeDaemon + 624736) [0x2747e2860]
+                                              7  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:processedItemBlock:cancelBlock:] + 36 (SpotlightKnowledgeDaemon + 770888) [0x274806348]
+                                                7  -[SKGProcessor(Items) enumerateProcessedItemsFromRecord:referenceIdentifier:bundleIdentifier:protectionClass:processorFlags:workCost:fetchCachedLanguageBlock:cacheLanguageBlock:processedItemBlock:cancelBlock:] + 1180 (SpotlightKnowledgeDaemon + 772080) [0x2748067f0]
+                                                  7  -[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:] + 516 (SpotlightKnowledgeDaemon + 768428) [0x2748059ac]
+                                                    7  -[SKGEventsProfiler profileCodeWithType:kind:block:] + 228 (SpotlightKnowledgeDaemon + 558068) [0x2747d23f4]
+                                                      7  __102-[SKGProcessor(Embeddings) generateEmbeddingsForRecord:processedItem:isPriority:workCost:cancelBlock:]_block_invoke + 220 (SpotlightKnowledgeDaemon + 768956) [0x274805bbc]
+                                                        7  -[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:] + 236 (SpotlightKnowledgeDaemon + 763484) [0x27480465c]
+                                                          7  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                                                            7  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                                                              7  __103-[SKGProcessor(Embeddings) updateChunks:firstChunkLength:fromString:overlapSize:maxChunks:cancelBlock:]_block_invoke + 112 (SpotlightKnowledgeDaemon + 763724) [0x27480474c]
+                                                                7  -[SPEmbeddingTokenizer getTokenIDsForText:] + 212 (SpotlightEmbedding + 27216) [0x274712a50]
+                                                                  7  _dispatch_sync_block_with_privdata + 452 (libdispatch.dylib + 33080) [0x188d75138]
+                                                                    7  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                                                                      7  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                                                                        7  _dispatch_block_sync_invoke + 240 (libdispatch.dylib + 28188) [0x188d73e1c]
+                                                                          7  __43-[SPEmbeddingTokenizer getTokenIDsForText:]_block_invoke + 48 (SpotlightEmbedding + 27388) [0x274712afc]
+                                                                            7  ??? (CoreSceneUnderstanding + 13348) [0x247ee5424]
+                                                                              7  ??? (CoreSceneUnderstanding + 91256) [0x247ef8478]
+                                                                                7  ??? (CoreSceneUnderstanding + 596888) [0x247f73b98]
+                                                                                  7  ??? (CoreSceneUnderstanding + 611812) [0x247f775e4]
+                                                                                    2  ??? (CoreSceneUnderstanding + 734528) [0x247f95540]
+                                                                                      2  <on behalf of UNKNOWN [348] (originated by UNKNOWN [372])>
+                                                                                    2  ??? (CoreSceneUnderstanding + 734372) [0x247f954a4]
+                                                                                      2  <on behalf of UNKNOWN [348] (originated by UNKNOWN [372])>
+                                                                                    1  ??? (CoreSceneUnderstanding + 735052) [0x247f9574c]
+                                                                                      1  ??? (CoreSceneUnderstanding + 736104) [0x247f95b68]
+                                                                                        1  ??? (CoreSceneUnderstanding + 538416) [0x247f65730]
+                                                                                          1  <on behalf of UNKNOWN [348] (originated by UNKNOWN [372])>
+                                                                                    1  ??? (CoreSceneUnderstanding + 734276) [0x247f95444]
+                                                                                      1  <on behalf of UNKNOWN [348] (originated by UNKNOWN [372])>
+                                                                                    1  ??? (CoreSceneUnderstanding + 734244) [0x247f95424]
+                                                                                      1  <on behalf of UNKNOWN [348] (originated by UNKNOWN [372])>
+
+  Binary Images:
+           0x100e48000 -                ???  spotlightknowledged                                  <B35B5E38-D056-3478-B627-E9DD36E8F22C>  /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)                         <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                   <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f6b000 -        0x1894b42bf  com.apple.CoreFoundation 6.9 (4302)                  <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18a7be000 -        0x18b761c1f  com.apple.Foundation 6.9 (4302)                      <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x1987f6000 -        0x1989432bf  com.apple.CoreSpotlight 1.0 (2400.22.400)            <43AB53AF-3B6B-3A31-B0B3-F50A609A61F1>  /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+           0x247ee2000 -        0x247fe8cff  com.apple.CoreSceneUnderstanding 1.74.0 (1.74.0)     <1F892AA5-30B1-329D-A2E7-50AE11EF67EB>  /System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/Versions/A/CoreSceneUnderstanding
+           0x27470c000 -        0x27471691f  com.apple.SpotlightEmbedding 1.0 (2400.22.400)       <53C831C5-D14E-32CC-92DA-6B5B9F240CD9>  /System/Library/PrivateFrameworks/SpotlightEmbedding.framework/Versions/A/SpotlightEmbedding
+           0x27474a000 -        0x2748d895f  com.apple.SpotlightKnowledgeDaemon 1.0 (2400.22.400) <401C6270-981D-32AF-8CAE-F59B875D033A>  /System/Library/PrivateFrameworks/SpotlightKnowledgeDaemon.framework/Versions/A/SpotlightKnowledgeDaemon
+
+
+Powerstats for:   kernel_task
+UUID:             8365D670-A6E0-35E6-99D4-276540517BD3
+Path:             /System/Library/Kernels/kernel.release.t8140
+Version:          Darwin Kernel Version 25.3.0: Wed Jan 28 20:56:11 PST 2026; root:xnu-12377.91.3~2/RELEASE_ARM64_T8140
+Resource Coalition: 11 samples 1
+Architecture:     arm64
+Start time:       2026-03-15 12:53:34.073 -0400
+End time:         2026-03-15 12:55:19.975 -0400
+Num samples:      11 (38%)
+Primary state:    11 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 11 samples Active
+Power Source:     0 samples on Battery, 11 samples on AC
+ *3   ??? (kernel.release.t8140 + 1207412) [0xfffffe000888ec74]
+   *2   ??? (kernel.release.t8140 + 1211020) [0xfffffe000888fa8c]
+     *2   ??? (kernel.release.t8140 + 605740) [0xfffffe00087fbe2c]
+   *1   ??? (kernel.release.t8140 + 1210188) [0xfffffe000888f74c]
+     *1   ??? (kernel.release.t8140 + 1221952) [0xfffffe0008892540]
+ *2   ??? (kernel.release.t8140 + 1559236) [0xfffffe00088e4ac4]
+   *2   ??? (kernel.release.t8140 + 1550500) [0xfffffe00088e28a4]
+     *2   ??? (kernel.release.t8140 + 1246972) [0xfffffe00088986fc]
+       *1   ??? (kernel.release.t8140 + 1241084) [0xfffffe0008896ffc]
+       *1   ??? (kernel.release.t8140 + 1240552) [0xfffffe0008896de8]
+         *1   ??? (kernel.release.t8140 + 605740) [0xfffffe00087fbe2c]
+ *2   ??? (kernel.release.t8140 + 1549580) [0xfffffe00088e250c]
+   *2   ??? (kernel.release.t8140 + 1547456) [0xfffffe00088e1cc0]
+     *2   ??? (kernel.release.t8140 + 1947068) [0xfffffe00089435bc]
+       *1   ??? (kernel.release.t8140 + 1907944) [0xfffffe0008939ce8]
+         *1   ??? (kernel.release.t8140 + 1910960) [0xfffffe000893a8b0]
+           *1   ??? [0xfffffff0270982b4]
+             *1   ??? [0xfffffff02709846c]
+               *1   ??? [0xfffffff0270e8274]
+       *1   ??? (kernel.release.t8140 + 1904660) [0xfffffe0008939014]
+ *2   ??? (kernel.release.t8140 + 758200) [0xfffffe00088211b8]
+   *2   ??? (kernel.release.t8140 + 757680) [0xfffffe0008820fb0]
+     *2   ??? (kernel.release.t8140 + 2003340) [0xfffffe000895118c]
+        2   <p-core>
+ *1   IOWorkLoop::threadMain() + 104 (kernel.release.t8140 + 8839472) [0xfffffe0008fd6130]
+   *1   IOWorkLoop::runEventSources() + 188 (kernel.release.t8140 + 8836520) [0xfffffe0008fd55a8]
+     *1   IOInterruptEventSource::checkForWork() + 276 (kernel.release.t8140 + 8852644) [0xfffffe0008fd94a4]
+       *1   EXDisplayPipe::interrupt_handler_wrapper(IOInterruptEventSource*, int) + 144 (EXDisplayPipeH17P + 9288) [0xfffffe000a5d3ad8]
+         *1   EXDisplayPipe::handleInterrupt(int) + 384 (EXDisplayPipeH17P + 9728) [0xfffffe000a5d3c90]
+           *1   exdisplaypipecompanioninterface_exdisplaypipecompanioninterface_handleinterrupt + 208 (EXDisplayPipeH17P + 33308) [0xfffffe000a5d98ac]
+             *1   tb_connection_send_query + 252 (kernel.release.t8140 + 9950948) [0xfffffe00090e56e4]
+               *1   ??? (kernel.release.t8140 + 9964636) [0xfffffe00090e8c5c]
+                 *1   ??? (kernel.release.t8140 + 359416) [0xfffffe00087bfbf8]
+                   *1   ??? (kernel.release.t8140 + 426064) [0xfffffe00087d0050]
+                     *1   ??? (kernel.release.t8140 + 364988) [0xfffffe00087c11bc]
+                       *1   ??? (kernel.release.t8140 + 16680) [0xfffffe000876c128]
+ *1   ??? (kernel.release.t8140 + 1558556) [0xfffffe00088e481c]
+
+  Binary Images:
+   *0xfffffe0008768000 - 0xfffffe00090fffff  kernel.release.t8140 (25.3.0)              <8365D670-A6E0-35E6-99D4-276540517BD3>__TEXT_EXEC  /System/Library/Kernels/kernel.release.t8140
+   *0xfffffe000a5d1690 - 0xfffffe000a5db983  com.apple.driver.EXDisplayPipeH17P (1.0.0) <68A840B8-A8F5-39FF-8CF4-012A9E788DD7>__TEXT_EXEC  /System/Library/Extensions/EXDisplayPipeH17P.kext/Contents/MacOS/EXDisplayPipeH17P
+
+
+Powerstats for:   2.1.75
+UUID:             79163F09-23F0-32BA-900E-DAF2E273E018
+Path:             /Users/USER/*/2.1.75
+Codesigning ID:   com.anthropic.claude-code
+Team ID:          Q6L2SF6YDW
+Resource Coalition: 4 samples "com.apple.Terminal"(629)
+Architecture:     arm64
+Start time:       2026-03-15 12:53:58.398 -0400
+End time:         2026-03-15 12:54:46.706 -0400
+Num samples:      4 (14%)
+Primary state:    3 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 4 samples Active
+Power Source:     0 samples on Battery, 4 samples on AC
+  3  start + 7184 (dyld + 36180) [0x188b61d54]
+    3  ??? (2.1.75 + 2927180) [0x101226a4c]
+      3  ??? (2.1.75 + 2943416) [0x10122a9b8]
+        3  ??? (2.1.75 + 22118364) [0x102473fdc]
+          2  ??? (2.1.75 + 5859592) [0x1014f2908]
+            2  ??? (2.1.75 + 21941184) [0x102448bc0]
+              2  ??? (2.1.75 + 22799492) [0x10251a484]
+                2  ??? (2.1.75 + 37346148) [0x1032f9b64]
+                  2  ??? (2.1.75 + 37346368) [0x1032f9c40]
+                    2  ??? (2.1.75 + 37546076) [0x10332a85c]
+                      2  ??? (2.1.75 + 37492964) [0x10331d8e4]
+                        2  ??? (2.1.75 + 37330916) [0x1032f5fe4]
+                          1  ??? (2.1.75 + 37337192) [0x1032f7868]
+                            1  ??? (2.1.75 + 37248980) [0x1032e1fd4]
+                              1  ??? (2.1.75 + 37298836) [0x1032ee294]
+                          1  ??? (2.1.75 + 37336388) [0x1032f7544]
+                            1  ??? (2.1.75 + 37317952) [0x1032f2d40]
+                              1  ??? (2.1.75 + 37474684) [0x10331917c]
+                                1  ??? (2.1.75 + 37474752) [0x1033191c0]
+          1  ??? (2.1.75 + 5859472) [0x1014f2890]
+            1  ??? (2.1.75 + 7603248) [0x10169c430]
+              1  ??? (2.1.75 + 24254072) [0x10267d678]
+                1  ??? (2.1.75 + 38134996) [0x1033ba4d4]
+                  1  ??? (2.1.75 + 53171640) [0x1042115b8]
+                    1  ??? [0x1313994cc]
+                      1  ??? [0x12fe3415c]
+                        1  ??? [0x1314f2158]
+                          1  ??? [0x13179f480]
+                            1  ??? [0x131195030]
+                              1  ??? [0x130eee4b4]
+                                1  ??? [0x1316be5ec]
+                                  1  ??? [0x12fe3415c]
+                                    1  ??? [0x131b72170]
+                                      1  ??? [0x131b16b58]
+                                        1  ??? [0x1308873fc]
+                                          1  ??? [0x130c34db8]
+                                            1  ??? [0x1308ebe2c]
+  1  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+    1  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+      1  ??? (2.1.75 + 28156428) [0x102a3620c]
+        1  ??? (2.1.75 + 27843704) [0x1029e9c78]
+          1  ??? (2.1.75 + 27586028) [0x1029aadec]
+            1  ??? (2.1.75 + 27692368) [0x1029c4d50]
+              1  ??? (2.1.75 + 27689816) [0x1029c4358]
+                1  ??? (2.1.75 + 37486480) [0x10331bf90]
+                  1  ??? (2.1.75 + 37634300) [0x1033400fc]
+                    1  ??? (2.1.75 + 37596640) [0x103336de0]
+                      1  ??? (2.1.75 + 37505352) [0x103320948]
+                        1  <Requested Thread QoS Default>
+
+  Binary Images:
+           0x100f5c000 -        0x104bfffff  2.1.75 (0)                         <79163F09-23F0-32BA-900E-DAF2E273E018>  /Users/USER/*/2.1.75
+           0x188b59000 -        0x188bf8713  dyld (1340)                        <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3) <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   WindowServer
+UUID:             8B311928-ECD0-3199-AE9A-D83A0AA6A7F5
+Path:             /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+Codesigning ID:   com.apple.WindowServer
+Resource Coalition: 3 samples "com.apple.WindowServer"(353)
+Architecture:     arm64e
+Start time:       2026-03-15 12:53:58.025 -0400
+End time:         2026-03-15 12:55:09.745 -0400
+Num samples:      3 (10%)
+Primary state:    3 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 3 samples Active
+Power Source:     0 samples on Battery, 3 samples on AC
+  3  start + 7184 (dyld + 36180) [0x188b61d54]
+    3  ??? (WindowServer + 1880) [0x104194758]
+      3  SLXServer + 1392 (SkyLight + 1001136) [0x18f8016b0]
+        3  server_loop + 140 (SkyLight + 1001584) [0x18f801870]
+          2  CGXRunOneServicesPass + 1556 (SkyLight + 998900) [0x18f800df4]
+            2  post_port_data + 288 (SkyLight + 999632) [0x18f8010d0]
+              2  non_coalesced_timer_handler + 24 (SkyLight + 726124) [0x18f7be46c]
+                2  run_timer_pass + 520 (SkyLight + 725856) [0x18f7be360]
+                  2  update_display_callback(void*, double) + 2356 (SkyLight + 2780304) [0x18f9b3c90]
+                    2  CGXUpdateDisplay + 104 (SkyLight + 1157092) [0x18f8277e4]
+                      1  WS::Updater::UpdateDisplays(CGXConnection*, bool, std::__1::vector<std::__1::shared_ptr<WS::Displays::Display>, std::__1::allocator<std::__1::shared_ptr<WS::Displays::Display>>>) + 18400 (SkyLight + 1175560) [0x18f82c008]
+                        1  WS::Displays::SLCADisplay::render_update(WS::Displays::Update&, Compositor*, unsigned int, WSCompositeSourceLayer*) + 1292 (SkyLight + 4338624) [0x18fb303c0]
+                          1  CompositorMetal::CompositeLayersToDestination(WSCompositeSourceLayer*, WSCompositeDestination*, unsigned long long) + 276 (SkyLight + 2430568) [0x18f95e668]
+                            1  CompositorMetal::composite(WSCompositeSourceLayer*, WSCompositeDestination*, bool, bool) + 360 (SkyLight + 2430964) [0x18f95e7f4]
+                              1  MetalCompositeLayers + 56 (SkyLight + 2431968) [0x18f95ebe0]
+                                1  MetalCompositeLayer + 1048 (SkyLight + 2433084) [0x18f95f03c]
+                                  1  WSSessionConnectionPerformWithPluginOwner + 96 (SkyLight + 2526628) [0x18f975da4]
+                                    1  __MetalCompositeLayer_block_invoke + 1616 (SkyLight + 2441256) [0x18f961028]
+                                      1  CARenderOGLRenderDisplayWithOptions + 224 (QuartzCore + 1872096) [0x192eb90e0]
+                                        1  CA::OGL::render(CA::OGL::Renderer&, CA::Render::Update*, unsigned long) + 552 (QuartzCore + 1013040) [0x192de7530]
+                                          1  CA::OGL::Renderer::render(CA::Render::Update const*, unsigned long, CA::CASharedEvent*) + 2820 (QuartzCore + 1011568) [0x192de6f70]
+                                            1  CA::OGL::render_prepared_layers(CA::OGL::Renderer&, CA::OGL::Layer&, CA::OGL::Layer*, CA::OGL::Gstate const&) + 180 (QuartzCore + 1214856) [0x192e18988]
+                                              1  CA::OGL::render_layers(CA::OGL::Renderer&, CA::OGL::Layer*) + 376 (QuartzCore + 550712) [0x192d76738]
+                                                1  CA::OGL::ImagingNode::render(CA::OGL::ImagingNode::RenderClosure*, unsigned int) + 1480 (QuartzCore + 552732) [0x192d76f1c]
+                                                  1  CA::OGL::LayerNode::apply(float, CA::OGL::Surface**, float*) + 1424 (QuartzCore + 557544) [0x192d781e8]
+                                                    1  CA::OGL::render_layers(CA::OGL::Renderer&, CA::OGL::Layer*) + 376 (QuartzCore + 550712) [0x192d76738]
+                                                      1  CA::OGL::ImagingNode::render(CA::OGL::ImagingNode::RenderClosure*, unsigned int) + 1480 (QuartzCore + 552732) [0x192d76f1c]
+                                                        1  CA::OGL::LayerNode::apply(float, CA::OGL::Surface**, float*) + 1424 (QuartzCore + 557544) [0x192d781e8]
+                                                          1  CA::OGL::render_layers(CA::OGL::Renderer&, CA::OGL::Layer*) + 376 (QuartzCore + 550712) [0x192d76738]
+                                                            1  CA::OGL::ImagingNode::render(CA::OGL::ImagingNode::RenderClosure*, unsigned int) + 756 (QuartzCore + 552008) [0x192d76c48]
+                                                              1  CA::OGL::MaskCorners::begin(CA::OGL::ImagingNode*, bool) + 2168 (QuartzCore + 2458396) [0x192f4831c]
+                                                                1  CA::OGL::Context::create_surface(int, CA::Bounds const&, unsigned int, __CFString const*) + 92 (QuartzCore + 1389072) [0x192e43210]
+                                                                  1  CA::OGL::MetalContext::create_surface_with_properties(int, CA::Bounds const&, unsigned int, CA::OGL::Context::SurfaceProperties const&, __CFString const*) + 2928 (QuartzCore + 2247884) [0x192f14ccc]
+                                                                    1  CA::OGL::MetalContext::update_surface_heap(id<MTLHeap>&, unsigned long, char const*) + 156 (QuartzCore + 2250680) [0x192f157b8]
+                                                                      1  -[IOGPUMetalHeap setPurgeableState:] + 64 (IOGPU + 65912) [0x1ad890178]
+                                                                        1  -[IOGPUMetalResource setPurgeableState:] + 216 (IOGPU + 94148) [0x1ad896fc4]
+                                                                          1  iokit_user_client_trap + 8 (IOKit + 126936) [0x18d289fd8]
+                      1  WS::Updater::UpdateDisplays(CGXConnection*, bool, std::__1::vector<std::__1::shared_ptr<WS::Displays::Display>, std::__1::allocator<std::__1::shared_ptr<WS::Displays::Display>>>) + 5336 (SkyLight + 1162496) [0x18f828d00]
+                        1  WS::Updater::prepare_coreanimation(WS::Updater::UpdateState&, CGXWindowSubArray) + 9220 (SkyLight + 1198312) [0x18f8318e8]
+                          1  std::__1::__function::__value_func<void ()>::~__value_func[abi:nn200100]() + 120 (SkyLight + 505464) [0x18f788678]
+          1  CGXRunOneServicesPass + 276 (SkyLight + 997620) [0x18f8008f4]
+            1  run_timer_pass + 520 (SkyLight + 725856) [0x18f7be360]
+              1  empty_update_callback(void*, double) + 632 (SkyLight + 2771364) [0x18f9b19a4]
+                1  WS::Displays::SLCADisplay::present_empty_update(bool) + 924 (SkyLight + 4332420) [0x18fb2eb84]
+                  1  WS::Displays::SLCADisplay::commit_ca_empty_update() + 168 (SkyLight + 4333048) [0x18fb2edf8]
+                    1  WS::Displays::SLCADisplay::finish_external_update(_CARenderUpdate*, unsigned int, unsigned long long, unsigned int) + 280 (SkyLight + 4329256) [0x18fb2df28]
+                      1  -[CAWindowServerDisplay finishExternalUpdate:withFlags:debugInfo:] + 84 (QuartzCore + 2905420) [0x192fb554c]
+                        1  CA::WindowServer::IOMFBServer::finish_skylight_update(CA::Render::Update*, unsigned int, unsigned long long) + 68 (QuartzCore + 3128848) [0x192febe10]
+                          1  CA::WindowServer::IOMFBDisplay::finish_update(CA::Render::Update*, unsigned int, unsigned long long) + 7140 (QuartzCore + 3570556) [0x193057b7c]
+                            1  kern_SwapEnd + 116 (IOMobileFramebuffer + 23228) [0x197967abc]
+                              1  core_analytics_send_data + 688 (IOMobileFramebuffer + 47336) [0x19796d8e8]
+                                1  core_analytics_dict_insert + 48 (IOMobileFramebuffer + 47444) [0x19796d954]
+                                  1  kern_CopyProperty + 52 (IOMobileFramebuffer + 27252) [0x197968a74]
+                                    1  IORegistryEntrySearchCFProperty + 352 (IOKit + 10092) [0x18d26d76c]
+                                      1  io_registry_entry_get_property_bin_buf + 348 (IOKit + 676176) [0x18d310150]
+                                        1  mach_msg2_trap + 8 (libsystem_kernel.dylib + 3124) [0x188ee8c34]
+
+  Binary Images:
+           0x104194000 -        0x1041a3fff  WindowServer (920.9.17)                         <8B311928-ECD0-3199-AE9A-D83A0AA6A7F5>  /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer
+           0x188b59000 -        0x188bf8713  dyld (1340)                                     <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)             <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x18d26b000 -        0x18d35563f  com.apple.framework.IOKit 2.0.2 (100222.80.4)   <D3872802-A97B-3B16-B110-3828CD151702>  /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+           0x18f70d000 -        0x18fcd3eff  com.apple.SkyLight 1.600.0 (920.9.17)           <0FDB8257-4BAD-3259-B1D8-0EF23EC53232>  /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+           0x192cf0000 -        0x19311137f  com.apple.QuartzCore 1194.10.15 (1194.10.15)    <69E28FBA-4743-3B08-A63F-620335513F7C>  /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+           0x197962000 -        0x197973643  com.apple.IOMobileFramebuffer 343.0.0 (343.0.0) <4AEA2926-6908-34BD-9DE1-C3DB527A2C96>  /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+           0x1ad880000 -        0x1ad8d11ff  com.apple.IOGPU 129.3.2 (129.3.2)               <D10D7820-4D74-3F7E-B355-BD9F67E1ACED>  /System/Library/PrivateFrameworks/IOGPU.framework/Versions/A/IOGPU

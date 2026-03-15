@@ -1069,9 +1069,9 @@
 - [x] Recommended priority: V-036 > V-003 > V-041 > V-042 > V-038
 - [x] Note: WLAN DEXT crash strengthens V-001 (Report #2) follow-up if Apple responds
 
-### V&S.13: ANECompilerService Crash Analysis & New Crash Triage
-- [~] Analyze 4 ANECompilerService crashes (Mar 13-14) — correlate with ANE research findings
-- [ ] Analyze new JetsamEvent (Mar 15 12:52) — compare with previously analyzed event
-- [ ] Analyze spotlightknowledged CPU resource report (Mar 15 12:55) — assess research relevance
-- [ ] Archive all new crash reports to artifacts/
-- [ ] Update vulnerability catalog if any new findings
+### V&S.13: ANECompilerService Crash Analysis & New Crash Triage ✅
+- [x] Analyze ANECompilerService crashes — ACTUALLY 18 CRASHES (not 4), full cascade from CC#1→CC#18 over 12 hours. Already documented as V-024 in Phase 12.3. Updated finding with full 18-crash timeline showing exponential backoff 10s→1200s. Same NULL deref in Espresso::run_dispatch_v2()+4080 in all 18.
+- [x] Analyze new JetsamEvent (Mar 15 12:52) — Informational only, no processes killed, similar to previous event
+- [x] Analyze spotlightknowledged CPU resource report (Mar 15 12:55) — CPU spike 70% over 129s, no crash, no security relevance. Standard Spotlight indexing load.
+- [x] Archive all new crash reports — 18 ANECompilerService reports to artifacts/ane-compiler-crash/, JetsamEvent to artifacts/jetsam-events/, spotlightknowledged to artifacts/misc-crashes/
+- [x] Update vulnerability catalog — V-024 updated with full 18-crash cascade, 12-hour DoS window, 1200s max throttle, MANUALLY VERIFIED status

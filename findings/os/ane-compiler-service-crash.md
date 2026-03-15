@@ -53,13 +53,31 @@ The NULL dereference occurs in `Espresso::run_dispatch_v2()` at offset +4080. Th
 
 The bug appears to be a race condition in the Espresso framework's network layer initialization. Under rapid request load, some internal state (likely a `shared_ptr<Espresso::net>` or `shared_ptr<Espresso::abstract_context>`) is NULL when accessed.
 
-### Consecutive Crashes
-| Report | Consecutive Crashes | Throttle (s) |
-|--------|-------------------|--------------|
-| ANECompilerService-2026-03-13-183212.ips | 15 | ~320 |
-| ANECompilerService-2026-03-13-184723.ips | 16 | 640 |
+### Consecutive Crashes — Full Cascade (18 crashes over 12 hours)
+| Report | Time | CC# | Throttle (s) |
+|--------|------|-----|-------------|
+| ANECompilerService-2026-03-13-175222.ips | 17:52:22 | 1 | 10 |
+| ANECompilerService-2026-03-13-175222.0002.ips | 17:52:22 | 2 | 10 |
+| ANECompilerService-2026-03-13-175229.ips | 17:52:29 | 3 | 10 |
+| ANECompilerService-2026-03-13-175239.ips | 17:52:39 | 4 | 10 |
+| ANECompilerService-2026-03-13-175249.ips | 17:52:49 | 5 | 10 |
+| ANECompilerService-2026-03-13-175259.ips | 17:52:59 | 6 | 10 |
+| ANECompilerService-2026-03-13-175309.ips | 17:53:09 | 7 | 10 |
+| ANECompilerService-2026-03-13-175319.ips | 17:53:19 | 8 | 10 |
+| ANECompilerService-2026-03-13-175329.ips | 17:53:29 | 9 | 10 |
+| ANECompilerService-2026-03-13-175339.ips | 17:53:39 | 10 | 10 |
+| ANECompilerService-2026-03-13-175349.ips | 17:53:49 | 11 | 20 |
+| ANECompilerService-2026-03-13-175409.ips | 17:54:09 | 12 | 40 |
+| ANECompilerService-2026-03-13-175450.ips | 17:54:50 | 13 | 80 |
+| ANECompilerService-2026-03-13-175610.ips | 17:56:10 | 14 | 160 |
+| ANECompilerService-2026-03-13-183212.ips | 18:32:12 | 15 | 320 |
+| ANECompilerService-2026-03-13-184723.ips | 18:47:23 | 16 | 640 |
+| ANECompilerService-2026-03-13-184723.000.ips | 18:47:23 | 17 | 1200 |
+| ANECompilerService-2026-03-14-060110.ips | 06:01:10 | 18 | 1200 |
 
-Launchd doubles the restart throttle with each crash. At 16 crashes, the service won't restart for 640 seconds (~10.7 minutes).
+Launchd exponential backoff: 10s → 10s (×10) → 20s → 40s → 80s → 160s → 320s → 640s → 1200s (cap).
+Total DoS window from first crash to final recovery: **~12+ hours** with exponentially increasing gaps.
+At crash #18, throttle capped at 1200s (20 minutes) — service unavailable for 20 min per restart attempt.
 
 ## Reproduction
 
@@ -104,9 +122,10 @@ Launchd doubles the restart throttle with each crash. At 16 crashes, the service
 - The crash occurs in the Espresso framework (shared with VisionKit, CoreML), not in ANE-specific code
 
 ## Crash Reports Saved
-- `artifacts/ane-compiler-crash/ANECompilerService-2026-03-13-184723.000.ips` (full, consecutive crash #16)
-- `artifacts/ane-compiler-crash/ANECompilerService-2026-03-13-184723.ips` (compact, consecutive crash #16)
-- `artifacts/ane-compiler-crash/ANECompilerService-2026-03-13-183212.ips` (consecutive crash #15)
+All 18 crash reports archived in `artifacts/ane-compiler-crash/`:
+- `ANECompilerService-2026-03-13-175222.ips` through `ANECompilerService-2026-03-14-060110.ips`
+- Full cascade from crash #1 (CC=1, throttle 10s) through crash #18 (CC=18, throttle 1200s)
+- Identical crash signature across all 18: NULL deref in Espresso::run_dispatch_v2 +4080
 
 ## Tools
 - `tools/custom/ane-probe/ane_compiler_crash.m` — Crash reproduction tool
