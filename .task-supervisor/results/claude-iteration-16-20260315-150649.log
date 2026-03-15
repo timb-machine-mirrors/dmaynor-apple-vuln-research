@@ -1,0 +1,19 @@
+**V&S.20 complete.** Here's what this iteration accomplished:
+
+**Catalog Severity Reconciliation:**
+- Fixed 5 misplaced vulnerabilities — entries had drifted from their correct severity sections across multiple V&S edits
+- V-005 (writeconfig): CRITICAL → MEDIUM (no bypass found)
+- V-041 (vm.panic_ws_crash): moved to CRITICAL (kernel panic enabler)
+- V-042/043/044: moved to MEDIUM (matching their stated impact)
+- Eliminated orphaned "CROSS-PLATFORM FINDINGS" section
+- Final counts: **5C/10H/16M/13L = 44 total**, 34/44 cross-platform, all 44 manually verified
+
+**Final Research Summary Update:**
+- Added Section 7 covering all V&S.1-19 verification outcomes
+- Updated chain statuses, tool counts, and catalog stats throughout
+- Documented which findings changed assessment during verification
+
+**Crash Triage:**
+- spotlightknowledged CPU spike (66% for 137s) — ML embedding work, informational only
+
+The research is now in a clean, consistent state. All deliverables (catalog, chains, summary, Plan V2, tool registry) are reconciled and up to date.
