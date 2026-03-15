@@ -2,8 +2,8 @@
 
 ## Status: IN_PROGRESS
 ## Current Phase: 1 — Hardware Fingerprinting
-## Last Updated: 2026-03-14
-## Current Phase: 34 — system_profiler Leaks, Entitled CLI Deputies & DiskArbitration Impact
+## Last Updated: 2026-03-15
+## Current Phase: 35 — Privacy Boundary Testing — Keychain, Pasteboard, Spotlight & Process Sniffing
 
 ---
 
@@ -906,3 +906,34 @@
 - [x] Test claim duration — does claim persist after process exit? — NO: claim automatically cleaned up when process exits. disk3s5 (Data) claimed then process exited — diskutil and file operations immediately work. Claim is per-session only.
 - [x] Test if claimed disk prevents legitimate mount/eject operations — Claim is ADVISORY: deny-release callback never invoked during diskutil eject. diskutil eject on unclaimed DMG succeeds instantly from unprivileged (confirmed disk4/VS Code ejected). Claim doesn't provide persistent blocking. Main impact: DADiskEject is the real DoS vector, not DADiskClaim.
 - [x] Document findings — tools/custom/da-probe/da_claim_impact.m. VERDICT: DADiskClaim is advisory/per-session (low impact). DADiskEject on DMGs from unprivileged is the actual vulnerability.
+
+## Phase 35: Privacy Boundary Testing — Keychain, Pasteboard, Spotlight & Process Sniffing
+## Current Phase: 35 — Privacy Boundary Testing
+
+### 35.1 Keychain Unprivileged Data Access Audit
+- [~] Enumerate what SecItemCopyMatching returns without TCC prompts — test each keychain class (kSecClassGenericPassword, kSecClassInternetPassword, kSecClassCertificate, kSecClassKey, kSecClassIdentity)
+- [ ] Test SecKeychainSearchCreateFromAttributes for legacy keychain items accessible without dialog
+- [ ] Check if kSecAttrAccessGroup wildcard or known groups return data from other apps
+- [ ] Enumerate system keychain (/Library/Keychains/System.keychain) readable items
+- [ ] Document findings — what sensitive tokens, WiFi passwords, certificates are readable
+
+### 35.2 Pasteboard/Clipboard Cross-App Monitoring
+- [ ] Test NSPasteboard generalPasteboard continuous read — does macOS 26 gate clipboard access?
+- [ ] Check if UIPasteboard/NSPasteboard change notifications fire without TCC
+- [ ] Test pasteboard types enumeration — what MIME/UTI types are readable
+- [ ] Test named pasteboards for cross-app data leakage
+- [ ] Document findings — clipboard monitoring viability from unprivileged
+
+### 35.3 Spotlight Metadata Extraction Without File Access
+- [ ] Test MDQuery for file metadata (kMDItemFSName, kMDItemPath, kMDItemContentType) — does Spotlight return results for files the process can't read?
+- [ ] Test kMDItemTextContent for document body extraction via Spotlight index
+- [ ] Enumerate accessible metadata attributes — which attributes leak file content/structure?
+- [ ] Test scope: user home, /Applications, /Library for metadata accessibility
+- [ ] Document findings — what file metadata leaks through Spotlight without file permissions
+
+### 35.4 Process Environment & Argument Sniffing
+- [ ] Test sysctl KERN_PROCARGS2 for other users' processes — what's accessible from UID 501?
+- [ ] Check proc_pidinfo for process environment variables, file descriptors, open ports
+- [ ] Test libproc for other process working directories, binary paths, arguments
+- [ ] Enumerate what /proc-equivalent APIs leak about root daemons from unprivileged
+- [ ] Document findings — process information accessible cross-UID
