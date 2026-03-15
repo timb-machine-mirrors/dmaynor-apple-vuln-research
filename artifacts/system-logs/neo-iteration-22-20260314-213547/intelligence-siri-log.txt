@@ -1,0 +1,77 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-14 19:39:34.593 Df ContextService[13696:91ad8] [com.apple.siri.context.service:LuceneEngine] Using Lucene index asset: <private>; version: 141
+2026-03-14 19:39:34.593 Df ContextService[13696:91ad8] [com.apple.siri.context.service:LuceneEngine] Using Lucene index from: <private>
+2026-03-14 19:39:34.593 Df ContextService[13696:91ad8] [com.apple.siri.context.service:LuceneEngine] Using bloom filter: <private>
+2026-03-14 19:39:34.622 Df ContextService[13697:91add] [com.apple.siri.context.service:LuceneEngine] Using Lucene index asset: <private>; version: 141
+2026-03-14 19:39:34.622 Df ContextService[13697:91add] [com.apple.siri.context.service:LuceneEngine] Using Lucene index from: <private>
+2026-03-14 19:39:34.622 Df ContextService[13697:91add] [com.apple.siri.context.service:LuceneEngine] Using bloom filter: <private>
+2026-03-14 19:45:46.882 E  assistantd[872:926d2] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 19:49:11.716 Df assistantd[872:92d76] [com.apple.siri:Daemon] -[ADAssetManager _fetchAssetStatusForLanguage:] Retrieved asset status ASR: 1, NL: 1, Morphun: 1, Attention: 1, NLRouter: 1, (lang:en-US, uod:1, hybrid:0)
+2026-03-14 19:49:23.798 Df biomed[79197:72c96] [com.apple.intelligenceplatform.IntelligencePlatformCompute:NullEventReporter] NullEventReporter: streamDeletion: <private> dropped
+2026-03-14 19:49:23.805 Df biomed[79197:92fc3] [com.apple.intelligenceplatform.IntelligencePlatformCompute:NullEventReporter] NullEventReporter: streamDeletion: <private> dropped
+2026-03-14 20:00:21.245 Df biomed[79197:92fc3] [com.apple.intelligenceplatform.IntelligencePlatformCompute:NullEventReporter] NullEventReporter: streamDeletion: <private> dropped
+2026-03-14 20:02:47.502 E  assistantd[872:94b96] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 20:19:46.703 E  assistantd[872:97091] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 20:36:47.224 E  assistantd[872:9a49f] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 20:47:56.821 Df assistantd[872:9bd7f] [com.apple.siri:Daemon] -[ADAssetManager _fetchAssetStatusForLanguage:] Retrieved asset status ASR: 1, NL: 1, Morphun: 1, Attention: 1, NLRouter: 1, (lang:en-US, uod:1, hybrid:0)
+2026-03-14 20:53:47.548 E  assistantd[872:9d216] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 21:10:47.458 E  assistantd[872:a01ae] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 21:14:58.445 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] Sandbox parameters: <private>
+2026-03-14 21:14:58.554 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] Starting intelligenceplatformd
+2026-03-14 21:14:58.557 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] IntelligencePlatformSystem: starting...
+2026-03-14 21:14:58.589 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] IntelligencePlatformSystem: running storage cleanup
+2026-03-14 21:14:58.589 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] IntelligencePlatformSystem: starting storage system
+2026-03-14 21:14:58.647 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] StaticSchemaDatabaseProtocol<<private>>: checkSchema: schema is okay
+2026-03-14 21:14:58.675 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:ontology] OntologyParser: <private>: <private>
+2026-03-14 21:14:58.675 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:ontology] OntologyParser: inheritance.json: <private>
+2026-03-14 21:14:58.675 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:ontology] OntologyParser: <private>: <private>
+2026-03-14 21:14:58.675 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:ontology] OntologyParser: relationship_type.json: <private>
+2026-03-14 21:14:58.676 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:ontology] OntologyParser: updateOntology: version check results: <private>
+2026-03-14 21:14:58.677 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:ontology] OntologyParser: updateOntology: no updates needed
+2026-03-14 21:14:58.713 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] StaticSchemaDatabaseProtocol<<private>>: checkSchema: schema is okay
+2026-03-14 21:14:58.822 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GlobalKnowledgeDatabase: checkAndLoadAssets: checking <private> (manifestAsset.version 4)
+2026-03-14 21:14:58.825 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GlobalKnowledgeDatabase: checkAndLoadAssets: versions (4) match.
+2026-03-14 21:14:58.827 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GlobalKnowledgeDatabase: checkAndLoadAssets: checking <private> (manifestAsset.version 3)
+2026-03-14 21:14:58.828 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GlobalKnowledgeDatabase: checkAndLoadAssets: versions (3) match.
+2026-03-14 21:14:58.829 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GlobalKnowledgeDatabase: checkAndLoadAssets: checking <private> (manifestAsset.version 5)
+2026-03-14 21:14:58.830 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GlobalKnowledgeDatabase: checkAndLoadAssets: versions (5) match.
+2026-03-14 21:14:58.830 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:storage] StorageSystem: start up complete.
+2026-03-14 21:14:58.835 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] IntelligencePlatformSystem: registering scheduled tasks
+2026-03-14 21:14:58.835 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] IntelligencePlatformTasks: registering all tasks.
+2026-03-14 21:14:58.836 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: AssetRegistryOverrideStoreWeeklyCleanup: Registering
+2026-03-14 21:14:58.837 Df intelligenceplatformd[25240:a0aa4] [com.apple.intelligenceplatform:construction] ScheduledTask: AssetRegistryOverrideStoreWeeklyCleanup: checking in
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: AssetRegistryOverrideStoreWeeklyCleanup: registered
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: GlobalKnowledgeTwoHourPrune: Registering
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: GlobalKnowledgeTwoHourPrune: registered
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: EventAndFeedbackDailyProcessing: Registering
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: EventAndFeedbackDailyProcessing: registered
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa4] [com.apple.intelligenceplatform:construction] ScheduledTask: GlobalKnowledgeTwoHourPrune: checking in
+2026-03-14 21:14:58.838 Df intelligenceplatformd[25240:a0aa5] [com.apple.intelligenceplatform:construction] ScheduledTask: EventAndFeedbackDailyProcessing: checking in
+2026-03-14 21:14:58.839 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: AutonamingMetricsLogging: Registering
+2026-03-14 21:14:58.839 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:construction] ScheduledTask: AutonamingMetricsLogging: registered
+2026-03-14 21:14:58.839 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] IntelligencePlatformSystem: starting XPC
+2026-03-14 21:14:58.839 Df intelligenceplatformd[25240:a0aa5] [com.apple.intelligenceplatform:construction] ScheduledTask: AutonamingMetricsLogging: checking in
+2026-03-14 21:14:58.840 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] InternalXPC: starting...
+2026-03-14 21:14:58.841 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] AssetRegistryXPC: starting...
+2026-03-14 21:14:58.841 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] SysdiagnoseXPC: starting...
+2026-03-14 21:14:58.841 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] InternalPlugin: manager: unsupported device
+2026-03-14 21:14:58.842 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] LighthouseXPC: starting...
+2026-03-14 21:14:58.842 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] FeedbackServiceXPC: starting...
+2026-03-14 21:14:58.842 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] EventLogServiceXPC: starting...
+2026-03-14 21:14:58.842 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] KnosisXPC: starting...
+2026-03-14 21:14:58.843 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] InferenceSupportXPC: starting...
+2026-03-14 21:14:58.843 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] GraphSimulationXPC: starting...
+2026-03-14 21:14:58.844 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] Link Connection Listener: Starting...
+2026-03-14 21:14:58.852 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] Link Connection Listener: Started with bundle <private>
+2026-03-14 21:14:58.853 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:XPC] EntityResolutionXPC: starting...
+2026-03-14 21:14:58.872 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] IntelligencePlatformSystem: setting up real time event monitors
+2026-03-14 21:14:58.881 Df intelligenceplatformd[25240:a0aa0] [com.apple.intelligenceplatform:default] GDDaemonEventHandlers: registerLaunchEventHandlers called
+2026-03-14 21:27:47.166 E  assistantd[872:a49fd] [com.apple.siri:Daemon] -[ADCompanionService _updateAssistantIDMapForDevice:] unable to find assistant identifier for device: <private>
+2026-03-14 21:28:24.257 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] Sandbox parameters: <private>
+2026-03-14 21:28:24.346 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] DaemonEventHandlers: Disabling standard SIGTERM handler
+2026-03-14 21:28:24.347 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] DaemonEventHandlers: Registering full SIGTERM DispatchSource
+2026-03-14 21:28:24.348 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] Starting intelligenceflowd
+2026-03-14 21:28:24.359 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] Setting up real time event monitors
+2026-03-14 21:28:24.387 Df intelligenceflowd[30747:a4c34] [com.apple.intelligenceflow:General] ToolKitMonitor: Got <private> notification. Starting toolbox update.
+2026-03-14 21:28:24.387 Df intelligenceflowd[30747:a4c34] [com.apple.intelligenceflow:General] ToolKitMonitor: Indexing finished.
+2026-03-14 21:28:24.403 Df intelligenceflowd[30747:a4c20] [com.apple.intelligenceflow:General] DaemonEventHandlers: registerLaunchEvents called: registering for com.apple.distnoted.matching
