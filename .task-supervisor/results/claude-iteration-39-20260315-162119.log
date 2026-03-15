@@ -1,0 +1,19 @@
+The loop is at iteration 38 and all actionable tasks are exhausted. No new crash reports beyond what's already been triaged.
+
+**Status: All research tasks complete.**
+
+Here's where things stand:
+
+- **44 vulnerabilities** cataloged (5 Critical, 10 High, 16 Medium, 13 Low), all manually verified
+- **4 reports** submitted to Apple Security Research (TXM panic, BT DEXT panic, AI preference injection, Siri XPC DoS)
+- **73 custom tools** built
+- **All V&S tasks (V&S.1-24)** completed — findings verified, attack chains synthesized, catalog reconciled, consistency audited
+- **Remaining 6 tasks** are all blocked on M5 Air hardware setup (needs human action to unbox and configure)
+- **Synthesis deliverables** all present: `RESEARCH_PLAN_V2.md`, `final-research-summary.md`, `vulnerability-catalog.md`, `attack-chain-synthesis.md`
+
+The loop can safely be stopped — there's nothing left to do without the M5 Air. To stop it:
+```
+tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh
+```
+
+Or if you'd like to set up the M5 Air, the loop will pick up the Phase 4 cross-platform comparison tasks automatically.
