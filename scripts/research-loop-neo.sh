@@ -15,6 +15,12 @@ MAX_ITERATIONS="${1:-0}"
 COOLDOWN="${2:-60}"
 PUSH_EVERY=1  # push every iteration since Air needs our results
 
+# Load task supervisor
+source "$REPO_DIR/scripts/task-supervisor.sh"
+
+# Cleanup stale supervised tasks from previous runs
+cleanup_stale 2>/dev/null || true
+
 consecutive_failures=0
 successful_since_push=0
 MAX_CONSECUTIVE_FAILURES=3
@@ -78,13 +84,12 @@ while true; do
         git commit -m "[$MACHINE] Auto-commit: uncommitted changes before iteration $iteration" || true
     fi
 
-    # Launch Claude Code (unset CLAUDECODE to allow running from within another session)
-    cat "$PROMPT_FILE" | env -u CLAUDECODE claude --print \
-        --dangerously-skip-permissions \
-        --verbose \
-        2>&1 | tee "$LOG_FILE"
+    # Launch Claude Code via task supervisor (handles timeout + partial result capture)
+    supervised_run "claude-iteration-$iteration" \
+        "cat '$PROMPT_FILE' | env -u CLAUDECODE claude --print --dangerously-skip-permissions --verbose 2>&1 | tee '$LOG_FILE'" \
+        3600  # 1 hour timeout per iteration
 
-    exit_code=${PIPESTATUS[0]}
+    exit_code=$?
     echo "[$(date)] Iteration $iteration completed (exit: $exit_code)"
 
     # Capture system logs for this phase
@@ -140,6 +145,9 @@ pid=$$
 EOF
 
     echo "[$(date)] $MACHINE iter=$iteration exit=$exit_code failures=$consecutive_failures remaining=$remaining" >> "$LOG_DIR/summary.log"
+
+    # Supervisor: cleanup stale tasks and log health between iterations
+    cleanup_stale 2>/dev/null || true
 
     if [[ "$consecutive_failures" -ge "$MAX_CONSECUTIVE_FAILURES" ]]; then
         echo "[$(date)] ${MAX_CONSECUTIVE_FAILURES} consecutive failures. Stopping."
