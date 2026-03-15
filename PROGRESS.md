@@ -2,6 +2,16 @@
 
 ## Timeline
 
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 18
+
+**V&S.21: PoC Build Verification & Crash Triage:**
+- No new crashes since V&S.20. System stable.
+- Scanned all findings files for unresolved TODO markers — 0 found. Research documentation complete.
+- Compiled all report-candidate PoCs: V-003 (clean), Chain 7 (needed AppKit framework, fixed), V-038 (warnings only, links OK). V-036 is shell scripts (no build needed).
+- All PoCs verified buildable. Research artifacts are in a complete, reproducible state.
+
+---
+
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 17
 
 **V&S.20: Catalog Severity Reconciliation & Final Summary Update:**

@@ -1115,3 +1115,9 @@
 - [x] Reconciled vulnerability catalog: 5 entries were in wrong severity sections. Moved V-005 CRITICAL→MEDIUM (no bypass), V-041 to CRITICAL (kernel panic enabler), V-042/043/044 to MEDIUM (matching stated impact). Eliminated orphaned "CROSS-PLATFORM FINDINGS" section.
 - [x] Updated statistics: 5C/10H/16M/13L (was inconsistent), 34/44 cross-platform, all 44 manually verified.
 - [x] Updated final-research-summary.md: added Section 7 (Verification & Synthesis Summary) covering V&S.1-19 outcomes, updated chain statuses (Chain 7 FULLY CONFIRMED, Chain 3 CRITICAL), updated tool count to 73, corrected catalog stats throughout.
+
+### V&S.21: PoC Build Verification & Crash Triage ✅
+- [x] Triaged crash reports — no new crashes since V&S.20 (latest: spotlightknowledged CPU at 14:46, already triaged)
+- [x] Scanned all findings files for unresolved TODO markers — 0 found. All "PARTIAL"/"INCOMPLETE" references are descriptive analysis, not action items.
+- [x] Compiled key PoC tools: V-003 aes_hang_poc.c (clean), Chain 7 chain7_validate.m (needed -framework AppKit for NSPasteboard, compiles clean with fix), V-038 device_fingerprint.m (6 ARC bridge warnings, links OK). V-036 networksetup tools are shell scripts (no compilation needed).
+- [x] All report-candidate PoCs verified buildable on current toolchain.
