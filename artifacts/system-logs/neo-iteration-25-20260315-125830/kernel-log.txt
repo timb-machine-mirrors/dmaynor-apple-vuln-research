@@ -1,0 +1,4 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 12:58:38.221 Df kernel[0:48c] memorystatus: killing (idle) sysdiagnosed [72703] due to idle-exit (9)
+2026-03-15 12:58:38.221 E  kernel[0:48c] memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 72703, priority 0, count 0
+2026-03-15 12:58:38.230 Df kernel[0:48c] memorystatus: killing_idle_process pid 72703 [sysdiagnosed] (idle-exit 0 861s rf:low type:daemon) 2608KB - memorystatus_available_pages: 172423 compressor_size:203904
