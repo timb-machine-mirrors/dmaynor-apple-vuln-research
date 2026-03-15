@@ -1036,3 +1036,8 @@
 - [x] Run xpc_throttle_probe — 3/30 services accept unprivileged connections (trustd, remoted, analyticsd). configd: 38K conn/sec, remoted: 16K conn/sec. Crash-throttle DoS pattern confirmed (16 crashes → 640s throttle). No new crash vectors.
 - [x] Run iosurface_prop_inject — Custom properties propagate cross-process (via surface ID lookup AND Mach port). 14 metadata properties mutable but kernel validates actual dimensions separately. com.apple.iosurface.protected-content and trust-level settable — needs WindowServer RE to assess impact.
 - [x] Updated vulnerability catalog: V-014 downgraded LOW, verification status updated
+- [x] Run necp_leak_test2 (multi-process, 5 children x 200 fds x 100 clients) — First run showed +107 MB (noise), second run confirmed NO LEAK (-1 MB delta). Multi-process does not change the verdict.
+- [x] Run sysctl_write_probe on Neo — 71 tested, 0 writable (security list), broad scan found kern.rage_vnode writable. V&S.2 sysctls confirmed still present.
+- [x] Run agx_probe on Neo — AGXAcceleratorG17G not found (different GPU gen), all GPU UserClients properly gated.
+- [x] Run exclave_probe on Neo — 13 wrapper functions, all opcodes blocked (ret=53/4). Identical to Air M5. exclave_daemon_xpc_probe hung (killed).
+- [x] Run mtp_hid_monitor — 0 HID events received. IOHIDManager touch events require TCC Input Monitoring. Properly gated.

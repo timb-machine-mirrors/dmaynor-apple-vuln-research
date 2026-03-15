@@ -1,0 +1,15 @@
+=== AGX GPU Deep Probe — Air M5 Phase 8.9 ===
+uid=501, pid=97628
+
+
+[-] Could not open AGXDeviceUserClient from unprivileged.
+    This is expected — GPU access normally requires IOAccelerator entitlement
+    or goes through IOGPUDevice framework path.
+
+[*] Trying alternative GPU service matches...
+  [*] IOServiceOpen(IOAccelerator, type=0) = 0xe00002c7 (kIOReturnNotReady)
+  [*] IOServiceOpen(AGXAccelerator, type=0) = 0xe00002c7 (kIOReturnNotReady)
+
+[*] Trying IOGPUDevice (the Metal/framework path)...
+
+[-] No GPU UserClient accessible from unprivileged. Exiting.

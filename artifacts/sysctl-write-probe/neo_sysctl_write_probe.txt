@@ -1,0 +1,91 @@
+=== Sysctl Write Surface Probe ===
+UID: 501, EUID: 501, PID: 97606
+
+=== WRITABLE SYSCTLS (SECURITY CRITICAL) ===
+
+=== READABLE BUT NOT WRITABLE ===
+  [READ-ONLY] kern.securelevel                             = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.maxproc                                 = 2000  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.maxprocperuid                           = 1333  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.maxfilesperproc                         = 10240  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.maxfiles                                = 30720  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.coredump                                = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.sugid_coredump                          = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.stack_size                              = 16384  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.stack_depth_max                         = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.ipc_portbt                              = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.exclaves_relaxed_requirements           = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.hv_support                              = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.memorystatus_purge_on_warning           = 2  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.memorystatus_purge_on_urgent            = 5  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.memorystatus_purge_on_critical          = 8  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.ip.forwarding                       = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.ip.redirect                         = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.ip.ttl                              = 64  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.ip.sourceroute                      = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.ip.accept_sourceroute               = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.always_keepalive                = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.mssdflt                         = 512  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.keepidle                        = 7200000  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.keepintvl                       = 75000  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.keepcnt                         = 8  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.delayed_ack                     = 3  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.log_in_vain                     = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.udp.log_in_vain                     = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.tcp.blackhole                       = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.udp.blackhole                       = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.icmp.bmcastecho                     = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.icmp.maskrepl                       = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet.ip.maxfragpackets                   = 8192  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet6.ip6.forwarding                     = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet6.ip6.accept_rtadv                   = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet6.ip6.redirect                       = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.inet6.ip6.hlim                           = 64  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.link.generic.system.dlil_verbose         = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] net.link.generic.system.flow_advisory        = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.dtrace.err_verbose                      = 0  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.dtrace.global_maxsize                   = 16384  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.speculative_prefetch_max                = 201326592  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.msgbuf                                  = 131072  (write err: 1/Operation not permitted)
+  [READ-ONLY] kern.osproductversion                        = 26.3.2
+  [READ-ONLY] kern.bootargs                                = 
+  [READ-ONLY] hw.memsize                                   = 8589934592  (write err: 1/Operation not permitted)
+  [READ-ONLY] hw.ncpu                                      = 6  (write err: 1/Operation not permitted)
+  [READ-ONLY] hw.physicalcpu                               = 6  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.max_slots                       = 7  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.labelvnodes                     = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.device_enforce                  = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.pipe_enforce                    = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.posixsem_enforce                = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.posixshm_enforce                = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.proc_enforce                    = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.socket_enforce                  = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.system_enforce                  = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.sysvmsg_enforce                 = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.sysvsem_enforce                 = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.sysvshm_enforce                 = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.vnode_enforce                   = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.vm_enforce                      = 1  (write err: 1/Operation not permitted)
+  [READ-ONLY] security.mac.amfi.verbose_logging            = 0  (write err: 1/Operation not permitted)
+
+=== NOT READABLE ===
+  [DENIED] kern.nx                                         (err: 2/No such file or directory)
+  [DENIED] kern.hv_vmx_supported                           (err: 2/No such file or directory)
+  [DENIED] kern.aslr                                       (err: 2/No such file or directory)
+  [DENIED] hw.l1icachesize                                 (err: 12/Cannot allocate memory)
+  [DENIED] hw.l1dcachesize                                 (err: 12/Cannot allocate memory)
+  [DENIED] hw.l2cachesize                                  (err: 12/Cannot allocate memory)
+  [DENIED] security.mac.sandbox.sentinel                   (err: 12/Cannot allocate memory)
+  [DENIED] security.mac.amfi.trust_cache_status            (err: 2/No such file or directory)
+
+=== SUMMARY ===
+Total tested:     71
+Readable:         63
+Writable:         0
+Read-blocked:     8
+
+=== BROAD SYSCTL WRITE SCAN ===
+Testing additional sysctls from known interesting prefixes...
+  [WRITABLE] kern.rage_vnode                               = 0
+
+Total extra writable: 1

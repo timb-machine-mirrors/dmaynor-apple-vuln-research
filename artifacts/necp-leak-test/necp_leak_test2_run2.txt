@@ -1,0 +1,47 @@
+NECP Leak Test v2 — Multi-fd + Multi-client
+============================================
+
+Baseline wired: 514 MB
+
+Spawning 5 children (200 fds × 100 clients each)...
+  child[95764]: opened 200 NECP fds (100 clients each)
+NECP Leak Test v2 — Multi-fd + Multi-client
+============================================
+
+Baseline wired: 514 MB
+
+Spawning 5 children (200 fds × 100 clients each)...
+  child[95765]: opened 200 NECP fds (100 clients each)
+NECP Leak Test v2 — Multi-fd + Multi-client
+============================================
+
+Baseline wired: 514 MB
+
+Spawning 5 children (200 fds × 100 clients each)...
+  child[95763]: opened 200 NECP fds (100 clients each)
+NECP Leak Test v2 — Multi-fd + Multi-client
+============================================
+
+Baseline wired: 514 MB
+
+Spawning 5 children (200 fds × 100 clients each)...
+  child[95766]: opened 200 NECP fds (100 clients each)
+NECP Leak Test v2 — Multi-fd + Multi-client
+============================================
+
+Baseline wired: 514 MB
+
+Spawning 5 children (200 fds × 100 clients each)...
+  child[95768]: opened 200 NECP fds (100 clients each)
+NECP Leak Test v2 — Multi-fd + Multi-client
+============================================
+
+Baseline wired: 514 MB
+
+Spawning 5 children (200 fds × 100 clients each)...
+
+Wired after all children exit: 514 MB (delta: +0 MB)
+Wired after 10s GC: 480 MB (delta: -33 MB)
+Wired after 30s total: 606 MB (delta: +92 MB)
+
+VERDICT: LEAK — 92 MB retained after process exit + 30s

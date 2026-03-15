@@ -1,0 +1,72 @@
+=== _exclaves_ctl_trap probe (M5 Air) ===
+
+Wrapper functions in libsystem_kernel:
+  exclaves_endpoint_call                   FOUND
+  exclaves_outbound_buffer_create          FOUND
+  exclaves_inbound_buffer_create           FOUND
+  exclaves_boot                            FOUND
+  exclaves_named_buffer_create             FOUND
+  exclaves_named_buffer_copyin             FOUND
+  exclaves_named_buffer_copyout            FOUND
+  exclaves_sensor_create                   FOUND
+  exclaves_sensor_start                    FOUND
+  exclaves_sensor_stop                     FOUND
+  exclaves_sensor_status                   FOUND
+  exclaves_launch_conclave                 FOUND
+  exclaves_notification_create             FOUND
+
+Opcode probe (scope=0):
+  op= 0 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 1 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 2 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 3 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 4 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 5 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 6 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 7 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 8 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op= 9 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=10 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=11 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=12 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=13 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=14 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=15 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=16 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=17 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=18 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=19 scope=0: ret=53 errno=0 (Undefined error: 0)
+  op=20 scope=0: ret=53 errno=0 (Undefined error: 0)
+
+Opcode probe (scope=1):
+  op= 0 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 1 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 2 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 3 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 4 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 5 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 6 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 7 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 8 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op= 9 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=10 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=11 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=12 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=13 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=14 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=15 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=16 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=17 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=18 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=19 scope=1: ret=4 errno=0 (Undefined error: 0)
+  op=20 scope=1: ret=4 errno=0 (Undefined error: 0)
+
+Service name probe:
+  com.apple.AlwaysOnExclaves               ret=53 errno=0 (Undefined error: 0)
+  com.apple.exclave.audio                  ret=53 errno=0 (Undefined error: 0)
+  com.apple.exclave.sensor                 ret=53 errno=0 (Undefined error: 0)
+  com.apple.exclave.isp                    ret=53 errno=0 (Undefined error: 0)
+  com.apple.PanicInit                      ret=53 errno=0 (Undefined error: 0)
+  com.apple.LogServer                      ret=53 errno=0 (Undefined error: 0)
+
+Done.

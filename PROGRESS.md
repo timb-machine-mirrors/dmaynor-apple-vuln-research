@@ -60,7 +60,7 @@
 **Campaign:** Apple Silicon Vulnerability Research (A18 Pro / M5)
 **Started:** 2026-03-12
 **Reports Submitted:** 2026-03-14 (4 reports to Apple Security Research)
-**Current Status (2026-03-15):** Neo loop at Phase 36 of 40-phase cap, 6 tasks remaining. Air offline (replacement acquired, not yet set up).
+**Current Status (2026-03-15):** Neo research loop active at Phase 36+ of 40-phase cap, verification/synthesis tasks in progress. Multi-model review script running in parallel (Claude orchestrating Codex, Gemini, Copilot for 4-agent finding review). Both loops active simultaneously in separate tmux sessions. Air offline (replacement acquired, not yet set up).
 
 ### Reports Filed with Apple Security Research (2026-03-14)
 
@@ -82,6 +82,7 @@
 ### Infrastructure
 
 - **Neo loop:** Running with task supervisor (timeout enforcement, partial capture, health tracking, auto-retry) + hot-reload (detects script changes, re-execs without restart)
+- **Multi-model review:** Running in parallel tmux session (`review`). Claude orchestrates Codex, Gemini, and Copilot for 3-phase review: high-level assessment, per-finding atomic review with consensus tables, and synthesis with campaign grades. Both loops run simultaneously.
 - **Air status:** Original M5 Air bricked by TXM panic (returned to Apple). Replacement Air acquired but not yet set up.
 - **Post-Phase-40:** Loop switches to verification/synthesis mode, generates RESEARCH_PLAN_V2.md (hindsight-optimized)
 - **OPSEC:** Skills marketplace made private (pre-disclosure)
