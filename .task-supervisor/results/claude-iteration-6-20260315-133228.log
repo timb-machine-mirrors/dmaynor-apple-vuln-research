@@ -1,0 +1,9 @@
+All three V&S gap analysis items are now closed:
+
+1. **AI Intelligence E2E Synthesis** — `findings/analysis/apple-intelligence-e2e-synthesis.md` unifies 11 finding files into a single threat model covering 29+ daemons, 5 vulnerability classes (preference injection, content injection, tool execution, network exfil, asset tampering), the full E2E attack chain, cross-platform matrix, and safety infrastructure assessment.
+
+2. **Confused Deputy Unified Analysis** — `findings/analysis/confused-deputy-unified-analysis.md` covers all 4 vectors (networksetup no-auth hijack, scutil read-only, 27 Settings .appex extensions with password gate, writeconfig XPC with SIP-disabled bypass) with attack chains and cross-platform notes.
+
+3. **Tool Registry** — `tools/registry/TOOL_REGISTRY.md` now has all 72 custom tools registered with categories, languages, and purposes.
+
+No remaining uncompleted V&S tasks. The only open items are Phase 4 (Cross-Platform Diff) — **BLOCKED** on M5 Air hardware setup — and one IOReport task also blocked. The verification and synthesis cycle is complete.
