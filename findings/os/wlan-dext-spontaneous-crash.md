@@ -84,9 +84,33 @@ This crash occurred during normal system WiFi operation (device connected to hom
 - **Exploitability**: Low from unprivileged (UserClient kernel-gated). Higher from privileged/kernel (direct IORPC).
 - **Impact**: DEXT instability contributes to IOUserServer crash counter → potential kernel panic cascade
 
+## Firmware Log Analysis
+
+The crash report includes 9 firmware/driver log files (~34MB total):
+
+| File | Type | Content |
+|------|------|---------|
+| KalWLAN_dbg_logs-001.txt | Binary | ZEROED — circular buffer empty at crash time |
+| SunriseBT_EventLogs-001.txt | Text | HCI event stream — EventID 0x3e (LE Meta), 0x05 (Disconnection), 0x0c (Read Remote Features) |
+| AppleSunriseWLAN_drv_logs-121/122 | Text | MT7932 driver internals: CCA stats, RSSI/SNR, ARP, FW ownership, scan results |
+| AppleSunriseWLAN_fw_logs-191/192 | Text | Firmware power management: deep sleep cycles (9210+), PM state machine transitions |
+| AppleSunriseWLAN_roam_logs-001 | Text | Roaming statistics |
+| AppleSunriseWLAN_ts_logs-001 | Text | Timestamp logs |
+| AppleSunriseWLAN_ics_logs-001.bin | Binary | ICS binary blob |
+
+**Key observations from logs:**
+- Internal MediaTek function names exposed: `btmtk_log_events`, `halSetFWOwn`, `halSetDriverOwn`, `nicCmdEventQueryStatsStation`, `scanAddToBssDesc`, `rlmRecBcnInfoForClient`, `cnmGetBssMaxBw`, `heRlmRecHeMcsMap`, `pmStaChangeStateConfirm`
+- Router BSSID leaked in scan results: `00:5f:67:6f:1b:1d` (network "BigRed")
+- WiFi on channel 149/5GHz, RSSI -32, SNR 47, Noise -94
+- Power management cycling normally: deep sleep wake count 9210+ at time of logs
+- `gl_io80211_get_low_latency_info_stats` fires every 5s with REQ ERROR (normal stats reporting, TxFailCnt=0)
+- Pre-crash debug buffer was EMPTY — cannot determine exact trigger from firmware logs
+- Post-crash DEXT restarted normally and resumed WiFi operations
+
 ## Artifacts
 
 - `artifacts/wlan-dext-crash/com.apple.AppleSunriseWLAN-2026-03-14-180013.ips` — full crash report
+- `artifacts/wlan-dext-crash/firmware-logs/` — 9 firmware/driver log files (~34MB)
 - `artifacts/jetsam-events/JetsamEvent-2026-03-15-125205.ips` — jetsam event from same period
 
 ## Recommendations
