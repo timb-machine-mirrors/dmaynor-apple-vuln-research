@@ -1,0 +1,42 @@
+DiskArbitration Eject DoS Characterization Results
+Date: 2026-03-15 16:52:23 +0000
+
+disk4s1 (test_readonly): EJECT FAILED 0xc010 
+disk5s1 (test_readwrite): EJECT FAILED 0xc010 
+disk6s1 (test_with_files): EJECT FAILED 0xc010 
+
+System Volume Analysis:
+  disk0 vol=(none) proto=Apple Fabric ejectable=NO
+  disk0s1 vol=(none) proto=Apple Fabric ejectable=NO
+  disk0s2 vol=(none) proto=Apple Fabric ejectable=NO
+  disk0s3 vol=(none) proto=Apple Fabric ejectable=NO
+  disk1 vol=(none) proto=Apple Fabric ejectable=NO
+  disk2 vol=(none) proto=Apple Fabric ejectable=NO
+  disk3 vol=(none) proto=Apple Fabric ejectable=NO
+  disk1s1 vol=iSCPreboot proto=Apple Fabric ejectable=NO
+  disk1s2 vol=xART proto=Apple Fabric ejectable=NO
+  disk1s3 vol=Hardware proto=Apple Fabric ejectable=NO
+  disk1s4 vol=Recovery proto=Apple Fabric ejectable=NO
+  disk2s2 vol=Update proto=Apple Fabric ejectable=NO
+  disk2s1 vol=Recovery proto=Apple Fabric ejectable=NO
+  disk3s2 vol=Preboot proto=Apple Fabric ejectable=NO
+  disk3s3 vol=Recovery proto=Apple Fabric ejectable=NO
+  disk3s1 vol=Macintosh HD proto=Apple Fabric ejectable=NO
+  disk3s4 vol=Update proto=Apple Fabric ejectable=NO
+  disk3s6 vol=VM proto=Apple Fabric ejectable=NO
+  disk3s5 vol=Data proto=Apple Fabric ejectable=NO
+  disk3s1s1 vol=Macintosh HD proto=Apple Fabric ejectable=NO
+  disk4s1 vol=(none) proto=Virtual Interface ejectable=YES
+  disk4 vol=(none) proto=Virtual Interface ejectable=YES
+  disk4s1 vol=test_readonly proto=Virtual Interface ejectable=YES
+  disk4 vol=(none) proto=Virtual Interface ejectable=YES
+  disk5s1 vol=(none) proto=Virtual Interface ejectable=YES
+  disk5 vol=(none) proto=Virtual Interface ejectable=YES
+  disk5s1 vol=test_readwrite proto=Virtual Interface ejectable=YES
+  disk5 vol=(none) proto=Virtual Interface ejectable=YES
+  disk6s1 vol=(none) proto=Virtual Interface ejectable=YES
+  disk6 vol=(none) proto=Virtual Interface ejectable=YES
+  disk6s1 vol=test_with_files proto=Virtual Interface ejectable=YES
+  disk6 vol=(none) proto=Virtual Interface ejectable=YES
+
+Rapid cycle: 0/3 cycles in 0.1s (0.0/sec)
