@@ -2,6 +2,18 @@
 
 ## Timeline
 
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Continued
+
+**V&S.11-12: System State Check, Crash Analysis & Report Candidacy:**
+- **Residual hijack check:** CLEAN — Phase 36 networksetup test settings properly cleaned up. DNS resolver pointing to router (192.168.0.1), all proxies disabled.
+- **AppleSunriseWLAN DEXT crash discovered:** Spontaneous SIGABRT in `OSMetaClassBase::Invoke(IORPC)` on `IO80211APIUserClient-Default` queue (2026-03-14 18:00). Same DriverKit IORPC layer as BT DEXT crashes (V-001). NOT research-triggered — occurred during normal WiFi operation. Strengthens MT7932 driver stack fragility thesis. Both BT and WiFi DEXTs now confirmed to hit assertion failures in IORPC dispatch.
+- **JetsamEvent:** Low memory snapshot (133MB free), no processes killed. Virtualization is largest consumer.
+- **Report candidacy assessment:** V-036 (networksetup, CVSS 7.1) is the strongest unreported finding — silent DNS/proxy hijack from any process. V-003 (IOAESAccelerator, CVSS 6.5) and V-042 (sandbox.audio_active) are also strong candidates.
+- New artifacts: `artifacts/wlan-dext-crash/`, `artifacts/jetsam-events/`
+- New findings: `findings/os/wlan-dext-spontaneous-crash.md`, `findings/analysis/unreported-findings-assessment.md`
+
+---
+
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36)
 
 **V&S.9: Unexercised Tool Verification — 5 Tools Run, 1 Severity Downgrade:**

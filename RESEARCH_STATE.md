@@ -1054,3 +1054,17 @@
 - [x] V-030 Kernel Zones: zone_info_probe confirms 295 zones, 53K ports, 585 tasks.
 - [x] V-032 AirPlay: dns-sd finds 3 devices including owner name.
 - [x] Updated vulnerability catalog: ALL 44 vulnerabilities now MANUALLY VERIFIED.
+
+### V&S.11: System State Check & New Crash Analysis ✅
+- [x] Residual networksetup hijack check — CLEAN: DNS resolver shows 192.168.0.1 (router), no attacker DNS. Proxy settings all disabled. Search domains empty. Phase 36 test settings properly cleaned up.
+- [x] AppleSunriseWLAN DEXT spontaneous crash discovered — SIGABRT in OSMetaClassBase::Invoke(IORPC) on IO80211APIUserClient-Default queue (2026-03-14 18:00). Same DriverKit IORPC layer as BT DEXT crashes (V-001). NOT research-triggered. Strengthens MT7932 driver stack fragility narrative. Finding: findings/os/wlan-dext-spontaneous-crash.md
+- [x] JetsamEvent 2026-03-15 analyzed — 8505 free pages (133MB), no processes killed. Largest process: Virtualization. Informational only.
+- [x] Crash reports archived — artifacts/wlan-dext-crash/, artifacts/jetsam-events/
+- [x] Vulnerability catalog statistics verified — 44 entries, 6C/13H/16M/9L confirmed consistent with entries
+
+### V&S.12: Unreported Finding Report Candidacy Assessment ✅
+- [x] Created findings/analysis/unreported-findings-assessment.md
+- [x] Tier 1 (strong report candidates): V-036 (networksetup DNS/proxy hijack, CVSS 7.1), V-003 (IOAESAccelerator hang, CVSS 6.5), V-042 (sandbox.audio_active, CVSS 5.5)
+- [x] Tier 2 (reportable with context): V-041 (vm.panic_ws_crash chain, CVSS 7.7 but untested write), V-038 (device fingerprint, better as whitepaper)
+- [x] Recommended priority: V-036 > V-003 > V-041 > V-042 > V-038
+- [x] Note: WLAN DEXT crash strengthens V-001 (Report #2) follow-up if Apple responds
