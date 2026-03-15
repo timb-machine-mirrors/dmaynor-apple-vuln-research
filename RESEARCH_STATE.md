@@ -822,19 +822,19 @@
 ## Phase 31: writeconfig Client Validation Analysis & Cross-Platform IOAESAccelerator Characterization
 
 ### 31.1 writeconfig Client Validation Bypass Research
-- [~] Reverse-engineer writeconfig client validation — exact code signature checks, path prefix validation, per-protocol entitlement requirements
-- [ ] Identify which XPC methods lack _withAuthorization: suffix and test if they skip authorization
-- [ ] Test if any system binary in /System/ or /usr/ can be leveraged as a confused deputy to call writeconfig
-- [ ] Document findings
+- [x] Reverse-engineer writeconfig client validation — 3-layer: SecCodeCheckValidity(NULL requirement = any signed binary), path prefix /System/ or /usr/ (includes /usr/local/!), per-protocol entitlement. Fallback: isSIPDisabled() || stat("/AppleInternal")==0 allows /usr/local/ access
+- [x] Identify which XPC methods lack _withAuthorization: suffix — setSSHBaseSystemEnabled: has no auth param but is internal only (not XPC-exposed). All 60+ XPC methods take authorization data. Connection rejected before method dispatch for unsigned/wrong-path callers
+- [x] Test if any system binary can be leveraged as confused deputy — 29 binaries hold writeconfig entitlements: systemsetup, networksetup, Finder (file sharing), VoiceOver, and 25 Settings .appex extensions (highest concentration of confused deputy potential)
+- [x] Document findings — findings/os/writeconfig-xpc-validation-analysis.md, tools/custom/writeconfig-probe/
 
 ### 31.2 IOAESAccelerator Cross-Platform Characterization
-- [ ] Document exact reproduction steps for V-003 (sel 2 uninterruptible hang) with minimal PoC
-- [ ] Test if the hang affects kernel scheduling (does it impact other processes or just the caller?)
-- [ ] Test resource limits — how many zombie processes can be created before system impact?
-- [ ] Document findings with cross-platform confirmation (A18 Pro + M5 Air)
+- [x] Document exact reproduction steps for V-003 — minimal PoC built (aes_hang_poc.c). --check mode (safe) verifies service access, --trigger mode (via fork) reproduces hang. IOServiceOpen(AppleS8000AES) + IOConnectCallMethod(sel=2) = instant uninterruptible hang
+- [x] Test if the hang affects kernel scheduling — 0% CPU (blocked in kernel, not spinning). After ~2 zombies, AES interface locks for ALL processes (contagious). Each holds Mach port + IOConnect + AES command queue slot
+- [x] Test resource limits — 3/3 simultaneous hangs confirmed on M5 Air. ~1-2KB kernel heap per zombie + permanent AES queue slot + process table entry. CommonCrypto/CryptoKit unaffected (uses corecrypto kext directly, not IOKit UserClient)
+- [x] Document findings — findings/os/aes-accelerator-hang-characterization.md, tools/custom/aes-probe/aes_hang_poc.c
 
 ### 31.3 intelligenceplatformd Network Exfiltration Path Analysis
-- [ ] Monitor intelligenceplatformd network connections during normal use (lsof -i, nettop)
-- [ ] Analyze what data the daemon can access (contacts, location, photos, Biome) and exfiltrate over (remote ip)
-- [ ] Check if the rdar://149009042 fix has landed or if (remote ip) is still active
-- [ ] Document findings
+- [x] Monitor intelligenceplatformd network connections — daemon is LaunchAgent (user-level), not currently running (on-demand). No active connections observed at check time
+- [x] Analyze what data the daemon can access and exfiltrate — TCC-overridable: contacts, calendar, location, photos, HomeKit. 41 Biome behavioral streams (location history, app usage, health, financial, social). globalKnowledge.db = 50.7MB aggregated behavioral profile. 11 Mach services for data IPC
+- [x] Check if rdar://149009042 fix has landed — NO: (remote ip) still active in macOS 26.2 build 25D2140. Comment acknowledges Sports Action needs own extension. 8+ months unfixed. No destination allowlisting, no cert pinning
+- [x] Document findings — findings/os/intelligenceplatformd-network-exfiltration.md, artifacts/intelligence-network/

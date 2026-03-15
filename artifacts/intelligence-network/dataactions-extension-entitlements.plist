@@ -1,0 +1,104 @@
+[Dict]
+	[Key] application-identifier
+	[Value]
+		[String] com.apple.intelligenceplatform.IntelligencePlatform.IntelligencePlatformDataActionsAppIntentsExtension
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.InternalBiome
+	[Value]
+		[Bool] true
+	[Key] com.apple.pegasus.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.appintents-attribution-override
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applemediaservice
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] App.MediaUsage
+			[String] App.WebUsage
+			[String] App.InFocus
+			[String] Media.NowPlaying
+			[String] Notification.Usage
+			[String] ScreenTime.AppUsage
+			[String] Device.Display.Backlight
+	[Key] com.apple.private.coreservices.canmaplsdatabase
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] DataActionsUsecase
+			[Value]
+				[Dict]
+					[Key] Databases
+					[Value]
+						[Array]
+							[String] IntelligencePlatform.Entity
+	[Key] com.apple.private.managed-settings.effective-read
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.screen-time.persistence
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.no-container
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.usage-tracking
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.remotemanagementd
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.process-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.shared-preference.read-only
+	[Value]
+		[Array]
+			[String] com.apple.parsecd
+	[Key] com.apple.security.exception.shared-preference.read-write
+	[Value]
+		[Array]
+			[String] com.apple.DeviceActivity
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.system-groups
+	[Value]
+		[Array]
+			[String] systemgroup.com.apple.DeviceActivity
+	[Key] com.apple.security.temporary-exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.ScreenTimeAgent.persistence
+			[String] com.apple.linkd.autoShortcut
+			[String] com.apple.ManagedSettingsAgent
+			[String] com.apple.biome.access.user
+			[String] com.apple.biome.access.system
+			[String] com.apple.parsecd
+			[String] com.apple.xpc.amsaccountsd
+			[String] com.apple.intelligenceplatform.InternalBiome
+	[Key] platform-application
+	[Value]
+		[Bool] true

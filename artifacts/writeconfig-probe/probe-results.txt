@@ -1,0 +1,31 @@
+2026-03-14 21:06:43.478 writeconfig_probe[24647:653984] === writeconfig XPC Service Probe ===
+2026-03-14 21:06:43.480 writeconfig_probe[24647:653984] PID: 24647
+2026-03-14 21:06:43.480 writeconfig_probe[24647:653984] Path: ./writeconfig_probe
+2026-03-14 21:06:43.482 writeconfig_probe[24647:653984] Our code path: file:///Users/dmaynor/code/apple-vuln-research/tools/custom/writeconfig-probe/writeconfig_probe
+2026-03-14 21:06:43.482 writeconfig_probe[24647:653984] Our code signing validity: 0 (0 = valid)
+2026-03-14 21:06:43.482 writeconfig_probe[24647:653984] Our writeconfig entitlement: (none)
+2026-03-14 21:06:43.482 writeconfig_probe[24647:653984] === Testing XPC Connection ===
+2026-03-14 21:06:43.482 writeconfig_probe[24647:653984] --- Test 1: XPCWriteConfigSync ---
+2026-03-14 21:06:43.482 writeconfig_probe[24647:653984] [PROBE] Testing protocol: XPCWriteConfigSync on service: com.apple.systemadministration.writeconfig
+2026-03-14 21:06:43.483 writeconfig_probe[24647:653984] [PROBE] Connection resumed, attempting method call...
+2026-03-14 21:06:43.483 writeconfig_probe[24647:653984] [PROBE] Exception calling wakeup: -[__NSXPCInterfaceProxy_XPCWriteConfigSync wakeup_withAuthorization:]: unrecognized selector sent to instance 0x1047d7e80
+2026-03-14 21:06:43.484 writeconfig_probe[24647:653984] [RESULT] XPCWriteConfigSync: TIMEOUT - connection may have been silently dropped
+2026-03-14 21:06:43.484 writeconfig_probe[24647:653984] --- Test 2: XPCWriteConfigProtocol ---
+2026-03-14 21:06:43.484 writeconfig_probe[24647:653984] [PROBE] Testing protocol: XPCWriteConfigProtocol on service: com.apple.systemadministration.writeconfig
+2026-03-14 21:06:43.484 writeconfig_probe[24647:653998] [PROBE] Connection invalidated for XPCWriteConfigSync
+2026-03-14 21:06:43.484 writeconfig_probe[24647:653984] [PROBE] Connection resumed, attempting method call...
+2026-03-14 21:06:43.484 writeconfig_probe[24647:653984] [PROBE] wakeup_withAuthorization sent (one-way, no reply expected)
+2026-03-14 21:06:43.527 writeconfig_probe[24647:653998] [PROBE] Connection interrupted for XPCWriteConfigProtocol
+2026-03-14 21:06:48.494 writeconfig_probe[24647:653984] [RESULT] XPCWriteConfigProtocol: TIMEOUT - connection may have been silently dropped
+2026-03-14 21:06:48.494 writeconfig_probe[24647:653998] [PROBE] Connection invalidated for XPCWriteConfigProtocol
+2026-03-14 21:06:48.495 writeconfig_probe[24647:653984] --- Test 3: XPCWriteConfigProtocol_VoiceOver ---
+2026-03-14 21:06:48.495 writeconfig_probe[24647:653984] [PROBE] Testing protocol: XPCWriteConfigProtocol_VoiceOver on service: com.apple.systemadministration.writeconfig
+2026-03-14 21:06:48.496 writeconfig_probe[24647:653984] [PROBE] Connection resumed, attempting method call...
+2026-03-14 21:06:48.496 writeconfig_probe[24647:653984] [PROBE] wakeup_withAuthorization sent (one-way, no reply expected)
+2026-03-14 21:06:48.498 writeconfig_probe[24647:653998] [PROBE] Connection interrupted for XPCWriteConfigProtocol_VoiceOver
+2026-03-14 21:06:53.503 writeconfig_probe[24647:653984] [RESULT] XPCWriteConfigProtocol_VoiceOver: TIMEOUT - connection may have been silently dropped
+2026-03-14 21:06:53.503 writeconfig_probe[24647:653984] --- Test 4: Raw NSXPCConnection test ---
+2026-03-14 21:06:53.505 writeconfig_probe[24647:653998] [PROBE] Connection invalidated for XPCWriteConfigProtocol_VoiceOver
+2026-03-14 21:06:56.515 writeconfig_probe[24647:653984] [RESULT] Raw connection: Still alive after 3s
+2026-03-14 21:06:56.516 writeconfig_probe[24647:653984] === Probe Complete ===
+2026-03-14 21:06:56.516 writeconfig_probe[24647:653998] [PROBE] Raw connection invalidated

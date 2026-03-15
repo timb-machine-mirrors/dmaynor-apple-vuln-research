@@ -1,0 +1,136 @@
+{
+  "AppIntents" => {
+    "MetadataAbsolutePaths" => [
+      0 => "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework"
+    ]
+  }
+  "EnablePressuredExit" => true
+  "EnableTransactions" => true
+  "EnvironmentVariables" => {
+  }
+  "Label" => "com.apple.intelligenceplatformd"
+  "LaunchEvents" => {
+    "com.apple.biome.compute.publisher" => {
+      "com.apple.intelligenceplatformd.EntityTaggingSubscription" => {
+        "client" => "com.apple.intelligenceplatformd"
+        "graph" => {
+          "keyPath" => "eventBody.viewName"
+          "name" => "filter"
+          "upstream" => {
+            "name" => "streamPublisher"
+            "streamIdentifier" => "IntelligencePlatform.Views.Updated"
+            "version" => 1
+          }
+          "value" => "entityTagging"
+          "version" => 1
+        }
+        "identifier" => "com.apple.intelligenceplatformd.EntityTaggingSubscription"
+      }
+      "com.apple.intelligenceplatformd.MotionSegment" => {
+        "client" => "com.apple.intelligenceplatformd"
+        "graph" => {
+          "name" => "streamPublisher"
+          "streamIdentifier" => "Motion.TripSegment"
+          "streamType" => "2"
+          "version" => 1
+        }
+        "identifier" => "com.apple.intelligenceplatformd.MotionSegment"
+      }
+      "com.apple.intelligenceplatformd.NowPlaying" => {
+        "client" => "com.apple.intelligenceplatformd"
+        "graph" => {
+          "keyPath" => "eventBody.bundleID"
+          "name" => "filter"
+          "upstream" => {
+            "name" => "streamPublisher"
+            "streamIdentifier" => "NowPlaying"
+            "version" => 1
+          }
+          "value" => "com.apple.Music"
+          "version" => 1
+        }
+        "identifier" => "com.apple.intelligenceplatformd.NowPlaying"
+      }
+    }
+    "com.apple.distnoted.matching" => {
+      "ABAddressBookMeCardChangeDistributedNotification" => {
+        "Name" => "ABAddressBookMeCardChangeDistributedNotification"
+      }
+    }
+    "com.apple.notifyd.matching" => {
+      "__ABDataBaseChangedByOtherProcessNotification" => {
+        "Notification" => "__ABDataBaseChangedByOtherProcessNotification"
+      }
+      "com.apple.duetexpertd.sportsTeamsChanged" => {
+        "Notification" => "com.apple.duetexpertd.sportsTeamsChanged"
+      }
+      "com.apple.intelligenceplatform.StorageSystem.Recovered" => {
+        "Notification" => "com.apple.intelligenceplatform.StorageSystem.Recovered"
+      }
+      "com.apple.photos.DidUpdateAutonamingUserFeedback" => {
+        "Notification" => "com.apple.photos.DidUpdateAutonamingUserFeedback"
+      }
+      "com.apple.siri.uaf.com.apple.siri.understanding" => {
+        "Notification" => "com.apple.siri.uaf.com.apple.siri.understanding"
+      }
+      "RTLocationsOfInterestDidChangeNotification" => {
+        "Notification" => "RTLocationsOfInterestDidChangeNotification"
+      }
+    }
+    "com.apple.xpc.activity" => {
+      "com.apple.intelligenceplatform.IntelligencePlatformCore.AssetRegistryOverrideStoreWeeklyCleanup" => {
+        "ActivityGroupName" => "com.apple.intelligenceplatform.IntelligencePlatformCore"
+        "CPUIntensive" => true
+        "Interval" => 604800
+        "MaxConcurrencyLimit" => 1
+        "PowerNap" => true
+        "Priority" => "Maintenance"
+        "Repeating" => true
+      }
+      "com.apple.intelligenceplatform.IntelligencePlatformCore.AutonamingMetricsLogging" => {
+        "ActivityGroupName" => "com.apple.intelligenceplatform.IntelligencePlatformCore"
+        "CPUIntensive" => true
+        "Interval" => 86400
+        "MaxConcurrencyLimit" => 1
+        "PowerNap" => true
+        "Priority" => "Maintenance"
+        "Repeating" => true
+      }
+      "com.apple.intelligenceplatform.IntelligencePlatformCore.EventAndFeedbackDailyProcessing" => {
+        "ActivityGroupName" => "com.apple.intelligenceplatform.IntelligencePlatformCore"
+        "CPUIntensive" => false
+        "Interval" => 86400
+        "MaxConcurrencyLimit" => 1
+        "PowerNap" => true
+        "Priority" => "Maintenance"
+        "Repeating" => true
+      }
+      "com.apple.intelligenceplatform.IntelligencePlatformCore.GlobalKnowledgeTwoHourPrune" => {
+        "ActivityGroupName" => "com.apple.intelligenceplatform.IntelligencePlatformCore"
+        "CPUIntensive" => false
+        "Interval" => 7200
+        "MaxConcurrencyLimit" => 1
+        "PowerNap" => true
+        "Priority" => "Maintenance"
+        "Repeating" => true
+      }
+    }
+  }
+  "MachServices" => {
+    "com.apple.intelligenceplatform.AssetRegistry" => true
+    "com.apple.intelligenceplatform.EntityResolution" => true
+    "com.apple.intelligenceplatform.EventLog" => true
+    "com.apple.intelligenceplatform.Feedback" => true
+    "com.apple.intelligenceplatform.InferenceSupport" => true
+    "com.apple.intelligenceplatform.Internal" => true
+    "com.apple.intelligenceplatform.KGSimulation" => true
+    "com.apple.intelligenceplatform.Knosis" => true
+    "com.apple.intelligenceplatform.Lighthouse" => true
+    "com.apple.intelligenceplatform.Sysdiagnose" => true
+    "com.apple.private.appintents.delegate.com.apple.intelligenceplatformd" => true
+  }
+  "ProcessType" => "Adaptive"
+  "ProgramArguments" => [
+    0 => "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd"
+  ]
+}

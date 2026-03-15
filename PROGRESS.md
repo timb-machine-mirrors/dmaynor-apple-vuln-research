@@ -2,6 +2,30 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 31: writeconfig Validation, IOAESAccelerator PoC & intelligenceplatformd Network
+
+**31.1: writeconfig Client Validation — 29 Confused Deputy Candidates:**
+- 3-layer validation: code signature (NULL requirement = any signed binary), path prefix (/System/ or /usr/ including /usr/local/!), per-protocol entitlement
+- Fallback bypass: isSIPDisabled() OR stat("/AppleInternal")==0 allows /usr/local/ access
+- All 60+ XPC methods take auth data. setSSHBaseSystemEnabled: has no auth param but internal-only
+- **29 binaries** hold writeconfig entitlements: systemsetup, networksetup, Finder, VoiceOver, and **25 Settings .appex** extensions
+- Connection rejected for unsigned/wrong-path callers before method dispatch
+
+**31.2: IOAESAccelerator Hang — Minimal PoC, Cross-Platform Confirmed:**
+- Minimal PoC: IOServiceOpen(AppleS8000AES) + IOConnectCallMethod(sel=2) = instant U state
+- 0% CPU (kernel-blocked, not spinning). SIGKILL fails. Requires reboot.
+- **Contagious:** After ~2 zombies, AES interface locks for ALL processes
+- Each zombie leaks ~1-2KB kernel heap + permanent AES command queue slot
+- CommonCrypto/CryptoKit unaffected (different code path via corecrypto kext)
+- Confirmed: A18 Pro (T8140) + M5 (T8142). Likely all Apple Silicon.
+
+**31.3: intelligenceplatformd — rdar://149009042 UNFIXED, Full Network Exfil Path:**
+- `(remote ip)` rule STILL PRESENT in macOS 26.2 (25D2140) — Apple acknowledges but unfixed
+- Data access: contacts, calendar, location, photos, HomeKit, 41 Biome streams, 50.7MB globalKnowledge.db
+- No destination allowlisting, no certificate pinning, no user-visible network indicator
+- Attack entry: 15 IOKit UserClients (GPU+ANE), AppIntents hosting, 11 Mach services
+- If compromised: silent exfiltration of complete user behavioral profile to any IP
+
 ### 2026-03-14 — Phase 30: Bonjour Network Recon, writeconfig Analysis & Vulnerability Catalog
 
 **30.1: Bonjour Network Recon — WiFi MAC Randomization Bypass:**

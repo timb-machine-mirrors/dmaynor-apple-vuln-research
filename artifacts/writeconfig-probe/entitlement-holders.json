@@ -1,0 +1,57 @@
+{
+  "service": "com.apple.systemadministration.writeconfig",
+  "binary": "/System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig",
+  "entitlement_holders": {
+    "com.apple.private.admin.writeconfig": [
+      "/usr/sbin/systemsetup",
+      "/usr/sbin/networksetup",
+      "/System/Library/ExtensionKit/Extensions/LockScreen.appex",
+      "/System/Library/ExtensionKit/Extensions/AccessibilitySettingsExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/AccessibilitySettingsWidgetExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/InternetAccountsSettingsExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/Touch ID & Password.appex",
+      "/System/Library/ExtensionKit/Extensions/TimeMachineSettings.appex",
+      "/System/Library/ExtensionKit/Extensions/DateAndTime Extension.appex",
+      "/System/Library/ExtensionKit/Extensions/Wi-Fi.appex",
+      "/System/Library/ExtensionKit/Extensions/FamilySettings.appex",
+      "/System/Library/ExtensionKit/Extensions/AirDropHandoffExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/PowerPreferences.appex",
+      "/System/Library/ExtensionKit/Extensions/VPN.appex",
+      "/System/Library/ExtensionKit/Extensions/ScreenTimePreferencesExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/Localization.appex",
+      "/System/Library/ExtensionKit/Extensions/StartupDisk.appex",
+      "/System/Library/ExtensionKit/Extensions/PrinterScannerSettings.appex",
+      "/System/Library/ExtensionKit/Extensions/Network.appex",
+      "/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/AboutExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/AppleIDSettings.appex",
+      "/System/Library/ExtensionKit/Extensions/DateTimeIntentsExtension.appex",
+      "/System/Library/ExtensionKit/Extensions/DisplaysExt.appex",
+      "/System/Library/ExtensionKit/Extensions/Wallpaper.appex",
+      "/System/Library/ExtensionKit/Extensions/Sharing.appex",
+      "/System/Library/ExtensionKit/Extensions/UsersGroups.appex"
+    ],
+    "com.apple.private.admin.writeconfig.enable-sharing": [
+      "/System/Library/CoreServices/Finder.app"
+    ],
+    "com.apple.private.admin.writeconfig.voiceover": [
+      "/System/Library/CoreServices/VoiceOver.app"
+    ],
+    "com.apple.private.admin.writeconfig.usersme": [
+      "/System/Library/ExtensionKit/Extensions/ControlCenterSettings.appex",
+      "/System/Library/ExtensionKit/Extensions/ControlCenterSettingsIntents.appex"
+    ]
+  },
+  "path_prefixes_allowed": ["/System/", "/usr/"],
+  "fallback_path": "/usr/local/ (only if SIP disabled OR internal build)",
+  "validation_functions": [
+    "SecTaskCreateWithAuditToken",
+    "SecCodeCopyGuestWithAttributes",
+    "SecCodeCheckValidity (NULL requirement)",
+    "SecCodeCopyPath",
+    "SecCodeCopySigningInformation",
+    "SecTaskCopyValueForEntitlement",
+    "isSIPDisabled (csr_check(2))",
+    "isInternalBuild (stat /AppleInternal)"
+  ]
+}

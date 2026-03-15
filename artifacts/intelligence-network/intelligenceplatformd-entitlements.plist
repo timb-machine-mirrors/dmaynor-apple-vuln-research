@@ -1,0 +1,238 @@
+[Dict]
+	[Key] com.apple.CoreRoutine.LocationOfInterest
+	[Value]
+		[Bool] true
+	[Key] com.apple.CoreRoutine.Visit
+	[Value]
+		[Bool] true
+	[Key] com.apple.NPKCompanionAgent.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.aned.private.ANEAccess.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.intelligenceplatformd
+	[Key] com.apple.cards.all-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.people
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreservices.launchservicesd
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.duet.activityscheduler.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.Coordination
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.KnowledgeConstruction
+	[Value]
+		[Bool] true
+	[Key] com.apple.intelligenceplatform.View
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.registry
+	[Value]
+		[Bool] true
+	[Key] com.apple.linkd.transcript.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.activity
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.effective_bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.place_inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaanalysisd.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.passd.library
+	[Value]
+		[Bool] true
+	[Key] com.apple.passd.payment
+	[Value]
+		[Bool] true
+	[Key] com.apple.payment.all-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.pegasus.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.assets.accessible-asset-types
+	[Value]
+		[Array]
+			[String] com.apple.MobileAsset.Trial.Siri.SiriUnderstandingMorphun
+	[Key] com.apple.private.assetsd.xpcstore_restricted.access
+	[Value]
+		[Array]
+			[String] photos.scene
+			[String] photos.person
+			[String] photos.face
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.intelligenceplatformd
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] Motion.ObservedBehavior
+			[String] Motion.TripSegment
+			[String] Device.Display.Backlight
+			[String] HealthKitWorkout
+			[String] ContextualUnderstanding.AmbientLight
+			[String] Device.Power.PluggedIn
+			[String] POICategory
+			[String] InferredMode
+			[String] ContextualUnderstanding.SoundAnalysis
+			[String] ContextualUnderstanding.PeopleDiscovery
+			[String] ContextualUnderstanding.PhysicalSocial
+			[String] AppLaunch
+			[String] Device.Power.LowPowerMode
+			[String] Device.Power.BatteryLevel
+			[String] Device.Wireless.WiFi
+			[String] Device.Wireless.Bluetooth
+			[String] NowPlaying
+			[String] Health.Workout
+			[String] Device.Wireless.AirplaneMode
+			[String] CarPlay
+			[String] AppIntent
+			[String] Device.ScreenLocked
+			[String] Device.Power.PluggedIn
+			[String] Location.MicroLocationVisit
+			[String] HomeKitClientAccessoryControl
+			[String] Location.HashedCoordinates
+			[String] Motion.Activity
+			[String] Location.Semantic
+			[String] UserFocus.ComputedMode
+			[String] IntelligencePlatform.Views.Updated
+			[String] App.InFocus
+			[String] App.WebUsage
+			[String] App.MediaUsage
+			[String] Media.NowPlaying
+			[String] Notification.Usage
+			[String] ScreenTime.AppUsage
+			[String] WalletPaymentsCommerce.FoundIn.OrderEmail
+			[String] WalletPaymentsCommerce.FoundIn.ClassicOrder
+			[String] WalletPaymentsCommerce.FoundIn.Transaction
+			[String] WalletPaymentsCommerce.FoundIn.TrackedOrder
+	[Key] com.apple.private.biome.read-write
+	[Value]
+		[Array]
+			[String] IntelligencePlatform.EntityTagging.PersonInference
+			[String] Photos.AutonamingSuggestions.Feedback
+	[Key] com.apple.private.calendar.allow-suggestions
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.intelligenceplatform.use-cases
+	[Value]
+		[Dict]
+			[Key] DataActionsUsecase
+			[Value]
+				[Dict]
+					[Key] Databases
+					[Value]
+						[Array]
+							[String] IntelligencePlatform.Entity
+			[Key] IntelligencePlatformDiagnostics
+			[Value]
+				[Dict]
+					[Key] Databases
+					[Value]
+						[Array]
+							[String] IntelligencePlatform.Entity
+	[Key] com.apple.private.intelligenceplatform.views.read-only
+	[Value]
+		[Array]
+			[String] standardFeatureView
+			[String] personEntityRelevanceRanking
+			[String] loiEntityRelevanceRanking
+			[String] appEntityRelevanceRanking
+			[String] entityEmbeddings
+	[Key] com.apple.private.managed-settings.effective-read
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.mediaanalysisd.datamanagement.vuindex
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photoanalysisd.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.photos.XPCStoreOptIn
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.IntelligencePlatform
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.suggestions.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.suggestions.events
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow.overridable
+	[Value]
+		[Array]
+			[String] kTCCServiceAddressBook
+			[String] kTCCServiceCalendar
+			[String] kTCCServiceLiverpool
+			[String] kTCCServicePhotos
+			[String] kTCCServiceWillow
+	[Key] com.apple.private.usage-tracking
+	[Value]
+		[Bool] true
+	[Key] com.apple.proactive.eventtracker
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.coreduet_knowledge_store
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.remotemanagementd
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.trial.client
+	[Value]
+		[Array]
+			[String] 1150
+			[String] 1151
+			[String] 1152
+			[String] 1160
+			[String] 1161
+			[String] 1170
+			[String] 1180
+			[String] 755
+	[Key] platform-application
+	[Value]
+		[Bool] true
