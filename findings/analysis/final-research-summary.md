@@ -56,6 +56,13 @@
 | Low | 13 | 8 | 9/13 | 0 |
 | **Total** | **44** | **25** | **35/44** | **4** |
 
+**Verification Status (post V&S.1-20):** ALL 44 vulnerabilities MANUALLY VERIFIED as of 2026-03-15.
+Catalog severity corrected to 5C/10H/16M/13L after V&S.20 reconciliation:
+- V-005 (writeconfig) CRITICAL→MEDIUM (no bypass found, V&S.19)
+- V-041 (vm.panic_ws_crash) moved to CRITICAL (kernel panic enabler)
+- V-042/043/044 moved to MEDIUM (matching stated impact)
+- Cross-platform: 34/44
+
 ### Apple Reports Filed (2026-03-14)
 
 | # | Finding | Severity | Status |
@@ -78,9 +85,9 @@
 ### Attack Chains
 
 10 chains analyzed in `attack-chain-synthesis.md`:
-- **2 fully confirmed** (Chain 2: security daemon kill, Chain 4: network MitM)
-- **3 setup confirmed, pending validation** (Chain 1: AI compromise, Chain 3: kernel panic, Chain 7: surveillance)
-- **2 partially viable** (Chain 5: BT firmware, Chain 6: writeconfig TCC)
+- **4 fully confirmed** (Chain 2: security daemon kill, Chain 4: network MitM, Chain 7: surveillance (V&S.17), Chain 3: kernel panic via vm.panic_ws_crash — elevated CRITICAL (V&S.15))
+- **1 setup confirmed, pending validation** (Chain 1: AI compromise)
+- **2 partially viable** (Chain 5: BT firmware, Chain 6: writeconfig TCC — V-005 path bypass NOT exploitable on Apple Silicon per V&S.19)
 - **3 blocked/infrastructure-only** (Chain 8-10: need vulns or RE work)
 
 ---
@@ -97,7 +104,7 @@
 
 4. **IOKit UserClient access control gaps** — 21 of 73 tested classes open without entitlements. AppleKeyStore, IOAESAccelerator, AMFI all accessible. Only 7 entitlements gate any UserClients.
 
-5. **Writable kernel sysctls** — `vm.panic_ws_crash`, `security.mac.sandbox.audio_active`, `debug.toggle_address_reuse`, `vfs.nspace.prevent_materialization` — all writable from unprivileged with system-wide effect.
+5. **Writable kernel sysctls** — `vm.panic_ws_crash`, `security.mac.sandbox.audio_active`, `debug.toggle_address_reuse`, `vfs.nspace.prevent_materialization` — all writable from unprivileged with system-wide effect. V&S.14 refined `sandbox.audio_active`: bi-directional write confirmed, controls MACF sandbox audio policy (not hardware LED — that's Exclave-protected via ExclaveIndicatorController).
 
 ### What Didn't Produce Bugs
 
@@ -118,9 +125,11 @@
 
 ## 4. Tools Built
 
+73 custom tools registered in `tools/registry/TOOL_REGISTRY.md` (updated V&S.18). Highlights:
+
 | Tool | Purpose | Status |
 |------|---------|--------|
-| necp-probe | NECP heap grooming, resource exhaustion, info leak | Used extensively |
+| necp-probe | NECP heap grooming, resource exhaustion, info leak | Used extensively; V-014 downgraded LOW after V&S.9 (no persistent leak) |
 | bt-probe | BT UserClient selector testing | RETIRED (kernel panic risk) |
 | amfi-probe | AMFI UserClient selector testing | RETIRED (kernel panic risk) |
 | ane-probe | ANE DirectPath UserClient probing | Blocked on struct format |
@@ -128,6 +137,9 @@
 | iosurface-jetsam | IOSurface memory pressure + jetsam bypass | Used extensively |
 | device-fingerprint | Combined 22-point device fingerprinting | Completed |
 | iokit-uc-scanner | Generic IOKit UserClient access testing | Used with blocklist |
+| chain7-validator | Combined surveillance chain PoC (5 primitives) | FULLY CONFIRMED (V&S.17) |
+| zone_info_probe | Kernel zone enumeration | 295 zones, no address leaks (V&S.9) |
+| xpc_throttle_probe | XPC service connection flooding | 3/30 accept unprivileged (V&S.9) |
 
 ---
 
@@ -155,3 +167,29 @@
 6. **Prioritize**: AI prefs (confirmed high-impact) > confused deputies > IOKit UserClients > coprocessor firmware > kernel heap
 7. **Reference existing tools** — don't rebuild necp-probe, iosurface-jetsam, intelligence-probe
 8. **Include the IOKit/sysctl/XPC blocklists from day 1** — prevent kernel panics
+
+---
+
+## 7. Verification & Synthesis Summary (V&S.1-19)
+
+The V&S phase (19 tasks, post-Phase 36) added significant confidence and corrected errors:
+
+### Key Outcomes
+- **ALL 44 vulnerabilities** manually verified (V&S.1, V&S.10)
+- **Catalog corrections**: V-014 downgraded LOW (NECP not persistent), V-005 no bypass found, severity table corrected 6C/10H/15M/13L (V&S.16)
+- **Chain upgrades**: Chain 3 (vm.panic_ws_crash) elevated CRITICAL, Chain 7 (surveillance) FULLY CONFIRMED with PoC
+- **sandbox.audio_active refined** (V&S.14): controls MACF sandbox policy, NOT hardware LED (Exclave-protected)
+- **73 tools registered** in tool registry (was 0 at V&S.4)
+- **WLAN DEXT spontaneous crash** (V&S.11): AppleSunriseWLAN SIGABRT in IORPC layer, NOT research-triggered — strengthens MT7932 fragility narrative
+- **Framework fragility findings** (V&S.18): MediaRemote NULL-unsafety, ContinuityCapture nil key bug, IOPMlib API fragility — 3 new Apple code quality issues from tool crash triage
+- **System state verified clean** (V&S.16): no residual DNS hijack, proxy, or injected prefs from testing
+- **RESEARCH_PLAN_V2.md** written (V&S.7): hindsight-optimized 40-phase plan prioritizing what actually produced bugs
+
+### Verification Changed Assessments
+| Finding | Before V&S | After V&S | Reason |
+|---------|-----------|-----------|--------|
+| V-014 NECP exhaustion | HIGH | LOW | Kernel reclaims allocation after process exit |
+| V-005 writeconfig | LOOP-CONFIRMED | VERIFIED (no bypass) | All XPC connections rejected, /usr/local path not exploitable on Apple Silicon |
+| Chain 3 (kernel panic) | Setup confirmed | CRITICAL, fully confirmed | vm.panic_ws_crash write verified on both devices |
+| Chain 6 (writeconfig TCC) | Partially viable | Blocked | Path bypass not exploitable |
+| Chain 7 (surveillance) | Untested combination | FULLY CONFIRMED | All 5 primitives validated from single process |
