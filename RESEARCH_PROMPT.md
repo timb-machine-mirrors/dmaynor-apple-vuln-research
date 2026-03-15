@@ -26,6 +26,8 @@ This is an authorized R&D machine dedicated to this research.
 - If you hit something risky, skip it and note it in PROGRESS.md for human review
 - If a research path is exhausted or blocked, move to the next task
 - Push to remote is handled by the loop script — don't push yourself
+- **PHASE CAP: Do NOT create phases beyond Phase 40.** When all tasks through Phase 40 are complete, do NOT generate new phases. Instead, write a summary of what was accomplished and what remains unexplored, then exit cleanly. The human will review findings and decide next steps.
+- **When all defined tasks are complete:** Do NOT invent new tasks. Exit cleanly with a summary.
 - **DO NOT recommend or draft Apple disclosures.** We are still investigating. Log all crashes, panics, and crash dumps thoroughly. The human will decide when/if to disclose.
 - **When a crash or panic occurs:** Save ALL crash logs, panic logs, and diagnostic reports from /Library/Logs/DiagnosticReports/ to `artifacts/`. Document exact reproduction steps (selector, input, sequence). Try to isolate the minimal trigger. Explore related vectors before moving on.
 - **DO NOT actively probe AppleSunriseBluetooth UserClients.** The BT DEXT crashes on trivial input (empty write, any SendImage call) and repeated crashes cause a KERNEL PANIC via IOUserServer crash threshold (IOUserServer.cpp:4295). This has already caused 3 kernel panics. For BT research, use ONLY static analysis: Ghidra RE of the binary at `artifacts/bt-dext-re/`, `ioreg` queries, entitlement inspection, and `codesign` dumps. Do NOT call IOServiceOpen/IOConnectCallMethod on any AppleSunriseBluetooth or HCI IPC service. Mark any BT active probing tasks as BLOCKED with reason "kernel panic risk".
