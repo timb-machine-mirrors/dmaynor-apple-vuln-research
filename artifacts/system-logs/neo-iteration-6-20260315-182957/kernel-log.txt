@@ -1,0 +1,4 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 18:30:08.313 Df kernel[0:48c] memorystatus: killing (idle) com.apple.geod [57368] due to idle-exit (9)
+2026-03-15 18:30:08.313 E  kernel[0:48c] memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 57368, priority 0, count 0
+2026-03-15 18:30:08.315 Df kernel[0:48c] memorystatus: killing_idle_process pid 57368 [com.apple.geod] (idle-exit 0 120s rf:low type:daemon) 5472KB - memorystatus_available_pages: 209055 compressor_size:166020
