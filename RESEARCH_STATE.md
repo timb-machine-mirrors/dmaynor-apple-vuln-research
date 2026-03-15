@@ -1102,3 +1102,7 @@
 - [x] V-003 IOAESAccelerator — service still opens unprivileged (IOServiceOpen type=0 → KERN_SUCCESS from UID 501, no entitlements). Safe open/close only. Evidence at artifacts/v003-reverify/
 - [x] Chain 7 surveillance chain — FULLY VALIDATED in combination: all 5 primitives (sysctl write, IOPMAssertion, clipboard, SCDynamicStore WiFi, IOReport) confirmed from single unprivileged process. 6/6 checks PASS. PoC at tools/custom/chain7-validator/, evidence at artifacts/chain7-validation/
 - [x] Updated attack-chain-synthesis.md: Chain 7 status upgraded from "combination untested" to "FULLY CONFIRMED"
+
+### V&S.18: Custom Tool Crash Triage & Tool Registry Update
+- [~] Triage untriaged custom tool crash reports (procinfo_probe, mediaremote_listener, airplay_enum, rmdinspect, kpc_probe, continuity_audio, idle_test2, chain7_validate)
+- [ ] Update tool registry to cover all 73 custom tools (flagged stale in V&S.4)
