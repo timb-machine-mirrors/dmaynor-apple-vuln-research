@@ -109,12 +109,51 @@ RULES:
 ENDPROMPT
 
 echo "[$(date)] Launching Claude orchestrator..."
+echo "[$(date)] Monitor: tail -f $LOG_FILE"
+echo "[$(date)] Output dir: $OUTPUT_DIR"
+echo ""
+
+# Start a background progress monitor that prints status every 30s
+(
+    while true; do
+        sleep 30
+        # Count output files
+        TOTAL_FILES=$(find "$OUTPUT_DIR" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+        RAW_FILES=$(find "$OUTPUT_DIR/raw" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+        REVIEW_FILES=$(find "$OUTPUT_DIR" -maxdepth 1 -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+        LOG_LINES=$(wc -l < "$LOG_FILE" 2>/dev/null | tr -d ' ')
+        HEARTBEAT_PHASE=$(grep "^phase:" "$HEARTBEAT" 2>/dev/null | cut -d: -f2 | tr -d ' ')
+        HEARTBEAT_STATUS=$(grep "^status:" "$HEARTBEAT" 2>/dev/null | cut -d: -f2 | tr -d ' ')
+
+        echo "[$(date)] PROGRESS: phase=$HEARTBEAT_PHASE status=$HEARTBEAT_STATUS raw=$RAW_FILES reviews=$REVIEW_FILES log_lines=$LOG_LINES"
+
+        # Show last agent dispatched
+        LAST_AGENT=$(grep -o "Dispatching.*\|Sending.*to.*\|codex exec\|gemini --prompt\|copilot -p\|Writing.*review\|PHASE [0-9]" "$LOG_FILE" 2>/dev/null | tail -1)
+        if [[ -n "$LAST_AGENT" ]]; then
+            echo "[$(date)] LAST ACTION: $LAST_AGENT"
+        fi
+
+        # Show newest file
+        NEWEST=$(find "$OUTPUT_DIR" -name "*.md" -newer "$HEARTBEAT" 2>/dev/null | tail -1)
+        if [[ -n "$NEWEST" ]]; then
+            echo "[$(date)] NEWEST FILE: $(basename "$NEWEST") ($(wc -l < "$NEWEST" | tr -d ' ') lines)"
+        fi
+
+        echo ""
+    done
+) &
+MONITOR_PID=$!
+
+# Run the orchestrator
 cat "$REVIEW_PROMPT_FILE" | env -u CLAUDECODE claude --print \
     --dangerously-skip-permissions \
     --verbose \
     2>&1 | tee "$LOG_FILE"
 
 rm -f "$REVIEW_PROMPT_FILE"
+
+# Kill the monitor
+kill $MONITOR_PID 2>/dev/null
 
 EXIT_CODE=${PIPESTATUS[0]}
 echo "[$(date)] Review complete (exit: $EXIT_CODE)"
