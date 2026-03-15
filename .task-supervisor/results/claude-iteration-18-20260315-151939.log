@@ -1,0 +1,19 @@
+V&S.22 complete. Here's what was accomplished:
+
+**V&S.22: Stale Marker Reconciliation & Cross-Platform Sysctl Completion**
+
+1. **Verified 2 remaining sysctls on Neo:** `debug.toggle_address_reuse` and `vfs.nspace.prevent_materialization` both writable (0→0). All 4 Air-discovered writable sysctls now **CONFIRMED cross-platform**.
+
+2. **Resolved all stale verification markers:**
+   - `attack-chain-synthesis.md`: 4/6 Air findings CONFIRMED on Neo (DCP/taskgated skipped for safety)
+   - `loop-finding-quality-assessment.md`: All 6 "NEEDS VERIFICATION" items now VERIFIED
+   - `vulnerability-catalog.md`: Fixed stale "needs manual verification" header
+
+3. **Additional verifications performed:**
+   - mediaremoted: sandbox profile confirmed report-only (`(allow (with report) default)`)
+   - intelligenceplatformd: has `com.apple.security.network.client`, deny-default sandbox, runs UID 501
+   - configd WiFi: BSSID/channel/PHY exposed via system_profiler from unprivileged
+
+4. **No new crashes.** System stable.
+
+**Zero stale "NEEDS TEST" or "NEEDS VERIFICATION" markers remain across all synthesis documents.**
