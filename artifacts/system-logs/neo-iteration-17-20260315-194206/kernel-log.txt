@@ -1,0 +1,75 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 19:42:00.520 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:00.522 Df kernel[0:c10] bash[6257] triggered unnest of range 0x1ee000000->0x1f0000000 of DYLD shared region in VM map 0x2604f0275b26ae09. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+2026-03-15 19:42:00.522 Df kernel[0:c10] bash[6257] triggered unnest of range 0x1f0000000->0x1f2000000 of DYLD shared region in VM map 0x2604f0275b26ae09. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+2026-03-15 19:42:01.925 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:01.929 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:01.952 Df kernel[0:c10] process_is_plugin_host: running binary "zsh" in keys-off mode due to identity: com.apple.zsh
+2026-03-15 19:42:04.152 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.308 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.309 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.313 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.313 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.328 Df kernel[0:c10] tcp_connection_summary (tcp_drop:1453)[<IPv4-redacted>:55622<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459130 t_state: CLOSED process: 2.1.76:5907 Duration: 47.899 sec Conn_Time: 0.006 sec bytes in/out: 6312/2557 pkts in/out: 7/6 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 10.593 ms rttvar: 10.125 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0xade3b546
+2026-03-15 19:42:05.328 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55622<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459130 t_state: CLOSED process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/1 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.347 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55624<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459153 t_state: FIN_WAIT_1 process: node:5913 Duration: 47.370 sec Conn_Time: 0.008 sec bytes in/out: 3519/2214 pkts in/out: 3/4 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 12.843 ms rttvar: 11.312 ms base rtt: 6 ms so_error: 0 svc/tc: 0 flow: 0xa25bf9b0
+2026-03-15 19:42:05.347 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55624<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459153 t_state: FIN_WAIT_1 process: node:5913 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.348 Df kernel[0:c10] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
+2026-03-15 19:42:05.349 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.351 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55642<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459568 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 33.123 sec Conn_Time: 0.009 sec bytes in/out: 5047/47846 pkts in/out: 4/11 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 11.406 ms rttvar: 3.375 ms base rtt: 5 ms so_error: 0 svc/tc: 0 flow: 0xbe1c6bdb
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55642<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459568 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55632<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459163 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 46.903 sec Conn_Time: 0.009 sec bytes in/out: 4918/1314 pkts in/out: 3/3 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 8.406 ms rttvar: 3.625 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0xa58c34b5
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55632<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459163 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55631<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459162 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 46.903 sec Conn_Time: 0.009 sec bytes in/out: 73663/1310 pkts in/out: 13/3 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 8.281 ms rttvar: 3.875 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0x88c55638
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55631<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459162 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55630<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459161 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 46.980 sec Conn_Time: 0.006 sec bytes in/out: 4455/1255 pkts in/out: 3/3 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 6.343 ms rttvar: 2.312 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0xb85ae9e6
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55630<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459161 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55629<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459160 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 46.980 sec Conn_Time: 0.006 sec bytes in/out: 20245/1310 pkts in/out: 6/3 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 6.218 ms rttvar: 2.562 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0xb7e64042
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55629<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459160 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55628<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459157 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 47.145 sec Conn_Time: 0.007 sec bytes in/out: 5141/1912 pkts in/out: 4/4 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 11.812 ms rttvar: 11.500 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0x81d3e6f0
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55628<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459157 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55627<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459156 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 47.160 sec Conn_Time: 0.006 sec bytes in/out: 5115/1873 pkts in/out: 4/4 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 10.718 ms rttvar: 11.875 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0xab630414
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55627<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459156 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55626<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459155 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 47.183 sec Conn_Time: 0.006 sec bytes in/out: 4869/1200 pkts in/out: 3/3 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 6.000 ms rttvar: 2.125 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0x8ec4a0cb
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55626<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459155 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55625<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459154 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 47.183 sec Conn_Time: 0.006 sec bytes in/out: 4199/1173 pkts in/out: 3/3 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 6.125 ms rttvar: 1.875 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0x9a191531
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary [<IPv4-redacted>:55625<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459154 t_state: FIN_WAIT_1 process: 2.1.76:5907 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
+2026-03-15 19:42:05.454 Df kernel[0:c10] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:55623<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 459141 t_state: FIN_WAIT_1 process: 2.1.76:5907 Duration: 47.643 sec Conn_Time: 0.005 sec bytes in/out: 8294/1769 pkts in/out: 4/4 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 10.562 ms rttvar: 11.875 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0x88e9518d
+2026-03-15 19:42:06.442 Df kernel[0:c10] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:42:10.039 Df kernel[0:183e6e] [System Event] [4532633536786] [INFO] [Subsystem: nvram] [Event: write] battery-health as data with size 388
