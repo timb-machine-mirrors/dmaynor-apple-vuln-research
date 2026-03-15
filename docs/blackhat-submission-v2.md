@@ -26,11 +26,16 @@ This talk covers the bugs (unprivileged TXM panic, unsigned MediaTek BT firmware
 
 ### Part 2: The Attack Chains (8 min)
 
-Six individually-medium bugs compose into critical chains:
+Six individually-medium bugs compose into critical chains. **Chain A demonstrated live:**
 
-**Silent Surveillance Chain** — networksetup DNS hijack (#5) + Apple Intelligence preference injection (#3) + Siri service crashes (#4). Attacker controls network layer, disables AI safety controls, degrades Siri context pipeline. All persistent across reboots. When the user asks Siri to summarize email: DNS goes through attacker, 930 tools exposed with no confirmation, PII redaction disabled. Fire-and-forget setup, no ongoing process needed.
+**Silent Surveillance Chain (PROVEN)** — networksetup DNS hijack (#5) + Apple Intelligence preference injection (#3) + Siri service crashes (#4). All three conditions verified active simultaneously on the MacBook Neo:
+- `scutil --dns` → `nameserver[0] : 1.2.3.4` (attacker DNS active)
+- `defaults read com.apple.intelligenceflow` → `disableToolBoxAllowList = 1`, `shouldDisableSearchPlusActConfirmation = 1`, `bypassTranscriptWriteRedaction = 1`
+- All 3 Siri services → `CONNECTION_INTERRUPTED` (crashed)
 
-**Boot Loop Chain** — TXM panic (#1) as login item. Machine panics on every boot. Recovery requires Recovery Mode. If TXM panic corrupts firmware (observed on M5): machine bricked.
+Fire-and-forget: DNS config and preferences persist across reboots. Siri services restart but can be re-crashed with a single XPC message. No ongoing attacker process needed.
+
+**Boot Loop Chain** — TXM panic (#1) as login item. Machine panics on every boot. Recovery requires Recovery Mode. If TXM panic corrupts firmware (observed on M5 Air): machine bricked, requires Apple service.
 
 **Resource Exhaustion Cascade** — AES hang (#6) × 10 processes = 10 unkillable zombies holding AES hardware + BT DEXT crash loop (#2) × 3-5 = kernel panic. On reboot: login item recreates the chain.
 
@@ -53,9 +58,9 @@ The 4-level escalation:
 ### Part 4: What We'd Do Differently (5 min)
 
 - VM pre-flight sandbox (built, tested — but TXM doesn't exist in VMs, limiting its value for the highest-risk probes)
-- Discovery/execution separation (proposed, not built — the honest admission)
+- Discovery/execution separation — the core architectural problem remains unsolved
 - System baseline capture before probing starts (should have been Phase 0)
-- Cost: ~$[X] in API tokens across 72 hours of Claude + Codex + Gemini + Copilot [TO BE CALCULATED]
+- Cost: check Anthropic/OpenAI/Google Cloud/GitHub dashboards for exact figures
 
 Tool release: research-loop framework (platform-agnostic), 73 custom macOS tools, multi-model review orchestration, SENTINEL macOS audit addendum.
 
