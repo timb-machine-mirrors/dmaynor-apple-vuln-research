@@ -2213,9 +2213,9 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Phase 4 (Cross-Platform Diff): BLOCKED — M5 Air physically unopened, requires human hardware setup
 - Phase 21.3 (IOReport fuse comparison): BLOCKED — needs second device physically available
 
-**Research Summary — 36 Phases + V&S.1-16 Completed:**
-- **44 vulnerabilities cataloged** (6 critical, 10 high, 15 medium, 13 low), all MANUALLY VERIFIED
-- **35/44 cross-platform** (affect both Mac and iPhone via shared A18 Pro silicon)
+**Research Summary — 36 Phases + V&S.1-23 Completed:**
+- **44 vulnerabilities cataloged** (5 critical, 10 high, 16 medium, 13 low), all MANUALLY VERIFIED
+- **34/44 cross-platform** (affect both Mac and iPhone via shared A18 Pro silicon)
 - **Top findings:** networksetup DNS/proxy hijack (no auth), ~1168-bit device fingerprint (no permissions), AKS keystore confused deputy, IOSurface memory exhaustion, clipboard/keychain/Spotlight data leaks
 - **3 kernel panics triggered** (AppleSunriseBluetooth DEXT crashes, AMFI TXM panic) — all documented with crash logs
 - **Attack surfaces mapped:** 240+ UserClients, 29+ Apple Intelligence services, 16+ Exclave services, 21 DART units, MediaTek WiFi/BT, ANE, ISP, video codecs, AGX GPU
