@@ -1,0 +1,581 @@
+Date/Time:        2026-03-14 10:04:11.578 -0400
+End time:         2026-03-15 06:32:15.300 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: FCB9232E-57F7-4CB1-80A5-ABE3AB8AD6FC
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+
+Command:          logd
+Path:             /usr/libexec/logd
+Codesigning ID:   com.apple.logd
+Resource Coalition: "com.apple.logd"(205)
+On Behalf Of:     63 samples UNKNOWN [399, 15325, 15429, 30819, 30826, 30834, 31446, 31452, 31477, 31851, 31853, 31879, 31893, 54171, 65692, 65693, 65698, 65712, 68102, 68104, 68898, 69770, 69772, 69776, 69801, 72211, 72213, 72229, 72243, 75049, 75083, 77959, 77961, 77990, 78843, 79952, 79965, 79969, 79984, 81531, 81533, 81559, 81573, 89815, 89817, 89823, 89848, 91705, 91707, 91711, 91737, 96682, 96695, 96699, 96713, 97121, 97123, 97138, 98517, 98519, 98534, 98548] (63 samples originated by UNKNOWN [478, 15325, 15429, 30819, 30826, 30834, 31446, 31452, 31477, 31851, 31853, 31879, 31893, 54171, 65692, 65693, 65698, 65712, 68102, 68104, 68898, 69770, 69772, 69776, 69801, 72211, 72213, 72229, 72243, 75049, 75083, 77959, 77961, 77990, 78843, 79952, 79965, 79969, 79984, 81531, 81533, 81559, 81573, 89815, 89817, 89823, 89848, 91705, 91707, 91711, 91737, 96682, 96695, 96699, 96713, 97121, 97123, 97138, 98517, 98519, 98534, 98548]), 30 samples log [31848, 31854, 65680, 65695, 68089, 68109, 68119, 69757, 69773, 72197, 72214, 75023, 75053, 77944, 77962, 79949, 79966, 81502, 81534, 89800, 89818, 91690, 91708, 96679, 96696, 97107, 97124, 97152, 98504, 98520] (30 samples originated by log [31848, 31854, 65680, 65695, 68089, 68109, 68119, 69757, 69773, 72197, 72214, 75023, 75053, 77944, 77962, 79949, 79966, 81502, 81534, 89800, 89818, 91690, 91708, 96679, 96696, 97107, 97124, 97152, 98504, 98520])
+Architecture:     arm64e
+Parent:           launchd [1]
+PID:              319
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.57 MB of file backed memory dirtied over 73684 seconds (29.15 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.57 MB
+Writes duration:  73684s
+Duration:         73683.72s
+Duration Sampled: 69709.60s (event starts 3648.02s before samples, event ends 326.09s after samples)
+Steps:            3500 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.85% (421.31 MB / 5369.62 MB)
+
+Advisory levels:  Battery -> 1, User -> 2, ThermalPressure -> 0, Combined -> 1
+Free disk space:  320.35 GB/460.38 GB, low space threshold 3072 MB
+Low Power Mode:   Enabled (for last 56898.4s of samples)
+Vnodes Available: 60.70% (73572/121211)
+Model:            com.apple.if.planner.nlrouter.base
+  Loaded:         17000s - 17000s, requested by token-generation-inference
+Model:            com.apple.if.planner.nlrouter.tokenizer
+  Loaded:         17000s - 18000s, requested by token-generation-inference
+Model:            com.apple.if.planner.nlrouter.base?language=en
+  Executing:      17000s - 17000s, requested by [1050] use case IntelligenceEngine.SiriPrePlanner
+  Executing:      17000s - 17000s, requested by [1050] use case IntelligenceEngine.SiriPrePlanner
+  Executing:      17000s - 17000s, requested by [1050] use case IntelligenceEngine.SiriPrePlanner
+  Executing:      17000s - 17000s, requested by [1050] use case IntelligenceEngine.SiriPrePlanner
+  Executing:      17000s - 17000s, requested by [1050] use case IntelligenceEngine.SiriPrePlanner
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  149  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+  149  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+  149  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+  149  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+  140  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+  91   _dispatch_lane_serial_drain + 944 (libdispatch.dylib + 42420) [0x188d775b4]
+  91   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  91   _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+  91   ??? (logd + 11232) [0x102e72be0]
+  91   ??? (logd + 80840) [0x102e83bc8]
+  91   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+  91   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  91   ??? (logd + 81044) [0x102e83c94]
+  91   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+  91   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+  54   ??? (logd + 81208) [0x102e83d38]
+  54   ??? (logd + 84564) [0x102e84a54]
+  54   writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+
+
+Powerstats for:   logd [319]
+UUID:             993B20D3-24FF-343F-9034-ED99651D51BD
+Path:             /usr/libexec/logd
+Codesigning ID:   com.apple.logd
+Resource Coalition: 149 samples "com.apple.logd"(205)
+On Behalf Of:     63 samples UNKNOWN [399, 15325, 15429, 30819, 30826, 30834, 31446, 31452, 31477, 31851, 31853, 31879, 31893, 54171, 65692, 65693, 65698, 65712, 68102, 68104, 68898, 69770, 69772, 69776, 69801, 72211, 72213, 72229, 72243, 75049, 75083, 77959, 77961, 77990, 78843, 79952, 79965, 79969, 79984, 81531, 81533, 81559, 81573, 89815, 89817, 89823, 89848, 91705, 91707, 91711, 91737, 96682, 96695, 96699, 96713, 97121, 97123, 97138, 98517, 98519, 98534, 98548] (63 samples originated by UNKNOWN [478, 15325, 15429, 30819, 30826, 30834, 31446, 31452, 31477, 31851, 31853, 31879, 31893, 54171, 65692, 65693, 65698, 65712, 68102, 68104, 68898, 69770, 69772, 69776, 69801, 72211, 72213, 72229, 72243, 75049, 75083, 77959, 77961, 77990, 78843, 79952, 79965, 79969, 79984, 81531, 81533, 81559, 81573, 89815, 89817, 89823, 89848, 91705, 91707, 91711, 91737, 96682, 96695, 96699, 96713, 97121, 97123, 97138, 98517, 98519, 98534, 98548]), 30 samples log [31848, 31854, 65680, 65695, 68089, 68109, 68119, 69757, 69773, 72197, 72214, 75023, 75053, 77944, 77962, 79949, 79966, 81502, 81534, 89800, 89818, 91690, 91708, 96679, 96696, 97107, 97124, 97152, 98504, 98520] (30 samples originated by log [31848, 31854, 65680, 65695, 68089, 68109, 68119, 69757, 69773, 72197, 72214, 75023, 75053, 77944, 77962, 79949, 79966, 81502, 81534, 89800, 89818, 91690, 91708, 96679, 96696, 97107, 97124, 97152, 98504, 98520])
+Architecture:     arm64e
+Parent:           launchd [1]
+UID:              0
+Footprint:        13.55 MB -> 21.59 MB (+8240 KB) (max 23.11 MB )
+Pageins:          36317 pages
+Start time:       2026-03-14 12:38:40.830 -0400
+End time:         2026-03-15 06:10:50.422 -0400
+Num samples:      149 (4%)
+Num threads:      132
+Primary state:    91 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, e-core
+User Activity:    110 samples Idle, 39 samples Active
+Power Source:     138 samples on Battery, 11 samples on AC
+  149  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    149  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      149  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        149  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          140  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x188d77ff8]
+            91   _dispatch_lane_serial_drain + 944 (libdispatch.dylib + 42420) [0x188d775b4]
+              91   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                91   _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                  91   ??? (logd + 11232) [0x102e72be0]
+                    91   ??? (logd + 80840) [0x102e83bc8]
+                      91   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                        91   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                          91   ??? (logd + 81044) [0x102e83c94]
+                            91   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x188d7e940]
+                              91   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                                54   ??? (logd + 81208) [0x102e83d38]
+                                  54   ??? (logd + 84564) [0x102e84a54]
+                                    54   writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+                                      1    <on behalf of log [65680] (originated by log [65680]), p-core>
+                                      1    <on behalf of UNKNOWN [68104] (originated by UNKNOWN [68104]), p-core>
+                                      1    <on behalf of UNKNOWN [68898] (originated by UNKNOWN [68898]), p-core>
+                                      1    <on behalf of UNKNOWN [69770] (originated by UNKNOWN [69770]), p-core>
+                                      1    <on behalf of UNKNOWN [69772] (originated by UNKNOWN [69772]), p-core>
+                                      1    <on behalf of UNKNOWN [69776] (originated by UNKNOWN [69776]), p-core>
+                                      1    <on behalf of UNKNOWN [72213] (originated by UNKNOWN [72213]), p-core>
+                                      1    <on behalf of log [72214] (originated by log [72214]), p-core>
+                                      1    <on behalf of UNKNOWN [72229] (originated by UNKNOWN [72229]), p-core>
+                                      1    <on behalf of UNKNOWN [72243] (originated by UNKNOWN [72243]), p-core>
+                                      1    <on behalf of UNKNOWN [89815] (originated by UNKNOWN [89815]), p-core>
+                                      1    <on behalf of UNKNOWN [89817] (originated by UNKNOWN [89817]), p-core>
+                                      1    <on behalf of UNKNOWN [89848] (originated by UNKNOWN [89848]), p-core>
+                                      1    <on behalf of log [98520] (originated by log [98520]), p-core>
+                                      1    <on behalf of UNKNOWN [15325] (originated by UNKNOWN [15325])>
+                                      1    <on behalf of UNKNOWN [30819] (originated by UNKNOWN [30819])>
+                                      1    <on behalf of UNKNOWN [30826] (originated by UNKNOWN [30826])>
+                                      1    <on behalf of UNKNOWN [30834] (originated by UNKNOWN [30834])>
+                                      1    <on behalf of UNKNOWN [31446] (originated by UNKNOWN [31446])>
+                                      1    <on behalf of UNKNOWN [31452] (originated by UNKNOWN [31452])>
+                                      1    <on behalf of UNKNOWN [31477] (originated by UNKNOWN [31477])>
+                                      1    <on behalf of UNKNOWN [65692] (originated by UNKNOWN [65692])>
+                                      1    <on behalf of UNKNOWN [65693] (originated by UNKNOWN [65693])>
+                                      1    <on behalf of log [65695] (originated by log [65695])>
+                                      1    <on behalf of UNKNOWN [65698] (originated by UNKNOWN [65698])>
+                                      1    <on behalf of UNKNOWN [65712] (originated by UNKNOWN [65712])>
+                                      1    <on behalf of log [68089] (originated by log [68089])>
+                                      1    <on behalf of UNKNOWN [68102] (originated by UNKNOWN [68102])>
+                                      1    <on behalf of log [68109] (originated by log [68109])>
+                                      1    <on behalf of log [68119] (originated by log [68119])>
+                                      1    <on behalf of log [69757] (originated by log [69757])>
+                                      1    <on behalf of log [69773] (originated by log [69773])>
+                                      1    <on behalf of UNKNOWN [69801] (originated by UNKNOWN [69801])>
+                                      1    <on behalf of UNKNOWN [75049] (originated by UNKNOWN [75049])>
+                                      1    <on behalf of log [77944] (originated by log [77944])>
+                                      1    <on behalf of UNKNOWN [78843] (originated by UNKNOWN [78843])>
+                                      1    <on behalf of UNKNOWN [81573] (originated by UNKNOWN [81573])>
+                                      1    <on behalf of log [89800] (originated by log [89800])>
+                                      1    <on behalf of log [89818] (originated by log [89818])>
+                                      1    <on behalf of UNKNOWN [89823] (originated by UNKNOWN [89823])>
+                                      1    <on behalf of UNKNOWN [96682] (originated by UNKNOWN [96682])>
+                                      1    <on behalf of UNKNOWN [96695] (originated by UNKNOWN [96695])>
+                                      1    <on behalf of log [96696] (originated by log [96696])>
+                                      1    <on behalf of UNKNOWN [96699] (originated by UNKNOWN [96699])>
+                                      1    <on behalf of UNKNOWN [96713] (originated by UNKNOWN [96713])>
+                                      1    <on behalf of log [97107] (originated by log [97107])>
+                                      1    <on behalf of UNKNOWN [97121] (originated by UNKNOWN [97121])>
+                                      1    <on behalf of UNKNOWN [97123] (originated by UNKNOWN [97123])>
+                                      1    <on behalf of log [97124] (originated by log [97124])>
+                                      1    <on behalf of log [98504] (originated by log [98504])>
+                                      1    <on behalf of UNKNOWN [98517] (originated by UNKNOWN [98517])>
+                                      1    <on behalf of UNKNOWN [98519] (originated by UNKNOWN [98519])>
+                                      1    <on behalf of UNKNOWN [98534] (originated by UNKNOWN [98534])>
+                                      1    <on behalf of UNKNOWN [98548] (originated by UNKNOWN [98548])>
+                                37   ??? (logd + 81292) [0x102e83d8c]
+                                  37   ??? (logd + 84564) [0x102e84a54]
+                                    37   writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+                                      1    <on behalf of UNKNOWN [54171] (originated by UNKNOWN [54171]), p-core>
+                                      1    <on behalf of log [72197] (originated by log [72197]), p-core>
+                                      1    <on behalf of UNKNOWN [72211] (originated by UNKNOWN [72211]), p-core>
+                                      1    <on behalf of log [75053] (originated by log [75053]), p-core>
+                                      1    <on behalf of UNKNOWN [79952] (originated by UNKNOWN [79952]), p-core>
+                                      1    <on behalf of log [91708] (originated by log [91708]), p-core>
+                                      1    <on behalf of log [96679] (originated by log [96679]), p-core>
+                                      1    <on behalf of UNKNOWN [15429] (originated by UNKNOWN [15429])>
+                                      1    <on behalf of log [31848] (originated by log [31848])>
+                                      1    <on behalf of UNKNOWN [31851] (originated by UNKNOWN [31851])>
+                                      1    <on behalf of UNKNOWN [31853] (originated by UNKNOWN [31853])>
+                                      1    <on behalf of log [31854] (originated by log [31854])>
+                                      1    <on behalf of UNKNOWN [31879] (originated by UNKNOWN [31879])>
+                                      1    <on behalf of UNKNOWN [31893] (originated by UNKNOWN [31893])>
+                                      1    <on behalf of log [75023] (originated by log [75023])>
+                                      1    <on behalf of UNKNOWN [75083] (originated by UNKNOWN [75083])>
+                                      1    <on behalf of UNKNOWN [77959] (originated by UNKNOWN [77959])>
+                                      1    <on behalf of UNKNOWN [77961] (originated by UNKNOWN [77961])>
+                                      1    <on behalf of log [77962] (originated by log [77962])>
+                                      1    <on behalf of UNKNOWN [77990] (originated by UNKNOWN [77990])>
+                                      1    <on behalf of log [79949] (originated by log [79949])>
+                                      1    <on behalf of UNKNOWN [79965] (originated by UNKNOWN [79965])>
+                                      1    <on behalf of log [79966] (originated by log [79966])>
+                                      1    <on behalf of UNKNOWN [79969] (originated by UNKNOWN [79969])>
+                                      1    <on behalf of UNKNOWN [79984] (originated by UNKNOWN [79984])>
+                                      1    <on behalf of log [81502] (originated by log [81502])>
+                                      1    <on behalf of UNKNOWN [81531] (originated by UNKNOWN [81531])>
+                                      1    <on behalf of UNKNOWN [81533] (originated by UNKNOWN [81533])>
+                                      1    <on behalf of log [81534] (originated by log [81534])>
+                                      1    <on behalf of UNKNOWN [81559] (originated by UNKNOWN [81559])>
+                                      1    <on behalf of log [91690] (originated by log [91690])>
+                                      1    <on behalf of UNKNOWN [91705] (originated by UNKNOWN [91705])>
+                                      1    <on behalf of UNKNOWN [91707] (originated by UNKNOWN [91707])>
+                                      1    <on behalf of UNKNOWN [91711] (originated by UNKNOWN [91711])>
+                                      1    <on behalf of UNKNOWN [91737] (originated by UNKNOWN [91737])>
+                                      1    <on behalf of UNKNOWN [97138] (originated by UNKNOWN [97138])>
+                                      1    <on behalf of log [97152] (originated by log [97152])>
+            49   _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+              49   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                49   _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x188d7e4d0]
+                  49   ??? (logd + 74068) [0x102e82154]
+                    49   ??? (logd + 73016) [0x102e81d38]
+                      48   ??? (logd + 84564) [0x102e84a54]
+                        48   writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+                          42   <Effective Thread QoS Utility, Requested Thread QoS Utility>
+                          2    <Effective Thread QoS Default, Requested Thread QoS Utility>
+                          2    <on behalf of UNKNOWN [399] (originated by UNKNOWN [478]), Effective Thread QoS Default, Requested Thread QoS Default>
+                          2    <Effective Thread QoS Default, Requested Thread QoS Default>
+                      1    ??? (logd + 84528) [0x102e84a30]
+                        1    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                          1    <Effective Thread QoS Utility, Requested Thread QoS Utility>
+          9    _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x188d77fc4]
+            9    _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+              9    _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                9    _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x188d7e4d0]
+                  9    ??? (logd + 74068) [0x102e82154]
+                    9    ??? (logd + 73016) [0x102e81d38]
+                      9    ??? (logd + 84564) [0x102e84a54]
+                        9    writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+                          8    <Requested Thread QoS Utility>
+                          1    <Effective Thread QoS Utility, Requested Thread QoS Utility>
+
+  Binary Images:
+           0x102e70000 -        0x102ebbfff  logd (1815.80.2)                    <993B20D3-24FF-343F-9034-ED99651D51BD>  /usr/libexec/logd
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)        <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3) <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)  <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   Claude
+UUID:             4C4C445A-5555-3144-A135-D1BBDECA15FC
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.1.6679 (1.1.6679)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  4219F141-1217-53DF-86F2-0F96FDD0177D
+Resource Coalition: 1275 samples "com.anthropic.claudefordesktop"(2715)
+Architecture:     arm64
+Start time:       2026-03-14 15:52:39.101 -0400
+End time:         2026-03-14 21:52:19.745 -0400
+Num samples:      1275 (36%)
+Primary state:    1271 samples Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    2 samples Idle, 1273 samples Active
+Power Source:     1275 samples on Battery, 0 samples on AC
+  1273  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+    1273  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+      1271  uv_cancel + 556 (Electron Framework + 43138060) [0x11afa3c0c]
+        1090  write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+          212   <e-core>
+        181   writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+          52    <e-core>
+      2     v8::ValueSerializer::WriteValue(v8::Local<v8::Context>, v8::Local<v8::Value>) + 103548 (Electron Framework + 16775576) [0x11967f998]
+        2     node::PrincipalRealm::crypto_key_object_public_constructor() const + 21252 (Electron Framework + 3382936) [0x1189b9e98]
+          2     node::PrincipalRealm::crypto_key_object_public_constructor() const + 21472 (Electron Framework + 3383156) [0x1189b9f74]
+            2     node::PrincipalRealm::crypto_key_object_public_constructor() const + 22388 (Electron Framework + 3384072) [0x1189ba308]
+              2     node::PrincipalRealm::crypto_key_object_public_constructor() const + 24740 (Electron Framework + 3386424) [0x1189bac38]
+                2     node::PrincipalRealm::crypto_key_object_public_constructor() const + 26500 (Electron Framework + 3388184) [0x1189bb318]
+                  2     temporal_rs_PlainTime_second + 1628 (Electron Framework + 927048) [0x118762548]
+                    2     v8::Message::GetScriptOrigin() const + 110964 (Electron Framework + 31564188) [0x11a49a19c]
+                      2     v8::Message::GetScriptOrigin() const + 111100 (Electron Framework + 31564324) [0x11a49a224]
+                        2     v8::Message::GetScriptOrigin() const + 111572 (Electron Framework + 31564796) [0x11a49a3fc]
+                          2     v8::Message::GetScriptOrigin() const + 111712 (Electron Framework + 31564936) [0x11a49a488]
+                            2     v8::Message::GetScriptOrigin() const + 117388 (Electron Framework + 31570612) [0x11a49bab4]
+                              2     v8::Message::GetScriptOrigin() const + 115892 (Electron Framework + 31569116) [0x11a49b4dc]
+                                2     temporal_rs_PlainDateTime_nanosecond + 8873004 (Electron Framework + 101458768) [0x11e742350]
+                                  2     v8::Context::DetachGlobal() + 59672 (Electron Framework + 22073336) [0x119b8cff8]
+                                    1     v8::Context::DetachGlobal() + 60624 (Electron Framework + 22074288) [0x119b8d3b0]
+                                      1     v8::Context::DetachGlobal() + 60940 (Electron Framework + 22074604) [0x119b8d4ec]
+                                        1     v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 769488 (Electron Framework + 42076872) [0x11aea0ac8]
+                                          1     write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                            1     <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+                                    1     v8::Context::DetachGlobal() + 60484 (Electron Framework + 22074148) [0x119b8d324]
+                                      1     v8::Context::DetachGlobal() + 60904 (Electron Framework + 22074568) [0x119b8d4c8]
+                                        1     v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 769488 (Electron Framework + 42076872) [0x11aea0ac8]
+                                          1     write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                            1     <Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, e-core>
+  2     start + 7184 (dyld + 36180) [0x188b61d54]
+    2     ElectronMain + 120 (Electron Framework + 43227788) [0x11afb9a8c]
+      2     v8::ObjectTemplate::SetHandler(v8::NamedPropertyHandlerConfiguration const&) + 38920 (Electron Framework + 31710364) [0x11a4bdc9c]
+        2     v8::ObjectTemplate::SetHandler(v8::NamedPropertyHandlerConfiguration const&) + 40500 (Electron Framework + 31711944) [0x11a4be2c8]
+          2     v8_inspector::V8StackTraceId::V8StackTraceId(unsigned long, std::__Cr::pair<long long, long long>, bool) + 3812 (Electron Framework + 28871948) [0x11a208d0c]
+            2     v8::TryCatch::Exception() const + 584 (Electron Framework + 37729876) [0x11aa7b654]
+              2     v8::Isolate::RequestInterrupt(void (*)(v8::Isolate*, void*), void*) + 49828 (Electron Framework + 33565384) [0x11a682ac8]
+                2     v8::Isolate::RequestInterrupt(void (*)(v8::Isolate*, void*), void*) + 50080 (Electron Framework + 33565636) [0x11a682bc4]
+                  2     v8::Message::GetLineNumber(v8::Local<v8::Context>) const + 91580 (Electron Framework + 32860272) [0x11a5d6870]
+                    2     v8::Message::GetLineNumber(v8::Local<v8::Context>) const + 91756 (Electron Framework + 32860448) [0x11a5d6920]
+                      2     rust_png$cxxbridge1$Reader$try_get_gama + 28472 (Electron Framework + 24909156) [0x119e41564]
+                        2     v8::internal::compiler::CompilationDependencies::DependOnEmptyContextExtension(v8::internal::compiler::ScopeInfoRef) + 53160 (Electron Framework + 24555892) [0x119deb174]
+                          2     node::PrincipalRealm::http2session_on_origin_function() const + 48908 (Electron Framework + 30708776) [0x11a3c9428]
+                            2     node::PrincipalRealm::http2session_on_origin_function() const + 49396 (Electron Framework + 30709264) [0x11a3c9610]
+                              2     -[NSApplication run] + 368 (AppKit + 100224) [0x18d3dc780]
+                                2     -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] + 72 (AppKit + 11430932) [0x18deaac14]
+                                  2     -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688 (AppKit + 11431688) [0x18deaaf08]
+                                    2     _DPSNextEvent + 588 (AppKit + 130632) [0x18d3e3e48]
+                                      2     _DPSBlockUntilNextEventMatchingListInMode + 236 (AppKit + 5382164) [0x18d8e6014]
+                                        2     _BlockUntilNextEventMatchingListInMode + 48 (HIToolbox + 2419556) [0x195cc1b64]
+                                          2     ReceiveNextEventCommon + 488 (HIToolbox + 805560) [0x195b37ab8]
+                                            2     RunCurrentEventLoopInMode + 316 (HIToolbox + 792464) [0x195b34790]
+                                              2     _CFRunLoopRunSpecificWithOptions + 532 (CoreFoundation + 1150780) [0x189083f3c]
+                                                2     __CFRunLoopRun + 820 (CoreFoundation + 385944) [0x188fc9398]
+                                                  2     __CFRunLoopDoSources0 + 232 (CoreFoundation + 390920) [0x188fca708]
+                                                    2     __CFRunLoopDoSource0 + 172 (CoreFoundation + 391580) [0x188fca99c]
+                                                      2     __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 28 (CoreFoundation + 391688) [0x188fcaa08]
+                                                        2     v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 475108 (Electron Framework + 41782492) [0x11ae58cdc]
+                                                          2     v8::Exception::TypeError(v8::Local<v8::String>, v8::Local<v8::Value>) + 80744 (Electron Framework + 3220064) [0x118992260]
+                                                            2     v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 475772 (Electron Framework + 41783156) [0x11ae58f74]
+                                                              2     v8::internal::ThreadIsolation::JitPageReference::AllocationContaining(unsigned long) + 11880 (Electron Framework + 924196) [0x118761a24]
+                                                                2     temporal_rs_PlainTime_second + 1628 (Electron Framework + 927048) [0x118762548]
+                                                                  1     node::PrincipalRealm::messaging_deserialize_create_object() const + 350448 (Electron Framework + 44939272) [0x11b15b808]
+                                                                    1     uv_run + 376 (Electron Framework + 43153248) [0x11afa7760]
+                                                                      1     uv__io_poll + 1348 (Electron Framework + 43225948) [0x11afb935c]
+                                                                        1     uv__async_fork + 764 (Electron Framework + 43152024) [0x11afa7298]
+                                                                          1     uv__work_done + 164 (Electron Framework + 43137140) [0x11afa3874]
+                                                                            1     node::MakeLibuvRequestCallback<uv_fs_s, void (*)(uv_fs_s*)>::Wrapper(uv_fs_s*) + 112 (Electron Framework + 46569908) [0x11b2e99b4]
+                                                                              1     _register_external_reference_fs(node::ExternalReferenceRegistry*) + 2272 (Electron Framework + 46741020) [0x11b31361c]
+                                                                                1     node::fs::FileHandle::CloseReq::Resolve() + 228 (Electron Framework + 46646472) [0x11b2fc4c8]
+                                                                                  1     node::InternalCallbackScope::~InternalCallbackScope() + 20 (Electron Framework + 45620180) [0x11b201bd4]
+                                                                                    1     node::InternalCallbackScope::Close() + 372 (Electron Framework + 45621520) [0x11b202110]
+                                                                                      1     v8::IsolateGroup::IsolateGroup(v8::IsolateGroup&&) + 3832 (Electron Framework + 375248) [0x1186db9d0]
+                                                                                        1     v8::MicrotasksScope::~MicrotasksScope() + 316 (Electron Framework + 376200) [0x1186dbd88]
+                                                                                          1     v8::MicrotasksScope::~MicrotasksScope() + 412 (Electron Framework + 376296) [0x1186dbde8]
+                                                                                            1     v8::Function::NewInstanceWithSideEffectType(v8::Local<v8::Context>, int, v8::Local<v8::Value>*, v8::SideEffectType) const + 2288 (Electron Framework + 239704) [0x1186ba858]
+                                                                                              1     ??? [0x15ac4b274]
+                                                                                                1     ??? [0x15ac7cfa8]
+                                                                                                  1     ??? [0x15ad6ddd8]
+                                                                                                    1     ??? [0x15ac8e404]
+                                                                                                      1     ??? [0x1533620d4]
+                                                                                                        1     ??? [0x1533637f8]
+                                                                                                          1     ??? [0x15316ac8c]
+                                                                                                            1     ??? [0x15ac50358]
+                                                                                                              1     node::fs::RegisterExternalReferences(node::ExternalReferenceRegistry*) + 26444 (Electron Framework + 46700824) [0x11b309918]
+                                                                                                                1     node::fs::MKDirpSync(uv_loop_s*, uv_fs_s*, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, int, void (*)(uv_fs_s*)) + 892 (Electron Framework + 46662284) [0x11b30028c]
+                                                                                                                  1     uv_fs_mkdir + 188 (Electron Framework + 43170184) [0x11afab988]
+                                                                                                                    1     mkdir + 8 (libsystem_kernel.dylib + 10100) [0x188eea774]
+                                                                                                                      1     <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive, e-core>
+                                                                  1     rust_png$cxxbridge1$Reader$width + 107188 (Electron Framework + 13480224) [0x11935b120]
+                                                                    1     v8::Isolate::ThrowException(v8::Local<v8::Value>) + 171228 (Electron Framework + 5530348) [0x118bc62ec]
+                                                                      1     v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 518280 (Electron Framework + 41825664) [0x11ae63580]
+                                                                        1     v8::internal::compiler::CompilationDependencies::DependOnOwnConstantDataProperty(v8::internal::compiler::JSObjectRef, v8::internal::compiler::MapRef, v8::internal::FieldIndex, v8::internal::compiler::ObjectRef) + 94088 (Electron Framework + 1202572) [0x1187a598c]
+                                                                          1     v8::api_internal::DisposeGlobal(unsigned long*) + 59612 (Electron Framework + 3694276) [0x118a05ec4]
+                                                                            1     v8::internal::compiler::CompilationDependencies::DependOnOwnConstantDataProperty(v8::internal::compiler::JSObjectRef, v8::internal::compiler::MapRef, v8::internal::FieldIndex, v8::internal::compiler::ObjectRef) + 93812 (Electron Framework + 1202296) [0x1187a5878]
+                                                                              1     v8::internal::compiler::CompilationDependencies::DependOnOwnConstantDataProperty(v8::internal::compiler::JSObjectRef, v8::internal::compiler::MapRef, v8::internal::FieldIndex, v8::internal::compiler::ObjectRef) + 94088 (Electron Framework + 1202572) [0x1187a598c]
+                                                                                1     v8::DictionaryTemplate::NewInstance(v8::Local<v8::Context>, v8::MemorySpan<v8::MaybeLocal<v8::Value>>) + 220876 (Electron Framework + 9889020) [0x118fee4fc]
+                                                                                  1     v8::internal::compiler::CompilationDependencies::DependOnGlobalProperty(v8::internal::compiler::PropertyCellRef) + 197372 (Electron Framework + 5848964) [0x118c13f84]
+                                                                                    1     v8::Context::UseDefaultSecurityToken() + 28748 (Electron Framework + 23319916) [0x119cbd56c]
+                                                                                      1     v8::Context::UseDefaultSecurityToken() + 29404 (Electron Framework + 23320572) [0x119cbd7fc]
+                                                                                        1     temporal_rs_PlainDateTime_nanosecond + 6820964 (Electron Framework + 99406728) [0x11e54d388]
+                                                                                          1     node::PrincipalRealm::messaging_deserialize_create_object() const + 182076 (Electron Framework + 44770900) [0x11b132654]
+                                                                                            1     node::PrincipalRealm::messaging_deserialize_create_object() const + 182328 (Electron Framework + 44771152) [0x11b132750]
+                                                                                              1     node::AsyncWrap::~AsyncWrap() + 6336 (Electron Framework + 43312144) [0x11afce410]
+                                                                                                1     node::PrincipalRealm::messaging_deserialize_create_object() const + 322204 (Electron Framework + 44911028) [0x11b1549b4]
+                                                                                                  1     node::CallbackScope::~CallbackScope() + 56 (Electron Framework + 45620096) [0x11b201b80]
+                                                                                                    1     node::InternalCallbackScope::Close() + 660 (Electron Framework + 45621808) [0x11b202230]
+                                                                                                      1     v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) + 388 (Electron Framework + 2051408) [0x118874d50]
+                                                                                                        1     v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) + 5192 (Electron Framework + 2056212) [0x118876014]
+                                                                                                          1     ??? [0x15ac4aff4]
+                                                                                                            1     ??? [0x15ac4b3a8]
+                                                                                                              1     ??? [0x15326eac8]
+                                                                                                                1     ??? [0x15ac504ac]
+                                                                                                                  1     v8::IsolateGroup::IsolateGroup(v8::IsolateGroup&&) + 3832 (Electron Framework + 375248) [0x1186db9d0]
+                                                                                                                    1     v8::MicrotasksScope::~MicrotasksScope() + 316 (Electron Framework + 376200) [0x1186dbd88]
+                                                                                                                      1     v8::MicrotasksScope::~MicrotasksScope() + 412 (Electron Framework + 376296) [0x1186dbde8]
+                                                                                                                        1     v8::Function::NewInstanceWithSideEffectType(v8::Local<v8::Context>, int, v8::Local<v8::Value>*, v8::SideEffectType) const + 2288 (Electron Framework + 239704) [0x1186ba858]
+                                                                                                                          1     ??? [0x15ac4b274]
+                                                                                                                            1     ??? [0x15ac7cfa8]
+                                                                                                                              1     ??? [0x15ad6ddd8]
+                                                                                                                                1     ??? [0x15ac8e404]
+                                                                                                                                  1     ??? [0x15ac4e38c]
+                                                                                                                                    1     ??? [0x1530e9d18]
+                                                                                                                                      1     ??? [0x15aca4cdc]
+                                                                                                                                        1     ??? [0x153217fbc]
+                                                                                                                                          1     ??? [0x153217b30]
+                                                                                                                                            1     ??? [0x153216d14]
+                                                                                                                                              1     ??? [0x1531e16bc]
+                                                                                                                                                1     ??? [0x153215904]
+                                                                                                                                                  1     ??? [0x15ac50358]
+                                                                                                                                                    1     node::fs::RegisterExternalReferences(node::ExternalReferenceRegistry*) + 20588 (Electron Framework + 46694968) [0x11b308238]
+                                                                                                                                                      1     uv_fs_rename + 256 (Electron Framework + 43172320) [0x11afac1e0]
+                                                                                                                                                        1     uv__fs_post + 1280 (Electron Framework + 43163580) [0x11afa9fbc]
+                                                                                                                                                          1     __rename + 8 (libsystem_kernel.dylib + 18552) [0x188eec878]
+                                                                                                                                                            1     <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive, e-core>
+
+  Binary Images:
+           0x10243c000 -        0x102443fff  com.anthropic.claudefordesktop 1.1.6679 (1.1.6679) <4C4C445A-5555-3144-A135-D1BBDECA15FC>  /Applications/Claude.app/Contents/MacOS/Claude
+           0x118680000 -        0x122d37fff  com.github.Electron.framework (40.4.1)             <4C4C4428-5555-3144-A183-F94E26F96F2B>  /Applications/Claude.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
+           0x188b59000 -        0x188bf8713  dyld (1340)                                        <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)                <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                 <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f6b000 -        0x1894b42bf  com.apple.CoreFoundation 6.9 (4302)                <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18d3c4000 -        0x18eaf06ff  com.apple.AppKit 6.9 (2685.40.108)                 <BF94FD49-283D-3C62-8CF0-0A49C21B6129>  /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+           0x195a73000 -        0x195d7627f  com.apple.HIToolbox 2.1.1 (1248.3)                 <3C068CA7-E6A9-3E91-953A-B527A1892D05>  /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+
+
+Powerstats for:   com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine)
+UUID:             CAAC536D-08A7-3A4A-B027-A07EE149167E
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Resource Coalition: 660 samples "com.anthropic.claudefordesktop"(2715)
+Architecture:     arm64e
+Start time:       2026-03-14 15:53:26.367 -0400
+End time:         2026-03-15 05:14:34.021 -0400
+Num samples:      660 (19%)
+Primary state:    660 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    618 samples Idle, 42 samples Active
+Power Source:     660 samples on Battery, 0 samples on AC
+  652  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+    652  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+      652  ??? (com.apple.Virtualization.VirtualMachine + 3862128) [0x1044f6e70]
+        652  ??? (com.apple.Virtualization.VirtualMachine + 3862968) [0x1044f71b8]
+          649  ??? (com.apple.Virtualization.VirtualMachine + 3521900) [0x1044a3d6c]
+            649  pwritev + 8 (libsystem_kernel.dylib + 64472) [0x188ef7bd8]
+              84   <e-core>
+          2    ??? (com.apple.Virtualization.VirtualMachine + 3519872) [0x1044a3580]
+            2    fsync + 8 (libsystem_kernel.dylib + 18416) [0x188eec7f0]
+              1    <e-core>
+          1    ??? (com.apple.Virtualization.VirtualMachine + 3520400) [0x1044a3790]
+            1    ??? (com.apple.Virtualization.VirtualMachine + 3873600) [0x1044f9b40]
+              1    __fcntl + 8 (libsystem_kernel.dylib + 6320) [0x188ee98b0]
+  8    start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    8    _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x188f27e10]
+      8    _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x188d81784]
+        8    _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x188d80fc8]
+          8    _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x188d72d58]
+            8    _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x188d736e4]
+              8    _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                8    _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                  8    io_rings_consumer_single_sqe_execute + 84 (DiskImages2 + 726708) [0x24905d6b4]
+                    8    io_rings_di_subscriber_t::io_rings_di_subscriber_t(io_rings_desc_t*, diskimage_uio::details::diskimage_impl&, std::__1::function<diskimage_uio::expected_ns::std::experimental::fundamentals_v3::expected<std::__1::unique_ptr<DiskImage::Context, std::__1::default_delete<DiskImage::Context>>, std::__1::error_code> ()> const&)::$_1::__invoke(io_rings_subscriber_t*, io_rings_sqe_t const*) + 60 (DiskImages2 + 689840) [0x2490546b0]
+                      7    DiskImageASIF::flush(DiskImage::Context&, di_flush_mode) + 192 (DiskImages2 + 1048084) [0x2490abe14]
+                        7    di_asif::details::dir::flush(di_asif::details::ContextASIF&, unsigned long long, bool) + 436 (DiskImages2 + 1020944) [0x2490a5410]
+                          6    di_asif::details::table::flush(di_asif::details::ContextASIF&) + 472 (DiskImages2 + 987212) [0x24909d04c]
+                            6    di_asif::details::table::flush_mapped_entry(di_asif::details::ContextASIF&, di_asif::details::table_entry_map&, diskimage_uio::option_set_ns::option_set<di_asif::details::table::flush_mapped_entry_opts>) + 288 (DiskImages2 + 986116) [0x24909cc04]
+                              6    di_asif::details::map_element::flush(di_asif::details::ContextASIF&, di_asif::details::table&) + 64 (DiskImages2 + 986688) [0x24909ce40]
+                                6    di_asif::details::map_element::flush_locked(di_asif::details::ContextASIF&, di_asif::details::table*, unsigned long) + 196 (DiskImages2 + 1005052) [0x2490a15fc]
+                                  6    pwrite + 8 (libsystem_kernel.dylib + 17436) [0x188eec41c]
+                                    5    <e-core>
+                          1    di_asif::details::table::flush(di_asif::details::ContextASIF&) + 1432 (DiskImages2 + 988172) [0x24909d40c]
+                            1    di_asif::details::table::flush(di_asif::details::ContextASIF&)::$_0::operator()(char const*) const + 208 (DiskImages2 + 989348) [0x24909d8a4]
+                              1    pwrite + 8 (libsystem_kernel.dylib + 17436) [0x188eec41c]
+                      1    diskimage_uio::details::setup_sync_subscriber(io_rings_subscriber_sync_t&)::$_3::__invoke(io_rings_subscriber_sync_t*, void*, iovec const*, unsigned int, unsigned long long, unsigned long) + 324 (DiskImages2 + 708352) [0x249058f00]
+                        1    DiskImage::Context::write(sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 176 (DiskImages2 + 409716) [0x249010074]
+                          1    DiskImageASIF::write(DiskImage::Context&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 164 (DiskImages2 + 1055132) [0x2490ad99c]
+                            1    di_asif::details::dir::do_io(di_asif::details::ContextASIF&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&, bool) + 496 (DiskImages2 + 1015860) [0x2490a4034]
+                              1    di_asif::details::table::write(di_asif::details::ContextASIF&, sg_vec_ns::details::sg_vec_iterator const&, sg_vec_ns::details::sg_vec_iterator const&) + 1228 (DiskImages2 + 991436) [0x24909e0cc]
+                                1    di_asif::details::table::set_entry_bitmap_range(di_asif::details::ContextASIF&, di_asif::details::table_entry_data&, std::__1::pair<unsigned int, unsigned int> const&, di_asif::details::table_entry_data::flags, std::__1::optional<di_asif::details::table_entry_data::flags>) + 112 (DiskImages2 + 969740) [0x249098c0c]
+                                  1    di_asif::details::table::get_bitmap(di_asif::details::ContextASIF&, unsigned long long, bool, bool) + 540 (DiskImages2 + 967320) [0x249098298]
+                                    1    di_asif::details::dir_base::allocate_space(di_asif::details::ContextASIF&, bool) + 152 (DiskImages2 + 969000) [0x249098928]
+                                      1    space_allocators::FixedSize::allocate(std::__1::function<int (unsigned long long)> const&) + 156 (DiskImages2 + 1056208) [0x2490addd0]
+                                        1    std::__1::function<int (unsigned long long)>::operator()(unsigned long long) const + 68 (DiskImages2 + 1056416) [0x2490adea0]
+                                          1    auto di_asif::details::dir_base::write_zeroed_chunk(di_asif::details::ContextASIF&, unsigned long)::'lambda'(auto)::operator()<unsigned long long>(auto) const + 260 (DiskImages2 + 1059452) [0x2490aea7c]
+                                            1    pwrite + 8 (libsystem_kernel.dylib + 17436) [0x188eec41c]
+
+  Binary Images:
+           0x104148000 -        0x1045b7fff  com.apple.Virtualization.VirtualMachine 1.0 (259.4.2) <CAAC536D-08A7-3A4A-B027-A07EE149167E>  /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)                          <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)                   <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                    <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x248fac000 -        0x2491e2f7f  com.apple.DiskImages2 514.80.3 (514.80.3)             <DB1239DB-1666-3132-89C6-21FCC70A853B>  /System/Library/PrivateFrameworks/DiskImages2.framework/Versions/A/DiskImages2
+
+
+Powerstats for:   log
+UUID:             F571AEC6-417A-3223-9EC3-07A67F6151DA
+Path:             /usr/bin/log
+Codesigning ID:   com.apple.log
+Resource Coalition: 395 samples "com.apple.Terminal"(629)
+Architecture:     arm64
+Start time:       2026-03-14 14:31:27.217 -0400
+End time:         2026-03-14 21:36:00.791 -0400
+Num samples:      395 (11%)
+Primary state:    395 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, p-core
+User Activity:    258 samples Idle, 137 samples Active
+Power Source:     381 samples on Battery, 14 samples on AC
+  395  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x188f26b9c]
+    395  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x188f27e4c]
+      395  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x188d81d6c]
+        395  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x188d82474]
+          395  _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x188d77fc4]
+            395  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x188d774e8]
+              395  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x188d88ad4]
+                395  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x188d6eb5c]
+                  395  __94-[OSLogEventStream _activateStreamFromDate:toDate:useMemEffic:catalogCacheSize:dataCacheSize:]_block_invoke + 432 (LoggingSupport + 199328) [0x1b5829aa0]
+                    395  -[OSLogEventStream _activateStreamInRange:useMemEffic:catalogCacheSize:dataCacheSize:] + 588 (LoggingSupport + 200060) [0x1b5829d7c]
+                      395  -[_OSLogIndex enumerateEntriesInRange:options:usingCatalogFilter:catalogCacheSize:dataCacheSize:usingBlock:] + 680 (LoggingSupport + 136796) [0x1b581a65c]
+                        395  -[_OSLogIndexEnumerator enumerateTracepointsInRange:timesync:options:usingBlock:] + 4184 (LoggingSupport + 133348) [0x1b58198e4]
+                          395  -[_BaseTracepointBuffer enumerateEventsFromTime:to:options:usingBlock:] + 188 (LoggingSupport + 145244) [0x1b581c75c]
+                            395  __81-[_OSLogIndexEnumerator enumerateTracepointsInRange:timesync:options:usingBlock:]_block_invoke + 76 (LoggingSupport + 134088) [0x1b5819bc8]
+                              395  __108-[_OSLogIndex enumerateEntriesInRange:options:usingCatalogFilter:catalogCacheSize:dataCacheSize:usingBlock:]_block_invoke + 440 (LoggingSupport + 137320) [0x1b581a868]
+                                395  __86-[OSLogEventStream _activateStreamInRange:useMemEffic:catalogCacheSize:dataCacheSize:]_block_invoke + 152 (LoggingSupport + 200588) [0x1b5829f8c]
+                                  395  ??? (log + 106504) [0x1000ae008]
+                                    242  ??? (log + 163168) [0x1000bbd60]
+                                      242  -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        242  write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    58   ??? (log + 162796) [0x1000bbbec]
+                                      32   ??? (log + 157040) [0x1000ba570]
+                                        32   -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                          32   write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                      20   ??? (log + 157084) [0x1000ba59c]
+                                        20   -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                          20   write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                      3    ??? (log + 157004) [0x1000ba54c]
+                                        3    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                          3    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                      2    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        2    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                      1    ??? (log + 157060) [0x1000ba584]
+                                        1    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                          1    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    49   ??? (log + 162632) [0x1000bbb48]
+                                      49   ??? (log + 164480) [0x1000bc280]
+                                        49   -[OSLogTermDumper format:] + 32 (LoggingSupport + 174508) [0x1b58239ac]
+                                          49   -[OSLogTermDumper vformat:args:] + 68 (LoggingSupport + 175612) [0x1b5823dfc]
+                                            49   -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                              49   write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    18   ??? (log + 162664) [0x1000bbb68]
+                                      18   -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        18   write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    9    ??? (log + 162732) [0x1000bbbac]
+                                      9    ??? (log + 163652) [0x1000bbf44]
+                                        9    -[OSLogTermDumper format:] + 32 (LoggingSupport + 174508) [0x1b58239ac]
+                                          9    -[OSLogTermDumper vformat:args:] + 68 (LoggingSupport + 175612) [0x1b5823dfc]
+                                            9    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                              9    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    5    ??? (log + 162696) [0x1000bbb88]
+                                      5    ??? (log + 163736) [0x1000bbf98]
+                                        5    -[OSLogTermDumper format:] + 32 (LoggingSupport + 174508) [0x1b58239ac]
+                                          5    -[OSLogTermDumper vformat:args:] + 68 (LoggingSupport + 175612) [0x1b5823dfc]
+                                            5    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                              5    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    4    ??? (log + 163232) [0x1000bbda0]
+                                      4    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        4    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    3    ??? (log + 162756) [0x1000bbbc4]
+                                      3    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        3    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    3    ??? (log + 162648) [0x1000bbb58]
+                                      3    ??? (log + 163852) [0x1000bc00c]
+                                        3    -[OSLogTermDumper format:] + 32 (LoggingSupport + 174508) [0x1b58239ac]
+                                          3    -[OSLogTermDumper vformat:args:] + 68 (LoggingSupport + 175612) [0x1b5823dfc]
+                                            3    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                              3    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    2    ??? (log + 162716) [0x1000bbb9c]
+                                      2    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        2    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+                                    2    ??? (log + 162684) [0x1000bbb7c]
+                                      2    -[OSLogTermDumper flush:] + 76 (LoggingSupport + 176640) [0x1b5824200]
+                                        2    write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+
+  Binary Images:
+           0x100094000 -        0x1000e7fff  log (1815.80.2)                          <F571AEC6-417A-3223-9EC3-07A67F6151DA>  /usr/bin/log
+           0x188d6d000 -        0x188db3e5f  libdispatch.dylib (1542.0.4)             <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)      <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)       <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x1b57f9000 -        0x1b5885f1f  com.apple.LoggingSupport 1.0 (1815.80.2) <3B369836-295B-3C26-A2DA-A8036FDE4774>  /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

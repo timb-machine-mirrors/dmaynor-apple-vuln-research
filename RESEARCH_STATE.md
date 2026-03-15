@@ -1088,3 +1088,10 @@
 - [x] V-041 vm.panic_ws_crash: Write confirmed on Neo (0→0), completing cross-platform verification. Chain 3 elevated to CRITICAL.
 - [x] V-042 sandbox.audio_active: Bi-directional write confirmed, severity refined to MEDIUM (hardware LED Exclave-protected).
 - [x] Updated unreported-findings-assessment.md with fresh verification data
+
+### V&S.16: Catalog Consistency Audit, Crash Triage & State Cleanup ✅
+- [x] Triaged 2 new diagnostic reports (Claude disk writes, logd disk writes) — both are disk I/O threshold reports, not crashes. No security relevance. Archived to artifacts/misc-crashes/
+- [x] Audited vulnerability catalog: found 2 section placement errors — V-014 (downgraded to LOW) was still in HIGH section, V-036 (HIGH impact DNS/proxy hijack) was in LOW section. Both corrected.
+- [x] Fixed statistics table: was 6C/13H/16M/9L, corrected to 6C/10H/15M/13L (44 total). Cross-platform count corrected from 36→35.
+- [x] Cleaned residual research artifacts: Intelligence prefs (agenticPlannerZincUrl, disableToolBoxAllowList, etc.) still active from Phase 32.2 testing — all 8 keys deleted, domain now clean.
+- [x] System state verified clean: DNS=router only, proxy=disabled, sysctls=safe defaults, CMIO prefs=empty.

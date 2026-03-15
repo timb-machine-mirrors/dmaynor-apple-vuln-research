@@ -1,0 +1,172 @@
+Date/Time:        2026-03-14 15:52:10.434 -0400
+End time:         2026-03-14 15:52:46.499 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: A2AD9BA1-BBD0-4A21-B098-0D7356112BBF
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x188a50000, slide 0x8a50000
+
+Command:          Claude
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.1.6679 (1.1.6679)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  4219F141-1217-53DF-86F2-0F96FDD0177D
+Resource Coalition: "com.anthropic.claudefordesktop"(2715)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              74129
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.52 MB of file backed memory dirtied over 36 seconds (59.55 MB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.52 MB
+Writes duration:  36s
+Duration:         36.06s
+Duration Sampled: 7.40s (event starts 28.67s before samples)
+Steps:            168 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 6.42% (344.91 MB / 5369.62 MB)
+
+Time Since Boot:  88689s
+Time Awake Since Boot: 20939s
+Time Since Wake:  6206s
+
+Total CPU Time:   3.346s
+Advisory levels:  Battery -> 2, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  332.03 GB/460.38 GB, low space threshold 3072 MB
+Low Power Mode:   Enabled
+Vnodes Available: 68.71% (83281/121211)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  167  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+  167  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+  167  uv_cancel + 556 (Electron Framework + 43138060) [0x11afa3c0c]
+  143  write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+
+
+Powerstats for:   Claude [74129]
+UUID:             4C4C445A-5555-3144-A135-D1BBDECA15FC
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.1.6679 (1.1.6679)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  4219F141-1217-53DF-86F2-0F96FDD0177D
+Resource Coalition: 168 samples "com.anthropic.claudefordesktop"(2715)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              501
+Footprint:        133.31 MB -> 213.91 MB (+80.59 MB) (max 240.30 MB )
+Pageins:          930 pages
+Start time:       2026-03-14 15:52:39.101 -0400
+End time:         2026-03-14 15:52:46.498 -0400
+Num samples:      168 (100%)
+Num threads:      5
+Primary state:    167 samples Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 168 samples Active
+Power Source:     168 samples on Battery, 0 samples on AC
+  167  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x188f26ba8]
+    167  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x188f2bc08]
+      167  uv_cancel + 556 (Electron Framework + 43138060) [0x11afa3c0c]
+        143  write + 8 (libsystem_kernel.dylib + 18464) [0x188eec820]
+          38   <e-core>
+        24   writev + 8 (libsystem_kernel.dylib + 19320) [0x188eecb78]
+          8    <e-core>
+  1    start + 7184 (dyld + 36180) [0x188b61d54]
+    1    ElectronMain + 120 (Electron Framework + 43227788) [0x11afb9a8c]
+      1    v8::ObjectTemplate::SetHandler(v8::NamedPropertyHandlerConfiguration const&) + 38920 (Electron Framework + 31710364) [0x11a4bdc9c]
+        1    v8::ObjectTemplate::SetHandler(v8::NamedPropertyHandlerConfiguration const&) + 40500 (Electron Framework + 31711944) [0x11a4be2c8]
+          1    v8_inspector::V8StackTraceId::V8StackTraceId(unsigned long, std::__Cr::pair<long long, long long>, bool) + 3812 (Electron Framework + 28871948) [0x11a208d0c]
+            1    v8::TryCatch::Exception() const + 584 (Electron Framework + 37729876) [0x11aa7b654]
+              1    v8::Isolate::RequestInterrupt(void (*)(v8::Isolate*, void*), void*) + 49828 (Electron Framework + 33565384) [0x11a682ac8]
+                1    v8::Isolate::RequestInterrupt(void (*)(v8::Isolate*, void*), void*) + 50080 (Electron Framework + 33565636) [0x11a682bc4]
+                  1    v8::Message::GetLineNumber(v8::Local<v8::Context>) const + 91580 (Electron Framework + 32860272) [0x11a5d6870]
+                    1    v8::Message::GetLineNumber(v8::Local<v8::Context>) const + 91756 (Electron Framework + 32860448) [0x11a5d6920]
+                      1    rust_png$cxxbridge1$Reader$try_get_gama + 28472 (Electron Framework + 24909156) [0x119e41564]
+                        1    v8::internal::compiler::CompilationDependencies::DependOnEmptyContextExtension(v8::internal::compiler::ScopeInfoRef) + 53160 (Electron Framework + 24555892) [0x119deb174]
+                          1    node::PrincipalRealm::http2session_on_origin_function() const + 48908 (Electron Framework + 30708776) [0x11a3c9428]
+                            1    node::PrincipalRealm::http2session_on_origin_function() const + 49396 (Electron Framework + 30709264) [0x11a3c9610]
+                              1    -[NSApplication run] + 368 (AppKit + 100224) [0x18d3dc780]
+                                1    -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] + 72 (AppKit + 11430932) [0x18deaac14]
+                                  1    -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688 (AppKit + 11431688) [0x18deaaf08]
+                                    1    _DPSNextEvent + 588 (AppKit + 130632) [0x18d3e3e48]
+                                      1    _DPSBlockUntilNextEventMatchingListInMode + 236 (AppKit + 5382164) [0x18d8e6014]
+                                        1    _BlockUntilNextEventMatchingListInMode + 48 (HIToolbox + 2419556) [0x195cc1b64]
+                                          1    ReceiveNextEventCommon + 488 (HIToolbox + 805560) [0x195b37ab8]
+                                            1    RunCurrentEventLoopInMode + 316 (HIToolbox + 792464) [0x195b34790]
+                                              1    _CFRunLoopRunSpecificWithOptions + 532 (CoreFoundation + 1150780) [0x189083f3c]
+                                                1    __CFRunLoopRun + 820 (CoreFoundation + 385944) [0x188fc9398]
+                                                  1    __CFRunLoopDoSources0 + 232 (CoreFoundation + 390920) [0x188fca708]
+                                                    1    __CFRunLoopDoSource0 + 172 (CoreFoundation + 391580) [0x188fca99c]
+                                                      1    __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 28 (CoreFoundation + 391688) [0x188fcaa08]
+                                                        1    v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 475108 (Electron Framework + 41782492) [0x11ae58cdc]
+                                                          1    v8::Exception::TypeError(v8::Local<v8::String>, v8::Local<v8::Value>) + 80744 (Electron Framework + 3220064) [0x118992260]
+                                                            1    v8::internal::compiler::CompilationDependencies::DependOnInitialMap(v8::internal::compiler::JSFunctionRef) + 475772 (Electron Framework + 41783156) [0x11ae58f74]
+                                                              1    v8::internal::ThreadIsolation::JitPageReference::AllocationContaining(unsigned long) + 11880 (Electron Framework + 924196) [0x118761a24]
+                                                                1    temporal_rs_PlainTime_second + 1628 (Electron Framework + 927048) [0x118762548]
+                                                                  1    node::PrincipalRealm::messaging_deserialize_create_object() const + 350448 (Electron Framework + 44939272) [0x11b15b808]
+                                                                    1    uv_run + 376 (Electron Framework + 43153248) [0x11afa7760]
+                                                                      1    uv__io_poll + 1348 (Electron Framework + 43225948) [0x11afb935c]
+                                                                        1    uv__async_fork + 764 (Electron Framework + 43152024) [0x11afa7298]
+                                                                          1    uv__work_done + 164 (Electron Framework + 43137140) [0x11afa3874]
+                                                                            1    node::MakeLibuvRequestCallback<uv_fs_s, void (*)(uv_fs_s*)>::Wrapper(uv_fs_s*) + 112 (Electron Framework + 46569908) [0x11b2e99b4]
+                                                                              1    _register_external_reference_fs(node::ExternalReferenceRegistry*) + 2272 (Electron Framework + 46741020) [0x11b31361c]
+                                                                                1    node::fs::FileHandle::CloseReq::Resolve() + 228 (Electron Framework + 46646472) [0x11b2fc4c8]
+                                                                                  1    node::InternalCallbackScope::~InternalCallbackScope() + 20 (Electron Framework + 45620180) [0x11b201bd4]
+                                                                                    1    node::InternalCallbackScope::Close() + 372 (Electron Framework + 45621520) [0x11b202110]
+                                                                                      1    v8::IsolateGroup::IsolateGroup(v8::IsolateGroup&&) + 3832 (Electron Framework + 375248) [0x1186db9d0]
+                                                                                        1    v8::MicrotasksScope::~MicrotasksScope() + 316 (Electron Framework + 376200) [0x1186dbd88]
+                                                                                          1    v8::MicrotasksScope::~MicrotasksScope() + 412 (Electron Framework + 376296) [0x1186dbde8]
+                                                                                            1    v8::Function::NewInstanceWithSideEffectType(v8::Local<v8::Context>, int, v8::Local<v8::Value>*, v8::SideEffectType) const + 2288 (Electron Framework + 239704) [0x1186ba858]
+                                                                                              1    ??? [0x15ac4b274]
+                                                                                                1    ??? [0x15ac7cfa8]
+                                                                                                  1    ??? [0x15ad6ddd8]
+                                                                                                    1    ??? [0x15ac8e404]
+                                                                                                      1    ??? [0x1533620d4]
+                                                                                                        1    ??? [0x1533637f8]
+                                                                                                          1    ??? [0x15316ac8c]
+                                                                                                            1    ??? [0x15ac50358]
+                                                                                                              1    node::fs::RegisterExternalReferences(node::ExternalReferenceRegistry*) + 26444 (Electron Framework + 46700824) [0x11b309918]
+                                                                                                                1    node::fs::MKDirpSync(uv_loop_s*, uv_fs_s*, std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char>> const&, int, void (*)(uv_fs_s*)) + 892 (Electron Framework + 46662284) [0x11b30028c]
+                                                                                                                  1    uv_fs_mkdir + 188 (Electron Framework + 43170184) [0x11afab988]
+                                                                                                                    1    mkdir + 8 (libsystem_kernel.dylib + 10100) [0x188eea774]
+                                                                                                                      1    <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive, e-core>
+
+  Binary Images:
+           0x10243c000 -        0x102443fff  com.anthropic.claudefordesktop 1.1.6679 (1.1.6679) <4C4C445A-5555-3144-A135-D1BBDECA15FC>  /Applications/Claude.app/Contents/MacOS/Claude
+           0x118680000 -        0x122d37fff  com.github.Electron.framework (40.4.1)             <4C4C4428-5555-3144-A183-F94E26F96F2B>  /Applications/Claude.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
+           0x188b59000 -        0x188bf8713  dyld (1340)                                        <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x188ee8000 -        0x188f2449f  libsystem_kernel.dylib (12377.91.3)                <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188f25000 -        0x188f31acb  libsystem_pthread.dylib (539.80.3)                 <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188f6b000 -        0x1894b42bf  com.apple.CoreFoundation 6.9 (4302)                <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18d3c4000 -        0x18eaf06ff  com.apple.AppKit 6.9 (2685.40.108)                 <BF94FD49-283D-3C62-8CF0-0A49C21B6129>  /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+           0x195a73000 -        0x195d7627f  com.apple.HIToolbox 2.1.1 (1248.3)                 <3C068CA7-E6A9-3E91-953A-B527A1892D05>  /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

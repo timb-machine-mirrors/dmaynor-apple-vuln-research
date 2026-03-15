@@ -2,7 +2,15 @@
 
 ## Timeline
 
-### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 12+
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 13
+
+**V&S.16: Catalog Consistency Audit & State Cleanup:**
+- Fixed 2 vulnerability catalog section misplacements: V-014 (downgraded LOW) removed from HIGH section, V-036 (HIGH impact DNS hijack) moved from LOW to HIGH section. Statistics corrected from 6C/13H/16M/9L to 6C/10H/15M/13L.
+- Cleaned 8 residual Intelligence preference injection keys from Phase 32.2 testing (agenticPlannerZincUrl, disableToolBoxAllowList, etc.) — prefs were still live in system.
+- Verified system state clean: DNS=router, proxy=disabled, sysctls=safe.
+- Triaged 2 new .diag reports (Claude, logd) — both disk write threshold, no crashes.
+
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 12
 
 **V&S.13-14: ANECompilerService Crash Cascade, sandbox.audio_active Deep Verification:**
 - **ANECompilerService crash cascade:** 18 consecutive crashes (not 4) discovered spanning 12+ hours (Mar 13 17:52 → Mar 14 06:01). All identical NULL deref in `Espresso::run_dispatch_v2()+4080`. Root XPC service (UID 0). Exponential backoff: 10s→1200s cap. Already cataloged as V-024 in Phase 12.3 — updated with full 18-crash timeline.
@@ -2135,9 +2143,9 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Phase 4 (Cross-Platform Diff): BLOCKED — M5 Air physically unopened, requires human hardware setup
 - Phase 21.3 (IOReport fuse comparison): BLOCKED — needs second device physically available
 
-**Research Summary — 36 Phases Completed:**
-- **40 vulnerabilities cataloged** (5 critical, 12 high, 15 medium, 8 low)
-- **32/40 cross-platform** (affect both Mac and iPhone via shared A18 Pro silicon)
+**Research Summary — 36 Phases + V&S.1-16 Completed:**
+- **44 vulnerabilities cataloged** (6 critical, 10 high, 15 medium, 13 low), all MANUALLY VERIFIED
+- **35/44 cross-platform** (affect both Mac and iPhone via shared A18 Pro silicon)
 - **Top findings:** networksetup DNS/proxy hijack (no auth), ~1168-bit device fingerprint (no permissions), AKS keystore confused deputy, IOSurface memory exhaustion, clipboard/keychain/Spotlight data leaks
 - **3 kernel panics triggered** (AppleSunriseBluetooth DEXT crashes, AMFI TXM panic) — all documented with crash logs
 - **Attack surfaces mapped:** 240+ UserClients, 29+ Apple Intelligence services, 16+ Exclave services, 21 DART units, MediaTek WiFi/BT, ANE, ISP, video codecs, AGX GPU
