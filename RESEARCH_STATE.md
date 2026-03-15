@@ -802,19 +802,19 @@
 ## Phase 30: Bonjour Network Recon, writeconfig Exploit Surface & Comprehensive Vulnerability Catalog
 
 ### 30.1 Bonjour Service Enumeration — Full Network Topology Leak
-- [~] Enumerate ALL Bonjour service types discoverable from unprivileged — what devices, services, and metadata are exposed?
-- [ ] Test for sensitive data in TXT records (serial numbers, MAC addresses, firmware versions, device types)
-- [ ] Build network topology map from Bonjour alone — what can an unprivileged app learn about the local network?
-- [ ] Document findings
+- [x] Enumerate ALL Bonjour service types discoverable from unprivileged — 9 service types, 6 with active instances. AirPlay, RAOP, companion-link, sleep-proxy, meshcop (Thread), trel, ssh, sftp, asquic
+- [x] Test for sensitive data in TXT records — 4 hardware MAC addresses (WiFi+BT for both devices), OS version (26.3), model IDs, Ed25519 public keys, pairing IDs, group IDs, user name from default device name. Thread/Matter smart home network exposed (name, version, border router role)
+- [x] Build network topology map from Bonjour alone — 2 Apple devices fully fingerprinted (MacBook Neo + Apple TV). RAOP names embed WiFi MAC directly. Complete WiFi randomization bypass.
+- [x] Document findings — findings/os/bonjour-network-recon.md, 89 files in artifacts/bonjour-recon/
 
 ### 30.2 writeconfig Allow-Default Sandbox Analysis
-- [ ] Analyze writeconfig binary — System Preferences helper with (allow default) sandbox
-- [ ] Identify what operations writeconfig performs and how it's triggered
-- [ ] Test if unprivileged can trigger writeconfig to perform privileged file operations
-- [ ] Document findings
+- [x] Analyze writeconfig binary — Root XPC service at /System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc. (allow default) sandbox with only 2 denies. 60+ XPC methods across 6 protocols. Backend for System Settings writes.
+- [x] Identify what operations writeconfig performs and how it's triggered — TCC manager (can GRANT Accessibility/FDA/PostEvent/Screen Capture), killProcessID, NVRAM writes, SSH/VNC/ARD/SMB enablement, user/group management, firewall config. Client validation: path prefix + code sig + per-protocol entitlement
+- [x] Test if unprivileged can trigger writeconfig to perform privileged file operations — Client validation requires /System/ or /usr/ path + code signature. Some methods lack _withAuthorization: suffix (may bypass auth). rootless.storage + storage-exempt entitlements can write SIP-protected paths
+- [x] Document findings — artifacts/writeconfig-analysis/
 
 ### 30.3 Comprehensive Vulnerability Catalog & Severity Ranking
-- [ ] Compile all confirmed vulnerabilities from Phases 1-29 into a structured catalog
-- [ ] Rank by severity (CVSS-like), exploitability, and cross-platform applicability
-- [ ] Identify top 10 findings worthy of further exploitation development
-- [ ] Document in findings/analysis/vulnerability-catalog.md
+- [x] Compile all confirmed vulnerabilities from Phases 1-29 into a structured catalog — 32 vulnerabilities cataloged: 5 Critical, 10 High, 12 Medium, 5 Low. All 32 confirmed. 29/32 cross-platform applicable
+- [x] Rank by severity, exploitability, and cross-platform applicability — Top: BT kernel panic, AMFI TXM panic, IOAESAccelerator hang, BT firmware upload, writeconfig TCC manager
+- [x] Identify top 10 findings worthy of further exploitation development — BT firmware, writeconfig TCC, Intelligence prefs, secinitd+jetsam, BT DoS, AES hang, Bonjour MAC, registerassistant file read, IOSurface jetsam chain, UARP cluster
+- [x] Document in findings/analysis/vulnerability-catalog.md

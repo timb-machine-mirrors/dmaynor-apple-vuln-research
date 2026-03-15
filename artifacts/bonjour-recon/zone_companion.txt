@@ -1,0 +1,22 @@
+Browsing for _companion-link._tcp.local.
+DATE: ---Sat 14 Mar 2026---
+20:50:14.390  ...STARTING...
+
+; To direct clients to browse a different domain, substitute that domain in place of '@'
+lb._dns-sd._udp                                 PTR     @
+
+; In the list of services below, the SRV records will typically reference dot-local Multicast DNS names.
+; When transferring this zone file data to your unicast DNS server, you'll need to replace those dot-local
+; names with the correct fully-qualified (unicast) domain name of the target host offering the service.
+
+_companion-link._tcp                            PTR     David’s\032MacBook._companion-link._tcp
+David’s\032MacBook._companion-link._tcp       SRV     0 0 49965 Davids-MacBook.local. ; Replace with unicast FQDN of target host
+David’s\032MacBook._companion-link._tcp       TXT     "rpMac=0" "rpHN=e1521ad8ed66" "rpFl=0x20000" "rpHA=9e8c038c7709" "rpVr=715.2" "rpAD=4bf29f28d73c" "rpHI=accb8c38d928" "rpBA=63:37:6A:C0:EC:99"
+
+_companion-link._tcp                            PTR     Entertainment\032Room._companion-link._tcp
+Entertainment\032Room._companion-link._tcp      SRV     0 0 49153 Entertainment-Room.local. ; Replace with unicast FQDN of target host
+Entertainment\032Room._companion-link._tcp      TXT     "rpMac=1" "rpHN=735c3a53310c" "rpFl=0x367A2" "rpHA=52dccff566b7" "rpMd=AppleTV14,1" "rpVr=715.2" "rpAD=887042f79471" "rpHI=66cd91db170e" "rpBA=4D:BE:61:9E:10:77" "rpMRtID=800F0F78-357B-4DF5-A4BF-41532BE83EA5"
+
+_companion-link._tcp                            PTR     David’s\032MacBook._companion-link._tcp
+David’s\032MacBook._companion-link._tcp       SRV     0 0 49965 Davids-MacBook.local. ; Replace with unicast FQDN of target host
+David’s\032MacBook._companion-link._tcp       TXT     "rpMac=0" "rpHN=e1521ad8ed66" "rpFl=0x20000" "rpHA=9e8c038c7709" "rpVr=715.2" "rpAD=4bf29f28d73c" "rpHI=accb8c38d928" "rpBA=63:37:6A:C0:EC:99"

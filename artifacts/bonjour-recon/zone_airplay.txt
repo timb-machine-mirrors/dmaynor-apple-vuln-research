@@ -1,0 +1,22 @@
+Browsing for _airplay._tcp.local.
+DATE: ---Sat 14 Mar 2026---
+20:50:14.386  ...STARTING...
+
+; To direct clients to browse a different domain, substitute that domain in place of '@'
+lb._dns-sd._udp                                 PTR     @
+
+; In the list of services below, the SRV records will typically reference dot-local Multicast DNS names.
+; When transferring this zone file data to your unicast DNS server, you'll need to replace those dot-local
+; names with the correct fully-qualified (unicast) domain name of the target host offering the service.
+
+_airplay._tcp                                   PTR     Entertainment\032Room._airplay._tcp
+Entertainment\032Room._airplay._tcp             SRV     0 0 7000 Entertainment-Room.local. ; Replace with unicast FQDN of target host
+Entertainment\032Room._airplay._tcp             TXT     "acl=0" "btaddr=69:1F:7C:7C:4F:F7" "deviceid=82:0F:0F:78:35:7B" "fex=1d9/St5/Fzw4oY58" "features=0x4A7FDFD5,0x3C177FDE" "flags=0x644" "gid=6B977990-627D-4C4C-875D-37E82F4FDD58" "igl=1" "gcgl=1" "model=AppleTV14,1" "protovers=1.1" "pi=2bd5d7e8-d10f-4cd7-9c65-9d6656dba16c" "psi=800F0F78-357B-4DF5-A4BF-41532BE83EA5" "pk=35924ec378cb8eaa30086a3c2c97b4df93195d3575d828df09d7d572c8bb88b9" "srcvers=935.7.1" "osvers=26.3" "vv=1"
+
+_airplay._tcp                                   PTR     David’s\032MacBook._airplay._tcp
+David’s\032MacBook._airplay._tcp              SRV     0 0 7000 Davids-MacBook.local. ; Replace with unicast FQDN of target host
+David’s\032MacBook._airplay._tcp              TXT     "act=2" "acl=0" "deviceid=1E:4A:25:B4:8B:C2" "fex=1c9/St5PFzg2IYxA" "features=0x4A7FCFD5,0x38174FDE" "rsf=0x8" "flags=0x204" "gid=6C2FF5BD-E3A0-4321-A259-97D4572F33A4" "igl=0" "gcgl=0" "model=Mac17,5" "at=4" "protovers=1.1" "pi=675cbc7a-8eb2-4889-a9e7-c26e8796762d" "psi=1C4A25B4-8BC2-436D-9C11-753144ECBDE2" "pk=077d7e54a1598c1d2426d2d4b408161fe86373bcad0b1dc8088e34ec88a878ff" "srcvers=935.7.1"
+
+_airplay._tcp                                   PTR     David’s\032MacBook._airplay._tcp
+David’s\032MacBook._airplay._tcp              SRV     0 0 7000 Davids-MacBook.local. ; Replace with unicast FQDN of target host
+David’s\032MacBook._airplay._tcp              TXT     "act=2" "acl=0" "deviceid=1E:4A:25:B4:8B:C2" "fex=1c9/St5PFzg2IYxA" "features=0x4A7FCFD5,0x38174FDE" "rsf=0x8" "flags=0x204" "gid=6C2FF5BD-E3A0-4321-A259-97D4572F33A4" "igl=0" "gcgl=0" "model=Mac17,5" "at=4" "protovers=1.1" "pi=675cbc7a-8eb2-4889-a9e7-c26e8796762d" "psi=1C4A25B4-8BC2-436D-9C11-753144ECBDE2" "pk=077d7e54a1598c1d2426d2d4b408161fe86373bcad0b1dc8088e34ec88a878ff" "srcvers=935.7.1"

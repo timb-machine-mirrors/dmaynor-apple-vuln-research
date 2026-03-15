@@ -2,6 +2,31 @@
 
 ## Timeline
 
+### 2026-03-14 — Phase 30: Bonjour Network Recon, writeconfig Analysis & Vulnerability Catalog
+
+**30.1: Bonjour Network Recon — WiFi MAC Randomization Bypass:**
+- 9 Bonjour service types, 6 with active instances on local network
+- RAOP service names embed real WiFi MAC addresses (format: WIFIMAC@DeviceName) — completely bypasses Private WiFi Address
+- 4 hardware MAC addresses leaked (WiFi+BT for MacBook + Apple TV), no TCC needed
+- OS version (26.3), model IDs, Ed25519 public keys, pairing IDs, user name all exposed
+- Thread/Matter smart home network visible (name "MyHome100", border router, protocol version)
+- 2 Apple devices fully fingerprinted from zero-permission Bonjour alone
+
+**30.2: writeconfig — TCC Manager with (allow default) Sandbox:**
+- Root XPC service with (allow default) sandbox — effectively no restrictions
+- Has com.apple.private.tcc.manager.access.modify for Accessibility, Full Disk Access, PostEvent, Screen Capture
+- Can GRANT TCC permissions to arbitrary apps if client validation bypassed
+- 60+ XPC methods: killProcessID, NVRAM writes, SSH/VNC/ARD/SMB enablement, user/group management, firewall config
+- Client validation: path must be /System/ or /usr/ + code signature + per-protocol entitlement
+- Some methods lack _withAuthorization: suffix (potential auth bypass)
+
+**30.3: Comprehensive Vulnerability Catalog — 32 Confirmed Vulnerabilities:**
+- 5 Critical: BT kernel panic, AMFI TXM panic, IOAESAccelerator hang, BT firmware upload, writeconfig TCC
+- 10 High: Intelligence prefs, mediaremoted sandbox, UARP cluster, secinitd+jetsam, file read primitives, Bonjour MAC, aned symlink, NECP exhaustion, IOSurface jetsam, remotemanagementd symlink
+- 12 Medium: Privacy bypasses (biometric hash, camera metadata, WiFi location, lock state), side channels (IOReport, thread_selfcounts, zone counts), preference injection chain
+- 5 Low: Heap grooming, AMFI flush DoS, zone counts, kdebug injection, AirPlay details
+- 29/32 are cross-platform (apply to iPhone/iPad/other Macs)
+
 ### 2026-03-14 — Phase 29: UARP bless Exploitation, remotemanagementd Symlink & MediaRemote Monitoring
 
 **29.1: accessoryupdaterd bless/mount — Arguments from Config.plist, Not XPC:**

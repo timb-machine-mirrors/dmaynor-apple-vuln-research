@@ -1,0 +1,14 @@
+Browsing for _trel._udp.local.
+DATE: ---Sat 14 Mar 2026---
+20:50:14.397  ...STARTING...
+
+; To direct clients to browse a different domain, substitute that domain in place of '@'
+lb._dns-sd._udp                                 PTR     @
+
+; In the list of services below, the SRV records will typically reference dot-local Multicast DNS names.
+; When transferring this zone file data to your unicast DNS server, you'll need to replace those dot-local
+; names with the correct fully-qualified (unicast) domain name of the target host offering the service.
+
+_trel._udp                                      PTR     4a83b463bdf5ccf6._trel._udp
+4a83b463bdf5ccf6._trel._udp                     SRV     0 0 64519 Entertainment-Room.local. ; Replace with unicast FQDN of target host
+4a83b463bdf5ccf6._trel._udp                     TXT     "xa=Jƒ´c½õÌö" "xp=§2žµØE|"

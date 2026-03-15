@@ -1,0 +1,22 @@
+Browsing for _raop._tcp.local.
+DATE: ---Sat 14 Mar 2026---
+20:50:14.387  ...STARTING...
+
+; To direct clients to browse a different domain, substitute that domain in place of '@'
+lb._dns-sd._udp                                 PTR     @
+
+; In the list of services below, the SRV records will typically reference dot-local Multicast DNS names.
+; When transferring this zone file data to your unicast DNS server, you'll need to replace those dot-local
+; names with the correct fully-qualified (unicast) domain name of the target host offering the service.
+
+_raop._tcp                                      PTR     820F0F78357B@Entertainment\032Room._raop._tcp
+820F0F78357B@Entertainment\032Room._raop._tcp   SRV     0 0 7000 Entertainment-Room.local. ; Replace with unicast FQDN of target host
+820F0F78357B@Entertainment\032Room._raop._tcp   TXT     "cn=0,1,2,3" "da=true" "et=0,3,5" "ft=0x4A7FDFD5,0x3C177FDE" "sf=0x644" "md=0,1,2" "am=AppleTV14,1" "pk=35924ec378cb8eaa30086a3c2c97b4df93195d3575d828df09d7d572c8bb88b9" "tp=UDP" "vn=65537" "vs=935.7.1" "ov=26.3" "vv=1"
+
+_raop._tcp                                      PTR     1E4A25B48BC2@David’s\032MacBook._raop._tcp
+1E4A25B48BC2@David’s\032MacBook._raop._tcp    SRV     0 0 7000 Davids-MacBook.local. ; Replace with unicast FQDN of target host
+1E4A25B48BC2@David’s\032MacBook._raop._tcp    TXT     "cn=0,1,2,3" "da=true" "et=0,3,5" "ft=0x4A7FCFD5,0x38174FDE" "sf=0x204" "md=0,1,2" "am=Mac17,5" "pk=077d7e54a1598c1d2426d2d4b408161fe86373bcad0b1dc8088e34ec88a878ff" "tp=UDP" "vn=65537" "vs=935.7.1" "vv=0"
+
+_raop._tcp                                      PTR     1E4A25B48BC2@David’s\032MacBook._raop._tcp
+1E4A25B48BC2@David’s\032MacBook._raop._tcp    SRV     0 0 7000 Davids-MacBook.local. ; Replace with unicast FQDN of target host
+1E4A25B48BC2@David’s\032MacBook._raop._tcp    TXT     "cn=0,1,2,3" "da=true" "et=0,3,5" "ft=0x4A7FCFD5,0x38174FDE" "sf=0x204" "md=0,1,2" "am=Mac17,5" "pk=077d7e54a1598c1d2426d2d4b408161fe86373bcad0b1dc8088e34ec88a878ff" "tp=UDP" "vn=65537" "vs=935.7.1" "vv=0"
