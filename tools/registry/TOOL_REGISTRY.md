@@ -9,6 +9,7 @@ Tools used or built during this research. Custom tools are in `tools/custom/<nam
 | claude | 2.1.x | `claude` | `claude --print` | Yes (pipe) | Primary research agent. Use `--dangerously-skip-permissions` for autonomous loop. |
 | codex | 0.114.0 | `/opt/homebrew/bin/codex` | `codex exec "prompt"` | No (pass in prompt arg) | Second opinion, parallel analysis, code review. |
 | gemini | 0.33.1 | `/opt/homebrew/bin/gemini` | `echo input \| gemini --prompt "question"` | Yes (pipe + --prompt) | Second opinion, parallel analysis, verification. |
+| copilot | 1.0.5 | `/opt/homebrew/bin/copilot` | `copilot -p "prompt" --yolo` | Yes (pipe + -p) | GitHub Copilot CLI. Multi-model (gpt-5.4, claude-sonnet-4, gemini-3-pro). Use `--yolo` for unattended. |
 
 ### Usage Examples
 
@@ -40,20 +41,36 @@ cat findings/os/some-finding.md | gemini --prompt "Rate severity and recommend n
 gemini --prompt "What IOKit UserClients are typically unprivileged on macOS?"
 ```
 
-**Multi-model consensus (parallel):**
+**Copilot (headless analysis):**
+```bash
+# Non-interactive with auto-approve all tool use
+copilot -p "Analyze this finding and rate severity" --yolo
+
+# Pipe content via stdin
+cat findings/os/some-finding.md | copilot -p "Rate severity" --yolo
+
+# Use specific model
+copilot -p "Analyze" --model claude-sonnet-4 --yolo
+copilot -p "Analyze" --model gpt-5.4 --yolo
+copilot -p "Analyze" --model gemini-3-pro-preview --yolo
+```
+
+**Multi-model consensus (parallel — all 4 agents):**
 ```bash
 FINDING=$(cat findings/os/networksetup-confused-deputy.md)
 QUESTION="Rate severity (CRITICAL/HIGH/MEDIUM/LOW). Report to Apple? 3 sentences."
 
-# Run all three in parallel
+# Run all four in parallel
 codex exec "Analyze: $FINDING $QUESTION" > /tmp/codex-opinion.txt 2>&1 &
 echo "$FINDING" | gemini --prompt "$QUESTION" > /tmp/gemini-opinion.txt 2>&1 &
 echo "$FINDING" | claude --print -p "$QUESTION" > /tmp/claude-opinion.txt 2>&1 &
+echo "$FINDING" | copilot -p "$QUESTION" --yolo > /tmp/copilot-opinion.txt 2>&1 &
 wait
 
 echo "=== CODEX ===" && cat /tmp/codex-opinion.txt
 echo "=== GEMINI ===" && cat /tmp/gemini-opinion.txt
 echo "=== CLAUDE ===" && cat /tmp/claude-opinion.txt
+echo "=== COPILOT ===" && cat /tmp/copilot-opinion.txt
 ```
 
 ---
