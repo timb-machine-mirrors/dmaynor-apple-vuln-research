@@ -1,0 +1,18 @@
+**All actionable work is complete.** Here's the current state:
+
+- **729 tasks completed** across 36+ phases of research
+- **44 confirmed vulnerabilities**, all manually verified
+- **4 Apple Security reports filed** (TXM panic, BT DEXT, Apple Intelligence prefs, Siri XPC)
+- **73 custom tools built** and registered
+- **All synthesis deliverables complete**: vulnerability catalog, attack chain synthesis, final research summary, RESEARCH_PLAN_V2.md
+- **6 tasks remain BLOCKED** — all waiting on M5 Air hardware setup (human action required):
+  1. Set up M5 Air for comparison
+  2. Run same enumeration on M5
+  3. Automated diff of all findings
+  4. Identify unique A18 attack surface
+  5. Prioritize targets for deep dive
+  6. Compare IOReport fuse values across devices
+
+**No new untriaged crash reports.** The 3 BT DEXT spontaneous crashes (17:47, 18:09, 18:13) were already documented in V&S.29. The Jetsam event was from a Virtualization VM under memory pressure — informational only.
+
+**Next step:** Set up the M5 Air to unblock the remaining cross-platform comparison tasks. That's on you since it requires physical hardware setup.
