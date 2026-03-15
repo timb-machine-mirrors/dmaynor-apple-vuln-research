@@ -1068,3 +1068,10 @@
 - [x] Tier 2 (reportable with context): V-041 (vm.panic_ws_crash chain, CVSS 7.7 but untested write), V-038 (device fingerprint, better as whitepaper)
 - [x] Recommended priority: V-036 > V-003 > V-041 > V-042 > V-038
 - [x] Note: WLAN DEXT crash strengthens V-001 (Report #2) follow-up if Apple responds
+
+### V&S.13: ANECompilerService Crash Analysis & New Crash Triage
+- [~] Analyze 4 ANECompilerService crashes (Mar 13-14) — correlate with ANE research findings
+- [ ] Analyze new JetsamEvent (Mar 15 12:52) — compare with previously analyzed event
+- [ ] Analyze spotlightknowledged CPU resource report (Mar 15 12:55) — assess research relevance
+- [ ] Archive all new crash reports to artifacts/
+- [ ] Update vulnerability catalog if any new findings
