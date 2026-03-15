@@ -26,7 +26,17 @@ mkdir -p "$LOG_DIR" "$OUTPUT_DIR"
 
 caffeinate -dims -w $$ &
 CAFFEINATE_PID=$!
-trap "kill $CAFFEINATE_PID 2>/dev/null; exit" EXIT INT TERM
+trap "kill $CAFFEINATE_PID 2>/dev/null; kill $MONITOR_PID 2>/dev/null; exit" EXIT INT TERM
+
+# Hot-reload: track script hash for self-restart
+SELF_HASH=$(md5 -q "$0" 2>/dev/null || md5sum "$0" 2>/dev/null | awk '{print $1}')
+ITERATION=${REVIEW_RESTART_ITERATION:-0}
+
+# Check for hot-reload restart
+if [[ -n "${REVIEW_RESTART_ITERATION:-}" ]]; then
+    echo "[$(date)] ♻ Resumed from hot-reload at iteration $REVIEW_RESTART_ITERATION"
+    unset REVIEW_RESTART_ITERATION
+fi
 
 echo "╔══════════════════════════════════════════════════════╗"
 echo "║  Multi-Model Research Review                         ║"
@@ -108,54 +118,165 @@ RULES:
 - Do NOT modify any existing findings -- this is review only
 ENDPROMPT
 
-echo "[$(date)] Launching Claude orchestrator..."
-echo "[$(date)] Monitor: tail -f $LOG_FILE"
-echo "[$(date)] Output dir: $OUTPUT_DIR"
-echo ""
+MAX_REVIEW_ITERATIONS=5  # review may need multiple passes
 
 # Start a background progress monitor that prints status every 30s
 (
     while true; do
         sleep 30
-        # Count output files
         TOTAL_FILES=$(find "$OUTPUT_DIR" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
         RAW_FILES=$(find "$OUTPUT_DIR/raw" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
         REVIEW_FILES=$(find "$OUTPUT_DIR" -maxdepth 1 -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
-        LOG_LINES=$(wc -l < "$LOG_FILE" 2>/dev/null | tr -d ' ')
+        LOG_SIZE=$(du -sh "$LOG_FILE" 2>/dev/null | awk '{print $1}')
         HEARTBEAT_PHASE=$(grep "^phase:" "$HEARTBEAT" 2>/dev/null | cut -d: -f2 | tr -d ' ')
         HEARTBEAT_STATUS=$(grep "^status:" "$HEARTBEAT" 2>/dev/null | cut -d: -f2 | tr -d ' ')
 
-        echo "[$(date)] PROGRESS: phase=$HEARTBEAT_PHASE status=$HEARTBEAT_STATUS raw=$RAW_FILES reviews=$REVIEW_FILES log_lines=$LOG_LINES"
-
-        # Show last agent dispatched
-        LAST_AGENT=$(grep -o "Dispatching.*\|Sending.*to.*\|codex exec\|gemini --prompt\|copilot -p\|Writing.*review\|PHASE [0-9]" "$LOG_FILE" 2>/dev/null | tail -1)
-        if [[ -n "$LAST_AGENT" ]]; then
-            echo "[$(date)] LAST ACTION: $LAST_AGENT"
-        fi
+        echo "[$(date)] ── PROGRESS ──────────────────────────────────────"
+        echo "  Phase: $HEARTBEAT_PHASE | Status: $HEARTBEAT_STATUS"
+        echo "  Raw responses: $RAW_FILES | Review files: $REVIEW_FILES | Total: $TOTAL_FILES"
+        echo "  Log size: $LOG_SIZE | Iteration: $ITERATION/$MAX_REVIEW_ITERATIONS"
 
         # Show newest file
         NEWEST=$(find "$OUTPUT_DIR" -name "*.md" -newer "$HEARTBEAT" 2>/dev/null | tail -1)
         if [[ -n "$NEWEST" ]]; then
-            echo "[$(date)] NEWEST FILE: $(basename "$NEWEST") ($(wc -l < "$NEWEST" | tr -d ' ') lines)"
+            echo "  Newest: $(basename "$NEWEST") ($(wc -l < "$NEWEST" | tr -d ' ') lines)"
         fi
 
+        # Show what agents are running
+        RUNNING_AGENTS=""
+        pgrep -f "codex exec" >/dev/null 2>&1 && RUNNING_AGENTS+="codex "
+        pgrep -f "gemini --prompt" >/dev/null 2>&1 && RUNNING_AGENTS+="gemini "
+        pgrep -f "copilot -p" >/dev/null 2>&1 && RUNNING_AGENTS+="copilot "
+        if [[ -n "$RUNNING_AGENTS" ]]; then
+            echo "  Active agents: $RUNNING_AGENTS"
+        fi
         echo ""
     done
 ) &
 MONITOR_PID=$!
 
-# Run the orchestrator
-cat "$REVIEW_PROMPT_FILE" | env -u CLAUDECODE claude --print \
-    --dangerously-skip-permissions \
-    --verbose \
-    2>&1 | tee "$LOG_FILE"
+while true; do
+    ITERATION=$((ITERATION + 1))
 
-rm -f "$REVIEW_PROMPT_FILE"
+    if [[ "$ITERATION" -gt "$MAX_REVIEW_ITERATIONS" ]]; then
+        echo "[$(date)] Max review iterations ($MAX_REVIEW_ITERATIONS) reached."
+        break
+    fi
+
+    # Hot-reload: check if script changed
+    NEW_SELF_HASH=$(md5 -q "$REPO_DIR/scripts/multi-model-review.sh" 2>/dev/null || md5sum "$REPO_DIR/scripts/multi-model-review.sh" 2>/dev/null | awk '{print $1}')
+    if [[ "$NEW_SELF_HASH" != "$SELF_HASH" ]]; then
+        echo "[$(date)] ♻ multi-model-review.sh changed — re-executing"
+        kill $MONITOR_PID 2>/dev/null
+        export REVIEW_RESTART_ITERATION="$ITERATION"
+        exec "$REPO_DIR/scripts/multi-model-review.sh"
+    fi
+
+    # Check if review is already complete
+    if [[ -f "$OUTPUT_DIR/synthesis.md" ]]; then
+        echo "[$(date)] Synthesis already exists — review complete."
+        break
+    fi
+
+    LOG_FILE="$LOG_DIR/multi-model-review-iter${ITERATION}-$(date +%Y%m%d-%H%M%S).log"
+
+    echo "[$(date)] ═══ Review Iteration $ITERATION ═══"
+    echo "[$(date)] Log: $LOG_FILE"
+    echo "[$(date)] Output: $OUTPUT_DIR"
+    echo ""
+
+    # Write prompt to temp file
+    REVIEW_PROMPT_FILE=$(mktemp)
+    cat > "$REVIEW_PROMPT_FILE" << 'ENDPROMPT'
+You are the orchestrator of a multi-model security research review.
+You have access to three external AI agents via shell commands:
+
+TOOLS:
+- codex exec "prompt"                           -- OpenAI Codex (no stdin, content in prompt)
+- echo "content" | gemini --prompt "question"   -- Google Gemini (stdin + --prompt)
+- echo "content" | copilot -p "question" --yolo -- GitHub Copilot (stdin + -p + --yolo)
+
+YOUR TASK:
+Review the apple-vuln-research campaign. Check what already exists in
+findings/analysis/multi-model-review/ and continue from where the last
+iteration left off.
+
+PHASE 1: HIGH-LEVEL REVIEW (if high-level-review.md does not exist)
+- Read findings/analysis/vulnerability-catalog.md
+- Send summary to each of the 3 agents asking for methodology assessment,
+  filing priorities, missed surfaces, CVSS critique, and next phase priorities
+- Save raw responses to findings/analysis/multi-model-review/raw/
+- Write consolidated review to findings/analysis/multi-model-review/high-level-review.md
+- Update .review-heartbeat with phase=1-high-level status=complete
+
+PHASE 2: ATOMIC FINDING REVIEW (if high-level done but per-finding reviews missing)
+- For each of the top 10 findings (V-001 through V-010):
+  - Skip if finding-VNNN-review.md already exists
+  - Read the finding, send to all 3 agents
+  - Ask: severity correct? PoC sufficient? What is missing? Report or not?
+  - Write per-finding review with consensus table
+- Update .review-heartbeat with phase=2-atomic status=complete
+
+PHASE 3: SYNTHESIS (if Phases 1+2 done but synthesis.md does not exist)
+- Read all reviews, write findings/analysis/multi-model-review/synthesis.md
+- Include: consensus points, disagreements, missed surfaces, recommended
+  next 5 reports, campaign grade from each model
+- Update .review-heartbeat with phase=3-synthesis status=complete
+
+RULES:
+- Run agents in parallel where possible (background with & and wait)
+- Save raw responses to findings/analysis/multi-model-review/raw/
+- If an agent times out (>60s), skip and note TIMEOUT
+- Commit after each phase
+- Do NOT modify existing findings -- review only
+- Print what you are doing to stdout so the human can monitor progress
+ENDPROMPT
+
+    # Run orchestrator
+    cat "$REVIEW_PROMPT_FILE" | env -u CLAUDECODE claude --print \
+        --dangerously-skip-permissions \
+        --verbose \
+        2>&1 | tee "$LOG_FILE"
+
+    EXIT_CODE=${PIPESTATUS[0]}
+    rm -f "$REVIEW_PROMPT_FILE"
+
+    echo "[$(date)] Iteration $ITERATION complete (exit: $EXIT_CODE)"
+
+    # Commit any new output
+    cd "$REPO_DIR"
+    if [[ -n "$(git status --porcelain "$OUTPUT_DIR" 2>/dev/null)" ]]; then
+        git add "$OUTPUT_DIR"
+        git commit -m "Multi-model review: iteration $ITERATION output
+
+Co-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>" || true
+        git push origin main 2>&1 || true
+    fi
+
+    # Update heartbeat
+    cat > "$HEARTBEAT" <<EOF
+task=multi-model-review
+iteration=$ITERATION
+status=between-iterations
+last_exit=$EXIT_CODE
+timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+pid=$$
+EOF
+
+    # Check if synthesis is done
+    if [[ -f "$OUTPUT_DIR/synthesis.md" ]]; then
+        echo "[$(date)] Synthesis complete — review finished."
+        break
+    fi
+
+    echo "[$(date)] Cooldown 10s before next iteration..."
+    sleep 10
+done
 
 # Kill the monitor
 kill $MONITOR_PID 2>/dev/null
 
-EXIT_CODE=${PIPESTATUS[0]}
+EXIT_CODE=0
 echo "[$(date)] Review complete (exit: $EXIT_CODE)"
 
 # Update heartbeat
