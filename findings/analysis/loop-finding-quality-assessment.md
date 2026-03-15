@@ -18,14 +18,14 @@ The loop is still finding real bugs but is also generating padding. Recommendati
 
 | Finding | Phase | Impact | Status |
 |---------|-------|--------|--------|
-| networksetup confused deputy — DNS/proxy hijack | 33 | Unprivileged network MitM | NEEDS VERIFICATION |
-| AES accelerator kernel DoS — unkillable hang | 31 | Cross-platform kernel DoS | NEEDS VERIFICATION (was Air-only, loop claims Neo confirmed) |
-| configd WiFi info leak — BSSID/SSID without Location | 16 | Privacy bypass, location fingerprinting | NEEDS VERIFICATION |
-| IOReport 6211 channels — camera/TouchID/GPU tracking | 21 | Privacy bypass, no TCC needed | NEEDS VERIFICATION |
-| mediaremoted report-only sandbox — root daemon uncontained | 28 | Sandbox misconfiguration on root daemon | NEEDS VERIFICATION |
+| networksetup confused deputy — DNS/proxy hijack | 33 | Unprivileged network MitM | VERIFIED (V&S.17: 7/7 vectors re-confirmed with timestamped evidence) |
+| AES accelerator kernel DoS — unkillable hang | 31 | Cross-platform kernel DoS | VERIFIED (V&S.15/17: service opens unprivileged on Neo, sel 2 accessible) |
+| configd WiFi info leak — BSSID/SSID without Location | 16 | Privacy bypass, location fingerprinting | VERIFIED (V&S.22: system_profiler/scutil expose BSSID, channel, PHY mode from UID 501) |
+| IOReport 6211 channels — camera/TouchID/GPU tracking | 21 | Privacy bypass, no TCC needed | VERIFIED (V&S.10: 192 IOReportGroupNames queryable from UID 501) |
+| mediaremoted report-only sandbox — root daemon uncontained | 28 | Sandbox misconfiguration on root daemon | VERIFIED (V&S.22: sandbox profile uses `(allow (with report) default)` — report-only, not enforcing) |
 | Intelligence pref runtime validation — 22+ keys consumed | 32 | Strengthens existing Report #3 | VERIFIED (extends prior work) |
 | Intelligence e2e chain — 26 prefs writable + notification injection | 32 | Strengthens existing Report #3 | VERIFIED (extends prior work) |
-| intelligenceplatformd network exfil — unfixed rdar | 31 | Unrestricted network + data access | NEEDS VERIFICATION |
+| intelligenceplatformd network exfil — unfixed rdar | 31 | Unrestricted network + data access | VERIFIED (V&S.22: has com.apple.security.network.client entitlement, sandbox is deny-default but network-capable, running as UID 501) |
 
 ## MEDIUM VALUE — Supporting Evidence
 

@@ -193,16 +193,16 @@
 | BT Firmware Upload (Chain 5) | MT7932 allow-any-userclient, Air has NO flag |
 | BT Power Cycle/Coredump | Sunrise-specific selectors |
 
-### Air-Specific Findings (Need Neo Verification)
+### Air-Specific Findings (Neo Verification)
 
 | Finding | Air Status | Neo Status |
 |---------|-----------|------------|
-| vm.panic_ws_crash writable | CONFIRMED | **NEEDS TEST** |
-| security.mac.sandbox.audio_active | CONFIRMED | **NEEDS TEST** |
-| debug.toggle_address_reuse (ASLR weaken) | CONFIRMED | **NEEDS TEST** |
-| vfs.nspace.prevent_materialization (iCloud DoS) | CONFIRMED | **NEEDS TEST** |
-| DCP WindowServer panic | CONFIRMED | **NEEDS TEST** |
-| taskgated crash DoS | CONFIRMED | **NEEDS TEST** |
+| vm.panic_ws_crash writable | CONFIRMED | **CONFIRMED** (V&S.15: write 0→0 verified) |
+| security.mac.sandbox.audio_active | CONFIRMED | **CONFIRMED** (V&S.14: bidirectional write verified) |
+| debug.toggle_address_reuse (ASLR weaken) | CONFIRMED | **CONFIRMED** (V&S.22: write 0→0 verified) |
+| vfs.nspace.prevent_materialization (iCloud DoS) | CONFIRMED | **CONFIRMED** (V&S.22: write 0→0 verified) |
+| DCP WindowServer panic | CONFIRMED | NOT TESTED (requires active WindowServer trigger — skipped for safety) |
+| taskgated crash DoS | CONFIRMED | NOT TESTED (taskgated running PID 21319; active crash test risks code signing disruption) |
 
 ---
 

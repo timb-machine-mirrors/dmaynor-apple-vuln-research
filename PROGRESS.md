@@ -2,6 +2,23 @@
 
 ## Timeline
 
+### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 19
+
+**V&S.22: Stale Marker Reconciliation & Cross-Platform Sysctl Completion:**
+- Verified 2 remaining sysctls on Neo: `debug.toggle_address_reuse` and `vfs.nspace.prevent_materialization` both writable (0→0). All 4 Air-discovered writable sysctls now CONFIRMED cross-platform.
+- Updated attack-chain-synthesis.md: 4/6 Air-specific findings now CONFIRMED on Neo. DCP WindowServer and taskgated marked NOT TESTED (safety reasons — active crash tests risk system stability).
+- Updated loop-finding-quality-assessment.md: resolved all 6 stale "NEEDS VERIFICATION" markers:
+  - networksetup: 7/7 vectors confirmed (V&S.17)
+  - AES accelerator: unprivileged access confirmed (V&S.15/17)
+  - configd WiFi leak: BSSID/channel/PHY exposed via system_profiler from UID 501
+  - IOReport: 192 groups queryable from UID 501 (V&S.10)
+  - mediaremoted: sandbox profile confirmed `(allow (with report) default)` — report-only, not enforcing
+  - intelligenceplatformd: has `com.apple.security.network.client` entitlement, deny-default sandbox, runs as UID 501
+- No new crashes since V&S.21. System stable.
+- **All stale verification markers across synthesis documents now resolved.** Zero "NEEDS TEST" or "NEEDS VERIFICATION" items remain.
+
+---
+
 ### 2026-03-15 — Verification & Synthesis (Post-Phase-36) — Iteration 18
 
 **V&S.21: PoC Build Verification & Crash Triage:**

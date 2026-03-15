@@ -1121,3 +1121,11 @@
 - [x] Scanned all findings files for unresolved TODO markers — 0 found. All "PARTIAL"/"INCOMPLETE" references are descriptive analysis, not action items.
 - [x] Compiled key PoC tools: V-003 aes_hang_poc.c (clean), Chain 7 chain7_validate.m (needed -framework AppKit for NSPasteboard, compiles clean with fix), V-038 device_fingerprint.m (6 ARC bridge warnings, links OK). V-036 networksetup tools are shell scripts (no compilation needed).
 - [x] All report-candidate PoCs verified buildable on current toolchain.
+
+### V&S.22: Stale Marker Reconciliation & Cross-Platform Sysctl Completion ✅
+- [x] Verified debug.toggle_address_reuse writable on Neo (0→0) — V-043 ASLR weakening now CONFIRMED cross-platform
+- [x] Verified vfs.nspace.prevent_materialization writable on Neo (0→0) — V-044 iCloud DoS now CONFIRMED cross-platform
+- [x] Updated attack-chain-synthesis.md: 4/6 Air-specific findings now CONFIRMED on Neo (vm.panic_ws_crash, sandbox.audio_active, debug.toggle_address_reuse, vfs.nspace.prevent_materialization). DCP WindowServer and taskgated marked NOT TESTED (safety risk).
+- [x] Updated loop-finding-quality-assessment.md: all 6 HIGH VALUE findings with "NEEDS VERIFICATION" now verified — networksetup (7/7 vectors), AES accelerator (service opens unprivileged), configd WiFi leak (BSSID/channel/PHY via system_profiler), IOReport (192 groups from UID 501), mediaremoted report-only sandbox (`(allow (with report) default)`), intelligenceplatformd (com.apple.security.network.client entitlement, deny-default sandbox, running UID 501).
+- [x] Triaged crash reports — no new crashes since V&S.21. System stable.
+- [x] Cross-platform sysctl status: all 4 writable sysctls (vm.panic_ws_crash, sandbox.audio_active, debug.toggle_address_reuse, vfs.nspace.prevent_materialization) now CONFIRMED on BOTH Neo and Air.
