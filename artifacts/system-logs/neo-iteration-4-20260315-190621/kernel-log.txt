@@ -1,0 +1,8 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 19:06:32.253 Df kernel[0:48c] memorystatus: killing (idle) bluetoothuserd [58066] due to idle-exit (9)
+2026-03-15 19:06:32.253 E  kernel[0:48c] memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 58066, priority 0, count 0
+2026-03-15 19:06:32.264 Df kernel[0:48c] memorystatus: killing_idle_process pid 58066 [bluetoothuserd] (idle-exit 0 925s rf:low type:daemon) 4928KB - memorystatus_available_pages: 213139 compressor_size:172293
+2026-03-15 19:06:32.552 Df kernel[0:175071] process_is_plugin_host: running binary "sh" in keys-off mode due to identity: com.apple.sh
+2026-03-15 19:06:32.554 Df kernel[0:17a472] sh[95406] triggered unnest of range 0x1ee000000->0x1f0000000 of DYLD shared region in VM map 0x8b5247e693593b9d. While not abnormal for debuggers, this increases system memory footprint until the target exits.
+2026-03-15 19:06:32.556 Df kernel[0:17a472] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
+2026-03-15 19:06:32.559 Df kernel[0:17a473] process_is_plugin_host: running binary "bash" in keys-off mode due to identity: com.apple.bash
