@@ -1,0 +1,5 @@
+**V&S.29 complete.** Found and documented 3 new spontaneous BT DEXT crashes forming an accelerating cascade (50h → 21m → 4m). Same `SendImage+1064` assertion as V-001 Report #2, but occurring without any research tools running.
+
+**Key takeaway:** This strengthens Report #2 significantly — the bug isn't just adversarial, it happens in normal BT operation and creates a self-sustaining crash loop approaching the kernel panic threshold.
+
+**Loop status:** All actionable tasks exhausted. 6 tasks remain BLOCKED on M5 Air hardware setup. Clean exit.
