@@ -56,16 +56,34 @@ supervised_run() {
     echo "[SUPERVISOR] START: $probe_name (timeout=${timeout}s, attempt=$attempt)"
     echo "[SUPERVISOR] Output: $result_file"
 
-    # Run command with timeout, capture all output
-    timeout --kill-after=10 "$timeout" bash -c "$command" > "$result_file" 2>&1 &
+    # Run command in background, enforce timeout via monitor
+    bash -c "$command" > "$result_file" 2>&1 &
     local pid=$!
 
     # Register PID
     register_pid "$probe_name" "$pid" "$start_iso" "$timeout"
 
-    # Wait for completion
-    wait "$pid" 2>/dev/null
-    local exit_code=$?
+    # Monitor with timeout (macOS-compatible — no GNU timeout needed)
+    local elapsed=0
+    while kill -0 "$pid" 2>/dev/null; do
+        sleep 1
+        elapsed=$((elapsed + 1))
+        if [[ "$elapsed" -ge "$timeout" ]]; then
+            echo "[SUPERVISOR] Timeout reached (${timeout}s), killing PID $pid"
+            kill -TERM "$pid" 2>/dev/null
+            sleep 2
+            kill -KILL "$pid" 2>/dev/null
+            wait "$pid" 2>/dev/null
+            local exit_code=124  # simulate timeout exit code
+            break
+        fi
+    done
+
+    # If loop ended naturally (process exited), get real exit code
+    if [[ "$elapsed" -lt "$timeout" ]]; then
+        wait "$pid" 2>/dev/null
+        local exit_code=$?
+    fi
 
     local end_time=$(date +%s)
     local duration=$((end_time - start_time))
