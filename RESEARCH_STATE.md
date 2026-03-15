@@ -818,3 +818,23 @@
 - [x] Rank by severity, exploitability, and cross-platform applicability — Top: BT kernel panic, AMFI TXM panic, IOAESAccelerator hang, BT firmware upload, writeconfig TCC manager
 - [x] Identify top 10 findings worthy of further exploitation development — BT firmware, writeconfig TCC, Intelligence prefs, secinitd+jetsam, BT DoS, AES hang, Bonjour MAC, registerassistant file read, IOSurface jetsam chain, UARP cluster
 - [x] Document in findings/analysis/vulnerability-catalog.md
+
+## Phase 31: writeconfig Client Validation Analysis & Cross-Platform IOAESAccelerator Characterization
+
+### 31.1 writeconfig Client Validation Bypass Research
+- [~] Reverse-engineer writeconfig client validation — exact code signature checks, path prefix validation, per-protocol entitlement requirements
+- [ ] Identify which XPC methods lack _withAuthorization: suffix and test if they skip authorization
+- [ ] Test if any system binary in /System/ or /usr/ can be leveraged as a confused deputy to call writeconfig
+- [ ] Document findings
+
+### 31.2 IOAESAccelerator Cross-Platform Characterization
+- [ ] Document exact reproduction steps for V-003 (sel 2 uninterruptible hang) with minimal PoC
+- [ ] Test if the hang affects kernel scheduling (does it impact other processes or just the caller?)
+- [ ] Test resource limits — how many zombie processes can be created before system impact?
+- [ ] Document findings with cross-platform confirmation (A18 Pro + M5 Air)
+
+### 31.3 intelligenceplatformd Network Exfiltration Path Analysis
+- [ ] Monitor intelligenceplatformd network connections during normal use (lsof -i, nettop)
+- [ ] Analyze what data the daemon can access (contacts, location, photos, Biome) and exfiltrate over (remote ip)
+- [ ] Check if the rdar://149009042 fix has landed or if (remote ip) is still active
+- [ ] Document findings
