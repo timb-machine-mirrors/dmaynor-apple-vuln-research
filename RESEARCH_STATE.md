@@ -1095,3 +1095,10 @@
 - [x] Fixed statistics table: was 6C/13H/16M/9L, corrected to 6C/10H/15M/13L (44 total). Cross-platform count corrected from 36→35.
 - [x] Cleaned residual research artifacts: Intelligence prefs (agenticPlannerZincUrl, disableToolBoxAllowList, etc.) still active from Phase 32.2 testing — all 8 keys deleted, domain now clean.
 - [x] System state verified clean: DNS=router only, proxy=disabled, sysctls=safe defaults, CMIO prefs=empty.
+
+### V&S.17: Fresh Evidence Capture for Top Unreported Findings
+- [~] Triage new JetsamEvent-2026-03-15 diagnostic report
+- [ ] V-036 networksetup confused deputy — fresh E2E re-verification with timestamped evidence (all 7 vectors)
+- [ ] V-003 IOAESAccelerator — confirm service opens unprivileged, document current state
+- [ ] Attack chain primitive validation — test individual steps of Chain 1 (IOSurface→memory pressure)
+- [ ] Update vulnerability catalog and state with fresh verification timestamps
