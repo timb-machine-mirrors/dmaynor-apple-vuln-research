@@ -866,18 +866,18 @@
 - [x] Document findings — findings/os/networksetup-confused-deputy.md, tools/custom/networksetup-probe/networksetup_audit.sh, artifacts/networksetup-probe/
 
 ### 33.2 AppleHPMUserClient USB-C PD Controller Deep Probe
-- [ ] Enumerate AppleHPMUserClient IOKit nodes, connection types, and selectors
-- [ ] Test unprivileged access — which selectors succeed?
-- [ ] Analyze USB-C PD raw address space read/write capability (ref: UARP Phase 28.3)
-- [ ] Test if PD controller operations can influence USB-C power negotiation or data role
-- [ ] Document findings
+- [x] Enumerate AppleHPMUserClient IOKit nodes, connection types, and selectors — 2 SN201202x PD controllers (RID 0/1) on SPMI bus. AppleHPMARMSPMI: all 16 types return Error. IOPortTransportUserClient: all 8 types OPEN but sel 2-15 ExclusiveAccess. IOAccessoryManagerUserClient: all 8 types OPEN, type 0 all Error, types 1-7 ExclusiveAccess. LDCM: NotOpen.
+- [x] Test unprivileged access — which selectors succeed? — 0 selectors succeed. All gated by either init (Error) or ExclusiveAccess (held by USB-C PD daemon). IORegistry data fully readable: FW version, PD pin config, SOP PID, power mode, boot flags, UUID, vendor/device/revision IDs, connection count, LDCM state.
+- [x] Analyze USB-C PD raw address space read/write capability (ref: UARP Phase 28.3) — AppleHPMUserClient proper does NOT open from unprivileged (Error on all types). The UARP reference was about accessoryupdaterd daemon using it, not direct unprivileged access. PD address space writes are daemon-mediated only.
+- [x] Test if PD controller operations can influence USB-C power negotiation or data role — NO: all operations gated by ExclusiveAccess. Data role, power mode, orientation all readable via IORegistry but not modifiable from unprivileged.
+- [x] Document findings — IORegistry data: FW 0x00993000, DeviceID 33628199, VendorID 40, 2 ports, CC/USB2/USB3/DP transports supported, LDCM liquid detection enabled
 
 ### 33.3 CoreBluetooth High-Level API Attack Surface (Safe — No DEXT)
-- [ ] Enumerate CoreBluetooth framework APIs accessible without entitlements
-- [ ] Test CBCentralManager scanning — device discovery, service enumeration without BT permission
-- [ ] Test CBPeripheralManager — can unprivileged advertise BLE services?
-- [ ] Test L2CAP channel operations from unprivileged
-- [ ] Document findings
+- [x] Enumerate CoreBluetooth framework APIs accessible without entitlements — CBCentralManager, CBPeripheralManager, CBL2CAPChannel, CBATTRequest, CBPeer all instantiate. CBManager.authorization=NotDetermined(0). State stays Unknown(0) without TCC. Even with embedded Info.plist + NSBluetoothAlwaysUsageDescription, state never transitions.
+- [x] Test CBCentralManager scanning — device discovery, service enumeration without BT permission — BLOCKED by TCC: state=Unknown, scan cannot start. BUT system_profiler SPBluetoothDataType leaks 8 paired/nearby device MACs + names + RSSI + serial numbers (AirPods SN: LN25N4G4CJ) without any permission.
+- [x] Test CBPeripheralManager — can unprivileged advertise BLE services? — NO: TCC blocks state transition. Cannot advertise without BT permission.
+- [x] Test L2CAP channel operations from unprivileged — BLOCKED: cannot establish connection without TCC BT permission. IOBluetooth.framework hangs on IOBluetoothHostController defaultController (waiting for daemon).
+- [x] Document findings — CoreBluetooth properly gated by TCC. system_profiler bypasses TCC for BT device inventory: controller MAC (10:A1:DA:21:B3:8C), 8 device MACs/names/RSSI, AirPods serial+firmware. WiFi MAC also leaked (10:a1:da:29:ca:f0) via SPAirPortDataType.
 
 ### 33.4 DiskArbitration Unprivileged Disk Operations
 - [ ] Enumerate DiskArbitration framework APIs — mount, unmount, claim, rename
