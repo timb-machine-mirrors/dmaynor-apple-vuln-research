@@ -1,0 +1,6 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 13:30:56.457 Df kernel[0:1037a9] tcp_connection_summary (tcp_usrclosed:3210)[<IPv4-redacted>:52127<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 304145 t_state: FIN_WAIT_1 process: node:84956 Duration: 5.456 sec Conn_Time: 0.006 sec bytes in/out: 7921/3119 pkts in/out: 4/4 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 6.562 ms rttvar: 2.062 ms base rtt: 6 ms so_error: 0 svc/tc: 0 flow: 0xaafcabd6
+2026-03-15 13:30:56.457 Df kernel[0:1037a9] tcp_connection_summary [<IPv4-redacted>:52127<-><IPv4-redacted>:443] interface: en0 (skipped: 0)
+so_gencnt: 304145 t_state: FIN_WAIT_1 process: node:84956 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Disabled
