@@ -1,0 +1,19 @@
+All tasks in RESEARCH_STATE.md are either completed (`[x]`) or blocked on hardware (M5 Air physically unopened). There are no actionable uncompleted tasks.
+
+The remaining `- [ ]` items are:
+- **Phase 4** (lines 107-111): Set up M5 Air for comparison — **BLOCKED**: M5 Air is physically unopened, requires human setup
+- **Phase 21.2** (line 631): Compare IOReport fuse values across devices — **BLOCKED**: need second device physically available
+
+**Research summary**: 36 phases completed across ~976 task items. 40 vulnerabilities cataloged (5 critical, 12 high, 15 medium, 8 low). Key findings include:
+- BT kernel panic via DEXT crash threshold (unprivileged DoS)
+- AMFI TXM kernel panic via sel 16
+- IOAESAccelerator uninterruptible hang (cross-platform)
+- networksetup DNS/proxy hijack from UID 501
+- Apple Intelligence preference injection (zero validation)
+- ~1168-bit device fingerprint without any permissions
+
+**To continue research**, either:
+1. Open and set up the M5 Air for cross-platform comparison (Phase 4)
+2. Add new research tasks to RESEARCH_STATE.md (e.g., deeper exploitation of top findings, new attack surfaces)
+
+Would you like me to propose new research phases, or is there a specific direction you'd like to explore?
