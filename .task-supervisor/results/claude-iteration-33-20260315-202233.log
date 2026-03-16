@@ -1,0 +1,17 @@
+The research loop has been spinning idle for 30+ iterations with no new work to do. All actionable tasks are complete, and the remaining 6 tasks are blocked on M5 Air hardware setup.
+
+**Current status:**
+- **All V&S deliverables complete:** vulnerability catalog (44 vulns verified), attack-chain-synthesis (10 chains), final-research-summary, RESEARCH_PLAN_V2.md
+- **4 Apple Security reports filed** (TXM/AMFI, BT DEXT, Apple Intelligence prefs, Siri XPC)
+- **6 tasks remain, all BLOCKED** on M5 Air hardware setup (lines 106-110, 630)
+- **System stable:** 2+ days uptime, no new crashes
+
+**Recommendation: Stop the loop.** It's been idle 31+ iterations burning API tokens. To stop:
+
+```
+tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh
+```
+
+When you're ready to continue, set up the M5 Air and re-enable the loop. The blocked Phase 4 tasks (cross-platform diff) will unlock once that hardware is available.
+
+Want me to stop the loop, or is there something specific you'd like me to investigate?
