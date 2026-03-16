@@ -65,6 +65,23 @@ The A18 Pro (t8140) is identical silicon to iPhone 16 Pro. MacBook Neo serves as
 3. Apple Intelligence preference injection (CVSS 3.3) — debug keys in prod
 4. Siri XPC crash DoS, 3 services (CVSS 4.0)
 
+## ⚠️ Reports Pending Submission — SRD Prompt-Reporting Requirement
+
+Two fully verified, high-severity reports exist but have NOT been submitted to Apple. Per Apple SRD program rules, confirmed vulnerabilities must be reported promptly. See `docs/srd-compliance.md` for full compliance tracking.
+
+- **Report #5** (`reports/05-networksetup-dns-proxy-hijack.md`): V-036 networksetup confused deputy — unprivileged DNS/proxy/WiFi hijack (CVSS 7.1, High). E2E validated on Neo, 7/7 attack vectors confirmed with scutil --dns. **ACTION: SUBMIT TO APPLE.**
+- **Report #6** (`reports/06-aes-accelerator-kernel-hang.md`): V-003 IOAESAccelerator uninterruptible kernel hang — unkillable zombie, SIGKILL fails, reboot required (CVSS 7.5, High). Confirmed on A18 Pro + M5. **ACTION: SUBMIT TO APPLE.**
+
+## ⚠️ Third-Party Disclosure Required — MediaTek
+
+SRD rules require reporting third-party bugs to the relevant third party. Report #2 (BT DEXT) was sent to Apple but the underlying MT7932 firmware has MediaTek-specific issues requiring disclosure to MediaTek PSIRT (psirt@mediatek.com):
+- `jtag_detect_enable` function in production MT7932 firmware binary (JTAG backdoor risk)
+- `test-driver` entitlement in production DEXT build
+- No firmware image validation in `SendImage` download path (V-004 — no signature, no magic check)
+
+**ACTION: File disclosure with MediaTek PSIRT referencing Apple Report #2.**
+See `docs/srd-compliance.md` for full details.
+
 ## Phase Cap & Loop Status
 
 - **Neo loop:** Phase 36+ of 40 (cap), verification/synthesis tasks in progress
@@ -74,20 +91,20 @@ The A18 Pro (t8140) is identical silicon to iPhone 16 Pro. MacBook Neo serves as
 - **Quality:** 42% HIGH, 26% MEDIUM, 32% LOW in self-directed phases
 - **Output:** 73 custom tools, 150+ findings files, 44 confirmed vulnerabilities (all manually verified)
 
-## Priority Attack Surfaces (Updated 2026-03-15)
+## Priority Attack Surfaces (Updated 2026-03-16)
 
 **Confirmed high-value (reports filed or bugs found):**
-1. MediaTek MT7932 BT — 3 kernel panic vectors, firmware upload path (REPORTED)
+1. MediaTek MT7932 BT — 3 kernel panic vectors, firmware upload path (REPORTED to Apple; MediaTek disclosure PENDING)
 2. Apple Intelligence preferences — 19 injectable prefs, debug keys in prod (REPORTED)
 3. AMFI/TXM — sel 16 panic, bricked Air (REPORTED)
 4. Siri XPC services — 3 crashable services (REPORTED)
-5. networksetup confused deputy — unprivileged DNS/proxy hijack, no auth dialog
+5. networksetup confused deputy — unprivileged DNS/proxy hijack, no auth dialog (REPORT READY — `reports/05-networksetup-dns-proxy-hijack.md`, PENDING SUBMISSION)
+6. IOAESAccelerator — unkillable zombie DoS, cross-platform confirmed (REPORT READY — `reports/06-aes-accelerator-kernel-hang.md`, PENDING SUBMISSION)
 
 **Still under investigation:**
-6. 240 unprotected UserClients (only 7 entitlements gate any)
-7. Exclave framework (16+ services, alwaysonexclavesd unsandboxed root)
-8. 21 DART units (all `dart,t8110` — single bug affects all coprocessors)
-9. IOAESAccelerator — unkillable zombie DoS, cross-platform confirmed
+7. 240 unprotected UserClients (only 7 entitlements gate any)
+8. Exclave framework (16+ services, alwaysonexclavesd unsandboxed root)
+9. 21 DART units (all `dart,t8110` — single bug affects all coprocessors)
 10. ANE DirectPathClient — any app access on Neo (entitlement-gated on Air)
 
 **Deprioritized (properly gated or limited impact):**

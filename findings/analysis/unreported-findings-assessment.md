@@ -1,7 +1,9 @@
 # Unreported Finding Assessment — Apple Report Candidates
 
-## Date: 2026-03-15 (updated V&S.15)
+## Date: 2026-03-15 (updated V&S.15; compliance review 2026-03-16)
 ## Context: 4 reports already filed (V-001 BT panic, V-002 AMFI/TXM panic, V-006 AI prefs, Siri XPC DoS)
+
+> **⚠️ SRD Compliance Note (2026-03-16):** Apple's Security Research Device program requires prompt reporting of all confirmed vulnerabilities. V-036 and V-003 below are fully validated with complete reports (`reports/05-*` and `reports/06-*`) and **must be submitted to Apple immediately**. Delay constitutes non-compliance with SRD reporting requirements. See `docs/srd-compliance.md`.
 
 ---
 

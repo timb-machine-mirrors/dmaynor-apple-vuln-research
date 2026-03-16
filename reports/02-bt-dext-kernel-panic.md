@@ -156,6 +156,20 @@ All three panics show identical backtrace through IOUserServer crash threshold d
 5. Add input validation in `SendImage` before the assertion
 6. IOUserServer should degrade gracefully (disable the driver) instead of panicking the system when a DEXT crash threshold is reached
 
+## Third-Party Disclosure Requirement
+
+> **⚠️ SRD Compliance Note:** This report was submitted to Apple Security Research on 2026-03-14. However, the Apple SRD program requires that bugs found in third-party code also be reported to the relevant third party.
+
+The static analysis of the `AppleSunriseBluetooth` DriverKit extension revealed issues that originate in or are attributable to the MediaTek MT7932 firmware:
+
+| Issue | Description | Recipient |
+|-------|-------------|-----------|
+| `jtag_detect_enable` in production binary | A JTAG debug enable function present in the production MT7932 firmware image suggests a debug/backdoor path left active in shipping hardware | **MediaTek PSIRT** |
+| `test-driver` entitlement in production DEXT | A development-only entitlement (`com.apple.security.test-driver`) shipped in the production AppleSunriseBluetooth DEXT build | **MediaTek / Apple** |
+| No firmware image validation in `SendImage` (V-004) | `structureInputSize=0xFFFFFFFF`, no signature check, no magic byte, only trivial `section_num < 0xB` check in the MediaTek Connac3 firmware download path | **MediaTek PSIRT** |
+
+**Required action:** File a disclosure with MediaTek PSIRT (psirt@mediatek.com) covering the above three items, referencing Apple Report #2 (this report, submitted 2026-03-14) as the parent disclosure context. See `docs/srd-compliance.md` for tracking.
+
 ## Attachments
 
 - `bt_panic.c` — Minimal PoC (10 lines)
