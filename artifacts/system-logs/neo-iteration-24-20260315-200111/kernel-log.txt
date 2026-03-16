@@ -1,0 +1,11 @@
+Timestamp               Ty Process[PID:TID]
+2026-03-15 20:01:17.428 Df kernel[0:1bc5] tcp_connection_summary (tcp_usrclosed:3210)[<IPv6-redacted>:55868<-><IPv6-redacted>:51045] interface: awdl0 (skipped: 0)
+so_gencnt: 467340 t_state: FIN_WAIT_1 process: UniversalControl:866 Duration: 65.598 sec Conn_Time: 0.006 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 0.000 ms rttvar: 25.000 ms base rtt: 3 ms so_error: 0 svc/tc: 0 flow: 0x8e3caac5
+2026-03-15 20:01:17.428 Df kernel[0:1bc5] tcp_connection_summary [<IPv6-redacted>:55868<-><IPv6-redacted>:51045] interface: awdl0 (skipped: 0)
+so_gencnt: 467340 t_state: FIN_WAIT_1 process: UniversalControl:866 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Classic ECN requested
+2026-03-15 20:01:17.429 Df kernel[0:1bc5] tcp_connection_summary (tcp_usrclosed:3210)[<IPv6-redacted>:55867<-><IPv6-redacted>:51044] interface: awdl0 (skipped: 0)
+so_gencnt: 467339 t_state: FIN_WAIT_1 process: UniversalControl:866 Duration: 65.599 sec Conn_Time: 0.007 sec bytes in/out: 0/0 pkts in/out: 0/0 pkt rxmit: 0 ooo pkts: 0 dup bytes in: 0 ACKs delayed: 0 delayed ACKs sent: 0
+rtt: 0.000 ms rttvar: 25.000 ms base rtt: 3 ms so_error: 0 svc/tc: 800 flow: 0xb020eda9
+2026-03-15 20:01:17.429 Df kernel[0:1bc5] tcp_connection_summary [<IPv6-redacted>:55867<-><IPv6-redacted>:51044] interface: awdl0 (skipped: 0)
+so_gencnt: 467339 t_state: FIN_WAIT_1 process: UniversalControl:866 flowctl: 0us (0x) SYN in/out: 1/1 FIN in/out: 0/0 RST in/out: 0/0 AccECN (client/server): Disabled/Classic ECN requested
