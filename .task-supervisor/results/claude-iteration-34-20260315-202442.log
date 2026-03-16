@@ -1,0 +1,14 @@
+The research loop has completed all actionable work. All V&S tasks are done, and the only remaining tasks (Phase 4: M5 Air comparison + IOReport fuse comparison) are blocked waiting for the M5 Air to be physically set up.
+
+**Current status:**
+- **All verification & synthesis complete** — 44 vulnerabilities verified, 10 attack chains analyzed, all deliverables generated
+- **4 reports filed with Apple** (TXM panic, BT DEXT, Apple Intelligence prefs, Siri XPC)
+- **6 tasks remain**, all blocked on M5 Air hardware setup
+- **Loop has been idle 31+ iterations** — recommending stop
+
+The loop should be stopped to save API costs:
+```
+tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh
+```
+
+Want me to stop the loop, or is there new research you'd like to pursue?
