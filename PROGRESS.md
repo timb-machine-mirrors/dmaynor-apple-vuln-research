@@ -2,6 +2,18 @@
 
 ## Timeline
 
+### 2026-03-15 — Diagnostic Triage (no new crashes) — Iteration 26
+
+**V&S.30: Diagnostic Report Triage:**
+- Triaged 5 new diagnostic reports since V&S.29 — all operational, none security-relevant:
+  - **JetsamEvent** (12:52): Memory pressure from tart VM (com.apple.Virtualization.Virtual largest process). 8GB system under heavy VM load. Informational.
+  - **tart disk writes** (16:55): 34.37 GB written over 69177s (~19h) — exceeds 397.68 KB/s threshold. Normal VM I/O.
+  - **Virtualization.VirtualMachine CPU resource** (17:00, 17:31): CPU resource diags from VM workload. Expected.
+  - **spotlightknowledged CPU resource** (16:38, 16:46): ML embedding CPU spikes. Same as V&S.20 triage. Informational.
+- No new crashes. No new security-relevant events. System stable.
+- **All 6 remaining tasks still BLOCKED on M5 Air hardware setup (human action required).**
+- Loop status: All Neo-only actionable tasks exhausted. 729 tasks completed, 44 confirmed vulnerabilities, 4 Apple reports filed, 73 custom tools built.
+
 ### 2026-03-15 — BT DEXT Spontaneous Crash Cascade — Iteration 5 (post-cap)
 
 **V&S.29: BT DEXT Spontaneous Crash Cascade:**
