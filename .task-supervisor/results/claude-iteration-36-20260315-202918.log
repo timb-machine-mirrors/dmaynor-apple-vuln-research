@@ -1,0 +1,19 @@
+The research loop has been spinning idle for 30+ iterations with no new work. All 44 vulnerabilities are verified, all synthesis is done, and the only remaining tasks need M5 Air hardware setup.
+
+**Loop status: Should be stopped.** The loop is burning API tokens with identical clean state checks.
+
+**Recommendation:** Stop the loop now:
+```
+tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh
+```
+
+**Research summary:**
+- **44 confirmed vulnerabilities** (5 Critical, 10 High, 16 Medium, 13 Low), all manually verified
+- **4 reports filed** with Apple Security Research (TXM panic, BT DEXT, AI prefs, Siri XPC)
+- **73 custom tools** built
+- **10 attack chains** synthesized (2 fully confirmed)
+- **Key unreported candidates:** V-036 networksetup DNS/proxy hijack (CVSS 7.1), V-003 IOAESAccelerator hang (CVSS 6.5)
+- **Remaining work:** 6 tasks blocked on M5 Air hardware setup
+- **New since last human check:** 3 spontaneous BT DEXT crashes (SendImage cascade) strengthening V-001 report
+
+The BT DEXT crash artifacts are archived at `artifacts/bt-dext-spontaneous-cascade-mar15/`. Would you like me to stop the loop, or is there specific research you'd like to direct?
