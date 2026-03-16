@@ -1,0 +1,9 @@
+**V&S.60 complete.** No new crashes, system stable at 2d 4:54h uptime.
+
+**Strong recommendation: stop the research loop.** It has run 30+ consecutive identical clean state checks with zero productive work since V&S.29. All 6 remaining tasks require the M5 Air to be physically set up. To stop:
+
+```bash
+tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh
+```
+
+Restart the loop once the M5 Air is configured and ready for comparison testing.
