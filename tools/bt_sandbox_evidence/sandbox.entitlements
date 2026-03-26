@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+      sandbox-exec applies the kernel sandbox externally.
+      The binary itself needs no special entitlements —
+      this mirrors how a sandboxed app's IOKit access works:
+      the restriction is in the kernel, not the caller's entitlements.
+    -->
+    <key>com.apple.security.get-task-allow</key>
+    <false/>
+</dict>
+</plist>

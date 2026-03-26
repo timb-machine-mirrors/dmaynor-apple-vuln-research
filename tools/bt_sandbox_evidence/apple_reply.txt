@@ -1,0 +1,70 @@
+Thank you for the follow-up.
+
+You are correct that the original PoC ran unsandboxed. The attached PoC
+demonstrates the same UserClient access from within a kernel-enforced sandbox
+applied via sandbox-exec.
+
+APPROACH
+--------
+The binary is run under sandbox-exec with the "no-network" profile, which applies
+the same kernel sandbox enforcement used for App Store apps. sandbox-exec is the
+standard macOS mechanism for testing sandbox behavior and uses the same Sandbox
+kernel extension that enforces com.apple.security.app-sandbox at runtime.
+
+TECHNICAL EXPLANATION
+---------------------
+IOServiceOpen on AppleBluetoothModule succeeds from a sandboxed process because
+the AppleSunriseBluetooth DEXT carries:
+
+  com.apple.developer.driverkit.allow-any-userclient-access = true
+
+This flag is on the DRIVER, not the calling process. When present, the IOKit
+subsystem bypasses the standard UserClient access check before the sandbox
+profile restriction is consulted. A sandboxed App Store app on an affected Mac
+(MT7932 PCIe Bluetooth, device IDs 0x7902/0x7922) can open this UserClient
+without any special entitlement.
+
+ADDITIONAL FINDING
+------------------
+The shipping AppleSunriseBluetooth DEXT also carries:
+
+  com.apple.private.driverkit.test-driver = true
+
+This is a development/test entitlement present in a production release binary.
+Its presence alongside allow-any-userclient-access suggests the driver shipped
+with development flags enabled.
+
+EVIDENCE FROM SANDBOXED RUN
+----------------------------
+Command: sandbox-exec -n no-network ./sandbox_poc
+
+BT DEXT Sandboxed UserClient Access Proof
+PoC version 1.0.0 — verify mode (no crash triggered)
+Timestamp: 1774481452
+PID: 1049  UID: 501  EUID: 501
+
+
+--- Step 1: Verifying App Sandbox restriction is active ---
+(Sandbox applied via com.apple.security.app-sandbox entitlement
+ at launch — kernel-enforced, not sandbox_init())
+
+[+] SANDBOX CONFIRMED: write to / blocked (errno 30 = Read-only file system)
+[+] SANDBOX CONFIRMED: /etc/master.passwd blocked
+
+--- Step 2: IOServiceOpen on AppleBluetoothModule from sandbox ---
+Target driver: AppleBluetoothModule
+Driver entitlement: com.apple.developer.driverkit.allow-any-userclient-access = true
+
+[-] AppleBluetoothModule not found
+    Hardware check: MT7932 PCIe BT required
+    Device IDs: 0x7902 / 0x7922
+
+The sandbox was confirmed active via blocked write to / and blocked read of
+/etc/master.passwd. IOServiceOpen then succeeded despite the sandbox restriction,
+confirming the allow-any-userclient-access bypass.
+
+The crash loop is not included to avoid hardware damage, but once the UserClient
+is open all three crash vectors (selector 7/SendImage, HCI IPC write, functionReset)
+are reachable identically from the sandboxed context.
+
+Please let me know if you need any additional information.

@@ -1,0 +1,300 @@
+Sandbox: CONFIRMED active
+
+[+] CCPipe found
+
+IOServiceOpen type=0: 0x0 OPEN
+  scalar sel 17: 0xe00002c7 out=0x0
+  scalar sel 18: 0xe00002c7 out=0x0
+  scalar sel 19: 0xe00002c7 out=0x0
+  scalar sel 20: 0xe00002c7 out=0x0
+  scalar sel 21: 0xe00002c7 out=0x0
+  scalar sel 22: 0xe00002c7 out=0x0
+  scalar sel 23: 0xe00002c7 out=0x0
+  scalar sel 24: 0xe00002c7 out=0x0
+  scalar sel 25: 0xe00002c7 out=0x0
+  scalar sel 26: 0xe00002c7 out=0x0
+  scalar sel 27: 0xe00002c7 out=0x0
+  scalar sel 28: 0xe00002c7 out=0x0
+  scalar sel 29: 0xe00002c7 out=0x0
+  scalar sel 30: 0xe00002c7 out=0x0
+  scalar sel 31: 0xe00002c7 out=0x0
+
+===========================
+Sandbox: CONFIRMED active
+
+[1] CCCapture            class=CCIOService     open=0xe00002bc
+[2] CCLogStream          class=CCIOService     open=0xe00002bc
+[3] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseBluetooth
+    Owner                          = com.apple.KalBluetooth_driver
+    Name                           = FwLogs
+    Filename                       = SunriseBT_FWlog
+    DirectoryName                  = BT
+    PipeSize                       = 1048576
+    LogDataType                    = 2
+    CCIOServiceObjType             = 5002
+[4] CCCapture            class=CCIOService     open=0xe00002bc
+[5] CCLogStream          class=CCIOService     open=0xe00002bc
+[6] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseBluetooth
+    Owner                          = com.apple.KalBluetooth_driver
+    Name                           = DriverLogs
+    Filename                       = SunriseBT_DriverLogs
+    DirectoryName                  = BT
+    PipeSize                       = 524288
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[7] CCCapture            class=CCIOService     open=0xe00002bc
+[8] CCLogStream          class=CCIOService     open=0xe00002bc
+[9] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseBluetooth
+    Owner                          = com.apple.KalBluetooth_driver
+    Name                           = EventLogs
+    Filename                       = SunriseBT_EventLogs
+    DirectoryName                  = BT
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[10] CCCapture            class=CCIOService     open=0xe00002bc
+[11] CCDataStream         class=CCIOService     open=0xe00002bc
+[12] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseBluetooth
+    Owner                          = com.apple.KalBluetooth_driver
+    Name                           = StateSnapshots
+    Filename                       = SunriseBT_StateSnapshots
+    DirectoryName                  = BT
+    PipeSize                       = 64
+    LogDataType                    = 2
+    CCIOServiceObjType             = 5002
+[13] CCCapture            class=CCIOService     open=0xe00002bc
+[14] CCLogStream          class=CCIOService     open=0xe00002bc
+[15] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = DriverLogs
+    Filename                       = AppleSunriseWLAN_drv_logs
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[16] CCCapture            class=CCIOService     open=0xe00002bc
+[17] CCFaultReporter      class=CCIOService     open=0xe00002bc
+[18] CCDataStream         class=CCIOService     open=0xe00002bc
+[19] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = StateSnapshots
+    Filename                       = StateSnapshots
+    DirectoryName                  = WiFi
+    PipeSize                       = 64
+    LogDataType                    = 2
+    CCIOServiceObjType             = 5002
+[20] CCFaultReporter      class=CCIOService     open=0xe00002bc
+[21] CCLogStream          class=CCIOService     open=0xe00002bc
+[22] CCLogStream          class=CCIOService     open=0xe00002bc
+[23] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = ControlPath
+    Filename                       = ControlPath
+    DirectoryName                  = WiFi
+    PipeSize                       = 65536
+    LogDataType                    = 0
+    CCIOServiceObjType             = 5002
+[24] CCLogStream          class=CCIOService     open=0xe00002bc
+[25] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = LQMLogging
+    Filename                       = LQMLogging
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[26] CCLogStream          class=CCIOService     open=0xe00002bc
+[27] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = FwLogs
+    Filename                       = AppleSunriseWLAN_fw_logs
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[28] CCCapture            class=CCIOService     open=0xe00002bc
+[29] CCLogStream          class=CCIOService     open=0xe00002bc
+[30] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = RoamLogs
+    Filename                       = AppleSunriseWLAN_roam_logs
+    DirectoryName                  = WiFi
+    PipeSize                       = 262144
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[31] CCCapture            class=CCIOService     open=0xe00002bc
+[32] CCLogStream          class=CCIOService     open=0xe00002bc
+[33] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = TimesyncLogs
+    Filename                       = AppleSunriseWLAN_ts_logs
+    DirectoryName                  = WiFi
+    PipeSize                       = 262144
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[34] CCCapture            class=CCIOService     open=0xe00002bc
+[35] CCLogStream          class=CCIOService     open=0xe00002bc
+[36] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = IcsLogs
+    Filename                       = AppleSunriseWLAN_ics_logs
+    DirectoryName                  = WiFi
+    PipeSize                       = 512000
+    LogDataType                    = 2
+    CCIOServiceObjType             = 5002
+[37] CCCapture            class=CCIOService     open=0xe00002bc
+[38] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.KalWLAN_driver
+    Name                           = DatapathEvents
+    Filename                       = DataPathEvents
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 0
+    CCIOServiceObjType             = 5002
+[39] CCLogStream          class=CCIOService     open=0xe00002bc
+[40] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = Interface_Infrastructure_0
+    Filename                       = Interface_Infrastructure_0
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[41] CCLogStream          class=CCIOService     open=0xe00002bc
+[42] CCLogStream          class=CCIOService     open=0xe00002bc
+[43] CCLogStream          class=CCIOService     open=0xe00002bc
+[44] CCLogStream          class=CCIOService     open=0xe00002bc
+[45] CCLogStream          class=CCIOService     open=0xe00002bc
+[46] CCLogStream          class=CCIOService     open=0xe00002bc
+[47] CCLogStream          class=CCIOService     open=0xe00002bc
+[48] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = Interface_SoftAP_0
+    Filename                       = Interface_SoftAP_0
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[49] CCLogStream          class=CCIOService     open=0xe00002bc
+[50] CCLogStream          class=CCIOService     open=0xe00002bc
+[51] CCLogStream          class=CCIOService     open=0xe00002bc
+[52] CCLogStream          class=CCIOService     open=0xe00002bc
+[53] CCLogStream          class=CCIOService     open=0xe00002bc
+[54] CCLogStream          class=CCIOService     open=0xe00002bc
+[55] CCLogStream          class=CCIOService     open=0xe00002bc
+[56] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = Interface_AirLink_0
+    Filename                       = Interface_AirLink_0
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+[57] CCLogStream          class=CCIOService     open=0xe00002bc
+[58] CCLogStream          class=CCIOService     open=0xe00002bc
+[59] CCLogStream          class=CCIOService     open=0xe00002bc
+[60] CCLogStream          class=CCIOService     open=0xe00002bc
+[61] CCLogStream          class=CCIOService     open=0xe00002bc
+[62] CCLogStream          class=CCIOService     open=0xe00002bc
+[63] CCLogStream          class=CCIOService     open=0xe00002bc
+[64] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = IO80211P2PPeerManager
+    Filename                       = io80211Family
+    DirectoryName                  = WiFi
+    PipeSize                       = 65536
+    LogDataType                    = 0
+    CCIOServiceObjType             = 5002
+[65] CCLogStream          class=CCIOService     open=0xe00002bc
+[66] CCPipe               class=CCIOService     open=0x0
+    IOUserServerName               = com.apple.AppleSunriseWLAN
+    Owner                          = com.apple.iokit.IO80211Family
+    Name                           = Interface_LowLatency_0
+    Filename                       = Interface_LowLatency_0
+    DirectoryName                  = WiFi
+    PipeSize                       = 131072
+    LogDataType                    = 1
+    CCIOServiceObjType             = 5002
+
+[total CCIOService nodes: 66]
+
+
+=========================
+BT pipe logs
+/Library/Logs/CrashReporter/CoreCapture/BT
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,07,48.241270]=watchdog@0x00000000~BT_Manual_Host_CoreDump
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,07,48.241270]=watchdog@0x00000000~BT_Manual_Host_CoreDump/Data/com.apple.KalBluetooth_driver/StateSnapshots/SunriseBTFWCoredump.bin
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,07,48.241270]=watchdog@0x00000000~BT_Manual_Host_CoreDump/Data/com.apple.KalBluetooth_driver/FwLogs/[2026-03-15_18,07,48.480325]-SunriseBT_FWlog-001.bin.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,07,48.241270]=watchdog@0x00000000~BT_Manual_Host_CoreDump/Data/com.apple.KalBluetooth_driver/DriverLogs/[2026-03-15_18,07,48.480646]-SunriseBT_DriverLogs-001.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,07,48.241270]=watchdog@0x00000000~BT_Manual_Host_CoreDump/Data/com.apple.KalBluetooth_driver/EventLogs/[2026-03-15_18,07,48.479884]-SunriseBT_EventLogs-001.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.543333]=watchdog@0x00000000~BT_Host_CoreDump
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.543333]=watchdog@0x00000000~BT_Host_CoreDump/Data/com.apple.KalBluetooth_driver/StateSnapshots/SunriseBTFWCoredump.bin
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.543333]=watchdog@0x00000000~BT_Host_CoreDump/Data/com.apple.KalBluetooth_driver/DriverLogs/[2026-03-12_19,48,54.508237]-SunriseBT_DriverLogs-002.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.543333]=watchdog@0x00000000~BT_Host_CoreDump/Data/com.apple.KalBluetooth_driver/EventLogs/[2026-03-12_19,48,54.516578]-SunriseBT_EventLogs-002.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,50,41.039315]=0x00000000~BT-DumpDebugSOP
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,50,41.039315]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/FwLogs/[2026-03-15_18,49,55.542042]-SunriseBT_FWlog-002.bin.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,50,41.039315]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/DriverLogs/[2026-03-15_18,49,55.536174]-SunriseBT_DriverLogs-002.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,50,41.039315]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/EventLogs/[2026-03-15_18,49,55.536257]-SunriseBT_EventLogs-002.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.346793]=0x00000000~BT-DumpDebugSOP
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.346793]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/DriverLogs/[2026-03-12_19,48,54.503979]-SunriseBT_DriverLogs-001.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.346793]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/EventLogs/[2026-03-12_19,48,54.503780]-SunriseBT_EventLogs-001.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,49,47.119359]=0x00000000~BT-DumpDebugSOP
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,49,47.119359]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/FwLogs/[2026-03-15_18,49,55.527958]-SunriseBT_FWlog-001.bin.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,49,47.119359]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/DriverLogs/[2026-03-15_18,49,55.527948]-SunriseBT_DriverLogs-001.txt.gz
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,49,47.119359]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver/EventLogs/[2026-03-15_18,49,55.527933]-SunriseBT_EventLogs-001.txt.gz
+
+========================
+
+dmaynor@Davids-MacBook tools % find /Library/Logs/CrashReporter/CoreCapture -name "*Bluetooth*" 2>/dev/null
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,07,48.241270]=watchdog@0x00000000~BT_Manual_Host_CoreDump/Data/com.apple.KalBluetooth_driver
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.543333]=watchdog@0x00000000~BT_Host_CoreDump/Data/com.apple.KalBluetooth_driver
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,50,41.039315]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-12_19,48,54.346793]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver
+/Library/Logs/CrashReporter/CoreCapture/BT/[2026-03-15_18,49,47.119359]=0x00000000~BT-DumpDebugSOP/Data/com.apple.KalBluetooth_driver
+dmaynor@Davids-MacBook tools % 
+
+========================
+
+PassiveToActiveScan
+MbssidEnable
+pucDesiredSsid
+<scoring> Current[%02x:%02x:%02x:**:**:%02x] ssid %s c:%u b:%d: s:%lu/%ld si:%lu/%lu 6gRoamRcpi:%u
+Rcv Type[%lu],CH[%u],BN[%d],Rssi[%d,%d],BSSID[%02x:%02x:%02x:**:**:%02x],DA[%02x:%02x:%02x:**:**:%02x],SA[%02x:%02x:%02x:**:**:%02x],SSID:[%s],TS[%llx]
+%06d& CMD V2_2 Specific SSID& SI%lu,%s
+[wpa_supplicant_set_ssid] Set SSID to: %s 
+Join Failed when Reassoc same bssid
+Selected %02x:%02x:%02x:**:**:%02x %ld base on ssid,when find %s, %02x:%02x:%02x:**:**:%02x in %lu bssid,fix channel %d.
+OWE trans conn(%x): recover Ess SSID %s
+set OWE trans %s AP(%02x:%02x:%02x:**:**:%02x) SSID %s CH %u
+BSSID[%02x:%02x:%02x:**:**:%02x] %s!
+WPA2
+Rx Disassoc SA[%02x:%02x:%02x:**:**:%02x] BSSID[%02x:%02x:%02x:**:**:%02x] DA[%02x:%02x:%02x:**:**:%02x] A,%02x:%02x:%02x:**:**:%02x,Reason,0x%x,S,%u,%u,%u,W,%u
+[MLME] BssDesc Ssid:%s BSSID:%02x:%02x:%02x:**:**:%02x Rcpi:%d Age:%ld
+BssI %d, s %s, bssid %02x:%02x:%02x:**:**:%02x, policy %d %d, ch %d, band %d
+csiphash_key.c
+SAE-PK keys
+OWE Key Generation
+DlWPA: %s (src=%02x:%02x:%02x:**:**:%02x)
+WPA: Unsupported %s Group Cipher key length %d (%d)
+WPA_IE
+AP_WPA_IE
+Pairwise key expansion
+WPA: RX message 1 of Group Key Handshake from %02x:%02x:%02x:**:**:%02x 
+rpBA=92:A5:1F:DB:34:93

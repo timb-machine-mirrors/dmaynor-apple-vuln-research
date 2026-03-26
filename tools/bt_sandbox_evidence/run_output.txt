@@ -1,0 +1,20 @@
+BT DEXT Sandboxed UserClient Access Proof
+PoC version 1.0.0 — verify mode (no crash triggered)
+Timestamp: 1774481452
+PID: 1049  UID: 501  EUID: 501
+
+
+--- Step 1: Verifying App Sandbox restriction is active ---
+(Sandbox applied via com.apple.security.app-sandbox entitlement
+ at launch — kernel-enforced, not sandbox_init())
+
+[+] SANDBOX CONFIRMED: write to / blocked (errno 30 = Read-only file system)
+[+] SANDBOX CONFIRMED: /etc/master.passwd blocked
+
+--- Step 2: IOServiceOpen on AppleBluetoothModule from sandbox ---
+Target driver: AppleBluetoothModule
+Driver entitlement: com.apple.developer.driverkit.allow-any-userclient-access = true
+
+[-] AppleBluetoothModule not found
+    Hardware check: MT7932 PCIe BT required
+    Device IDs: 0x7902 / 0x7922
