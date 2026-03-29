@@ -12,8 +12,19 @@
 *.key
 *.pem
 
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Compiled artifacts
+*.o
+*.dSYM/
+
 # Claude local state
 .claude/ralph-loop.local.md
+.remember/
 
 # Loop runtime files
 logs/
