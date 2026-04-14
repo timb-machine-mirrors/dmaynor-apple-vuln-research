@@ -1,0 +1,505 @@
+=== IOKit registry summary ===
+  40     | |   |       |   | |     "CFBundleIdentifier" = "com.apple.AppleSunriseWLAN"
+  37     | |   |   |       "IOClass" = "IODARTMapper"
+  37     | |   |   |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+  30     | |   |       |   |   "IOClass" = "DCPEndpointV2"
+  30     | |   |       |   |   "CFBundleIdentifier" = "com.apple.driver.AppleDCP"
+  29     | |   |       |   | |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+  29     | |   |       |   | |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+  29     | |   |       |   | |     "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+  28     | |   |       |   | |     "IOClass" = "CCLogStream"
+  21     | |   |   |   "IOClass" = "AppleT8110DART"
+  21     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+  21     | |   |       |     |   "CFBundleIdentifier" = "com.apple.driver.AppleDCP"
+  21     | |   |           "IOClass" = "IODARTMapper"
+  21     | |   |           "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+  17     | |   |       |   | |   "CFBundleIdentifier" = "com.apple.AppleSunriseWLAN"
+  16     | |   |       |   |       "CFBundleIdentifier" = "com.apple.AppleSunriseWLAN"
+  14     | |   |       |   |       "IOClass" = "IOUserUserClient"
+  13     | |   |       |   | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+  13     | |   |       |   | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+  13     | |   |       |   | |   "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+  12     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleA7IOP-ASCWrap-v6"
+  12     | |   |       |   | |   "IOClass" = "CCLogPipe"
+  11     | |   |   |   "IOClass" = "AppleASCWrapV6"
+  11     | |   |       |   | |     "IOClass" = "IOUserUserClient"
+  11     | |   |       |   "IOClass" = "RTBuddy"
+  11     | |   |       |   "CFBundleIdentifier" = "com.apple.driver.RTBuddy"
+   9     | |   |       |   |     "CFBundleIdentifier" = "com.apple.AppleSunriseWLAN"
+   9     | |   |       |         "CFBundleIdentifier" = "com.apple.driver.AppleDCP"
+   8     | |       "CFBundleIdentifier" = "com.apple.driver.AppleARMPlatform"
+   7     | |   |   | |   "IOClass" = "AudioDMAChannel"
+   7     | |   |   |   |   "IOClass" = "AppleIOPADMAStream"
+   7     | |   |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleIOPADMAStream"
+   7     | |   |       |   |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   7     | |   |       |   |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   7     | |   |       |   |     "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+   7     | |   |           | |   "CFBundleIdentifier" = "com.apple.AppleSunriseBluetooth"
+   7     | |   |           |     "CFBundleIdentifier" = "com.apple.AppleSunriseBluetooth"
+   7     | |   |           |       "IOClass" = "IOUserUserClient"
+   7     | |   |           |       "CFBundleIdentifier" = "com.apple.AppleSunriseBluetooth"
+   6     | |   |       |   |     "IOClass" = "CCCapture"
+   6     | |       "IOClass" = "AppleARMCPU"
+   5     | |   |   |       |   "CFBundleIdentifier" = "com.apple.driver.AppleEmbeddedAudio"
+   5     | |   |       | |   "IOClass" = "RTBuddyService"
+   5     | |   |       | |   "CFBundleIdentifier" = "com.apple.driver.RTBuddy"
+   5     | |   |       |   |       |       |       "IOClass" = "AppleAPFSVolumeBSDClient"
+   5     | |   |       |   |       |       |       "CFBundleIdentifier" = "com.apple.filesystems.apfs"
+   5     | |   |       "IOClass" = "AppleT8101GPIOIC"
+   5     | |   |       "CFBundleIdentifier" = "com.apple.driver.AppleGPIOICController"
+   5     | |   |           |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   5     | |   |           |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   5     | |   |           |     "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+   4     | |   |       |   | |   "IOClass" = "IOUserNetworkWLAN"
+   4     | |   |       |   |   "IOClass" = "AppleSPU"
+   4     | |   |       |   |   "CFBundleIdentifier" = "com.apple.driver.AppleSPU"
+   4     | |   |       |     |       "CFBundleIdentifier" = "com.apple.driver.DCPAVFamilyProxy"
+   4     | |   |       |             "CFBundleIdentifier" = "com.apple.driver.DCPDPFamilyProxy"
+   4     | |   |       "CFBundleIdentifier" = "com.apple.driver.SecureRTBuddyProxy"
+   4     | |   |           | |   "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   4     | |   |           | |   "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   4     | |   |           | |   "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+   4     | |   |           | |     "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   4     | |   |           | |     "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   4     | |   |           | |     "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+   4     | |   |           | |     "CFBundleIdentifier" = "com.apple.AppleSunriseBluetooth"
+   4     | |   |           |     "IOClass" = "CCCapture"
+   3     | |   |   |   "IOClass" = "AudioDMAController"
+   3     | |   |   |   "IOClass" = "AppleSPMIController"
+   3     | |   |   |   "IOClass" = "AppleSamsungSerial"
+   3     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AudioDMAController-T8140"
+   3     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleSPMI"
+   3     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleSamsungSerial"
+   3     | |   |   |       |   "IOClass" = "AppleExternalSecondaryAudio"
+   3     | |   |     |   "IOClass" = "AudioDMAChannel"
+   3     | |   |     |     "IOClass" = "AppleOnboardSerialBSDClient"
+   3     | |   |     |     "CFBundleIdentifier" = "com.apple.driver.AppleOnboardSerial"
+   3     | |   |       |   | |   "IO80211APIUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="IO80211APIUserClient"}
+   3     | |   |       |   | |     "IOClass" = "IOSkywalkNetworkBSDClient"
+   3     | |   |       |   | |     "CFBundleIdentifier" = "com.apple.iokit.IOSkywalkFamily"
+   3     | |   |       |   |       |       | |     "IOClass" = "AppleAPFSVolumeBSDClient"
+   3     | |   |       |   |       |       | |     "CFBundleIdentifier" = "com.apple.filesystems.apfs"
+   3     | |   |       |     "IOClass" = "RTBuddyService"
+   3     | |   |       |     "CFBundleIdentifier" = "com.apple.driver.RTBuddy"
+   3     | |   |       |             "CFBundleIdentifier" = "com.apple.driver.DCPAVFamilyProxy"
+   3     | |   |       "IOClass" = "SecureRTBuddyProxy"
+   3     | |   |       "CFBundleIdentifier" = "com.apple.driver.DCPAVFamilyProxy"
+   3     | |   |           | |   "UserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="AppleSunriseBluetoothIPCClient"}
+   3     | |   |           | |   "IOClass" = "IOUserService"
+   3     | |   |           | |   "IOClass" = "CCLogPipe"
+   3     | |   |           | |     "IOClass" = "CCLogStream"
+   3     | |   |           "IOClass" = "IOSerialBSDClient"
+   3     | |   |           "CFBundleIdentifier" = "com.apple.iokit.IOSerialFamily"
+   3     | |     |   |   "IOMatchedPersonality" = {"IOClass"="AppleUserHIDEventService","CFBundleIdentifier"="com.apple.AppleUserHIDDrivers","IOProviderClass"="IOHIDInterface","PrimaryVendorEvents"=(4279500801,4279500802,4279500803,4278976525),"IOUserServerCDHash"="c1badb5e4e763e72bf6d740edbf3ecb9ef603171","IOProbeScore"=1,"IOUserServerName"="com.apple.driverkit.AppleUserHIDDrivers","DeviceUsagePairs"=({"DeviceUsagePage"=65280,"DeviceUsage"=35}),"HIDDefaultBehavior"="","kOSBundleDextUniqueIdentifier"=<b796d15d9354eae826f370c78da5a69a0107352f2c064353231d0efec890df26>,"CFBundleIdentifierKernel"="com.apple.iokit.IOHIDFamily","IOUserServerOneProcess"=Yes,"IOUserClass"="AppleUserHIDEventDriver"}
+   3     | |     |   |   "IOClass" = "AppleUserHIDEventService"
+   3     | |     |   |   "CFBundleIdentifier" = "com.apple.AppleUserHIDDrivers"
+   2     | | |   "CFBundleIdentifier" = "com.apple.iokit.IOHIDFamily"
+   2     | | |     "IOClass" = "CoreAnalyticsMessenger"
+   2     | |   |   |   "IOClass" = "IOPAudioController"
+   2     | |   |   |   "IOClass" = "AppleS5L8940XI2CController"
+   2     | |   |   |   "IOClass" = "AppleCLCD2"
+   2     | |   |   |   "CFBundleIdentifier" = "com.apple.iokit.IOPAudioDriverFamily"
+   2     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleS5L8940XI2C"
+   2     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleMobileDispH17P-DCP"
+   2     | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleDisplayCrossbar"
+   2     | |   |   |       |   "IOClass" = "AppleSecondaryAudio"
+   2     | |   |       |   |       | |     "IOClass" = "IOMediaBSDClient"
+   2     | |   |       |   |       | |     "CFBundleIdentifier" = "com.apple.iokit.IOStorageFamily"
+   2     | |   |       |   |       |   |   "IOClass" = "AppleAPFSContainerScheme"
+   2     | |   |       |   |       |   |   "CFBundleIdentifier" = "com.apple.filesystems.apfs"
+   2     | |   |       |   |       |     |     "IOClass" = "AppleAPFSMediaBSDClient"
+   2     | |   |       |   |       |     |     "CFBundleIdentifier" = "com.apple.filesystems.apfs"
+   2     | |   |       |   |       |       |   "IOClass" = "AppleAPFSContainer"
+   2     | |   |       |   |       |       |   "CFBundleIdentifier" = "com.apple.filesystems.apfs"
+   2     | |   |       |   |       |               "IOClass" = "AppleAPFSVolumeBSDClient"
+   2     | |   |       |   |       |               "CFBundleIdentifier" = "com.apple.filesystems.apfs"
+   2     | |   |       |   |       "IOClass" = "CCLogStream"
+   2     | |   |       |   |       "CoreCaptureLogPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCLogPipeUserClient"}
+   2     | |   |       |   |       "CoreCaptureDataPipeUserClientProperties" = {"IOClass"="IOUserUserClient","IOUserClass"="CCDataPipeUserClient"}
+   2     | |   |       |   |       "CoreCaptureCaptureProperties" = {"IOClass"="CCCapture","IOUserClass"="CCCapture"}
+   2     | |   |       |   |       "CFBundleIdentifier" = "com.apple.driver.AppleSMC"
+   2     | |   |       |     |       "IOClass" = "DCPAVControllerProxy"
+   2     | |   |       |       "IOClass" = "AppleSEPXARTService"
+   2     | |   |       |       "IOClass" = "AGXFirmwareKextG16RTBuddy"
+   2     | |   |       |       "CFBundleIdentifier" = "com.apple.driver.AppleSEPManager"
+   2     | |   |       |       "CFBundleIdentifier" = "com.apple.AGXFirmwareKextG17PRTBuddy"
+   2     | |   |       |           "IOClass" = "AOPAudioService"
+   2     | |   |       |           "CFBundleIdentifier" = "com.apple.driver.AOPAudio2"
+   2     | |   |       |             "IOClass" = "DCPDPControllerProxy"
+   2     | |   |       |             "IOClass" = "AppleDCPDPTXRemoteHDCPInterfaceProxy"
+   2     | |   |       |             "IOClass" = "AFKLocalMemoryDescriptorManager"
+   2     | |   |       |             "CFBundleIdentifier" = "com.apple.driver.AppleFirmwareKit"
+   2     | |   |       |             "CFBundleIdentifier" = "com.apple.driver.AppleDCPDPTXProxy"
+   2     | |   |       "IOClass" = "DCPAVAudioDMADelegate"
+   2     | |   |       "IOClass" = "AppleJPEGDriver"
+   2     | |   |       "IOClass" = "AppleDCPExpert"
+   2     | |   |       "CFBundleIdentifier" = "com.apple.driver.AppleJPEGDriver"
+   2     | |   |       "CFBundleIdentifier" = "com.apple.driver.AppleDCP"
+   2     | |   |         |   |   "IOClass" = "AppleHIDTransportHIDDevice"
+   2     | |   |         |   |   "CFBundleIdentifier" = "com.apple.driver.AppleHIDTransport"
+   2     | |   |             "IOClass" = "RTBuddyService"
+   2     | |   |             "CFBundleIdentifier" = "com.apple.driver.RTBuddy"
+   2     | |     "IOClass" = "AppleBSDKextStarter"
+   2     | |     "CFBundleIdentifier" = "com.apple.iokit.IOAVBFamily"
+   2     | |     "CFBundleIdentifier" = "com.apple.driver.AppleBSDKextStarter"
+   2     | |     "CFBundleIdentifier" = "com.apple.driver.AppleARMPlatform"
+   1     | | | | |   "IOClass" = "IOTimeSyncgPTPManager"
+   1     | | | | |   "CFBundleIdentifier" = "com.apple.plugin.IOgPTPPlugin"
+   1     | | | |   "IOCompatibilityProperties" = {"IOName"="display","IOClass"="IOPCIDevice","class-code"=<00000300>,"model"=<"Unknown Unknown">,"device-id"=<10680000>,"vendor-id"=<02100000>,"revision-id"=<00000000>,"subsystem-id"=<00000000>}
+   1     | | | |   "IOClass" = "IOTimeSyncClockManager"
+   1     | | | |   "IOClass" = "AppleImage4"
+   1     | | | |   "CFBundleIdentifier" = "com.apple.security.AppleImage4"
+   1     | | | |   "CFBundleIdentifier" = "com.apple.iokit.IOTimeSyncFamily"
+   1     | | | |     "IOCompatibilityProperties" = {"IOClass"="IOFramebuffer","IOName"="IOFB","ParentIndex"=0}
+   1     | | |   "IOClass" = "IOTimeSyncRootService"
+   1     | | |   "IOClass" = "IOSurfaceRoot"
+   1     | | |   "IOClass" = "IOReportHub"
+   1     | | |   "IOClass" = "IONetworkStack"
+   1     | | |   "IOClass" = "IOKitRegistryCompatibility"
+   1     | | |   "IOClass" = "IOHIDSystem"
+   1     | | |   "IOClass" = "IOHIDResource"
+   1     | | |   "IOClass" = "IOHIDPowerSourceController"
+   1     | | |   "IOClass" = "IOBluetoothHCIController"
+   1     | | |   "IOClass" = "H1xANELoadBalancer"
+   1     | | |   "IOClass" = "EndpointSecurityDriver"
+   1     | | |   "IOClass" = "CoreAnalyticsHub"
+   1     | | |   "IOClass" = "com_apple_filesystems_lifs"
+   1     | | |   "IOClass" = "com_apple_driver_FairPlayIOKit"
+   1     | | |   "IOClass" = "CCLogPipe"
+   1     | | |   "IOClass" = "BootPolicy"
+   1     | | |   "IOClass" = "AppleSystemPolicy"
+   1     | | |   "IOClass" = "AppleSunriseHALDevice"
+   1     | | |   "IOClass" = "AppleKeyStore"
+   1     | | |   "IOClass" = "AppleGCResource"
+   1     | | |   "IOClass" = "AppleCredentialManager"
+   1     | | |   "Entries" = ({"IOName"="display","IOClass"="IOPCIDevice","class-code"=<00000300>,"model"=<"Unknown Unknown">,"device-id"=<10680000>,"vendor-id"=<02100000>,"revision-id"=<00000000>,"subsystem-id"=<00000000>},{"IOClass"="IOFramebuffer","IOName"="IOFB","ParentIndex"=0},{"IOName"="IOAccelerator","CFBundleIdentifier"="com.unknown.bundle","ParentIndex"=0,"IOClass"="IOAccelerator","PerformanceStatistics"={"vramFreeBytes"=15728640},"IOGLBundleName"="AppleMetalGLRenderer","MetalPluginName"="AGXMetalA12","VRAM,totalMB"=16384},{"IOClass"="IOService","IOName"="platform","IOPath"="IODeviceTree:/efi/platform","system-id"=<dc31d7e0351aea58b1b44cfc314aa1e6>},{"IOClass"="IOService","IOName"="memory","compat-dimm-serial-number"=<"0x01234567","0x76543210">,"IOPath"="IODeviceTree:/memory"})
+   1     | | |   "CFBundleIdentifier" = "com.apple.security.BootPolicy"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.IOTimeSyncFamily"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.IOSurface"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.IOReportFamily"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.IONetworkingFamily"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.IOKitRegistryCompatibility"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.IOBluetoothFamily"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.EndpointSecurity"
+   1     | | |   "CFBundleIdentifier" = "com.apple.iokit.CoreAnalyticsFamily"
+   1     | | |   "CFBundleIdentifier" = "com.apple.filesystems.lifs"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.IOHIDPowerSource"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.FairPlayIOKit"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.AppleSyntheticGameController"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.AppleSunrise"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.AppleSEPKeyStore"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.AppleH16ANEInterface"
+   1     | | |   "CFBundleIdentifier" = "com.apple.driver.AppleCredentialManager"
+   1     | | |   "CFBundleIdentifier" = "com.apple.AppleSystemPolicy"
+   1     | | |     "IOClass" = "CCLogStream"
+   1     | | |     "IOClass" = "CCCapture"
+   1     | | |       |   "IOMatchedPersonality" = {"IOClass"="AppleUserHIDEventService","CFBundleIdentifier"="com.apple.AppleUserHIDDrivers","IOProviderClass"="IOHIDInterface","PrimaryVendorEvents"=(4279500801,4279500802,4279500803,4278976525),"IOUserServerCDHash"="c1badb5e4e763e72bf6d740edbf3ecb9ef603171","IOProbeScore"=1,"IOUserServerName"="com.apple.driverkit.AppleUserHIDDrivers","DeviceUsagePairs"=({"DeviceUsagePage"=65280,"DeviceUsage"=35}),"HIDDefaultBehavior"="","kOSBundleDextUniqueIdentifier"=<b796d15d9354eae826f370c78da5a69a0107352f2c064353231d0efec890df26>,"CFBundleIdentifierKernel"="com.apple.iokit.IOHIDFamily","IOUserServerOneProcess"=Yes,"IOUserClass"="AppleUserHIDEventDriver"}
+   1     | | |       |   "IOClass" = "AppleUserHIDEventService"
+   1     | | |       |   "CFBundleIdentifier" = "com.apple.AppleUserHIDDrivers"
+   1     | | |       "IOCompatibilityProperties" = {"IOName"="IOAccelerator","CFBundleIdentifier"="com.unknown.bundle","ParentIndex"=0,"IOClass"="IOAccelerator","PerformanceStatistics"={"vramFreeBytes"=15728640},"IOGLBundleName"="AppleMetalGLRenderer","MetalPluginName"="AGXMetalA12","VRAM,totalMB"=16384}
+   1     | |   | | |   "IOClass" = "H11ANEIn"
+   1     | |   | | |   "CFBundleIdentifier" = "com.apple.driver.AppleH16ANEInterface"
+
+=== Mach bootstrap services ===
+PID	Status	Label
+-	0	com.apple.SafariHistoryServiceAgent
+1208	0	com.apple.progressd
+-	0	com.apple.enhancedloggingd
+1083	0	com.apple.cloudphotod
+1164	0	com.apple.MENotificationService
+1259	0	com.apple.Finder
+983	0	com.apple.homed
+1300	0	com.apple.dataaccess.dataaccessd
+-	0	com.apple.quicklook
+-	0	com.apple.parentalcontrols.check
+1126	0	com.apple.mediaremoteagent
+1171	0	com.apple.FontWorker
+1074	0	com.apple.bird
+-	0	com.apple.amp.mediasharingd
+2352	-9	com.apple.knowledgeconstructiond
+1441	0	com.apple.inputanalyticsd
+-	0	com.apple.familycontrols.useragent
+-	0	com.apple.AssetCache.agent
+1069	0	com.apple.GameController.gamecontrolleragentd
+1404	0	com.apple.universalaccessAuthWarn
+-	0	com.apple.UserPictureSyncAgent
+973	0	com.apple.nsurlsessiond
+1519	0	com.apple.devicecheckd
+-	0	com.apple.syncservices.uihandler
+1153	0	com.apple.iconservices.iconservicesagent
+1056	0	com.apple.diagnosticextensionsd
+1507	0	com.apple.intelligenceplatformd
+1323	0	com.apple.SafariBookmarksSyncAgent
+-	0	com.apple.cmio.LaunchCMIOUserExtensionsAgent
+-	0	com.apple.LinkedNotesUIService
+1518	0	com.apple.ndoagent
+1232	0	com.apple.wallpaper.agent
+-	0	com.apple.bookassetd
+-	0	com.apple.ManagedClientAgent.agent
+1151	0	com.apple.localizationswitcherd
+-	0	com.apple.screensharing.agent
+1440	0	com.apple.commerce
+-	0	com.apple.AddressBook.SourceSync
+-	0	com.apple.installerauthagent
+-	0	com.apple.languageassetd
+-	0	com.apple.familynotificationd
+1014	0	com.apple.ManagedSettingsAgent
+997	0	com.apple.photolibraryd
+-	0	com.apple.xpc.otherbsd
+-	0	com.apple.sysdiagnose_agent
+4355	0	com.apple.ThreadCommissionerService
+1663	0	com.apple.tipsd
+1683	0	com.apple.stickersd
+1132	0	com.apple.bluetoothuserd
+-	0	com.apple.timezoneupdates.tznotify
+1398	0	com.apple.TextInputMenuAgent
+-	0	com.apple.bluetoothUIServer
+-	0	com.apple.accessibility.LiveTranscriptionAgent
+-	0	com.apple.assistant_service
+1245	0	application.com.apple.Terminal.1152921500311914150.1152921500311914155
+-	0	com.apple.MRTa
+968	0	com.apple.CommCenter
+977	0	com.apple.trustd.agent
+-	0	com.apple.mdworker.mail
+25886	0	com.apple.mdworker.shared.0E000000-0000-0000-0000-000000000000
+25938	0	com.apple.mdworker.shared.04000000-0000-0000-0000-000000000000
+-	0	com.apple.appkit.xpc.ColorSampler
+25940	0	com.apple.mdworker.shared.02000000-0400-0000-0000-000000000000
+873	0	com.apple.cfprefsd.xpc.agent
+-	0	com.apple.coreimportd
+17438	0	com.apple.mdworker.shared.0F000000-0100-0000-0000-000000000000
+-	0	com.apple.CoreDevice.remotepairingd
+980	0	com.apple.TrustedPeersHelper
+-	0	com.apple.cvmsCompAgent3600_arm64_1
+-	0	com.apple.DataDetectorsLocalSources
+-	0	com.apple.unmountassistant.useragent
+-	0	com.apple.facetimemessagestored
+-	0	com.apple.AutoFillPanel
+-	0	com.apple.peopled
+-	0	com.apple.remotecompositorclientd
+-	0	com.apple.PosterBoard
+1092	0	com.apple.replicatord
+1109	0	com.apple.keyboardservicesd
+1024	0	com.apple.accessibility.axassetsd
+1264	0	com.apple.quicklook.ThumbnailsAgent
+1745	0	com.apple.Safari.PasswordBreachAgent
+-	0	com.apple.csuseragent
+-	0	com.apple.asktod
+1096	0	com.apple.WindowManager.agent
+998	0	com.apple.ContextStoreAgent
+-	0	com.apple.AOSPushRelay
+-	0	com.apple.accessibility.AXVisualSupportAgent
+-	0	com.apple.xpc.loginitemregisterd
+1317	0	com.apple.webprivacyd
+-	0	com.apple.applespell
+-	0	com.apple.coreservices.UASharedPasteboardProgressUI
+1256	0	application.com.apple.TextEdit.1152921500311907964.1152921500311907969
+-	0	com.apple.uarppersonalizationd
+-	0	com.apple.screensharing.menuextra
+-	0	com.apple.warmd_agent
+1508	0	com.apple.voicebankingd
+-	0	com.apple.gamesaved
+-	0	com.apple.universalaccesscontrol
+1498	0	com.apple.Safari.SafeBrowsing.Service
+-	0	com.apple.notes.exchangenotesd
+-	0	com.apple.findmymacmessenger
+-	0	com.apple.FilesystemUI
+-	0	com.apple.maps.destinationd
+989	0	com.apple.ScreenTimeAgent
+-	0	com.apple.pluginkit.pkreporter
+-	0	com.apple.arkitd
+-	0	com.apple.systemprofiler
+1538	0	com.apple.managedcorespotlightd.8DB3D582-E8EC-F4B4-69FA-96459F50D42D
+-	0	com.apple.homeenergyd
+957	0	com.apple.cloudd
+-	0	com.apple.noticeboard.agent
+-	0	com.apple.UserNotificationCenterAgent
+1054	0	com.apple.cmfsyncagent
+-	0	com.apple.dt.CommandLineTools.installondemand
+-	0	com.apple.ATS.FontValidator
+1370	0	com.apple.diagnostics_agent
+-	0	com.apple.appleseed.seedusaged
+-	0	com.apple.LocalAuthentication.UIAgent
+4346	0	com.apple.ap.adprivacyd
+-	0	com.apple.callhistoryd
+1380	0	com.apple.ap.promotedcontentd
+969	0	com.apple.apfsuseragent
+1770	0	com.apple.intelligencetasksd
+995	0	com.apple.networkserviceproxy
+1070	0	com.apple.controlcenter
+1298	0	com.apple.contacts.postersyncd
+1829	0	com.apple.AMPLibraryAgent
+-	0	com.openssh.ssh-agent
+1041	0	com.apple.amsondevicestoraged
+-	0	com.apple.tonelibraryd
+1199	0	com.apple.CloudPhotosConfiguration
+-	0	com.apple.security.KeychainStasher
+1660	0	com.apple.ctcategories.service
+1087	0	com.apple.ctkd
+-	0	com.apple.package-script-service
+25925	0	com.apple.mdworker.shared.0D000000-0200-0000-0000-000000000000
+974	0	com.apple.secinitd
+-	0	com.apple.speech.speechsynthesisd.x86_64
+-	0	com.apple.mediacontinuityd
+1924	0	com.apple.contacts.donation-agent
+-	0	com.apple.ServicesUIAgent
+-	0	com.apple.synapse.contentlinkingd
+-	0	com.openai.atlas.agent-xpc
+1469	0	com.apple.XprotectFramework.PluginService
+-	0	com.apple.ctkbind
+-	0	com.apple.mediastream.mstreamd
+-	0	com.apple.alf.useragent
+-	0	com.apple.SiriTTSTrainingAgent
+1007	0	com.apple.triald
+999	0	com.apple.tccd
+-	0	com.apple.nexusd
+1102	0	com.apple.StatusKitAgent
+1042	0	com.apple.diagnosticspushd
+1160	0	com.apple.replayd
+958	0	com.apple.coreservices.uiagent
+1128	0	com.apple.icloud.searchpartyuseragent
+-	0	com.apple.AccessibilityVisualsAgent
+1391	0	com.apple.Siri.agent
+-	0	com.apple.installd.user
+1717	0	com.apple.privatecloudcomputed
+1060	0	com.apple.textunderstandingd
+1165	0	com.apple.liveactivitiesd
+1032	0	com.apple.akd
+-	0	com.apple.CallHistoryPluginHelper
+1043	0	com.apple.jetpackassetd
+1630	0	com.apple.homeeventsd
+-	0	com.apple.GamePolicyAgent
+-	0	com.apple.mbproximityhelper
+1180	0	com.apple.appplaceholdersyncd
+-	0	com.apple.storeaccountd
+1255	0	application.com.anthropic.claudefordesktop.3214455.3214461
+-	0	com.apple.AddressBook.AssistantService
+-	0	com.apple.PIPAgent
+1051	0	com.apple.cmio.ContinuityCaptureAgent
+-	0	com.apple.mbfloagent
+-	0	com.apple.searchtoold
+-	0	com.apple.printtool.agent
+-	0	com.apple.callintelligenced
+1395	0	com.apple.askpermissiond
+-	0	com.apple.ssinvitationagent
+-	0	com.apple.webinspectord
+1681	0	com.apple.avatarsd
+-	0	com.apple.speech.synthesisserver
+1036	0	com.apple.FeatureAccessAgent
+-	0	com.apple.storeuid
+-	0	com.apple.rcd
+-	0	com.apple.printuitool.agent
+-	0	com.apple.NVMeAgent
+-	0	com.apple.speech.speechdatainstallerd
+-	0	com.apple.AOSHeartbeat
+1280	0	com.apple.CryptoTokenKit.ahp.agent
+1319	0	com.apple.SafariNotificationAgent
+-	0	com.apple.coredatad
+6107	0	com.apple.remindd
+-	0	com.apple.appsleep
+1162	0	com.apple.duetexpertd
+1127	0	com.apple.coreservices.useractivityd
+-	0	com.apple.screencaptureui.agent
+4343	0	com.apple.mdworker.shared.07000000-0300-0000-0000-000000000000
+-	0	com.apple.cvmsCompAgent3600_x86_64_1
+4341	0	com.apple.mdworker.shared.0B000000-0200-0000-0000-000000000000
+-	0	com.apple.netauth.user.auth
+1100	0	com.apple.ViewBridgeAuxiliary
+-	0	com.apple.mbbackgrounduseragent
+-	0	com.apple.cvmsCompAgent_x86_64
+966	0	com.apple.lsd
+1081	0	com.apple.siri.context.service
+4279	0	com.apple.fskit.fskit_agent
+1015	0	com.apple.pluginkit.pkd
+-	0	com.apple.CharacterPicker.RemoteGenerationViewService
+-	0	com.apple.security.XPCTimeStampingService
+-	0	com.apple.Virtualization.EventTap
+-	0	com.apple.webkit.webpushd
+4347	0	com.apple.weatherd
+1062	0	com.apple.cache_delete
+-	0	com.apple.symptomsd-diag.agent
+1269	0	com.apple.AMPDeviceDiscoveryAgent
+-	0	com.apple.accessibility.dfrhud
+-	0	com.apple.CallHistorySyncHelper
+-	0	com.apple.colorsync.useragent
+1539	0	com.apple.analyticsagent
+1021	0	com.apple.appleaccountd
+1088	0	com.apple.parsecd
+2367	0	com.apple.mlruntimed
+1257	0	com.apple.Dock.agent
+4144	0	com.apple.parsec-fbf
+1010	0	com.apple.dmd
+1090	0	com.apple.transparencyd
+991	0	com.apple.usbnotificationagent
+1064	0	com.apple.AppSSOAgent
+-	0	com.apple.mbuseragent
+-	0	com.apple.security.cloudkeychainproxy3
+952	0	com.apple.UserEventAgent-Aqua
+1005	0	com.apple.followupd
+994	0	com.apple.identityservicesd
+985	0	com.apple.telephonyutilities.callservicesd
+-	0	com.apple.DwellControl
+1044	0	com.apple.generativeexperiencesd
+4350	0	com.apple.ScreenTimeSettingsAgent
+1537	0	com.apple.XProtect.agent.scan
+-	0	com.apple.storekitagent
+-	0	com.apple.security.DiskUnmountWatcher
+981	0	com.apple.CoreLocationAgent
+-	0	com.apple.StorageManagement.Service
+-	0	com.apple.securemessagingagent
+1058	0	com.apple.SecureBackupDaemon
+-	0	com.apple.security.agent
+1166	0	com.apple.backgroundtaskmanagement.agent
+-	0	com.apple.intelligenceflowd
+-	0	com.apple.icloudwebd
+4345	0	com.apple.businessservicesd
+-	0	com.apple.cfnetwork.AuthBrokerAgent
+1626	0	com.apple.feedbackd
+-	0	com.apple.storedownloadd
+-	0	com.apple.SpacesTouchBarAgent.app
+1072	0	com.apple.BTServer.cloudpairing
+-	0	com.apple.managedcorespotlightd
+1040	0	com.apple.coreservices.sharedfilelistd
+962	0	com.apple.pboard
+-	0	com.apple.nowplayingtouchui
+-	0	com.apple.MobileAccessoryUpdater.fudHelperAgent
+-	0	com.apple.reversetemplated
+4019	0	com.apple.BTServer.le.agent
+-	0	com.apple.AskPermissionUI
+-	0	com.apple.thermaltrap
+970	0	com.apple.rapportd
+1247	0	com.apple.SoftwareUpdateNotificationManager
+-	0	com.apple.DistributionKit.DistributionHelper
+25887	0	com.apple.mdworker.shared.09000000-0100-0000-0000-000000000000
+-	0	com.apple.accounts.dom
+1262	0	com.apple.TextInputUI.xpc.CursorUIViewService
+25939	0	com.apple.mdworker.shared.05000000-0300-0000-0000-000000000000
+-	0	com.apple.metadata.mdflagwriter
+25874	0	com.apple.mdworker.shared.03000000-0700-0000-0000-000000000000
+1106	0	com.apple.DictionaryServiceHelper
+-	0	com.apple.mdworker.shared
+-	0	com.apple.mdworker.single.x86_64
+-	0	com.apple.usermanagerhelper
+982	0	com.apple.installandsetup.migrationhelper.user
+964	0	com.apple.containermanagerd
+25927	0	com.apple.mdworker.shared.06000000-0400-0000-0000-000000000000
+1113	0	com.apple.imdpersistence.IMDPersistenceAgent
+-	0	com.apple.TrustEvaluationAgent
+25934	0	com.apple.mdworker.shared.10000000-0300-0000-0000-000000000000
+-	0	com.apple.Notes.datastore
+1596	0	com.apple.mlhostd
+-	0	com.apple.preference.displays.MirrorDisplays
+-	0	com.apple.IOUIAgent
+996	0	com.apple.neagent.878568F8-CCE5-4157-8315-22F20DC8FB0A
+-	0	com.apple.previewshellapp
+1509	0	com.apple.managedappdistributionagent
+961	0	com.apple.accountsd
+978	0	com.apple.cdpd
+972	0	com.apple.routined
+1073	0	com.apple.siriactionsd
+-	0	com.apple.KeyboardAccessAgent
+-	0	com.apple.ecosystemagent
+965	0	com.apple.BiomeAgent
+-	0	com.apple.storelegacy
+
+=== XPC services in system ===

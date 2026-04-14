@@ -1,0 +1,1021 @@
+=== Loaded kexts ===
+    3  201 0                  0          0          com.apple.kpi.bsd (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+    4   11 0                  0          0          com.apple.kpi.dsep (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+    5  237 0                  0          0          com.apple.kpi.iokit (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+    6  240 0                  0          0          com.apple.kpi.libkern (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+    7  221 0                  0          0          com.apple.kpi.mach (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+    8  177 0                  0          0          com.apple.kpi.private (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+    9  149 0                  0          0          com.apple.kpi.unsupported (25.4.0) 0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1 <>
+   10   18 0xfffffe0007c152d0 0x1e9b0    0x1e9b0    com.apple.kec.corecrypto (26.0) 0B130D5E-A8AB-3ADF-ABDB-B66594F61D4F <9 8 7 6 5 3>
+   11    0 0xfffffe000739c760 0x51f      0x51f      com.apple.kec.AppleEncryptedArchive (1) DCD7681C-F967-35B7-865E-2E5CDEBC6A6C <10 8 7 6>
+   12    0 0xfffffe00077300f0 0x4a0      0x4a0      com.apple.kec.Compression (1.0) 26C63897-923C-3F7D-BFD5-95EC725740A0 <10 8 7 6>
+   13    0 0xfffffe0007b1e8b0 0xf58      0xf58      com.apple.kec.InvalidateHmac (1) 77AEB2A0-7282-3937-8A71-E274AFCDDE0E <9 8 7 6 5>
+   14    6 0xfffffe0007b20920 0x7078     0x7078     com.apple.kec.Libm (1) 420C6DBE-F8F0-39EA-86BE-E58E80005156 <6>
+   15    0 0xfffffe0007b677e0 0xb9a      0xb9a      com.apple.kec.XrtHostedXnu (1) 2C0E4291-FE2C-3100-AB29-90EBBC9A0B9E <8 6>
+   16    0 0xfffffe0007c46dd0 0xd4d      0xd4d      com.apple.kec.pthread (1) 89A0C193-9EB4-31CC-9153-31B9685406A7 <9 8 7 6 5 3>
+   17    5 0xfffffe00078fc0b0 0xbbf      0xbbf      com.apple.iokit.IOCryptoAcceleratorFamily (1.0.1) FAFDB1E1-10DB-3AF8-B5DA-62B0DF38661D <9 7 6 5 3>
+   18    2 0xfffffe0007741730 0x4120     0x4120     com.apple.kext.CoreTrust (1) 57E15952-9259-34DF-AF2F-2C519092329A <10 8 6>
+   19    3 0xfffffe0007455f60 0x1110b    0x1110b    com.apple.security.AppleImage4 (7.0.0) 08B3A680-29D7-37C6-81AA-C61A3B49C81F <18 17 10 9 8 7 6 5 4 3>
+   20   16 0xfffffe0007730590 0x3e67     0x3e67     com.apple.iokit.CoreAnalyticsFamily (1) 2DB7AFBD-4AD8-32A9-9C49-BE889D959F2B <9 8 7 6 5 3>
+   21   13 0xfffffe000754e020 0x1e1a2    0x1e1a2    com.apple.driver.AppleMobileFileIntegrity (1.0.5) 4194BDA2-96B7-3224-95D8-DA796CC129D0 <20 19 18 10 9 8 7 6 5 4 3>
+   22    2 0xfffffe000753ac90 0x547      0x547      com.apple.kext.AppleMatch (1.0.0d1) 3DD2C0C9-3671-372B-849C-29BC488769B5 <8 6 5 3>
+   23   18 0xfffffe00079d2460 0x2100     0x2100     com.apple.iokit.IOStorageFamily (2.1) AA8C81ED-995B-3A0A-8879-A3B1BC904718 <9 8 7 6 5 3>
+   24    2 0xfffffe0007b37550 0x295ed    0x295ed    com.apple.security.sandbox (300.0) 3D4C8352-9B6D-3729-964E-13ABF93E924B <23 22 21 10 9 8 7 6 5 4 3>
+   25    2 0xfffffe0007b2aa70 0xf91      0xf91      com.apple.security.quarantine (4) 2615DF7A-56E3-36CD-8218-4A5A6BB44BB5 <24 22 9 8 7 6 5 4 3>
+   26    0 0xfffffe0007611680 0x3242     0x3242     com.apple.AppleSystemPolicy (2.0.0) ABFFD77B-457A-3F56-BB10-6AC8CA5257F4 <25 24 21 9 8 7 6 5 4 3>
+   27   26 0xfffffe00079c1540 0xb66      0xb66      com.apple.iokit.IOReportFamily (47) B53BE23F-34ED-35B3-9E6C-12B7BECC2267 <8 7 6 5>
+   28    1 0xfffffe00079d1780 0xce0      0xce0      com.apple.iokit.IOSlowAdaptiveClockingFamily (1.0.0) 40297A9F-D16E-32E7-8449-DD899A536D5C <9 8 7 6 5 3>
+   29  105 0xfffffe000715d580 0x102bb    0x102bb    com.apple.driver.AppleARMPlatform (1.0.2) 5DA29013-052B-37DE-83A7-BE38F6B2243F <28 27 23 9 8 7 6 5 3>
+   30    5 0xfffffe00079ca810 0xdd0      0xdd0      com.apple.iokit.IOSerialFamily (11) 8AC70993-EA05-37FC-932A-F09FF7ADEDF0 <9 8 7 6 5 3>
+   31    8 0xfffffe00079654d0 0x1914     0x1914     com.apple.iokit.IONetworkingFamily (3.4) D36B64AF-E4D2-38E4-A527-C387654F0E37 <9 8 7 6 5 3>
+   32    1 0xfffffe000799bb40 0x191a     0x191a     com.apple.driver.mDNSOffloadUserClient (1.0.1b8) E4AB29C2-7BA6-34A0-B865-F96EC09D4562 <31 8 6 5 3>
+   33    4 0xfffffe00079cb5e0 0x5a90     0x5a90     com.apple.iokit.IOSkywalkFamily (1.0) B208E930-FBAB-3E86-A1F0-2FAFABFBCD85 <32 31 9 8 7 6 5 3>
+   34    3 0xfffffe0007572290 0x20d8     0x20d8     com.apple.driver.AppleOnboardSerial (1.0) EA0CC4BD-3400-36E6-96B1-AF7A50D89A35 <33 30 9 7 6 5 3>
+   35   27 0xfffffe0007934930 0xbaf0     0xbaf0     com.apple.iokit.IOHIDFamily (2.0.0) 229B514E-7C44-36A3-BCE3-6C21583A996D <27 20 9 8 7 6 5 4 3>
+   36   18 0xfffffe00078b5890 0x22316    0x22316    com.apple.iokit.IOAccessoryManager (1.0.0) F1FDCFE6-077C-3359-A689-0707BC8A2E99 <35 34 30 29 9 8 7 6 5 3>
+   37   16 0xfffffe00079bcce0 0x4000     0x4000     com.apple.iokit.IOPortFamily (1.0) A9B8CB32-9858-38D1-A8E1-4F5C9A023D5A <9 8 7 6 5 3>
+   38    0 0xfffffe0007375e30 0x13d5     0x13d5     com.apple.driver.AppleDockConnect (1) 0A1E9CA2-0B87-3126-9731-9C0BC901FE7E <37 36 29 9 8 7 6 5 3>
+   39    0 0xfffffe0007534da0 0x5eef     0x5eef     com.apple.driver.AppleM68Buttons (1.0.0d1) 55A51850-3DC0-3CC9-B08B-23A937D27A72 <35 29 9 8 7 6 5 3>
+   40    3 0xfffffe0007767f90 0x3f700    0x3f700    com.apple.driver.FairPlayIOKit (72.14.0) 7A54D5D6-2CBB-35DF-A748-307B73BA164F <9 8 7 6 5 3>
+   41    4 0xfffffe00073023d0 0x83b      0x83b      com.apple.driver.AppleAudioClockLibs (540.3) 00C20F4D-00A7-37A9-880E-CA848075765C <9 7 6 5 3>
+   42    6 0xfffffe00074505a0 0x106c     0x106c     com.apple.driver.AppleIISController (540.4) B3A03A54-62E0-3F24-92B3-652563F9ACA0 <29 9 8 7 6 5 3>
+   43    6 0xfffffe00078d87e0 0x9f0      0x9f0      com.apple.iokit.IOAudio2Family (1.0) 85A57E1E-DF78-3DF4-AF30-8C614A353724 <7 6 5 3>
+   44    2 0xfffffe00078fb670 0xa36      0xa36      com.apple.iokit.IOCECFamily (1) 5A0841BF-A8E8-3412-867F-E2609E4D3E9A <6 5>
+   45    4 0xfffffe0007926830 0x63a9     0x63a9     com.apple.iokit.IOHDCPFamily (1.0.0) 131CC16F-8705-3091-98D3-DCE7A967BE9C <7 6 5>
+   46   10 0xfffffe00078908a0 0x24fe4    0x24fe4    com.apple.iokit.IOAVFamily (1.0.0) 32635BF3-B82E-3A65-8DAC-4FA220855540 <45 44 43 42 41 29 14 9 8 7 6 5 3>
+   47   14 0xfffffe00079d4d60 0x6449     0x6449     com.apple.iokit.IOSurface (393.5.7) FF2F8375-AC77-319C-B2EB-D557AFA9951F <9 8 7 6 5 3>
+   48    1 0xfffffe000714dc80 0x1000     0x1000     com.apple.AUC (1.0) 44FC1A3F-0021-3B75-A46F-80E01B582B69 <47 46 29 9 8 7 6 5 3>
+   49    1 0xfffffe000730cae0 0xb84c     0xb84c     com.apple.driver.AppleBiometricSensor (2) 40417229-2098-359A-9878-96D4FE36CD3F <35 29 27 20 9 8 7 6 5 3>
+   50   25 0xfffffe00079d1070 0x706      0x706      com.apple.driver.IOSlaveProcessor (1) E42A3834-7AFA-32C7-ABF3-074CAA780B00 <8 7 6 5>
+   51   11 0xfffffe000714f7a0 0x15bb     0x15bb     com.apple.driver.AppleA7IOP (1.0.2) AA328840-AA7A-3005-9A81-B049F4AA7742 <50 29 7 6 5 3>
+   52    8 0xfffffe00078fcc70 0x25a0     0x25a0     com.apple.driver.IODARTFamily (1) 75BA2862-F084-3A44-9F4A-F62DFEE6DADE <29 8 7 6 5 3>
+   53   13 0xfffffe00075c76c0 0xdd2c     0xdd2c     com.apple.driver.AppleSEPManager (1.0.1) F331AD6E-CDD1-3E48-8163-EE36BC0E91EB <52 51 50 29 10 9 8 7 6 5 3>
+   54    2 0xfffffe00073328b0 0x1ab28    0x1ab28    com.apple.driver.AppleCredentialManager (1.0) 02E442F6-B700-3B35-AB42-78EA12C90697 <53 50 20 10 9 8 7 6 5 3>
+   55    0 0xfffffe0007364900 0x3df0     0x3df0     com.apple.driver.AppleDiskImages2 (524.100.22) 446C3CC3-54D1-3312-ADB9-AB173F86E4B2 <23 8 7 6 5 3>
+   56    3 0xfffffe00073780a0 0x1b04     0x1b04     com.apple.driver.AppleEffaceableStorage (1.0) 13F7B04D-6219-3DFE-B22E-EE5A4EBDA4C8 <9 7 6 5 3>
+   57    0 0xfffffe000739fdd0 0xa56      0xa56      com.apple.driver.AppleFDEKeyStore (28.30) 875F2423-A08F-3F56-B764-9A55FFFF6B72 <56 10 9 8 7 6 5 3>
+   58   18 0xfffffe0007b2ba10 0xaa00     0xaa00     com.apple.driver.RTBuddy (1.0.0) 84F287F9-93C9-3050-A668-366A906A7B17 <51 50 29 27 20 10 9 8 7 6 5 3>
+   59    0 0xfffffe00073ad850 0x4992b    0x4992b    com.apple.driver.AppleH16ANEInterface (9.511.3) 1C050B98-3304-3918-B9BF-1DB745828E75 <58 52 47 29 27 10 9 8 7 6 5 3>
+   60    0 0xfffffe0007455230 0xd30      0xd30      com.apple.driver.AppleIPAppender (1.0) 77079192-EC80-3FEE-8443-EA6732563F15 <33 31 9 8 7 6 5 3>
+   61    0 0xfffffe000747e480 0x519e     0x519e     com.apple.driver.AppleLockdownMode (1) 8E008B63-47B1-37F8-8888-4EBC00EAE95B <54 9 8 7 6 5 3>
+   62    2 0xfffffe00079c0ce0 0x854      0x854      com.apple.iokit.IORSMFamily (1) 777EE8B2-210A-34E6-BD4A-25E9B8D53536 <7 6 5 3>
+   63    0 0xfffffe00075b3880 0xc92      0xc92      com.apple.driver.AppleRSMChannel (1) DB26E4B0-6842-32CB-8F30-EA994A7E85EE <62 8 7 6 5 3>
+   64    5 0xfffffe00079c20b0 0x25f8     0x25f8     com.apple.iokit.IOSCSIArchitectureModelFamily (545.100.10) 58CA76A3-BF4F-3460-A042-E8DFC13368B8 <8 7 6 5 3>
+   65    2 0xfffffe00079c46b0 0x20dd     0x20dd     com.apple.iokit.IOSCSIBlockCommandsDevice (545.100.10) B6D639C6-19D6-39ED-9F52-7DEA4A8C7819 <64 23 8 7 6 5 3>
+   66    2 0xfffffe000715a100 0x347f     0x347f     com.apple.driver.AppleARMPMU (1.0) D2D73661-9AA8-3F74-A57E-D256F360B21D <36 29 27 9 8 7 6 5 3>
+   67    3 0xfffffe0007397c40 0x3360     0x3360     com.apple.driver.AppleEmbeddedTempSensor (1.0.0) 4DF146B6-6122-3B02-BEBF-011C731C9249 <35 29 27 9 7 6 5 3>
+   68   13 0xfffffe00075d53f0 0x9a97     0x9a97     com.apple.driver.AppleSMC (3.1.9) 1CD7D990-A663-3993-B78D-586F653B8299 <67 66 58 51 50 36 35 29 8 7 6 5 3>
+   69   12 0xfffffe000770dc70 0xa8f      0xa8f      com.apple.driver.usb.AppleUSBCommon (1.0) 5F22D213-9C56-338A-A301-81CA7A43CFF6 <7 6 5 3>
+   70    3 0xfffffe0007af4b20 0x6b1      0x6b1      com.apple.driver.AppleUSBHostMergeProperties (1.2) 1782E573-E461-313B-A0C0-A3532DBAB5FA <8 6 5 3>
+   71   16 0xfffffe0007ab6a40 0x15098    0x15098    com.apple.iokit.IOUSBHostFamily (1.2) 4B70D323-00BA-3B8A-8A46-C133CAA6914B <70 69 68 37 36 29 21 9 8 7 6 5 3>
+   72   11 0xfffffe00079af390 0xd950     0xd950     com.apple.iokit.IOPCIFamily (2.9) E3540044-23A0-3B77-96F2-1844B7F45DD7 <9 8 7 6 5>
+   73    2 0xfffffe0007b18cc0 0x36ee     0x36ee     com.apple.iokit.IOUSBMassStorageDriver (280) 5C7DE78C-95D5-370D-A030-3C110F84A070 <72 71 64 23 8 7 6 5 3>
+   74    1 0xfffffe0007607620 0xe1d      0xe1d      com.apple.driver.AppleUSBTDM (562) CF43E223-DE50-3650-B3DB-2D32578FCB4E <73 71 65 64 23 21 9 8 7 6 5 3>
+   75    0 0xfffffe00075c1e30 0x588c     0x588c     com.apple.driver.AppleSEPKeyStore (2) 8ED537BE-3940-3726-9117-415D8FD4F4AC <74 56 54 53 50 21 17 10 9 8 7 6 5 3>
+   76    2 0xfffffe0007574370 0x1022     0x1022     com.apple.driver.ApplePIODMA (1) 235D3D8D-3C69-3A26-BA5C-92DD36CA00CE <7 6 5 3>
+   77    3 0xfffffe000738be90 0xa1a8     0xa1a8     com.apple.driver.AppleEmbeddedPCIE (1) 3400CD6A-FA2B-3BE1-A3DC-AFC66CD041A5 <76 72 52 37 36 29 27 9 8 7 6 5 3>
+   78    1 0xfffffe0007c0e690 0x6c3b     0x6c3b     com.apple.driver.corecapture (1.0.4) 8C8314D9-2650-343F-BF0B-BDD5E365ACCA <9 8 7 6 5 3>
+   79    0 0xfffffe0007609970 0x3dfd     0x3dfd     com.apple.driver.AppleSunrise (1) 0D8376A9-AB11-3569-A5E2-D5FB4DD481F6 <78 77 72 71 30 29 20 8 7 6 5 3>
+   80    0 0xfffffe000761dbc0 0x1266     0x1266     com.apple.driver.AppleT8140ANEHAL (9.511.3) 63157AF4-4FE6-3F3B-B39C-2188C056A4FB <29 10 9 8 7 6 5 3>
+   81    0 0xfffffe0007707e70 0x1480     0x1480     com.apple.driver.AppleUIO (1) 4B0B2EFB-8A32-3214-B7C8-CC6C25E1C677 <72 52 8 7 6 5 3>
+   82    0 0xfffffe00077534c0 0xe36d     0xe36d     com.apple.iokit.EndpointSecurity (1) 784184AB-83DC-3BC9-BBEB-FDBF276309D5 <25 21 9 8 7 6 5 4 3>
+   83    0 0xfffffe00078e3410 0xebe0     0xebe0     com.apple.iokit.IOBluetoothFamily (9.0.0) 98B74B0B-9321-3765-874C-FB74BF28FD4E <71 29 27 9 8 7 6 5 3>
+   84    1 0xfffffe0007922000 0x482d     0x482d     com.apple.iokit.IOGraphicsFamily (600) 047DBAFA-C0DA-370B-81C4-22189161397E <72 9 7 6 5 3>
+   85    5 0xfffffe000792cbe0 0x2136     0x2136     com.apple.driver.DiskImages (493.0.0) C34B7662-1929-3A3A-874F-187C11B0459F <23 9 8 7 6 5 3>
+   86    0 0xfffffe0007943cd0 0x6a9      0x6a9      com.apple.iokit.IOKitRegistryCompatibility (1) 0DD1974C-F704-3331-8EC6-11747906EEC1 <6 5>
+   87    2 0xfffffe0007a61a00 0xd658     0xd658     com.apple.iokit.IOTimeSyncFamily (1440.24) CD7F2587-88C1-3361-9C95-411A09DAB74F <33 31 29 8 7 6 5 3>
+   88    0 0xfffffe0007afd980 0x4028     0x4028     com.apple.driver.usb.AppleUSBUserHCI (1) A8D8A8DD-84F6-32A3-AFAC-4BAE7467FF33 <71 69 8 7 6 5 3>
+   89    0 0xfffffe0007b1c3b0 0x1301     0x1301     com.apple.iokit.IOUserEthernet (1.0.1) FCFE1B18-D74C-3AFC-AD19-FB15EC7DA1C9 <31 21 8 7 6 5 3>
+   90    0 0xfffffe0007761830 0xd58      0xd58      com.apple.ExclaveKextClient (1.0.0) 11006B78-F9C0-3B0C-9061-A62E985E0AA9 <9 8 7 6 5>
+   91    2 0xfffffe000774b060 0xe46      0xe46      com.apple.EXBrightCalibrationConsumer (1.0.0) 3AA7F5A0-7E32-34E9-82EF-6B3840E2D62D <35 9 8 7 6 5>
+   92    0 0xfffffe000774beb0 0x4987     0x4987     com.apple.EXBrightKext (1.0.0) B2F5B0DA-3E6E-35EA-88F9-2CC2F35AE5C6 <91 35 20 9 8 7 6 5>
+   93    2 0xfffffe000739e930 0x1497     0x1497     com.apple.driver.AppleEverestErrorHandler (1) 656D28F2-FD94-3B53-AD95-C1DEE28140D2 <29 27 9 8 7 6 5 3>
+   94    0 0xfffffe0007619480 0x473c     0x473c     com.apple.driver.AppleT8140 (1) 91DD0BE7-9C0C-32FD-A306-D8C4FC02ADD6 <93 29 27 9 8 7 6 5 3>
+   95    0 0xfffffe0007544310 0x2042     0x2042     com.apple.driver.AppleMobileApNonce (1) 69D038C8-022C-3B2F-8758-03FEC1926606 <53 29 17 9 8 7 6 5 3>
+   96    0 0xfffffe00075dee90 0x1e0d     0x1e0d     com.apple.driver.AppleSPIMC (1) EE95E4C6-13EB-3619-A4A1-91B83DD8E608 <29 9 7 6 5 3>
+   97    2 0xfffffe00073ab7d0 0x18b4     0x18b4     com.apple.driver.AppleGPIOICController (1.0.2) FCE8F80E-2E85-3B19-945E-007EB2221EAF <29 27 9 8 7 6 5 3>
+   98    0 0xfffffe00075b5ce0 0xf5a      0xf5a      com.apple.driver.AppleS5L8940XI2C (1.0.0d2) 6C9D36BA-C36B-318C-934C-09EA955F2CA9 <97 29 9 7 6 5 3>
+   99    4 0xfffffe00073aa890 0xf32      0xf32      com.apple.driver.AppleFirmwareUpdateKext (1) 3DA05A83-656C-36E5-A97D-E4EE18607830 <19 10 9 8 7 6 5 3>
+  100   11 0xfffffe00073837f0 0x568f     0x568f     com.apple.driver.AppleEmbeddedAudioLibs (540.3) DC2417A2-ADCE-3816-B834-631E6753EEE4 <99 41 29 9 8 7 6 5 3>
+  101    7 0xfffffe000799f2f0 0x6202     0x6202     com.apple.iokit.IOPAudioDriverFamily (340.1) 93B4AE5A-C384-38B0-A1A2-E303D1A5D930 <100 29 8 7 6 5 3>
+  102    0 0xfffffe00075f13b0 0x793      0x793      com.apple.driver.AppleSamsungSerial (1.0.0d1) 37989AD2-1503-3056-89D1-91EC2BC38E45 <34 30 29 9 7 6 5 3>
+  103    0 0xfffffe00076148d0 0x10a3     0x10a3     com.apple.driver.AppleT6020PCIePIODMA (1) 26CB14FF-09DA-324A-9EEB-551982A47798 <76 72 52 29 27 9 8 7 6 5 3>
+  104    0 0xfffffe0007623be0 0x7d14     0x7d14     com.apple.driver.AppleT8140MCC (1) C07D285C-7999-33A1-BBF8-35A2992D2358 <93 29 27 9 8 7 6 5 3>
+  105    0 0xfffffe000762b900 0x4cc6     0x4cc6     com.apple.driver.AppleT8140PCIe (1) CAEDAF7A-B963-32A6-89BB-C938E3EC11C3 <77 72 29 27 9 8 7 6 5 3>
+  106    0 0xfffffe0007616400 0x307f     0x307f     com.apple.driver.AppleT8110DART (1) 4C6C1E5C-04E3-3B6C-98AC-5A64255B8207 <52 29 9 8 7 6 5 3>
+  107    0 0xfffffe000716d840 0x1c50     0x1c50     com.apple.driver.AppleARMWatchdogTimer (1) BDBB2E95-0C68-3FC0-9B7F-0DB0514437BC <29 9 8 7 6 5 3>
+  108    0 0xfffffe000714ec80 0xb16      0xb16      com.apple.driver.AppleA7IOP-ASCWrap-v6 (1.0.2) 8B630237-332B-3B10-8E2C-5BC6D455C73B <51 50 29 7 6 5 3>
+  109    1 0xfffffe00075e0ca0 0x2f78     0x2f78     com.apple.driver.AppleSPMI (1.0.1) 3D695B08-E813-331F-8DE0-E8E344FDC407 <29 9 7 6 5 3>
+  110    0 0xfffffe0007b669f0 0xde8      0xde8      com.apple.driver.XSPMI (1.0) 9A92B5E0-B82A-3AA2-8BBE-A9C6F978F4F4 <109 29 9 8 7 6 5>
+  111    4 0xfffffe00076e6e30 0x309b     0x309b     com.apple.driver.AppleTypeCPhy (1) 41F992C2-4504-3210-B34D-7DFD1A14FC3C <69 37 36 29 8 7 6 5 3>
+  112    4 0xfffffe00078ffa20 0x13370    0x13370    com.apple.iokit.IODisplayPortFamily (1.0.0) 21AA8D3B-3EE1-3812-9D20-BB3B5A0B79DB <46 45 44 37 36 9 8 7 6 5 3>
+  113    2 0xfffffe00079dba40 0x85fb4    0x85fb4    com.apple.iokit.IOThunderboltFamily (9.3.3) 1CD64569-B18C-351E-9964-1940CFD95BBC <68 37 36 8 7 6 5 3>
+  114    0 0xfffffe00073686f0 0xbb95     0xbb95     com.apple.driver.AppleDisplayCrossbar (1.0.0) 5A00089D-B7A4-3280-BE13-5D1118134A02 <113 112 111 46 37 36 29 6 5>
+  115    0 0xfffffe00075a86c0 0x7216     0x7216     com.apple.driver.AppleProcessorTrace (1.0.0) 631B2A22-286A-3515-A5FA-16855BB4509B <29 9 8 7 6 5 3>
+  116    1 0xfffffe0007912d90 0xbd5c     0xbd5c     com.apple.iokit.IOGPUFamily (130.13) 1CC2AF3D-E6EF-3DC2-B32B-8DBD8CAA09B7 <84 72 47 27 21 9 8 7 6 5 3>
+  117    0 0xfffffe0007135120 0x174f0    0x174f0    com.apple.AGXG17P (350.38) CF61A47C-8269-3DB3-8334-1A4D4E5ECE87 <116 58 47 29 27 21 20 14 9 8 7 6 5 3>
+  118    0 0xfffffe0007469d80 0x1110     0x1110     com.apple.driver.AppleInterruptControllerV3 (1.0.0d1) 17E37838-AA51-37A2-B605-871825C22626 <29 9 8 7 6 5 3>
+  119    0 0xfffffe00075b8d80 0x83f      0x83f      com.apple.driver.AppleS8000DWI (1.0.0d1) 440CAE3B-360F-3FE9-8434-D2F5C41DB394 <29 9 7 6 5 3>
+  120    0 0xfffffe00075b5190 0xb45      0xb45      com.apple.driver.AppleS5L8920XPWM (1.0.0d1) F2F1D480-B5F9-3EE6-BE1E-0C102E49A0B2 <29 9 7 6 5>
+  121    0 0xfffffe00075b7320 0x1a51     0x1a51     com.apple.driver.AppleS8000AES (1) 1319E640-5D14-3ED1-BEC0-C54485ED412E <29 17 9 8 7 6 5 3>
+  122    0 0xfffffe0007b60b40 0x17f8     0x17f8     com.apple.driver.SecureRTBuddyProxy (1.0.0) BF505D5B-CFA0-3B64-A404-C8EEC065C5DB <58 9 8 7 6 5>
+  123    5 0xfffffe00075753a0 0xff50     0xff50     com.apple.driver.ApplePMGR (1) 28C1AB9C-7CCB-387A-899D-49A620BB2052 <29 27 9 8 7 6 5 3>
+  124    0 0xfffffe00076305d0 0x24e8     0x24e8     com.apple.driver.AppleT8140PMGR (1) 75DB9C77-4327-3294-B359-F5B7AC1DBDD7 <123 29 14 9 8 7 6 5 3>
+  125    0 0xfffffe00075b6c40 0x6d8      0x6d8      com.apple.driver.AppleS5L8960XNCO (1) E4356E5B-BC3C-3826-AA3D-21D42D26562A <29 27 9 7 6 5 3>
+  126    0 0xfffffe000739dc70 0xcb3      0xcb3      com.apple.driver.AppleEventLogHandler (1) E2B4949B-66F6-36FE-9D24-064A7A36D346 <29 9 8 7 6 5 3>
+  127    0 0xfffffe0007762590 0xfcd      0xfcd      com.apple.driver.ExclaveSEPManagerProxy (1) 24CA29A8-5908-3F05-BD6E-8410674E4878 <53 9 8 7 6 5>
+  128    0 0xfffffe00075b95c0 0x13ba     0x13ba     com.apple.driver.AppleSART (1) 0929CE35-64A3-3396-B053-C51BB7A0933A <29 8 7 6 5>
+  129    0 0xfffffe0007598b80 0x2144     0x2144     com.apple.driver.ApplePTD (1.0.0) AFA158B5-2686-3952-81CA-4D6F95286219 <29 9 8 7 6 5 3>
+  130    0 0xfffffe00075b4520 0xc6d      0xc6d      com.apple.driver.AppleRSMDevice (1) C0E9F3EF-04B0-3EE1-89BF-B291572A0289 <62 37 36 29 9 7 6 5 3>
+  131    0 0xfffffe00075f2470 0x7ca      0x7ca      com.apple.driver.AppleSerialShim (1) 3DC9681D-B775-31AE-A95E-72DAF8FCADD0 <29 9 8 7 6 5 3>
+  132    1 0xfffffe0007374290 0x1b9b     0x1b9b     com.apple.driver.AppleDockChannel (1) F012E48F-69CF-3CE2-AC81-2D701BE2E687 <29 9 8 7 6 5 3>
+  133    0 0xfffffe00075af8e0 0x17ae     0x17ae     com.apple.driver.AppleQSPIMC (1) 1DF02837-297F-3CAB-999B-49B50E83E025 <29 9 7 6 5 3>
+  134    0 0xfffffe00076e9ed0 0x19da5    0x19da5    com.apple.driver.AppleT8130TypeCPhy (1) 47C872DA-4A43-319A-BBEC-61FB5E703D23 <111 37 36 7 6 5 3>
+  135    3 0xfffffe0007af3750 0xc61      0xc61      com.apple.driver.usb.AppleUSBHostCompositeDevice (1.2) D303E20F-E8F7-3A71-A5F3-2ACCEECD5EB1 <71 69 8 7 6 5 3>
+  136    1 0xfffffe0007af71d0 0x4558     0x4558     com.apple.driver.usb.AppleUSBHub (1.2) 601C91D2-B54A-3692-B97F-7B0AF2E97877 <71 69 7 6 5 3>
+  137    1 0xfffffe000739afa0 0x17c0     0x17c0     com.apple.driver.AppleEmbeddedUSBHost (1) AE2AC7CD-CCDB-376A-B0AE-CC7E00300BC5 <136 135 71 70 69 29 21 9 8 7 6 5 3>
+  138    1 0xfffffe0007b074e0 0xaf44     0xaf44     com.apple.driver.usb.AppleUSBXHCI (1.2) 305A8CF0-B643-3055-9454-62E67344DE92 <71 69 37 36 29 9 8 7 6 5 3>
+  139    0 0xfffffe0007add640 0xb590     0xb590     com.apple.driver.usb.AppleSynopsysUSBXHCI (1) EB87AA5A-5A89-37AF-8288-9DB1779CE0BE <138 137 111 71 69 37 36 29 9 8 7 6 5 3>
+  140    2 0xfffffe0007a93d80 0x50a1     0x50a1     com.apple.iokit.IOUSBDeviceFamily (2.0.0) 7A310939-B957-3319-A01F-C0A6AA43E0DD <69 8 7 6 5 3>
+  141    1 0xfffffe0007aa2080 0x87b4     0x87b4     com.apple.driver.AppleUSBXDCI (1.0) C6EABF41-2433-3C2E-BAEB-85692572912A <140 69 8 7 6 5 3>
+  142    0 0xfffffe0007aaa840 0xc1f4     0xc1f4     com.apple.driver.AppleUSBXDCIARM (1.0) CA457313-D1BE-3607-B9B8-03DE9F389CD4 <141 140 111 71 69 37 36 29 8 7 6 5 3>
+  143    3 0xfffffe0007483620 0xb1775    0xb1775    com.apple.driver.AppleM2ScalerCSCDriver (265.0.0) FF6C83A6-DBC0-3DF3-AF5A-23F82A67C86B <52 47 29 20 9 8 7 6 5 3>
+  144    2 0xfffffe000794bdd0 0x974c     0x974c     com.apple.iokit.IOMobileGraphicsFamily (343.0.0) 15101A1D-B108-3C07-9DB4-9876DE94FC2F <143 47 46 29 21 9 8 7 6 5 3>
+  145    4 0xfffffe00073a5c10 0x4c73     0x4c73     com.apple.driver.AppleFirmwareKit (1) 000C71C5-FA8D-32EE-AA3C-AA4B9898D5F8 <99 68 58 51 50 29 27 9 8 7 6 5 3>
+  146    2 0xfffffe000734dd80 0x21fd     0x21fd     com.apple.driver.AppleDCP (1) B722E9BA-1A48-3EF4-BF7A-6288AE3F8453 <145 58 29 6 5>
+  147    1 0xfffffe0007944380 0x7a48     0x7a48     com.apple.iokit.IOMobileGraphicsFamily-DCP (343.0.0) 5F1286DE-C563-3CBC-81CD-B5AD7ECAC3CC <146 144 143 58 50 47 46 29 21 9 8 7 6 5 3>
+  148    0 0xfffffe0007546360 0x7cc0     0x7cc0     com.apple.driver.AppleMobileDispH17P-DCP (140.0) B69D9563-E3E0-331C-82A3-2CF475CF8260 <147 144 143 58 53 50 48 47 46 29 9 7 6 5 3>
+  149    0 0xfffffe000746ae90 0xee0c     0xee0c     com.apple.driver.AppleJPEGDriver (7.7.9) 44530213-6160-3DB4-9987-BC76BCBE423D <47 29 20 9 8 7 6 5 3>
+  150    1 0xfffffe000743c4d0 0x140d0    0x140d0    com.apple.driver.AppleHPM (3.4.4) AB8529CB-6086-3696-BB3E-D77ADFBB041E <113 112 68 46 37 36 29 9 8 7 6 5 3>
+  151    5 0xfffffe0007763560 0x4a28     0x4a28     com.apple.driver.ExclavesAudioKext (340.22) 1D634D4B-4103-3BF1-A75D-A59FEF9FD60B <9 8 7 6 5>
+  152    1 0xfffffe0007b62340 0x1100     0x1100     com.apple.driver.AudioSharedDARTMapperProxy (340.22) 2D0EE649-B4AC-339F-B017-90DDF97F29C3 <151 100 29 9 8 7 6 5>
+  153    1 0xfffffe000774a410 0xc4a      0xc4a      com.apple.driver.DMAChannelProxy (540.26) 6E13EBF3-C54E-3A31-BE76-AC1F1549B05E <152 151 100 29 9 8 7 6 5>
+  154    1 0xfffffe0007721fd0 0x613      0x613      com.apple.driver.AudioDMACLLTEscalationDetector-Stub (540.26) 5FF6706A-C9BC-31BA-9996-C4FC54860DDE <100 29 8 7 6 5 3>
+  155    2 0xfffffe000772a9c0 0x19a0     0x19a0     com.apple.driver.AudioDMAFamily (540.26) 084C5073-5697-3268-AA40-C83F603671FE <8 7 6 5 3>
+  156    0 0xfffffe00077225f0 0x83c2     0x83c2     com.apple.driver.AudioDMAController-T8140 (540.26) 8E325581-2191-3F96-B23E-5AA492FA41C2 <155 154 153 100 29 8 7 6 5 3>
+  157    0 0xfffffe0007587860 0x1131d    0x1131d    com.apple.driver.ApplePPMCPMS (3.0) C68430FE-6078-3732-86E4-284EB5F7C49D <123 29 27 14 9 7 6 5 3>
+  158    0 0xfffffe00073f7180 0x26ebd    0x26ebd    com.apple.driver.AppleH16CameraInterface (5.405) DB98DEAC-CE7C-3B3C-81C8-ABF1A130CDA4 <58 52 47 29 27 10 9 8 7 6 5 3>
+  159    3 0xfffffe00075e6b60 0x5f48     0x5f48     com.apple.driver.AppleSPU (1) 4F416B4B-87E3-35C1-A955-4E6F6B92C6A8 <99 58 51 50 35 29 27 20 8 7 6 5 3>
+  160    1 0xfffffe0007363ce0 0xc16      0xc16      com.apple.driver.AppleDialogPMU (1.0.1) B6CB7928-0A41-30DE-9F27-8C1083D8A20D <67 66 35 29 9 7 6 5 3>
+  161    0 0xfffffe00075e3c20 0x2f36     0x2f36     com.apple.driver.AppleSPMIPMU (1.0.1) 2258D6D7-6CF1-36D5-BEC1-984CB5E5B7F2 <160 68 67 35 29 9 8 7 6 5 3>
+  162    0 0xfffffe00076005c0 0x4680     0x4680     com.apple.driver.AppleStockholmControl (1.0.0) 55D87C5D-C83D-388F-BC9D-D38030D1D89F <34 29 9 8 7 6 5 3>
+  163    1 0xfffffe0007131120 0x4000     0x4000     com.apple.AGXFirmwareKextRTBuddy64 (350.38) 4BA34A2C-A74B-3BE8-B535-C99A690F8701 <58 7 6 5 3>
+  164    0 0xfffffe0007130000 0x1111     0x1111     com.apple.AGXFirmwareKextG17PRTBuddy (1) 7AA71DA6-7B88-3810-806A-0A5D8CC1E883 <163 58 7 6 5 3>
+  165    0 0xfffffe0007586e70 0x9f0      0x9f0      com.apple.driver.ApplePMPFirmware (1) F6731395-D11F-3274-8B16-9ABAE4DAE52B <58 51 50 29 8 6 5>
+  166    5 0xfffffe0007467070 0x2d0a     0x2d0a     com.apple.driver.AppleInputDeviceSupport (9420.5) E7C6A4C9-F023-3634-B7C6-80DFB010F3C9 <99 50 20 8 7 6 5 3>
+  167    2 0xfffffe0007422950 0xd428     0xd428     com.apple.driver.AppleHIDTransport (9420.5) 7B025ABA-00BA-35E8-8ECB-4A4F698FA31B <166 159 68 35 29 8 7 6 5 3>
+  168    1 0xfffffe0007432fa0 0xd33      0xd33      com.apple.driver.AppleHIDTransportSCMCommon (9420.5) B01357BF-EACF-3E72-9241-F0952342550A <167 166 58 51 50 29 8 7 6 5 3>
+  169    0 0xfffffe000742fd80 0x321b     0x321b     com.apple.driver.AppleHIDTransportFIFO (9420.5) 9BCA2274-1DA6-3983-B75F-6C72852DF72C <168 167 166 132 58 50 29 8 7 6 5 3>
+  170    0 0xfffffe00075f1b50 0x91f      0x91f      com.apple.driver.AppleSecureRepair (1.0.0) 6929BB56-694E-3DAA-B981-D73C0AFE61B1 <97 8 6 5>
+  171    0 0xfffffe000759b460 0xd25a     0xd25a     com.apple.driver.AppleProResHW (575) C61D2E54-3286-394B-9DD2-192D1B519DA2 <47 29 9 8 7 6 5 3>
+  172    2 0xfffffe0007571c70 0x61b      0x61b      com.apple.driver.AppleNANDConfigAccess (1.0.0) 85125F8D-CF3B-3692-A8AD-906D9599DCA7 <29 9 7 6 5 3>
+  173    0 0xfffffe0007955520 0xffa3     0xffa3     com.apple.iokit.IONVMeFamily (2.1.0) 827F5D57-9417-30B0-880A-27E0265D585D <172 77 72 68 58 51 50 35 29 23 21 10 9 8 7 6 5 3>
+  174    0 0xfffffe00073a0830 0xb37      0xb37      com.apple.AppleFSCompression.AppleFSCompressionTypeDataless (1.0.0d1) DB4E4C0D-03C1-3730-8EC2-7B95E9C479D5 <9 8 6 5 4 3>
+  175    0 0xfffffe00073a1370 0x3ff7     0x3ff7     com.apple.AppleFSCompression.AppleFSCompressionTypeZlib (1.0.0) C0CF556A-96B5-369D-B4D3-6B8AB0629DD1 <8 6 5 4 3>
+  176    0 0xfffffe00076104f0 0x1183     0x1183     com.apple.driver.AppleSyntheticGameController (13.4.9) 4485C5F7-C6D8-3A8B-9A20-E1F0CA72E363 <35 8 6 5>
+  177    0 0xfffffe000772c360 0x1ede     0x1ede     com.apple.BootCache (40) 859CFE87-4BF4-3F26-A259-3218461ED4C9 <9 8 7 6 5 3>
+  178    0 0xfffffe000772e240 0x1ea2     0x1ea2     com.apple.security.BootPolicy (1) 2D465722-74CA-311A-9F4A-DC16BDA8BC90 <53 50 8 7 6 5>
+  179    1 0xfffffe00077b4020 0xb5f      0xb5f      com.apple.filesystems.hfs.encodings.kext (1) 3FF07347-2D3E-3302-8DB1-108972DA1927 <9 8 7 6 5 3>
+  180    0 0xfffffe00077a7690 0xc986     0xc986     com.apple.filesystems.hfs.kext (715.100.10) 7667FF20-1572-35BB-B4E8-FB440E058CA9 <179 9 8 7 6 5 3>
+  181    1 0xfffffe0007320ae0 0x16d3     0x16d3     com.apple.driver.AppleCallbackPowerSource (1) 9D0B3CD3-5768-33A2-89D4-4B20488EC700 <8 7 6 5 3>
+  182    1 0xfffffe0007940420 0x12f7     0x12f7     com.apple.driver.IOHIDPowerSource (1) DB9324F0-70ED-3E6A-872A-E508D5B4EC52 <181 35 8 7 6 5 3>
+  183    0 0xfffffe00079db1b0 0x887      0x887      com.apple.IOTextEncryptionFamily (1.0.0) B49012BA-936F-3E9D-8E05-BB055183325C <40 9 7 6 5 3>
+  184    0 0xfffffe0007af51e0 0x11e9     0x11e9     com.apple.driver.usb.AppleUSBHostPacketFilter (1.0) A5AC80D8-2268-365A-8D6F-F184CE37CD56 <71 69 9 8 7 6 5 3>
+  185    2 0xfffffe0007bb10c0 0x565ec    0x565ec    com.apple.filesystems.apfs (2811.101.1) 5AAC6989-B5D4-39FB-A04F-7006BF2FBB40 <56 23 20 19 10 9 8 7 6 5 4 3>
+  186    0 0xfffffe0007c35bc0 0x3f20     0x3f20     com.apple.filesystems.lifs (1) B34650AF-A02D-3EF9-A672-C507CDBF9379 <9 8 7 6 5 3>
+  187    2 0xfffffe0007c642b0 0x9d0      0x9d0      com.apple.kext.triggers (1.0) 7BA342D4-70DA-3FC7-8E12-20D95F924FCB <9 8 7 6 5 3>
+  188    0 0xfffffe0007c3c710 0xa6bc     0xa6bc     com.apple.filesystems.nfs (1) 0DC2270D-B94C-3556-AA41-004C48BB8194 <187 10 9 8 7 6 5 3>
+  189    0 0xfffffe0007306f70 0x68a      0x68a      com.apple.driver.AppleBSDKextStarter (3) B70951CC-12B3-39AB-B3E0-C6C71DFE4617 <6 5>
+  190    0 0xfffffe0007c63580 0xd2a      0xd2a      com.apple.filesystems.tmpfs (1) 600FB47A-2DA4-31EF-89E2-E91941003313 <9 8 7 6 5 3>
+  191    1 0xfffffe0007b279a0 0x2170     0x2170     com.apple.nke.ppp (1.9) 0ABD856A-03EA-30C7-9951-07DA0DA0F79F <9 8 7 6 5 3>
+  192    0 0xfffffe0007b1f810 0x1108     0x1108     com.apple.nke.l2tp (1.9) F8A389B7-C7D6-3780-9CE7-CF5591CA0AD1 <191 9 8 7 6 5 3>
+  193    0 0xfffffe00073a5370 0x895      0x895      com.apple.driver.AppleFileSystemDriver (3.0.1) 8F56FD3D-EFBF-38C5-A726-548585EC8D04 <23 6 5>
+  194    0 0xfffffe0007750840 0x2c72     0x2c72     com.apple.driver.EXDisplayPipeH17P (1.0.0) CA3192C5-F7C8-32A3-8A41-AAE6C5453FFD <9 8 7 6 5 3>
+  195    2 0xfffffe0007745850 0x3fd5     0x3fd5     com.apple.driver.DCPAVFamilyProxy (1) 9CA0BBA6-98A5-3CAB-8D7A-9EB2D79C9D08 <145 46 29 5>
+  196    0 0xfffffe000722b730 0xd5014    0xd5014    com.apple.driver.AppleAVE2 (905.36.1) 940C9E15-82B8-3360-BA8D-C770DAA31147 <47 40 29 20 9 7 6 5 3>
+  197    1 0xfffffe00077b4b80 0xe2f      0xe2f      com.apple.driver.IISAudioIsolatedStreamECProxy (540.16) 93223FE6-4162-3714-95C2-7B520975AE55 <151 100 29 9 8 7 6 5>
+  198    0 0xfffffe0007615980 0xa80      0xa80      com.apple.driver.AppleT8030SOCTuner (1) AB6F15B0-ED57-3DEE-AA2B-EE701257A254 <123 29 27 9 8 7 6 5 3>
+  199    0 0xfffffe000716f490 0xbc299    0xbc299    com.apple.driver.AppleAVD (960) 0438EDAA-6DE4-3732-9F28-D1F4F7DB67F6 <47 40 29 20 9 8 7 6 5 3>
+  200    0 0xfffffe000761ee30 0x4dac     0x4dac     com.apple.driver.AppleT8140CLPC (1) 0B2C725F-A6D4-34D8-B3E6-9890D358AF8A <123 47 29 27 14 9 8 7 6 5 3>
+  201    4 0xfffffe0007153e00 0x62f8     0x62f8     com.apple.iokit.AppleARMIISAudio (540.16) 98AD50B4-B1C5-3D5E-B037-E9B5C7638E60 <197 100 43 9 8 7 6 5 3>
+  202    3 0xfffffe000737a240 0x7dc4     0x7dc4     com.apple.driver.AppleEmbeddedAudio (940.17) 77A851AA-62FB-3159-9F93-1126994E330C <201 100 43 42 35 29 9 7 6 5 3>
+  203    1 0xfffffe000731fc60 0xe80      0xe80      com.apple.driver.AppleCSEmbeddedAudio (940.17) B6D59945-AEEC-395D-93D7-3E546786A7ED <202 201 43 42 35 29 7 6 5 3>
+  204    0 0xfffffe0007382010 0xf95      0xf95      com.apple.driver.AppleCS42L83Audio (940.17) D52E85B2-2EA9-3A01-B973-952E0683D209 <203 202 201 68 43 42 35 29 9 7 6 5 3>
+  205    1 0xfffffe0007a6f060 0x24d12    0x24d12    com.apple.plugin.IOgPTPPlugin (1440.24) 6764DAA6-EED7-3F75-AB2D-CA722202CBF6 <87 35 33 31 14 8 7 6 5 3>
+  206    0 0xfffffe00075852f0 0x1b7c     0x1b7c     com.apple.driver.ApplePMP (1) E9242EF1-6042-33A3-A62C-B6BCB6BEEC31 <58 51 50 35 29 8 7 6 5 3>
+  207    0 0xfffffe00073634d0 0x808      0x808      com.apple.driver.AppleDiagnosticDataAccessReadOnly (1.0.0) 90DA559A-15CF-312E-A228-070D96D1639A <172 29 9 7 6 5 3>
+  208    1 0xfffffe0007302c10 0x4360     0x4360     com.apple.driver.AppleAuthCP (1.0.0) 284FB786-4243-38A2-AC81-A54B62141ADE <68 37 36 29 9 8 7 6 5 3>
+  209    0 0xfffffe00075f2c40 0x8a5e     0x8a5e     com.apple.driver.AppleSmartBatteryManager (161.0.0) C3FB98E4-2E30-392A-BB26-0CF058FD4117 <208 68 9 8 7 6 5 3>
+  210    0 0xfffffe00075ef4c0 0x1ee8     0x1ee8     com.apple.driver.AppleSSE (1.0) A2442F03-9460-3EC3-96A4-3848A459431B <53 50 9 8 7 6 5 3>
+  211    0 0xfffffe000739cc80 0xfe8      0xfe8      com.apple.driver.AppleEpochManager (1) 473F3302-EFB4-378F-8772-A444EC1370C7 <53 6 5>
+  212    0 0xfffffe00075fb6a0 0x4f20     0x4f20     com.apple.driver.AppleSmartIO2 (1) 7C1AC38F-ABEF-3E48-96BD-93858FCA75E4 <58 51 50 17 8 7 6 5 3>
+  213    0 0xfffffe0007307600 0x54d4     0x54d4     com.apple.driver.AppleBTM (1.0.1) 81F52AD8-2C4A-3AA9-AA83-A9710CC6CA0E <182 123 68 35 29 9 7 6 5 3>
+  214    1 0xfffffe0007749830 0xbd8      0xbd8      com.apple.driver.DCPDPFamilyProxy (1) 7732A096-166C-312F-8AEB-BF0DED28C5C3 <195 145 112 46 5>
+  215    0 0xfffffe000734ff80 0x20f2     0x20f2     com.apple.driver.AppleDCPDPTXProxy (1.0.0) B88B6C2C-8CF9-317B-94CE-D9DF5809ABB0 <214 195 146 145 112 46 45 37 36 7 6 5>
+  216    0 0xfffffe00077215d0 0xa00      0xa00      com.apple.driver.AppleXsanScheme (3) F6946C0F-B0D2-327D-8766-2E15C8831842 <23 7 6 5 3>
+  217    0 0xfffffe0007b36410 0x1140     0x1140     com.apple.driver.SEPHibernation (1) 9CDB2DDF-8EBB-31DF-9827-2DF46BDC54C7 <53 50 6 5>
+  218    4 0xfffffe00075bf640 0x13b3     0x13b3     com.apple.iokit.AppleSEPGenericTransfer (1) 125D966D-16AF-3FDB-8670-5328ED7BAF12 <53 50 8 7 6 5>
+  219    1 0xfffffe00076def70 0x7eb3     0x7eb3     com.apple.driver.AppleTrustedAccessory (1) AD8D35E9-BC9D-34B3-86F5-C290B3F839C2 <218 68 35 20 9 8 7 6 5 3>
+  220    0 0xfffffe00075c0a00 0x1425     0x1425     com.apple.driver.AppleSEPHDCPManager (1.0.1) C1E9869D-EE05-3A1E-BADB-2D615F0D9611 <53 50 45 7 6 5>
+  221    4 0xfffffe000792f5a0 0xd4d      0xd4d      com.apple.driver.DiskImages.KernelBacked (493.0.0) 8058543F-2514-3871-B005-7930C82E6CDA <85 23 9 7 6 5 3>
+  222    0 0xfffffe000792ed20 0x877      0x877      com.apple.driver.DiskImages.FileBackingStore (493.0.0) 70E2A640-6A9C-36CE-A3A7-3819F0CBA11E <221 85 23 9 8 7 6 5 3>
+  223    0 0xfffffe00079302f0 0x6a0      0x6a0      com.apple.driver.DiskImages.RAMBackingStore (493.0.0) BB1C56BD-EAB6-3488-8A2A-B9D9F8649CF8 <221 85 23 9 7 6 5 3>
+  224    0 0xfffffe0007930fb0 0x3980     0x3980     com.apple.driver.DiskImages.UDIFDiskImage (493.0.0) BC539C9C-C7A7-3277-99CB-59C88AE2C238 <221 85 23 9 7 6 5 3>
+  225    0 0xfffffe0007930990 0x620      0x620      com.apple.driver.DiskImages.ReadWriteDiskImage (493.0.0) 87B5AB5A-E44F-3106-9353-185B976DDFF5 <221 85 23 9 7 6 5 3>
+  226    1 0xfffffe000771f1a0 0xa2a      0xa2a      com.apple.driver.AppleUVDM (1.0.0) 5AA51EF9-0D1F-31CC-B1A8-0A6D1D406B6D <8 7 6 5 3>
+  227    0 0xfffffe000771fbd0 0x19f8     0x19f8     com.apple.driver.AppleUVDMDriver (1.0.0) E788B16C-417A-38B5-8E84-FB5C3A92153F <226 150 37 36 8 7 6 5>
+  228    0 0xfffffe000714c610 0x166b     0x166b     com.apple.driver.AOPAudio2 (340.1) 160FEAC7-D14F-3169-80FC-8421B84DB4C6 <159 101 100 29 7 6 5 3>
+  229    0 0xfffffe00079aa630 0x4d57     0x4d57     com.apple.driver.IOPAudioVoiceTriggerDevice (540.3) 8D5537C1-6899-36E1-9DE2-23B097E5BC7D <151 101 100 8 7 6 5 3>
+  230    0 0xfffffe0007451610 0x3c13     0x3c13     com.apple.driver.AppleIOPADMAStream (340.7) 612CDA47-9192-3E9B-B967-0B859E80EC5C <155 101 100 42 41 29 9 8 7 6 5 3>
+  231    0 0xfffffe0007382fb0 0x840      0x840      com.apple.driver.AppleMAX98360Amp (940.17) E9F4CF09-65FC-38E5-87C0-248C6BCAF6DE <202 201 101 43 42 35 29 7 6 5 3>
+  232    1 0xfffffe000799d460 0x1e8e     0x1e8e     com.apple.driver.IOPAudioClientManagerDevice (340.3) 4DA2F9B8-2C75-3CA8-95A4-619E039BBDF9 <101 29 8 7 6 5 3>
+  233    0 0xfffffe00079a7940 0x2cee     0x2cee     com.apple.driver.IOPAudioLPMicDevice (340.3) B72803AE-339A-36FE-9123-4462831CE85A <232 101 8 7 6 5 3>
+  234    0 0xfffffe00079a66b0 0x1290     0x1290     com.apple.driver.IOPAudioIsolatedIOBufferDevice (340.3) 8C699F34-280C-360A-82D1-B4E219642B93 <151 101 8 7 6 5 3>
+  235    0 0xfffffe0007388e80 0x300c     0x300c     com.apple.driver.AppleEmbeddedLightSensor (1.0.0d1) B60DBE36-24EE-3363-850E-F188A9250C85 <159 91 35 29 9 7 6 5 3>
+  237    2 0xfffffe00078dfd40 0x36d0     0x36d0     com.apple.iokit.IOBiometricFamily (1) CD271AD1-E9C0-3210-8594-FCA6DF32A647 <218 53 50 9 8 7 6 5 3>
+  238    1 0xfffffe000753b1e0 0x9122     0x9122     com.apple.driver.AppleMesaSEPDriver (100.99) E0116EE8-F502-3A29-A2B4-2AFE470354FA <237 219 218 68 53 50 49 35 29 9 8 7 6 5 3>
+  239    0 0xfffffe0007734400 0x1fbb     0x1fbb     com.apple.driver.CoreKDL (1) 29745FA9-1245-3BBB-B4EB-789C2ABABCBC <218 7 6 5 3>
+  240    0 0xfffffe0007318330 0xcfd      0xcfd      com.apple.driver.AppleBiometricServices (1) C5BDB121-F270-3902-B229-6F0D4F1DC8E6 <238 237 29 9 7 6 5 3>
+  241    0 0xfffffe000741e7e0 0x16ac     0x16ac     com.apple.driver.AppleHIDKeyboard (9410.2) 4C98279C-281D-395C-94B7-862AFF829C1D <35 8 7 6 5>
+  242    1 0xfffffe000756c1d0 0x5a97     0x5a97     com.apple.driver.AppleMultitouchDriver (9440.9) 8122D56D-C063-3A58-986E-C6CB143502EE <166 35 27 9 8 7 6 5 3>
+  243    0 0xfffffe00076dc040 0x2744     0x2744     com.apple.driver.AppleTopCaseHIDEventDriver (9440.6) 1E0B28A5-C73E-32FA-801C-B6EA59828E9C <242 166 35 8 7 6 5 3>
+  244    1 0xfffffe00078d91d0 0x6340     0x6340     com.apple.iokit.IOAudioFamily (740.1) 43D9195F-1ED0-3FDA-BE57-C8DE9F747E8B <7 6 5 3>
+  245    0 0xfffffe0007709b40 0x3900     0x3900     com.apple.driver.AppleUSBAudio (841.2) F37882E8-DC3F-3C96-865A-D53FA0077B61 <244 135 72 71 70 41 8 7 6 5 3>
+  246    1 0xfffffe000771b770 0x848      0x848      com.apple.driver.usb.networking (5.0.0) CF7598AA-D44A-3014-92AA-04859EABE48B <71 31 8 7 6 5 3>
+  247    0 0xfffffe000770d440 0x828      0x828      com.apple.driver.usb.cdc (5.0.0) 630A11E6-7CF8-3D2E-9961-1BA0B6DE27A6 <246 135 71 7 6 5 3>
+  248    0 0xfffffe00076065e0 0x883      0x883      com.apple.driver.AppleUSBMassStorageInterfaceNub (562) A760745C-2258-3063-A88F-C1813D13468D <73 72 71 65 64 23 7 6 5 3>
+  249    0 0xfffffe00079c89d0 0x89e      0x89e      com.apple.iokit.SCSITaskUserClient (545.100.10) F9A5754A-5A40-3626-82B6-0F435B19DAF3 <64 23 7 6 5 3>
+  253    0 0xfffffe0007871080 0xc9d0     0xc9d0     com.apple.iokit.IOAVBFamily (1440.7) 39A8E866-405D-3048-9A66-B5327CFC0611 <205 87 31 8 7 6 5 3>
+  254    0 0xfffffe0007b1d6c0 0x9da      0x9da      com.apple.driver.driverkit.serial (6.0.0) CD0FAC92-2F8B-37B7-ABEA-0E466651566A <30 7 6 5 3>
+  256    0 0xfffffe0007c0a600 0x1727     0x1727     com.apple.filesystems.autofs (3.0) 9AC43AA8-1CB8-3F75-8DE9-B138C48BD0A6 <187 9 8 7 6 5 4 3>
+
+=== System kext hashes ===
+com.apple.AGXFirmwareKextG13GRTBuddy|350.38|/System/Library/Extensions/AGXFirmwareKextG13GRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG13XRTBuddy|350.38|/System/Library/Extensions/AGXFirmwareKextG13XRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG14GRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG14GRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG14XRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG14XRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG15CRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG15CRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG15GRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG15GRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG15SRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG15SRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG16GRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG16GRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG16XRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG16XRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG17GRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG17GRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG17PRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG17PRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextG17XRTBuddy|1|/System/Library/Extensions/AGXFirmwareKextG17XRTBuddy.kext/Contents
+com.apple.AGXFirmwareKextRTBuddy64|350.38|/System/Library/Extensions/AGXFirmwareKextRTBuddy64.kext/Contents
+com.apple.AGXG13G|350.38|/System/Library/Extensions/AGXG13G.kext/Contents
+com.apple.AGXG13X|350.38|/System/Library/Extensions/AGXG13X.kext/Contents
+com.apple.AGXG14G|350.38|/System/Library/Extensions/AGXG14G.kext/Contents
+com.apple.AGXG14X|350.38|/System/Library/Extensions/AGXG14X.kext/Contents
+com.apple.AGXG15C|350.38|/System/Library/Extensions/AGXG15C.kext/Contents
+com.apple.AGXG15G|350.38|/System/Library/Extensions/AGXG15G.kext/Contents
+com.apple.AGXG15S|350.38|/System/Library/Extensions/AGXG15S.kext/Contents
+com.apple.AGXG16G|350.38|/System/Library/Extensions/AGXG16G.kext/Contents
+com.apple.AGXG16X|350.38|/System/Library/Extensions/AGXG16X.kext/Contents
+com.apple.AGXG17G|350.38|/System/Library/Extensions/AGXG17G.kext/Contents
+com.apple.AGXG17P|350.38|/System/Library/Extensions/AGXG17P.kext/Contents
+com.apple.AGXG17X|350.38|/System/Library/Extensions/AGXG17X.kext/Contents
+com.apple.AGXGPURawCounterBundle|350.38|/System/Library/Extensions/AGXGPURawCounterBundle.bundle/Contents
+com.apple.AGXMetal13-3|350.38|/System/Library/Extensions/AGXMetal13_3.bundle/Contents
+com.apple.AGXMetalG13X|350.38|/System/Library/Extensions/AGXMetalG13X.bundle/Contents
+com.apple.AGXMetalG14G|350.38|/System/Library/Extensions/AGXMetalG14G.bundle/Contents
+com.apple.AGXMetalG14X|350.38|/System/Library/Extensions/AGXMetalG14X.bundle/Contents
+com.apple.AGXMetalG15G-B0|350.38|/System/Library/Extensions/AGXMetalG15G_B0.bundle/Contents
+com.apple.AGXMetalG15G-C0|350.38|/System/Library/Extensions/AGXMetalG15G_C0.bundle/Contents
+com.apple.AGXMetalG15X-M1|350.38|/System/Library/Extensions/AGXMetalG15X_M1.bundle/Contents
+com.apple.AGXMetalG15X-M2|350.38|/System/Library/Extensions/AGXMetalG15X_M2.bundle/Contents
+com.apple.AGXMetalG16G-A0|350.38|/System/Library/Extensions/AGXMetalG16G_A0.bundle/Contents
+com.apple.AGXMetalG16G-B0|350.38|/System/Library/Extensions/AGXMetalG16G_B0.bundle/Contents
+com.apple.AGXMetalG16X|350.38|/System/Library/Extensions/AGXMetalG16X.bundle/Contents
+com.apple.AGXMetalG17G|350.38|/System/Library/Extensions/AGXMetalG17G.bundle/Contents
+com.apple.AGXMetalG17P|350.38|/System/Library/Extensions/AGXMetalG17P.bundle/Contents
+com.apple.AGXMetalG17X|350.38|/System/Library/Extensions/AGXMetalG17X.bundle/Contents
+com.apple.AMDMTLBronzeDriver|7.0.1|/System/Library/Extensions/AMDMTLBronzeDriver.bundle/Contents
+com.apple.AMDRadeonVADriver|7.0.1|/System/Library/Extensions/AMDRadeonVADriver.bundle/Contents
+com.apple.AMDRadeonVADriver2|7.0.1|/System/Library/Extensions/AMDRadeonVADriver2.bundle/Contents
+com.apple.AMDRadeonX4000GLDriver|7.0.1|/System/Library/Extensions/AMDRadeonX4000GLDriver.bundle/Contents
+com.apple.AMDRadeonX5000GLDriver|7.0.1|/System/Library/Extensions/AMDRadeonX5000GLDriver.bundle/Contents
+com.apple.AMDRadeonX5000MTLDriver|7.0.1|/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents
+com.apple.AMDRadeonX5000Shared|0.0.0|/System/Library/Extensions/AMDRadeonX5000Shared.bundle/Contents
+com.apple.AMDRadeonX6000GLDriver|7.0.1|/System/Library/Extensions/AMDRadeonX6000GLDriver.bundle/Contents
+com.apple.AMDRadeonX6000MTLDriver|7.0.1|/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents
+com.apple.AMDRadeonX6000Shared|0.0.0|/System/Library/Extensions/AMDRadeonX6000Shared.bundle/Contents
+com.apple.AMDRawCounterPlugin|1|/System/Library/Extensions/AMDRawCounterPlugin.bundle/Contents
+com.apple.AMDShared|0.0.0|/System/Library/Extensions/AMDShared.bundle/Contents
+com.apple.AppleEmbeddedSimpleSPINORFlasher|1|/System/Library/Extensions/AppleEmbeddedSimpleSPINORFlasherDriver.kext/Contents
+com.apple.AppleFSCompression.AppleFSCompressionTypeDataless|1.0.0d1|/System/Library/Extensions/AppleFSCompressionTypeDataless.kext/Contents
+com.apple.AppleFSCompression.AppleFSCompressionTypeZlib|1.0.0|/System/Library/Extensions/AppleFSCompressionTypeZlib.kext/Contents
+com.apple.AppleIntelCFLGraphicsVAME|24.0.5|/System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents
+com.apple.AppleIntelICLGraphicsVADriver|24.0.5|/System/Library/Extensions/AppleIntelICLGraphicsVADriver.bundle/Contents
+com.apple.AppleIntelKBLGraphicsVADriver|24.0.5|/System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents
+com.apple.AppleIntelKBLGraphicsVAME|24.0.5|/System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents
+com.apple.AppleMetalOpenGLRenderer|1|/System/Library/Extensions/AppleMetalOpenGLRenderer.bundle/Contents
+com.apple.AppleMIDIBluetoothDriver|88|/System/Library/Extensions/AppleMIDIBluetoothDriver.plugin/Contents
+com.apple.AppleMIDIIACDriver|88|/System/Library/Extensions/AppleMIDIIACDriver.plugin/Contents
+com.apple.AppleMIDINetworkDriver|88|/System/Library/Extensions/AppleMIDINetworkDriver.plugin/Contents
+com.apple.AppleMIDIUSBDriver|88|/System/Library/Extensions/AppleMIDIUSBDriver.plugin/Contents
+com.apple.AppleSPINORFlasher|1|/System/Library/Extensions/AppleSPINORFlasherDriver.kext/Contents
+com.apple.AppleSystemPolicy|2.0.0|/System/Library/Extensions/AppleSystemPolicy.kext/Contents
+com.apple.AppleVADriver|6.2.10|/System/Library/Extensions/AppleVADriver.bundle/Contents
+com.apple.AUC|1.0|/System/Library/Extensions/AUC.kext/Contents
+com.apple.BootCache|40|/System/Library/Extensions/BootCache.kext/Contents
+com.apple.com.AFTK-Kext|1|/System/Library/Extensions/AFTK_Kext.kext/Contents
+com.apple.Dont_Steal_Mac_OS_X|7.0.0|/System/Library/Extensions/Dont Steal Mac OS X.kext/Contents
+com.apple.driver.AFKACIPC|1|/System/Library/Extensions/AFKACIPCKext.kext/Contents
+com.apple.driver.AGPM|137|/System/Library/Extensions/AppleGraphicsPowerManagement.kext/Contents
+com.apple.driver.AOPAudio2|340.1|/System/Library/Extensions/AOPAudioDriver.kext/Contents
+com.apple.driver.Apple_iSight|4.0.1|/System/Library/Extensions/Apple_iSight.kext/Contents
+com.apple.driver.Apple16X50Serial|3.2|/System/Library/Extensions/Apple16X50Serial.kext/Contents
+com.apple.driver.AppleA7IOP-AKFWrap-v1|1.0.2|/System/Library/Extensions/AppleA7IOP-AKFWrap-v1.kext/Contents
+com.apple.driver.AppleA7IOP-AKFWrap-v2|1.0.2|/System/Library/Extensions/AppleA7IOP-AKFWrap-v2.kext/Contents
+com.apple.driver.AppleA7IOP-AKFWrap-v4|1.0.2|/System/Library/Extensions/AppleA7IOP-AKFWrap-v4.kext/Contents
+com.apple.driver.AppleA7IOP-ASCWrap-v1|1.0.2|/System/Library/Extensions/AppleA7IOP-ASCWrap-v1.kext/Contents
+com.apple.driver.AppleA7IOP-ASCWrap-v2|1.0.2|/System/Library/Extensions/AppleA7IOP-ASCWrap-v2.kext/Contents
+com.apple.driver.AppleA7IOP-ASCWrap-v4|1.0.2|/System/Library/Extensions/AppleA7IOP-ASCWrap-v4.kext/Contents
+com.apple.driver.AppleA7IOP-ASCWrap-v6|1.0.2|/System/Library/Extensions/AppleA7IOP-ASCWrap-v6.kext/Contents
+com.apple.driver.AppleA7IOP-ASCWrap-v8|1.0.2|/System/Library/Extensions/AppleA7IOP-ASCWrap-v8.kext/Contents
+com.apple.driver.AppleA7IOP-M3Wrap-v2|1.0.2|/System/Library/Extensions/AppleA7IOP-M3Wrap-v2.kext/Contents
+com.apple.driver.AppleA7IOP-MXWrap-v1|1.0.2|/System/Library/Extensions/AppleA7IOP-MXWrap-v1.kext/Contents
+com.apple.driver.AppleA7IOP-MXWrap-v2p3|1.0.2|/System/Library/Extensions/AppleA7IOP-MXWrap-v2p3.kext/Contents
+com.apple.driver.AppleA7IOP-R5Wrap-v1|1.0.2|/System/Library/Extensions/AppleA7IOP-R5Wrap-v1.kext/Contents
+com.apple.driver.AppleA7IOP|1.0.2|/System/Library/Extensions/AppleA7IOP.kext/Contents
+com.apple.driver.AppleACPIPlatform|6.1|/System/Library/Extensions/AppleACPIPlatform.kext/Contents
+com.apple.driver.AppleActuatorDriver|9440.9|/System/Library/Extensions/AppleActuatorDriver.kext/Contents
+com.apple.driver.AppleAfterburner|6.1|/System/Library/Extensions/AppleAfterburner.kext/Contents
+com.apple.driver.AppleAHCIPort|389|/System/Library/Extensions/AppleAHCIPort.kext/Contents
+com.apple.driver.AppleALSColorSensor|1.0.0d1|/System/Library/Extensions/AppleALSColorSensor.kext/Contents
+com.apple.driver.AppleANELoadBalancer|9.511.3|/System/Library/Extensions/AppleANELoadBalancer.kext/Contents
+com.apple.driver.AppleANXDPTX|1|/System/Library/Extensions/AppleANXDPTX.kext/Contents
+com.apple.driver.AppleAOP2|1.0|/System/Library/Extensions/AppleAOP2.kext/Contents
+com.apple.driver.AppleAOPAudio|540.1|/System/Library/Extensions/AppleAOPAudio.kext/Contents
+com.apple.driver.AppleAOPVoiceTrigger|540.3|/System/Library/Extensions/AppleAOPVoiceTrigger.kext/Contents
+com.apple.driver.AppleAPIC|1.7|/System/Library/Extensions/AppleAPIC.kext/Contents
+com.apple.driver.AppleARMGIC|1|/System/Library/Extensions/AppleARMGIC.kext/Contents
+com.apple.driver.AppleARMPL011Driver|1.0.0d1|/System/Library/Extensions/AppleARMPL011Driver.kext/Contents
+com.apple.driver.AppleARMPlatform|1.0.2|/System/Library/Extensions/AppleARMPlatform.kext/Contents
+com.apple.driver.AppleARMPMU|1.0|/System/Library/Extensions/AppleARMPMU.kext/Contents
+com.apple.driver.AppleARMWatchdogTimer|1|/System/Library/Extensions/AppleARMWatchdogTimer.kext/Contents
+com.apple.driver.AppleAudioClockLibs|540.3|/System/Library/Extensions/AppleAudioClockLibs.kext/Contents
+com.apple.driver.AppleAudioRemoteIICController|540.1|/System/Library/Extensions/AppleAudioRemoteIICController.kext/Contents
+com.apple.driver.AppleAuthCP|1.0.0|/System/Library/Extensions/AppleAuthCP.kext/Contents
+com.apple.driver.AppleAvalancheErrorHandler|1|/System/Library/Extensions/AppleAvalancheErrorHandler.kext/Contents
+com.apple.driver.AppleAVD|960|/System/Library/Extensions/AppleAVD.kext/Contents
+com.apple.driver.AppleAVE2|905.36.1|/System/Library/Extensions/AppleAVE2.kext/Contents
+com.apple.driver.AppleAVEBridge|6.1|/System/Library/Extensions/AppleAVEBridge.kext/Contents
+com.apple.driver.AppleBacklight|180.12|/System/Library/Extensions/AppleBacklight.kext/Contents
+com.apple.driver.AppleBacklightExpert|180.12|/System/Library/Extensions/AppleBacklightExpert.kext/Contents
+com.apple.driver.AppleBCMWLANBusInterfacePCIe|1|/System/Library/Extensions/AppleBCMWLANBusInterfacePCIe.kext/Contents
+com.apple.driver.AppleBCMWLANBusInterfacePCIeMac|1|/System/Library/Extensions/AppleBCMWLANBusInterfacePCIeMac.kext/Contents
+com.apple.driver.AppleBCMWLANCore|1.0.0|/System/Library/Extensions/AppleBCMWLANCore.kext/Contents
+com.apple.driver.AppleBCMWLANCoreMac|1.0.0|/System/Library/Extensions/AppleBCMWLANCoreMac.kext/Contents
+com.apple.driver.AppleBiometricSensor|2|/System/Library/Extensions/AppleBiometricSensor.kext/Contents
+com.apple.driver.AppleBiometricServices|1|/System/Library/Extensions/AppleBiometricServices.kext/Contents
+com.apple.driver.AppleBluetoothDebug|1|/System/Library/Extensions/AppleBluetoothDebug.kext/Contents
+com.apple.driver.AppleBluetoothDebugService|1|/System/Library/Extensions/AppleBluetoothDebugService.kext/Contents
+com.apple.driver.AppleBluetoothModule|1|/System/Library/Extensions/AppleBluetoothModule.kext/Contents
+com.apple.driver.AppleBluetoothMultitouch|106|/System/Library/Extensions/AppleBluetoothMultitouch.kext/Contents
+com.apple.driver.AppleBluetoothRemote|7000.2|/System/Library/Extensions/AppleBluetoothRemote.kext/Contents
+com.apple.driver.AppleBridgeAudioController|640.2|/System/Library/Extensions/BridgeAudioController.kext/Contents
+com.apple.driver.AppleBSDKextStarter|3|/System/Library/Extensions/AppleBSDKextStarter.kext/Contents
+com.apple.driver.AppleBTM|1.0.1|/System/Library/Extensions/AppleBTM.kext/Contents
+com.apple.driver.AppleBusPowerController|1.0|/System/Library/Extensions/AppleBusPowerController.kext/Contents
+com.apple.driver.AppleCallbackPowerSource|1|/System/Library/Extensions/AppleCallbackPowerSource.kext/Contents
+com.apple.driver.AppleCentauriManager|1.0.0d1|/System/Library/Extensions/AppleCentauriManager.kext/Contents
+com.apple.driver.AppleConvergedIPCOLYBTControl|1|/System/Library/Extensions/AppleConvergedIPCOLYBTControl.kext/Contents
+com.apple.driver.AppleConvergedPCI|1|/System/Library/Extensions/AppleConvergedPCI.kext/Contents
+com.apple.driver.AppleCredentialManager|1.0|/System/Library/Extensions/AppleCredentialManager.kext/Contents
+com.apple.driver.AppleCSEmbeddedAudio|940.17|/System/Library/Extensions/AppleCSEmbeddedAudio.kext/Contents
+com.apple.driver.AppleCycloneErrorHandler|1|/System/Library/Extensions/AppleCycloneErrorHandler.kext/Contents
+com.apple.driver.AppleD1755PMU|1.0.1|/System/Library/Extensions/AppleD1755PMU.kext/Contents
+com.apple.driver.AppleD1815PMU|1.0.1|/System/Library/Extensions/AppleD1815PMU.kext/Contents
+com.apple.driver.AppleD1881PMU|1.0.1|/System/Library/Extensions/AppleD1881PMU.kext/Contents
+com.apple.driver.AppleD1946PMU|1.0.1|/System/Library/Extensions/AppleD1946PMU.kext/Contents
+com.apple.driver.AppleD1972PMU|1.0.1|/System/Library/Extensions/AppleD1972PMU.kext/Contents
+com.apple.driver.AppleD1974PMU|1.0.1|/System/Library/Extensions/AppleD1974PMU.kext/Contents
+com.apple.driver.AppleD2018PMU|1.0.1|/System/Library/Extensions/AppleD2018PMU.kext/Contents
+com.apple.driver.AppleD2045PMU|1.0.1|/System/Library/Extensions/AppleD2045PMU.kext/Contents
+com.apple.driver.AppleD2089PMU|1.0.1|/System/Library/Extensions/AppleD2089PMU.kext/Contents
+com.apple.driver.AppleD2186PMU|1.0.1|/System/Library/Extensions/AppleD2186PMU.kext/Contents
+com.apple.driver.AppleD2207PMU|1.0.1|/System/Library/Extensions/AppleD2207PMU.kext/Contents
+com.apple.driver.AppleD2238PMU|1.0.1|/System/Library/Extensions/AppleD2238PMU.kext/Contents
+com.apple.driver.AppleD2255PMU|1.0.1|/System/Library/Extensions/AppleD2255PMU.kext/Contents
+com.apple.driver.AppleD2257PMU|1.0.1|/System/Library/Extensions/AppleD2257PMU.kext/Contents
+com.apple.driver.AppleD2333PMU|1.0.1|/System/Library/Extensions/AppleD2333PMU.kext/Contents
+com.apple.driver.AppleD2346PMU|1.0.1|/System/Library/Extensions/AppleD2346PMU.kext/Contents
+com.apple.driver.AppleD2365PMU|1.0.1|/System/Library/Extensions/AppleD2365PMU.kext/Contents
+com.apple.driver.AppleD2400PMU|1.0.1|/System/Library/Extensions/AppleD2400PMU.kext/Contents
+com.apple.driver.AppleD2401PMU|1.0.1|/System/Library/Extensions/AppleD2401PMU.kext/Contents
+com.apple.driver.AppleD2422PMU|1.0.1|/System/Library/Extensions/AppleD2422PMU.kext/Contents
+com.apple.driver.AppleD2449PMU|1.0.1|/System/Library/Extensions/AppleD2449PMU.kext/Contents
+com.apple.driver.AppleD2460PMU|1.0.1|/System/Library/Extensions/AppleD2460PMU.kext/Contents
+com.apple.driver.AppleDAPF|1|/System/Library/Extensions/AppleDAPF.kext/Contents
+com.apple.driver.AppleDCP|1|/System/Library/Extensions/AppleDCP.kext/Contents
+com.apple.driver.AppleDCPDPDisplayProxy|1|/System/Library/Extensions/AppleDCPDPDisplayProxy.kext/Contents
+com.apple.driver.AppleDCPDPTXProxy|1.0.0|/System/Library/Extensions/AppleDCPDPTXProxy.kext/Contents
+com.apple.driver.AppleDiagnosticDataAccess|1.0.0|/System/Library/Extensions/AppleDiagnosticDataAccess.kext/Contents
+com.apple.driver.AppleDiagnosticDataAccessReadOnly|1.0.0|/System/Library/Extensions/AppleDiagnosticDataAccessReadOnly.kext/Contents
+com.apple.driver.AppleDialogPMU|1.0.1|/System/Library/Extensions/AppleDialogPMU.kext/Contents
+com.apple.driver.AppleDiskImages2|524.100.22|/System/Library/Extensions/AppleDiskImages2.kext/Contents
+com.apple.driver.AppleDisplayCrossbar|1.0.0|/System/Library/Extensions/AppleDisplayCrossbar.kext/Contents
+com.apple.driver.AppleDisplayCrossbarDP|1.0.0|/System/Library/Extensions/AppleDisplayCrossbarDP.kext/Contents
+com.apple.driver.AppleDisplayManager|1.0|/System/Library/Extensions/AppleDisplayManager.kext/Contents
+com.apple.driver.AppleDockChannel|1|/System/Library/Extensions/AppleDockChannel.kext/Contents
+com.apple.driver.AppleDockConnect|1|/System/Library/Extensions/AppleDockConnect.kext/Contents
+com.apple.driver.AppleDPDisplay|1|/System/Library/Extensions/AppleDPDisplay.kext/Contents
+com.apple.driver.AppleDPDisplayTCON|1|/System/Library/Extensions/AppleDPDisplayTCON.kext/Contents
+com.apple.driver.AppleDPRepeater|1|/System/Library/Extensions/AppleDPRepeater.kext/Contents
+com.apple.driver.AppleDPTX|1.0.0|/System/Library/Extensions/AppleDPTX.kext/Contents
+com.apple.driver.AppleEffaceableBlockDevice|1.0|/System/Library/Extensions/AppleEffaceableBlockDevice.kext/Contents
+com.apple.driver.AppleEffaceableNOR|1.0|/System/Library/Extensions/AppleEffaceableNOR.kext/Contents
+com.apple.driver.AppleEffaceableStorage|1.0|/System/Library/Extensions/AppleEffaceableStorage.kext/Contents
+com.apple.driver.AppleEffaceableTDM|1.0|/System/Library/Extensions/AppleEffaceableTDM.kext/Contents
+com.apple.driver.AppleEFIRuntime|2.1|/System/Library/Extensions/AppleEFIRuntime.kext/Contents
+com.apple.driver.AppleEmbeddedAccelerometer|1.0.0d1|/System/Library/Extensions/AppleEmbeddedAccelerometer.kext/Contents
+com.apple.driver.AppleEmbeddedAudio|940.17|/System/Library/Extensions/AppleEmbeddedAudio.kext/Contents
+com.apple.driver.AppleEmbeddedAudioLibs|540.3|/System/Library/Extensions/AppleEmbeddedAudioLibs.kext/Contents
+com.apple.driver.AppleEmbeddedLightSensor|1.0.0d1|/System/Library/Extensions/AppleEmbeddedLightSensor.kext/Contents
+com.apple.driver.AppleEmbeddedNewAccelerometer|1.0.0d1|/System/Library/Extensions/AppleEmbeddedNewAccelerometer.kext/Contents
+com.apple.driver.AppleEmbeddedOSSupportHost|1|/System/Library/Extensions/AppleEmbeddedOSSupportHost.kext/Contents
+com.apple.driver.AppleEmbeddedPCIE|1|/System/Library/Extensions/AppleEmbeddedPCIE.kext/Contents
+com.apple.driver.AppleEmbeddedTempSensor|1.0.0|/System/Library/Extensions/AppleEmbeddedTempSensor.kext/Contents
+com.apple.driver.AppleEmbeddedTouchEEPROM|1|/System/Library/Extensions/AppleEmbeddedTouchEEPROMDriver.kext/Contents
+com.apple.driver.AppleEmbeddedUSB|1|/System/Library/Extensions/AppleEmbeddedUSB.kext/Contents
+com.apple.driver.AppleEmbeddedUSBHost|1|/System/Library/Extensions/AppleEmbeddedUSBHost.kext/Contents
+com.apple.driver.AppleEpochManager|1|/System/Library/Extensions/AppleEpochManager.kext/Contents
+com.apple.driver.AppleEventLogHandler|1|/System/Library/Extensions/AppleEventLogHandler.kext/Contents
+com.apple.driver.AppleEverestErrorHandler|1|/System/Library/Extensions/AppleEverestErrorHandler.kext/Contents
+com.apple.driver.AppleFAN53740|1|/System/Library/Extensions/AppleFAN53740.kext/Contents
+com.apple.driver.AppleFDEKeyStore|28.30|/System/Library/Extensions/AppleFDEKeyStore.kext/Contents
+com.apple.driver.AppleFileSystemDriver|3.0.1|/System/Library/Extensions/AppleFileSystemDriver.kext/Contents
+com.apple.driver.AppleFireStormErrorHandler|1|/System/Library/Extensions/AppleFireStormErrorHandler.kext/Contents
+com.apple.driver.AppleFirmwareKit|1|/System/Library/Extensions/AppleFirmwareKit.kext/Contents
+com.apple.driver.AppleFirmwareUpdateKext|1|/System/Library/Extensions/AppleFirmwareUpdateKext.kext/Contents
+com.apple.driver.AppleFIVRDriver|4.1.0|/System/Library/Extensions/AppleFIVRDriver.kext/Contents
+com.apple.driver.AppleGameControllerPersonality|13.4.9|/System/Library/Extensions/AppleGameControllerPersonality.kext/Contents
+com.apple.driver.AppleGFXHDA|500.1|/System/Library/Extensions/AppleGFXHDA.kext/Contents
+com.apple.driver.AppleGL3590FirmwareUpdater|1|/System/Library/Extensions/AppleGL3590FirmwareUpdater.kext/Contents
+com.apple.driver.AppleGPIOICController|1.0.2|/System/Library/Extensions/AppleGPIOICController.kext/Contents
+com.apple.driver.AppleGraphicsControl|8.1.12|/System/Library/Extensions/AppleGraphicsControl.kext/Contents
+com.apple.driver.AppleH11ANEInterface|9.511.3|/System/Library/Extensions/AppleH11ANEInterface.kext/Contents
+com.apple.driver.AppleH13CameraInterface|10.300.0|/System/Library/Extensions/AppleH13CameraInterface.kext/Contents
+com.apple.driver.AppleH15MCD|1|/System/Library/Extensions/AppleH15MCD.kext/Contents
+com.apple.driver.AppleH16ANEInterface|9.511.3|/System/Library/Extensions/AppleH16ANEInterface.kext/Contents
+com.apple.driver.AppleH16CameraInterface|5.405|/System/Library/Extensions/AppleH16CameraInterface.kext/Contents
+com.apple.driver.AppleHIDALSService|1|/System/Library/Extensions/AppleHIDALSService.kext/Contents
+com.apple.driver.AppleHIDKeyboard|9410.2|/System/Library/Extensions/AppleHIDKeyboard.kext/Contents
+com.apple.driver.AppleHIDKeyboardEmbedded|1.2.0a3|/System/Library/Extensions/AppleHIDKeyboardEmbedded.kext/Contents
+com.apple.driver.AppleHIDMouse|199|/System/Library/Extensions/AppleHIDMouse.kext/Contents
+com.apple.driver.AppleHIDTransport|9420.5|/System/Library/Extensions/AppleHIDTransport.kext/Contents
+com.apple.driver.AppleHighVoltageCharger|1|/System/Library/Extensions/AppleHighVoltageCharger.kext/Contents
+com.apple.driver.AppleHPET|1.8|/System/Library/Extensions/AppleHPET.kext/Contents
+com.apple.driver.AppleHPM|3.4.4|/System/Library/Extensions/AppleHPM.kext/Contents
+com.apple.driver.AppleHV|1|/System/Library/Extensions/AppleHV.kext/Contents
+com.apple.driver.AppleIISController|540.4|/System/Library/Extensions/AppleIISController.kext/Contents
+com.apple.driver.AppleInputDeviceSupport|9420.5|/System/Library/Extensions/AppleInputDeviceSupport.kext/Contents
+com.apple.driver.AppleIntelCFLGraphicsFramebuffer|24.0.5|/System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents
+com.apple.driver.AppleIntelICLGraphics|24.0.5|/System/Library/Extensions/AppleIntelICLGraphics.kext/Contents
+com.apple.driver.AppleIntelICLGraphicsGLDriver|24.0.5|/System/Library/Extensions/AppleIntelICLGraphicsGLDriver.bundle/Contents
+com.apple.driver.AppleIntelICLGraphicsMTLDriver|24.0.5|/System/Library/Extensions/AppleIntelICLGraphicsMTLDriver.bundle/Contents
+com.apple.driver.AppleIntelICLLPGraphicsFramebuffer|24.0.5|/System/Library/Extensions/AppleIntelICLLPGraphicsFramebuffer.kext/Contents
+com.apple.driver.AppleIntelICLLPGraphicsVAME|24.0.5|/System/Library/Extensions/AppleIntelICLLPGraphicsVAME.bundle/Contents
+com.apple.driver.AppleIntelKBLGraphics|24.0.5|/System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents
+com.apple.driver.AppleIntelKBLGraphicsFramebuffer|24.0.5|/System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents
+com.apple.driver.AppleIntelKBLGraphicsGLDriver|24.0.5|/System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents
+com.apple.driver.AppleIntelKBLGraphicsMTLDriver|24.0.5|/System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents
+com.apple.driver.AppleIntelLpssDmac|3.0.60|/System/Library/Extensions/AppleIntelLpssDmac.kext/Contents
+com.apple.driver.AppleIntelLpssGspi|3.0.60|/System/Library/Extensions/AppleIntelLpssGspi.kext/Contents
+com.apple.driver.AppleIntelLpssI2C|3.0.60|/System/Library/Extensions/AppleIntelLpssI2C.kext/Contents
+com.apple.driver.AppleIntelLpssI2CController|3.0.60|/System/Library/Extensions/AppleIntelLpssI2CController.kext/Contents
+com.apple.driver.AppleIntelLpssSpiController|3.0.60|/System/Library/Extensions/AppleIntelLpssSpiController.kext/Contents
+com.apple.driver.AppleIntelLpssUARTCommon|3.0.60|/System/Library/Extensions/AppleIntelLpssUARTCommon.kext/Contents
+com.apple.driver.AppleIntelLpssUARTv0|3.0.60|/System/Library/Extensions/AppleIntelLpssUARTv0.kext/Contents
+com.apple.driver.AppleIntelLpssUARTv1|3.0.60|/System/Library/Extensions/AppleIntelLpssUARTv1.kext/Contents
+com.apple.driver.AppleIntelMCEReporter|115|/System/Library/Extensions/AppleIntelMCEReporter.kext/Contents
+com.apple.driver.AppleIntelPCHPMC|2.0.1|/System/Library/Extensions/AppleIntelPCHPMC.kext/Contents
+com.apple.driver.AppleIntelSlowAdaptiveClocking|4.0.0|/System/Library/Extensions/AppleIntelSlowAdaptiveClocking.kext/Contents
+com.apple.driver.AppleInterruptController|1.0.0d1|/System/Library/Extensions/AppleInterruptController.kext/Contents
+com.apple.driver.AppleInterruptControllerV2|1.0.0d1|/System/Library/Extensions/AppleInterruptControllerV2.kext/Contents
+com.apple.driver.AppleInterruptControllerV3|1.0.0d1|/System/Library/Extensions/AppleInterruptControllerV3.kext/Contents
+com.apple.driver.AppleIOPADMAStream|340.7|/System/Library/Extensions/AppleIOPADMAStream.kext/Contents
+com.apple.driver.AppleIPAppender|1.0|/System/Library/Extensions/AppleIPAppender.kext/Contents
+com.apple.driver.AppleIPCAudioController|540.1|/System/Library/Extensions/AppleIPCAudioController.kext/Contents
+com.apple.driver.AppleIPCAudioDeviceProxy|540.1|/System/Library/Extensions/AppleIPCAudioDeviceProxy.kext/Contents
+com.apple.driver.AppleIRController|362|/System/Library/Extensions/AppleIRController.kext/Contents
+com.apple.driver.AppleJHL9480FirmwareUpdater|1|/System/Library/Extensions/AppleJHL9480FirmwareUpdater.kext/Contents
+com.apple.driver.AppleJPEGDriver|7.7.9|/System/Library/Extensions/AppleJPEGDriver.kext/Contents
+com.apple.driver.AppleKeyStore|2|/System/Library/Extensions/AppleKeyStore.kext/Contents
+com.apple.driver.AppleKMPHDCPManager|1.0.1|/System/Library/Extensions/AppleKMPHDCPManager.kext/Contents
+com.apple.driver.AppleLightningErrorHandler|1|/System/Library/Extensions/AppleLightningErrorHandler.kext/Contents
+com.apple.driver.AppleLMBacklight|1|/System/Library/Extensions/AppleLMBacklight.kext/Contents
+com.apple.driver.AppleLockdownMode|1|/System/Library/Extensions/AppleLockdownMode.kext/Contents
+com.apple.driver.AppleLPC|3.1|/System/Library/Extensions/AppleLPC.kext/Contents
+com.apple.driver.AppleLSIFusionMPT|3.8.0|/System/Library/Extensions/AppleLSIFusionMPT.kext/Contents
+com.apple.driver.AppleM2ScalerCSCDriver|265.0.0|/System/Library/Extensions/AppleM2ScalerCSC.kext/Contents
+com.apple.driver.AppleM2ScalerParavirtDriver|1.0.0|/System/Library/Extensions/AppleM2ScalerParavirtDriver.kext/Contents
+com.apple.driver.AppleM68Buttons|1.0.0d1|/System/Library/Extensions/AppleM68Buttons.kext/Contents
+com.apple.driver.AppleMCA2-T600x|1040.2|/System/Library/Extensions/AppleMCA2_T600x.kext/Contents
+com.apple.driver.AppleMCA2-T602x|1040.2|/System/Library/Extensions/AppleMCA2_T602x.kext/Contents
+com.apple.driver.AppleMCA2-T6030|1040.2|/System/Library/Extensions/AppleMCA2_T6030.kext/Contents
+com.apple.driver.AppleMCA2-T603x|1040.2|/System/Library/Extensions/AppleMCA2_T603x.kext/Contents
+com.apple.driver.AppleMCA2-T8020|1040.2|/System/Library/Extensions/AppleMCA2_T8020.kext/Contents
+com.apple.driver.AppleMCA2-T8027|1040.2|/System/Library/Extensions/AppleMCA2_T8027.kext/Contents
+com.apple.driver.AppleMCA2-T8103|1040.2|/System/Library/Extensions/AppleMCA2_T8103.kext/Contents
+com.apple.driver.AppleMCA2-T8112|1040.2|/System/Library/Extensions/AppleMCA2_T8112.kext/Contents
+com.apple.driver.AppleMCA2-T8122|1040.2|/System/Library/Extensions/AppleMCA2_T8122.kext/Contents
+com.apple.driver.AppleMCCSControl|1.17|/System/Library/Extensions/AppleMCCSControl.kext/Contents
+com.apple.driver.AppleMCDP29XX|1|/System/Library/Extensions/AppleMCDP29XX.kext/Contents
+com.apple.driver.AppleMCDP29XXUpdateSupport|1|/System/Library/Extensions/AppleMCDP29XXUpdateSupport.kext/Contents
+com.apple.driver.AppleMCP89RootPortPM|1.11|/System/Library/Extensions/AppleMCP89RootPortPM.kext/Contents
+com.apple.driver.AppleMesaSEPDriver|100.99|/System/Library/Extensions/AppleMesaSEPDriver.kext/Contents
+com.apple.driver.AppleMikeyHIDDriver|132|/System/Library/Extensions/AppleMikeyHIDDriver.kext/Contents
+com.apple.driver.AppleMobileApNonce|1|/System/Library/Extensions/AppleMobileApNonce.kext/Contents
+com.apple.driver.AppleMobileDispH13G-DCP|140.0|/System/Library/Extensions/AppleMobileDispH13G-DCP.kext/Contents
+com.apple.driver.AppleMobileDispH13G-DFR|140.0|/System/Library/Extensions/AppleMobileDispH13G-DFR.kext/Contents
+com.apple.driver.AppleMobileDispH14G-DCP|140.0|/System/Library/Extensions/AppleMobileDispH14G-DCP.kext/Contents
+com.apple.driver.AppleMobileDispH14G-DFR|140.0|/System/Library/Extensions/AppleMobileDispH14G-DFR.kext/Contents
+com.apple.driver.AppleMobileDispH14P-DCP|140.0|/System/Library/Extensions/AppleMobileDispH14P-DCP.kext/Contents
+com.apple.driver.AppleMobileDispH15G-DCP|140.0|/System/Library/Extensions/AppleMobileDispH15G-DCP.kext/Contents
+com.apple.driver.AppleMobileDispH16G-DCP|140.0|/System/Library/Extensions/AppleMobileDispH16G-DCP.kext/Contents
+com.apple.driver.AppleMobileDispH17G-DCP|140.0|/System/Library/Extensions/AppleMobileDispH17G-DCP.kext/Contents
+com.apple.driver.AppleMobileDispH17P-DCP|140.0|/System/Library/Extensions/AppleMobileDispH17P-DCP.kext/Contents
+com.apple.driver.AppleMobileDispT600X-DCP|140.0|/System/Library/Extensions/AppleMobileDispT600X-DCP.kext/Contents
+com.apple.driver.AppleMobileDispT602X-DCP|140.0|/System/Library/Extensions/AppleMobileDispT602X-DCP.kext/Contents
+com.apple.driver.AppleMobileDispT603C-DCP|140.0|/System/Library/Extensions/AppleMobileDispT603C-DCP.kext/Contents
+com.apple.driver.AppleMobileDispT603S-DCP|140.0|/System/Library/Extensions/AppleMobileDispT603S-DCP.kext/Contents
+com.apple.driver.AppleMobileDispT604X-DCP|140.0|/System/Library/Extensions/AppleMobileDispT604X-DCP.kext/Contents
+com.apple.driver.AppleMobileDispT605X-DCP|140.0|/System/Library/Extensions/AppleMobileDispT605X-DCP.kext/Contents
+com.apple.driver.AppleMobileFileIntegrity|1.0.5|/System/Library/Extensions/AppleMobileFileIntegrity.kext/Contents
+com.apple.driver.AppleMultiFunctionManager|1|/System/Library/Extensions/AppleMultiFunctionManager.kext/Contents
+com.apple.driver.AppleMultiFunctionManagerMac|1|/System/Library/Extensions/AppleMultiFunctionManagerMac.kext/Contents
+com.apple.driver.AppleMultitouchDriver|9440.9|/System/Library/Extensions/AppleMultitouchDriver.kext/Contents
+com.apple.driver.AppleNANDConfigAccess|1.0.0|/System/Library/Extensions/AppleNANDConfigAccess.kext/Contents
+com.apple.driver.AppleOLYHAL|1|/System/Library/Extensions/AppleOLYHAL.kext/Contents
+com.apple.driver.AppleOLYHALMac|1|/System/Library/Extensions/AppleOLYHALMac.kext/Contents
+com.apple.driver.AppleOnboardSerial|1.0|/System/Library/Extensions/AppleOnboardSerial.kext/Contents
+com.apple.driver.AppleParavirtGPU|15.0.0|/System/Library/Extensions/AppleParavirtGPU.kext/Contents
+com.apple.driver.AppleParavirtGPUIOGPUFamily|15.0.0|/System/Library/Extensions/AppleParavirtGPUIOGPUFamily.kext/Contents
+com.apple.driver.AppleParavirtGPUMetal|64.4.7|/System/Library/Extensions/AppleParavirtGPUMetal.bundle/Contents
+com.apple.driver.AppleParavirtGPUMetalIOGPUFamily|64.4.7|/System/Library/Extensions/AppleParavirtGPUMetalIOGPUFamily.bundle/Contents
+com.apple.driver.AppleParrot|1|/System/Library/Extensions/AppleParrot.kext/Contents
+com.apple.driver.ApplePassthroughPPM|3.0|/System/Library/Extensions/ApplePassthroughPPM.kext/Contents
+com.apple.driver.ApplePCIePIODMAGen3p0|1|/System/Library/Extensions/ApplePCIePIODMAGen3p0.kext/Contents
+com.apple.driver.ApplePerfPolicyControllers|1|/System/Library/Extensions/ApplePerfPolicyControllers.kext/Contents
+com.apple.driver.ApplePIODMA|1|/System/Library/Extensions/ApplePIODMA.kext/Contents
+com.apple.driver.ApplePlatformEnabler|2.7.0d0|/System/Library/Extensions/ApplePlatformEnabler.kext/Contents
+com.apple.driver.ApplePM40100MgmtEP|1|/System/Library/Extensions/ApplePM40100MgmtEP.kext/Contents
+com.apple.driver.ApplePMGR|1|/System/Library/Extensions/ApplePMGR.kext/Contents
+com.apple.driver.ApplePMGRBringupV2|1|/System/Library/Extensions/ApplePMGRBringupV2.kext/Contents
+com.apple.driver.ApplePMP|1|/System/Library/Extensions/ApplePMP.kext/Contents
+com.apple.driver.ApplePMPFirmware|1|/System/Library/Extensions/ApplePMPFirmware.kext/Contents
+com.apple.driver.ApplePMUFirmwareDriver|1.0.0|/System/Library/Extensions/ApplePMUFirmwareDriver.kext/Contents
+com.apple.driver.ApplePPMCPMS|3.0|/System/Library/Extensions/ApplePPMCPMS.kext/Contents
+com.apple.driver.ApplePPMCPMSv2|3.0|/System/Library/Extensions/ApplePPMCPMSv2.kext/Contents
+com.apple.driver.AppleProcessorTrace|1.0.0|/System/Library/Extensions/AppleProcessorTrace.kext/Contents
+com.apple.driver.AppleProResHW|575|/System/Library/Extensions/AppleProResHW.kext/Contents
+com.apple.driver.ApplePTD|1.0.0|/System/Library/Extensions/ApplePTD.kext/Contents
+com.apple.driver.ApplePVPanic|1|/System/Library/Extensions/ApplePVPanic.kext/Contents
+com.apple.driver.AppleQSPIMC|1|/System/Library/Extensions/AppleQSPIMC.kext/Contents
+com.apple.driver.AppleRAID|5.1.0|/System/Library/Extensions/AppleRAID.kext/Contents
+com.apple.driver.AppleRemoteIOP|1.0.2|/System/Library/Extensions/AppleRemoteIOP.kext/Contents
+com.apple.driver.AppleRSMChannel|1|/System/Library/Extensions/AppleRSMChannel.kext/Contents
+com.apple.driver.AppleRSMDevice|1|/System/Library/Extensions/AppleRSMDevice.kext/Contents
+com.apple.driver.AppleRTC|2.0.1|/System/Library/Extensions/AppleRTC.kext/Contents
+com.apple.driver.AppleS5L8920XPWM|1.0.0d1|/System/Library/Extensions/AppleS5L8920XPWM.kext/Contents
+com.apple.driver.AppleS5L8930XUSB|1|/System/Library/Extensions/AppleS5L8930XUSB.kext/Contents
+com.apple.driver.AppleS5L8940XDWI|1.0.0d1|/System/Library/Extensions/AppleS5L8940XDWI.kext/Contents
+com.apple.driver.AppleS5L8940XI2C|1.0.0d2|/System/Library/Extensions/AppleS5L8940XI2C.kext/Contents
+com.apple.driver.AppleS5L8960XNCO|1|/System/Library/Extensions/AppleS5L8960XNCO.kext/Contents
+com.apple.driver.AppleS5L8960XUSB|1|/System/Library/Extensions/AppleS5L8960XUSB.kext/Contents
+com.apple.driver.AppleS8000AES|1|/System/Library/Extensions/AppleS8000AES.kext/Contents
+com.apple.driver.AppleS8000DWI|1.0.0d1|/System/Library/Extensions/AppleS8000DWI.kext/Contents
+com.apple.driver.AppleSamsungSerial|1.0.0d1|/System/Library/Extensions/AppleSamsungSerial.kext/Contents
+com.apple.driver.AppleSamsungSPI|1|/System/Library/Extensions/AppleSamsungSPI.kext/Contents
+com.apple.driver.AppleSART|1|/System/Library/Extensions/AppleSART.kext/Contents
+com.apple.driver.AppleSCDriver|30.27|/System/Library/Extensions/AppleSCDriver.kext/Contents
+com.apple.driver.AppleSDXC|3.5.4|/System/Library/Extensions/AppleSDXC.kext/Contents
+com.apple.driver.AppleSecureRepair|1.0.0|/System/Library/Extensions/AppleSecureRepair.kext/Contents
+com.apple.driver.AppleSEPHDCPManager|1.0.1|/System/Library/Extensions/AppleSEPHDCPManager.kext/Contents
+com.apple.driver.AppleSEPKeyStore|2|/System/Library/Extensions/AppleSEPKeyStore.kext/Contents
+com.apple.driver.AppleSEPManager|1.0.1|/System/Library/Extensions/AppleSEPManager.kext/Contents
+com.apple.driver.AppleSerialShim|1|/System/Library/Extensions/AppleSerialShim.kext/Contents
+com.apple.driver.AppleSleepPowerPolicy|1|/System/Library/Extensions/AppleSleepPowerPolicy.kext/Contents
+com.apple.driver.AppleSmartBatteryManager|161.0.0|/System/Library/Extensions/AppleSmartBatteryManager.kext/Contents
+com.apple.driver.AppleSmartIO2|1|/System/Library/Extensions/AppleSmartIO2.kext/Contents
+com.apple.driver.AppleSMBIOS|2.1|/System/Library/Extensions/AppleSMBIOS.kext/Contents
+com.apple.driver.AppleSMBusController|1.0.18d1|/System/Library/Extensions/AppleSMBusController.kext/Contents
+com.apple.driver.AppleSMBusPCI|1.0.14d1|/System/Library/Extensions/AppleSMBusPCI.kext/Contents
+com.apple.driver.AppleSMC|3.1.9|/System/Library/Extensions/AppleSMC.kext/Contents
+com.apple.driver.AppleSMCLMU|7400.2|/System/Library/Extensions/AppleSMCLMU.kext/Contents
+com.apple.driver.AppleSMCRTC|1.0|/System/Library/Extensions/AppleSMCRTC.kext/Contents
+com.apple.driver.AppleSPIMC|1|/System/Library/Extensions/AppleSPIMC.kext/Contents
+com.apple.driver.AppleSPMI|1.0.1|/System/Library/Extensions/AppleSPMI.kext/Contents
+com.apple.driver.AppleSPMIPMU|1.0.1|/System/Library/Extensions/AppleSPMIPMU.kext/Contents
+com.apple.driver.AppleSPU|1|/System/Library/Extensions/AppleSPU.kext/Contents
+com.apple.driver.AppleSSE|1.0|/System/Library/Extensions/AppleSSE.kext/Contents
+com.apple.driver.AppleSTDP2700|1|/System/Library/Extensions/AppleSTDP2700.kext/Contents
+com.apple.driver.AppleStockholmControl|1.0.0|/System/Library/Extensions/AppleStockholmControl.kext/Contents
+com.apple.driver.AppleStorageDrivers|562|/System/Library/Extensions/AppleStorageDrivers.kext/Contents
+com.apple.driver.AppleSummitLCD|1.0.0|/System/Library/Extensions/AppleSummitLCD.kext/Contents
+com.apple.driver.AppleSynopsysMIPIDSI|1.0.0|/System/Library/Extensions/AppleSynopsysMIPIDSI.kext/Contents
+com.apple.driver.AppleSyntheticGameController|13.4.9|/System/Library/Extensions/AppleSyntheticGameController.kext/Contents
+com.apple.driver.AppleT6000|1|/System/Library/Extensions/AppleT6000.kext/Contents
+com.apple.driver.AppleT6000CLPCv3|1|/System/Library/Extensions/AppleT6000CLPCv3.kext/Contents
+com.apple.driver.AppleT6000DART|1|/System/Library/Extensions/AppleT6000DART.kext/Contents
+com.apple.driver.AppleT6000PCIeC|1|/System/Library/Extensions/AppleT6000PCIeC.kext/Contents
+com.apple.driver.AppleT6000PMGR|1|/System/Library/Extensions/AppleT6000PMGR.kext/Contents
+com.apple.driver.AppleT6000SOCTuner|1|/System/Library/Extensions/AppleT6000SOCTuner.kext/Contents
+com.apple.driver.AppleT6001PMGR|1|/System/Library/Extensions/AppleT6001PMGR.kext/Contents
+com.apple.driver.AppleT6002CLPC|1|/System/Library/Extensions/AppleT6002CLPC.kext/Contents
+com.apple.driver.AppleT600xPCIe|1|/System/Library/Extensions/AppleT600xPCIe.kext/Contents
+com.apple.driver.AppleT6020|1|/System/Library/Extensions/AppleT6020.kext/Contents
+com.apple.driver.AppleT6020CLPC|1|/System/Library/Extensions/AppleT6020CLPC.kext/Contents
+com.apple.driver.AppleT6020PCIeCPIODMA|1|/System/Library/Extensions/AppleT6020PCIeCPIODMA.kext/Contents
+com.apple.driver.AppleT6020PCIePIODMA|1|/System/Library/Extensions/AppleT6020PCIePIODMA.kext/Contents
+com.apple.driver.AppleT6020PMGR|1|/System/Library/Extensions/AppleT6020PMGR.kext/Contents
+com.apple.driver.AppleT6020SOCTuner|1|/System/Library/Extensions/AppleT6020SOCTuner.kext/Contents
+com.apple.driver.AppleT6021PMGR|1|/System/Library/Extensions/AppleT6021PMGR.kext/Contents
+com.apple.driver.AppleT6022CLPC|1|/System/Library/Extensions/AppleT6022CLPC.kext/Contents
+com.apple.driver.AppleT6022CLPCServer|1|/System/Library/Extensions/AppleT6022CLPCServer.kext/Contents
+com.apple.driver.AppleT602xPCIe|1|/System/Library/Extensions/AppleT602xPCIe.kext/Contents
+com.apple.driver.AppleT6030|1|/System/Library/Extensions/AppleT6030.kext/Contents
+com.apple.driver.AppleT6030ANEHAL|9.511.3|/System/Library/Extensions/AppleT6030ANEHAL.kext/Contents
+com.apple.driver.AppleT6030CLPC|1|/System/Library/Extensions/AppleT6030CLPC.kext/Contents
+com.apple.driver.AppleT6030PCIe|1|/System/Library/Extensions/AppleT6030PCIe.kext/Contents
+com.apple.driver.AppleT6030PMGR|1|/System/Library/Extensions/AppleT6030PMGR.kext/Contents
+com.apple.driver.AppleT6030SOCTuner|1|/System/Library/Extensions/AppleT6030SOCTuner.kext/Contents
+com.apple.driver.AppleT6031ANEHAL|9.511.3|/System/Library/Extensions/AppleT6031ANEHAL.kext/Contents
+com.apple.driver.AppleT6031CLPC|1|/System/Library/Extensions/AppleT6031CLPC.kext/Contents
+com.apple.driver.AppleT6031PCIe|1|/System/Library/Extensions/AppleT6031PCIe.kext/Contents
+com.apple.driver.AppleT6031PMGR|1|/System/Library/Extensions/AppleT6031PMGR.kext/Contents
+com.apple.driver.AppleT6031SOCTuner|1|/System/Library/Extensions/AppleT6031SOCTuner.kext/Contents
+com.apple.driver.AppleT6032CLPC|1|/System/Library/Extensions/AppleT6032CLPC.kext/Contents
+com.apple.driver.AppleT6032PCIeC|1|/System/Library/Extensions/AppleT6032PCIeC.kext/Contents
+com.apple.driver.AppleT6040PCIe|1|/System/Library/Extensions/AppleT6040PCIe.kext/Contents
+com.apple.driver.AppleT6040PCIeC|1|/System/Library/Extensions/AppleT6040PCIeC.kext/Contents
+com.apple.driver.AppleT6041|1|/System/Library/Extensions/AppleT6041.kext/Contents
+com.apple.driver.AppleT6041ANEHAL|9.511.3|/System/Library/Extensions/AppleT6041ANEHAL.kext/Contents
+com.apple.driver.AppleT6041CLPC|1|/System/Library/Extensions/AppleT6041CLPC.kext/Contents
+com.apple.driver.AppleT6041MCC|1|/System/Library/Extensions/AppleT6041MCC.kext/Contents
+com.apple.driver.AppleT6041PMGR|1|/System/Library/Extensions/AppleT6041PMGR.kext/Contents
+com.apple.driver.AppleT6041SOCTuner|1|/System/Library/Extensions/AppleT6041SOCTuner.kext/Contents
+com.apple.driver.AppleT6050|1|/System/Library/Extensions/AppleT6050.kext/Contents
+com.apple.driver.AppleT6050ANEHAL|9.511.0|/System/Library/Extensions/AppleT6050ANEHAL.kext/Contents
+com.apple.driver.AppleT6050CLPC|1|/System/Library/Extensions/AppleT6050CLPC.kext/Contents
+com.apple.driver.AppleT6050MCC|1|/System/Library/Extensions/AppleT6050MCC.kext/Contents
+com.apple.driver.AppleT6050PCIe|1|/System/Library/Extensions/AppleT6050PCIe.kext/Contents
+com.apple.driver.AppleT6050PCIeC|1|/System/Library/Extensions/AppleT6050PCIeC.kext/Contents
+com.apple.driver.AppleT6050PMGR|1|/System/Library/Extensions/AppleT6050PMGR.kext/Contents
+com.apple.driver.AppleT6050SOCTuner|1|/System/Library/Extensions/AppleT6050SOCTuner.kext/Contents
+com.apple.driver.AppleT8002USB|1|/System/Library/Extensions/AppleT8002USB.kext/Contents
+com.apple.driver.AppleT8006USB|1|/System/Library/Extensions/AppleT8006USB.kext/Contents
+com.apple.driver.AppleT8011USB|1|/System/Library/Extensions/AppleT8011USB.kext/Contents
+com.apple.driver.AppleT8020|1|/System/Library/Extensions/AppleT8020.kext/Contents
+com.apple.driver.AppleT8020DART|1|/System/Library/Extensions/AppleT8020DART.kext/Contents
+com.apple.driver.AppleT8020SOCTuner|1|/System/Library/Extensions/AppleT8020SOCTuner.kext/Contents
+com.apple.driver.AppleT8020USB|1|/System/Library/Extensions/AppleT8020USB.kext/Contents
+com.apple.driver.AppleT8027|1|/System/Library/Extensions/AppleT8027.kext/Contents
+com.apple.driver.AppleT8027PCIe|1|/System/Library/Extensions/AppleT8027PCIe.kext/Contents
+com.apple.driver.AppleT8027PMGR|1|/System/Library/Extensions/AppleT8027PMGR.kext/Contents
+com.apple.driver.AppleT8027USB|1|/System/Library/Extensions/AppleT8027USB.kext/Contents
+com.apple.driver.AppleT8030PPM|3.0|/System/Library/Extensions/AppleT8030PPM.kext/Contents
+com.apple.driver.AppleT8030SOCTuner|1|/System/Library/Extensions/AppleT8030SOCTuner.kext/Contents
+com.apple.driver.AppleT8101|1|/System/Library/Extensions/AppleT8101.kext/Contents
+com.apple.driver.AppleT8101AFT|1|/System/Library/Extensions/AppleT8101AFT.kext/Contents
+com.apple.driver.AppleT8101USB|1|/System/Library/Extensions/AppleT8101USB.kext/Contents
+com.apple.driver.AppleT8103CLPCv3|1|/System/Library/Extensions/AppleT8103CLPCv3.kext/Contents
+com.apple.driver.AppleT8103PCIe|1|/System/Library/Extensions/AppleT8103PCIe.kext/Contents
+com.apple.driver.AppleT8103PCIeC|1|/System/Library/Extensions/AppleT8103PCIeC.kext/Contents
+com.apple.driver.AppleT8103PCIeCPIODMA|1|/System/Library/Extensions/AppleT8103PCIeCPIODMA.kext/Contents
+com.apple.driver.AppleT8103PMGR|1|/System/Library/Extensions/AppleT8103PMGR.kext/Contents
+com.apple.driver.AppleT8103USB|1|/System/Library/Extensions/AppleT8103USB.kext/Contents
+com.apple.driver.AppleT8110|1|/System/Library/Extensions/AppleT8110.kext/Contents
+com.apple.driver.AppleT8110AFT|1|/System/Library/Extensions/AppleT8110AFT.kext/Contents
+com.apple.driver.AppleT8110DART|1|/System/Library/Extensions/AppleT8110DART.kext/Contents
+com.apple.driver.AppleT8110PCIe|1|/System/Library/Extensions/AppleT8110PCIe.kext/Contents
+com.apple.driver.AppleT8110PMGR|1|/System/Library/Extensions/AppleT8110PMGR.kext/Contents
+com.apple.driver.AppleT8112CLPC|1|/System/Library/Extensions/AppleT8112CLPC.kext/Contents
+com.apple.driver.AppleT8112PCIe|1|/System/Library/Extensions/AppleT8112PCIe.kext/Contents
+com.apple.driver.AppleT8112PMGR|1|/System/Library/Extensions/AppleT8112PMGR.kext/Contents
+com.apple.driver.AppleT8120PMGR|1|/System/Library/Extensions/AppleT8120PMGR.kext/Contents
+com.apple.driver.AppleT8122|1|/System/Library/Extensions/AppleT8122.kext/Contents
+com.apple.driver.AppleT8122CLPC|1|/System/Library/Extensions/AppleT8122CLPC.kext/Contents
+com.apple.driver.AppleT8122PCIe|1|/System/Library/Extensions/AppleT8122PCIe.kext/Contents
+com.apple.driver.AppleT8122PCIeC|1|/System/Library/Extensions/AppleT8122PCIeC.kext/Contents
+com.apple.driver.AppleT8122PMGR|1|/System/Library/Extensions/AppleT8122PMGR.kext/Contents
+com.apple.driver.AppleT8130PMGR|1|/System/Library/Extensions/AppleT8130PMGR.kext/Contents
+com.apple.driver.AppleT8132|1|/System/Library/Extensions/AppleT8132.kext/Contents
+com.apple.driver.AppleT8132ANEHAL|9.511.3|/System/Library/Extensions/AppleT8132ANEHAL.kext/Contents
+com.apple.driver.AppleT8132CLPC|1|/System/Library/Extensions/AppleT8132CLPC.kext/Contents
+com.apple.driver.AppleT8132PCIe|1|/System/Library/Extensions/AppleT8132PCIe.kext/Contents
+com.apple.driver.AppleT8132PCIeC|1|/System/Library/Extensions/AppleT8132PCIeC.kext/Contents
+com.apple.driver.AppleT8132PMGR|1|/System/Library/Extensions/AppleT8132PMGR.kext/Contents
+com.apple.driver.AppleT8132SOCTuner|1|/System/Library/Extensions/AppleT8132SOCTuner.kext/Contents
+com.apple.driver.AppleT8140|1|/System/Library/Extensions/AppleT8140.kext/Contents
+com.apple.driver.AppleT8140ANEHAL|9.511.3|/System/Library/Extensions/AppleT8140ANEHAL.kext/Contents
+com.apple.driver.AppleT8140CLPC|1|/System/Library/Extensions/AppleT8140CLPC.kext/Contents
+com.apple.driver.AppleT8140MCC|1|/System/Library/Extensions/AppleT8140MCC.kext/Contents
+com.apple.driver.AppleT8140PCIe|1|/System/Library/Extensions/AppleT8140PCIe.kext/Contents
+com.apple.driver.AppleT8140PMGR|1|/System/Library/Extensions/AppleT8140PMGR.kext/Contents
+com.apple.driver.AppleT8142|1|/System/Library/Extensions/AppleT8142.kext/Contents
+com.apple.driver.AppleT8142ANEHAL|9.511.3|/System/Library/Extensions/AppleT8142ANEHAL.kext/Contents
+com.apple.driver.AppleT8142CLPC|1|/System/Library/Extensions/AppleT8142CLPC.kext/Contents
+com.apple.driver.AppleT8142CLPCServer|1|/System/Library/Extensions/AppleT8142CLPCServer.kext/Contents
+com.apple.driver.AppleT8142MCC|1|/System/Library/Extensions/AppleT8142MCC.kext/Contents
+com.apple.driver.AppleT8142PCIe|1|/System/Library/Extensions/AppleT8142PCIe.kext/Contents
+com.apple.driver.AppleT8142PCIeC|1|/System/Library/Extensions/AppleT8142PCIeC.kext/Contents
+com.apple.driver.AppleT8142PMGR|1|/System/Library/Extensions/AppleT8142PMGR.kext/Contents
+com.apple.driver.AppleT8142SOCTuner|1|/System/Library/Extensions/AppleT8142SOCTuner.kext/Contents
+com.apple.driver.AppleT8150PMGR|1|/System/Library/Extensions/AppleT8150PMGR.kext/Contents
+com.apple.driver.AppleT8301USB|1|/System/Library/Extensions/AppleT8301USB.kext/Contents
+com.apple.driver.AppleT8310ANEHAL|9.511.3|/System/Library/Extensions/AppleT8310ANEHAL.kext/Contents
+com.apple.driver.AppleTCA6408GPIOIC|1.0.0d1|/System/Library/Extensions/AppleTCA6408GPIOIC.kext/Contents
+com.apple.driver.AppleTCA7408GPIOIC|1.0.0|/System/Library/Extensions/AppleTCA7408GPIOIC.kext/Contents
+com.apple.driver.AppleThunderboltDPAdapters|8.5.1|/System/Library/Extensions/AppleThunderboltDPAdapters.kext/Contents
+com.apple.driver.AppleThunderboltEDMService|5.0.3|/System/Library/Extensions/AppleThunderboltEDMService.kext/Contents
+com.apple.driver.AppleThunderboltIP|4.0.3|/System/Library/Extensions/AppleThunderboltIP.kext/Contents
+com.apple.driver.AppleThunderboltNHI|7.2.81|/System/Library/Extensions/AppleThunderboltNHI.kext/Contents
+com.apple.driver.AppleThunderboltNHISpeedTest|0.0.1|/System/Library/Extensions/AppleThunderboltNHISpeedTest.kext/Contents
+com.apple.driver.AppleThunderboltPCIAdapters|4.0.1|/System/Library/Extensions/AppleThunderboltPCIAdapters.kext/Contents
+com.apple.driver.AppleThunderboltRDMA|0.0.1|/System/Library/Extensions/AppleThunderboltRDMA.kext/Contents
+com.apple.driver.AppleThunderboltUSBAdapters|1.0.4|/System/Library/Extensions/AppleThunderboltUSBAdapters.kext/Contents
+com.apple.driver.AppleThunderboltUTDM|3.0.7|/System/Library/Extensions/AppleThunderboltUTDM.kext/Contents
+com.apple.driver.AppleTopCase|9440.6|/System/Library/Extensions/AppleTopCase.kext/Contents
+com.apple.driver.AppleTriStar|1.0.0|/System/Library/Extensions/AppleTriStar.kext/Contents
+com.apple.driver.AppleTrustedAccessory|1|/System/Library/Extensions/AppleTrustedAccessory.kext/Contents
+com.apple.driver.AppleTwisterErrorHandler|1|/System/Library/Extensions/AppleTwisterErrorHandler.kext/Contents
+com.apple.driver.AppleTypeCPhy|1|/System/Library/Extensions/AppleTypeCPhy.kext/Contents
+com.apple.driver.AppleTypeCPhyAUSBC|1|/System/Library/Extensions/AppleTypeCPhyAUSBC.kext/Contents
+com.apple.driver.AppleTypeCRetimer|1.0.0|/System/Library/Extensions/AppleTypeCRetimer.kext/Contents
+com.apple.driver.AppleUpstreamUserClient|3.6.12|/System/Library/Extensions/AppleUpstreamUserClient.kext/Contents
+com.apple.driver.AppleUSBAudio|841.2|/System/Library/Extensions/AppleUSBAudio.kext/Contents
+com.apple.driver.AppleUSBDeviceMux|1.0.0d1|/System/Library/Extensions/AppleUSBDeviceMux.kext/Contents
+com.apple.driver.AppleUSBDeviceNCM|5.0.0|/System/Library/Extensions/AppleUSBDeviceNCM.kext/Contents
+com.apple.driver.AppleUSBDisplays|380|/System/Library/Extensions/AppleUSBDisplays.kext/Contents
+com.apple.driver.AppleUSBHSIC|1|/System/Library/Extensions/AppleUSBHSIC.kext/Contents
+com.apple.driver.AppleUSBLightningAdapter|1|/System/Library/Extensions/AppleUSBLightningAdapter.kext/Contents
+com.apple.driver.AppleUSBMike|1.0.0d1|/System/Library/Extensions/AppleUSBMike.kext/Contents
+com.apple.driver.AppleUVDM|1.0.0|/System/Library/Extensions/AppleUVDM.kext/Contents
+com.apple.driver.AppleUVDMDriver|1.0.0|/System/Library/Extensions/AppleUVDMDriver.kext/Contents
+com.apple.driver.AppleVideoToolboxParavirtualization|15.0.0|/System/Library/Extensions/AppleVideoToolboxParavirtualization.kext/Contents
+com.apple.driver.AppleVirtIO|248|/System/Library/Extensions/AppleVirtIO.kext/Contents
+com.apple.driver.AppleVirtualGraphics|248|/System/Library/Extensions/AppleVirtualGraphics.kext/Contents
+com.apple.driver.AppleVirtualPlatform|1|/System/Library/Extensions/AppleVirtualPlatform.kext/Contents
+com.apple.driver.AppleVL822FirmwareUpdater|1|/System/Library/Extensions/AppleVL822FirmwareUpdater.kext/Contents
+com.apple.driver.AppleVortexErrorHandler|1|/System/Library/Extensions/AppleVortexErrorHandler.kext/Contents
+com.apple.driver.AppleVPCredentialManager|1.0|/System/Library/Extensions/AppleVPCredentialManager.kext/Contents
+com.apple.driver.AppleVPKeyStore|2|/System/Library/Extensions/AppleVPKeyStore.kext/Contents
+com.apple.driver.AppleXHCFirmwareDriver|1.0.0|/System/Library/Extensions/AppleXHCFirmwareDriver.kext/Contents
+com.apple.driver.AppleXsanScheme|3|/System/Library/Extensions/AppleXsanScheme.kext/Contents
+com.apple.driver.AudioAUUC|1.70|/System/Library/Extensions/AudioAUUC.kext/Contents
+com.apple.driver.AudioDMACLLTEscalationDetector-Stub|540.26|/System/Library/Extensions/AudioDMACLLTEscalationDetector_Stub.kext/Contents
+com.apple.driver.AudioDMACLLTEscalationDetector-T6050|540.26|/System/Library/Extensions/AudioDMACLLTEscalationDetector_T6050.kext/Contents
+com.apple.driver.AudioDMACLLTEscalationDetector-T8142|540.26|/System/Library/Extensions/AudioDMACLLTEscalationDetector_T8142_macOS.kext/Contents
+com.apple.driver.AudioDMAController-T600x|540.26|/System/Library/Extensions/AudioDMAController_T600x.kext/Contents
+com.apple.driver.AudioDMAController-T602x|540.26|/System/Library/Extensions/AudioDMAController_T602x.kext/Contents
+com.apple.driver.AudioDMAController-T6030|540.26|/System/Library/Extensions/AudioDMAController_T6030.kext/Contents
+com.apple.driver.AudioDMAController-T603x|540.26|/System/Library/Extensions/AudioDMAController_T603x.kext/Contents
+com.apple.driver.AudioDMAController-T604x|540.26|/System/Library/Extensions/AudioDMAController_T604x.kext/Contents
+com.apple.driver.AudioDMAController-T605x|540.26|/System/Library/Extensions/AudioDMAController_T605x.kext/Contents
+com.apple.driver.AudioDMAController-T8103|540.26|/System/Library/Extensions/AudioDMAController_T8103.kext/Contents
+com.apple.driver.AudioDMAController-T8112|540.26|/System/Library/Extensions/AudioDMAController_T8112.kext/Contents
+com.apple.driver.AudioDMAController-T8122|540.26|/System/Library/Extensions/AudioDMAController_T8122.kext/Contents
+com.apple.driver.AudioDMAController-T8132|540.26|/System/Library/Extensions/AudioDMAController_T8132.kext/Contents
+com.apple.driver.AudioDMAController-T8140|540.26|/System/Library/Extensions/AudioDMAController_T8140.kext/Contents
+com.apple.driver.AudioDMAController-T8142|540.26|/System/Library/Extensions/AudioDMAController_T8142.kext/Contents
+com.apple.driver.AudioDMAFamily|540.26|/System/Library/Extensions/AudioDMAFamily.kext/Contents
+com.apple.driver.AudioSharedDARTMapperProxy|340.22|/System/Library/Extensions/SharedDARTMapperProxy.kext/Contents
+com.apple.driver.AvpFairPlayDriver|2.10.0|/System/Library/Extensions/AvpFairPlayDriver.kext/Contents
+com.apple.driver.BCMWLANFirmware4364.Hashstore|1|/System/Library/Extensions/BCMWLANFirmware4364_Hashstore.kext/Contents
+com.apple.driver.BCMWLANFirmware4378.Hashstore|1|/System/Library/Extensions/BCMWLANFirmware4378_Hashstore.kext/Contents
+com.apple.driver.BCMWLANFirmware4387.Hashstore|1|/System/Library/Extensions/BCMWLANFirmware4387_Hashstore.kext/Contents
+com.apple.driver.BCMWLANFirmware4388.Hashstore|1|/System/Library/Extensions/BCMWLANFirmware4388_Hashstore.kext/Contents
+com.apple.driver.BridgeAudioCommunication|640.2|/System/Library/Extensions/BridgeAudioCommunication.kext/Contents
+com.apple.driver.corecapture|1.0.4|/System/Library/Extensions/corecapture.kext/Contents
+com.apple.driver.CoreKDL|1|/System/Library/Extensions/CoreKDL.kext/Contents
+com.apple.driver.CoreStorage|559|/System/Library/Extensions/CoreStorage.kext/Contents
+com.apple.driver.DCPAVFamilyARCSupport|1|/System/Library/Extensions/DCPAVFamilyARCSupport.kext/Contents
+com.apple.driver.DCPAVFamilyProxy|1|/System/Library/Extensions/DCPAVFamilyProxy.kext/Contents
+com.apple.driver.DCPDPFamilyProxy|1|/System/Library/Extensions/DCPDPFamilyProxy.kext/Contents
+com.apple.driver.DiskImages|493.0.0|/System/Library/Extensions/IOHDIXController.kext/Contents
+com.apple.driver.DMAChannelProxy|540.26|/System/Library/Extensions/DMAChannelProxy.kext/Contents
+com.apple.driver.driverkit.serial|6.0.0|/System/Library/Extensions/IOUserSerial.kext/Contents
+com.apple.driver.ExclavesAudioKext|340.22|/System/Library/Extensions/ExclavesAudioKext.kext/Contents
+com.apple.driver.ExclaveSEPManagerProxy|1|/System/Library/Extensions/ExclaveSEPManagerProxy.kext/Contents
+com.apple.driver.EXDisplayPipeH17P|1.0.0|/System/Library/Extensions/EXDisplayPipeH17P.kext/Contents
+com.apple.driver.EXDisplayPipeT605X|1.0.0|/System/Library/Extensions/EXDisplayPipeT605X.kext/Contents
+com.apple.driver.FairPlayIOKit|72.14.0|/System/Library/Extensions/FairPlayIOKit.kext/Contents
+com.apple.driver.IISAudioIsolatedStreamECProxy|540.16|/System/Library/Extensions/IISAudioIsolatedStreamECProxy.kext/Contents
+com.apple.driver.IOAccelerator2D|487.4.3|/System/Library/Extensions/IOAccelerator2D.plugin/Contents
+com.apple.driver.IOBluetoothHIDDriver|9.0.0|/System/Library/Extensions/IOBluetoothHIDDriver.kext/Contents
+com.apple.driver.IODARTFamily|1|/System/Library/Extensions/IODARTFamily.kext/Contents
+com.apple.driver.IOHIDPowerSource|1|/System/Library/Extensions/IOHIDPowerSource.kext/Contents
+com.apple.driver.IOImageLoader|1.0.0|/System/Library/Extensions/IOImageLoader.kext/Contents
+com.apple.driver.IOPAudioAssetManagerDevice|340.3|/System/Library/Extensions/IOPAudioAssetManagerDevice.kext/Contents
+com.apple.driver.IOPAudioClientManagerDevice|340.3|/System/Library/Extensions/IOPAudioClientManagerDevice.kext/Contents
+com.apple.driver.IOPAudioHapticsLEAPControlDevice|340.3|/System/Library/Extensions/IOPAudioHapticsLEAPControlDevice.kext/Contents
+com.apple.driver.IOPAudioIOBufferDevice|340.3|/System/Library/Extensions/IOPAudioIOBufferDevice.kext/Contents
+com.apple.driver.IOPAudioIsolatedIOBufferDevice|340.3|/System/Library/Extensions/IOPAudioIsolatedIOBufferDevice.kext/Contents
+com.apple.driver.IOPAudioLEAPControlDevice|340.3|/System/Library/Extensions/IOPAudioLEAPControlDevice.kext/Contents
+com.apple.driver.IOPAudioLPMicDevice|340.3|/System/Library/Extensions/IOPAudioLPMicDevice.kext/Contents
+com.apple.driver.IOPAudioPCMAssetManagerDevice|340.3|/System/Library/Extensions/IOPAudioPCMAssetManagerDevice.kext/Contents
+com.apple.driver.IOPAudioRemoteIICController|340.3|/System/Library/Extensions/IOPAudioRemoteIICController.kext/Contents
+com.apple.driver.IOPAudioVoiceTriggerDevice|540.3|/System/Library/Extensions/IOPAudioVoiceTriggerDevice.kext/Contents
+com.apple.driver.IOPlatformPluginFamily|6.0.0d8|/System/Library/Extensions/IOPlatformPluginFamily.kext/Contents
+com.apple.driver.IOSlaveProcessor|1|/System/Library/Extensions/IOSlaveProcessor.kext/Contents
+com.apple.driver.IOVersatile|1.0.0d1|/System/Library/Extensions/IOVersatile.kext/Contents
+com.apple.driver.NVSMU|2.2.9|/System/Library/Extensions/NVSMU.kext/Contents
+com.apple.driver.pmtelemetry|1|/System/Library/Extensions/pmtelemetry.kext/Contents
+com.apple.driver.RTBuddy|1.0.0|/System/Library/Extensions/RTBuddy.kext/Contents
+com.apple.driver.RTBuddyV3|1.0.0|/System/Library/Extensions/RTBuddyV3.kext/Contents
+com.apple.driver.SCDPProxy|1.0.2|/System/Library/Extensions/SCDPProxy.kext/Contents
+com.apple.driver.SecureRTBuddyProxy|1.0.0|/System/Library/Extensions/SecureRTBuddyProxy.kext/Contents
+com.apple.driver.SEPHibernation|1|/System/Library/Extensions/SEPHibernation.kext/Contents
+com.apple.driver.SMCMotionSensor|3.0.4d1|/System/Library/Extensions/SMCMotionSensor.kext/Contents
+com.apple.driver.SoftRAID|8.6|/System/Library/Extensions/SoftRAID.kext/Contents
+com.apple.driver.usb.AppleUSBCommon|1.0|/System/Library/Extensions/AppleUSBCommon.kext/Contents
+com.apple.driver.usb.AppleUSBHostS5L8930X|1|/System/Library/Extensions/AppleUSBHostS5L8930X.kext/Contents
+com.apple.driver.usb.AppleUSBHostS5L8960X|1|/System/Library/Extensions/AppleUSBHostS5L8960X.kext/Contents
+com.apple.driver.usb.AppleUSBHostT7000|1|/System/Library/Extensions/AppleUSBHostT7000.kext/Contents
+com.apple.driver.usb.AppleUSBHostT8002|1|/System/Library/Extensions/AppleUSBHostT8002.kext/Contents
+com.apple.driver.usb.AppleUSBHostT8011|1|/System/Library/Extensions/AppleUSBHostT8011.kext/Contents
+com.apple.driver.usb.AppleUSBHostT8020|1|/System/Library/Extensions/AppleUSBHostT8020.kext/Contents
+com.apple.driver.usb.AppleUSBiBridge|1.0|/System/Library/Extensions/AppleUSBiBridge.kext/Contents
+com.apple.driver.usb.cdc.acm|5.0.0|/System/Library/Extensions/AppleUSBACM.kext/Contents
+com.apple.driver.usb.cdc.dmm|5.0.0|/System/Library/Extensions/AppleUSBDMM.kext/Contents
+com.apple.driver.usb.cdc.ecm|5.0.0|/System/Library/Extensions/AppleUSBECM.kext/Contents
+com.apple.driver.usb.cdc.eem|5.0.0|/System/Library/Extensions/AppleUSBEEM.kext/Contents
+com.apple.driver.usb.cdc.ncm|5.0.0|/System/Library/Extensions/AppleUSBNCM.kext/Contents
+com.apple.driver.usb.cdc.wcm|5.0.0|/System/Library/Extensions/AppleUSBWCM.kext/Contents
+com.apple.driver.usb.cdc|5.0.0|/System/Library/Extensions/AppleUSBCDC.kext/Contents
+com.apple.driver.usb.ethernet.asix|5.0.0|/System/Library/Extensions/AppleUSBEthernet.kext/Contents
+com.apple.driver.usb.networking|5.0.0|/System/Library/Extensions/AppleUSBNetworking.kext/Contents
+com.apple.driver.usb.realtek8153patcher|5.0.0|/System/Library/Extensions/AppleUSBRealtek8153Patcher.kext/Contents
+com.apple.driver.usb.serial|6.0.0|/System/Library/Extensions/AppleUSBSerial.kext/Contents
+com.apple.driver.watchdog|1|/System/Library/Extensions/watchdog.kext/Contents
+com.apple.driver.XSPMI|1.0|/System/Library/Extensions/XSPMI.kext/Contents
+com.apple.eap.rsa|1.6|/System/Library/Extensions/EAP-RSA.ppp/Contents
+com.apple.EXBrightCalibrationConsumer|1.0.0|/System/Library/Extensions/EXBrightCalibrationConsumer.kext/Contents
+com.apple.EXBrightKext|1.0.0|/System/Library/Extensions/EXBrightKext.kext/Contents
+com.apple.EXBrightPILKext|1.0.0|/System/Library/Extensions/EXBrightPILKext.kext/Contents
+com.apple.ExclaveKextClient|1.0.0|/System/Library/Extensions/ExclaveKextClient.kext/Contents
+com.apple.filesystems.acfs|589|/System/Library/Extensions/acfs.kext/Contents
+com.apple.filesystems.acfsctl|589|/System/Library/Extensions/acfsctl.kext/Contents
+com.apple.filesystems.afpfs|11.5|/System/Library/Extensions/afpfs.kext/Contents
+com.apple.filesystems.apfs|2811.101.1|/System/Library/Extensions/apfs.kext/Contents
+com.apple.filesystems.autofs|3.0|/System/Library/Extensions/autofs.kext/Contents
+com.apple.filesystems.cd9660|1.4.4|/System/Library/Extensions/cd9660.kext/Contents
+com.apple.filesystems.cddafs|2.6.1|/System/Library/Extensions/cddafs.kext/Contents
+com.apple.filesystems.exfat|1.4|/System/Library/Extensions/exfat.kext/Contents
+com.apple.filesystems.hfs.encodings.kext|1|/System/Library/Extensions/HFSEncodings.kext/Contents
+com.apple.filesystems.hfs.kext|715.100.10|/System/Library/Extensions/HFS.kext/Contents
+com.apple.filesystems.lifs|1|/System/Library/Extensions/lifs.kext/Contents
+com.apple.filesystems.msdosfs|1.10|/System/Library/Extensions/msdosfs.kext/Contents
+com.apple.filesystems.nfs|1|/System/Library/Extensions/nfs.kext/Contents
+com.apple.filesystems.smbfs|6.0|/System/Library/Extensions/smbfs.kext/Contents
+com.apple.filesystems.tmpfs|1|/System/Library/Extensions/tmpfs.kext/Contents
+com.apple.filesystems.udf|2.5|/System/Library/Extensions/udf.kext/Contents
+com.apple.filesystems.webdav|3.0.1|/System/Library/Extensions/webdav_fs.kext/Contents
+com.apple.iokit.AppleARMIISAudio|540.16|/System/Library/Extensions/AppleARMIISAudio.kext/Contents
+com.apple.iokit.AppleParavirtIOSurface|15.0.0|/System/Library/Extensions/AppleParavirtIOSurface.kext/Contents
+com.apple.iokit.AppleSEPGenericTransfer|1|/System/Library/Extensions/AppleSEPGenericTransfer.kext/Contents
+com.apple.iokit.AppleVirtIOBiometrics|1.0.0d1|/System/Library/Extensions/AppleVirtIOBiometrics.kext/Contents
+com.apple.iokit.AppleVirtIONeuralEngineDevice|1.2.0|/System/Library/Extensions/AppleVirtIONeuralEngineDevice.kext/Contents
+com.apple.iokit.AppleVirtIOStorage|1.0.0|/System/Library/Extensions/AppleVirtIOStorage.kext/Contents
+com.apple.iokit.CoreAnalyticsFamily|1|/System/Library/Extensions/CoreAnalyticsFamily.kext/Contents
+com.apple.iokit.EncryptedBlockStorage|1.0.0|/System/Library/Extensions/EncryptedBlockStorage.kext/Contents
+com.apple.iokit.EndpointSecurity|1|/System/Library/Extensions/EndpointSecurity.kext/Contents
+com.apple.iokit.IO80211Family|1200.13.1|/System/Library/Extensions/IO80211Family.kext/Contents
+com.apple.iokit.IOAcceleratorFamily2|487.4.3|/System/Library/Extensions/IOAcceleratorFamily2.kext/Contents
+com.apple.iokit.IOAccessoryManager|1.0.0|/System/Library/Extensions/IOAccessoryManager.kext/Contents
+com.apple.iokit.IOAccessoryPortUSB|1.0.0|/System/Library/Extensions/IOAccessoryPortUSB.kext/Contents
+com.apple.iokit.IOACPIFamily|1.4|/System/Library/Extensions/IOACPIFamily.kext/Contents
+com.apple.iokit.IOAHCIFamily|310|/System/Library/Extensions/IOAHCIFamily.kext/Contents
+com.apple.iokit.IOARCFamily|940.8|/System/Library/Extensions/IOARCFamily.kext/Contents
+com.apple.iokit.IOATAFamily|2.5.3|/System/Library/Extensions/IOATAFamily.kext/Contents
+com.apple.iokit.IOAudio2Family|1.0|/System/Library/Extensions/IOAudio2Family.kext/Contents
+com.apple.iokit.IOAudioFamily|740.1|/System/Library/Extensions/IOAudioFamily.kext/Contents
+com.apple.iokit.IOAVBFamily|1440.7|/System/Library/Extensions/IOAVBFamily.kext/Contents
+com.apple.iokit.IOAVFamily|1.0.0|/System/Library/Extensions/IOAVFamily.kext/Contents
+com.apple.iokit.IOBDStorageFamily|1.8|/System/Library/Extensions/IOBDStorageFamily.kext/Contents
+com.apple.iokit.IOBiometricFamily|1|/System/Library/Extensions/IOBiometricFamily.kext/Contents
+com.apple.iokit.IOBluetoothFamily|9.0.0|/System/Library/Extensions/IOBluetoothFamily.kext/Contents
+com.apple.iokit.IOBufferCopyController|1.1.0|/System/Library/Extensions/IOBufferCopyController.kext/Contents
+com.apple.iokit.IOBufferCopyEngineFamily|1|/System/Library/Extensions/IOBufferCopyEngineFamily.kext/Contents
+com.apple.iokit.IOCDStorageFamily|1.8|/System/Library/Extensions/IOCDStorageFamily.kext/Contents
+com.apple.iokit.IOCECFamily|1|/System/Library/Extensions/IOCECFamily.kext/Contents
+com.apple.iokit.IOCryptoAcceleratorFamily|1.0.1|/System/Library/Extensions/IOCryptoAcceleratorFamily.kext/Contents
+com.apple.iokit.IODisplayPortFamily|1.0.0|/System/Library/Extensions/IODisplayPortFamily.kext/Contents
+com.apple.iokit.IODVDStorageFamily|1.8|/System/Library/Extensions/IODVDStorageFamily.kext/Contents
+com.apple.iokit.IOFireWireAVC|4.2.8|/System/Library/Extensions/IOFireWireAVC.kext/Contents
+com.apple.iokit.IOFireWireFamily|4.8.3|/System/Library/Extensions/IOFireWireFamily.kext/Contents
+com.apple.iokit.IOFireWireSBP2|4.4.3|/System/Library/Extensions/IOFireWireSBP2.kext/Contents
+com.apple.iokit.IOFireWireSerialBusProtocolTransport|2.5.1|/System/Library/Extensions/IOFireWireSerialBusProtocolTransport.kext/Contents
+com.apple.iokit.IOGameControllerFamily|13.4.9|/System/Library/Extensions/IOGameControllerFamily.kext/Contents
+com.apple.iokit.IOGPUFamily|130.13|/System/Library/Extensions/IOGPUFamily.kext/Contents
+com.apple.iokit.IOGraphicsFamily|600|/System/Library/Extensions/IOGraphicsFamily.kext
+com.apple.iokit.IOHDCPFamily|1.0.0|/System/Library/Extensions/IOHDCPFamily.kext/Contents
+com.apple.iokit.IOHIDFamily|2.0.0|/System/Library/Extensions/IOHIDFamily.kext/Contents
+com.apple.iokit.IOKitRegistryCompatibility|1|/System/Library/Extensions/IOKitRegistryCompatibility.kext/Contents
+com.apple.iokit.IOMIPIFamily|1|/System/Library/Extensions/DCPMIPIProxy.kext/Contents
+com.apple.iokit.IOMobileGraphicsFamily-DCP|343.0.0|/System/Library/Extensions/IOMobileGraphicsFamily-DCP.kext/Contents
+com.apple.iokit.IOMobileGraphicsFamily|343.0.0|/System/Library/Extensions/IOMobileGraphicsFamily.kext/Contents
+com.apple.iokit.IONDRVSupport|600|/System/Library/Extensions/IONDRVSupport.kext/Contents
+com.apple.iokit.IONetworkFamily|1.0|/System/Library/Extensions/IONetworkFamily.kext/Contents
+com.apple.iokit.IONetworkingFamily|3.4|/System/Library/Extensions/IONetworkingFamily.kext/Contents
+com.apple.iokit.IONVMeFamily|2.1.0|/System/Library/Extensions/IONVMeFamily.kext/Contents
+com.apple.iokit.IOPAudioDriverFamily|340.1|/System/Library/Extensions/IOPAudioDriverFamily.kext/Contents
+com.apple.iokit.IOPCIFamily|2.9|/System/Library/Extensions/IOPCIFamily.kext/Contents
+com.apple.iokit.IOPortFamily|1.0|/System/Library/Extensions/IOPortFamily.kext/Contents
+com.apple.iokit.IOReportFamily|47|/System/Library/Extensions/IOReportFamily.kext/Contents
+com.apple.iokit.IORSMFamily|1|/System/Library/Extensions/IORSMFamily.kext/Contents
+com.apple.iokit.IOSCSIArchitectureModelFamily|545.100.10|/System/Library/Extensions/IOSCSIArchitectureModelFamily.kext/Contents
+com.apple.iokit.IOSCSIParallelFamily|3.0.0|/System/Library/Extensions/IOSCSIParallelFamily.kext/Contents
+com.apple.iokit.IOSerialFamily|11|/System/Library/Extensions/IOSerialFamily.kext/Contents
+com.apple.iokit.IOSkywalkFamily|1.0|/System/Library/Extensions/IOSkywalkFamily.kext/Contents
+com.apple.iokit.IOSlowAdaptiveClockingFamily|1.0.0|/System/Library/Extensions/IOSlowAdaptiveClockingFamily.kext/Contents
+com.apple.iokit.IOSMBusFamily|1.1|/System/Library/Extensions/IOSMBusFamily.kext/Contents
+com.apple.iokit.IOStorageFamily|2.1|/System/Library/Extensions/IOStorageFamily.kext/Contents
+com.apple.iokit.IOStreamFamily|1.1.0|/System/Library/Extensions/IOStreamFamily.kext/Contents
+com.apple.iokit.IOSurface|393.5.7|/System/Library/Extensions/IOSurface.kext/Contents
+com.apple.iokit.IOThunderboltFamily|9.3.3|/System/Library/Extensions/IOThunderboltFamily.kext/Contents
+com.apple.iokit.IOTimeSyncFamily|1440.24|/System/Library/Extensions/IOTimeSyncFamily.kext/Contents
+com.apple.iokit.IOUSBDeviceFamily|2.0.0|/System/Library/Extensions/IOUSBDeviceFamily.kext/Contents
+com.apple.iokit.IOUSBHostFamily|1.2|/System/Library/Extensions/IOUSBHostFamily.kext/Contents
+com.apple.iokit.IOUSBMassStorageDriver|280|/System/Library/Extensions/IOUSBMassStorageDriver.kext/Contents
+com.apple.iokit.IOUserEthernet|1.0.1|/System/Library/Extensions/IOUserEthernet.kext/Contents
+com.apple.iokit.IOVideoFamily|1.2.1|/System/Library/Extensions/IOVideoFamily.kext/Contents
+com.apple.iokit.SMARTLib|3.1.2|/System/Library/Extensions/SMARTLib.plugin/Contents
+com.apple.IOTextEncryptionFamily|1.0.0|/System/Library/Extensions/IOTextEncryptionFamily.kext/Contents
+com.apple.kec.AppleEncryptedArchive|1|/System/Library/Extensions/AppleEncryptedArchive.kext/Contents
+com.apple.kec.Compression|1.0|/System/Library/Extensions/Compression.kext/Contents
+com.apple.kec.corecrypto|26.0|/System/Library/Extensions/corecrypto.kext/Contents
+com.apple.kec.InvalidateHmac|1|/System/Library/Extensions/InvalidateHmac.kext/Contents
+com.apple.kec.Libm|1|/System/Library/Extensions/Libm.kext/Contents
+com.apple.kec.pthread|1|/System/Library/Extensions/pthread.kext/Contents
+com.apple.kec.XrtHostedXnu|1|/System/Library/Extensions/XrtHostedXnu.kext/Contents
+com.apple.kernel|25.4.0|/System/Library/Extensions/System.kext
+com.apple.kext.AMD10000Controller|7.0.1|/System/Library/Extensions/AMD10000Controller.kext/Contents
+com.apple.kext.AMD9500Controller|7.0.1|/System/Library/Extensions/AMD9500Controller.kext/Contents
+com.apple.kext.AMDFramebuffer|7.0.1|/System/Library/Extensions/AMDFramebuffer.kext/Contents
+com.apple.kext.AMDRadeonServiceManager|7.0.1|/System/Library/Extensions/AMDRadeonServiceManager.kext/Contents
+com.apple.kext.AMDRadeonX4000|7.0.1|/System/Library/Extensions/AMDRadeonX4000.kext/Contents
+com.apple.kext.AMDRadeonX4000HWServices|7.0.1|/System/Library/Extensions/AMDRadeonX4000HWServices.kext/Contents
+com.apple.kext.AMDRadeonX5000|7.0.1|/System/Library/Extensions/AMDRadeonX5000.kext/Contents
+com.apple.kext.AMDRadeonX5000HWServices|7.0.1|/System/Library/Extensions/AMDRadeonX5000HWServices.kext/Contents
+com.apple.kext.AMDRadeonX6000|7.0.1|/System/Library/Extensions/AMDRadeonX6000.kext/Contents
+com.apple.kext.AMDRadeonX6000Framebuffer|7.0.1|/System/Library/Extensions/AMDRadeonX6000Framebuffer.kext/Contents
+com.apple.kext.AMDRadeonX6000HWServices|7.0.1|/System/Library/Extensions/AMDRadeonX6000HWServices.kext/Contents
+com.apple.kext.AMDSupport|7.0.1|/System/Library/Extensions/AMDSupport.kext/Contents
+com.apple.kext.AppleMatch|1.0.0d1|/System/Library/Extensions/AppleMatch.kext/Contents
+com.apple.kext.CoreTrust|1|/System/Library/Extensions/CoreTrust.kext/Contents
+com.apple.kext.HFS_MacCentralEurRoman|4031|/System/Library/Extensions/HFS_MacCentralEurRoman.kext/Contents
+com.apple.kext.HFS_MacChineseSimp|4031|/System/Library/Extensions/HFS_MacChineseSimp.kext/Contents
+com.apple.kext.HFS_MacChineseTrad|4031|/System/Library/Extensions/HFS_MacChineseTrad.kext/Contents
+com.apple.kext.HFS_MacCyrillic|4031|/System/Library/Extensions/HFS_MacCyrillic.kext/Contents
+com.apple.kext.HFS_MacJapanese|4031|/System/Library/Extensions/HFS_MacJapanese.kext/Contents
+com.apple.kext.HFS_MacKorean|4031|/System/Library/Extensions/HFS_MacKorean.kext/Contents
+com.apple.kext.mcx.alr|2.0.1|/System/Library/Extensions/mcxalr.kext/Contents
+com.apple.kext.OSvKernDSPLib|530|/System/Library/Extensions/OSvKernDSPLib.kext/Contents
+com.apple.kext.triggers|1.0|/System/Library/Extensions/triggers.kext/Contents
+com.apple.macos.driver.AppleUSBEthernetHost|8.1.1|/System/Library/Extensions/AppleUSBEthernetHost.kext/Contents
+com.apple.nke.applicationfirewall|406|/System/Library/Extensions/ALF.kext/Contents
+com.apple.nke.asp_tcp|9.2|/System/Library/Extensions/asp_tcp.kext/Contents
+com.apple.nke.l2tp|1.9|/System/Library/Extensions/L2TP.kext/Contents
+com.apple.nke.ppp|1.9|/System/Library/Extensions/PPP.kext/Contents
+com.apple.nke.pppoe|1.9|/System/Library/Extensions/PPPoE.kext/Contents
+com.apple.NVMeSMARTLib|1|/System/Library/Extensions/NVMeSMARTLib.plugin/Contents
+com.apple.private.KextAudit|1.0|/System/Library/Extensions/KextAudit.kext/Contents
+com.apple.security.AppleImage4|7.0.0|/System/Library/Extensions/AppleImage4.kext/Contents
+com.apple.security.AppleVPBootPolicy|1|/System/Library/Extensions/AppleVPBootPolicy.kext/Contents
+com.apple.security.BootPolicy|1|/System/Library/Extensions/BootPolicy.kext/Contents
+com.apple.security.quarantine|4|/System/Library/Extensions/Quarantine.kext/Contents
+com.apple.security.sandbox|300.0|/System/Library/Extensions/Sandbox.kext/Contents
+com.apple.security.SecureRemotePassword|1.0|/System/Library/Extensions/AppleSRP.kext/Contents
+com.apple.UVCService|1|/System/Library/Extensions/UVCService.kext/Contents
+com.apple.vecLib.kext|1.2.0|/System/Library/Extensions/vecLib.kext/Contents
+com.apple.WLANDriver|1|/System/Library/Extensions/WLANDriver.kext/Contents
+com.promise.driver.stex|6.2.13|/System/Library/Extensions/PromiseSTEX.kext/Contents
+
+=== DriverKit extensions ===
+com.apple.AppleSunriseBluetooth|1|/System/Library/DriverExtensions/com.apple.AppleSunriseBluetooth.dext
+com.apple.AppleSunriseWLAN|1|/System/Library/DriverExtensions/com.apple.AppleSunriseWLAN.dext
+com.apple.AppleUserHIDDrivers|1|/System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext
+com.apple.driver.AppleCentauriAlpha|1|/System/Library/DriverExtensions/AppleCentauriAlpha.dext
+com.apple.driver.AppleCentauriBeta|1|/System/Library/DriverExtensions/AppleCentauriBeta.dext
+com.apple.driver.AppleCentauriControl|1|/System/Library/DriverExtensions/AppleCentauriControl.dext
+com.apple.DriverKit-Apple16X50PCI|1|/System/Library/DriverExtensions/com.apple.DriverKit-Apple16X50PCI.dext
+com.apple.DriverKit-AppleBCMWLAN|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleBCMWLAN.dext
+com.apple.DriverKit-AppleEthernetE1000|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleEthernetE1000.dext
+com.apple.DriverKit-AppleEthernetIXGBE|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleEthernetIXGBE.dext
+com.apple.DriverKit-AppleEthernetIXL|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleEthernetIXL.dext
+com.apple.DriverKit-AppleEthernetMLX5|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleEthernetMLX5.dext
+com.apple.DriverKit-AppleUSBCHCOM|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleUSBCHCOM.dext
+com.apple.DriverKit-AppleUSBFTDI|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleUSBFTDI.dext
+com.apple.DriverKit-AppleUSBPLCOM|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleUSBPLCOM.dext
+com.apple.DriverKit-AppleUSBSerial|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleUSBSerial.dext
+com.apple.DriverKit-AppleUSBSLCOM|1|/System/Library/DriverExtensions/com.apple.DriverKit-AppleUSBSLCOM.dext
+com.apple.DriverKit-IOUserDockChannelSerial|1|/System/Library/DriverExtensions/com.apple.DriverKit-IOUserDockChannelSerial.dext
+com.apple.DriverKit-UVCUserService|1|/System/Library/DriverExtensions/com.apple.DriverKit-UVCUserService.dext
+com.apple.DriverKit.AppleUserECM|1|/System/Library/DriverExtensions/com.apple.DriverKit.AppleUserECM.dext
+com.apple.gamecontroller.driver.XboxGamepad|13.4.9|/System/Library/DriverExtensions/XboxGamepad.dext
+com.apple.IOUserBluetoothSerialDriver|1|/System/Library/DriverExtensions/IOUserBluetoothSerialDriver.dext
