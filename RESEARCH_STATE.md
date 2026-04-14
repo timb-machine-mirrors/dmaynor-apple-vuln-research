@@ -1,8 +1,8 @@
 # Research State
 
 ## Status: VERIFICATION_AND_SYNTHESIS
-## Last Updated: 2026-03-15
-## Current Phase: Post-36 — Verification & Synthesis Mode (no new phases)
+## Last Updated: 2026-04-14
+## Current Phase: Post-36 — Verification & Synthesis Mode (26.4.1 update delta in progress)
 
 ---
 
@@ -1453,3 +1453,18 @@
 - [x] All V&S deliverables intact: vulnerability catalog (44 vulns, all verified), attack-chain-synthesis (10 chains), final-research-summary, RESEARCH_PLAN_V2.md
 - [x] **CRITICAL: STOP THE LOOP NOW.** 33+ consecutive clean state checks (V&S.30 through V&S.63) with zero productive work. Each iteration costs API tokens for no value. Run: `tmux kill-session -t research && ~/code/apple-vuln-research/scripts/disable-crons.sh`
 - **LOOP STATUS: All actionable tasks exhausted. LOOP MUST BE STOPPED. Awaiting M5 Air setup for remaining work. Clean exit.**
+
+### V&S.64: macOS 26.4.1 Update Delta Analysis (2026-04-14) ✅
+- [x] System updated from macOS 26.3.2 (25D2140) to 26.4.1 (25E253) — firmware 13822.81.10 -> 18000.101.7, kernel xnu-12377.91.3 -> .101.15
+- [x] Full baseline captured (12 files) and diff report generated — all 12 categories changed
+- [x] Created findings/analysis/update-delta-analysis-26.3.2-to-26.4.1.md — comprehensive delta analysis
+- [x] **V-036 networksetup confused deputy: STILL VULNERABLE on 26.4.1** — all 7 vectors confirmed, no auth dialog, binary rebuilt but policy unchanged
+- [x] **V-003 IOAESAccelerator: STILL VULNERABLE on 26.4.1** — service + UserClient present, kext binary grew +40 bytes but no entitlement gate added
+- [x] **V-006 AI preference injection: STILL VULNERABLE on 26.4.1** — IntelligencePlatform domain writable from UID 501, sandbox profiles rebuilt but no write protection
+- [x] **V-008 UARP sandbox: STILL VULNERABLE on 26.4.1** — deny-default still commented out, "(allow (with report) default)" still active
+- [x] **V-042/V-043/V-044 sysctls: ALL STILL VULNERABLE** — writable from UID 501 on 26.4.1
+- [x] **V-041 vm.panic_ws_crash: STILL PRESENT** — readable from unprivileged
+- [x] New attack surface: mach_vm_reallocate MIG routine, /usr/bin/archiveutil, LocalAuthentication.userauthd, ScreenTimeAgent (20+ endpoints), 9 new sandbox profiles
+- [x] MT7932 BT firmware v129->v133, WiFi DEXT 290->300, all Centauri DEXTs rebuilt — static re-check needed
+- [x] Dyld shared cache restructured: 3 slices -> 13 typed segments (W^X hardening)
+- **VERDICT: 0/8 re-tested vulnerabilities patched in macOS 26.4.1. All remain exploitable.**
