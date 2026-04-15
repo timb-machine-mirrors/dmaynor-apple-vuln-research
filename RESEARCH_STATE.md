@@ -1518,13 +1518,24 @@
 - [ ] Check storagede.helper for disk operation confused deputy potential
 - [ ] Test toolkitd.xpc for functionality and access controls
 
-### VS66.7: MT7932 BT Firmware v133 Static Analysis
-- [~] Extract MT7932 BT firmware binary from /System/Library path for v133
-- [~] Diff against v129 binary (in artifacts/bt-dext-re/) — identify changed functions
-- [~] Check if jtag_detect_enable function still present in v133
-- [~] Check if test-driver entitlement still in production DEXT build
-- [~] Check if SendImage download path gained signature/magic validation (V-004)
-- [ ] DO NOT run any active BT probes — static analysis ONLY
+### VS66.7: MT7932 BT Firmware v133 Static Analysis ✅
+- [x] Extract MT7932 BT firmware binary from /System/Library path for v133 — DEXT BuildVersion 399, binary 557,424 bytes arm64e, firmware 576,079 + 437,344 bytes
+- [x] Diff against v129 binary (in artifacts/bt-dext-re/) — +1,328 bytes, different hash, but SAME function names. Only 4 new OUTLINED_FUNCTION_* (compiler-generated). Same source code recompiled.
+- [x] Check if jtag_detect_enable function still present in v133 — YES, `sunrise.bt.jtag_detect_enable` and JTAG status logging string both present
+- [x] Check if test-driver entitlement still in production DEXT build — YES, `com.apple.private.driverkit.test-driver: true` confirmed
+- [x] Check if SendImage download path gained signature/magic validation (V-004) — NO, still only basic magic number check. No RSA/ECDSA/SHA strings. New power state guards (`skip sendImage in power off state`) are not security validation.
+- [x] Static analysis ONLY — no active probes run. Findings at findings/os/bt-dext-26.4.1-static-analysis.md
+
+### V&S.43: OS Update Triage & Key Finding Re-Verification (26.4.1) ✅
+- [x] OS updated from macOS 26.3.2 (25D2140) to 26.4.1 (25E253), kernel xnu-12377.91.3 → xnu-12377.101.15
+- [x] Triaged 11 new diagnostic reports (Apr 8-14): shutdown_stall (OS update reboot), JetsamEvent (routine), ANECompilerService CPU (post-boot, 60%), biomesyncd disk writes, Claude disk writes, ditto disk writes, system_installd disk writes (OS update), MobileSoftwareUpdate x2, StreamingUnzipService, STExtractionService. ALL routine resource reports, zero actual crashes.
+- [x] V-003 IOAESAccelerator: STILL VULNERABLE on 26.4.1 — kext loaded (AppleS8000AES), service opens unprivileged, sel 0-4 same behavior. PoC --check mode confirmed.
+- [x] V-036 networksetup: STILL VULNERABLE on 26.4.1 — DNS write/revert E2E confirmed, zero auth dialogs.
+- [x] V-041/042/043/044 writable sysctls: ALL STILL WRITABLE on 26.4.1 — vm.panic_ws_crash, sandbox.audio_active, debug.toggle_address_reuse, vfs.nspace.prevent_materialization all confirmed.
+- [x] V-006 AI prefs: domain clean (no residual injected prefs from prior testing).
+- [x] Cleaned residual proxy settings: web proxy "Enabled:Yes" with empty server (stale from Phase 36), auto-proxy URL http://127.0.0.1:19999/proxy.pac (stale). Both cleared.
+- [x] Archived 4 update-related reports to artifacts/os-update-26.4.1/
+- [x] 250 kexts loaded on 26.4.1 (was not previously counted on 26.3.2)
 
 ### VS66.8: IOKit Re-Enumeration on 26.4.1
 - [ ] Run full IOKit UserClient enumeration comparing 61 openable services against pre-update list

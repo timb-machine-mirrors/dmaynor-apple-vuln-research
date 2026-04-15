@@ -1,0 +1,843 @@
+Date/Time:        2026-04-14 17:16:21.825 -0400
+End time:         2026-04-14 17:18:51.652 -0400
+OS Version:       macOS 26.4.1 (Build 25E253)
+Architecture:     arm64e
+Report Version:   72
+Incident Identifier: C22D47B3-0902-4459-BF29-82F1F42FF995
+
+Data Source:      Microstackshots
+Shared Cache:     2A250CDD-2005-37B8-A92E-DE99AA44808F slid base address 0x1859e0000, slide 0x59e0000
+Shared Cache:     2D40543A-792E-37B8-978D-3D7030E1AA81 slid base address 0x180794000, slide 0x794000
+
+Command:          ANECompilerService
+Path:             /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService
+Identifier:       com.apple.ANECompilerService
+Version:          ??? (1)
+Build Version:    85
+Project Name:     AppleNeuralEngine_CompilerService
+Source Version:   380502001000000
+Resource Coalition: "com.apple.aned"(833)
+On Behalf Of:     16 samples UNKNOWN [1029] (16 samples originated by nsurlsessiond [627])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+PID:              1452
+
+Event:            cpu usage
+Action taken:     none
+CPU:              90 seconds cpu time over 150 seconds (60% cpu average), exceeding limit of 50% cpu over 180 seconds
+CPU limit:        90s
+Limit duration:   180s
+CPU used:         90s
+CPU duration:     150s
+Duration:         149.83s
+Duration Sampled: 144.17s (event starts 5.60s before samples)
+Steps:            111 (12 gigacycles/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 13.04% (719.97 MB / 5520.47 MB)
+
+Time Since Boot:  252s
+Time Awake Since Boot: 252s
+Time Since Wake:  n/a (machine hasn't slept)
+
+Total CPU Time:   260.601s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  256.66 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 65.61% (79544/121240)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  16  start_wqthread + 8 (libsystem_pthread.dylib + 7184) [0x180c7ec10]
+  16  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11968) [0x180c7fec0]
+  16  _dispatch_workloop_worker_thread + 720 (libdispatch.dylib + 83764) [0x180adb734]
+  16  _dispatch_root_queue_drain_deferred_wlh + 284 (libdispatch.dylib + 85556) [0x180adbe34]
+  16  _dispatch_lane_invoke + 448 (libdispatch.dylib + 43876) [0x180ad1b64]
+  16  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+  16  _dispatch_mach_invoke + 472 (libdispatch.dylib + 125932) [0x180ae5bec]
+  16  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+  16  _dispatch_mach_msg_invoke + 480 (libdispatch.dylib + 122516) [0x180ae4e94]
+  16  _dispatch_client_callout4 + 16 (libdispatch.dylib + 111864) [0x180ae24f8]
+  16  _xpc_connection_mach_event + 1488 (libxpc.dylib + 52444) [0x18095ecdc]
+  16  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 58436) [0x180960444]
+  16  message_handler + 152 (Foundation + 129572) [0x18254ea24]
+  16  message_handler_message + 88 (Foundation + 12367748) [0x1830fa784]
+  16  -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1208 (Foundation + 12361588) [0x1830f8f74]
+  16  __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT__ + 16 (Foundation + 692224) [0x1825d8000]
+  16  -[NSInvocation invoke] + 424 (CoreFoundation + 385360) [0x180d21150]
+  16  __invoking___ + 148 (CoreFoundation + 385732) [0x180d212c4]
+  16  ??? (ANECompilerService + 71800) [0x102b91878]
+  16  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 70496) [0x180ad8360]
+  16  _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+  16  ??? (ANECompilerService + 75440) [0x102b926b0]
+  16  ??? (ANECompilerService + 37436) [0x102b8923c]
+  16  ??? (ANECompilerService + 59592) [0x102b8e8c8]
+  14  ANECCompile + 2900 (ANECompiler + 1017720) [0x223168778]
+  3   ZinCompilerCoreClassic::CompileProcedure() + 760 (ANECompiler + 424184) [0x2230d78f8]
+  3   ZinCompilerCoreClassic::RunRegisterAllocator(ZinIrControlFlowGraph*) + 3712 (ANECompiler + 421940) [0x2230d7034]
+  3   ZinIrLocalRegAlloc::Run(ZinIrNetworkStatus*, std::__1::unique_ptr<ZinIrBindings, std::__1::default_delete<ZinIrBindings>> const&) + 152 (ANECompiler + 16794880) [0x224074500]
+  2   ZinIrLocalRegAlloc::AllocateIntermediateTensors(ZinIrNetworkStatus*) + 32 (ANECompiler + 16783280) [0x2240717b0]
+  2   ZinIrLocalRegAlloc::AllocateTensorsToL2(ZinIrNetworkStatus*) + 160 (ANECompiler + 16774904) [0x22406f6f8]
+  2   ZinIrLocalRegAlloc::AllocateGuidedTensors(ZinIrNetworkStatus*) + 480 (ANECompiler + 16771480) [0x22406e998]
+  1   ZinIrLocalRegAlloc::AllocateGuidedResidentTensors(ZinIrScheduleUtil::ZinOrderedSet<ZinIrTensor*>&) + 308 (ANECompiler + 16763720) [0x22406cb48]
+  1   ZinIrLocalRegAlloc::AllocateResidentTensor(ZinIrTensor*, bool) + 556 (ANECompiler + 16688216) [0x22405a458]
+  1   ZinIrLocalRegAlloc::HasL2SpaceForConflictingDMAbuffers(ZinLiveRange const&, bool) + 2476 (ANECompiler + 16691088) [0x22405af90]
+  1   ZinIrLocalRegAlloc::AllocateOutputDMADefaultBuffer(ZinANELayer*, ZinLiveRange const&, bool) + 524 (ANECompiler + 16722528) [0x224062a60]
+  1   ZinIrMemoryPool::AllocateMemory(ZinIrSymbol::Descriptor, ZinIrSection*, unsigned long, ZinIrSymbol**, std::__1::optional<unsigned char>, std::__1::vector<ZinIrMemoryPool::BankInterval, std::__1::allocator<ZinIrMemoryPool::BankInterval>> const&) + 204 (ANECompiler + 17464212) [0x224117b94]
+  1   ZinIrFirstFitReuseMemAllocator::AllocateMemory(ZinIrSymbol::Descriptor const&, ZinIrSection*, unsigned long, unsigned long*, AddrWrapInfo&, std::__1::vector<ZinIrMemoryPool::BankInterval, std::__1::allocator<ZinIrMemoryPool::BankInterval>> const&) + 100 (ANECompiler + 14565336) [0x223e53fd8]
+  1   ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&) + 580 (ANECompiler + 14561352) [0x223e53048]
+  1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+  1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+  1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+  1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+  1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 40 (ANECompiler + 14566280) [0x223e54388]
+  1   __bzero + 0 (libsystem_platform.dylib + 12432) [0x180c8d090]
+
+
+Powerstats for:   ANECompilerService [1452]
+UUID:             A24EE5EE-E466-399E-A3C5-1547026CE2CD
+Path:             /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService
+Identifier:       com.apple.ANECompilerService
+Version:          ??? (1)
+Build Version:    85
+Project Name:     AppleNeuralEngine_CompilerService
+Source Version:   380502001000000
+Shared Cache:     2D40543A-792E-37B8-978D-3D7030E1AA81 slid base address 0x180794000, slide 0x794000
+Resource Coalition: 16 samples "com.apple.aned"(833)
+On Behalf Of:     16 samples UNKNOWN [1029] (16 samples originated by nsurlsessiond [627])
+Architecture:     arm64e
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        7840 KB -> 7072 KB (-768 KB) (max 209.95 MB )
+Pageins:          25507 pages
+Start time:       2026-04-14 17:16:33.111 -0400
+End time:         2026-04-14 17:18:34.436 -0400
+Num samples:      16 (14%)
+Energy:           5715.61 uWh
+Num threads:      2
+Primary state:    15 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    16 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 16 samples on AC
+  16  start_wqthread + 8 (libsystem_pthread.dylib + 7184) [0x180c7ec10]
+    16  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11968) [0x180c7fec0]
+      16  _dispatch_workloop_worker_thread + 720 (libdispatch.dylib + 83764) [0x180adb734]
+        16  _dispatch_root_queue_drain_deferred_wlh + 284 (libdispatch.dylib + 85556) [0x180adbe34]
+          16  _dispatch_lane_invoke + 448 (libdispatch.dylib + 43876) [0x180ad1b64]
+            16  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+              16  _dispatch_mach_invoke + 472 (libdispatch.dylib + 125932) [0x180ae5bec]
+                16  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+                  16  _dispatch_mach_msg_invoke + 480 (libdispatch.dylib + 122516) [0x180ae4e94]
+                    16  _dispatch_client_callout4 + 16 (libdispatch.dylib + 111864) [0x180ae24f8]
+                      16  _xpc_connection_mach_event + 1488 (libxpc.dylib + 52444) [0x18095ecdc]
+                        16  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 58436) [0x180960444]
+                          16  message_handler + 152 (Foundation + 129572) [0x18254ea24]
+                            16  message_handler_message + 88 (Foundation + 12367748) [0x1830fa784]
+                              16  -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1208 (Foundation + 12361588) [0x1830f8f74]
+                                16  __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT__ + 16 (Foundation + 692224) [0x1825d8000]
+                                  16  -[NSInvocation invoke] + 424 (CoreFoundation + 385360) [0x180d21150]
+                                    16  __invoking___ + 148 (CoreFoundation + 385732) [0x180d212c4]
+                                      16  ??? (ANECompilerService + 71800) [0x102b91878]
+                                        16  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 70496) [0x180ad8360]
+                                          16  _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                                            16  ??? (ANECompilerService + 75440) [0x102b926b0]
+                                              16  ??? (ANECompilerService + 37436) [0x102b8923c]
+                                                16  ??? (ANECompilerService + 59592) [0x102b8e8c8]
+                                                  14  ANECCompile + 2900 (ANECompiler + 1017720) [0x223168778]
+                                                    3   ZinCompilerCoreClassic::CompileProcedure() + 760 (ANECompiler + 424184) [0x2230d78f8]
+                                                      3   ZinCompilerCoreClassic::RunRegisterAllocator(ZinIrControlFlowGraph*) + 3712 (ANECompiler + 421940) [0x2230d7034]
+                                                        3   ZinIrLocalRegAlloc::Run(ZinIrNetworkStatus*, std::__1::unique_ptr<ZinIrBindings, std::__1::default_delete<ZinIrBindings>> const&) + 152 (ANECompiler + 16794880) [0x224074500]
+                                                          2   ZinIrLocalRegAlloc::AllocateIntermediateTensors(ZinIrNetworkStatus*) + 32 (ANECompiler + 16783280) [0x2240717b0]
+                                                            2   ZinIrLocalRegAlloc::AllocateTensorsToL2(ZinIrNetworkStatus*) + 160 (ANECompiler + 16774904) [0x22406f6f8]
+                                                              2   ZinIrLocalRegAlloc::AllocateGuidedTensors(ZinIrNetworkStatus*) + 480 (ANECompiler + 16771480) [0x22406e998]
+                                                                1   ZinIrLocalRegAlloc::AllocateGuidedResidentTensors(ZinIrScheduleUtil::ZinOrderedSet<ZinIrTensor*>&) + 308 (ANECompiler + 16763720) [0x22406cb48]
+                                                                  1   ZinIrLocalRegAlloc::AllocateResidentTensor(ZinIrTensor*, bool) + 556 (ANECompiler + 16688216) [0x22405a458]
+                                                                    1   ZinIrLocalRegAlloc::HasL2SpaceForConflictingDMAbuffers(ZinLiveRange const&, bool) + 2476 (ANECompiler + 16691088) [0x22405af90]
+                                                                      1   ZinIrLocalRegAlloc::AllocateOutputDMADefaultBuffer(ZinANELayer*, ZinLiveRange const&, bool) + 524 (ANECompiler + 16722528) [0x224062a60]
+                                                                        1   ZinIrMemoryPool::AllocateMemory(ZinIrSymbol::Descriptor, ZinIrSection*, unsigned long, ZinIrSymbol**, std::__1::optional<unsigned char>, std::__1::vector<ZinIrMemoryPool::BankInterval, std::__1::allocator<ZinIrMemoryPool::BankInterval>> const&) + 204 (ANECompiler + 17464212) [0x224117b94]
+                                                                          1   ZinIrFirstFitReuseMemAllocator::AllocateMemory(ZinIrSymbol::Descriptor const&, ZinIrSection*, unsigned long, unsigned long*, AddrWrapInfo&, std::__1::vector<ZinIrMemoryPool::BankInterval, std::__1::allocator<ZinIrMemoryPool::BankInterval>> const&) + 100 (ANECompiler + 14565336) [0x223e53fd8]
+                                                                            1   ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&) + 580 (ANECompiler + 14561352) [0x223e53048]
+                                                                              1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+                                                                                1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+                                                                                  1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+                                                                                    1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 32 (ANECompiler + 14566272) [0x223e54380]
+                                                                                      1   std::__1::__tree<ZinIrSymbol*, ZinIrMemAllocator::GetInUseRangesForSection(ZinIrSection*, ZinLiveRange, std::__1::list<ZinSpaceRange, std::__1::allocator<ZinSpaceRange>>&)::$_0, std::__1::allocator<ZinIrSymbol*>>::destroy(std::__1::__tree_node<ZinIrSymbol*, void*>*) + 40 (ANECompiler + 14566280) [0x223e54388]
+                                                                                        1   __bzero + 0 (libsystem_platform.dylib + 12432) [0x180c8d090]
+                                                                                          1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                                1   ZinIrLocalRegAlloc::AllocateGuidedResidentTensors(ZinIrScheduleUtil::ZinOrderedSet<ZinIrTensor*>&) + 236 (ANECompiler + 16763648) [0x22406cb00]
+                                                                  1   ZinIrLocalRegAlloc::AllocateL2InplaceTensors(ZinIrTensor*, bool&) + 3528 (ANECompiler + 16695552) [0x22405c100]
+                                                                    1   ZinIrLocalRegAlloc::HasL2SpaceForConflictingDMAbuffers(ZinLiveRange const&, bool) + 1676 (ANECompiler + 16690288) [0x22405ac70]
+                                                                      1   DMABuffer::CalculateMinimumSizes(ZinANELayer const*, ZinIrHalParameters const&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>> const&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>> const&, unsigned long, unsigned long, ZinMirL2Config&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, bool) + 256 (ANECompiler + 17627952) [0x22413fb30]
+                                                                        1   DMABuffer::CalculateSizes(ZinANELayer const*, ZinIrHalParameters const&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>> const&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>> const&, unsigned long, unsigned long, bool, ZinMirL2Config&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&) + 236 (ANECompiler + 17627320) [0x22413f8b8]
+                                                                          1   ZinMirL2Config::CalculateDMASrcBufferSizeAndStrides(ZinANELayer const*, ZinL2SrcType, unsigned long, unsigned long, bool, ZinIrHalParameters const&) + 168 (ANECompiler + 17620596) [0x22413de74]
+                                                                            1   ZinANELayer::GetProgrammedInputDims() const + 120 (ANECompiler + 1074904) [0x2231766d8]
+                                                                              1   ZinNELayer::GetProgrammedInputDim(ZinIrDimension) const + 288 (ANECompiler + 347664) [0x2230c4e10]
+                                                                                1   ZinNEConvLayer::GetProgrammedPadding() const + 96 (ANECompiler + 1824048) [0x22322d530]
+                                                                                  1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                          1   ZinIrLocalRegAlloc::AllocateIntermediateTensors(ZinIrNetworkStatus*) + 124 (ANECompiler + 16783372) [0x22407180c]
+                                                            1   ZinIrLocalRegAlloc::OptimizeRasterizationParamsForResidentLayers() + 112 (ANECompiler + 16783208) [0x224071768]
+                                                              1   ZinIrLocalRegAlloc::OptimizeRasterizationParamsForNEResidentLayer(ZinNELayer*) + 308 (ANECompiler + 16782544) [0x2240714d0]
+                                                                1   ZinIrLocalRegAlloc::EnumerateWorkunitCandidatesWithMulticast(ZinNELayer const*, unsigned long, unsigned long, unsigned long, bool) const + 160 (ANECompiler + 16781656) [0x224071158]
+                                                                  1   ZinMirComputeChannelAssignmentParams::ZinMirComputeChannelAssignmentParams(ZinIrHalParameters const&, ZinIrCompilerParameters const&, ZinNELayer const*, ZinEngineLayerMirInfo const&, ZinMirComputeChannelAssignmentParamsSearchMode) + 80 (ANECompiler + 18275244) [0x2241ddbac]
+                                                                    1   ZinMirComputeChannelAssignmentParams::Initialize(ZinNELayer const*) + 280 (ANECompiler + 18274496) [0x2241dd8c0]
+                                                                      1   $_0::operator()() const::'lambda0'(unsigned long, std::__type_descriptor_t)::__invoke(unsigned long, std::__type_descriptor_t) + 16 (libc++abi.dylib + 87208) [0x180c394a8]
+                                                                        1   _xzm_xzone_malloc_tiny + 652 (libsystem_malloc.dylib + 196960) [0x180aa6160]
+                                                                          1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    3   ZinCompilerCoreClassic::CompileProcedure() + 496 (ANECompiler + 423920) [0x2230d77f0]
+                                                      3   ZinCompilerCore::RunMirBuilder(ZinIrControlFlowGraph*) + 72 (ANECompiler + 2271540) [0x22329a934]
+                                                        2   ZinMirBuilder(ZinIrControlFlowGraph*, ZinIrParameters const&, ZinKernelSparsityCache&, ZinIrNetworkStatus*) + 1928 (ANECompiler + 18132840) [0x2241baf68]
+                                                          2   MirOpt::ReassignTensorDimension::Execute(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 388 (ANECompiler + 15513900) [0x223f3b92c]
+                                                            2   MirOpt::CWTransposeUtil::RunGlobalOptimizationForCWTranspose() + 64 (ANECompiler + 15514452) [0x223f3bb54]
+                                                              2   MirOpt::CWTransposeUtil::CreateORToolsGraph() + 456 (ANECompiler + 15528996) [0x223f3f424]
+                                                                2   ZinIrControlFlowGraph::TraverseForward(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool) + 72 (ANECompiler + 17840632) [0x2241739f8]
+                                                                  2   ZinIrControlFlowGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 248 (ANECompiler + 17840040) [0x2241737a8]
+                                                                    2   ZinIrOpLayerGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 264 (ANECompiler + 14311220) [0x223e15f34]
+                                                                      2   std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>::operator()(ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&) const + 60 (ANECompiler + 14312092) [0x223e1629c]
+                                                                        2   std::__1::__function::__func<MirOpt::CWTransposeUtil::CreateORToolsGraph()::$_1, ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>::operator()(ZinIrOpLayerGraph*&&, RawOrShared<ZinIrOpLayer> const&) + 64 (ANECompiler + 15578344) [0x223f4b4e8]
+                                                                          1   MirOpt::CWTransposeUtil::SetNELayerTruthTable(std::__1::unique_ptr<CpTransposeGraph, std::__1::default_delete<CpTransposeGraph>>&, ZinNELayer const*) + 1364 (ANECompiler + 15552260) [0x223f44f04]
+                                                                            1   MirOpt::CWTransposeUtil::CreateLayerConstraint(ZinANELayer const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, CpTransposeUtils::TransposeType, CpTransposeUtils::TransposeType, CpTransposeUtils::TransposeType) + 1656 (ANECompiler + 15527184) [0x223f3ed10]
+                                                                              1   MirOpt::CWTransposeUtil::CalculatePerfAndMemCosts(ZinANELayer const*, MirOpt::CWTransposeConfig const&) + 2364 (ANECompiler + 15519368) [0x223f3ce88]
+                                                                                1   MirOpt::CWTransposeUtil::CalculatePerfCosts(ZinANELayer const*, MirOpt::CWTransposeConfig const&) + 1360 (ANECompiler + 15522580) [0x223f3db14]
+                                                                                  1   ZinMirSetActiveNE(ZinIrOpLayer*, ZinIrNetworkStatus*) + 860 (ANECompiler + 18701488) [0x224245cb0]
+                                                                                    1   ZinNELayer::ComputeMirInfo(ZinIrHalParameters const&, std::__1::unique_ptr<ZinEngineLayerMirInfo, std::__1::default_delete<ZinEngineLayerMirInfo>>&, bool) const + 128 (ANECompiler + 345044) [0x2230c43d4]
+                                                                                      1   ZinNEConvLayer::ComputeMirInfoCore(ZinIrHalParameters const&, std::__1::unique_ptr<ZinEngineLayerMirInfo, std::__1::default_delete<ZinEngineLayerMirInfo>>&, bool, bool) const + 476 (ANECompiler + 1815956) [0x22322b594]
+                                                                                        1   ZinNELayer::ComputeMulticastParams(ZinIrHalParameters const&, bool, std::__1::unique_ptr<ZinEngineLayerMirInfo, std::__1::default_delete<ZinEngineLayerMirInfo>>&) const + 96 (ANECompiler + 344768) [0x2230c42c0]
+                                                                                          1   free + 0 (libsystem_malloc.dylib + 5816) [0x180a776b8]
+                                                                                            1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                                          1   MirOpt::CWTransposeUtil::SetNELayerTruthTable(std::__1::unique_ptr<CpTransposeGraph, std::__1::default_delete<CpTransposeGraph>>&, ZinNELayer const*) + 1004 (ANECompiler + 15551900) [0x223f44d9c]
+                                                                            1   MirOpt::CWTransposeUtil::CreateLayerConstraint(ZinANELayer const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, CpTransposeUtils::TransposeType, CpTransposeUtils::TransposeType, CpTransposeUtils::TransposeType) + 1656 (ANECompiler + 15527184) [0x223f3ed10]
+                                                                              1   MirOpt::CWTransposeUtil::CalculatePerfAndMemCosts(ZinANELayer const*, MirOpt::CWTransposeConfig const&) + 2364 (ANECompiler + 15519368) [0x223f3ce88]
+                                                                                1   MirOpt::CWTransposeUtil::CalculatePerfCosts(ZinANELayer const*, MirOpt::CWTransposeConfig const&) + 156 (ANECompiler + 15521376) [0x223f3d660]
+                                                                                  1   ZinIrOpLayerGraph::CloneSubGraph(std::__1::set<RawOrShared<ZinIrOpLayer>, ZinIrIdComparator<RawOrShared<ZinIrOpLayer>>, std::__1::allocator<RawOrShared<ZinIrOpLayer>>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>) const + 812 (ANECompiler + 14320076) [0x223e181cc]
+                                                                                    1   ZinANELayer::Clone(std::__1::shared_ptr<ZinIrTensor>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 108 (ANECompiler + 1062268) [0x22317357c]
+                                                                                      1   ZinNEConvLayer::CloneCore(std::__1::shared_ptr<ZinIrTensor>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 432 (ANECompiler + 1799088) [0x2232273b0]
+                                                                                        1   ZinConvLayer* ZinANELayer::CloneEncapsulatedLayer<ZinConvLayer*>(ZinIrContext*, ZinConvLayer*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 348 (ANECompiler + 1800804) [0x223227a64]
+                                                                                          1   ZinIrTensor::CreateTensor(ZinIrContext*, ZinTensorFormat, ZinTensorDimensions const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::unique_ptr<ZinIrTensor::MirInfo, std::__1::default_delete<ZinIrTensor::MirInfo>>, std::__1::shared_ptr<ZinIrConstData> const&, ZinMirInterchangeInfo const&, ZinTensorAxisProperties) + 196 (ANECompiler + 17912656) [0x224185350]
+                                                                                            1   std::__1::shared_ptr<ZinIrTensor>::shared_ptr[abi:nqe210106]<ZinIrTensor, 0>(ZinIrTensor*) + 52 (ANECompiler + 17966320) [0x2241924f0]
+                                                                                              1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                        1   ZinMirBuilder(ZinIrControlFlowGraph*, ZinIrParameters const&, ZinKernelSparsityCache&, ZinIrNetworkStatus*) + 3832 (ANECompiler + 18134744) [0x2241bb6d8]
+                                                          1   ZinMirLatencyLegalizer::Execute(ZinIrNetworkStatus*) + 252 (ANECompiler + 18186332) [0x2241c805c]
+                                                            1   ZinIrControlFlowGraph::TraverseForward(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool) + 72 (ANECompiler + 17840632) [0x2241739f8]
+                                                              1   ZinIrControlFlowGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 248 (ANECompiler + 17840040) [0x2241737a8]
+                                                                1   ZinIrOpLayerGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 68 (ANECompiler + 14311024) [0x223e15e70]
+                                                                  1   bool ZinIrNgraph<RawOrShared<ZinIrOpLayer>, ZinIrIdComparator<RawOrShared<ZinIrOpLayer>>>::TopologicalSortImpl<std::__1::list<RawOrShared<ZinIrOpLayer>, std::__1::allocator<RawOrShared<ZinIrOpLayer>>>>(std::__1::set<RawOrShared<ZinIrOpLayer>, ZinIrIdComparator<RawOrShared<ZinIrOpLayer>>, std::__1::allocator<RawOrShared<ZinIrOpLayer>>> const&, std::__1::list<RawOrShared<ZinIrOpLayer>, std::__1::allocator<RawOrShared<ZinIrOpLayer>>>&) const + 1384 (ANECompiler + 14185888) [0x223df75a0]
+                                                                    1   ZinIrIdComparator<RawOrShared<ZinIrOpLayer>>::operator()(RawOrShared<ZinIrOpLayer> const&, RawOrShared<ZinIrOpLayer> const&) const + 8 (ANECompiler + 696172) [0x223119f6c]
+                                                                      1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    3   ZinCompilerCoreClassic::CompileProcedure() + 388 (ANECompiler + 423812) [0x2230d7784]
+                                                      3   ZinCompilerCore::RunMirPrepareIr() + 64 (ANECompiler + 2270876) [0x22329a69c]
+                                                        3   ZinMirPrepareIr(ZinIrControlFlowGraph*, ZinIrParameters const&, ZinIrNetworkStatus*) + 740 (ANECompiler + 18749668) [0x2242518e4]
+                                                          3   ZinMirBatchOrChannelSplit::TryBatchSplit(ZinIrControlFlowGraph*, ZinIrParameters const&, ZinIrNetworkStatus*) + 228 (ANECompiler + 18434248) [0x2242048c8]
+                                                            3   ZinMirBatchOrChannelSplit::TryL2BatchSplit(ZinIrControlFlowGraph*, ZinIrParameters const&, ZinIrNetworkStatus*) + 400 (ANECompiler + 18433908) [0x224204774]
+                                                              3   ZinMirBatchOrChannelSplitter::Tile() + 128 (ANECompiler + 18432760) [0x2242042f8]
+                                                                3   ZinMirSpatialSplitUtils::PreprocessForPressureBasedSubgraphIdentification(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::set<ZinANELayer*, std::__1::less<ZinANELayer*>, std::__1::allocator<ZinANELayer*>>&, std::__1::unique_ptr<ZinL2FootprintCalculator const, std::__1::default_delete<ZinL2FootprintCalculator const>>&, std::__1::map<MinDMABufferMapKey, long, std::__1::less<MinDMABufferMapKey>, std::__1::allocator<std::__1::pair<MinDMABufferMapKey const, long>>>&, std::__1::unordered_map<ZinIrTensor const*, CpAllocUtils::AllocationType, std::__1::hash<ZinIrTensor const*>, std::__1::equal_to<ZinIrTensor const*>, std::__1::allocator<std::__1::pair<ZinIrTensor const* const, CpAllocUtils::AllocationType>>>&, SplitConfiguration&) + 332 (ANECompiler + 18514368) [0x2242181c0]
+                                                                  2   ZinMirSpatialSplitUtils::ComputeScheduleAndTensorResidency(ZinIrControlFlowGraph*, ZinIrParameters const&, SplitConfiguration&) + 940 (ANECompiler + 18512384) [0x224217a00]
+                                                                    2   ZinCpBasedAllocator::ZinCpBasedAllocator(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool) + 1852 (ANECompiler + 3170048) [0x223375f00]
+                                                                      2   ZinCpBasedAllocator::Initialize() + 384 (ANECompiler + 3171096) [0x223376318]
+                                                                        2   ZinIrExecutionBehavior::ZinIrExecutionBehavior(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::optional<ZinTensorFamilyUtil> const&, bool, std::__1::basic_ofstream<char, std::__1::char_traits<char>>&) + 444 (ANECompiler + 14126128) [0x223de8c30]
+                                                                          2   ZinIrExecutionBehavior::CreateSingleLayerExecutionBehavior() + 64 (ANECompiler + 14127028) [0x223de8fb4]
+                                                                            1   ZinIrExecutionBehavior::SetLayerExecutionBehavior(ZinANELayer const*) + 180 (ANECompiler + 14129784) [0x223de9a78]
+                                                                              1   ZinIrExecutionBehavior::CollectMemorySize(ZinANELayer const*, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, unsigned long&) const + 252 (ANECompiler + 14154776) [0x223defc18]
+                                                                                1   ZinL2FootprintCalculator::GetDmaBufferSizes(ZinIrOpLayer const*, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, ZinMirL2Config&) const + 820 (ANECompiler + 19447376) [0x2242fbe50]
+                                                                                  1   DMABuffer::CalculateSizes(ZinANELayer const*, ZinIrHalParameters const&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>> const&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>> const&, unsigned long, unsigned long, bool, ZinMirL2Config&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&) + 236 (ANECompiler + 17627320) [0x22413f8b8]
+                                                                                    1   ZinMirL2Config::CalculateDMASrcBufferSizeAndStrides(ZinANELayer const*, ZinL2SrcType, unsigned long, unsigned long, bool, ZinIrHalParameters const&) + 168 (ANECompiler + 17620596) [0x22413de74]
+                                                                                      1   ZinANELayer::GetProgrammedInputDims() const + 60 (ANECompiler + 1074844) [0x22317669c]
+                                                                                        1   GetAllZinIrDimensions() + 136 (ANECompiler + 14415644) [0x223e2f71c]
+                                                                                          1   <deduplicated_symbol> + 52 (ANECompiler + 117320) [0x22308ca48]
+                                                                                            1   $_0::operator()() const::'lambda0'(unsigned long, std::__type_descriptor_t)::__invoke(unsigned long, std::__type_descriptor_t) + 16 (libc++abi.dylib + 87208) [0x180c394a8]
+                                                                                              1   _xzm_xzone_malloc_tiny + 488 (libsystem_malloc.dylib + 196796) [0x180aa60bc]
+                                                                                                1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                                            1   ZinIrExecutionBehavior::SetLayerExecutionBehavior(ZinANELayer const*) + 124 (ANECompiler + 14129728) [0x223de9a40]
+                                                                              1   ZinIrExecutionBehavior::CollectEngineCycleBehavior(ZinANELayer const*, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, unsigned long&, unsigned long&, unsigned long&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&) const + 112 (ANECompiler + 14150216) [0x223deea48]
+                                                                                1   ZinIrExecutionBehavior::CollectNEPerfNumbers(ZinNELayer const*, bool, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, unsigned long&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&) const + 112 (ANECompiler + 14147412) [0x223dedf54]
+                                                                                  1   ZinMirL2Config::ZinMirSetTileHeight(ZinANELayer const*, bool) + 88 (ANECompiler + 17640388) [0x224142bc4]
+                                                                                    1   ZinNELayer::GetProgrammedOutputDim(ZinIrDimension) const + 136 (ANECompiler + 348232) [0x2230c5048]
+                                                                                      1   ZinNEConvLayer::GetProgrammedInputStride() const + 72 (ANECompiler + 1823852) [0x22322d46c]
+                                                                                        1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                                  1   ZinMirSpatialSplitUtils::ComputeScheduleAndTensorResidency(ZinIrControlFlowGraph*, ZinIrParameters const&, SplitConfiguration&) + 524 (ANECompiler + 18511968) [0x224217860]
+                                                                    1   ScheduleControlFlowGraph(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::map<ZinIrBasicBlock*, std::__1::vector<ZinIrOpLayer*, std::__1::allocator<ZinIrOpLayer*>>, ScheduleComparator, std::__1::allocator<std::__1::pair<ZinIrBasicBlock* const, std::__1::vector<ZinIrOpLayer*, std::__1::allocator<ZinIrOpLayer*>>>>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool) + 848 (ANECompiler + 14212492) [0x223dfdd8c]
+                                                                      1   ScheduleControlFlowGraphImpl(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::map<ZinIrBasicBlock*, std::__1::vector<ZinIrOpLayer*, std::__1::allocator<ZinIrOpLayer*>>, ScheduleComparator, std::__1::allocator<std::__1::pair<ZinIrBasicBlock* const, std::__1::vector<ZinIrOpLayer*, std::__1::allocator<ZinIrOpLayer*>>>>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::optional<ZinTensorFamilyUtil> const&, ZinIrExecutionBehavior const*, ZinIrResourceTracker*) + 264 (ANECompiler + 14213096) [0x223dfdfe8]
+                                                                        1   ZinIrOpLayerGraphScheduler::ZinIrOpLayerGraphScheduler(ZinIrScheduleGraph*, ZinIrParameters const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, unsigned long, ZinIrTensor::SplitIDs const&, std::__1::optional<ZinTensorFamilyUtil> const&, ZinIrExecutionBehavior const*, ZinIrResourceTracker*) + 1388 (ANECompiler + 14199924) [0x223dfac74]
+                                                                          1   ZinIrScheduleGraph::InitializeTensorSizeMaps() + 304 (ANECompiler + 14278684) [0x223e0e01c]
+                                                                            1   ZinIrTensor::GetTensorSizeInBytesFromResidencyForUncompressedTensor(ZinIrTensor::AllocationHint, DimensionOrderHint const&, ZinIrTensor::TensorSizeCalculationType, bool) const + 208 (ANECompiler + 17949908) [0x22418e4d4]
+                                                                              1   ZinIrTensor::CreateDefaultDescriptor(ZinTensorDimensions const&, ZinTensorFormat, long, std::__1::optional<unsigned long>, ZinIrTensor::AllocationHint, DimensionOrderHint const&, std::__1::optional<IsolationProperty>, ZinTensorDescriptor*) + 312 (ANECompiler + 17910460) [0x224184abc]
+                                                                                1   ZinIrTensor::CreateDefaultStride(ZinTensorDimensions const&, ZinTensorFormat, ZinIrTensor::AllocationHint, DimensionOrderHint const&, long, std::__1::optional<unsigned long>, std::__1::optional<IsolationProperty>) + 380 (ANECompiler + 17946992) [0x22418d970]
+                                                                                  1   DimensionOrderHint::IsSupported() const + 96 (ANECompiler + 17897408) [0x2241817c0]
+                                                                                    1   <deduplicated_symbol> + 36 (ANECompiler + 514820) [0x2230edb04]
+                                                                                      1   <deduplicated_symbol> + 56 (ANECompiler + 514924) [0x2230edb6c]
+                                                                                        1   _xzm_free + 1232 (libsystem_malloc.dylib + 177468) [0x180aa153c]
+                                                                                          1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    2   ZinCompilerCoreClassic::CompileProcedure() + 640 (ANECompiler + 424064) [0x2230d7880]
+                                                      1   ZinCompilerCore::RunCPAllocator(ZinIrControlFlowGraph*) + 352 (ANECompiler + 2274500) [0x22329b4c4]
+                                                        1   ZinCpBasedAllocator::Execute() + 2608 (ANECompiler + 3174808) [0x223377198]
+                                                          1   ZinCpBasedAllocator::PromoteParallelExecution() + 800 (ANECompiler + 3188664) [0x22337a7b8]
+                                                            1   ZinCpBasedAllocator::PromoteParallelExecutionBetweenTasks(ZinANELayer*, std::__1::vector<ZinANELayer*, std::__1::allocator<ZinANELayer*>>) + 688 (ANECompiler + 3210564) [0x22337fd44]
+                                                              1   ZinCpBasedAllocator::UpdateScheduleAndMemoryPressureForParallelExecution(ZinANELayer*, ZinANELayer*) + 436 (ANECompiler + 3200868) [0x22337d764]
+                                                                1   ZinCpBasedAllocator::UpdateMemoryPressureReflectingDecision(ZinIrTensor const*) + 192 (ANECompiler + 3199748) [0x22337d304]
+                                                                  1   ZinIrMemoryPressureAnalyzer::RemoveTensorAllocation(ZinIrTensor const*, ZinLiveRange const&) + 220 (ANECompiler + 14289004) [0x223e1086c]
+                                                                    1   ZinIrMemoryPressureAnalyzer::Remove(ZinIrMemoryPressureAnalyzer::Allocation const*) + 144 (ANECompiler + 14288728) [0x223e10758]
+                                                                      1   unsigned long std::__1::__tree<ZinIrMemoryPressureAnalyzer::Allocation const*, ZinIrMemoryPressureAnalyzer::PointerComparator, std::__1::allocator<ZinIrMemoryPressureAnalyzer::Allocation const*>>::__erase_unique<ZinIrMemoryPressureAnalyzer::Allocation const*>(ZinIrMemoryPressureAnalyzer::Allocation const* const&) + 24 (ANECompiler + 14299076) [0x223e12fc4]
+                                                                        1   std::__1::__tree_iterator<ZinIrMemoryPressureAnalyzer::Allocation const*, std::__1::__tree_node<ZinIrMemoryPressureAnalyzer::Allocation const*, void*>*, long> std::__1::__tree<ZinIrMemoryPressureAnalyzer::Allocation const*, ZinIrMemoryPressureAnalyzer::PointerComparator, std::__1::allocator<ZinIrMemoryPressureAnalyzer::Allocation const*>>::find<ZinIrMemoryPressureAnalyzer::Allocation const*>(ZinIrMemoryPressureAnalyzer::Allocation const* const&) + 68 (ANECompiler + 14299204) [0x223e13044]
+                                                                          1   ZinIrMemoryPressureAnalyzer::TensorAllocation::GetId() const + 0 (ANECompiler + 14294976) [0x223e11fc0]
+                                                                            1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                      1   ZinCompilerCore::RunCPAllocator(ZinIrControlFlowGraph*) + 344 (ANECompiler + 2274492) [0x22329b4bc]
+                                                        1   ZinCpBasedAllocator::ZinCpBasedAllocator(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, bool) + 1852 (ANECompiler + 3170048) [0x223375f00]
+                                                          1   ZinCpBasedAllocator::Initialize() + 384 (ANECompiler + 3171096) [0x223376318]
+                                                            1   ZinIrExecutionBehavior::ZinIrExecutionBehavior(ZinIrControlFlowGraph*, ZinIrParameters const&, std::__1::optional<ZinTensorFamilyUtil> const&, bool, std::__1::basic_ofstream<char, std::__1::char_traits<char>>&) + 444 (ANECompiler + 14126128) [0x223de8c30]
+                                                              1   ZinIrExecutionBehavior::CreateSingleLayerExecutionBehavior() + 64 (ANECompiler + 14127028) [0x223de8fb4]
+                                                                1   ZinIrExecutionBehavior::SetLayerExecutionBehavior(ZinANELayer const*) + 124 (ANECompiler + 14129728) [0x223de9a40]
+                                                                  1   ZinIrExecutionBehavior::CollectEngineCycleBehavior(ZinANELayer const*, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, unsigned long&, unsigned long&, unsigned long&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&) const + 112 (ANECompiler + 14150216) [0x223deea48]
+                                                                    1   ZinIrExecutionBehavior::CollectNEPerfNumbers(ZinNELayer const*, bool, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&, unsigned long&, unsigned long&, std::__1::vector<unsigned long, std::__1::allocator<unsigned long>>&) const + 188 (ANECompiler + 14147488) [0x223dedfa0]
+                                                                      1   ZinMirL2Config::ZinMirSetWorkUnitShape(ZinNELayer const*, ZinTensorFormat, ZinTensorDimensions const&, ZinMirNERastParamsOpt::Configs const&) + 572 (ANECompiler + 17633176) [0x224140f98]
+                                                                        1   ZinMirNERastParamsOpt::EvaluateComputeCostForTileHeightCandidates(std::__1::vector<ZinMirWorkUnitShapeCandidate, std::__1::allocator<ZinMirWorkUnitShapeCandidate>> const&, ZinNELayer const*, ZinTensorFormat, ZinTensorDimensions const&, ZinMirWorkUnitShapeCandidate&, ZinMirNERastParamsOpt::Configs const&, unsigned long, unsigned long) + 568 (ANECompiler + 18674224) [0x22423f230]
+                                                                          1   ZinMirNERastParamsOpt::ComputeNERastParamCandidateCost(ZinNELayer const*, ZinTensorFormat, ZinTensorDimensions, ZinIrPerf&, ZinMirWorkUnitShapeCandidate const&, ZinMirNERastParamsOpt::Configs const&, float, unsigned long, unsigned long, unsigned long, bool&, std::__1::unique_ptr<ZinMirNERastParamsOpt::Cost, std::__1::default_delete<ZinMirNERastParamsOpt::Cost>>&, ZinIrHalParameters const&) + 776 (ANECompiler + 18677708) [0x22423ffcc]
+                                                                            1   ZinIrPerf::CalculatePerfDescriptor(ZinPerfDescriptor&) const + 624 (ANECompiler + 17533116) [0x2241288bc]
+                                                                              1   ZinNEPerf::CalculatePerf(ZinPerfDescriptor&) + 64 (ANECompiler + 17508808) [0x2241229c8]
+                                                                                1   ZinNEPerf::GetL2BcastCycle() const + 476 (ANECompiler + 17510396) [0x224122ffc]
+                                                                                  1   _xzm_free + 336 (libsystem_malloc.dylib + 176572) [0x180aa11bc]
+                                                                                    1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    1   ZinCompilerCoreClassic::CompileProcedure() + 2268 (ANECompiler + 425692) [0x2230d7edc]
+                                                      1   ZinCompilerCore::RunCodeGenObjectGen() + 2096 (ANECompiler + 2286840) [0x22329e4f8]
+                                                        1   ZinTDCodeGeneration(ZinIrContext*, ZinComputeMutableProgramWrapper&, ZinIrMemoryPools const&, unsigned long long, std::__1::vector<std::__1::vector<ZinEngineLayer*, std::__1::allocator<ZinEngineLayer*>>, std::__1::allocator<std::__1::vector<ZinEngineLayer*, std::__1::allocator<ZinEngineLayer*>>>>&, std::__1::vector<ZinEngineLayer*, std::__1::allocator<ZinEngineLayer*>>&, ZinIrBindings const&, ZinIrNameMaps const&, ZinBarUsage const&, bool, ZinIrNetworkStatus*, ThreadArgumentInfo&, ZinIrCodegenStats&, std::__1::vector<ZinIrSymbolData, std::__1::allocator<ZinIrSymbolData>>&, std::__1::list<std::__1::unique_ptr<ZinOperation, std::__1::default_delete<ZinOperation>>, std::__1::allocator<std::__1::unique_ptr<ZinOperation, std::__1::default_delete<ZinOperation>>>>&, unsigned int*, std::__1::unordered_map<unsigned long long, ZinIrCodegenStatsPerBasicBlock, std::__1::hash<unsigned long long>, std::__1::equal_to<unsigned long long>, std::__1::allocator<std::__1::pair<unsigned long long const, ZinIrCodegenStatsPerBasicBlock>>>&, std::__1::unordered_map<ZinIrBasicBlock const*, ZinOperation*, std::__1::hash<ZinIrBasicBlock const*>, std::__1::equal_to<ZinIrBasicBlock const*>, std::__1::allocator<std::__1::pair<ZinIrBasicBlock const* const, ZinOperation*>>>&) + 1628 (ANECompiler + 15893308) [0x223f9833c]
+                                                          1   ZinIrCreateInstructions_v19(ZinTdCodegenParams const&, unsigned int, std::__1::vector<ZinEngineLayer*, std::__1::allocator<ZinEngineLayer*>> const&, ZinIrCodegenStatsPerAne&, std::__1::vector<ZinIrSymbolData, std::__1::allocator<ZinIrSymbolData>>&, ZinIrNetworkStatus*) + 56 (ANECompiler + 15050744) [0x223eca7f8]
+                                                            1   ZinInstructionList ZinIrCodegenHandleTdsMakeList<19u>(ZinTdCodegenParams const&, std::__1::optional<std::__1::vector<long, std::__1::allocator<long>>> const&, unsigned long, std::__1::vector<ZinEngineLayer*, std::__1::allocator<ZinEngineLayer*>> const&, ZinIrCodegenStatsPerAne&, std::__1::vector<ZinIrSymbolData, std::__1::allocator<ZinIrSymbolData>>&, ZinIrNetworkStatus*) + 1200 (ANECompiler + 15053144) [0x223ecb158]
+                                                              1   ZinAneTd<19u>::HandleANELayer(ZinANELayer const*, unsigned long, ZinAneTdInstruction*, ZinTdCodegenParams const&, std::__1::optional<std::__1::vector<long, std::__1::allocator<long>>> const&, ZinIrNetworkStatus*) + 348 (ANECompiler + 15074456) [0x223ed0498]
+                                                                1   ZinAneTd<19u>::InitializeTdToDefaults() + 92 (ANECompiler + 15047560) [0x223ec9b88]
+                                                                  1   <deduplicated_symbol> + 0 (ANECompiler + 15033988) [0x223ec6684]
+                                                                    1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    1   ZinCompilerCoreClassic::CompileProcedure() + 344 (ANECompiler + 423768) [0x2230d7758]
+                                                      1   ZinCompilerCore::OptimizeControlFlowGraph() + 88 (ANECompiler + 2270564) [0x22329a564]
+                                                        1   ZinIrOptimize(ZinIrControlFlowGraph*, ZinIrParameters const&, ZinIrNetworkStatus*) + 176 (ANECompiler + 17187492) [0x2240d42a4]
+                                                          1   ZinIrOpt::LowerBatchNorm(ZinIrControlFlowGraph*, ZinIrParameters const&) + 96 (ANECompiler + 17300016) [0x2240efa30]
+                                                            1   ZinIrControlFlowGraph::TraverseForward(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool) + 72 (ANECompiler + 17840632) [0x2241739f8]
+                                                              1   ZinIrControlFlowGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 248 (ANECompiler + 17840040) [0x2241737a8]
+                                                                1   ZinIrOpLayerGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 264 (ANECompiler + 14311220) [0x223e15f34]
+                                                                  1   std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>::operator()(ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&) const + 60 (ANECompiler + 14312092) [0x223e1629c]
+                                                                    1   ZinBatchNormLayer::Lower(ZinIrOpLayerGraph*, ZinTransformInfo*) + 1544 (ANECompiler + 3243520) [0x223387e00]
+                                                                      1   ZinBuilder::CreatePerCoutGOC(ZinIrContext*, ZinObjectNameFactory&, std::__1::vector<ZinIrTensorInfo, std::__1::allocator<ZinIrTensorInfo>> const&, std::__1::vector<float, std::__1::allocator<float>> const&, std::__1::vector<float, std::__1::allocator<float>> const&, Mutability, signed char, signed char, ZinKernelFormat, ZinKernelFormat) + 1080 (ANECompiler + 19596748) [0x2243205cc]
+                                                                        1   ZinIrTensor::CreateTensor(ZinIrContext*, ZinTensorFormat, ZinTensorDimensions const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::unique_ptr<ZinIrTensor::MirInfo, std::__1::default_delete<ZinIrTensor::MirInfo>>, std::__1::shared_ptr<ZinIrConstData> const&, ZinMirInterchangeInfo const&, ZinTensorAxisProperties) + 220 (ANECompiler + 17912680) [0x224185368]
+                                                                          1   ZinTensorMap::AddTensor(std::__1::shared_ptr<ZinIrTensor> const&) + 112 (ANECompiler + 17457160) [0x224116008]
+                                                                            1   std::__1::pair<std::__1::__tree_iterator<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::weak_ptr<ZinIrTensor>>, std::__1::__tree_node<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::weak_ptr<ZinIrTensor>>, void*>*, long>, bool> std::__1::__tree<std::__1::__value_type<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::weak_ptr<ZinIrTensor>>, std::__1::__map_value_compare<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::weak_ptr<ZinIrTensor>>, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, true>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::weak_ptr<ZinIrTensor>>>>::__emplace_unique_key_args<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::piecewise_construct_t const&, std::__1::tuple<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&>, std::__1::tuple<>>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::piecewise_construct_t const&, std::__1::tuple<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&>&&, std::__1::tuple<>&&) + 56 (ANECompiler + 17457680) [0x224116210]
+                                                                              1   <deduplicated_symbol> + 56 (ANECompiler + 47604) [0x22307b9f4]
+                                                                                1   _platform_memcmp + 208 (libsystem_platform.dylib + 4096) [0x180c8b000]
+                                                                                  1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    1   ZinCompilerCoreClassic::CompileProcedure() + 88 (ANECompiler + 423512) [0x2230d7658]
+                                                      1   ZinCompilerCoreClassic::BuildLayerGraph() + 80 (ANECompiler + 416764) [0x2230d5bfc]
+                                                        1   ZinIrFactory::ZinIrFactory(__CFDictionary const*, ZinIrContext*, int, ZinIrCompilationStatus&) + 140 (ANECompiler + 1136044) [0x2231855ac]
+                                                          1   ZinIrFactory::FillContext(__CFDictionary const*, int, ZinIrCompilationStatus&) + 1984 (ANECompiler + 1138076) [0x223185d9c]
+                                                            1   ZinIrFactory::AddFunctions(std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>>&, std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, ZinIrOpLayer*, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, ZinIrOpLayer*>>>&, ZinIrCompilationStatus&) + 396 (ANECompiler + 1141168) [0x2231869b0]
+                                                              1   ZinIrFactory::AddOpLayers(ZinIrFactory::ZinIrUnitParser&, std::__1::map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, ZinIrOpLayer*, std::__1::less<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, ZinIrOpLayer*>>>&, ZinIrOpLayerGraph*) + 2096 (ANECompiler + 1149128) [0x2231888c8]
+                                                                1   ZinIrFactory::AddInputReadyOpLayer(std::__1::unique_ptr<ZinIrUnit, std::__1::default_delete<ZinIrUnit>> const&, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, ZinTensorAxisProperties, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, ZinTensorAxisProperties>>>&, ZinIrOpLayerGraph*, std::__1::optional<ZinValidationContext>&) + 868 (ANECompiler + 1155080) [0x22318a008]
+                                                                  1   ZinIrUnit::Validate(ZinIrParameters const&, unsigned long, unsigned long, ZinIrUnitStatus&, std::__1::optional<ZinValidationContext>&) + 368 (ANECompiler + 623760) [0x223108490]
+                                                                    1   ZinValidationContext::Validate(ZinIrUnit*) + 52 (ANECompiler + 372172) [0x2230cadcc]
+                                                                      1   ZinValidationContext::ValidateGraphWithSavedLayerFusion(ZinIrContext&, ZinIrParameters const&, ZinMirLayerFusion&) + 404 (ANECompiler + 371492) [0x2230cab24]
+                                                                        1   ZinMirLayerFusion::Run(ZinIrControlFlowGraph&) + 32 (ANECompiler + 17009692) [0x2240a8c1c]
+                                                                          1   ZinMirLayerFusion::Group(ZinIrControlFlowGraph&) + 100 (ANECompiler + 17009904) [0x2240a8cf0]
+                                                                            1   ZinIrControlFlowGraph::TraverseForward(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool) + 72 (ANECompiler + 17840632) [0x2241739f8]
+                                                                              1   ZinIrControlFlowGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 248 (ANECompiler + 17840040) [0x2241737a8]
+                                                                                1   ZinIrOpLayerGraph::Traverse(std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>, bool, bool) + 264 (ANECompiler + 14311220) [0x223e15f34]
+                                                                                  1   std::__1::function<ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>::operator()(ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&) const + 60 (ANECompiler + 14312092) [0x223e1629c]
+                                                                                    1   std::__1::__function::__func<ZinMirLayerFusion::Group(ZinIrControlFlowGraph&)::$_0, ZinIrStatus (ZinIrOpLayerGraph*, RawOrShared<ZinIrOpLayer> const&)>::operator()(ZinIrOpLayerGraph*&&, RawOrShared<ZinIrOpLayer> const&) + 288 (ANECompiler + 17013364) [0x2240a9a74]
+                                                                                      1   ZinLinearPattern::Match(ZinIrOpLayerGraph const*, ZinIrOpLayer*) + 252 (ANECompiler + 1958528) [0x22324e280]
+                                                                                        1   ZinPatternAtom::Match(MatchParams const&) const + 48 (ANECompiler + 2888312) [0x223331278]
+                                                                                          1   std::__1::__function::__func<ZinNEAtoms::ConvGOCAtom::ConvGOCAtom(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::unordered_map<NodeKey<ZinIrOpLayer const>, std::__1::shared_ptr<ZinPattern>, std::__1::hash<NodeKey<ZinIrOpLayer const>>, std::__1::equal_to<NodeKey<ZinIrOpLayer const>>, std::__1::allocator<std::__1::pair<NodeKey<ZinIrOpLayer const> const, std::__1::shared_ptr<ZinPattern>>>> const&)::$_0, MatchStatus (MatchParams const&)>::operator()(MatchParams const&) + 56 (ANECompiler + 16886148) [0x22408a984]
+                                                                                            1   ZinNEAtoms::GOCAtom::IsFusable(std::__1::unordered_map<NodeKey<ZinIrOpLayer const>, std::__1::shared_ptr<ZinPattern>, std::__1::hash<NodeKey<ZinIrOpLayer const>>, std::__1::equal_to<NodeKey<ZinIrOpLayer const>>, std::__1::allocator<std::__1::pair<NodeKey<ZinIrOpLayer const> const, std::__1::shared_ptr<ZinPattern>>>> const&, MatchParams const&, ZinIrOpLayerOpCodeType, ZinTensorFormat) + 260 (ANECompiler + 16871936) [0x224087200]
+                                                                                              1   ZinIrOpLayer::GetTensor(ZinLayerOutputPort) const + 0 (ANECompiler + 19559116) [0x2243172cc]
+                                                                                                1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                  2   ANECCompile + 5496 (ANECompiler + 1020316) [0x22316919c]
+                                                    1   ANECHandleProgramKernelsAndMetadataToFile(ZinComputeMutableProgramWrapper&, ZinIrCompilerParameters const&, ZinIrTarget const*, ZinIrConstManager&, std::__1::optional<ZinIrDeviceMesh> const&) + 424 (ANECompiler + 1012640) [0x2231673a0]
+                                                      1   ANECRasterizeProgramKernels(std::__1::vector<ZinIrKernel*, std::__1::allocator<ZinIrKernel*>> const&, unsigned long, unsigned long long, __sFILE*, ZinIrTarget const*, std::__1::optional<ZinIrDeviceMesh> const&) + 672 (ANECompiler + 1010656) [0x223166be0]
+                                                        1   ANECRasterizeProgramKernels(std::__1::vector<ZinIrKernel*, std::__1::allocator<ZinIrKernel*>> const&, unsigned long, unsigned long long, __sFILE*, ZinIrTarget const*, std::__1::optional<ZinIrDeviceMesh> const&)::$_0::operator()(std::__1::vector<long, std::__1::allocator<long>> const&) const + 880 (ANECompiler + 1011872) [0x2231670a0]
+                                                          1   WriteKernelSymbolDataToFileNoClear(unsigned long, ZinComputeProgramMutableSymbol const*, unsigned long, KernelSerializeBuffer const&, __sFILE*) + 60 (ANECompiler + 1026436) [0x22316a984]
+                                                            1   ZinObjectGenWriteSymbolData(char const*, unsigned long, unsigned long, __sFILE*) + 72 (ANECompiler + 16267432) [0x223ff38a8]
+                                                              1   fwrite + 188 (libsystem_c.dylib + 133688) [0x180b32a38]
+                                                                1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627])>
+                                                    1   ANECHandleProgramKernelsAndMetadataToFile(ZinComputeMutableProgramWrapper&, ZinIrCompilerParameters const&, ZinIrTarget const*, ZinIrConstManager&, std::__1::optional<ZinIrDeviceMesh> const&) + 132 (ANECompiler + 1012348) [0x22316727c]
+                                                      1   ZinObjectGenHandleProgramToFile(ZinComputeMutableProgramWrapper&, ZinIrCompilerParameters const&, unsigned long, __sFILE*) + 28 (ANECompiler + 16267304) [0x223ff3828]
+                                                        1   ZinComputeMutableProgramWrapper::WriteToFile(unsigned long, __sFILE*) + 84 (ANECompiler + 19734724) [0x2243420c4]
+                                                          1   ZinComputeProgramStatus ZinComputeMutableProgramToFile<ZinComputeMutableProgram>(ZinComputeMutableProgram*, unsigned long, __sFILE*) + 432 (ANECompiler + 1591000) [0x2231f46d8]
+                                                            1   ZinComputeProgramStatus ZinComputeMutableWriteSymtabAndStrtab<ZinComputeMutableProgram>(ZinComputeMutableProgram*, __sFILE*) + 324 (ANECompiler + 471612) [0x2230e323c]
+                                                              1   fseek + 92 (libsystem_c.dylib + 83212) [0x180b2650c]
+                                                                1   _fseeko + 740 (libsystem_c.dylib + 201072) [0x180b43170]
+                                                                  1   __sflush + 232 (libsystem_c.dylib + 66308) [0x180b22304]
+                                                                    1   _swrite + 108 (libsystem_c.dylib + 74340) [0x180b24264]
+                                                                      1   __write_nocancel + 8 (libsystem_kernel.dylib + 19428) [0x180c43be4]
+                                                                        1   <on behalf of UNKNOWN [1029] (originated by nsurlsessiond [627]), Kernel mode>
+
+  Binary Images:
+           0x102b80000 -        0x102ba7fff  com.apple.ANECompilerService (1)          <A24EE5EE-E466-399E-A3C5-1547026CE2CD>  /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService
+           0x180952000 -        0x1809a651f  libxpc.dylib (3102.100.102)               <618039C8-9965-3782-A7D2-90FD4C3DD66F>  /usr/lib/system/libxpc.dylib
+           0x180a76000 -        0x180ac61d7  libsystem_malloc.dylib (812.100.31)       <2AD21BE3-FFDB-31D5-A3D7-2F7F672D6E92>  /usr/lib/system/libsystem_malloc.dylib
+           0x180ac7000 -        0x180b0e23f  libdispatch.dylib (1542.100.32)           <E17AA23F-DB2A-3302-B14C-F6B08C540FCF>  /usr/lib/system/libdispatch.dylib
+           0x180b12000 -        0x180b92ef7  libsystem_c.dylib (1752.100.10)           <66EBD321-6899-3863-BA24-5CFC3076A0CB>  /usr/lib/system/libsystem_c.dylib
+           0x180c24000 -        0x180c3e75f  libc++abi.dylib (2100.43)                 <E8D325ED-3B97-325E-B494-B1B0FF93D133>  /usr/lib/libc++abi.dylib
+           0x180c3f000 -        0x180c7c28f  libsystem_kernel.dylib (12377.101.15)     <51565B39-F595-3E96-A217-FEF29815057A>  /usr/lib/system/libsystem_kernel.dylib
+           0x180c7d000 -        0x180c89b3b  libsystem_pthread.dylib (539.100.4)       <E7A73008-0C09-31E3-9DD9-0C61652F0E85>  /usr/lib/system/libsystem_pthread.dylib
+           0x180c8a000 -        0x180c928f3  libsystem_platform.dylib (375.100.10)     <D93EC420-F465-3A3A-916D-A04AF9B023EB>  /usr/lib/system/libsystem_platform.dylib
+           0x180cc3000 -        0x181220c5f  com.apple.CoreFoundation 6.9 (4424.1.402) <04941709-2330-3BF8-9213-6D33964DB448>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18252f000 -        0x1835111df  com.apple.Foundation 6.9 (4424.1.402)     <8E9A5C62-7E95-3047-81E7-735AE1AEE5F8>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x223070000 -        0x2246e9067  com.apple.ANECompiler 9.509.0 (9.509.0)   <27B2AFC5-42C2-35A0-8DC0-2B06592B4F15>  /System/Library/PrivateFrameworks/ANECompiler.framework/Versions/A/ANECompiler
+
+
+Powerstats for:   mobileassetd
+UUID:             96928BA8-0B43-3558-B1DA-3958EE830F1F
+Path:             /usr/libexec/mobileassetd
+Shared Cache:     2D40543A-792E-37B8-978D-3D7030E1AA81 slid base address 0x180794000, slide 0x794000
+Resource Coalition: 13 samples "com.apple.mobileassetd"(459)
+On Behalf Of:     12 samples UNKNOWN [709, 783] (10 samples originated by assetsubscriptiond [947], 2 samples originated by assistantd [1022]), 1 sample assetsubscriptiond [947] (1 sample originated by UNKNOWN [539])
+Architecture:     arm64e
+Pageins:          1418 pages
+Start time:       2026-04-14 17:16:44.472 -0400
+End time:         2026-04-14 17:18:51.538 -0400
+Num samples:      13 (12%)
+Energy:           4835.09 uWh
+Primary state:    6 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    13 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 13 samples on AC
+  13  start_wqthread + 8 (libsystem_pthread.dylib + 7184) [0x180c7ec10]
+    13  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11968) [0x180c7fec0]
+      13  _dispatch_workloop_worker_thread + 720 (libdispatch.dylib + 83764) [0x180adb734]
+        13  _dispatch_root_queue_drain_deferred_wlh + 284 (libdispatch.dylib + 85556) [0x180adbe34]
+          13  _dispatch_lane_invoke + 448 (libdispatch.dylib + 43876) [0x180ad1b64]
+            12  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 41008) [0x180ad1030]
+              12  _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                12  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 6696) [0x180ac8a28]
+                  9   __41-[DownloadManager assessDownloadOutcome:]_block_invoke + 940 (MobileAssetDaemon + 1116708) [0x259ad9a24]
+                    9   -[DownloadManager handleSuccessfulDownload:task:taskId:shouldMove:postedDate:notModified:] + 1316 (MobileAssetDaemon + 1164472) [0x259ae54b8]
+                      9   -[DownloadManager processAssetDownload:with:and:shouldMove:] + 192 (MobileAssetDaemon + 1162636) [0x259ae4d8c]
+                        9   -[DownloadManager decryptContentEncryptedAssetAtPathIfRequired:] + 208 (MobileAssetDaemon + 1161932) [0x259ae4acc]
+                          9   -[MobileAssetKeyManager decryptContentEncryptedAssetAtURL:assetAttributes:error:] + 484 (MobileAssetDaemon + 2843668) [0x259c7f414]
+                            8   -[MobileAssetKeyManager decryptFileAtURL:metadata:key:error:] + 1016 (MobileAssetDaemon + 2838324) [0x259c7df34]
+                              8   AAByteStreamProcess + 140 (libAppleArchive.dylib + 334208) [0x282f87980]
+                                8   aaDecompressionStreamRead + 1296 (libAppleArchive.dylib + 510996) [0x282fb2c14]
+                                  8   PCompressLZMADecode + 24 (libAppleArchive.dylib + 80044) [0x282f498ac]
+                                    8   compression_decode_buffer + 612 (libcompression.dylib + 22028) [0x190cd360c]
+                                      8   lzma_xz_buffer_decode + 512 (libcompression.dylib + 342460) [0x190d219bc]
+                                        2   lzma1_chunk_decode + 1908 (libcompression.dylib + 353388) [0x190d2446c]
+                                          2   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947])>
+                                        1   lzma1_chunk_decode + 4556 (libcompression.dylib + 356036) [0x190d24ec4]
+                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947]), Effective Thread QoS Background>
+                                        1   lzma1_chunk_decode + 1936 (libcompression.dylib + 353416) [0x190d24488]
+                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947]), Effective Thread QoS Background>
+                                        1   lzma1_chunk_decode + 1760 (libcompression.dylib + 353240) [0x190d243d8]
+                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947])>
+                                        1   lzma1_chunk_decode + 1684 (libcompression.dylib + 353164) [0x190d2438c]
+                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947])>
+                                        1   lzma1_chunk_decode + 1532 (libcompression.dylib + 353012) [0x190d242f4]
+                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947]), Effective Thread QoS Background>
+                                        1   lzma1_chunk_decode + 1408 (libcompression.dylib + 352888) [0x190d24278]
+                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947])>
+                            1   -[MobileAssetKeyManager decryptFileAtURL:metadata:key:error:] + 468 (MobileAssetDaemon + 2837776) [0x259c7dd10]
+                              1   AAFileStreamOpenWithPath + 32 (libAppleArchive.dylib + 484768) [0x282fac5a0]
+                                1   __open + 8 (libsystem_kernel.dylib + 5780) [0x180c40694]
+                                  1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947]), Kernel mode>
+                  3   -[SUCoreFSM _postEvent:withInfo:] + 736 (SoftwareUpdateCoreSupport + 144968) [0x1b53cd648]
+                    3   -[SUCoreFSM _performEvent:withInfo:issueType:forCell:attachedAction:checkingAttached:] + 500 (SoftwareUpdateCoreSupport + 147828) [0x1b53ce174]
+                      3   -[SUCoreFSM _triggerAction:usingAttached:onEvent:inState:withInfo:nextState:] + 320 (SoftwareUpdateCoreSupport + 149204) [0x1b53ce6d4]
+                        2   -[MADAutoAssetControlManager performAction:onEvent:inState:withInfo:nextState:error:] + 760 (MobileAssetDaemon + 1204924) [0x259aef2bc]
+                          2   -[MADAutoAssetControlManager action_RouteClientRequest:error:] + 952 (MobileAssetDaemon + 1272892) [0x259affc3c]
+                            2   -[MADAutoAssetControlManager _scheduledAndRouteClientRequest:fromLocation:] + 900 (MobileAssetDaemon + 1416612) [0x259b22da4]
+                              1   -[MADAutoAssetControlManager _routeClientRequest:alreadyScheduledSelector:fromLocation:] + 4776 (MobileAssetDaemon + 1426740) [0x259b25534]
+                                1   -[MADAutoAssetControlManager handleSetClientEndAtomicLocksForClientRequest:forAutoJob:] + 1836 (MobileAssetDaemon + 1503008) [0x259b37f20]
+                                  1   +[MADAutoAssetLocker endedPreviousSetLocksByClient:forSetDescriptor:forLockReason:removingLockCount:endError:] + 568 (MobileAssetDaemon + 2749796) [0x259c68564]
+                                    1   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 70496) [0x180ad8360]
+                                      1   _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                                        1   __110+[MADAutoAssetLocker endedPreviousSetLocksByClient:forSetDescriptor:forLockReason:removingLockCount:endError:]_block_invoke + 296 (MobileAssetDaemon + 2750996) [0x259c68a14]
+                                          1   -[MADAutoAssetLocker _endLocksByClient:forAssetClientName:forAllClientNames:forClientProcessName:withClientProcessID:forClientDomainName:forAssetSelector:forSetAtomicInstance:forLockReason:removingLockCount:endError:] + 4684 (MobileAssetDaemon + 2710956) [0x259c5edac]
+                                            1   -[MADAutoAssetLocker _persistAssetLock:operation:forAssetLock:withDeltaLockCount:message:] + 1928 (MobileAssetDaemon + 2721564) [0x259c6171c]
+                                              1   -[MADAutoAssetPersisted storePersistedEntry:withEntrySummary:fromLocation:] + 180 (MobileAssetDaemon + 665660) [0x259a6b83c]
+                                                1   -[MADAutoAssetPersisted _persistStatusChange:ofEntryName:withEntrySummary:currentStatus:fromLocation:] + 124 (MobileAssetDaemon + 675860) [0x259a6e014]
+                                                  1   -[SUCorePersistedState persistString:forKey:forType:shouldPersist:] + 820 (SoftwareUpdateCoreSupport + 238008) [0x1b53e41b8]
+                                                    1   -[SUCorePersistedState _writePersistedState] + 164 (SoftwareUpdateCoreSupport + 243360) [0x1b53e56a0]
+                                                      1   @objc static NSData._writeData(toPath:data:options:reportProgress:) + 100 (Foundation + 4074952) [0x182911dc8]
+                                                        1   specialized static NSData._writeData(toPath:data:options:reportProgress:) + 1036 (Foundation + 4132812) [0x18291ffcc]
+                                                          1   closure #1 in writeToFileAux(path:buffer:options:attributes:reportProgress:) + 968 (Foundation + 4083544) [0x182913f58]
+                                                            1   createProtectedTemporaryFile(at:inPath:options:variant:) + 400 (Foundation + 4046676) [0x18290af54]
+                                                              1   @objc _NSFileManagerBridge.url(for:in:appropriateFor:create:) + 164 (Foundation + 4402916) [0x182961ee4]
+                                                                1   _FileManagerImpl.url(for:in:appropriateFor:create:) + 520 (Foundation + 4444868) [0x18296c2c4]
+                                                                  1   -[NSFileManager _URLForReplacingItemAtURL:error:] + 1288 (Foundation + 259912) [0x18256e748]
+                                                                    1   __49-[NSFileManager _URLForReplacingItemAtURL:error:]_block_invoke + 252 (Foundation + 262464) [0x18256f140]
+                                                                      1   fsctl + 8 (libsystem_kernel.dylib + 18024) [0x180c43668]
+                                                                        1   <on behalf of assetsubscriptiond [947] (originated by UNKNOWN [539]), Kernel mode, Effective Thread QoS Background, Requested Thread QoS Background>
+                              1   -[MADAutoAssetControlManager _routeClientRequest:alreadyScheduledSelector:fromLocation:] + 1180 (MobileAssetDaemon + 1423144) [0x259b24728]
+                                1   -[MADAutoAssetControlManager handleSetClientCurrentStatusRequest:forAutoJob:] + 1984 (MobileAssetDaemon + 1486120) [0x259b33d28]
+                                  1   -[MADAutoAssetControlManager issueBuiltResponseForEventInfo:issuingResponseMessage:withResponseError:fromLocation:] + 1448 (MobileAssetDaemon + 1550424) [0x259b43858]
+                                    1   __88-[SUCoreConnectServer connectProtocolFromClientSendServerMessage:proxyObject:withReply:]_block_invoke + 300 (SoftwareUpdateCoreConnect + 16580) [0x1bd8e50c4]
+                                      1   __64-[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:]_block_invoke.26 + 176 (Foundation + 12365100) [0x1830f9d2c]
+                                        1   -[_NSXPCConnectionRequestedReplies endTransactionForSequence:completionHandler:] + 192 (Foundation + 408440) [0x182592b78]
+                                          1   __64-[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:]_block_invoke_2.27 + 120 (Foundation + 12365260) [0x1830f9dcc]
+                                            1   _sendReplyArgumentsOnly + 176 (Foundation + 408720) [0x182592c90]
+                                              1   -[NSXPCEncoder _encodeInvocationObjectArgumentsOnly:count:typeString:selector:isReply:into:] + 248 (Foundation + 137596) [0x18255097c]
+                                                1   _NSXPCSerializationAddInvocationWithOnlyObjectArgumentsArray + 152 (Foundation + 137960) [0x182550ae8]
+                                                  1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                    1   -[SUCoreConnectMessage encodeWithCoder:] + 372 (SoftwareUpdateCoreConnect + 29628) [0x1bd8e83bc]
+                                                      1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                        1   -[NSDictionary(NSDictionary) encodeWithCoder:] + 560 (Foundation + 293972) [0x182576c54]
+                                                          1   -[NSXPCEncoder _encodeArrayOfObjects:forKey:] + 180 (Foundation + 187040) [0x18255caa0]
+                                                            1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                              1   -[MAAutoAssetSetInfoFound encodeWithCoder:] + 124 (MobileAsset + 491892) [0x19511c174]
+                                                                1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                                  1   -[MAAutoAssetSetStatus encodeWithCoder:] + 508 (MobileAsset + 148464) [0x1950c83f0]
+                                                                    1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                                      1   -[NSArray(NSArray) encodeWithCoder:] + 584 (Foundation + 231216) [0x182567730]
+                                                                        1   -[NSXPCEncoder _encodeArrayOfObjects:forKey:] + 180 (Foundation + 187040) [0x18255caa0]
+                                                                          1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                                            1   -[MAAutoAssetSetAtomicEntry encodeWithCoder:] + 172 (MobileAsset + 222576) [0x1950da570]
+                                                                              1   -[NSXPCEncoder _encodeObject:] + 488 (Foundation + 118252) [0x18254bdec]
+                                                                                1   -[NSXPCEncoder encodeObject:forKey:] + 32 (Foundation + 185484) [0x18255c48c]
+                                                                                  1   -[NSXPCEncoder _replaceObject:] + 184 (Foundation + 116896) [0x18254b8a0]
+                                                                                    1   objc_autorelease + 232 (libobjc.A.dylib + 57928) [0x18082e248]
+                                                                                      1   AutoreleasePoolPage::add(objc_object*) + 256 (libobjc.A.dylib + 256956) [0x18085ebbc]
+                                                                                        1   <on behalf of UNKNOWN [783] (originated by assistantd [1022]), Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+                        1   -[MADAutoAssetJob performAction:onEvent:inState:withInfo:nextState:error:] + 2960 (MobileAssetDaemon + 2098592) [0x259bc95a0]
+                          1   -[MADAutoAssetJob action_DownloadSuccessDecideMore:error:] + 232 (MobileAssetDaemon + 2139576) [0x259bd35b8]
+                            1   -[MADAutoAssetJob decideFollowupMoreAssetsToDownload:withEventInfo:] + 652 (MobileAssetDaemon + 2240432) [0x259bebfb0]
+                              1   -[MADAutoAssetJob reportJustDownloadedAssetOfSet:] + 1580 (MobileAssetDaemon + 2204112) [0x259be31d0]
+                                1   +[MADAutoAssetControlManager persistForJobSelector:persistingJobDescriptor:justDownloaded:justPatched:withJobInformation:withFirstClientName:] + 324 (MobileAssetDaemon + 1763496) [0x259b778a8]
+                                  1   _dispatch_sync_f_slow + 168 (libdispatch.dylib + 70164) [0x180ad8214]
+                                    1   _dispatch_sync_invoke_and_complete_recurse + 64 (libdispatch.dylib + 71720) [0x180ad8828]
+                                      1   _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                                        1   __142+[MADAutoAssetControlManager persistForJobSelector:persistingJobDescriptor:justDownloaded:justPatched:withJobInformation:withFirstClientName:]_block_invoke + 508 (MobileAssetDaemon + 1764216) [0x259b77b78]
+                                          1   -[MADAutoAssetControlManager _removeUnlockedForOlderSelectorsWithoutVersion:] + 644 (MobileAssetDaemon + 1803584) [0x259b81540]
+                                            1   -[MADAutoAssetControlManager _isDownloadedDescriptorPartOfLatestToVendOrNewerOncePersonalized:fromLocation:] + 508 (MobileAssetDaemon + 1612476) [0x259b52abc]
+                                              1   -[MADAutoAssetControlManager locateSetDescriptor:forAtomicInstanceUUID:requireExists:] + 532 (MobileAssetDaemon + 1389976) [0x259b1c598]
+                                                1   -[MADAutoAssetPersisted decodeFromLocation:ofEntryName:fromPersistedEntry:decodingObjectForKey:ofClass:allowingNilObject:] + 156 (MobileAssetDaemon + 666216) [0x259a6ba68]
+                                                  1   -[SUCorePersistedState secureCodedObjectForKey:ofClass:] + 100 (SoftwareUpdateCoreSupport + 234244) [0x1b53e3304]
+                                                    1   -[SUCorePersistedState secureCodedObjectForKey:ofClass:encodeClasses:forType:] + 336 (SoftwareUpdateCoreSupport + 234836) [0x1b53e3554]
+                                                      1   +[NSKeyedUnarchiver unarchivedObjectOfClasses:fromData:error:] + 100 (Foundation + 57056) [0x18253cee0]
+                                                        1   -[NSCoder decodeTopLevelObjectOfClasses:forKey:error:] + 124 (Foundation + 61000) [0x18253de48]
+                                                          1   -[NSCoder __tryDecodeObjectForKey:error:decodeBlock:] + 96 (Foundation + 10820392) [0x182f80b28]
+                                                            1   -[NSKeyedUnarchiver decodeObjectOfClasses:forKey:] + 376 (Foundation + 61528) [0x18253e058]
+                                                              1   -[NSKeyedUnarchiver decodeObjectForKey:] + 216 (Foundation + 61984) [0x18253e220]
+                                                                1   _decodeObject + 256 (Foundation + 62368) [0x18253e3a0]
+                                                                  1   _decodeObjectBinary + 2676 (Foundation + 67528) [0x18253f7c8]
+                                                                    1   -[MADAutoSetDescriptor initWithCoder:] + 732 (MobileAssetDaemon + 1174968) [0x259ae7db8]
+                                                                      1   -[NSKeyedUnarchiver decodeObjectOfClasses:forKey:] + 376 (Foundation + 61528) [0x18253e058]
+                                                                        1   -[NSKeyedUnarchiver decodeObjectForKey:] + 216 (Foundation + 61984) [0x18253e220]
+                                                                          1   _decodeObject + 256 (Foundation + 62368) [0x18253e3a0]
+                                                                            1   _decodeObjectBinary + 2676 (Foundation + 67528) [0x18253f7c8]
+                                                                              1   -[NSArray(NSArray) initWithCoder:] + 152 (Foundation + 166552) [0x182557a98]
+                                                                                1   -[NSKeyedUnarchiver _decodeArrayOfObjectsForKey:] + 1716 (Foundation + 74768) [0x182541410]
+                                                                                  1   _decodeObjectBinary + 2676 (Foundation + 67528) [0x18253f7c8]
+                                                                                    1   -[MANAutoAssetSetAtomicEntry initWithCoder:] + 472 (MobileAssetDaemon + 1947396) [0x259ba4704]
+                                                                                      1   -[NSKeyedUnarchiver decodeObjectOfClasses:forKey:] + 376 (Foundation + 61528) [0x18253e058]
+                                                                                        1   -[NSKeyedUnarchiver decodeObjectForKey:] + 216 (Foundation + 61984) [0x18253e220]
+                                                                                          1   _decodeObject + 256 (Foundation + 62368) [0x18253e3a0]
+                                                                                            1   _decodeObjectBinary + 1744 (Foundation + 66596) [0x18253f424]
+                                                                                              1   -[NSCoder validateClassSupportsSecureCoding:] + 52 (Foundation + 69524) [0x18253ff94]
+                                                                                                1   +[NSObject conformsToProtocol:] + 48 (libobjc.A.dylib + 70800) [0x180831490]
+                                                                                                  1   class_conformsToProtocol + 224 (libobjc.A.dylib + 69780) [0x180831094]
+                                                                                                    1   _class_conformsToProtocol_unrealized_nolock(objc_class*, Protocol*) + 280 (libobjc.A.dylib + 215460) [0x1808549a4]
+                                                                                                      1   protocol_conformsToProtocol_nolock(protocol_t*, protocol_t*) + 172 (libobjc.A.dylib + 70180) [0x180831224]
+                                                                                                        1   _platform_strcmp$VARIANT$Base + 28 (libsystem_platform.dylib + 18348) [0x180c8e7ac]
+                                                                                                          1   <on behalf of UNKNOWN [709] (originated by assetsubscriptiond [947])>
+            1   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+              1   _dispatch_mach_invoke + 472 (libdispatch.dylib + 125932) [0x180ae5bec]
+                1   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+                  1   _dispatch_mach_msg_invoke + 480 (libdispatch.dylib + 122516) [0x180ae4e94]
+                    1   _dispatch_client_callout4 + 16 (libdispatch.dylib + 111864) [0x180ae24f8]
+                      1   _xpc_connection_mach_event + 1488 (libxpc.dylib + 52444) [0x18095ecdc]
+                        1   _xpc_connection_call_event_handler + 112 (libxpc.dylib + 58436) [0x180960444]
+                          1   message_handler + 152 (Foundation + 129572) [0x18254ea24]
+                            1   message_handler_message + 88 (Foundation + 12367748) [0x1830fa784]
+                              1   -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1688 (Foundation + 12362068) [0x1830f9154]
+                                1   __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT_S3__ + 16 (Foundation + 706788) [0x1825db8e4]
+                                  1   -[SUCoreConnectServer connectProtocolFromClientSendServerMessage:proxyObject:withReply:] + 1468 (SoftwareUpdateCoreConnect + 16068) [0x1bd8e4ec4]
+                                    1   -[MADAutoAssetControlManager handleMessage:proxyObject:reply:] + 220 (MobileAssetDaemon + 1218840) [0x259af2918]
+                                      1   -[MADAutoAssetControlManagerParam updateSafeSummary] + 24 (MobileAssetDaemon + 787856) [0x259a89590]
+                                        1   -[MADAutoAssetControlManagerParam _summary] + 1140 (MobileAssetDaemon + 783836) [0x259a885dc]
+                                          1   +[MADAutoAssetControlManager newSummaryForRequestMessage:includingSelector:] + 252 (MobileAssetDaemon + 1562620) [0x259b467fc]
+                                            1   +[MASAutoAssetSetInfoInstance newShimmedFromFramework:] + 20 (MobileAssetDaemon + 2769980) [0x259c6d43c]
+                                              1   <on behalf of UNKNOWN [783] (originated by assistantd [1022]), Effective Thread QoS User Initiated, Requested Thread QoS User Initiated>
+
+  Binary Images:
+           0x104a18000 -                ???  mobileassetd                                      <96928BA8-0B43-3558-B1DA-3958EE830F1F>  /usr/libexec/mobileassetd
+           0x180820000 -        0x180872b4b  libobjc.A.dylib (951.7)                           <2E858E25-1FF6-3DA6-84F6-911630620512>  /usr/lib/libobjc.A.dylib
+           0x180952000 -        0x1809a651f  libxpc.dylib (3102.100.102)                       <618039C8-9965-3782-A7D2-90FD4C3DD66F>  /usr/lib/system/libxpc.dylib
+           0x180ac7000 -        0x180b0e23f  libdispatch.dylib (1542.100.32)                   <E17AA23F-DB2A-3302-B14C-F6B08C540FCF>  /usr/lib/system/libdispatch.dylib
+           0x180c3f000 -        0x180c7c28f  libsystem_kernel.dylib (12377.101.15)             <51565B39-F595-3E96-A217-FEF29815057A>  /usr/lib/system/libsystem_kernel.dylib
+           0x180c7d000 -        0x180c89b3b  libsystem_pthread.dylib (539.100.4)               <E7A73008-0C09-31E3-9DD9-0C61652F0E85>  /usr/lib/system/libsystem_pthread.dylib
+           0x180c8a000 -        0x180c928f3  libsystem_platform.dylib (375.100.10)             <D93EC420-F465-3A3A-916D-A04AF9B023EB>  /usr/lib/system/libsystem_platform.dylib
+           0x18252f000 -        0x1835111df  com.apple.Foundation 6.9 (4424.1.402)             <8E9A5C62-7E95-3047-81E7-735AE1AEE5F8>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x190cce000 -        0x190d9d417  libcompression.dylib (193.100.5)                  <0C99FEA2-9041-3226-9995-046879C3B9B1>  /usr/lib/libcompression.dylib
+           0x1950a4000 -        0x195187c7f  com.apple.MobileAssets 1.0 (1837.101.1)           <BDDD31D4-3841-302F-A4B8-697F85E50F8F>  /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+           0x1b53aa000 -        0x1b540ca3f  com.apple.SoftwareUpdateCoreSupport 1.0 (1)       <820532AC-6CC2-352E-95F0-CD31377DA3B4>  /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+           0x1bd8e1000 -        0x1bd8f58ff  com.apple.SoftwareUpdateCoreConnect 1.0 (1)       <1C3E0445-FC4C-3BA1-A555-7CBB653840F2>  /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+           0x2599c9000 -        0x259dbb23f  com.apple.MobileAssetDaemonFramework (1837.101.1) <EFC83768-C65C-352A-B7B2-5328EF401142>  /System/Library/PrivateFrameworks/MobileAssetDaemon.framework/Versions/A/MobileAssetDaemon
+           0x282f36000 -        0x282fd035f  libAppleArchive.dylib (450.100.4)                 <F7C3CEC7-1F55-3617-B917-F221A2BCE7B6>  /usr/lib/libAppleArchive.dylib
+
+
+Powerstats for:   com.apple.siri.embeddedspeech
+UUID:             F42F6C72-291E-3C01-92B0-02DD4A5679A4
+Path:             /System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc/Contents/MacOS/com.apple.siri.embeddedspeech
+Identifier:       com.apple.siri.embeddedspeech
+Version:          1.0 (1)
+Build Version:    1
+Project Name:     CoreSpeech
+Source Version:   3520089002014001
+Shared Cache:     2D40543A-792E-37B8-978D-3D7030E1AA81 slid base address 0x180794000, slide 0x794000
+Resource Coalition: 8 samples "com.apple.corespeechd"(921)
+On Behalf Of:     8 samples UNKNOWN [1078] (6 samples originated by nsurlsessiond [627], 1 sample originated by assetsubscriptiond [947], 1 sample originated by UNKNOWN [952])
+Architecture:     arm64e
+Pageins:          13810 pages
+Start time:       2026-04-14 17:16:27.436 -0400
+End time:         2026-04-14 17:18:45.796 -0400
+Num samples:      8 (7%)
+Energy:           1144.94 uWh
+Primary state:    7 samples Non-Frontmost App, Non-Suppressed, User mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, e-core
+User Activity:    8 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 8 samples on AC
+  8  start_wqthread + 8 (libsystem_pthread.dylib + 7184) [0x180c7ec10]
+    8  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11968) [0x180c7fec0]
+      8  _dispatch_workloop_worker_thread + 720 (libdispatch.dylib + 83764) [0x180adb734]
+        8  _dispatch_root_queue_drain_deferred_wlh + 284 (libdispatch.dylib + 85556) [0x180adbe34]
+          8  _dispatch_lane_invoke + 448 (libdispatch.dylib + 43876) [0x180ad1b64]
+            7  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 41008) [0x180ad1030]
+              7  _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                7  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 6696) [0x180ac8a28]
+                  7  ??? (com.apple.siri.embeddedspeech + 126776) [0x10087ef38]
+                    7  -[__NSDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:] + 356 (CoreFoundation + 522604) [0x180d4296c]
+                      7  __NSDICTIONARY_IS_CALLING_OUT_TO_A_BLOCK__ + 24 (CoreFoundation + 263328) [0x180d034a0]
+                        7  ??? (com.apple.siri.embeddedspeech + 127208) [0x10087f0e8]
+                          6  +[_EARSpeechRecognizer compileRecognizerModels2WithConfiguration:error:] + 1328 (EmbeddedAcousticRecognition + 1332340) [0x19b9b3474]
+                            6  +[_EARe5mlCompiler compileWithModelConfig:completion:] + 1892 (EmbeddedAcousticRecognition + 1903284) [0x19ba3eab4]
+                              6  +[_EARe5mlCompiler compileWithModelMilPath:computePlatforms:functionsToCompile:completion:] + 1120 (EmbeddedAcousticRecognition + 1900032) [0x19ba3de00]
+                                6  kaldi::quasar::onDeviceCompile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) + 188 (EmbeddedAcousticRecognition + 7097536) [0x19bf32cc0]
+                                  6  kaldi::quasar::compileWithProgramLibrary(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, e5rt_program_library*&, kaldi::quasar::MILCompilationBehavior, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) + 1748 (EmbeddedAcousticRecognition + 7100856) [0x19bf339b8]
+                                    6  e5rt_e5_compiler_compile + 132 (Espresso + 686104) [0x19dffc818]
+                                      6  E5RT::ExceptionSafeExecute(std::__1::function<e5rt_error_code_t ()>) + 52 (Espresso + 636080) [0x19dff04b0]
+                                        6  ??? (Espresso + 37364) [0x19df5e1f4]
+                                          6  E5RT::E5Compiler::Compile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, E5RT::E5CompilerOptions const&) + 68 (Espresso + 803408) [0x19e019250]
+                                            6  E5RT::E5CompilerImpl::CompileInternal(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, E5RT::E5CompilerOptions const&, MIL::IRProgram const*) + 700 (Espresso + 794364) [0x19e016efc]
+                                              6  E5RT::OnDeviceAOTCompilerInterface::Compile(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, E5RT::E5CompilerOptions const&, MIL::IRProgram const*) + 476 (Espresso + 1273288) [0x19e08bdc8]
+                                                6  Espresso::AOT::E5AOTCompilerBackend::Run() + 88 (Espresso + 3052632) [0x19e23e458]
+                                                  5  Espresso::AOT::AbstractMILCompiler::Run() + 712 (Espresso + 3327428) [0x19e2815c4]
+                                                    4  Espresso::AOT::MILCompilerForE5::Run(MIL::IRProgram const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) + 3028 (Espresso + 2128572) [0x19e15cabc]
+                                                      4  Espresso::AOT::SegmenterShortestPath::Run(MIL::IRProgram const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) const + 320 (Espresso + 3168920) [0x19e25aa98]
+                                                        3  Espresso::AOT::SegmenterShortestPath::SegmentFunction(MIL::IRProgram const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 44 (Espresso + 3172040) [0x19e25b6c8]
+                                                          2  Espresso::AOT::SegmenterShortestPath::BuildStateGraph(MIL::IRProgram const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 1412 (Espresso + 3179244) [0x19e25d2ec]
+                                                            2  Espresso::AOT::Validators::AneValidator::Validate(MIL::IRProgram const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 1020 (Espresso + 2478228) [0x19e1b2094]
+                                                              2  ANEValidateNetworkCreate + 848 (AppleNeuralEngine + 19404) [0x1a0027bcc]
+                                                                2  ANECValidateNetworkCreate + 1088 (ANECompiler + 1961288) [0x22324ed48]
+                                                                  2  ValidateMILProgram(MIL::IRProgram const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::map<unsigned long long, ValidateEntry, std::__1::less<unsigned long long>, std::__1::allocator<std::__1::pair<unsigned long long const, ValidateEntry>>>&, ZinIrCompilerParameters&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 2132 (ANECompiler + 20236856) [0x2243bca38]
+                                                                    2  ValidateDerivedMILProgram(MIL::IRProgram const&, ZinIrParameters const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::map<unsigned long long, ValidateEntry, std::__1::less<unsigned long long>, std::__1::allocator<std::__1::pair<unsigned long long const, ValidateEntry>>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::pair<int, int>, std::__1::allocator<std::__1::pair<int, int>>>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::vector<std::__1::pair<int, int>, std::__1::allocator<std::__1::pair<int, int>>>>>> const*, MILDynamicShapeInfo*) + 1204 (ANECompiler + 20246140) [0x2243bee7c]
+                                                                      1  ValidateUnits(MIL::IRBlock const*, ZinIrParameters const&, MILFunctionInfo&, std::__1::map<unsigned long long, ValidateEntry, std::__1::less<unsigned long long>, std::__1::allocator<std::__1::pair<unsigned long long const, ValidateEntry>>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 5580 (ANECompiler + 20252708) [0x2243c0824]
+                                                                        1  ZinCreateUnit(__CFDictionary const*, ZinIrVersion const&, std::__1::unique_ptr<ZinIrUnit, std::__1::default_delete<ZinIrUnit>>&, ZinIrUnitStatus&) + 6552 (ANECompiler + 2610800) [0x2232ed670]
+                                                                          1  ZinParseUnit(__CFDictionary const*, ZinIrUnitInfo&, ZinIrUnitStatus&) + 524 (ANECompiler + 1414944) [0x2231c9720]
+                                                                            1  ZinParseArray(__CFDictionary const*, __CFString const*, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>&, ZinIrUnitStatus&) + 212 (ANECompiler + 1411384) [0x2231c8938]
+                                                                              1  std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::push_back[abi:nqe210106](std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 48 (ANECompiler + 271800) [0x2230b25b8]
+                                                                                1  _platform_memmove + 420 (libsystem_platform.dylib + 13668) [0x180c8d564]
+                                                                                  1  <on behalf of UNKNOWN [1078] (originated by nsurlsessiond [627])>
+                                                                      1  ValidateUnits(MIL::IRBlock const*, ZinIrParameters const&, MILFunctionInfo&, std::__1::map<unsigned long long, ValidateEntry, std::__1::less<unsigned long long>, std::__1::allocator<std::__1::pair<unsigned long long const, ValidateEntry>>>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 3836 (ANECompiler + 20250964) [0x2243c0154]
+                                                                        1  ToZinTensorFormatException(MIL::IRDataType, ZinTensorFormatExceptions, ZinTensorFormat&) + 228 (ANECompiler + 20370052) [0x2243dd284]
+                                                                          1  ZinAssertImpl(char const*, ...) + 124 (ANECompiler + 2888108) [0x2233311ac]
+                                                                            1  __cxa_throw + 84 (libc++abi.dylib + 8340) [0x180c26094]
+                                                                              1  _Unwind_RaiseException + 452 (libunwind.dylib + 9724) [0x190a6b5fc]
+                                                                                1  libunwind::UnwindCursor<libunwind::LocalAddressSpace, libunwind::Registers_arm64>::step(bool) + 2136 (libunwind.dylib + 27256) [0x190a6fa78]
+                                                                                  1  libunwind::UnwindCursor<libunwind::LocalAddressSpace, libunwind::Registers_arm64>::setInfoBasedOnIPRegister(bool) + 364 (libunwind.dylib + 14404) [0x190a6c844]
+                                                                                    1  dyld4::APIs::_dyld_find_unwind_sections(void*, dyld_unwind_sections*) + 128 (dyld + 57856) [0x1808b6200]
+                                                                                      1  dyld4::APIs::findImageMappedAt(void const*, dyld3::MachOLoaded const**, bool*, char const**, void const**, unsigned long long*, unsigned char*, dyld4::Loader const**) + 384 (dyld + 41256) [0x1808b2128]
+                                                                                        1  DyldSharedCache::forEachImageTextSegment(void (unsigned long long, unsigned long long, unsigned char const*, char const*, bool&) block_pointer) const + 112 (dyld + 326696) [0x1808f7c28]
+                                                                                          1  <on behalf of UNKNOWN [1078] (originated by nsurlsessiond [627])>
+                                                          1  Espresso::AOT::SegmenterShortestPath::BuildStateGraph(MIL::IRProgram const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 2016 (Espresso + 3179848) [0x19e25d548]
+                                                            1  (anonymous namespace)::IRBlockImpl::~IRBlockImpl() + 16 (MIL + 55412) [0x253f02874]
+                                                              1  (anonymous namespace)::IRBlockImpl::~IRBlockImpl() + 88 (MIL + 54668) [0x253f0258c]
+                                                                1  <deduplicated_symbol> + 36 (MIL + 41184) [0x253eff0e0]
+                                                                  1  <deduplicated_symbol> + 48 (MIL + 41280) [0x253eff140]
+                                                                    1  std::__1::__shared_weak_count::__release_shared[abi:nqe210106]() + 68 (MIL + 7964) [0x253ef6f1c]
+                                                                      1  _xzm_free + 128 (libsystem_malloc.dylib + 176364) [0x180aa10ec]
+                                                                        1  <on behalf of UNKNOWN [1078] (originated by nsurlsessiond [627])>
+                                                        1  Espresso::AOT::SegmenterShortestPath::SegmentFunction(MIL::IRProgram const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) const + 56 (Espresso + 3172052) [0x19e25b6d4]
+                                                          1  Espresso::AOT::SegmenterShortestPath::StateGraph::FindOpToBackend() + 72 (Espresso + 3173472) [0x19e25bc60]
+                                                            1  Espresso::AOT::CostGraph::FindShortestPath(unsigned long, unsigned long) const + 868 (Espresso + 3434260) [0x19e29b714]
+                                                              1  <on behalf of UNKNOWN [1078] (originated by nsurlsessiond [627])>
+                                                    1  Espresso::AOT::MILCompilerForE5::Run(MIL::IRProgram const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) + 3576 (Espresso + 2129120) [0x19e15cce0]
+                                                      1  Espresso::AOT::ConvertNoOpFunctions(MIL::IRProgram const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) + 112 (Espresso + 2325528) [0x19e18cc18]
+                                                        1  MIL::Builder::ProgramBuilder::Make(std::__1::shared_ptr<MIL::MILContext>, MIL::IRProgram const&) + 96 (MIL + 666424) [0x253f97b38]
+                                                          1  MIL::Builder::ProgramBuilder::ProgramBuilder(std::__1::shared_ptr<MIL::MILContext>, MIL::IRProgram const&) + 120 (MIL + 665544) [0x253f977c8]
+                                                            1  MIL::Builder::ProgramBuilder::ProgramBuilderImpl::ProgramBuilderImpl(std::__1::shared_ptr<MIL::MILContext>, MIL::IRProgram const&) + 256 (MIL + 670916) [0x253f98cc4]
+                                                              1  MIL::Builder::FunctionBuilder::Make(std::__1::shared_ptr<MIL::MILContext>, std::__1::shared_ptr<MIL::IRFunction const>) + 156 (MIL + 591668) [0x253f85734]
+                                                                1  std::__1::unique_ptr<MIL::Builder::FunctionBuilder::FunctionBuilderImpl, std::__1::default_delete<MIL::Builder::FunctionBuilder::FunctionBuilderImpl>> std::__1::make_unique[abi:nqe210106]<MIL::Builder::FunctionBuilder::FunctionBuilderImpl, std::__1::shared_ptr<MIL::MILContext>&, std::__1::shared_ptr<MIL::IRFunction const>&, std::nullptr_t, 0>(std::__1::shared_ptr<MIL::MILContext>&, std::__1::shared_ptr<MIL::IRFunction const>&, std::nullptr_t&&) + 124 (MIL + 590624) [0x253f85320]
+                                                                  1  MIL::Builder::FunctionBuilder::FunctionBuilderImpl::FunctionBuilderImpl(std::__1::shared_ptr<MIL::MILContext>, std::__1::shared_ptr<MIL::IRFunction const>, MIL::IRScope const*) + 680 (MIL + 598200) [0x253f870b8]
+                                                                    1  MIL::Builder::BlockBuilder::Make(std::__1::shared_ptr<MIL::MILContext>, MIL::IRBlock&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, MIL::IRScope const*) + 172 (MIL + 544576) [0x253f79f40]
+                                                                      1  std::__1::unique_ptr<MIL::Builder::BlockBuilder::BlockBuilderImpl, std::__1::default_delete<MIL::Builder::BlockBuilder::BlockBuilderImpl>> std::__1::make_unique[abi:nqe210106]<MIL::Builder::BlockBuilder::BlockBuilderImpl, std::__1::shared_ptr<MIL::MILContext>&, MIL::IRBlock&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, MIL::IRScope const*&, MIL::Builder::BlockBuilder*, 0>(std::__1::shared_ptr<MIL::MILContext>&, MIL::IRBlock&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>&, MIL::IRScope const*&, MIL::Builder::BlockBuilder*&&) + 164 (MIL + 539400) [0x253f78b08]
+                                                                        1  MIL::Builder::BlockBuilder::BlockBuilderImpl::BlockBuilderImpl(std::__1::shared_ptr<MIL::MILContext>, MIL::IRBlock const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, MIL::IRScope const*, MIL::Builder::BlockBuilder*) + 392 (MIL + 586560) [0x253f84340]
+                                                                          1  MIL::Builder::BlockBuilder::BlockBuilderImpl::BlockBuilderImplCommon(std::__1::shared_ptr<MIL::MILContext>, MIL::IRBlock const*, MIL::IRScope const*, MIL::Builder::BlockBuilder*) + 800 (MIL + 588120) [0x253f84958]
+                                                                            1  (anonymous namespace)::IRArgumentImpl::TryGetName() const + 48 (MIL + 52724) [0x253f01df4]
+                                                                              1  <on behalf of UNKNOWN [1078] (originated by nsurlsessiond [627])>
+                                                  1  Espresso::AOT::AbstractMILCompiler::Run() + 396 (Espresso + 3327112) [0x19e281488]
+                                                    1  MIL::Text::ParseProgramFromFile(std::__1::shared_ptr<MIL::MILContext>, MIL::ParserOptions const&) + 244 (MIL + 1129292) [0x254008b4c]
+                                                      1  MIL::Text::Parser::Program::Parse() + 264 (MIL + 930948) [0x253fd8484]
+                                                        1  MIL::Text::Parser::FunctionMap::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::Program, std::__1::unique_ptr<MIL::IRProgram, std::__1::default_delete<MIL::IRProgram>>>::ParseOptWithParserContext<MIL::Text::Parser::FunctionMap>(MIL::ParserContext&) + 156 (MIL + 932620) [0x253fd8b0c]
+                                                          1  MIL::Text::Parser::Rule<MIL::Text::Parser::FunctionMap, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::shared_ptr<MIL::IRFunction>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::shared_ptr<MIL::IRFunction>>>>>::ParseOpt() + 136 (MIL + 984928) [0x253fe5760]
+                                                            1  MIL::Text::Parser::FunctionMap::Parse() + 56 (MIL + 936060) [0x253fd987c]
+                                                              1  MIL::Text::Parser::Function::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::FunctionMap, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::shared_ptr<MIL::IRFunction>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::shared_ptr<MIL::IRFunction>>>>>::Parse<MIL::Text::Parser::Function>() + 156 (MIL + 936736) [0x253fd9b20]
+                                                                1  MIL::Text::Parser::Function::Parse() + 320 (MIL + 933232) [0x253fd8d70]
+                                                                  1  <deduplicated_symbol> + 168 (MIL + 935812) [0x253fd9784]
+                                                                    1  MIL::Text::Parser::Rule<MIL::Text::Parser::Block, std::__1::unique_ptr<MIL::IRBlock, std::__1::default_delete<MIL::IRBlock>>, MIL::IROpset const*>::ParseOpt(MIL::IROpset const*) + 144 (MIL + 985480) [0x253fe5988]
+                                                                      1  MIL::Text::Parser::Block::Parse(MIL::IROpset const*) + 96 (MIL + 938816) [0x253fda340]
+                                                                        1  MIL::Text::Parser::OpList::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::Block, std::__1::unique_ptr<MIL::IRBlock, std::__1::default_delete<MIL::IRBlock>>, MIL::IROpset const*>::ParseOpt<MIL::Text::Parser::OpList, MIL::IROpset const*&>(MIL::IROpset const*&) + 168 (MIL + 939604) [0x253fda654]
+                                                                          1  MIL::Text::Parser::Rule<MIL::Text::Parser::OpList, std::__1::vector<std::__1::shared_ptr<MIL::IROperation>, std::__1::allocator<std::__1::shared_ptr<MIL::IROperation>>>, MIL::IROpset const*>::ParseOpt(MIL::IROpset const*) + 144 (MIL + 986200) [0x253fe5c58]
+                                                                            1  MIL::Text::Parser::OpList::Parse(MIL::IROpset const*) + 96 (MIL + 944452) [0x253fdb944]
+                                                                              1  MIL::Text::Parser::Op::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::OpList, std::__1::vector<std::__1::shared_ptr<MIL::IROperation>, std::__1::allocator<std::__1::shared_ptr<MIL::IROperation>>>, MIL::IROpset const*>::ParseOpt<MIL::Text::Parser::Op, MIL::IROpset const*&>(MIL::IROpset const*&) + 168 (MIL + 944916) [0x253fdbb14]
+                                                                                1  MIL::Text::Parser::Rule<MIL::Text::Parser::Op, std::__1::shared_ptr<MIL::IROperation>, MIL::IROpset const*>::ParseOpt(MIL::IROpset const*) + 144 (MIL + 986020) [0x253fe5ba4]
+                                                                                  1  MIL::Text::Parser::Op::Parse(MIL::IROpset const*) + 1052 (MIL + 941548) [0x253fdadec]
+                                                                                    1  <deduplicated_symbol> + 156 (MIL + 935028) [0x253fd9474]
+                                                                                      1  MIL::Text::Parser::Rule<MIL::Text::Parser::AttributesMap, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::shared_ptr<MIL::IRValue const>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::shared_ptr<MIL::IRValue const>>>>>::ParseOpt() + 136 (MIL + 991840) [0x253fe7260]
+                                                                                        1  MIL::Text::Parser::AttributesMap::Parse() + 60 (MIL + 975700) [0x253fe3354]
+                                                                                          1  <deduplicated_symbol> + 156 (MIL + 949884) [0x253fdce7c]
+                                                                                            1  MIL::Text::Parser::Rule<MIL::Text::Parser::IDValueBindingMap, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::shared_ptr<MIL::IRValue const>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::shared_ptr<MIL::IRValue const>>>>>::ParseOpt() + 136 (MIL + 991656) [0x253fe71a8]
+                                                                                              1  MIL::Text::Parser::IDValueBindingMap::Parse() + 200 (MIL + 975044) [0x253fe30c4]
+                                                                                                1  MIL::Text::Parser::IDValueBinding::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::IDValueBindingMap, std::__1::unordered_map<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::shared_ptr<MIL::IRValue const>, std::__1::hash<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::equal_to<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>, std::__1::allocator<std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const, std::__1::shared_ptr<MIL::IRValue const>>>>>::Parse<MIL::Text::Parser::IDValueBinding>() + 156 (MIL + 975624) [0x253fe3308]
+                                                                                                  1  MIL::Text::Parser::IDValueBinding::Parse() + 48 (MIL + 974544) [0x253fe2ed0]
+                                                                                                    1  MIL::Text::Parser::ValueAssign::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::IDValueBinding, std::__1::pair<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::shared_ptr<MIL::IRValue const>>>::Parse<MIL::Text::Parser::ValueAssign>() + 156 (MIL + 974828) [0x253fe2fec]
+                                                                                                      1  MIL::Text::Parser::ValueAssign::Parse() + 60 (MIL + 945556) [0x253fdbd94]
+                                                                                                        1  MIL::Text::Parser::Value::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::ValueAssign, std::__1::shared_ptr<MIL::IRValue const>>::Parse<MIL::Text::Parser::Value>() + 156 (MIL + 945728) [0x253fdbe40]
+                                                                                                          1  MIL::Text::Parser::Value::Parse() + 76 (MIL + 945012) [0x253fdbb74]
+                                                                                                            1  <deduplicated_symbol> + 168 (MIL + 945476) [0x253fdbd44]
+                                                                                                              1  MIL::Text::Parser::ValueLiteral::Parse(MIL::IRValueType const*) + 68 (MIL + 945812) [0x253fdbe94]
+                                                                                                                1  MIL::Text::Parser::RefValue::ReturnType MIL::Text::Parser::Rule<MIL::Text::Parser::ValueLiteral, std::__1::unique_ptr<MIL::IRValue const, std::__1::default_delete<MIL::IRValue const>>, MIL::IRValueType const*>::ParseOpt<MIL::Text::Parser::RefValue, MIL::IRValueType const*&>(MIL::IRValueType const*&) + 168 (MIL + 946584) [0x253fdc198]
+                                                                                                                  1  MIL::Text::Parser::Rule<MIL::Text::Parser::RefValue, std::__1::unique_ptr<MIL::IRValue const, std::__1::default_delete<MIL::IRValue const>>, MIL::IRValueType const*>::ParseOpt(MIL::IRValueType const*) + 144 (MIL + 987088) [0x253fe5fd0]
+                                                                                                                    1  MIL::Text::Parser::RefValue::Parse(MIL::IRValueType const*) + 208 (MIL + 948096) [0x253fdc780]
+                                                                                                                      1  MIL::IRTensorValueType::MakeStringValue(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>) const + 112 (MIL + 336352) [0x253f471e0]
+                                                                                                                        1  void std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>::__init_with_size[abi:nqe210106]<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const*>(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const*, unsigned long) + 56 (MIL + 376556) [0x253f50eec]
+                                                                                                                          1  <deduplicated_symbol> + 48 (MIL + 65100) [0x253f04e4c]
+                                                                                                                            1  <deduplicated_symbol> + 52 (MIL + 65184) [0x253f04ea0]
+                                                                                                                              1  _xzm_xzone_malloc_tiny + 468 (libsystem_malloc.dylib + 196776) [0x180aa60a8]
+                                                                                                                                1  <on behalf of UNKNOWN [1078] (originated by nsurlsessiond [627])>
+                          1  +[_EARSpeechRecognizer compileRecognizerModels2WithConfiguration:error:] + 540 (EmbeddedAcousticRecognition + 1331552) [0x19b9b3160]
+                            1  +[MLModel modelWithContentsOfURL:error:] + 96 (CoreML + 5001292) [0x18c0e104c]
+                              1  +[MLModel modelWithContentsOfURL:configuration:error:] + 176 (CoreML + 5000576) [0x18c0e0d80]
+                                1  -[MLModelAsset modelWithConfiguration:error:] + 124 (CoreML + 4446360) [0x18c059898]
+                                  1  -[MLModelAssetModelVendor modelWithConfiguration:error:] + 168 (CoreML + 5379136) [0x18c13d440]
+                                    1  -[MLModelAssetResourceFactory modelWithConfiguration:error:] + 284 (CoreML + 5287756) [0x18c126f4c]
+                                      1  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 70496) [0x180ad8360]
+                                        1  _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                                          1  __60-[MLModelAssetResourceFactory modelWithConfiguration:error:]_block_invoke + 80 (CoreML + 5288076) [0x18c12708c]
+                                            1  -[MLModelAssetResourceFactoryOnDiskImpl modelWithConfiguration:error:] + 128 (CoreML + 3836248) [0x18bfc4958]
+                                              1  +[MLLoader loadModelFromAssetAtURL:configuration:error:] + 108 (CoreML + 4599620) [0x18c07ef44]
+                                                1  +[MLLoader _loadModelFromAssetAtURL:configuration:loaderEvent:error:] + 236 (CoreML + 4599064) [0x18c07ed18]
+                                                  1  +[MLLoader _loadModelFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:] + 504 (CoreML + 4588984) [0x18c07c5b8]
+                                                    1  +[MLLoader _loadWithModelLoaderFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:] + 456 (CoreML + 4587832) [0x18c07c138]
+                                                      1  +[MLLoader _loadModelFromArchive:configuration:modelVersion:compilerVersion:loaderEvent:useUpdatableModelLoaders:loadingClasses:error:] + 556 (CoreML + 4584972) [0x18c07b60c]
+                                                        1  +[MLLoader _loadModelWithClass:fromArchive:modelVersionInfo:compilerVersionInfo:configuration:error:] + 440 (CoreML + 4593908) [0x18c07d8f4]
+                                                          1  +[MLNeuralNetworkEngine loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:] + 172 (CoreML + 4120744) [0x18c00a0a8]
+                                                            1  -[MLNeuralNetworkEngine initWithContainer:configuration:error:] + 464 (CoreML + 4099872) [0x18c004f20]
+                                                              1  -[MLNeuralNetworkEngine _setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:] + 1408 (CoreML + 4093648) [0x18c0036d0]
+                                                                1  -[MLNeuralNetworkEngine _addNetworkToPlan:error:] + 196 (CoreML + 4095860) [0x18c003f74]
+                                                                  1  espresso_plan_add_network + 404 (Espresso + 6117224) [0x19e52a768]
+                                                                    1  EspressoLight::espresso_plan::add_network(char const*, espresso_storage_type_t) + 56 (Espresso + 6104348) [0x19e52751c]
+                                                                      1  EspressoLight::espresso_plan::add_network(char const*, espresso_storage_type_t, std::__1::shared_ptr<Espresso::net>) + 2988 (Espresso + 6028324) [0x19e514c24]
+                                                                        1  Espresso::load_network(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<Espresso::abstract_context> const&, Espresso::compute_path, bool) + 1836 (Espresso + 7428604) [0x19e66a9fc]
+                                                                          1  Espresso::load_and_shape_network(std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<Espresso::abstract_context> const&, Espresso::network_shape const&, Espresso::compute_path, std::__1::shared_ptr<Espresso::blob_storage_abstract> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 380 (Espresso + 7421300) [0x19e668d74]
+                                                                            1  Espresso::load_network_layers_internal(std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::shared_ptr<Espresso::abstract_context> const&, Espresso::network_shape const&, std::__1::basic_istream<char, std::__1::char_traits<char>>*, Espresso::compute_path, bool, std::__1::shared_ptr<Espresso::blob_storage_abstract> const&) + 1088 (Espresso + 7376836) [0x19e65dfc4]
+                                                                              1  Espresso::load_network_layers_post_dispatch(std::__1::shared_ptr<Espresso::net> const&, std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object> const&, std::__1::shared_ptr<Espresso::cpu_context_transfer_algo_t> const&, std::__1::shared_ptr<Espresso::net_info_ir_t> const&, bool, Espresso::network_shape const&, Espresso::compute_path, bool, std::__1::shared_ptr<Espresso::blob_storage_abstract> const&) + 15760 (Espresso + 7405008) [0x19e664dd0]
+                                                                                1  Espresso::net::setup_script(std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object>, Espresso::compute_path) + 636 (Espresso + 5643108) [0x19e4b6b64]
+                                                                                  1  Espresso::interpreter_t::setup(std::__1::shared_ptr<Espresso::net>, Espresso::compute_path, std::__1::shared_ptr<Espresso::SerDes::generic_serdes_object>) + 1008 (Espresso + 5666772) [0x19e4bc7d4]
+                                                                                    1  Espresso::pass_make_ssa::run_on_network(Espresso::net&) + 6824 (Espresso + 5328664) [0x19e469f18]
+                                                                                      1  Espresso::net::_tag_inputs_and_outputs() + 84 (Espresso + 5619768) [0x19e4b1038]
+                                                                                        1  <on behalf of UNKNOWN [1078] (originated by assetsubscriptiond [947])>
+            1  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+              1  _dispatch_mach_invoke + 472 (libdispatch.dylib + 125932) [0x180ae5bec]
+                1  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 40600) [0x180ad0e98]
+                  1  _dispatch_mach_msg_invoke + 480 (libdispatch.dylib + 122516) [0x180ae4e94]
+                    1  _dispatch_client_callout4 + 16 (libdispatch.dylib + 111864) [0x180ae24f8]
+                      1  _xpc_connection_mach_event + 1488 (libxpc.dylib + 52444) [0x18095ecdc]
+                        1  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 58436) [0x180960444]
+                          1  message_handler + 152 (Foundation + 129572) [0x18254ea24]
+                            1  message_handler_message + 88 (Foundation + 12367748) [0x1830fa784]
+                              1  -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1688 (Foundation + 12362068) [0x1830f9154]
+                                1  __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT_S3__ + 16 (Foundation + 706788) [0x1825db8e4]
+                                  1  ??? (com.apple.siri.embeddedspeech + 46500) [0x10086b5a4]
+                                    1  ??? (com.apple.siri.embeddedspeech + 33732) [0x1008683c4]
+                                      1  ??? (com.apple.siri.embeddedspeech + 55580) [0x10086d91c]
+                                        1  -[_EARUserProfileBuilder initWithConfig:language:overrides:textNormalizationModelRoot:sdapiOverrides:emptyVoc:pgVoc:paramsetHolder:isJit:error:] + 2060 (EmbeddedAcousticRecognition + 973748) [0x19b95bbb4]
+                                          1  ConvertCXXExceptionToNSError(void () block_pointer, NSError* __autoreleasing*) + 60 (EmbeddedAcousticRecognition + 8844332) [0x19c0dd42c]
+                                            1  __144-[_EARUserProfileBuilder initWithConfig:language:overrides:textNormalizationModelRoot:sdapiOverrides:emptyVoc:pgVoc:paramsetHolder:isJit:error:]_block_invoke.81 + 200 (EmbeddedAcousticRecognition + 975420) [0x19b95c23c]
+                                              1  quasar::QuasarG2PFactory::createPronGuesser(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>, std::__1::shared_ptr<quasar::LmeDataFactory>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int, bool) + 368 (EmbeddedAcousticRecognition + 9599324) [0x19c19595c]
+                                                1  std::__1::unique_ptr<quasar::G2WP, std::__1::default_delete<quasar::G2WP>> std::__1::make_unique[abi:nqe210106]<quasar::G2WP, std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>&, std::__1::shared_ptr<quasar::LmeDataFactory>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int const&, char const*&, 0>(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>&, std::__1::shared_ptr<quasar::LmeDataFactory>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int const&, char const*&) + 200 (EmbeddedAcousticRecognition + 9599768) [0x19c195b18]
+                                                  1  quasar::G2WP::G2WP(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>, std::__1::shared_ptr<quasar::LmeDataFactory>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 768 (EmbeddedAcousticRecognition + 56040) [0x19b87bae8]
+                                                    1  quasar::QuasarG2PFactory::createP2WP(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>, std::__1::shared_ptr<quasar::LmeDataFactory>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, int) + 512 (EmbeddedAcousticRecognition + 9600428) [0x19c195dac]
+                                                      1  std::__1::unique_ptr<quasar::PhonetisaurusP2WP, std::__1::default_delete<quasar::PhonetisaurusP2WP>> std::__1::make_unique[abi:nqe210106]<quasar::PhonetisaurusP2WP, std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>&, std::__1::shared_ptr<quasar::LmeDataFactory>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, 0>(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>&, std::__1::shared_ptr<quasar::LmeDataFactory>&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 184 (EmbeddedAcousticRecognition + 9600792) [0x19c195f18]
+                                                        1  quasar::PhonetisaurusP2WP::PhonetisaurusP2WP(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>, std::__1::shared_ptr<quasar::LmeDataFactory>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 180 (EmbeddedAcousticRecognition + 1947628) [0x19ba497ec]
+                                                          1  quasar::PhonetisaurusG2P::PhonetisaurusG2P(std::__1::shared_ptr<quasar::PronCache<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>>>>, std::__1::shared_ptr<quasar::LmeDataFactory>, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, quasar::SystemConfig&, int, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) + 768 (EmbeddedAcousticRecognition + 9614012) [0x19c1992bc]
+                                                            1  std::__1::shared_ptr<Phonetisaurus> std::__1::allocate_shared[abi:nqe210106]<Phonetisaurus, std::__1::allocator<Phonetisaurus>, fst::Fst<fst::ArcTpl<fst::TropicalWeightTpl<float>, int>>*, bool&, float&, float&, float&, int&, 0>(std::__1::allocator<Phonetisaurus> const&, fst::Fst<fst::ArcTpl<fst::TropicalWeightTpl<float>, int>>*&&, bool&, float&, float&, float&, int&) + 112 (EmbeddedAcousticRecognition + 9616720) [0x19c199d50]
+                                                              1  std::__1::__shared_ptr_emplace<Phonetisaurus, std::__1::allocator<Phonetisaurus>>::__shared_ptr_emplace[abi:nqe210106]<fst::Fst<fst::ArcTpl<fst::TropicalWeightTpl<float>, int>>*, bool&, float&, float&, float&, int&, std::__1::allocator<Phonetisaurus>, 0>(std::__1::allocator<Phonetisaurus>, fst::Fst<fst::ArcTpl<fst::TropicalWeightTpl<float>, int>>*&&, bool&, float&, float&, float&, int&) + 80 (EmbeddedAcousticRecognition + 9616852) [0x19c199dd4]
+                                                                1  Phonetisaurus::Phonetisaurus(fst::Fst<fst::ArcTpl<fst::TropicalWeightTpl<float>, int>>*, bool, float, float, float, int) + 628 (EmbeddedAcousticRecognition + 10531076) [0x19c279104]
+                                                                  1  Phonetisaurus::loadClusters() + 248 (EmbeddedAcousticRecognition + 10529564) [0x19c278b1c]
+                                                                    1  _platform_strlen + 52 (libsystem_platform.dylib + 2836) [0x180c8ab14]
+                                                                      1  <on behalf of UNKNOWN [1078] (originated by UNKNOWN [952]), Effective Thread QoS Background, Requested Thread QoS Background>
+
+  Binary Images:
+           0x100860000 -        0x1008b7fff  com.apple.siri.embeddedspeech 1.0 (1)                   <F42F6C72-291E-3C01-92B0-02DD4A5679A4>  /System/Library/PrivateFrameworks/CoreEmbeddedSpeechRecognition.framework/Versions/A/XPCServices/com.apple.siri.embeddedspeech.xpc/Contents/MacOS/com.apple.siri.embeddedspeech
+           0x1808a8000 -        0x18094dec7  dyld (1376.6)                                           <9F682DCF-340C-3BFA-BCDD-DD702F30313E>  /usr/lib/dyld
+           0x180952000 -        0x1809a651f  libxpc.dylib (3102.100.102)                             <618039C8-9965-3782-A7D2-90FD4C3DD66F>  /usr/lib/system/libxpc.dylib
+           0x180a76000 -        0x180ac61d7  libsystem_malloc.dylib (812.100.31)                     <2AD21BE3-FFDB-31D5-A3D7-2F7F672D6E92>  /usr/lib/system/libsystem_malloc.dylib
+           0x180ac7000 -        0x180b0e23f  libdispatch.dylib (1542.100.32)                         <E17AA23F-DB2A-3302-B14C-F6B08C540FCF>  /usr/lib/system/libdispatch.dylib
+           0x180c24000 -        0x180c3e75f  libc++abi.dylib (2100.43)                               <E8D325ED-3B97-325E-B494-B1B0FF93D133>  /usr/lib/libc++abi.dylib
+           0x180c7d000 -        0x180c89b3b  libsystem_pthread.dylib (539.100.4)                     <E7A73008-0C09-31E3-9DD9-0C61652F0E85>  /usr/lib/system/libsystem_pthread.dylib
+           0x180c8a000 -        0x180c928f3  libsystem_platform.dylib (375.100.10)                   <D93EC420-F465-3A3A-916D-A04AF9B023EB>  /usr/lib/system/libsystem_platform.dylib
+           0x180cc3000 -        0x181220c5f  com.apple.CoreFoundation 6.9 (4424.1.402)               <04941709-2330-3BF8-9213-6D33964DB448>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18252f000 -        0x1835111df  com.apple.Foundation 6.9 (4424.1.402)                   <8E9A5C62-7E95-3047-81E7-735AE1AEE5F8>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x18bc1c000 -        0x18c45579f  com.apple.CoreML 1.0 (3520.5.1)                         <1B0B67DA-8096-3CDD-969F-B38DF46FACC8>  /System/Library/Frameworks/CoreML.framework/Versions/A/CoreML
+           0x190a69000 -        0x190a72ca3  libunwind.dylib (2100.2)                                <FB0518B9-DF0F-3A03-A74B-AF1B21C26F8B>  /usr/lib/system/libunwind.dylib
+           0x19b86e000 -        0x19c5335df  com.apple.private.EmbeddedAcousticRecognition 1.0 (1)   <2F6F1874-E071-3890-906E-6456C32AC2B2>  /System/Library/PrivateFrameworks/EmbeddedAcousticRecognition.framework/Versions/A/EmbeddedAcousticRecognition
+           0x19df55000 -        0x19eda675f  com.apple.vision.EspressoFramework 1.0 (3520.15.1.14.2) <FBFB25C9-2D45-3A79-8178-9A29D8B51D13>  /System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso
+           0x1a0023000 -        0x1a009087f  com.apple.CoreML.AppleNeuralEngine 1.0 (1)              <342FCCB6-AE2A-3DBA-91A1-44B2D3E5A82D>  /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/Versions/A/AppleNeuralEngine
+           0x223070000 -        0x2246e9067  com.apple.ANECompiler 9.509.0 (9.509.0)                 <27B2AFC5-42C2-35A0-8DC0-2B06592B4F15>  /System/Library/PrivateFrameworks/ANECompiler.framework/Versions/A/ANECompiler
+           0x253ef5000 -        0x25458b923  com.apple.MIL 3520.4 (3520.4.1)                         <AE9BCA7C-3F03-3EEE-9687-F02E8CD6110C>  /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+
+
+Powerstats for:   kernel_task
+UUID:             0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1
+Path:             /System/Library/Kernels/kernel.release.t8140
+Version:          Darwin Kernel Version 25.4.0: Thu Mar 19 19:33:33 PDT 2026; root:xnu-12377.101.15~1/RELEASE_ARM64_T8140
+Resource Coalition: 6 samples 1
+Architecture:     arm64
+Start time:       2026-04-14 17:16:50.895 -0400
+End time:         2026-04-14 17:18:28.708 -0400
+Num samples:      6 (5%)
+Primary state:    6 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Unspecified, Requested Thread QoS Unspecified, Override Thread QoS Unspecified, e-core
+User Activity:    6 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 6 samples on AC
+ *2  IOWorkLoop::threadMain() + 96 (kernel.release.t8140 + 8806740) [0xfffffe000bbe6154]
+   *2  IOWorkLoop::runEventSources() + 192 (kernel.release.t8140 + 8803872) [0xfffffe000bbe5620]
+     *2  IOInterruptEventSource::checkForWork() + 232 (kernel.release.t8140 + 8818948) [0xfffffe000bbe9104]
+       *1  AppleUSBXHCI::ioInterrupt(IOInterruptEventSource*, int) + 532 (AppleUSBXHCI + 76960) [0xfffffe000ad46d00]
+       *1  IONVMeController::HandleInterruptRequest(IOInterruptEventSource*, int) + 216 (IONVMeFamily + 171300) [0xfffffe000a5dead4]
+         *1  IONVMeController::ProcessCompletionQueue(AppleNVMeCompletionQueue*) + 952 (IONVMeFamily + 181888) [0xfffffe000a5e1430]
+           *1  AppleANS2CGv2Controller::ClearPendingRequest(unsigned int, AppleNVMeRequest*, NVMeResetPersistentMappingsFlags_t) + 144 (IONVMeFamily + 195272) [0xfffffe000a5e4878]
+             *1  ??? (kernel.release.t8140 + 2220872) [0xfffffe000b59e348]
+               *1  ??? (kernel.release.t8140 + 9894676) [0xfffffe000bcefb14]
+                 *1  ??? [0xfffffff0270a42b4]
+                   *1  ??? [0xfffffff0270a446c]
+                     *1  ??? [0xfffffff0270c6c98]
+ *1  ??? (kernel.release.t8140 + 759500) [0xfffffe000b4396cc]
+    1  <p-core>
+ *1  ??? (kernel.release.t8140 + 2821044) [0xfffffe000b630bb4]
+   *1  ??? (kernel.release.t8140 + 2821528) [0xfffffe000b630d98]
+     *1  ??? (kernel.release.t8140 + 2806648) [0xfffffe000b62d378]
+       *1  ??? (kernel.release.t8140 + 2810380) [0xfffffe000b62e20c]
+         *1  ??? (kernel.release.t8140 + 9769076) [0xfffffe000bcd1074]
+ *1  ??? (kernel.release.t8140 + 1554460) [0xfffffe000b4fb81c]
+   *1  ??? (kernel.release.t8140 + 2690524) [0xfffffe000b610ddc]
+     *1  obj_cache_gc + 444 (apfs + 1269432) [0xfffffe000b1101f8]
+       *1  obj_destroy_complete + 212 (apfs + 1265100) [0xfffffe000b10f10c]
+         *1  fs_obj_zfree_oc + 108 (apfs + 1263640) [0xfffffe000b10eb58]
+           *1  ??? (kernel.release.t8140 + 1065748) [0xfffffe000b484314]
+ *1  ??? (kernel.release.t8140 + 781876) [0xfffffe000b43ee34]
+   *1  ??? (kernel.release.t8140 + 781216) [0xfffffe000b43eba0]
+     *1  ??? (kernel.release.t8140 + 2065328) [0xfffffe000b5783b0]
+        1  <p-core>
+
+  Binary Images:
+   *0xfffffe000a5b4db0 - 0xfffffe000a60ceeb  com.apple.iokit.IONVMeFamily (2.1.0)    <827F5D57-9417-30B0-880A-27E0265D585D>__TEXT_EXEC  /System/Library/Extensions/IONVMeFamily.kext/Contents/MacOS/IONVMeFamily
+   *0xfffffe000ad34060 - 0xfffffe000ad7de07  com.apple.driver.usb.AppleUSBXHCI (1.2) <305A8CF0-B643-3055-9454-62E67344DE92>__TEXT_EXEC  /System/Library/Extensions/IOUSBHostFamily.kext/Contents/PlugIns/AppleUSBXHCI.kext/Contents/MacOS/AppleUSBXHCI
+   *0xfffffe000afda340 - 0xfffffe000b1401e3  com.apple.filesystems.apfs (2811.101.1) <5AAC6989-B5D4-39FB-A04F-7006BF2FBB40>__TEXT_EXEC  /System/Library/Extensions/apfs.kext/Contents/MacOS/apfs
+   *0xfffffe000b380000 - 0xfffffe000bd13fff  kernel.release.t8140 (25.4.0)           <0AAECFB4-74B0-3851-AC19-8D86D9D1E3B1>__TEXT_EXEC  /System/Library/Kernels/kernel.release.t8140
