@@ -1519,11 +1519,11 @@
 - [ ] Test toolkitd.xpc for functionality and access controls
 
 ### VS66.7: MT7932 BT Firmware v133 Static Analysis
-- [ ] Extract MT7932 BT firmware binary from /System/Library path for v133
-- [ ] Diff against v129 binary (in artifacts/bt-dext-re/) — identify changed functions
-- [ ] Check if jtag_detect_enable function still present in v133
-- [ ] Check if test-driver entitlement still in production DEXT build
-- [ ] Check if SendImage download path gained signature/magic validation (V-004)
+- [~] Extract MT7932 BT firmware binary from /System/Library path for v133
+- [~] Diff against v129 binary (in artifacts/bt-dext-re/) — identify changed functions
+- [~] Check if jtag_detect_enable function still present in v133
+- [~] Check if test-driver entitlement still in production DEXT build
+- [~] Check if SendImage download path gained signature/magic validation (V-004)
 - [ ] DO NOT run any active BT probes — static analysis ONLY
 
 ### VS66.8: IOKit Re-Enumeration on 26.4.1
