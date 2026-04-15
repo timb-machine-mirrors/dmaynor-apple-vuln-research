@@ -1,0 +1,37 @@
+=== Keychain Access Test (unprivileged) ===
+
+[1] SecItemCopyMatching — generic passwords:
+  Status: 0
+  Found 82 generic password items
+  [0] label='com.apple.scopedbookmarksagent.xpc.encrypted' account='' service='com.apple.scopedbookmarksagent.xpc.encrypted'
+  [1] label='ProtectedCloudStorage' account='default' service='ProtectedCloudStorage'
+  [2] label='com.apple.assistant' account='707780B0-066F-4768-87C2-94027346D712 - Host Creati' service='com.apple.assistant'
+  [3] label='com.apple.assistant' account='707780B0-066F-4768-87C2-94027346D712 - Server Cert' service='com.apple.assistant'
+  [4] label='MetadataKeychain' account='' service='MetadataKeychain'
+
+[2] SecItemCopyMatching — internet passwords:
+  Status: 0
+  Found 2 internet password items
+  [0] server='github.com' account='dmaynor'
+  [1] server='proxy.attacker.com' account='user'
+
+[3] SecItemCopyMatching — certificates:
+  Status: 0
+  Found 2 certificate items
+
+[4] SecItemCopyMatching — keys:
+  Status: 0
+  Found 6 key items
+
+[5] Cross-app keychain access (Safari group):
+  Status: 0 (0=success, -25300=item not found, -25243=no access)
+  WARNING: Got 82 Safari keychain items from unprivileged!
+
+[6] Cross-app keychain access (apsd):
+  Status: 0
+  WARNING: Got 82 APSD items from unprivileged!
+
+[7] Trust store (SecTrustSettingsCopyTrustSettings):
+  User domain: status=-25263, certs=0
+  Admin domain: status=-25263, certs=0
+  System domain: status=0, certs=159

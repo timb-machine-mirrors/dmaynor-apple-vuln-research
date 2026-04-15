@@ -1499,7 +1499,7 @@
 - [x] Confirm presence on iOS 26 via symbol check on shared cache — CONFIRMED: vm_reallocate (32-bit compat) present in iOS 26.4 SDK (vm_map.h, vm_statistics.h). mach_vm_reallocate (64-bit) NOT in iOS mach_vm.h but vm_reallocate maps to same kernel handler. ZERO_FILL_SOURCE bug applies to iOS via vm_reallocate().
 
 ### VS66.4: securityd.xpc Raw XPC Deep Probe
-- [ ] Enumerate all XPC message keys accepted by securityd.xpc (raw C XPC endpoint)
+- [x] Enumerate all XPC message keys accepted by securityd.xpc (raw C XPC endpoint) — securityd uses MachPlusPlus (72 operations extracted from binary strings, not XPC). secd uses raw C XPC but REJECTS unprivileged connections (ops 0-20 all "connection invalid"). Security.framework public API works: 82 generic passwords, 2 internet passwords, 6 keys, 2 certs, 159 trust CAs. Access group filter IGNORED on macOS (same 82 items regardless of group). Findings at findings/os/securityd-xpc-keychain-access.md
 - [ ] Test keychain operations via raw XPC: SecItemAdd, SecItemCopyMatching, SecItemDelete
 - [ ] Check if unprivileged processes can read other apps' keychain items via raw XPC
 - [ ] Test certificate trust evaluation bypass vectors
