@@ -1505,11 +1505,11 @@
 - [ ] Test certificate trust evaluation bypass vectors
 
 ### VS66.5: Report-Only Sandbox Profile Audit (77 profiles)
-- [~] Extract list of all 77 report-only/commented-deny-default profiles from vuln surface scan
-- [~] Categorize by daemon function: which ones handle sensitive data (auth, crypto, network)?
-- [ ] For top 10 most sensitive: check what operations the sandbox would block IF enforced
-- [ ] Identify which report-only daemons are reachable from unprivileged (cross-ref with Mach scan)
-- [ ] Create ranked list of sandbox gaps ordered by exploitation potential
+- [x] Extract list of all 77 report-only/commented-deny-default profiles from vuln surface scan — Full list extracted from scan JSON. 77 profiles with `(allow (with report) default)`.
+- [x] Categorize by daemon function: which ones handle sensitive data (auth, crypto, network)? — 8 categories: remote_mgmt (21), firmware_uarp (15), other (14), network (9), findmy (4), media_audio (4), app_install (4), shortcuts_siri (3), diagnostics (3)
+- [x] For top 10 most sensitive: check what operations the sandbox would block IF enforced — Documented: softwareupdated (#1, trust cache loading), mediaremoted (#2, root BT/AirPlay), historicalaudiod (#3, root silent audio recording), usbmuxd (#4), remotemanagementd (#5), uarpd (#6), BackgroundShortcutRunner (#7), appinstalld (#8), siriactionsd (#9), fskitd (#10)
+- [x] Identify which report-only daemons are reachable from unprivileged (cross-ref with Mach scan) — Only mediaremoted.xpc confirmed reachable in the 24-service scan. Gap: 77 daemons but only 24 services tested. 25 of 77 currently registered, 14 running with PIDs.
+- [x] Create ranked list of sandbox gaps ordered by exploitation potential — Written to findings/os/report-only-sandbox-audit-26.4.1.md. Top finding: softwareupdated has trust cache loading entitlement with report-only sandbox. historicalaudiod can silently record audio as root with no sandbox.
 
 ### VS66.6: New Mach Service Enumeration (13 reachable)
 - [ ] For each of the 13 reachable Mach services: identify host binary, check sandbox, dump entitlements
