@@ -807,3 +807,60 @@ LaunchDaemons/Agents:
 [2026-04-15 02:16:33]   Sandbox: 77 report-only/510 total
 [2026-04-15 02:16:33] === Iteration 13 complete ===
 [2026-04-15 02:16:33] Sleeping 1800s until next scan...
+[2026-04-15 02:46:33] === Iteration 14: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 06:46:33 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_024633.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 02:46:36] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_024633.json (610991 bytes)
+[2026-04-15 02:46:36] Diffing against: scan-20260415_021630.json
+[2026-04-15 02:46:36]   NO CHANGES — surface identical to previous scan
+[2026-04-15 02:46:36]   IOKit: 61 open/281 total
+[2026-04-15 02:46:36]   Sysctls: 5 writable/18 tested
+[2026-04-15 02:46:36]   Mach: 13 reachable/24 tested
+[2026-04-15 02:46:36]   Sandbox: 77 report-only/510 total
+[2026-04-15 02:46:36] === Iteration 14 complete ===
+[2026-04-15 02:46:36] Sleeping 1800s until next scan...
