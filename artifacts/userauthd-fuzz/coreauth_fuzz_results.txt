@@ -1,0 +1,67 @@
+=== VS66.2 CoreAuthentication Agent Fuzzer ===
+PID: 53745 | UID: 501
+Date: 2026-04-15 07:53:41 +0000
+
+=== FUZZ 1: getDomainStateWithOptions ===
+  Completed 16 domain state tests
+
+=== FUZZ 2: canEvaluatePolicy boundary values ===
+  [!] EXCEPTION at policy=0: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '0'" UserInfo={NSDebugDescription=Unknown policy: '0', NSLocalizedDescription=Authentication failure.}
+  [ 1] policy=1: result=1 error=nil
+  [ 2] policy=2: result=1 error=nil
+  [ 3] policy=3: result=0 error=-11
+  [ 4] policy=4: result=1 error=nil
+  [!] EXCEPTION at policy=5: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '5'" UserInfo={NSDebugDescription=Unknown policy: '5', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=10: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '10'" UserInfo={NSDebugDescription=Unknown policy: '10', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=100: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '100'" UserInfo={NSDebugDescription=Unknown policy: '100', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=255: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '255'" UserInfo={NSDebugDescription=Unknown policy: '255', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=256: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '256'" UserInfo={NSDebugDescription=Unknown policy: '256', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=-1: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '-1'" UserInfo={NSDebugDescription=Unknown policy: '-1', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=-2: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '-2'" UserInfo={NSDebugDescription=Unknown policy: '-2', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=-100: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '-100'" UserInfo={NSDebugDescription=Unknown policy: '-100', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=2147483647: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '2147483647'" UserInfo={NSDebugDescription=Unknown policy: '2147483647', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=-2147483648: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '-2147483648'" UserInfo={NSDebugDescription=Unknown policy: '-2147483648', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=-1: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '-1'" UserInfo={NSDebugDescription=Unknown policy: '-1', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=4096: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '4096'" UserInfo={NSDebugDescription=Unknown policy: '4096', NSLocalizedDescription=Authentication failure.}
+  [!] EXCEPTION at policy=8192: Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown policy: '8192'" UserInfo={NSDebugDescription=Unknown policy: '8192', NSLocalizedDescription=Authentication failure.}
+
+=== FUZZ 3: LAContext property manipulation ===
+  [0] reason(len=0): OK
+  [1] reason(len=1): OK
+  [2] reason(len=100000): OK
+  [3] reason(len=3): OK
+  [4] reason(len=20): OK
+  [5] reason(len=8): OK
+  [6] reason(len=6): OK
+  [7] reason(len=7): OK
+
+  --- Reuse duration tests ---
+  [0] duration=0: OK
+  [1] duration=0.001: OK
+  [2] duration=1: OK
+  [3] duration=60: OK
+  [4] duration=3600: OK
+  [5] duration=-1: OK
+  [6] duration=-100: OK
+  [7] duration=1e+18: OK
+  [8] duration=nan: OK
+  [9] duration=inf: OK
+  [10] duration=-inf: OK
+  [11] duration=1.79769e+308: OK
+  [12] duration=2.22507e-308: OK
+
+=== FUZZ 4: Raw NSXPC to CoreAuthentication.agent ===
+  Connected to agent, proxy=0xb571443c0
+  --- Rapid connect/disconnect ---
+  20 rapid connect/disconnect cycles OK
+
+  --- userauthd rapid connect/disconnect ---
+  20 userauthd rapid connect/disconnect cycles OK
+
+=== FUZZ 5: Concurrent LAContext operations ===
+  50 concurrent LAContext operations: 0 errors
+
+=== SUMMARY ===
+Total test cases: 41
+Connection drops / crashes: 14
+=== DONE ===
