@@ -2282,5 +2282,23 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 - Gap identified: only 24 of 77+ daemon Mach services tested for unprivileged reachability
 - Findings: `findings/os/report-only-sandbox-audit-26.4.1.md`
 
+### 2026-04-15 — VS66.7 + VS66.8 + V&S.43 (26.4.1 Comprehensive Re-Verification)
+
+**OS Update:** macOS 26.3.2 (25D2140) → 26.4.1 (25E253), kernel xnu-12377.91.3 → xnu-12377.101.15
+
+**V&S.43: OS Update Triage**
+- 11 diagnostic reports triaged (Apr 8-14): zero crashes, all routine resource reports
+- All critical findings re-verified on new kernel: V-003, V-036, V-041-044 all still vulnerable
+- Cleaned residual proxy settings from Phase 36 testing
+
+**VS66.7: MT7932 BT DEXT Static Analysis**
+- DEXT recompiled but identical functions. All 3 Report #2 security issues persist (jtag_detect_enable, test-driver entitlement, no FW signature validation)
+
+**VS66.8: IOKit Re-Enumeration**
+- 47 openable services from comprehensive sweep (109 unique classes). Zero security regressions. AES sel 2 hang vector unchanged.
+- Safe sweep tool: `tools/custom/iokit-26.4.1-sweep/`
+
+**Conclusion: No vulnerabilities patched in 26.4.1. All 44 findings remain applicable.**
+
 ## Dead Ends
 (Documented so we don't revisit them)
