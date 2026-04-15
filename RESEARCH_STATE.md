@@ -1500,9 +1500,9 @@
 
 ### VS66.4: securityd.xpc Raw XPC Deep Probe
 - [x] Enumerate all XPC message keys accepted by securityd.xpc (raw C XPC endpoint) — securityd uses MachPlusPlus (72 operations extracted from binary strings, not XPC). secd uses raw C XPC but REJECTS unprivileged connections (ops 0-20 all "connection invalid"). Security.framework public API works: 82 generic passwords, 2 internet passwords, 6 keys, 2 certs, 159 trust CAs. Access group filter IGNORED on macOS (same 82 items regardless of group). Findings at findings/os/securityd-xpc-keychain-access.md
-- [ ] Test keychain operations via raw XPC: SecItemAdd, SecItemCopyMatching, SecItemDelete
-- [ ] Check if unprivileged processes can read other apps' keychain items via raw XPC
-- [ ] Test certificate trust evaluation bypass vectors
+- [~] Test keychain operations via raw XPC: SecItemAdd, SecItemCopyMatching, SecItemDelete
+- [~] Check if unprivileged processes can read other apps' keychain items via raw XPC
+- [~] Test certificate trust evaluation bypass vectors
 
 ### VS66.5: Report-Only Sandbox Profile Audit (77 profiles)
 - [x] Extract list of all 77 report-only/commented-deny-default profiles from vuln surface scan — Full list extracted from scan JSON. 77 profiles with `(allow (with report) default)`.
