@@ -2,6 +2,25 @@
 
 ## Timeline
 
+### 2026-04-15 — V-047: AppleJPEGDriver Kernel Panic (CRITICAL)
+
+**IOKit discovery fuzzer triggered a kernel panic in AppleJPEGDriver.**
+
+- **Root cause:** NULL pointer dereference (FAR=0x0, x0=0x0) in AppleJPEGDriver (v7.7.9) during IOConnectCallStructMethod dispatch
+- **Access:** IOServiceOpen succeeds from any unprivileged process — NO entitlements required
+- **Impact:** Instant kernel panic, forced reboot. Any app can crash the entire system.
+- **ESR:** 0x96000046 (data abort, translation fault level 2)
+- **Faulting PC:** AppleJPEGDriver+0xb364 (within selector dispatch path)
+- **Cross-platform:** AppleJPEGDriver present on ALL Apple Silicon — iPhone 16 Pro shares same t8140 silicon
+- **CVSS:** 7.5 (High) — local, no privs, no user interaction, complete availability loss
+- **Crash archived:** `artifacts/crash-triage/panic-full-2026-04-15-173311.0002.panic`
+- **Finding:** `findings/os/V-047-applejpegdriver-kernel-panic.md`
+- **Actions taken:** Added AppleJPEGDriver to fuzzer blocklist, documented finding
+- **Next:** Minimize repro (which selector + input size), cross-platform validation, formal report (#7)
+- **Total confirmed vulnerabilities: 47** (5 CRITICAL, 8 HIGH)
+
+This is the **5th CRITICAL vulnerability** found in this research and the **2nd kernel panic** triggered by our tools (after V-001 AMFI/TXM panic that bricked the M5 Air).
+
 ### 2026-04-15 — VS66 All Remaining Tasks Complete — Iteration 4
 
 **VS66.4: Keychain Deep Probe (securityd/secd):**

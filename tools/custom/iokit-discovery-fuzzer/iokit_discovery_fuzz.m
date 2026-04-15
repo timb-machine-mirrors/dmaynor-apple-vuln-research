@@ -35,6 +35,7 @@ static NSSet *blocklist(void) {
         bl = [NSSet setWithArray:@[
             @"AppleSunriseBluetooth", @"AppleBluetoothModule",
             @"AppleMobileFileIntegrity", @"AppleSunriseWLAN",
+            @"AppleJPEGDriver",  // V-047: NULL deref kernel panic confirmed 2026-04-15
         ]];
     });
     return bl;

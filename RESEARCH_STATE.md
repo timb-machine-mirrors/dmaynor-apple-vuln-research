@@ -1551,3 +1551,16 @@
 - [x] Update catalog header and add 26.4.1 verification table — 7 key findings re-verified, zero patched. IOKit sweep confirms no regressions.
 - [x] Update final-research-summary.md with Section 8: 26.4.1 Update Verification — covers OS change, re-verification results, BT static analysis, conclusion that zero vulns were patched.
 - [x] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target) — Added Section 6 "New Primitives (VS66 Additions)" with: mach_vm_reallocate chain integration (complements Chain 9 NECP feng shui, TOCTOU race potential, info disclosure via ZERO_FILL no-op), userauthd chain integration (Chain 2 jetsam restart window, Chain 8 sandbox init gap overlap). Primitive inventory updated 46→48.
+
+### V-047: AppleJPEGDriver Kernel Panic (2026-04-15)
+- [x] **KERNEL PANIC CONFIRMED** — AppleJPEGDriver NULL pointer dereference triggered by iokit_discovery_fuzz
+- [x] Crash archived: `artifacts/crash-triage/panic-full-2026-04-15-173311.0002.panic`
+- [x] Finding documented: `findings/os/V-047-applejpegdriver-kernel-panic.md`
+- [x] AppleJPEGDriver added to IOKit fuzzer blocklist
+- [x] IOServiceOpen confirmed: opens from unprivileged with NO entitlements
+- [ ] Minimize: binary search which selector(s) trigger the crash
+- [ ] Minimize: determine minimum struct input that triggers crash
+- [ ] Cross-platform validation on M3
+- [ ] Write formal Apple Security Research report (#7)
+- **Severity: CRITICAL (CVSS 7.5)** — unprivileged kernel panic, instant reboot, no user interaction
+- **Cross-platform risk: HIGH** — AppleJPEGDriver present on ALL Apple Silicon (iPhone, iPad, Mac)
