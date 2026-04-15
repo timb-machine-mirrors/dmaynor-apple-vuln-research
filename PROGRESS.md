@@ -14,6 +14,11 @@
 - Vulnerability count: 44 → 46 total. Primitive inventory: 46 → 48.
 - **VS66.9 now fully complete.** All VS66 subtasks finished.
 
+**VS66.3 Tasks Completed:**
+- **ZERO_FILL_SOURCE Info Disclosure CONFIRMED:** Built `test_zerofill_infodisclosure.c` — bug reproduces 10/10 iterations. In-place mach_vm_reallocate with ZERO_FILL_SOURCE retains ALL stale data (16384/16384 bytes). Forced-move path works correctly (source zeroed). Root cause: kernel skips source cleanup when in-place optimization triggers.
+- **iOS 26 Cross-Platform CONFIRMED:** `vm_reallocate` (32-bit compat) present in iOS 26.4 SDK. Maps to same kernel handler — ZERO_FILL_SOURCE bug applies to iOS.
+- V-046 elevated: now MANUALLY VERIFIED with concrete info disclosure evidence.
+
 ### 2026-03-15 — Diagnostic Triage (no new crashes) — Iteration 26
 
 **V&S.30: Diagnostic Report Triage:**

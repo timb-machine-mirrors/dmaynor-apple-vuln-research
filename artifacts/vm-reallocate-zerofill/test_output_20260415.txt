@@ -1,0 +1,39 @@
+[0;36m================================================[0m
+[0;36m mach_vm_reallocate ZERO_FILL_SOURCE Info Disclosure Test[0m
+[0;36m macOS 26.4.1 (25E253) — A18 Pro[0m
+[0;36m================================================[0m
+
+[0;36m=== Test 1: In-Place ZERO_FILL_SOURCE ===[0m
+  Allocated src at 0x104474000, filled with 0xDE
+  Pre-reallocate pattern: intact
+  mach_vm_reallocate result: KERN_SUCCESS
+  src=0x104474000, dst=0x104474000, same_addr=YES (in-place)
+  Source region bytes: 0xDE=16384, 0x00=0, other=0 (of 16384)
+[0;31m  BUG CONFIRMED: ZERO_FILL_SOURCE is NO-OP when in-place![0m
+[0;31m  All 16384 bytes retain original 0xDE pattern — stale data disclosure[0m
+
+[0;36m=== Test 2: Forced Move ZERO_FILL_SOURCE ===[0m
+  Source at 0x104474000 (filled 0xBE), blocker at 0x104478000
+  Reallocate (grow 1→2 pages): KERN_SUCCESS
+  src=0x104474000, dst=0x10447c000, moved=YES
+  Destination first page: 16384/16384 bytes = 0xBE
+  Destination growth page: 16384/16384 bytes = 0x00
+  Source after move: 0xBE=0, 0x00=16384 (of 16384)
+[0;32m  CORRECT: Source zero-filled after move[0m
+
+[0;36m=== Test 3: Consistency (10 iterations) ===[0m
+  Results: 10 bug (stale data), 0 correct, 0 errors
+[0;31m  BUG CONFIRMED in 10/10 iterations[0m
+
+[0;36m=== Test 4: DEALLOCATE_SOURCE vs ZERO_FILL_SOURCE ===[0m
+  DEALLOCATE_SOURCE: kr=KERN_SUCCESS, src=0x104478000, dst=0x104478000, same=YES
+    In-place: 16384/16384 bytes retain 0xCC pattern
+  ZERO_FILL_SOURCE: kr=KERN_SUCCESS, src=0x104478000, dst=0x104478000, same=YES
+    In-place: 16384/16384 bytes retain 0xCC pattern
+
+[0;36m=== SUMMARY ===[0m
+[0;31mVULNERABILITY CONFIRMED: ZERO_FILL_SOURCE is a no-op on in-place reallocate[0m
+[0;31mStale data persists in source region when callers expect it to be zeroed[0m
+Impact: If any kernel/framework code relies on ZERO_FILL_SOURCE to clear
+sensitive data (keys, tokens, passwords) from the source region, the data
+remains readable by any code with access to that address range.

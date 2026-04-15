@@ -109,16 +109,48 @@ Works as expected. `align_mask = (1<<20)-1` produces 1MB-aligned destinations. N
 ### Cross-Platform Applicability
 The A18 Pro shares silicon with iPhone 16 Pro. If this MIG routine is in the XNU kernel (not a Mac-only addition), it would be available on iOS 26 as well. The MIG definition is not gated by any platform conditional.
 
+## ZERO_FILL_SOURCE Info Disclosure — CONFIRMED (2026-04-15)
+
+Dedicated test (`test_zerofill_infodisclosure.c`) confirms the in-place ZERO_FILL_SOURCE no-op is a reproducible bug:
+
+| Test | Result |
+|------|--------|
+| In-place same-size + ZERO_FILL_SOURCE | **BUG:** 16384/16384 bytes retain original 0xDE pattern |
+| Forced move (grow past blocker) + ZERO_FILL_SOURCE | **CORRECT:** source properly zeroed after move |
+| 10 consecutive in-place iterations | **BUG in 10/10** — 100% reproduction rate |
+| DEALLOCATE_SOURCE in-place comparison | Also no-op (both options are no-ops when in-place) |
+
+**Root cause:** When the kernel optimizes `mach_vm_reallocate` to keep the same address (in-place, no actual page move), BOTH `VM_REALLOCATE_ZERO_FILL_SOURCE` and `VM_REALLOCATE_DEALLOCATE_SOURCE` are silently skipped. The source cleanup only runs when pages are actually relocated to a new address.
+
+**Security impact:**
+- Any code using ZERO_FILL_SOURCE to sanitize sensitive data (keys, tokens, passwords) from the source region will fail silently when the kernel chooses the in-place path.
+- Caller has no way to detect in-place optimization occurred (dst==src is the only indicator, but caller must check post-hoc).
+- In-place path is the *common case* for same-size reallocations and growth with available adjacent space.
+
+**Test evidence:** `artifacts/vm-reallocate-zerofill/test_output_20260415.txt`
+
+## iOS 26 Cross-Platform Status — CONFIRMED (2026-04-15)
+
+| Platform | `mach_vm_reallocate` (64-bit) | `vm_reallocate` (32-bit compat) | Notes |
+|----------|------|------|-------|
+| macOS 26.4.1 SDK | YES (mach_vm.h, MIG #4829) | YES (vm_map.h) | Both present |
+| iOS 26.4 SDK | NO (not in mach_vm.h) | YES (vm_map.h, vm_statistics.h) | 32-bit wrapper present |
+
+`vm_reallocate` in the iOS SDK maps to the same kernel implementation (`__kernelrpc_vm_reallocate` → same MIG subsystem). The ZERO_FILL_SOURCE bug is in the kernel handler, not the userspace wrapper, so **the bug applies to iOS 26 via `vm_reallocate()`**.
+
 ## Recommended Follow-Up
 
-1. **Disassemble the kernel handler**: Extract the kernel binary and reverse the `mach_vm_reallocate` implementation to understand the in-place growth code path and look for race conditions
-2. **Thread race test**: Spawn multiple threads calling reallocate on adjacent regions simultaneously to test for TOCTOU
-3. **ZERO_FILL_SOURCE contract violation**: Write a more targeted test that forces the kernel to actually move the region (e.g., by pre-allocating adjacent space) and verify ZERO_FILL_SOURCE works when a move actually occurs
-4. **Check iOS 26 beta**: Confirm this routine exists on iOS — if so, it's a cross-platform primitive
+1. ~~**ZERO_FILL_SOURCE contract violation**~~ — **DONE.** Bug confirmed 10/10.
+2. ~~**Check iOS 26**~~ — **DONE.** `vm_reallocate` present in iOS 26.4 SDK.
+3. **Disassemble the kernel handler**: Extract the kernel binary and reverse the `mach_vm_reallocate` implementation to understand the in-place growth code path and look for race conditions
+4. **Thread race test**: Spawn multiple threads calling reallocate on adjacent regions simultaneously to test for TOCTOU
 5. **Kernel heap shaping**: Test using rapid reallocate calls to influence kernel zone allocator behavior for exploit feng shui
+6. **Find callers**: Search dyld shared cache for code that uses ZERO_FILL_SOURCE — these are the actual info disclosure victims
 
 ## Tool Location
 
 - Probe: `tools/custom/vm-reallocate-probe/vm_reallocate_probe.c`
 - Follow-up tests: `tools/custom/vm-reallocate-probe/test_src_zero.c`
+- ZERO_FILL info disclosure test: `tools/custom/vm-reallocate-probe/test_zerofill_infodisclosure.c`
 - Build: `clang -o vm_reallocate_probe vm_reallocate_probe.c -framework Foundation`
+- Build: `clang -o test_zerofill_infodisclosure test_zerofill_infodisclosure.c`

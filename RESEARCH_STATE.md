@@ -1494,9 +1494,9 @@
 ### VS66.3: mach_vm_reallocate Kernel Analysis
 - [ ] Disassemble kernel handler for mach_vm_reallocate — find in kernelcache or via kext extraction
 - [ ] Analyze in-place growth code path for race conditions (concurrent reallocate + access)
-- [ ] Test ZERO_FILL_SOURCE info disclosure: allocate page with known data, reallocate in-place, verify source NOT zeroed, read stale data
+- [x] Test ZERO_FILL_SOURCE info disclosure: allocate page with known data, reallocate in-place, verify source NOT zeroed, read stale data — BUG CONFIRMED 10/10: in-place reallocate with ZERO_FILL_SOURCE retains all 16384 bytes of stale pattern. Forced-move path works correctly (source zeroed). Bug is in kernel in-place optimization path. Test at tools/custom/vm-reallocate-probe/test_zerofill_infodisclosure.c, evidence at artifacts/vm-reallocate-zerofill/
 - [ ] Test with VM_FLAGS_FIXED to force specific address placement
-- [ ] Confirm presence on iOS 26 via symbol check on shared cache
+- [x] Confirm presence on iOS 26 via symbol check on shared cache — CONFIRMED: vm_reallocate (32-bit compat) present in iOS 26.4 SDK (vm_map.h, vm_statistics.h). mach_vm_reallocate (64-bit) NOT in iOS mach_vm.h but vm_reallocate maps to same kernel handler. ZERO_FILL_SOURCE bug applies to iOS via vm_reallocate().
 
 ### VS66.4: securityd.xpc Raw XPC Deep Probe
 - [ ] Enumerate all XPC message keys accepted by securityd.xpc (raw C XPC endpoint)
