@@ -1475,3 +1475,66 @@
 - [x] **userauthd** — NEW unsandboxed LaunchDaemon with keystore + credential manager entitlements. NO SANDBOX PROFILE FOUND. Entitlements: com.apple.keystore.device, com.apple.private.applecredentialmanager.allow, com.apple.private.applekeystored, AppleCredentialManagerUserClient + AppleKeyStoreUserClient IOKit access. NSXPCConnection succeeds from unprivileged (service launches on-demand). Rejects malformed XPC but does not crash. Protocol in LocalAuthenticationCore.framework (private, needs RE). HIGH PRIORITY target.
 - [x] **archiveutil** — New CLI with single subcommand (extractXcodeAEA). ArchiveService.xpc backend is properly sandboxed (deny-default). Not a confused deputy. Low priority — main risk is libAppleArchive parsing bugs via fuzzing.
 - **NEW VULNS: V-045 userauthd unsandboxed auth daemon (HIGH), V-046 mach_vm_reallocate info disclosure (MEDIUM)**
+
+## Post-Update Research: 26.4.1 New Attack Surface (V&S.66+)
+
+### VS66.1: userauthd NSXPC Protocol Reverse Engineering
+- [ ] Extract NSXPC protocol from LocalAuthenticationCore.framework — nm/strings/class-dump the private framework to find protocol method signatures
+- [ ] Identify all callable XPC methods and their parameter types (NSSecureCoding classes)
+- [ ] Build protocol-conformant probe that sends valid NSXPC messages to userauthd
+- [ ] Test which methods are accessible without entitlements vs which reject
+- [ ] Document attack surface: unsandboxed daemon with keystore + credential manager entitlements
+
+### VS66.2: userauthd Crash Fuzzing
+- [ ] Build structure-aware XPC fuzzer targeting userauthd's NSXPC endpoint
+- [ ] Fuzz NSSecureCoding deserialization paths (unarchiveItemAtURL: pattern found in strings)
+- [ ] Monitor /Library/Logs/DiagnosticReports/ for userauthd crashes
+- [ ] If crash found: isolate minimal trigger, classify as assertion vs memory corruption
+
+### VS66.3: mach_vm_reallocate Kernel Analysis
+- [ ] Disassemble kernel handler for mach_vm_reallocate — find in kernelcache or via kext extraction
+- [ ] Analyze in-place growth code path for race conditions (concurrent reallocate + access)
+- [ ] Test ZERO_FILL_SOURCE info disclosure: allocate page with known data, reallocate in-place, verify source NOT zeroed, read stale data
+- [ ] Test with VM_FLAGS_FIXED to force specific address placement
+- [ ] Confirm presence on iOS 26 via symbol check on shared cache
+
+### VS66.4: securityd.xpc Raw XPC Deep Probe
+- [ ] Enumerate all XPC message keys accepted by securityd.xpc (raw C XPC endpoint)
+- [ ] Test keychain operations via raw XPC: SecItemAdd, SecItemCopyMatching, SecItemDelete
+- [ ] Check if unprivileged processes can read other apps' keychain items via raw XPC
+- [ ] Test certificate trust evaluation bypass vectors
+
+### VS66.5: Report-Only Sandbox Profile Audit (77 profiles)
+- [ ] Extract list of all 77 report-only/commented-deny-default profiles from vuln surface scan
+- [ ] Categorize by daemon function: which ones handle sensitive data (auth, crypto, network)?
+- [ ] For top 10 most sensitive: check what operations the sandbox would block IF enforced
+- [ ] Identify which report-only daemons are reachable from unprivileged (cross-ref with Mach scan)
+- [ ] Create ranked list of sandbox gaps ordered by exploitation potential
+
+### VS66.6: New Mach Service Enumeration (13 reachable)
+- [ ] For each of the 13 reachable Mach services: identify host binary, check sandbox, dump entitlements
+- [ ] Focus on new 26.4.1 services: toolkitd.xpc, icloudwebd, storagede.helper, ScreenTimeAgent
+- [ ] ScreenTimeAgent has 20+ Mach endpoints — enumerate all, test which accept unprivileged XPC
+- [ ] Check storagede.helper for disk operation confused deputy potential
+- [ ] Test toolkitd.xpc for functionality and access controls
+
+### VS66.7: MT7932 BT Firmware v133 Static Analysis
+- [ ] Extract MT7932 BT firmware binary from /System/Library path for v133
+- [ ] Diff against v129 binary (in artifacts/bt-dext-re/) — identify changed functions
+- [ ] Check if jtag_detect_enable function still present in v133
+- [ ] Check if test-driver entitlement still in production DEXT build
+- [ ] Check if SendImage download path gained signature/magic validation (V-004)
+- [ ] DO NOT run any active BT probes — static analysis ONLY
+
+### VS66.8: IOKit Re-Enumeration on 26.4.1
+- [ ] Run full IOKit UserClient enumeration comparing 61 openable services against pre-update list
+- [ ] Identify any services that GAINED entitlement gating (patched)
+- [ ] Identify any NEW openable services not present in 26.3.2
+- [ ] For new openable services: probe selector 0-10 for each, document responses
+- [ ] Check if AppleS8000AES sel 2 behavior changed (+40 byte kext delta)
+
+### VS66.9: Vulnerability Catalog Update for 26.4.1
+- [ ] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog
+- [ ] Update all 44 existing entries with "Tested on 26.4.1: STILL VULNERABLE" or "PATCHED"
+- [ ] Update final-research-summary.md with 26.4.1 section
+- [ ] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target)
