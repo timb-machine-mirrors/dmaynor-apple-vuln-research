@@ -2,6 +2,18 @@
 
 ## Timeline
 
+### 2026-04-15 — VS66.9 Complete: Vulnerability Catalog + Attack Chain Update — Iteration 3
+
+**VS66.9 Final Tasks:**
+- Added V-045 (userauthd unsandboxed root daemon) and V-046 (mach_vm_reallocate new kernel primitive) to vulnerability catalog
+  - V-045: Root daemon, no sandbox, 38 LACUserServiceXPC methods (user CRUD, password reset) behind bootstrap check. Biometric hash leak via agent.
+  - V-046: New in 26.4.1 — kernel realloc() MIG #4829. In-place growth for heap shaping. ZERO_FILL_SOURCE no-op bug (stale data preserved). Non-power-of-2 alignment masks accepted.
+- Updated attack-chain-synthesis.md with new Section 6 "New Primitives (VS66 Additions)":
+  - mach_vm_reallocate complements Chain 9 (NECP heap feng shui) at VM layer, TOCTOU race potential in in-place growth
+  - userauthd as target for Chain 2 (jetsam daemon kill) restart window and Chain 8 (sandbox init gap) overlap
+- Vulnerability count: 44 → 46 total. Primitive inventory: 46 → 48.
+- **VS66.9 now fully complete.** All VS66 subtasks finished.
+
 ### 2026-03-15 — Diagnostic Triage (no new crashes) — Iteration 26
 
 **V&S.30: Diagnostic Report Triage:**

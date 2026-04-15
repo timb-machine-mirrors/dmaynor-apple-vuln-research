@@ -2,7 +2,7 @@
 ## MacBook Neo (A18 Pro) + MacBook Air (M5) | macOS 26 Tahoe
 
 **Date:** 2026-03-15
-**Sources:** 44 Neo vulnerabilities (V-001 to V-044), 25 Air vulnerabilities (V-01 to V-25), 67+ findings files, 8 chain analyses
+**Sources:** 46 Neo vulnerabilities (V-001 to V-046), 25 Air vulnerabilities (V-01 to V-25), 67+ findings files, 8 chain analyses
 **Prior analysis:** `combined-primitive-chains.md` (Phases 3-9), Air `vulnerability-synthesis.md`
 
 ---
@@ -226,19 +226,61 @@
 
 ---
 
-## 6. Primitive Inventory Summary
+## 6. New Primitives (VS66 Additions)
+
+### mach_vm_reallocate — Kernel Heap Shaping Primitive (V-046)
+
+**Added:** 2026-04-15 | **Source:** macOS 26.4.1 (new API, not in 26.3.2)
+
+This is a kernel-level `realloc()` (MIG routine #4829) directly useful for exploitation:
+
+| Capability | Detail |
+|-----------|--------|
+| In-place growth | Kernel extends mapping without moving — spray adjacent to target allocations |
+| Same-task access | Available from unprivileged (no task_for_pid needed for self) |
+| Fixed placement | VM_FLAGS_FIXED places destination at exact requested address |
+| Arbitrary alignment | Non-power-of-2 masks accepted (kernel doesn't validate) |
+| ZERO_FILL_SOURCE no-op bug | When in-place, source NOT zeroed despite flag — stale data survives |
+
+**Chain integration points:**
+- **Chain 9 (Kernel Heap Feng Shui):** Complements NECP heap grooming. NECP provides high-speed alloc/free in kalloc.2048; mach_vm_reallocate provides in-place growth and precise VM-layer placement. Different heap layers (kalloc vs VM map) = complementary primitives.
+- **New potential chain:** reallocate in-place growth + concurrent access = TOCTOU race. If kernel checks adjacent free space and extends mapping without holding lock across the operation, a second thread could claim the same space. Needs kernel disassembly to confirm.
+- **Info disclosure:** If any kernel/userspace code relies on ZERO_FILL_SOURCE actually zeroing the source region, in-place optimization leaks stale page contents.
+
+### userauthd — High-Value Target Daemon (V-045)
+
+**Added:** 2026-04-15 | **Source:** VS66.1 NSXPC protocol RE
+
+Root, unsandboxed daemon with credential management entitlements. Architecture:
+
+```
+App → LAContext → coreauthd (agent, UID 501) → coreauthd (daemon, root) → userauthd (root, NO SANDBOX)
+```
+
+**Why it matters for chains:**
+- **38 LACUserServiceXPC methods** include `resetPasswordWithContext:`, `deleteUserWithContext:`, `createUserWithContext:`, `updateCredentialWithContext:` — full user lifecycle control
+- **No sandbox** = any code execution in userauthd = unrestricted root
+- **Bootstrap check** is the only gate — error 1 on all service types from unprivileged
+- If jetsam kills coreauthd during Chain 2 (security daemon kill), restart state of the three-tier auth chain is unexplored — potential window for bootstrap bypass
+
+**Chain integration points:**
+- **Chain 2 + V-045:** Kill coreauthd via NECP/IOSurface memory pressure → monitor restart → attempt bootstrap during transient state
+- **Chain 8 (Sandbox Init Gap):** userauthd has NO sandbox to init. secinitd kill has no effect on userauthd. But if coreauthd agent's sandbox is secinitd-managed, killing secinitd could leave agent unsandboxed → direct connection to userauthd methods.
+
+## 7. Primitive Inventory Summary
 
 | Category | Count | Cross-Platform |
 |----------|-------|----------------|
 | Kernel DoS | 9 | 7/9 |
 | Info Leak | 4+ | 3/4 |
-| Heap Manipulation | 7 | 5/7 |
+| Heap Manipulation | 8 | 6/8 |
 | Code Signing/Policy | 3 | 2/3 |
 | AI Pipeline | 5 | 3/5 |
 | Hardware/Coprocessor | 6 | 2/6 |
 | Confused Deputy | 4+ | 1/4 |
 | Privacy Bypass | 8+ | 4/8 |
-| **Total Primitives** | **46+** | **27+** |
+| Auth/Credential Target | 1 | 1/1 |
+| **Total Primitives** | **48+** | **29+** |
 
 ---
 

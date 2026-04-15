@@ -1547,7 +1547,7 @@
 - [x] Findings at findings/os/iokit-userclient-26.4.1-reenum.md, artifacts at artifacts/iokit-26.4.1-sweep/
 
 ### VS66.9: Vulnerability Catalog Update for 26.4.1
-- [~] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog
+- [x] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog — Both added to MEDIUM severity section. V-045: root unsandboxed daemon, 38 sensitive methods behind bootstrap check, biometric hash leak via agent. V-046: new kernel MIG #4829, heap shaping primitive, ZERO_FILL_SOURCE no-op bug. Stats updated: 44→46 total.
 - [x] Update catalog header and add 26.4.1 verification table — 7 key findings re-verified, zero patched. IOKit sweep confirms no regressions.
 - [x] Update final-research-summary.md with Section 8: 26.4.1 Update Verification — covers OS change, re-verification results, BT static analysis, conclusion that zero vulns were patched.
-- [~] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target)
+- [x] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target) — Added Section 6 "New Primitives (VS66 Additions)" with: mach_vm_reallocate chain integration (complements Chain 9 NECP feng shui, TOCTOU race potential, info disclosure via ZERO_FILL no-op), userauthd chain integration (Chain 2 jetsam restart window, Chain 8 sandbox init gap overlap). Primitive inventory updated 46→48.
