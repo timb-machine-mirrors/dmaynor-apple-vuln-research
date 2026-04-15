@@ -1,0 +1,233 @@
+=== Searching for userauthd-related protocols ===
+Total protocols loaded: 1447
+
+=== Protocol: LADaemonXPC ===
+
+  Required Instance Methods (8):
+    - notifyEvent:options:reply:  types: v40@0:8q16@24@?32
+    - prearmTouchIdWithReply:  types: v24@0:8@?16
+    - bootstrapSEPWithUID:reply:  types: v28@0:8I16@?20
+    - bootstrapSessionServiceType:serviceClientID:completionHandler:  types: v40@0:8@16@24@?32
+    - connectToContextWithUUID:callback:clientId:token:senderAuditTokenData:reply:  types: v64@0:8@16@24Q32@40@48@?56
+    - connectToExistingContext:callback:clientId:flags:reply:  types: v56@0:8@16@24Q32q40@?48
+    - dumpStatusWithCompletion:  types: v24@0:8@?16
+    - verifySEPWithReply:  types: v24@0:8@?16
+
+  Adopted Protocols (1):
+    - LACAgentProxyRegistering
+
+=== Protocol: LAContextClientEvaluationProt ===
+
+  Required Instance Methods (13):
+    - optionsForInternalOperation:reply:  types: v32@0:8q16@?24
+    - credentialsUUIDWithReply:  types: v24@0:8@?16
+    - verifyFileVaultUser:volumeUuid:options:reply:  types: v48@0:8@16@24Q32@?40
+    - isCredentialSet:reply:  types: v32@0:8q16@?24
+    - evaluatePolicy:options:uiDelegate:reply:  types: v48@0:8q16@24@32@?40
+    - setOptions:forInternalOperation:reply:  types: v40@0:8@16q24@?32
+    - evaluateACL:operation:options:uiDelegate:reply:  types: v56@0:8@16@24@32@40@?48
+    - credentialEncodingSeedWithReply:  types: v24@0:8@?16
+    - setCredentialsUUID:reply:  types: v32@0:8@16@?24
+    - credentialOfType:reply:  types: v32@0:8q16@?24
+    - getDomainStateWithOptions:reply:  types: v32@0:8@16@?24
+    - invalidateWithReply:  types: v24@0:8@?16
+    - setCredential:type:options:reply:  types: v48@0:8@16q24@32@?40
+
+=== Protocol: LAAuthenticationBiometricMethodObserver ===
+
+  Optional Instance Methods (2):
+    - authenticationBiometricsMethod:didReceiveFeedback:  types: v32@0:8@16q24
+    - authenticationBiometricsMethodDidReceiveNoMatch:  types: v24@0:8@16
+
+  Adopted Protocols (1):
+    - LAAuthenticationMethodObserver
+
+=== Protocol: LAContextPropertiesProt ===
+
+  Required Instance Methods (2):
+    - serverPropertyForOption:reply:  types: v32@0:8q16@?24
+    - setServerPropertyForOption:value:reply:  types: v40@0:8q16@24@?32
+
+=== Protocol: LACUserAuthDaemonXPC ===
+
+  Required Instance Methods (1):
+    - bootstrapSessionServiceType:completionHandler:  types: v32@0:8@16@?24
+
+  Adopted Protocols (1):
+    - NSObject
+
+=== Protocol: LAContextXPC ===
+
+  Required Instance Methods (2):
+    - tokenForTransferToUnknownProcess:  types: v24@0:8@?16
+    - allowTransferToProcess:receiverAuditTokenData:reply:  types: v36@0:8i16@20@?28
+
+  Adopted Protocols (5):
+    - LACContextExternalizingXPC
+    - LAContextPropertiesProt
+    - LAContextClientEvaluationProt
+    - LAContextEventFeedbackProt
+    - LACRemoteContext
+
+=== Protocol: LAProtocolEndpointProviderServer ===
+
+  Required Instance Methods (1):
+    - provideEndpoint:uid:reply:  types: v36@0:8q16I24@?28
+
+=== Protocol: LAAuthenticationProviderDaemonProtocol ===
+
+  Required Instance Methods (7):
+    - registerUserForKeybag:authorization:reply:  types: v60@0:8I16{?=[32c]}20@?52
+    - removeSecrets:reply:  types: v28@0:8I16@?20
+    - unlockKeybagDirect:secret:reply:  types: v36@0:8I16@20@?28
+    - unlockKeybagIndirect:secret:reply:  types: v36@0:8I16@20@?28
+    - updateUserSecret:moduleId:secret:reply:  types: v44@0:8I16@20@28@?36
+    - userSecret:moduleId:reply:  types: v36@0:8I16@20@?28
+    - version:  types: v24@0:8@?16
+
+=== Protocol: LAAuthenticationMethodObserver ===
+
+  Optional Instance Methods (4):
+    - authenticationMethod:didAuthenticateWithResult:  types: v32@0:8@16@24
+    - authenticationMethod:didChangeState:  types: v32@0:8@16@24
+    - authenticationMethod:didStartWithState:  types: v32@0:8@16@24
+    - authenticationMethodWillTerminate:  types: v24@0:8@16
+
+  Adopted Protocols (1):
+    - NSObject
+
+=== Protocol: LAContextEventFeedbackProt ===
+
+  Required Instance Methods (6):
+    - retryProcessedEvent:reply:  types: v32@0:8q16@?24
+    - failProcessedEvent:failureError:reply:  types: v40@0:8q16@24@?32
+    - pauseProcessedEvent:pause:reply:  types: v36@0:8q16B24@?28
+    - resetProcessedEvent:reply:  types: v32@0:8q16@?24
+    - setShowingCoachingHint:event:reply:  types: v36@0:8B16q20@?28
+    - setCredential:forProcessedEvent:credentialType:reply:  types: v48@0:8@16q24q32@?40
+
+=== Protocol: LAAuthenticationProviderModule ===
+
+  Required Instance Methods (8):
+    - additionalVerifyInfo:  types: v24@0:8@?16
+    - keybagUnlockSupport:  types: v24@0:8@?16
+    - moduleId:  types: v24@0:8@?16
+    - registerUserSecret:secret:reply:  types: v36@0:8I16@20@?28
+    - removeUserSecret:reply:  types: v28@0:8I16@?20
+    - restoreState:reply:  types: v32@0:8@16@?24
+    - retrieveUserSecret:reply:  types: v32@0:8@16@?24
+    - verifyUser:  types: v24@0:8@?16
+
+
+=== Searching for userauthd-related classes ===
+Total classes loaded: 10536
+
+=== Class: LocalAuthenticationCore.LACUserAuthDaemonContainer ===
+
+=== Class: LAClient ===
+  Conforms to protocols (3):
+    - LAContextXPC
+    - LACContextCallbackXPC
+    - LACContextExternalizing
+  Methods (82):
+    - authMethodWithReply:  types: v24@0:8@?16
+    - bootstrapServiceType:completionHandler:  types: v32@0:8@16@?24
+    - retryProcessedEvent:reply:  types: v32@0:8q16@?24
+    - optionsForInternalOperation:reply:  types: v32@0:8q16@?24
+    - setUiDelegate:  types: v24@0:8@16
+    - serverConnection  types: @16@0:8
+    - resetWithReply:  types: v24@0:8@?16
+    - externalizedContext  types: @16@0:8
+    - credentialsUUIDWithReply:  types: v24@0:8@?16
+    - externalizedContextWithReply:  types: v24@0:8@?16
+    - setUuid:  types: v24@0:8@16
+    - remoteContext  types: @16@0:8
+    - invalidatedWithError:  types: v24@0:8@16
+    - failProcessedEvent:failureError:reply:  types: v40@0:8q16@24@?32
+    - _checkIdResultForTCC:synchronous:error:retryBlock:finally:  types: v52@0:8@16B24@28@?36@?44
+    - willRetryOnInterruptedConnection  types: B16@0:8
+    - invalidations  types: @16@0:8
+    - setRemoteContext:  types: v24@0:8@16
+    - verifyFileVaultUser:volumeUuid:options:reply:  types: v48@0:8@16@24Q32@?40
+    - serverPropertyForOption:reply:  types: v32@0:8q16@?24
+    - evaluateACL:operation:options:uiDelegate:synchronous:reply:  types: v60@0:8@16@24@32@40B48@?52
+    - pauseProcessedEvent:pause:reply:  types: v36@0:8q16B24@?28
+    - setProxyId:  types: v24@0:8@16
+    - isCredentialSet:reply:  types: v32@0:8q16@?24
+    - evaluatePolicy:options:uiDelegate:reply:  types: v48@0:8q16@24@32@?40
+    - setOptions:forInternalOperation:reply:  types: v40@0:8@16q24@?32
+    - permanentError  types: @16@0:8
+    - _setPermanentError:  types: B24@0:8@16
+    - tokenForTransferToUnknownProcess:  types: v24@0:8@?16
+    - getDomainStateWithOptions:synchronous:reply:  types: v36@0:8@16B24@?28
+    - resetProcessedEvent:reply:  types: v32@0:8q16@?24
+    - setServerPropertyForOption:value:error:  types: B40@0:8q16@24^@32
+    - _synchronousRemoteObjectProxy:performCall:  types: v32@0:8r^I16@?24
+    - setExternalizedContextProvider:  types: v24@0:8@16
+    - context  types: @16@0:8
+    - _serializedInvalidateWithMessage:  types: v24@0:8@16
+    - _performSynchronous:callBool:finally:  types: v36@0:8B16@?20@?28
+    - evaluateACL:operation:options:uiDelegate:reply:  types: v56@0:8@16@24@32@40@?48
+    - allowTransferToProcess:receiverAuditTokenData:reply:  types: v36@0:8i16@20@?28
+    - setShowingCoachingHint:event:reply:  types: v36@0:8B16q20@?28
+    - _performCallBool:finally:  types: v32@0:8@?16@?24
+    - _performSynchronous:callId:finally:  types: v36@0:8B16@?20@?28
+    - userSession  types: @16@0:8
+    - credentialEncodingSeedWithReply:  types: v24@0:8@?16
+    - setServerPropertyForOption:value:reply:  types: v40@0:8q16@24@?32
+    - setCredential:forProcessedEvent:credentialType:reply:  types: v48@0:8@16q24q32@?40
+    - proxyId  types: @16@0:8
+    - .cxx_destruct  types: v16@0:8
+    - _invalidateCachedExternalizedContextWithError:  types: v24@0:8@16
+    - setWillRetryOnInterruptedConnection:  types: v20@0:8B16
+    - invalidateWithMessage:  types: v24@0:8@16
+    - uiDelegate  types: @16@0:8
+    - notifyEvent:options:reply:  types: v40@0:8q16@24@?32
+    - serverPropertyForOption:error:  types: @32@0:8q16^@24
+    - _recoverConnectionIfNeeded  types: v16@0:8
+    - prearmTouchIdWithReply:  types: v24@0:8@?16
+    - _handleConnectionResult:uuid:proxyId:error:  types: v48@0:8@16@24@32@40
+    - setPermanentError:  types: v24@0:8@16
+    - setCredentialsUUID:reply:  types: v32@0:8@16@?24
+    - initWithExternalizedContext:userSession:flags:context:  types: @48@0:8@16r^I24q32@40
+    - shouldRecoverConnection  types: B16@0:8
+    - credentialOfType:reply:  types: v32@0:8q16@?24
+    - initWithUUID:token:senderAuditTokenData:context:  types: @48@0:8@16@24@32@40
+    - _connectToServerWithRecovery:userSession:legacyService:  types: v32@0:8B16r^I20B28
+    - externalizedContextProvider  types: @16@0:8
+    - evaluatePolicy:options:uiDelegate:synchronous:reply:  types: v52@0:8q16@24@32B40@?44
+    - getDomainStateWithOptions:reply:  types: v32@0:8@16@?24
+    - evaluateACL:operation:options:reply:  types: v48@0:8@16@24@32@?40
+    - existingContext  types: @16@0:8
+    - externalizedContextWithError:  types: @24@0:8^@16
+    - _updateOptions:  types: @24@0:8@16
+    - uuid  types: @16@0:8
+    - _scheduleRecovery  types: v16@0:8
+    - setShouldRecoverConnection:  types: v20@0:8B16
+    - invalidateWithReply:  types: v24@0:8@?16
+    - _performCallId:finally:  types: v32@0:8@?16@?24
+    - _resolveUIDelegateFromDelegate:  types: @24@0:8@16
+    - dealloc  types: v16@0:8
+    - synchronousRemoteContext  types: @16@0:8
+    - setExistingContext:  types: v24@0:8@16
+    - evaluatePolicy:options:reply:  types: v40@0:8q16@24@?32
+    - setCredential:type:options:reply:  types: v48@0:8@16q24@32@?40
+
+=== Class: LocalAuthenticationCore.LACUserAuthDaemonListener ===
+  Conforms to protocols (1):
+    - NSXPCListenerDelegate
+  Methods (3):
+    - .cxx_destruct  types: v16@0:8
+    - init  types: @16@0:8
+    - listener:shouldAcceptNewConnection:  types: B32@0:8@16@24
+
+=== Class: LocalAuthenticationCore.LACUserAuthDaemonService ===
+  Conforms to protocols (1):
+    - LACUserAuthDaemonXPC
+  Methods (6):
+    - queue  types: @16@0:8
+    - .cxx_destruct  types: v16@0:8
+    - init  types: @16@0:8
+    - allowsMultipleClientsForServiceType:  types: B24@0:8@16
+    - bootstrapServiceWithType:clientConnection:completionHandler:  types: v40@0:8@16@24@?32
+    - bootstrapSessionServiceType:completionHandler:  types: v32@0:8@16@?24

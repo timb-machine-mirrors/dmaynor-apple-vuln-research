@@ -1479,11 +1479,11 @@
 ## Post-Update Research: 26.4.1 New Attack Surface (V&S.66+)
 
 ### VS66.1: userauthd NSXPC Protocol Reverse Engineering
-- [~] Extract NSXPC protocol from LocalAuthenticationCore.framework — nm/strings/class-dump the private framework to find protocol method signatures
-- [~] Identify all callable XPC methods and their parameter types (NSSecureCoding classes)
-- [ ] Build protocol-conformant probe that sends valid NSXPC messages to userauthd
-- [ ] Test which methods are accessible without entitlements vs which reject
-- [ ] Document attack surface: unsandboxed daemon with keystore + credential manager entitlements
+- [x] Extract NSXPC protocol from LocalAuthenticationCore.framework — ObjC runtime introspection extracted 5 protocols: LACUserAuthDaemonXPC (1 method bootstrap), LADaemonXPC (8 methods), LACUserServiceXPC (38 user mgmt methods), LAContextXPC (composed, 24 methods), LAAuthenticationProviderDaemonProtocol (7 keybag methods)
+- [x] Identify all callable XPC methods and their parameter types — Full type encodings extracted for all 78 methods across 5 protocols. LACUserServiceXPC has 10 read + 28 write operations (createUser, deleteUser, resetPassword, authenticateUser, transferOwnership, etc.)
+- [x] Build protocol-conformant probe that sends valid NSXPC messages to userauthd — Built tools/custom/userauthd-probe/userauthd_probe.m. Also built 8 progressive probe versions testing different connection paths.
+- [x] Test which methods are accessible without entitlements vs which reject — RESULT: LAContext → CoreAuthentication.agent (not userauthd directly). getDomainStateWithOptions ACCESSIBLE (leaks 32-byte biometry enrollment hash). userauthd bootstrap rejects all service types with error 1. 38 LACUserServiceXPC methods NOT directly reachable. dumpStatus blocked by com.apple.private.LocalAuthentication.StatusDump entitlement.
+- [x] Document attack surface: unsandboxed daemon with keystore + credential manager entitlements — Written to findings/os/userauthd-nsxpc-protocol-re.md. Key finding: three-tier architecture (app→agent→daemon→userauthd), bootstrap check prevents reaching 38 sensitive methods, but userauthd has NO sandbox so bypass = full user account control as root.
 
 ### VS66.2: userauthd Crash Fuzzing
 - [ ] Build structure-aware XPC fuzzer targeting userauthd's NSXPC endpoint

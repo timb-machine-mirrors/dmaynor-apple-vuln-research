@@ -1,217 +1,353 @@
-// userauthd_probe.m - Probe com.apple.LocalAuthentication.userauthd XPC service
-// Tests connectivity, message handling, and error responses from unprivileged context
+// userauthd_probe.m — NSXPC protocol probe for userauthd
+// Tests which XPC methods are accessible from unprivileged process
+// Target: com.apple.LocalAuthentication.userauthd
 //
-// Build: clang -framework Foundation -o userauthd_probe userauthd_probe.m
-// Run:   ./userauthd_probe
+// Usage: ./userauthd_probe [test_name]
+//   no args     = run all tests
+//   bootstrap   = test bootstrapSessionServiceType
+//   dumpstatus  = test dumpStatusWithCompletion
+//   verifysep   = test verifySEPWithReply
+//   prearmbio   = test prearmTouchIdWithReply
+//   bootsep     = test bootstrapSEPWithUID
+//   connect     = test connectToContextWithUUID
+//   notify      = test notifyEvent
+//   agent       = test registerAgentProxy
 
 #import <Foundation/Foundation.h>
+#import <objc/runtime.h>
+#import <dlfcn.h>
 
-// Callback to handle XPC connection events
-static void connectionHandler(xpc_connection_t conn) {
-    printf("[*] Connection event handler called\n");
+#define SERVICE_NAME @"com.apple.LocalAuthentication.userauthd"
+#define TIMEOUT 5.0
+
+// Forward-declare protocols
+@protocol LACUserAuthDaemonXPC <NSObject>
+- (void)bootstrapSessionServiceType:(id)type completionHandler:(void (^)(id, NSError *))handler;
+@end
+
+@protocol LACAgentProxyRegistering <NSObject>
+- (void)registerAgentProxyWithCompletionHandler:(void (^)(id, NSError *))handler;
+@end
+
+@protocol LADaemonXPC <LACAgentProxyRegistering>
+- (void)notifyEvent:(long long)event options:(id)options reply:(void (^)(id, NSError *))reply;
+- (void)prearmTouchIdWithReply:(void (^)(NSError *))reply;
+- (void)bootstrapSEPWithUID:(unsigned int)uid reply:(void (^)(NSError *))reply;
+- (void)bootstrapSessionServiceType:(id)type serviceClientID:(id)clientID completionHandler:(void (^)(id, NSError *))handler;
+- (void)connectToContextWithUUID:(id)uuid callback:(id)callback clientId:(unsigned long long)clientId token:(id)token senderAuditTokenData:(id)auditData reply:(void (^)(id, NSError *))reply;
+- (void)connectToExistingContext:(id)context callback:(id)callback clientId:(unsigned long long)clientId flags:(long long)flags reply:(void (^)(id, NSError *))reply;
+- (void)dumpStatusWithCompletion:(void (^)(id, NSError *))completion;
+- (void)verifySEPWithReply:(void (^)(id, NSError *))reply;
+@end
+
+static NSMutableArray *results;
+
+static void logResult(const char *test, BOOL accessible, NSString *detail) {
+    NSDictionary *r = @{
+        @"test": [NSString stringWithUTF8String:test],
+        @"accessible": @(accessible),
+        @"detail": detail ?: @"(none)"
+    };
+    [results addObject:r];
+    printf("[%s] %s: %s\n",
+           accessible ? "ACCESSIBLE" : "BLOCKED",
+           test,
+           [detail UTF8String]);
 }
 
-int main(int argc, char *argv[]) {
-    @autoreleasepool {
-        printf("=== userauthd XPC Probe ===\n");
-        printf("Target: com.apple.LocalAuthentication.userauthd\n\n");
+static NSXPCConnection *connectToUserAuthd(void) {
+    NSXPCConnection *conn = [[NSXPCConnection alloc] initWithMachServiceName:SERVICE_NAME
+                                                                    options:0];
+    conn.remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(LADaemonXPC)];
+    conn.invalidationHandler = ^{ printf("[INFO] Connection invalidated\n"); };
+    conn.interruptionHandler = ^{ printf("[INFO] Connection interrupted\n"); };
+    [conn resume];
+    return conn;
+}
 
-        // --- Test 1: NSXPCConnection approach ---
-        printf("[1] Attempting NSXPCConnection to com.apple.LocalAuthentication.userauthd...\n");
+static NSXPCConnection *connectWithSimpleProtocol(void) {
+    NSXPCConnection *conn = [[NSXPCConnection alloc] initWithMachServiceName:SERVICE_NAME
+                                                                    options:0];
+    conn.remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(LACUserAuthDaemonXPC)];
+    conn.invalidationHandler = ^{ printf("[INFO] Simple connection invalidated\n"); };
+    [conn resume];
+    return conn;
+}
 
-        NSXPCConnection *conn = [[NSXPCConnection alloc]
-            initWithMachServiceName:@"com.apple.LocalAuthentication.userauthd"
-            options:0];
-
-        // Set a generic interface - we don't know the protocol yet
-        // Try with NSObjectProtocol first just to see if connection establishes
-        conn.remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(NSObject)];
-
-        __block BOOL gotError = NO;
-        __block BOOL gotInvalidation = NO;
-        __block NSString *errorDesc = nil;
-
-        conn.interruptionHandler = ^{
-            printf("[!] Connection interrupted\n");
-            gotError = YES;
-        };
-
-        conn.invalidationHandler = ^{
-            printf("[!] Connection invalidated\n");
-            gotInvalidation = YES;
-        };
-
-        [conn resume];
-        printf("[+] Connection resumed (service will launch on-demand)\n");
-
-        // Try calling a basic method via proxy
-        printf("[2] Attempting proxy call (description)...\n");
-
-        id proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
-            errorDesc = [error description];
-            printf("[!] Proxy error: %s\n", [errorDesc UTF8String]);
-            gotError = YES;
-        }];
-
-        // Give it a moment for the connection + response
-        dispatch_semaphore_t sem = dispatch_semaphore_create(0);
-
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
-                       dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-            printf("[*] Timeout reached\n");
+static void testBootstrapSession(void) {
+    printf("\n--- Test: bootstrapSessionServiceType (LACUserAuthDaemonXPC) ---\n");
+    NSXPCConnection *conn = connectWithSimpleProtocol();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    
+    NSArray *serviceTypes = @[@"biometry", @"companion", @"passcode", @"password", @"", @"default"];
+    
+    for (NSString *stype in serviceTypes) {
+        printf("  Trying serviceType: '%s'\n", [stype UTF8String]);
+        __block BOOL done = NO;
+        
+        id<LACUserAuthDaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+            logResult([[NSString stringWithFormat:@"bootstrapSession(%@)", stype] UTF8String],
+                     NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+            done = YES;
             dispatch_semaphore_signal(sem);
-        });
-
-        // Try to invoke something on the proxy to trigger actual XPC message
-        @try {
-            NSString *desc = [proxy description];
-            printf("[+] Proxy responded: %s\n", desc ? [desc UTF8String] : "(nil)");
-        } @catch (NSException *e) {
-            printf("[!] Exception calling proxy: %s - %s\n",
-                   [[e name] UTF8String], [[e reason] UTF8String]);
-        }
-
-        dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC));
-
-        [conn invalidate];
-
-        // --- Test 2: Try raw XPC connection ---
-        printf("\n[3] Attempting raw xpc_connection to com.apple.LocalAuthentication.userauthd...\n");
-
-        xpc_connection_t xconn = xpc_connection_create_mach_service(
-            "com.apple.LocalAuthentication.userauthd",
-            NULL,
-            0  // not privileged
-        );
-
-        if (!xconn) {
-            printf("[!] xpc_connection_create_mach_service returned NULL\n");
-        } else {
-            printf("[+] Raw XPC connection created\n");
-
-            xpc_connection_set_event_handler(xconn, ^(xpc_object_t event) {
-                if (event == XPC_ERROR_CONNECTION_INVALID) {
-                    printf("[!] XPC: Connection invalid\n");
-                } else if (event == XPC_ERROR_CONNECTION_INTERRUPTED) {
-                    printf("[!] XPC: Connection interrupted\n");
-                } else {
-                    const char *desc = xpc_copy_description(event);
-                    printf("[*] XPC event: %s\n", desc);
-                    free((void*)desc);
-                }
-            });
-
-            xpc_connection_resume(xconn);
-            printf("[+] Raw XPC connection resumed\n");
-
-            // Send a simple dictionary message
-            printf("[4] Sending probe message...\n");
-            xpc_object_t msg = xpc_dictionary_create(NULL, NULL, 0);
-            xpc_dictionary_set_string(msg, "operation", "ping");
-            xpc_dictionary_set_uint64(msg, "version", 1);
-
-            xpc_object_t reply = xpc_connection_send_message_with_reply_sync(xconn, msg);
-            if (reply) {
-                xpc_type_t type = xpc_get_type(reply);
-                if (type == XPC_TYPE_DICTIONARY) {
-                    const char *desc = xpc_copy_description(reply);
-                    printf("[+] Got dictionary reply: %s\n", desc);
-                    free((void*)desc);
-                } else if (type == XPC_TYPE_ERROR) {
-                    if (reply == XPC_ERROR_CONNECTION_INVALID) {
-                        printf("[!] Reply: Connection invalid (access denied or service crashed)\n");
-                    } else if (reply == XPC_ERROR_CONNECTION_INTERRUPTED) {
-                        printf("[!] Reply: Connection interrupted\n");
-                    } else {
-                        const char *desc = xpc_copy_description(reply);
-                        printf("[!] Reply error: %s\n", desc);
-                        free((void*)desc);
-                    }
-                } else {
-                    const char *desc = xpc_copy_description(reply);
-                    printf("[*] Reply (type=%s): %s\n", xpc_type_get_name(type), desc);
-                    free((void*)desc);
-                }
+        }];
+        
+        [proxy bootstrapSessionServiceType:stype completionHandler:^(id result, NSError *error) {
+            if (error) {
+                logResult([[NSString stringWithFormat:@"bootstrapSession(%@)", stype] UTF8String],
+                         NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
             } else {
-                printf("[!] No reply received\n");
+                logResult([[NSString stringWithFormat:@"bootstrapSession(%@)", stype] UTF8String],
+                         YES, [NSString stringWithFormat:@"result class: %@, value: %@", [result class], result]);
             }
-
-            // Test 3: Send message mimicking LAContext evaluate
-            printf("\n[5] Sending evaluate-style message...\n");
-            xpc_object_t eval_msg = xpc_dictionary_create(NULL, NULL, 0);
-            xpc_dictionary_set_string(eval_msg, "function", "evaluatePolicy");
-            xpc_dictionary_set_uint64(eval_msg, "policy", 1); // LAPolicyDeviceOwnerAuthenticationWithBiometrics
-            xpc_dictionary_set_string(eval_msg, "reason", "probe test");
-
-            xpc_object_t eval_reply = xpc_connection_send_message_with_reply_sync(xconn, eval_msg);
-            if (eval_reply) {
-                xpc_type_t type = xpc_get_type(eval_reply);
-                if (type == XPC_TYPE_ERROR) {
-                    if (eval_reply == XPC_ERROR_CONNECTION_INVALID) {
-                        printf("[!] Evaluate reply: Connection invalid\n");
-                    } else {
-                        const char *desc = xpc_copy_description(eval_reply);
-                        printf("[!] Evaluate reply error: %s\n", desc);
-                        free((void*)desc);
-                    }
-                } else {
-                    const char *desc = xpc_copy_description(eval_reply);
-                    printf("[+] Evaluate reply: %s\n", desc);
-                    free((void*)desc);
-                }
-            }
-
-            xpc_connection_cancel(xconn);
+            done = YES;
+            dispatch_semaphore_signal(sem);
+        }];
+        
+        dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+        if (!done) {
+            logResult([[NSString stringWithFormat:@"bootstrapSession(%@)", stype] UTF8String], NO, @"TIMEOUT");
         }
+    }
+    [conn invalidate];
+}
 
-        // --- Test 3: Also probe CoreAuthentication.daemon (the older service) for comparison ---
-        printf("\n[6] Probing com.apple.CoreAuthentication.daemon for comparison...\n");
-        xpc_connection_t ca_conn = xpc_connection_create_mach_service(
-            "com.apple.CoreAuthentication.daemon",
-            NULL, 0);
-
-        if (ca_conn) {
-            xpc_connection_set_event_handler(ca_conn, ^(xpc_object_t event) {
-                if (event == XPC_ERROR_CONNECTION_INVALID) {
-                    printf("[!] CoreAuth daemon: Connection invalid\n");
-                } else if (event == XPC_ERROR_CONNECTION_INTERRUPTED) {
-                    printf("[!] CoreAuth daemon: Connection interrupted\n");
-                }
-            });
-            xpc_connection_resume(ca_conn);
-
-            xpc_object_t ca_msg = xpc_dictionary_create(NULL, NULL, 0);
-            xpc_dictionary_set_string(ca_msg, "operation", "ping");
-
-            xpc_object_t ca_reply = xpc_connection_send_message_with_reply_sync(ca_conn, ca_msg);
-            if (ca_reply) {
-                xpc_type_t type = xpc_get_type(ca_reply);
-                if (type == XPC_TYPE_ERROR) {
-                    printf("[*] CoreAuth daemon: error response (expected - likely needs entitlement)\n");
-                } else {
-                    const char *desc = xpc_copy_description(ca_reply);
-                    printf("[+] CoreAuth daemon reply: %s\n", desc);
-                    free((void*)desc);
-                }
-            }
-            xpc_connection_cancel(ca_conn);
+static void testDumpStatus(void) {
+    printf("\n--- Test: dumpStatusWithCompletion ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("dumpStatus", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    [proxy dumpStatusWithCompletion:^(id result, NSError *error) {
+        if (error) {
+            logResult("dumpStatus", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("dumpStatus", YES, [NSString stringWithFormat:@"result: %@", result]);
         }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("dumpStatus", NO, @"TIMEOUT");
+    [conn invalidate];
+}
 
-        printf("\n=== Probe Complete ===\n");
+static void testVerifySEP(void) {
+    printf("\n--- Test: verifySEPWithReply ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("verifySEP", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    [proxy verifySEPWithReply:^(id result, NSError *error) {
+        if (error) {
+            logResult("verifySEP", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("verifySEP", YES, [NSString stringWithFormat:@"result: %@", result]);
+        }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("verifySEP", NO, @"TIMEOUT");
+    [conn invalidate];
+}
 
+static void testPrearmBio(void) {
+    printf("\n--- Test: prearmTouchIdWithReply ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("prearmTouchId", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    [proxy prearmTouchIdWithReply:^(NSError *error) {
+        if (error) {
+            logResult("prearmTouchId", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("prearmTouchId", YES, @"succeeded with no error");
+        }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("prearmTouchId", NO, @"TIMEOUT");
+    [conn invalidate];
+}
+
+static void testBootstrapSEP(void) {
+    printf("\n--- Test: bootstrapSEPWithUID ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("bootstrapSEP", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    unsigned int uid = getuid();
+    printf("  Using UID: %u\n", uid);
+    
+    [proxy bootstrapSEPWithUID:uid reply:^(NSError *error) {
+        if (error) {
+            logResult("bootstrapSEP", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("bootstrapSEP", YES, @"succeeded with no error");
+        }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("bootstrapSEP", NO, @"TIMEOUT");
+    [conn invalidate];
+}
+
+static void testConnectContext(void) {
+    printf("\n--- Test: connectToContextWithUUID ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("connectContext", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    NSUUID *uuid = [NSUUID UUID];
+    printf("  Using UUID: %s\n", [[uuid UUIDString] UTF8String]);
+    
+    [proxy connectToContextWithUUID:uuid callback:nil clientId:1 token:nil senderAuditTokenData:nil reply:^(id result, NSError *error) {
+        if (error) {
+            logResult("connectContext", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("connectContext", YES, [NSString stringWithFormat:@"result: %@", result]);
+        }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("connectContext", NO, @"TIMEOUT");
+    [conn invalidate];
+}
+
+static void testNotifyEvent(void) {
+    printf("\n--- Test: notifyEvent ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("notifyEvent", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    [proxy notifyEvent:0 options:@{} reply:^(id result, NSError *error) {
+        if (error) {
+            logResult("notifyEvent(0)", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("notifyEvent(0)", YES, [NSString stringWithFormat:@"result: %@", result]);
+        }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("notifyEvent(0)", NO, @"TIMEOUT");
+    [conn invalidate];
+}
+
+static void testRegisterAgent(void) {
+    printf("\n--- Test: registerAgentProxy ---\n");
+    NSXPCConnection *conn = connectToUserAuthd();
+    dispatch_semaphore_t sem = dispatch_semaphore_create(0);
+    __block BOOL done = NO;
+    
+    id<LADaemonXPC> proxy = [conn remoteObjectProxyWithErrorHandler:^(NSError *error) {
+        logResult("registerAgent", NO, [NSString stringWithFormat:@"proxy error: %@", error]);
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    [proxy registerAgentProxyWithCompletionHandler:^(id result, NSError *error) {
+        if (error) {
+            logResult("registerAgent", NO, [NSString stringWithFormat:@"error: %@ (code %ld)", error.localizedDescription, (long)error.code]);
+        } else {
+            logResult("registerAgent", YES, [NSString stringWithFormat:@"result: %@", result]);
+        }
+        done = YES;
+        dispatch_semaphore_signal(sem);
+    }];
+    
+    dispatch_semaphore_wait(sem, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(TIMEOUT * NSEC_PER_SEC)));
+    if (!done) logResult("registerAgent", NO, @"TIMEOUT");
+    [conn invalidate];
+}
+
+int main(int argc, const char *argv[]) {
+    @autoreleasepool {
+        results = [NSMutableArray new];
+        
+        printf("=== userauthd NSXPC Protocol Probe ===\n");
+        printf("Service: %s\n", [SERVICE_NAME UTF8String]);
+        printf("PID: %d, UID: %d, EUID: %d\n", getpid(), getuid(), geteuid());
+        printf("Date: %s\n", [[[NSDate date] description] UTF8String]);
+        
+        NSString *test = nil;
+        if (argc > 1) {
+            test = [NSString stringWithUTF8String:argv[1]];
+        }
+        
+        if (!test || [test isEqualToString:@"bootstrap"])  testBootstrapSession();
+        if (!test || [test isEqualToString:@"dumpstatus"]) testDumpStatus();
+        if (!test || [test isEqualToString:@"verifysep"])  testVerifySEP();
+        if (!test || [test isEqualToString:@"prearmbio"])  testPrearmBio();
+        if (!test || [test isEqualToString:@"bootsep"])    testBootstrapSEP();
+        if (!test || [test isEqualToString:@"connect"])    testConnectContext();
+        if (!test || [test isEqualToString:@"notify"])     testNotifyEvent();
+        if (!test || [test isEqualToString:@"agent"])      testRegisterAgent();
+        
         // Summary
-        printf("\n--- Summary ---\n");
-        printf("userauthd entitlements:\n");
-        printf("  - com.apple.keystore.device (keychain access)\n");
-        printf("  - com.apple.keystore.device.verify\n");
-        printf("  - com.apple.private.applecredentialmanager.allow\n");
-        printf("  - com.apple.private.applecredentialmanager.oti.config.allow\n");
-        printf("  - com.apple.private.applekeystored\n");
-        printf("  - IOKit: AppleCredentialManagerUserClient, AppleKeyStoreUserClient\n");
-        printf("Service type: on-demand LaunchDaemon (EnablePressuredExit, EnableTransactions)\n");
-        printf("Sandbox: NO DEDICATED SANDBOX PROFILE FOUND\n");
-        printf("Binary: Swift 5+, universal (x86_64 + arm64e)\n");
-        printf("Links: LocalAuthenticationCore (private framework)\n");
+        printf("\n\n=== SUMMARY ===\n");
+        int accessible = 0, blocked = 0, timeout = 0;
+        for (NSDictionary *r in results) {
+            if ([r[@"accessible"] boolValue]) accessible++;
+            else if ([r[@"detail"] containsString:@"TIMEOUT"]) timeout++;
+            else blocked++;
+        }
+        printf("Accessible: %d, Blocked: %d, Timeout: %d, Total: %lu\n",
+               accessible, blocked, timeout, (unsigned long)results.count);
+        
+        // JSON output
+        printf("\n=== JSON ===\n");
+        NSError *jsonErr = nil;
+        NSData *json = [NSJSONSerialization dataWithJSONObject:results options:NSJSONWritingPrettyPrinted error:&jsonErr];
+        if (json) {
+            printf("%s\n", [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding].UTF8String);
+        }
     }
     return 0;
 }

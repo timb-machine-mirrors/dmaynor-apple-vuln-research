@@ -1,0 +1,35 @@
+=== userauthd Probe v8: Safe Method Tests ===
+PID: 48883, UID: 501
+
+--- isCredentialSet for all types ---
+  type=-1: Authentication denied. (code -1007, domain com.apple.LocalAuthentication)
+  type=0: Authentication failure. (code -1008, domain com.apple.LocalAuthentication)
+  type=1: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '1'" UserInfo={NSDebugDescription=Unknown credential type: '1', NSLocalizedDescription=Authentication failure.}
+  type=2: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '2'" UserInfo={NSDebugDescription=Unknown credential type: '2', NSLocalizedDescription=Authentication failure.}
+  type=3: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '3'" UserInfo={NSDebugDescription=Unknown credential type: '3', NSLocalizedDescription=Authentication failure.}
+  type=4: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '4'" UserInfo={NSDebugDescription=Unknown credential type: '4', NSLocalizedDescription=Authentication failure.}
+  type=5: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '5'" UserInfo={NSDebugDescription=Unknown credential type: '5', NSLocalizedDescription=Authentication failure.}
+  type=6: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '6'" UserInfo={NSDebugDescription=Unknown credential type: '6', NSLocalizedDescription=Authentication failure.}
+  type=7: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '7'" UserInfo={NSDebugDescription=Unknown credential type: '7', NSLocalizedDescription=Authentication failure.}
+  type=8: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '8'" UserInfo={NSDebugDescription=Unknown credential type: '8', NSLocalizedDescription=Authentication failure.}
+  type=9: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '9'" UserInfo={NSDebugDescription=Unknown credential type: '9', NSLocalizedDescription=Authentication failure.}
+  type=10: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '10'" UserInfo={NSDebugDescription=Unknown credential type: '10', NSLocalizedDescription=Authentication failure.}
+
+--- credentialOfType ---
+  type=0: Authentication failure. (code -1001)
+  type=1: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '1'" UserInfo={NSDebugDescription=Unknown credential type: '1', NSLocalizedDescription=Authentication failure.}
+  type=2: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '2'" UserInfo={NSDebugDescription=Unknown credential type: '2', NSLocalizedDescription=Authentication failure.}
+  type=3: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '3'" UserInfo={NSDebugDescription=Unknown credential type: '3', NSLocalizedDescription=Authentication failure.}
+  type=4: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '4'" UserInfo={NSDebugDescription=Unknown credential type: '4', NSLocalizedDescription=Authentication failure.}
+  type=5: EXCEPTION Error Domain=com.apple.LocalAuthentication Code=-1001 "Unknown credential type: '5'" UserInfo={NSDebugDescription=Unknown credential type: '5', NSLocalizedDescription=Authentication failure.}
+
+--- dumpStatusWithCompletion (via CoreAuthentication.agent) ---
+  ERROR: Error Domain=com.apple.LocalAuthentication Code=-1007 "Caller is missing the required 'com.apple.private.LocalAuthentication.StatusDump' entitlement." UserInfo={NSDebugDescription=Caller is missing the required 'com.apple.private.LocalAuthentication.StatusDump' entitlement., NSLocalizedDescription=Authentication denied.}
+
+--- verifySEPWithReply ---
+  proxy error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service with pid 1018 named com.apple.CoreAuthentication.agent" UserInfo={NSDebugDescription=connection to service with pid 1018 named com.apple.CoreAuthentication.agent}
+
+--- prearmTouchIdWithReply ---
+  proxy error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.CoreAuthentication.agent" UserInfo={NSDebugDescription=connection to service named com.apple.CoreAuthentication.agent}
+
+=== Probe complete ===
