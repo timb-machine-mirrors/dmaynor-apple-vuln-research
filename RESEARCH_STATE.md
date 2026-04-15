@@ -1505,8 +1505,8 @@
 - [ ] Test certificate trust evaluation bypass vectors
 
 ### VS66.5: Report-Only Sandbox Profile Audit (77 profiles)
-- [ ] Extract list of all 77 report-only/commented-deny-default profiles from vuln surface scan
-- [ ] Categorize by daemon function: which ones handle sensitive data (auth, crypto, network)?
+- [~] Extract list of all 77 report-only/commented-deny-default profiles from vuln surface scan
+- [~] Categorize by daemon function: which ones handle sensitive data (auth, crypto, network)?
 - [ ] For top 10 most sensitive: check what operations the sandbox would block IF enforced
 - [ ] Identify which report-only daemons are reachable from unprivileged (cross-ref with Mach scan)
 - [ ] Create ranked list of sandbox gaps ordered by exploitation potential
