@@ -1,0 +1,140 @@
+=== VS66.4 Keychain Deep Probe Results ===
+Date: 2026-04-15
+Target: MacBook Neo (A18 Pro), macOS 26.4.1 (25E253)
+UID: 501, ad-hoc signed code
+
+== TEST 1: SecItemAdd from unprivileged ==
+SecItemAdd (legacy keychain): BLOCKS on macOS auth prompt
+SecItemAdd (data protection): -34018 (errSecMissingEntitlement)
+SecItemAdd via `security` CLI: BLOCKS on macOS auth prompt
+SecItemAdd via Swift (legacy): BLOCKS on macOS auth prompt
+
+RESULT: Write operations REQUIRE user interaction (auth dialog) for legacy keychain,
+or entitlements (keychain-access-groups) for data protection keychain.
+This is CORRECT security behavior.
+
+== TEST 2: SecItemDelete from unprivileged ==
+SecItemDelete: BLOCKS on macOS auth prompt (both own items and system items)
+`security delete-internet-password`: BLOCKS on auth prompt
+
+RESULT: Delete operations also require user authorization. Correct behavior.
+
+== TEST 3: SecItemUpdate from unprivileged ==
+Not directly testable without first adding an item (which blocks).
+Attempting to update MetadataKeychain comment: BLOCKS on auth prompt.
+
+RESULT: Update operations require authorization. Correct behavior.
+
+== TEST 4: Cross-App Item Metadata Read ==
+SecItemCopyMatching (attributes only, no kSecReturnData):
+  GenericPassword: 82 items — SUCCESS, no auth prompt
+  InternetPassword: 2 items — SUCCESS, no auth prompt
+  Certificate: 2 items — SUCCESS
+  Key: 6 items — SUCCESS
+  Identity: 0 items
+
+FINDING: Full metadata enumeration works without auth prompts.
+All 82 generic password items return: service, account, label, creation date, modification date.
+Internet passwords expose: server, account, protocol, port, path.
+
+== TEST 5: Cross-App Value (Password) Read ==
+SecItemCopyMatching with kSecReturnData: BLOCKS on auth prompt
+`security find-internet-password -g`: BLOCKS on auth prompt
+
+RESULT: Actual password/value data requires user authorization. Correct behavior.
+
+== TEST 6: Access Group Filter (CONFIRMED BYPASS) ==
+Requesting kSecAttrAccessGroup with ANY value returns ALL 82 items:
+  com.apple.safari.credit-cards → 82 items
+  com.apple.cfnetwork → 82 items
+  com.apple.identities → 82 items
+  com.apple.security → 82 items
+  * (wildcard) → 82 items
+  (no group specified) → 82 items
+
+All 82 items have access group = (null).
+Access group filtering is NON-FUNCTIONAL for ad-hoc signed code on macOS.
+
+== TEST 7: Synchronizable (iCloud Keychain) Items ==
+Default query: 82 items
+Synchronizable=Any: 82 items
+Actually synced: 0
+
+No iCloud Keychain items visible to unprivileged code.
+This may be because iCloud Keychain uses data protection keychain (requires entitlements)
+or because no items are synced on this device.
+
+== TEST 8: Data Protection Keychain ==
+SecItemCopyMatching with kSecUseDataProtectionKeychain=true:
+  GenericPassword: -25300 (errSecItemNotFound)
+  SecItemAdd: -34018 (errSecMissingEntitlement)
+
+Data protection keychain requires keychain-access-groups entitlement.
+Ad-hoc signed code has NO access to data protection keychain items.
+
+== TEST 9: System Keychain ==
+/Library/Keychains/System.keychain readable via security dump-keychain:
+  41 generic passwords (mostly BluetoothGlobal entries)
+  2 certificates (com.apple.systemdefault, com.apple.kerberos.kdc)
+  4 keys
+
+INTERESTING: System keychain exposes Bluetooth identity keys (Identity Root,
+Encryption Root, Cloud Private/Public Key Root, Nonce Root, etc.)
+
+== TEST 10: Trust Settings ==
+User domain: No trust settings
+Admin domain: No trust settings
+System domain: 160 root CA certificates
+
+SecTrustSettingsSetTrustSettings / security add-trusted-cert:
+  BLOCKS on auth prompt (cannot add trusted certs without authorization)
+
+== TEST 11: Deep Attribute Analysis ==
+All 82 items have:
+  - No AccessControl attribute (legacy ACL model)
+  - Access group = (null) for all items
+  - Full metadata visible: service, account, label, creation/modification dates
+  - No access restrictions on metadata enumeration
+
+Oldest item: 2026-02-11 (device setup date)
+Newest item: 2026-04-14
+
+== SECURITY SUMMARY ==
+
+CORRECT BEHAVIOR (properly gated):
+  - SecItemAdd: requires user auth prompt
+  - SecItemDelete: requires user auth prompt
+  - SecItemUpdate: requires user auth prompt
+  - Password/value data retrieval: requires user auth prompt
+  - Data protection keychain: requires entitlements
+  - Trust settings modification: requires auth prompt
+  - iCloud Keychain items: not accessible without entitlements
+
+CONCERNING (by design but notable):
+  - Full keychain metadata enumeration: NO auth required
+  - Access group filter: COMPLETELY IGNORED for unsigned code
+  - System keychain metadata: readable (including BT identity info)
+  - Service names, account names, creation dates: all exposed
+  - 82 generic passwords + 2 internet passwords: full attribute enumeration
+  - Server names in internet passwords (github.com) leaked
+
+ITEMS VISIBLE (service names — metadata only):
+  AirPlay Server Identity
+  Apple Persistent State Encryption
+  Chrome Safe Storage
+  Claude Code-credentials
+  Claude Safe Storage
+  Code Safe Storage
+  Codex Safe Storage
+  com.apple.assistant (4 items — Siri host/server certs, UUIDs)
+  com.apple.continuity.encryption
+  com.apple.ind.registration
+  com.apple.scopedbookmarksagent.xpc.encrypted
+  CommCenter
+  copilot-cli
+  gh:github.com
+  iCloud (19 items)
+  MetadataKeychain
+  ProtectedCloudStorage
+  Safari Forms AutoFill Encryption Key
+  TelephonyUtilities
