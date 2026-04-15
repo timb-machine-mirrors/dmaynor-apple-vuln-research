@@ -201,3 +201,37 @@ The `--heap-write` mode demonstrates:
 - [ ] Demonstrate Commpage Target Flag read/write
 - [ ] Check if same crash exists on M3/M5 (cross-platform validation)
 - [ ] Write formal Apple Security Research report (#7)
+
+## PAC-Bypass via Length Corruption (OSData Over-Read)
+
+**Critical finding from kernel binary analysis (2026-04-15):**
+
+Apple PAC-signs the `data` pointer in `OSData` (`autdza` at getBytesNoCopy+0x1C), but the `length` field at OSData+0x0C is a plain uint32 — **NOT PAC-signed**.
+
+If V-047 stale data corrupts only the length field (leaving the PAC-signed data pointer intact):
+1. `getBytesNoCopy()` succeeds — PAC auth passes on the untouched pointer
+2. `getLength()` returns the corrupted (larger) value
+3. Any code that copies `getLength()` bytes from the buffer over-reads adjacent heap memory
+4. The over-read data contains kernel heap metadata, pointers, and potentially credentials
+
+**This bypasses PAC without breaking any PAC-signed pointer.** It's a data-integrity attack on an unsigned integer field that controls a length parameter used alongside a PAC-signed pointer.
+
+### Exploitation Chain (Complete)
+
+```
+V-047: Kernel heap write → writes payload to kalloc.N → freed
+V-048: KASLR defeat → know zone layout, can target specific kalloc pages
+Stale data: OSData allocated in freed slot → length field corrupted
+Over-read:  IORegistryEntryGetProperty reads corrupted length → heap leak
+Result:     Kernel heap data returned to userspace (pointers, creds, etc.)
+```
+
+### OSData Object Layout
+
+```
++0x00: vtable pointer      (PAC-signed)  - DON'T TOUCH
++0x08: retainCount/flags   (4 bytes)     - must be valid
++0x0C: length              (uint32)      - *** CORRUPTION TARGET ***
++0x10: capacity            (uint32)      - should be >= length
++0x18: data pointer         (PAC-signed) - DON'T TOUCH
+```
