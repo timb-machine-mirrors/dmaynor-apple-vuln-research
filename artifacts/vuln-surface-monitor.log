@@ -921,3 +921,402 @@ LaunchDaemons/Agents:
 [2026-04-15 03:16:39]   Sandbox: 77 report-only/510 total
 [2026-04-15 03:16:39] === Iteration 15 complete ===
 [2026-04-15 03:16:39] Sleeping 1800s until next scan...
+[2026-04-15 03:46:39] === Iteration 16: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 07:46:39 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_034639.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 03:46:42] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_034639.json (610991 bytes)
+[2026-04-15 03:46:42] Diffing against: scan-20260415_031636.json
+[2026-04-15 03:46:42]   NO CHANGES — surface identical to previous scan
+[2026-04-15 03:46:42]   IOKit: 61 open/281 total
+[2026-04-15 03:46:42]   Sysctls: 5 writable/18 tested
+[2026-04-15 03:46:42]   Mach: 13 reachable/24 tested
+[2026-04-15 03:46:42]   Sandbox: 77 report-only/510 total
+[2026-04-15 03:46:42] === Iteration 16 complete ===
+[2026-04-15 03:46:42] Sleeping 1800s until next scan...
+[2026-04-15 04:16:42] === Iteration 17: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 08:16:42 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_041642.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 04:16:45] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_041642.json (610991 bytes)
+[2026-04-15 04:16:45] Diffing against: scan-20260415_034639.json
+[2026-04-15 04:16:45]   NO CHANGES — surface identical to previous scan
+[2026-04-15 04:16:45]   IOKit: 61 open/281 total
+[2026-04-15 04:16:45]   Sysctls: 5 writable/18 tested
+[2026-04-15 04:16:45]   Mach: 13 reachable/24 tested
+[2026-04-15 04:16:45]   Sandbox: 77 report-only/510 total
+[2026-04-15 04:16:45] === Iteration 17 complete ===
+[2026-04-15 04:16:45] Sleeping 1800s until next scan...
+[2026-04-15 04:46:45] === Iteration 18: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 08:46:45 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_044645.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 04:46:48] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_044645.json (610991 bytes)
+[2026-04-15 04:46:48] Diffing against: scan-20260415_041642.json
+[2026-04-15 04:46:48]   NO CHANGES — surface identical to previous scan
+[2026-04-15 04:46:48]   IOKit: 61 open/281 total
+[2026-04-15 04:46:48]   Sysctls: 5 writable/18 tested
+[2026-04-15 04:46:48]   Mach: 13 reachable/24 tested
+[2026-04-15 04:46:48]   Sandbox: 77 report-only/510 total
+[2026-04-15 04:46:48] === Iteration 18 complete ===
+[2026-04-15 04:46:48] Sleeping 1800s until next scan...
+[2026-04-15 05:16:48] === Iteration 19: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 09:16:48 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_051648.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 05:16:51] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_051648.json (610991 bytes)
+[2026-04-15 05:16:51] Diffing against: scan-20260415_044645.json
+[2026-04-15 05:16:51]   NO CHANGES — surface identical to previous scan
+[2026-04-15 05:16:51]   IOKit: 61 open/281 total
+[2026-04-15 05:16:51]   Sysctls: 5 writable/18 tested
+[2026-04-15 05:16:51]   Mach: 13 reachable/24 tested
+[2026-04-15 05:16:51]   Sandbox: 77 report-only/510 total
+[2026-04-15 05:16:51] === Iteration 19 complete ===
+[2026-04-15 05:16:51] Sleeping 1800s until next scan...
+[2026-04-15 05:46:52] === Iteration 20: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 09:46:52 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_054652.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 05:46:55] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_054652.json (610991 bytes)
+[2026-04-15 05:46:55] Diffing against: scan-20260415_051648.json
+[2026-04-15 05:46:55]   NO CHANGES — surface identical to previous scan
+[2026-04-15 05:46:55]   IOKit: 61 open/281 total
+[2026-04-15 05:46:55]   Sysctls: 5 writable/18 tested
+[2026-04-15 05:46:55]   Mach: 13 reachable/24 tested
+[2026-04-15 05:46:55]   Sandbox: 77 report-only/510 total
+[2026-04-15 05:46:55] === Iteration 20 complete ===
+[2026-04-15 05:46:55] Sleeping 1800s until next scan...
+[2026-04-15 06:16:55] === Iteration 21: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 10:16:55 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_061655.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 06:16:58] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_061655.json (610991 bytes)
+[2026-04-15 06:16:58] Diffing against: scan-20260415_054652.json
+[2026-04-15 06:16:58]   NO CHANGES — surface identical to previous scan
+[2026-04-15 06:16:58]   IOKit: 61 open/281 total
+[2026-04-15 06:16:58]   Sysctls: 5 writable/18 tested
+[2026-04-15 06:16:58]   Mach: 13 reachable/24 tested
+[2026-04-15 06:16:58]   Sandbox: 77 report-only/510 total
+[2026-04-15 06:16:58] === Iteration 21 complete ===
+[2026-04-15 06:16:58] Sleeping 1800s until next scan...
+[2026-04-15 06:46:59] === Iteration 22: scanning ===
+[*] Collecting system identity...
+[*] Scanning IOKit UserClients (blocklist active)...
+[*] Testing sysctl writability...
+[*] Probing Mach service reachability...
+[*] Auditing sandbox profiles...
+[*] Scanning binary entitlements...
+[*] Inventorying loaded kexts...
+[*] Enumerating LaunchDaemons/Agents...
+
+=== VULNERABILITY SURFACE SCAN SUMMARY ===
+
+System: Version 26.4.1 (Build 25E253) (25E253)
+Kernel: 25.4.0
+Hardware: Mac17,5
+Scan: 2026-04-15 10:46:59 +0000
+
+IOKit UserClients:
+  Total classes:          281
+  Openable unprivileged:  61
+  Entitlement-gated:      16
+  Blocklisted:            1
+
+Security Sysctls:
+  Tested:                 18
+  Writable unprivileged:  5
+
+Mach Services:
+  Tested:                 24
+  Reachable unprivileged: 13
+
+Sandbox Profiles:
+  Total profiles:         510
+  Report-only/commented:  77
+  Deny-default enforced:  385
+
+Kexts:
+  Loaded:                 249
+
+LaunchDaemons/Agents:
+  Daemons:                422
+  Agents:                 464
+  With Mach services:     732
+
+==========================================
+
+[+] Scan saved to /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_064659.json (610991 bytes)
+[+] Scan complete.
+[2026-04-15 06:47:01] Scan saved: /Users/dmaynor/code/apple-vuln-research/artifacts/vuln-surface-scans/scan-20260415_064659.json (610991 bytes)
+[2026-04-15 06:47:01] Diffing against: scan-20260415_061655.json
+[2026-04-15 06:47:01]   NO CHANGES — surface identical to previous scan
+[2026-04-15 06:47:01]   IOKit: 61 open/281 total
+[2026-04-15 06:47:01]   Sysctls: 5 writable/18 tested
+[2026-04-15 06:47:01]   Mach: 13 reachable/24 tested
+[2026-04-15 06:47:01]   Sandbox: 77 report-only/510 total
+[2026-04-15 06:47:01] === Iteration 22 complete ===
+[2026-04-15 06:47:01] Sleeping 1800s until next scan...
