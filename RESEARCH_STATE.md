@@ -1479,8 +1479,8 @@
 ## Post-Update Research: 26.4.1 New Attack Surface (V&S.66+)
 
 ### VS66.1: userauthd NSXPC Protocol Reverse Engineering
-- [ ] Extract NSXPC protocol from LocalAuthenticationCore.framework — nm/strings/class-dump the private framework to find protocol method signatures
-- [ ] Identify all callable XPC methods and their parameter types (NSSecureCoding classes)
+- [~] Extract NSXPC protocol from LocalAuthenticationCore.framework — nm/strings/class-dump the private framework to find protocol method signatures
+- [~] Identify all callable XPC methods and their parameter types (NSSecureCoding classes)
 - [ ] Build protocol-conformant probe that sends valid NSXPC messages to userauthd
 - [ ] Test which methods are accessible without entitlements vs which reject
 - [ ] Document attack surface: unsandboxed daemon with keystore + credential manager entitlements
