@@ -1547,7 +1547,7 @@
 - [x] Findings at findings/os/iokit-userclient-26.4.1-reenum.md, artifacts at artifacts/iokit-26.4.1-sweep/
 
 ### VS66.9: Vulnerability Catalog Update for 26.4.1
-- [ ] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog
+- [~] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog
 - [x] Update catalog header and add 26.4.1 verification table — 7 key findings re-verified, zero patched. IOKit sweep confirms no regressions.
 - [x] Update final-research-summary.md with Section 8: 26.4.1 Update Verification — covers OS change, re-verification results, BT static analysis, conclusion that zero vulns were patched.
-- [ ] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target)
+- [~] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target)
