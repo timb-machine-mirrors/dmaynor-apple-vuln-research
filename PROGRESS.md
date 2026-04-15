@@ -2260,5 +2260,27 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 5. Full MediaTek MT7932 firmware extraction and RE
 6. ~~Apple Intelligence model poisoning / prompt injection via tool-calling framework~~ — DONE (reported as Apple Intelligence preference injection, CVSS 3.3)
 
+### 2026-04-15 — VS66.1 + VS66.5 Complete (Post-26.4.1 Update)
+
+**VS66.1: userauthd NSXPC Protocol Reverse Engineering**
+- Extracted 5 XPC protocols (78 methods total) via ObjC runtime introspection
+- Architecture discovered: three-tier (app → CoreAuthentication.agent → daemon → userauthd)
+- Key finding: `getDomainStateWithOptions` accessible from unprivileged — leaks 32-byte biometry enrollment hash
+- 38 sensitive user management methods (createUser, deleteUser, resetPassword, etc.) in LACUserServiceXPC — currently blocked by bootstrap check
+- userauthd runs as root with NO sandbox — bypass of bootstrap = full user account control
+- Findings: `findings/os/userauthd-nsxpc-protocol-re.md`
+- Tool: `tools/custom/userauthd-probe/userauthd_probe.m`
+
+**VS66.5: Report-Only Sandbox Profile Audit (77 profiles)**
+- Categorized all 77 report-only sandbox profiles into 8 groups
+- Top 3 critical targets identified:
+  1. `softwareupdated` — trust cache loading entitlement (`amfi.can-load-trust-cache`) + report-only sandbox
+  2. `historicalaudiod` — root, silent audio recording, exclave conclave-host, suppress-mic-indicator
+  3. `mediaremoted` — root, BT/AirPlay, reachable Mach service (already reported)
+- 21 remote management profiles and 15 firmware/UARP profiles all report-only
+- DiagnosticsKit.XPCTestService: test service shipped in production with report-only sandbox
+- Gap identified: only 24 of 77+ daemon Mach services tested for unprivileged reachability
+- Findings: `findings/os/report-only-sandbox-audit-26.4.1.md`
+
 ## Dead Ends
 (Documented so we don't revisit them)
