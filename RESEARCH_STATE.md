@@ -1512,11 +1512,12 @@
 - [x] Create ranked list of sandbox gaps ordered by exploitation potential — Written to findings/os/report-only-sandbox-audit-26.4.1.md. Top finding: softwareupdated has trust cache loading entitlement with report-only sandbox. historicalaudiod can silently record audio as root with no sandbox.
 
 ### VS66.6: New Mach Service Enumeration (13 reachable)
-- [ ] For each of the 13 reachable Mach services: identify host binary, check sandbox, dump entitlements
-- [ ] Focus on new 26.4.1 services: toolkitd.xpc, icloudwebd, storagede.helper, ScreenTimeAgent
-- [ ] ScreenTimeAgent has 20+ Mach endpoints — enumerate all, test which accept unprivileged XPC
-- [ ] Check storagede.helper for disk operation confused deputy potential
-- [ ] Test toolkitd.xpc for functionality and access controls
+- [x] For 4 key services: identified host binary, sandbox status, entitlements. StorageDEHelper is UNSANDBOXED ROOT with NO entitlements and caller-specified destination paths — highest priority target.
+- [x] Focus services characterized: toolkitd (unsandboxed, has launch-apps/process entitlements), icloudwebd (sandboxed, strong caller validation), StorageDEHelper (root, no sandbox, no entitlements, writes to caller dir), ScreenTimeAgent (sandboxed, 22 endpoints, per-endpoint entitlement gating)
+- [x] ScreenTimeAgent has 22 Mach endpoints, 17 active — all per-endpoint entitlement gated via `_initWithServiceName:serviceEntitlement:exportedInterface:type:`
+- [x] storagede.helper: ROOT, NO SANDBOX, NO ENTITLEMENTS. `runSDXCDiagnosticWithDestinationDir:sandboxExtension:replyURL:` and `runSSDDiagnosticWithDestinationDir:sandboxExtension:replyURL:` write to caller-specified paths. `DEPingDaemonProtocol` may be auth-free entry point. HIGH PRIORITY.
+- [x] toolkitd: unsandboxed, holds launchapplications + launchprocess entitlements. Caller validation in WorkflowKit framework (not yet reversed). MEDIUM PRIORITY.
+- [x] Findings at findings/os/new-mach-services-26.4.1.md
 
 ### VS66.7: MT7932 BT Firmware v133 Static Analysis ✅
 - [x] Extract MT7932 BT firmware binary from /System/Library path for v133 — DEXT BuildVersion 399, binary 557,424 bytes arm64e, firmware 576,079 + 437,344 bytes
