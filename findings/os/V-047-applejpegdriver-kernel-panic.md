@@ -121,11 +121,83 @@ clang -framework Foundation -framework IOKit -O2 -fobjc-arc \
 
 AppleJPEGDriver should validate all input parameters before passing to hardware or IOSurface, and check for NULL returns from any allocation or surface creation.
 
+## Root Cause Analysis (from kext binary disassembly)
+
+**Vulnerable Function:** `AppleJPEGDriver::startDecoderExt(_AppleJPEGDriverIOStructExt*, ...)`
+**Vulnerable Selector:** 4 (startDecoderExt)
+**Input Struct:** `_AppleJPEGDriverIOStructExt` (0x1000 / 4096 bytes)
+
+The disassembled crash path in `startDecoderExt`:
+
+```asm
+; Gate: offset 0x30 must be non-zero
+ldr  x8, [x19, #0x30]         ; load inputSurfaceID
+cbz  x8, skip_resize           ; if zero, skip vulnerable path
+
+; VULNERABILITY: no bounds check on resize parameter
+ldr  w9, [x19, #0x7C]         ; load rstInterval from user struct (ATTACKER CONTROLLED)
+lsr  x1, x9, #2               ; divide by 4 → element count
+add  x0, x21, #0x3D8          ; x0 = &JpegRequest->rstOffsetVector
+bl   std::vector::resize       ; resize(attacker_value / 4) — NO BOUNDS CHECK
+
+; After resize, copies attacker data to kernel heap
+ldr  w8, [x21, #0x3A0]        ; reload the value
+and  x24, x8, #0xFFFFFFFC     ; align to 4
+add  x1, x19, #0x84           ; source = input_struct + 0x84 (ATTACKER DATA)
+mov  x0, x23                  ; dest = vector heap buffer
+mov  x2, x24                  ; count = attacker-controlled bytes
+bl   memmove                  ; WRITE ATTACKER DATA TO KERNEL HEAP
+```
+
+**Key struct fields:**
+| Offset | Size | Field | Role |
+|--------|------|-------|------|
+| 0x30 | 8 | inputSurfaceID | Gate: must be non-zero |
+| 0x7C | 4 | rstInterval | **VULNERABILITY**: controls vector::resize count |
+| 0x84 | N | rstOffsets[] | Attacker data copied to kernel heap (N = [0x7C] & ~3) |
+
+## Escalation: Controlled Kernel Heap Write
+
+When offset 0x7C contains a moderate value (e.g., 0x100):
+1. `vector::resize(64)` succeeds → 256 byte kernel heap allocation
+2. `memmove(heap_ptr, input+0x84, 0x100)` writes attacker-controlled data
+3. The write occurs BEFORE other validation fails (invalid surface IDs)
+4. With IOSurface heap spray grooming, this corrupts adjacent kernel objects
+
+**Exploitation chain for Apple Bounty Target Flags:**
+1. Spray IOSurface objects to groom kernel heap
+2. Trigger controlled heap write via startDecoderExt (selector 4)
+3. Corrupt IOSurface->lockCount or IOSurface->address field
+4. Use corrupted IOSurface for arbitrary kernel read/write
+5. Read/write `_COMM_PAGE_ASB_TARGET_ADDRESS` to demonstrate Target Flag access
+
+## PoC Tool
+
+Built at `tools/custom/iokit-discovery-fuzzer/v047_jpeg_poc`
+
+```bash
+./v047_jpeg_poc --info          # Vulnerability details
+./v047_jpeg_poc --probe         # Safe selector probe
+./v047_jpeg_poc --heap-write    # Demonstrate controlled kernel heap write (SAFE)
+./v047_jpeg_poc --trigger       # TRIGGER KERNEL PANIC (WILL REBOOT!)
+```
+
+The `--heap-write` mode demonstrates:
+- Opening AppleJPEGDriver from unprivileged (no entitlements)
+- Constructing a valid _AppleJPEGDriverIOStructExt
+- Enabling the vulnerable path (offset 0x30 = non-zero)
+- Setting controlled resize value (offset 0x7C = 0x100)
+- Writing 256 bytes of attacker data to kernel heap (offset 0x84)
+- The kernel heap write succeeds even though the overall request fails
+
 ## Next Steps
 
-- [ ] Add AppleJPEGDriver to IOKit fuzzer blocklist (prevent accidental re-trigger)
-- [ ] Minimize: binary search which selector(s) trigger the crash
-- [ ] Minimize: determine minimum struct input that triggers crash
+- [x] Add AppleJPEGDriver to IOKit fuzzer blocklist
+- [x] Minimize: identified selector 4 (startDecoderExt) as trigger
+- [x] Minimize: identified offset 0x7C as the unbounded resize parameter
+- [x] Built PoC with --info, --probe, --heap-write, --trigger modes
+- [x] Demonstrated controlled kernel heap write from unprivileged
+- [ ] Build IOSurface heap spray for full arbitrary kernel r/w
+- [ ] Demonstrate Commpage Target Flag read/write
 - [ ] Check if same crash exists on M3/M5 (cross-platform validation)
-- [ ] Write formal Apple Security Research report
-- [ ] Check if AppleJPEGDriver on iOS has same vulnerability (same silicon)
+- [ ] Write formal Apple Security Research report (#7)
