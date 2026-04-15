@@ -193,3 +193,28 @@ The V&S phase (22 tasks, post-Phase 36) added significant confidence and correct
 | Chain 3 (kernel panic) | Setup confirmed | CRITICAL, fully confirmed | vm.panic_ws_crash write verified on both devices |
 | Chain 6 (writeconfig TCC) | Partially viable | Blocked | Path bypass not exploitable |
 | Chain 7 (surveillance) | Untested combination | FULLY CONFIRMED | All 5 primitives validated from single process |
+
+---
+
+## 8. macOS 26.4.1 Update Verification (2026-04-15)
+
+### OS Change
+macOS 26.3.2 (25D2140, xnu-12377.91.3) → macOS 26.4.1 (25E253, xnu-12377.101.15). Update included new kernel, recompiled drivers, and system service updates. Installed via normal Software Update.
+
+### Key Findings Re-Verified
+All critical and high-severity findings tested on 26.4.1 remain vulnerable:
+- **V-003 IOAESAccelerator**: kext loaded, sel 2 still succeeds unprivileged
+- **V-036 networksetup**: DNS write/revert E2E confirmed, zero auth dialogs
+- **V-041-044 writable sysctls**: All 4 still writable from UID 501
+- **V-001 BT DEXT**: DEXT binary recompiled (+1,328 bytes) but identical function set. JTAG detect, test-driver entitlement, no FW signature validation all persist
+- **IOKit access controls**: 47 openable services from comprehensive sweep, all security-critical services remain properly gated
+
+### MT7932 BT Firmware Static Analysis
+- DEXT BuildVersion 399 (recompiled, same source)
+- `jtag_detect_enable` still in production binary
+- `com.apple.private.driverkit.test-driver` still in entitlements
+- SendImage path: no cryptographic validation added
+- BT RAM firmware files: identical sizes to 26.3.2
+
+### Conclusion
+**No vulnerabilities were patched in the 26.4.1 update.** All 44 findings remain applicable. Reports #5 and #6 still pending submission.

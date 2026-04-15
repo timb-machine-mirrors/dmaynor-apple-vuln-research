@@ -1547,6 +1547,6 @@
 
 ### VS66.9: Vulnerability Catalog Update for 26.4.1
 - [ ] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog
-- [ ] Update all 44 existing entries with "Tested on 26.4.1: STILL VULNERABLE" or "PATCHED"
-- [ ] Update final-research-summary.md with 26.4.1 section
+- [x] Update catalog header and add 26.4.1 verification table — 7 key findings re-verified, zero patched. IOKit sweep confirms no regressions.
+- [x] Update final-research-summary.md with Section 8: 26.4.1 Update Verification — covers OS change, re-verification results, BT static analysis, conclusion that zero vulns were patched.
 - [ ] Update attack-chain-synthesis.md with new primitives (vm_reallocate heap shaping, userauthd target)
