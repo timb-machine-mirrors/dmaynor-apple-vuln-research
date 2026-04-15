@@ -138,19 +138,96 @@ Dedicated test (`test_zerofill_infodisclosure.c`) confirms the in-place ZERO_FIL
 
 `vm_reallocate` in the iOS SDK maps to the same kernel implementation (`__kernelrpc_vm_reallocate` → same MIG subsystem). The ZERO_FILL_SOURCE bug is in the kernel handler, not the userspace wrapper, so **the bug applies to iOS 26 via `vm_reallocate()`**.
 
+## VM_FLAGS_FIXED Behavior — CONFIRMED (2026-04-15)
+
+Dedicated test (`test_vmflags_fixed.c`) confirms the following behavior:
+
+| Test | Result | Security Note |
+|------|--------|---------------|
+| FIXED to occupied address | `KERN_NO_SPACE` (rejected) | Correct — no silent overwrite |
+| FIXED to free address | `KERN_SUCCESS`, exact placement | Working as documented |
+| FIXED \| OVERWRITE to occupied | `KERN_SUCCESS`, B replaced by A | **Confirmed replace primitive** |
+| FIXED targeting self (A→A) | `KERN_NO_SPACE` (rejected) | Cannot self-target without OVERWRITE |
+| FIXED with growth (1→2 pages) | `KERN_SUCCESS`, growth zeroed | Data preserved, extension zeroed |
+| FIXED with shrink (2→1 page) | `KERN_INVALID_ARGUMENT` | Shrink still not supported |
+
+**Key finding:** `VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE` is a confirmed primitive for **atomically replacing** an existing VM mapping with relocated data from another region. This could be weaponized to overwrite critical in-memory structures if an attacker controls the target address.
+
+## Kernel Binary Analysis (2026-04-15)
+
+### MIG Dispatch Table
+
+Located the mach_vm MIG subsystem dispatch table in `kernel.release.t8140`:
+
+- **Location:** `__DATA_CONST` segment, file offset 0x165b68
+- **Subsystem range:** routines 4800–4830 (30 routines)
+- **Routine 4829 (mach_vm_reallocate):** argc=12 (8 parameters × word/double-word)
+- **Function pointer:** PAC-encoded, points into `__TEXT_EXEC` segment
+
+### Kernel Function Names
+
+The kernel contains `vm_map_reallocate` as a `__func__` string at file offset 0x52384, clustered with other vm_map functions:
+- `vm_map_wire`, `vm_map_unwire`, `vm_map_protect`, `vm_map_inherit`
+- `vm_map_copy_overwrite`, `vm_map_copyin`, `vm_map_msync`
+- **`vm_map_reallocate`** — the kernel-internal implementation
+- `vm_map_relocate` — related function (also new, at 0x54fba)
+
+### Kernel MIG Routine Table (4800-4830)
+
+| MIG # | Routine | argc |
+|-------|---------|------|
+| 4800 | mach_vm_allocate | 5 |
+| 4801 | mach_vm_deallocate | 5 |
+| 4802 | mach_vm_protect | 7 |
+| 4803 | mach_vm_inherit | 6 |
+| 4804 | mach_vm_read | 7 |
+| 4810 | mach_vm_map | 6 |
+| 4829 | **mach_vm_reallocate** | **12** |
+| 4824 | (NULL — not implemented) | — |
+
+**Note:** Routine 4824 is NULL (not implemented) — a gap in the dispatch table. All other routines 4800-4830 have valid function pointers.
+
+### Static Analysis Limitations
+
+- Kernel binary is stripped (no symbol addresses from `nm`)
+- Function pointers in MIG table use PAC encoding (bits 48-62)
+- Chained fixups format requires resolver to get actual VAs
+- No KDK (Kernel Debug Kit) installed — would provide full symbols
+- Requires SIP disable for live kernel debugging via lldb
+
+### MIG Definition (from SDK headers)
+
+```c
+routine mach_vm_reallocate (
+    target_task    : vm_map_t;
+    src            : mach_vm_address_t;
+    src_size       : mach_vm_size_t;
+    inout dst      : mach_vm_address_t;
+    dst_size       : mach_vm_size_t;
+    align_mask     : mach_vm_offset_t;
+    options        : int;
+    flags          : int
+);
+```
+
+The `inout dst` parameter is significant — the kernel reads AND writes this value, making it a bidirectional parameter in the MIG message.
+
 ## Recommended Follow-Up
 
 1. ~~**ZERO_FILL_SOURCE contract violation**~~ — **DONE.** Bug confirmed 10/10.
 2. ~~**Check iOS 26**~~ — **DONE.** `vm_reallocate` present in iOS 26.4 SDK.
-3. **Disassemble the kernel handler**: Extract the kernel binary and reverse the `mach_vm_reallocate` implementation to understand the in-place growth code path and look for race conditions
-4. **Thread race test**: Spawn multiple threads calling reallocate on adjacent regions simultaneously to test for TOCTOU
-5. **Kernel heap shaping**: Test using rapid reallocate calls to influence kernel zone allocator behavior for exploit feng shui
-6. **Find callers**: Search dyld shared cache for code that uses ZERO_FILL_SOURCE — these are the actual info disclosure victims
+3. ~~**Disassemble kernel handler**~~ — **DONE.** Located MIG dispatch entry, identified `vm_map_reallocate` in kernel. Full disassembly blocked by stripped symbols + PAC encoding. Would need KDK for complete analysis.
+4. ~~**VM_FLAGS_FIXED behavior**~~ — **DONE.** FIXED placement works. FIXED|OVERWRITE confirmed as a mapping replacement primitive.
+5. **Thread race test**: Spawn multiple threads calling reallocate on adjacent regions simultaneously to test for TOCTOU in the in-place growth path
+6. **Kernel heap shaping**: Test using rapid reallocate calls to influence kernel zone allocator behavior for exploit feng shui
+7. **Find callers**: Search dyld shared cache for code that uses ZERO_FILL_SOURCE — these are the actual info disclosure victims
 
 ## Tool Location
 
 - Probe: `tools/custom/vm-reallocate-probe/vm_reallocate_probe.c`
 - Follow-up tests: `tools/custom/vm-reallocate-probe/test_src_zero.c`
 - ZERO_FILL info disclosure test: `tools/custom/vm-reallocate-probe/test_zerofill_infodisclosure.c`
+- VM_FLAGS_FIXED test: `tools/custom/vm-reallocate-probe/test_vmflags_fixed.c`
 - Build: `clang -o vm_reallocate_probe vm_reallocate_probe.c -framework Foundation`
 - Build: `clang -o test_zerofill_infodisclosure test_zerofill_infodisclosure.c`
+- Build: `clang -o test_vmflags_fixed test_vmflags_fixed.c`

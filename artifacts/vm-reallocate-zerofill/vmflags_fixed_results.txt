@@ -1,0 +1,61 @@
+================================================================
+ mach_vm_reallocate VM_FLAGS_FIXED Behavior Test
+ macOS 26.4.1 — A18 Pro (MacBook Neo)
+ MIG trap #4829
+================================================================
+
+VM_FLAGS_FIXED  = 0x0
+VM_FLAGS_ANYWHERE = 0x1
+VM_FLAGS_OVERWRITE = 0x4000
+Page size: 16384
+
+=== Test 1: VM_FLAGS_FIXED targeting occupied address ===
+  A=0x104b0c000 (0xAA), B=0x104b10000 (0xBB)
+  Reallocate A -> B addr (FIXED): KERN_NO_SPACE
+  Requested dst=0x104b10000, actual dst=0x104b10000
+  Expected: FIXED to occupied address correctly rejected
+
+=== Test 2: VM_FLAGS_FIXED targeting free address ===
+  A=0x104b0c000 (0xAA), target free=0x104b10000
+  Reallocate A -> free addr (FIXED): KERN_SUCCESS
+  Requested=0x104b10000, actual=0x104b10000, exact_match=YES
+  Content at dst: 16384/16384 bytes = 0xAA
+  PASS: FIXED placement to free address works correctly
+  Source (A) deallocated: YES
+
+=== Test 3: VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE ===
+  A=0x104b0c000 (0xAA), B=0x104b10000 (0xBB)
+  Reallocate A -> B (FIXED|OVERWRITE): KERN_SUCCESS
+  Requested=0x104b10000, actual=0x104b10000, exact=YES
+  Content at dst: 0xAA=16384, 0xBB=0 (of 16384)
+  CONFIRMED: OVERWRITE replaced B's mapping with A's data
+  Source (A) deallocated: YES
+
+=== Test 4: VM_FLAGS_FIXED targeting source address (self) ===
+  A=0x104b0c000 (0xCC)
+  Reallocate A -> A (FIXED, same addr): KERN_NO_SPACE
+  Self-targeted FIXED rejected: KERN_NO_SPACE
+
+=== Test 5: VM_FLAGS_FIXED with growth (1 -> 2 pages) ===
+  A=0x104b0c000 (0xDD, 1 page), target=0x104b10000 (2-page slot)
+  Reallocate A -> target (FIXED, grow 1->2): KERN_SUCCESS
+  Requested=0x104b10000, actual=0x104b10000, exact=YES
+  Page 1 (data): 16384/16384 bytes = 0xDD
+  Page 2 (growth): 16384/16384 bytes = 0x00
+  PASS: Data copied, growth page zeroed, exact placement
+
+=== Test 6: VM_FLAGS_FIXED with shrink (2 -> 1 page) ===
+  A=0x104b0c000 (2 pages: 0xEE,0xFF), target=0x104b14000 (1-page slot)
+  Reallocate A -> target (FIXED, shrink 2->1): KERN_INVALID_ARGUMENT
+  FIXED with shrink rejected: KERN_INVALID_ARGUMENT
+
+=== SUMMARY ===
+All VM_FLAGS_FIXED tests complete.
+Review results above for security-relevant behavior.
+Key questions answered:
+  - Does FIXED to occupied address silently overwrite? (Test 1)
+  - Does FIXED land at exact requested address? (Test 2)
+  - Does FIXED|OVERWRITE work as expected? (Test 3)
+  - Is self-targeted FIXED a safe no-op? (Test 4)
+  - Are growth pages zeroed with FIXED? (Test 5)
+  - Does shrink+FIXED truncate correctly? (Test 6)
