@@ -1,0 +1,424 @@
+{
+  "results" : [
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.SecurityServer",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.securityd.general",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 0,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "wrong_type",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "oversized",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "nested",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "null_values",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "negative_int",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "huge_array",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "binary_data",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "format_string",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "common_keys",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 0, transaction: 0, voucher = 0x0, contents =\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        }
+      ],
+      "interesting" : 0,
+      "mutations_sent" : 10,
+      "replies_received" : 10,
+      "service" : "com.apple.trustd",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 0,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x1012fd580> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "wrong_type",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808000> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "oversized",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808090> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "nested",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808000> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "null_values",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808030> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "negative_int",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808000> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "huge_array",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808030> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "binary_data",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808000> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "format_string",
+          "reply_preview" : "<dictionary: 0x978c10200> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x978808090> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "common_keys",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"error\" => <string: 0x9788080c0> { string cache = 0x0, length = 12, contents = \"not entitled\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        }
+      ],
+      "interesting" : 0,
+      "mutations_sent" : 10,
+      "replies_received" : 10,
+      "service" : "com.apple.analyticsd",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 0,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808030> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "wrong_type",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808030> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "oversized",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x9788080c0> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "nested",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808090> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "null_values",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808030> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "negative_int",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808090> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "huge_array",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808030> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "binary_data",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x978808090> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "format_string",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x9788080c0> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "common_keys",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 1, transaction: 0, voucher = 0x0, contents =\n\t\"result\" => <string: 0x9788080f0> { string cache = 0x0, length = 5, contents = \"ERROR\" }\n}",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        }
+      ],
+      "interesting" : 0,
+      "mutations_sent" : 10,
+      "replies_received" : 10,
+      "service" : "com.apple.remoted",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.CoreAuthentication.daemon",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.LocalAuthentication.userauthd",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 0,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x9788080f0> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "wrong_type",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x9788080f0> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "oversized",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808150> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x978808180> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "nested",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808120> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "null_values",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044080>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x9788080f0> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "negative_int",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808120> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "huge_array",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x9788080f0> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "binary_data",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x9790440c0>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808120> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x978808060> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "format_string",
+          "reply_preview" : "<dictionary: 0x978c10100> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808150> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x978808180> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        },
+        {
+          "mutation" : "common_keys",
+          "reply_preview" : "<dictionary: 0x978c10000> { count = 5, transaction: 0, voucher = 0x0, contents =\n\t\"_CodableBody\" => <data: 0x979044040>: { length = 157 bytes, contents = 0x130a1109000000000000006572726f72436f646500066400... }\n\t\"_CodableOutOfLine4CodableObject\" => <array: 0x978808180> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableOutOfLine\" => <array: 0x9788081b0> { count = 0, capacity = 0, contents =\n\t}\n\t\"_CodableCoderVersion\" => <int64: 0x8a5ddb0c7c66137f>: 1\n\t\"_CodableIsSync\" => <bool: 0x1ee0efd30>: fals...",
+          "severity" : "INFO",
+          "type" : "DICT_REPLY"
+        }
+      ],
+      "interesting" : 0,
+      "mutations_sent" : 10,
+      "replies_received" : 10,
+      "service" : "com.apple.toolkitd.xpc",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.icloudwebd",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.siriinferenced",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.mediaremoted.xpc",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.ScreenTimeAgent",
+      "status" : "CONNECTED"
+    },
+    {
+      "errors_received" : 1,
+      "findings" : [
+        {
+          "mutation" : "empty",
+          "severity" : "CRITICAL",
+          "type" : "SERVICE_CRASH"
+        }
+      ],
+      "interesting" : 1,
+      "mutations_sent" : 1,
+      "replies_received" : 1,
+      "service" : "com.apple.storagede.helper",
+      "status" : "CONNECTED"
+    }
+  ],
+  "stats" : {
+    "interesting" : 9,
+    "services_tested" : 13
+  },
+  "timestamp" : "2026-04-15 11:12:30 +0000"
+}

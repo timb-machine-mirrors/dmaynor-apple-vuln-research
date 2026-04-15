@@ -1,0 +1,674 @@
+Date/Time:        2026-04-14 16:56:35.503 -0400
+End time:         2026-04-14 17:03:51.339 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: E471764F-DE9D-4ED0-BF02-9C293A0D03F9
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x187c94000, slide 0x7c94000
+
+Command:          com.apple.MobileSoftwareUpdate.UpdateBrainService
+Path:             /Volumes/VOLUME/*/com.apple.MobileSoftwareUpdate.UpdateBrainService
+Identifier:       com.apple.MobileSoftwareUpdate.UpdateBrainService
+Version:          1.0 (1)
+Build Version:    52
+Product Build Version: 25E253
+Project Name:     UpdateBrainAsset
+Source Version:   2422101001000000
+Resource Coalition: "com.apple.mobile.softwareupdated"(255)
+On Behalf Of:     807 samples UNKNOWN [561] (807 samples originated by UNKNOWN [17894])
+Architecture:     arm64
+Parent:           launchd [1]
+PID:              78004
+
+Event:            disk writes
+Action taken:     none
+Writes:           8590.26 MB of file backed memory dirtied over 436 seconds (19.71 MB per second average), exceeding limit of 99.42 KB per second over 86400 seconds
+Writes limit:     8589.93 MB
+Limit duration:   86400s
+Writes caused:    8590.26 MB
+Writes duration:  436s
+Duration:         435.84s
+Duration Sampled: 435.24s (event starts 0.59s before samples)
+Steps:            925 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 13.45% (722.38 MB / 5369.62 MB)
+
+Time Since Boot:  1718875s
+Time Awake Since Boot: 203231s
+Time Since Wake:  1440s
+
+Total CPU Time:   487.501s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  236.45 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 52.44% (63606/121293)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  807  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+  807  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+  807  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+  807  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x187fc4fc8]
+  807  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x187fb6d58]
+  807  _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x187fb76e4]
+  807  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+  807  _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x187fc24d0]
+  807  __UpdateBrainService_event_handler_block_invoke_2 + 308 (UpdateBrainLibrary.dylib + 313316) [0x1011e07e4]
+  807  handle_message + 292 (UpdateBrainLibrary.dylib + 383460) [0x1011f19e4]
+  807  handle_MSUPrepareUpdate + 576 (UpdateBrainLibrary.dylib + 316828) [0x1011e159c]
+  807  handle_MSUPrepareUpdate_impl + 3660 (UpdateBrainLibrary.dylib + 302236) [0x1011ddc9c]
+  564  MSUPrepareUpdate_server + 3868 (UpdateBrainLibrary.dylib + 355888) [0x1011eae30]
+  564  stage_splat_boot_objects_in_preboot + 32 (UpdateBrainLibrary.dylib + 122784) [0x1011b1fa0]
+  564  _stage_splat_boot_objects_in_preboot + 1112 (UpdateBrainLibrary.dylib + 123948) [0x1011b242c]
+  564  ramrod_splat_install + 1648 (UpdateBrainLibrary.dylib + 1134996) [0x1012a9194]
+  563  ___stage_splat_boot_objects_in_preboot_block_invoke + 1244 (UpdateBrainLibrary.dylib + 131240) [0x1011b40a8]
+  563  _apply_image_patch + 376 (UpdateBrainLibrary.dylib + 125988) [0x1011b2c24]
+  562  ParallelPatchApplyImagePatch + 1268 (UpdateBrainLibrary.dylib + 1685588) [0x10132f854]
+  404  RawImagePatchInternal + 3444 (UpdateBrainLibrary.dylib + 1523852) [0x10130808c]
+  367  ForkOutputStreamWrite + 1432 (UpdateBrainLibrary.dylib + 1652960) [0x1013278e0]
+  367  SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+  367  aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+  367  cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+  367  cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+  367  pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+
+
+Powerstats for:   com.apple.MobileSoftwareUpdate.UpdateBrainService (com.apple.MobileSoftwareUpdate.UpdateBrainService) [78004]
+UUID:             56C50F76-F5A3-3379-87BF-9BBC22EA8D9F
+Path:             /Volumes/VOLUME/*/com.apple.MobileSoftwareUpdate.UpdateBrainService
+Identifier:       com.apple.MobileSoftwareUpdate.UpdateBrainService
+Version:          1.0 (1)
+Build Version:    52
+Product Build Version: 25E253
+Project Name:     UpdateBrainAsset
+Source Version:   2422101001000000
+Resource Coalition: 807 samples "com.apple.mobile.softwareupdated"(255)
+On Behalf Of:     807 samples UNKNOWN [561] (807 samples originated by UNKNOWN [17894])
+Architecture:     arm64
+Parent:           launchd [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        74.44 MB -> 31.53 MB (-42.91 MB) (max 119.86 MB )
+Pageins:          34124 pages
+Start time:       2026-04-14 16:56:36.089 -0400
+End time:         2026-04-14 17:03:51.330 -0400
+Num samples:      807 (87%)
+Num threads:      1
+Primary state:    807 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, p-core
+User Activity:    458 samples Idle, 349 samples Active
+Power Source:     0 samples on Battery, 807 samples on AC
+  807  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    807  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+      807  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+        807  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x187fc4fc8]
+          807  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x187fb6d58]
+            807  _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x187fb76e4]
+              807  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                807  _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x187fc24d0]
+                  807  __UpdateBrainService_event_handler_block_invoke_2 + 308 (UpdateBrainLibrary.dylib + 313316) [0x1011e07e4]
+                    807  handle_message + 292 (UpdateBrainLibrary.dylib + 383460) [0x1011f19e4]
+                      807  handle_MSUPrepareUpdate + 576 (UpdateBrainLibrary.dylib + 316828) [0x1011e159c]
+                        807  handle_MSUPrepareUpdate_impl + 3660 (UpdateBrainLibrary.dylib + 302236) [0x1011ddc9c]
+                          564  MSUPrepareUpdate_server + 3868 (UpdateBrainLibrary.dylib + 355888) [0x1011eae30]
+                            564  stage_splat_boot_objects_in_preboot + 32 (UpdateBrainLibrary.dylib + 122784) [0x1011b1fa0]
+                              564  _stage_splat_boot_objects_in_preboot + 1112 (UpdateBrainLibrary.dylib + 123948) [0x1011b242c]
+                                564  ramrod_splat_install + 1648 (UpdateBrainLibrary.dylib + 1134996) [0x1012a9194]
+                                  563  ___stage_splat_boot_objects_in_preboot_block_invoke + 1244 (UpdateBrainLibrary.dylib + 131240) [0x1011b40a8]
+                                    563  _apply_image_patch + 376 (UpdateBrainLibrary.dylib + 125988) [0x1011b2c24]
+                                      562  ParallelPatchApplyImagePatch + 1268 (UpdateBrainLibrary.dylib + 1685588) [0x10132f854]
+                                        404  RawImagePatchInternal + 3444 (UpdateBrainLibrary.dylib + 1523852) [0x10130808c]
+                                          367  ForkOutputStreamWrite + 1432 (UpdateBrainLibrary.dylib + 1652960) [0x1013278e0]
+                                            367  SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+                                              367  aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+                                                367  cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+                                                  367  cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+                                                    367  pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                                                      365  <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894]), e-core>
+                                          37   ForkOutputStreamWrite + 476 (UpdateBrainLibrary.dylib + 1652004) [0x101327524]
+                                            37   SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+                                              37   aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+                                                37   cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+                                                  37   cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+                                                    37   pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                                                      37   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                        158  RawImagePatchInternal + 3936 (UpdateBrainLibrary.dylib + 1524344) [0x101308278]
+                                          152  ForkOutputStreamWrite + 1432 (UpdateBrainLibrary.dylib + 1652960) [0x1013278e0]
+                                            152  SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+                                              152  aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+                                                152  cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+                                                  152  cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+                                                    152  pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                                                      151  <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894]), e-core>
+                                          6    ForkOutputStreamWrite + 476 (UpdateBrainLibrary.dylib + 1652004) [0x101327524]
+                                            6    SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+                                              6    aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+                                                6    cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+                                                  6    cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+                                                    6    pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                                                      6    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                      1    ParallelPatchApplyImagePatch + 1296 (UpdateBrainLibrary.dylib + 1685616) [0x10132f870]
+                                        1    __unlink + 8 (libsystem_kernel.dylib + 19608) [0x188130c98]
+                                          1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                  1    ___stage_splat_boot_objects_in_preboot_block_invoke + 604 (UpdateBrainLibrary.dylib + 130600) [0x1011b3e28]
+                                    1    copyfile + 2860 (libcopyfile.dylib + 5332) [0x197c154d4]
+                                      1    copyfile + 3736 (libcopyfile.dylib + 6208) [0x197c15840]
+                                        1    copyfile_internal + 1020 (libcopyfile.dylib + 8424) [0x197c160e8]
+                                          1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                            1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                          243  MSUPrepareUpdate_server + 3976 (UpdateBrainLibrary.dylib + 355996) [0x1011eae9c]
+                            231  prepare_snapshot + 672 (UpdateBrainLibrary.dylib + 395168) [0x1011f47a0]
+                              231  copy_patched_files + 224 (UpdateBrainLibrary.dylib + 112588) [0x1011af7cc]
+                                231  ParallelPatchApplyPatches + 1348 (UpdateBrainLibrary.dylib + 1691772) [0x10133107c]
+                                  231  enumerateTree + 168 (UpdateBrainLibrary.dylib + 1574228) [0x101314554]
+                                    231  enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                      230  enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                        200  enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                          167  enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                            161  enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                              143  enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                73   enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                  59   patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                                    59   BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                      51   BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                        51   OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                          51   MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                            27   OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                              27   ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                                27   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                  27   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                            24   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                              24   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      7    BXPatch5StreamWithFlags + 1864 (UpdateBrainLibrary.dylib + 1619300) [0x10131f564]
+                                                        7    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                          7    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                            6    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                              6    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                                6    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                  6    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                            1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                              1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      1    BXPatch5StreamWithFlags + 1924 (UpdateBrainLibrary.dylib + 1619360) [0x10131f5a0]
+                                                        1    OBufferedStreamDestroy + 44 (UpdateBrainLibrary.dylib + 1588260) [0x101317c24]
+                                                          1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                            1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                              1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                  14   patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                    14   OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                      14   ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                        14   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                          14   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                70   enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                  36   enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                    20   patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                                      20   BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                        16   BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                          16   OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                            16   MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                              8    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                                8    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                              8    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                                8    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                                  8    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                    8    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                        3    BXPatch5StreamWithFlags + 1864 (UpdateBrainLibrary.dylib + 1619300) [0x10131f564]
+                                                          3    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                            3    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                              2    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                                2    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                                  2    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                    2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                              1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                                1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                        1    BXPatch5StreamWithFlags + 1924 (UpdateBrainLibrary.dylib + 1619360) [0x10131f5a0]
+                                                          1    OBufferedStreamDestroy + 44 (UpdateBrainLibrary.dylib + 1588260) [0x101317c24]
+                                                            1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                              1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                                1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                    15   patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                      15   OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                        15   ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                          15   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                            15   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                    1    patchApplyEntryProc + 1992 (UpdateBrainLibrary.dylib + 1694176) [0x1013319e0]
+                                                      1    __rename + 8 (libsystem_kernel.dylib + 18552) [0x188130878]
+                                                        1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                  34   enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                    31   enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                      21   enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                        15   patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                                          15   BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                            15   BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                              15   OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                                15   MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                                  9    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                                    9    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                                  6    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                                    6    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                                      6    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                        6    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                        6    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                          6    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                            6    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                              6    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                6    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      10   enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                        6    enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                          2    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                            2    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                              2    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                                2    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                  2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                          2    patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                                            2    BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                              2    BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                                2    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                                  2    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                                    2    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                                      2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                          1    patchApplyEntryProc + 1992 (UpdateBrainLibrary.dylib + 1694176) [0x1013319e0]
+                                                            1    __rename + 8 (libsystem_kernel.dylib + 18552) [0x188130878]
+                                                              1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                          1    patchApplyEntryProc + 1876 (UpdateBrainLibrary.dylib + 1694060) [0x10133196c]
+                                                            1    OArchiveFileStreamCreate + 148 (UpdateBrainLibrary.dylib + 1585924) [0x101317304]
+                                                              1    __open_dprotected_np + 8 (libsystem_kernel.dylib + 26600) [0x1881327e8]
+                                                                1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                        4    enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                          4    enumerateTree_rec + 772 (UpdateBrainLibrary.dylib + 1575192) [0x101314918]
+                                                            4    enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                              4    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                                4    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                                  4    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                                    4    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                      4    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                    3    enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                      3    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                        3    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                          3    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                            3    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                              3    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                              18   enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                                14   patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                                  14   BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                    12   BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                      12   OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                        12   MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                          12   OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                            12   ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                              12   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                12   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                    2    BXPatch5StreamWithFlags + 1864 (UpdateBrainLibrary.dylib + 1619300) [0x10131f564]
+                                                      2    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                        2    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                          2    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                            2    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                              2    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                                2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                4    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                  4    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                    4    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                      4    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                        4    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                            6    enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                              4    patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                                4    BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                  3    BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                    3    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                      3    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                        2    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                          2    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                            2    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                              2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                        1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                          1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                  1    BXPatch5StreamWithFlags + 1864 (UpdateBrainLibrary.dylib + 1619300) [0x10131f564]
+                                                    1    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                      1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                        1    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                          1    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                            1    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                              1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                              2    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                                2    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                  2    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                    2    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                      2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                          33   enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                            28   patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                              28   BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                                21   BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                  21   OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                    21   MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                      17   OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                        17   ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                          17   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                            17   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      4    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                        4    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                6    BXPatch5StreamWithFlags + 1864 (UpdateBrainLibrary.dylib + 1619300) [0x10131f564]
+                                                  6    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                    6    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                      5    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                        5    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                          5    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                            5    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                      1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                        1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                1    BXPatch5StreamWithFlags + 1924 (UpdateBrainLibrary.dylib + 1619360) [0x10131f5a0]
+                                                  1    OBufferedStreamDestroy + 44 (UpdateBrainLibrary.dylib + 1588260) [0x101317c24]
+                                                    1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                      1    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                        1    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                          1    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                            1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                            4    patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                              4    OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                                4    ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                  4    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                    3    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                    1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894]), e-core>
+                                            1    patchApplyEntryProc + 1992 (UpdateBrainLibrary.dylib + 1694176) [0x1013319e0]
+                                              1    __rename + 8 (libsystem_kernel.dylib + 18552) [0x188130878]
+                                                1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                        30   enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                          16   patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                            16   BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                              14   BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                                14   OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                  14   MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                    14   OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                      14   ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                        14   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                          13   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                                          1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894]), e-core>
+                                              1    BXPatch5StreamWithFlags + 1924 (UpdateBrainLibrary.dylib + 1619360) [0x10131f5a0]
+                                                1    OBufferedStreamDestroy + 44 (UpdateBrainLibrary.dylib + 1588260) [0x101317c24]
+                                                  1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                    1    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                      1    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                        1    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                          1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894]), e-core>
+                                              1    BXPatch5StreamWithFlags + 1864 (UpdateBrainLibrary.dylib + 1619300) [0x10131f564]
+                                                1    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                  1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                    1    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                      1    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                        1    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                          1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                          11   patchApplyEntryProc + 1940 (UpdateBrainLibrary.dylib + 1694124) [0x1013319ac]
+                                            11   OArchiveFileStreamDestroyEx + 104 (UpdateBrainLibrary.dylib + 1586596) [0x1013175a4]
+                                              11   ParallelCompressionAFSCStreamClose + 316 (UpdateBrainLibrary.dylib + 1598376) [0x10131a3a8]
+                                                11   fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                  11   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                          2    patchApplyEntryProc + 1992 (UpdateBrainLibrary.dylib + 1694176) [0x1013319e0]
+                                            2    __rename + 8 (libsystem_kernel.dylib + 18552) [0x188130878]
+                                              2    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                          1    patchApplyEntryProc + 824 (UpdateBrainLibrary.dylib + 1693008) [0x101331550]
+                                            1    __unlink + 8 (libsystem_kernel.dylib + 19608) [0x188130c98]
+                                              1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                                      1    enumerateTree_rec + 732 (UpdateBrainLibrary.dylib + 1575152) [0x1013148f0]
+                                        1    patchApplyEntryProc + 1928 (UpdateBrainLibrary.dylib + 1694112) [0x1013319a0]
+                                          1    BXPatch5FileWithFlags + 280 (UpdateBrainLibrary.dylib + 1620744) [0x10131fb08]
+                                            1    BXPatch5StreamWithFlags + 1744 (UpdateBrainLibrary.dylib + 1619180) [0x10131f4ec]
+                                              1    OBufferedStreamWrite + 112 (UpdateBrainLibrary.dylib + 1588416) [0x101317cc0]
+                                                1    MemBufferFlushToOStream + 84 (UpdateBrainLibrary.dylib + 1697236) [0x1013325d4]
+                                                  1    OArchiveFileStreamWrite + 156 (UpdateBrainLibrary.dylib + 1587132) [0x1013177bc]
+                                                    1    ParallelCompressionAFSCStreamWrite + 152 (UpdateBrainLibrary.dylib + 1597564) [0x10131a07c]
+                                                      1    fsetxattr + 8 (libsystem_kernel.dylib + 25236) [0x188132294]
+                                                        1    <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+                            12   prepare_snapshot + 660 (UpdateBrainLibrary.dylib + 395156) [0x1011f4794]
+                              12   delete_obsolete_paths + 96 (UpdateBrainLibrary.dylib + 113808) [0x1011afc90]
+                                12   ParallelPatchRemoveFiles + 1140 (UpdateBrainLibrary.dylib + 1706020) [0x101334824]
+                                  12   __unlink + 8 (libsystem_kernel.dylib + 19608) [0x188130c98]
+                                    12   <on behalf of UNKNOWN [561] (originated by UNKNOWN [17894])>
+
+  Binary Images:
+           0x100270000 -        0x10027bfff  com.apple.MobileSoftwareUpdate.UpdateBrainService 1.0 (1) <56C50F76-F5A3-3379-87BF-9BBC22EA8D9F>  /Volumes/VOLUME/*/com.apple.MobileSoftwareUpdate.UpdateBrainService
+           0x101194000 -        0x1015d7fff  UpdateBrainLibrary.dylib (2422.101.1)                     <F0DCDF7A-0054-3ADE-8663-98745600F36E>  /Volumes/VOLUME/*/UpdateBrainLibrary.dylib
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)                              <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                       <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                        <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x197c14000 -        0x197c1e6ff  libcopyfile.dylib (230.0.1.0.1)                           <4EBDFB06-9F51-3FEF-A4D8-B1AFB9D0E823>  /usr/lib/system/libcopyfile.dylib
+
+
+Powerstats for:   IntelligencePlatformComputeService (IntelligencePlatformComputeService)
+UUID:             2A211ADA-A296-34C4-8F89-813DD0E98030
+Path:             /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService
+Identifier:       com.apple.intelligenceplatform.IntelligencePlatformComputeService
+Version:          1.0 (200.6)
+Build Version:    1010
+Project Name:     Biome_leafnodes
+Source Version:   200006000000000
+Resource Coalition: 55 samples "com.apple.BiomeAgent"(597)
+Architecture:     arm64e
+Start time:       2026-04-14 16:58:44.180 -0400
+End time:         2026-04-14 16:59:24.951 -0400
+Num samples:      55 (6%)
+Primary state:    55 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    55 samples Idle, 0 samples Active
+Power Source:     0 samples on Battery, 55 samples on AC
+  55  completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*) + 0 (libswift_Concurrency.dylib + 447260) [0x2875e331c]
+    55  ??? (IntelligencePlatformCore + 466128) [0x25856fcd0]
+      55  ??? (IntelligencePlatformCore + 459060) [0x25856e134]
+        55  ??? (IntelligencePlatformCore + 463584) [0x25856f2e0]
+          55  ??? (IntelligencePlatformCore + 8628392) [0x258d388a8]
+            55  ??? (IntelligencePlatformCore + 466128) [0x25856fcd0]
+              55  ??? (IntelligencePlatformCore + 8633900) [0x258d39e2c]
+                55  ??? (IntelligencePlatformCore + 8967932) [0x258d8b6fc]
+                  55  ??? (IntelligencePlatformCore + 647724) [0x25859c22c]
+                    55  ??? (IntelligencePlatformCore + 8111408) [0x258cba530]
+                      55  ??? (IntelligencePlatformCore + 8112316) [0x258cba8bc]
+                        55  ??? (IntelligencePlatformCore + 5012524) [0x2589c5c2c]
+                          52  ??? (IntelligencePlatformCore + 3752748) [0x25889232c]
+                            52  ??? (GRDBInternal + 47448) [0x24fe7a958]
+                              52  ??? (GRDBInternal + 1006204) [0x24ff64a7c]
+                                52  ??? (GRDBInternal + 1006236) [0x24ff64a9c]
+                                  52  ??? (GRDBInternal + 1032608) [0x24ff6b1a0]
+                                    52  OS_dispatch_queue.sync<A>(execute:) + 64 (libswiftDispatch.dylib + 25528) [0x1a1e3c3b8]
+                                      52  OS_dispatch_queue.asyncAndWait<A>(execute:) + 144 (libswiftDispatch.dylib + 25680) [0x1a1e3c450]
+                                        52  OS_dispatch_queue._syncHelper<A>(fn:execute:rescue:) + 400 (libswiftDispatch.dylib + 22836) [0x1a1e3b934]
+                                          52  partial apply for implicit closure #2 in implicit closure #1 in OS_dispatch_queue.sync<A>(execute:) + 76 (libswiftDispatch.dylib + 32040) [0x1a1e3dd28]
+                                            52  implicit closure #2 in implicit closure #1 in OS_dispatch_queue.asyncAndWait<A>(execute:) + 192 (libswiftDispatch.dylib + 25920) [0x1a1e3c540]
+                                              52  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x187fc2940]
+                                                52  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                                  52  thunk for @escaping @callee_guaranteed () -> () + 28 (libswiftDispatch.dylib + 6252) [0x1a1e3786c]
+                                                    52  partial apply for thunk for @callee_guaranteed () -> () + 28 (libswiftDispatch.dylib + 35168) [0x1a1e3e960]
+                                                      52  closure #1 in closure #1 in OS_dispatch_queue._syncHelper<A>(fn:execute:rescue:) + 192 (libswiftDispatch.dylib + 23336) [0x1a1e3bb28]
+                                                        52  partial apply for thunk for @callee_guaranteed () -> (@out A, @error @owned Error) + 16 (libswiftDispatch.dylib + 35388) [0x1a1e3ea3c]
+                                                          52  partial apply for thunk for @callee_guaranteed () -> (@out A, @error @owned Error) + 28 (libswiftDispatch.dylib + 35208) [0x1a1e3e988]
+                                                            52  ??? (GRDBInternal + 1038044) [0x24ff6c6dc]
+                                                              52  ??? (GRDBInternal + 1035944) [0x24ff6bea8]
+                                                                52  ??? (GRDBInternal + 48208) [0x24fe7ac50]
+                                                                  52  ??? (GRDBInternal + 47976) [0x24fe7ab68]
+                                                                    47  ??? (GRDBInternal + 1156508) [0x24ff8959c]
+                                                                      47  ??? (GRDBInternal + 65308) [0x24fe7ef1c]
+                                                                        47  ??? (GRDBInternal + 65108) [0x24fe7ee54]
+                                                                          47  ??? (GRDBInternal + 65148) [0x24fe7ee7c]
+                                                                            47  ??? (GRDBInternal + 49268) [0x24fe7b074]
+                                                                              47  ??? (IntelligencePlatformCore + 8141880) [0x258cc1c38]
+                                                                                46  ??? (IntelligencePlatformCore + 8118488) [0x258cbc0d8]
+                                                                                  46  ??? (IntelligencePlatformCore + 8119624) [0x258cbc548]
+                                                                                    46  ??? (IntelligencePlatformCore + 8121448) [0x258cbcc68]
+                                                                                      46  ??? (IntelligencePlatformCore + 8122604) [0x258cbd0ec]
+                                                                                        42  ??? (IntelligencePlatformCore + 8138128) [0x258cc0d90]
+                                                                                          42  ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                                            42  sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                              16  sqlite3VdbeExec + 17476 (libsqlite3.dylib + 235052) [0x1900bc62c]
+                                                                                                15  sqlite3BtreeInsert + 2544 (libsqlite3.dylib + 369952) [0x1900dd520]
+                                                                                                  15  subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                    15  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                      15  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                1   sqlite3BtreeInsert + 3148 (libsqlite3.dylib + 370556) [0x1900dd77c]
+                                                                                                  1   balance + 7588 (libsqlite3.dylib + 364592) [0x1900dc030]
+                                                                                                    1   subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                      1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                        1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                              15  sqlite3VdbeExec + 23192 (libsqlite3.dylib + 240768) [0x1900bdc80]
+                                                                                                11  sqlite3BtreeDelete + 1156 (libsqlite3.dylib + 354472) [0x1900d98a8]
+                                                                                                  11  subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                    11  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                      11  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                3   sqlite3BtreeDelete + 1316 (libsqlite3.dylib + 354632) [0x1900d9948]
+                                                                                                  3   balance + 9744 (libsqlite3.dylib + 366748) [0x1900dc89c]
+                                                                                                    3   freePage2 + 600 (libsqlite3.dylib + 465696) [0x1900f4b20]
+                                                                                                      3   ptrmapPut + 364 (libsqlite3.dylib + 458292) [0x1900f2e34]
+                                                                                                        3   subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                          3   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                            3   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                1   sqlite3BtreeDelete + 1876 (libsqlite3.dylib + 355192) [0x1900d9b78]
+                                                                                                  1   subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                    1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                      1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                              11  sqlite3VdbeExec + 25812 (libsqlite3.dylib + 243388) [0x1900be6bc]
+                                                                                                11  sqlite3BtreeInsert + 2564 (libsqlite3.dylib + 369972) [0x1900dd534]
+                                                                                                  11  subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                    11  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                      11  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                        4   ??? (IntelligencePlatformCore + 8138200) [0x258cc0dd8]
+                                                                                          2   ??? (IntelligencePlatformCore + 8140628) [0x258cc1754]
+                                                                                            2   ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                                              2   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                                2   sqlite3VdbeExec + 11420 (libsqlite3.dylib + 228996) [0x1900bae84]
+                                                                                                  2   sqlite3BtreeIndexMoveto + 1036 (libsqlite3.dylib + 828972) [0x19014d62c]
+                                                                                                    2   getAndInitPage + 116 (libsqlite3.dylib + 845012) [0x1901514d4]
+                                                                                                      2   getPageNormal + 276 (libsqlite3.dylib + 777312) [0x190140c60]
+                                                                                                        1   pagerStress + 292 (libsqlite3.dylib + 850544) [0x190152a70]
+                                                                                                          1   pagerWalFrames + 1140 (libsqlite3.dylib + 790908) [0x19014417c]
+                                                                                                            1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                              1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                        1   pagerStress + 108 (libsqlite3.dylib + 850360) [0x1901529b8]
+                                                                                                          1   subjournalPageIfRequired + 696 (libsqlite3.dylib + 786140) [0x190142edc]
+                                                                                                            1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                              1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                          1   ??? (IntelligencePlatformCore + 8140508) [0x258cc16dc]
+                                                                                            1   ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                                              1   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                                1   sqlite3VdbeExec + 16500 (libsqlite3.dylib + 234076) [0x1900bc25c]
+                                                                                                  1   sqlite3BtreeDelete + 1316 (libsqlite3.dylib + 354632) [0x1900d9948]
+                                                                                                    1   balance + 1880 (libsqlite3.dylib + 358884) [0x1900da9e4]
+                                                                                                      1   getAndInitPage + 116 (libsqlite3.dylib + 845012) [0x1901514d4]
+                                                                                                        1   getPageNormal + 276 (libsqlite3.dylib + 777312) [0x190140c60]
+                                                                                                          1   pagerStress + 292 (libsqlite3.dylib + 850544) [0x190152a70]
+                                                                                                            1   pagerWalFrames + 1140 (libsqlite3.dylib + 790908) [0x19014417c]
+                                                                                                              1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                                1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                          1   ??? (IntelligencePlatformCore + 8140380) [0x258cc165c]
+                                                                                            1   ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                                              1   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                                1   sqlite3VdbeExec + 23192 (libsqlite3.dylib + 240768) [0x1900bdc80]
+                                                                                                  1   sqlite3BtreeDelete + 1316 (libsqlite3.dylib + 354632) [0x1900d9948]
+                                                                                                    1   balance + 1880 (libsqlite3.dylib + 358884) [0x1900da9e4]
+                                                                                                      1   getAndInitPage + 116 (libsqlite3.dylib + 845012) [0x1901514d4]
+                                                                                                        1   getPageNormal + 276 (libsqlite3.dylib + 777312) [0x190140c60]
+                                                                                                          1   pagerStress + 292 (libsqlite3.dylib + 850544) [0x190152a70]
+                                                                                                            1   pagerWalFrames + 1140 (libsqlite3.dylib + 790908) [0x19014417c]
+                                                                                                              1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                                1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                1   ??? (IntelligencePlatformCore + 8118972) [0x258cbc2bc]
+                                                                                  1   ??? (IntelligencePlatformCore + 7244296) [0x258be6a08]
+                                                                                    1   ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                                      1   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                        1   sqlite3VdbeExec + 11420 (libsqlite3.dylib + 228996) [0x1900bae84]
+                                                                                          1   sqlite3BtreeIndexMoveto + 1036 (libsqlite3.dylib + 828972) [0x19014d62c]
+                                                                                            1   getAndInitPage + 116 (libsqlite3.dylib + 845012) [0x1901514d4]
+                                                                                              1   getPageNormal + 276 (libsqlite3.dylib + 777312) [0x190140c60]
+                                                                                                1   pagerStress + 292 (libsqlite3.dylib + 850544) [0x190152a70]
+                                                                                                  1   pagerWalFrames + 1140 (libsqlite3.dylib + 790908) [0x19014417c]
+                                                                                                    1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                      1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                    5   ??? (GRDBInternal + 1156668) [0x24ff8963c]
+                                                                      5   ??? (GRDBInternal + 1163904) [0x24ff8b280]
+                                                                        5   ??? (GRDBInternal + 985676) [0x24ff5fa4c]
+                                                                          5   ??? (GRDBInternal + 987644) [0x24ff601fc]
+                                                                            5   ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                              4   sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                                4   sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                                  4   sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                                    4   sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                                      4   sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                                        4   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                          4   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                              1   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                1   sqlite3VdbeExec + 53668 (libsqlite3.dylib + 271244) [0x1900c538c]
+                                                                                  1   sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                                    1   vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                                      1   sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                        1   sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                          1   pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                            1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                              1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                          3   ??? (IntelligencePlatformCore + 3752892) [0x2588923bc]
+                            3   ??? (IntelligencePlatformCore + 2611056) [0x25877b770]
+                              3   ??? (IntelligencePlatformCore + 2600220) [0x258778d1c]
+                                3   ??? (IntelligencePlatformCore + 2597372) [0x2587781fc]
+                                  3   ??? (GRDBInternal + 1006236) [0x24ff64a9c]
+                                    3   ??? (GRDBInternal + 1032608) [0x24ff6b1a0]
+                                      3   OS_dispatch_queue.sync<A>(execute:) + 64 (libswiftDispatch.dylib + 25528) [0x1a1e3c3b8]
+                                        3   OS_dispatch_queue.asyncAndWait<A>(execute:) + 144 (libswiftDispatch.dylib + 25680) [0x1a1e3c450]
+                                          3   OS_dispatch_queue._syncHelper<A>(fn:execute:rescue:) + 400 (libswiftDispatch.dylib + 22836) [0x1a1e3b934]
+                                            3   partial apply for implicit closure #2 in implicit closure #1 in OS_dispatch_queue.sync<A>(execute:) + 76 (libswiftDispatch.dylib + 32040) [0x1a1e3dd28]
+                                              3   implicit closure #2 in implicit closure #1 in OS_dispatch_queue.asyncAndWait<A>(execute:) + 192 (libswiftDispatch.dylib + 25920) [0x1a1e3c540]
+                                                3   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x187fc2940]
+                                                  3   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                                    3   thunk for @escaping @callee_guaranteed () -> () + 28 (libswiftDispatch.dylib + 6252) [0x1a1e3786c]
+                                                      3   partial apply for thunk for @callee_guaranteed () -> () + 28 (libswiftDispatch.dylib + 35168) [0x1a1e3e960]
+                                                        3   closure #1 in closure #1 in OS_dispatch_queue._syncHelper<A>(fn:execute:rescue:) + 192 (libswiftDispatch.dylib + 23336) [0x1a1e3bb28]
+                                                          3   partial apply for thunk for @callee_guaranteed () -> (@out A, @error @owned Error) + 16 (libswiftDispatch.dylib + 35388) [0x1a1e3ea3c]
+                                                            3   partial apply for thunk for @callee_guaranteed () -> (@out A, @error @owned Error) + 28 (libswiftDispatch.dylib + 35208) [0x1a1e3e988]
+                                                              3   ??? (GRDBInternal + 1038044) [0x24ff6c6dc]
+                                                                3   ??? (GRDBInternal + 1035944) [0x24ff6bea8]
+                                                                  3   ??? (IntelligencePlatformCore + 2601404) [0x2587791bc]
+                                                                    3   ??? (IntelligencePlatformCore + 2601316) [0x258779164]
+                                                                      3   ??? (GRDBInternal + 985676) [0x24ff5fa4c]
+                                                                        3   ??? (GRDBInternal + 987644) [0x24ff601fc]
+                                                                          3   ??? (GRDBInternal + 1105828) [0x24ff7cfa4]
+                                                                            2   sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                              2   sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                                2   sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                                  2   sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                                    2   sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                                      2   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                        2   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                            1   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                              1   sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                                                1   sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                                  1   vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                                    1   sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                      1   sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                        1   pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                          1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                            1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+
+  Binary Images:
+           0x102f00000 -                ???  com.apple.intelligenceplatform.IntelligencePlatformComputeService 1.0 (200.6) <2A211ADA-A296-34C4-8F89-813DD0E98030>  /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)                                                  <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                                           <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x190083000 -        0x19026a3f3  libsqlite3.dylib (381)                                                        <4B2A53D8-FDF5-3D5E-8FDE-3D87C905D5CB>  /usr/lib/libsqlite3.dylib
+           0x1a1e36000 -        0x1a1e4cf90  libswiftDispatch.dylib (56)                                                   <078361EC-4DAA-33B3-B150-0A44C3E77CDD>  /usr/lib/swift/libswiftDispatch.dylib
+           0x24fe6f000 -        0x24fffb7a2  com.apple.GRDB.GRDBInternal 1.0 (13)                                          <DDE19C0C-FB1D-3383-842B-963002437939>  /System/Library/PrivateFrameworks/GRDBInternal.framework/Versions/A/GRDBInternal
+           0x2584fe000 -        0x2590e225f  com.apple.intelligenceplatform.IntelligencePlatformCore 1.0 (155.13)          <0B52A85A-3D15-3CA5-A460-EB54DB0B25C1>  /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/IntelligencePlatformCore
+           0x287576000 -        0x2875ff71f  libswift_Concurrency.dylib (6.2.4.1.4)                                        <9910770A-7FB2-36CC-8370-971A86578FD7>  /usr/lib/swift/libswift_Concurrency.dylib
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 18000.101.7, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-300.22 "MTK_driverkit-300.22" Apr  5 2026 21:09:12
+IO80211_driverkit-1555.23 "IO80211_driverkit-1555.23" Apr  5 2026 21:03:59
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

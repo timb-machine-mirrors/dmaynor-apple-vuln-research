@@ -1,0 +1,317 @@
+Date/Time:        2026-04-14 16:47:50.922 -0400
+End time:         2026-04-14 16:56:35.501 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 3C46349E-6EF4-461F-99EF-4613BC69BF96
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x187c94000, slide 0x7c94000
+
+Command:          com.apple.MobileSoftwareUpdate.UpdateBrainService
+Path:             /Volumes/VOLUME/*/com.apple.MobileSoftwareUpdate.UpdateBrainService
+Identifier:       com.apple.MobileSoftwareUpdate.UpdateBrainService
+Version:          1.0 (1)
+Build Version:    52
+Product Build Version: 25E253
+Project Name:     UpdateBrainAsset
+Source Version:   2422101001000000
+Resource Coalition: "com.apple.mobile.softwareupdated"(255)
+On Behalf Of:     198 samples softwareupdated [561] (198 samples originated by UNKNOWN [17894])
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              78004
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.50 MB of file backed memory dirtied over 525 seconds (4093.76 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.50 MB
+Writes duration:  525s
+Duration:         524.58s
+Duration Sampled: 520.70s (event starts 3.87s before samples)
+Steps:            1045 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 9.74% (522.98 MB / 5369.62 MB)
+
+Time Since Boot:  1718353s
+Time Awake Since Boot: 202710s
+Time Since Wake:  918s
+
+Total CPU Time:   211.283s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  233.69 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 49.26% (59751/121293)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  198  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+  198  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+  198  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+  198  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x187fc4fc8]
+  198  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x187fb6d58]
+  198  _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x187fb76e4]
+  198  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+  198  _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x187fc24d0]
+  197  __UpdateBrainService_event_handler_block_invoke_2 + 308 (UpdateBrainLibrary.dylib + 313316) [0x1011e07e4]
+  197  handle_message + 292 (UpdateBrainLibrary.dylib + 383460) [0x1011f19e4]
+  197  handle_MSUPrepareUpdate + 576 (UpdateBrainLibrary.dylib + 316828) [0x1011e159c]
+  155  handle_MSUPrepareUpdate_impl + 3660 (UpdateBrainLibrary.dylib + 302236) [0x1011ddc9c]
+  115  MSUPrepareUpdate_server + 3868 (UpdateBrainLibrary.dylib + 355888) [0x1011eae30]
+  115  stage_splat_boot_objects_in_preboot + 32 (UpdateBrainLibrary.dylib + 122784) [0x1011b1fa0]
+  115  _stage_splat_boot_objects_in_preboot + 1112 (UpdateBrainLibrary.dylib + 123948) [0x1011b242c]
+  115  ramrod_splat_install + 1648 (UpdateBrainLibrary.dylib + 1134996) [0x1012a9194]
+  115  ___stage_splat_boot_objects_in_preboot_block_invoke + 1244 (UpdateBrainLibrary.dylib + 131240) [0x1011b40a8]
+  115  _apply_image_patch + 376 (UpdateBrainLibrary.dylib + 125988) [0x1011b2c24]
+  115  ParallelPatchApplyImagePatch + 1268 (UpdateBrainLibrary.dylib + 1685588) [0x10132f854]
+  86   RawImagePatchInternal + 3444 (UpdateBrainLibrary.dylib + 1523852) [0x10130808c]
+  86   ForkOutputStreamWrite + 1432 (UpdateBrainLibrary.dylib + 1652960) [0x1013278e0]
+  86   SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+  86   aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+  86   cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+  86   cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+  86   pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+
+
+Powerstats for:   com.apple.MobileSoftwareUpdate.UpdateBrainService (com.apple.MobileSoftwareUpdate.UpdateBrainService) [78004]
+UUID:             56C50F76-F5A3-3379-87BF-9BBC22EA8D9F
+Path:             /Volumes/VOLUME/*/com.apple.MobileSoftwareUpdate.UpdateBrainService
+Identifier:       com.apple.MobileSoftwareUpdate.UpdateBrainService
+Version:          1.0 (1)
+Build Version:    52
+Product Build Version: 25E253
+Project Name:     UpdateBrainAsset
+Source Version:   2422101001000000
+Resource Coalition: 198 samples "com.apple.mobile.softwareupdated"(255)
+On Behalf Of:     198 samples softwareupdated [561] (198 samples originated by UNKNOWN [17894])
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              0
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        13.44 MB -> 74.44 MB (+61 MB) (max 92.94 MB )
+Pageins:          33480 pages
+Start time:       2026-04-14 16:54:08.809 -0400
+End time:         2026-04-14 16:56:35.491 -0400
+Num samples:      198 (19%)
+Num threads:      2
+Primary state:    198 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 198 samples Active
+Power Source:     0 samples on Battery, 198 samples on AC
+  198  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    198  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+      198  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+        198  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x187fc4fc8]
+          198  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x187fb6d58]
+            198  _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x187fb76e4]
+              198  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                198  _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x187fc24d0]
+                  197  __UpdateBrainService_event_handler_block_invoke_2 + 308 (UpdateBrainLibrary.dylib + 313316) [0x1011e07e4]
+                    197  handle_message + 292 (UpdateBrainLibrary.dylib + 383460) [0x1011f19e4]
+                      197  handle_MSUPrepareUpdate + 576 (UpdateBrainLibrary.dylib + 316828) [0x1011e159c]
+                        155  handle_MSUPrepareUpdate_impl + 3660 (UpdateBrainLibrary.dylib + 302236) [0x1011ddc9c]
+                          115  MSUPrepareUpdate_server + 3868 (UpdateBrainLibrary.dylib + 355888) [0x1011eae30]
+                            115  stage_splat_boot_objects_in_preboot + 32 (UpdateBrainLibrary.dylib + 122784) [0x1011b1fa0]
+                              115  _stage_splat_boot_objects_in_preboot + 1112 (UpdateBrainLibrary.dylib + 123948) [0x1011b242c]
+                                115  ramrod_splat_install + 1648 (UpdateBrainLibrary.dylib + 1134996) [0x1012a9194]
+                                  115  ___stage_splat_boot_objects_in_preboot_block_invoke + 1244 (UpdateBrainLibrary.dylib + 131240) [0x1011b40a8]
+                                    115  _apply_image_patch + 376 (UpdateBrainLibrary.dylib + 125988) [0x1011b2c24]
+                                      115  ParallelPatchApplyImagePatch + 1268 (UpdateBrainLibrary.dylib + 1685588) [0x10132f854]
+                                        86   RawImagePatchInternal + 3444 (UpdateBrainLibrary.dylib + 1523852) [0x10130808c]
+                                          86   ForkOutputStreamWrite + 1432 (UpdateBrainLibrary.dylib + 1652960) [0x1013278e0]
+                                            86   SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+                                              86   aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+                                                86   cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+                                                  86   cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+                                                    86   pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                                                      86   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                        29   RawImagePatchInternal + 3936 (UpdateBrainLibrary.dylib + 1524344) [0x101308278]
+                                          29   ForkOutputStreamWrite + 1432 (UpdateBrainLibrary.dylib + 1652960) [0x1013278e0]
+                                            29   SegmentStreamPWrite + 172 (UpdateBrainLibrary.dylib + 1533116) [0x10130a4bc]
+                                              29   aaCacheStreamPWrite + 100 (UpdateBrainLibrary.dylib + 1668708) [0x10132b664]
+                                                29   cachePageGet + 252 (UpdateBrainLibrary.dylib + 1669828) [0x10132bac4]
+                                                  29   cachePageEvict + 160 (UpdateBrainLibrary.dylib + 1670528) [0x10132bd80]
+                                                    29   pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                                                      29   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                          40   MSUPrepareUpdate_server + 748 (UpdateBrainLibrary.dylib + 352768) [0x1011ea200]
+                            40   _personalize_with_options + 2420 (UpdateBrainLibrary.dylib + 258280) [0x1011d30e8]
+                              40   personalize_boot_bundle + 2960 (UpdateBrainLibrary.dylib + 187604) [0x1011c1cd4]
+                                40   AMAuthInstallBundlePersonalizeWithRecoveryOS + 672 (UpdateBrainLibrary.dylib + 2484124) [0x1013f279c]
+                                  40   AMAuthInstallBundlePersonalizePartialWithRecoveryOS + 2452 (UpdateBrainLibrary.dylib + 2474044) [0x1013f003c]
+                                    40   _AMAuthInstallBundlePopulatePersonalizedBundle + 3180 (UpdateBrainLibrary.dylib + 825192) [0x10125d768]
+                                      37   AMAuthInstallApImg4StitchData + 360 (UpdateBrainLibrary.dylib + 2429176) [0x1013e50f8]
+                                        37   _AMAuthInstallApImg4StitchToURL + 292 (UpdateBrainLibrary.dylib + 799180) [0x1012571cc]
+                                          37   _WriteStreamIntoFile + 92 (UpdateBrainLibrary.dylib + 799664) [0x1012573b0]
+                                            37   fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                              37   __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                                37   _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                  37   __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                    37   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                      3    AMAuthInstallApImg4StitchData + 248 (UpdateBrainLibrary.dylib + 2429064) [0x1013e5088]
+                                        3    _AMAuthInstallApImg4StitchToURL + 292 (UpdateBrainLibrary.dylib + 799180) [0x1012571cc]
+                                          3    _WriteCFDataIntoFile + 64 (UpdateBrainLibrary.dylib + 799544) [0x101257338]
+                                            3    fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                              3    __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                                3    _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                  3    __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                    3    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                        42   handle_MSUPrepareUpdate_impl + 3548 (UpdateBrainLibrary.dylib + 302124) [0x1011ddc2c]
+                          42   -[MSUSFRInstaller prepareUpdate:path:options:progress:error:] + 1104 (UpdateBrainLibrary.dylib + 412336) [0x1011f8ab0]
+                            42   handle_MSUPrepareUpdate_impl + 3660 (UpdateBrainLibrary.dylib + 302236) [0x1011ddc9c]
+                              42   MSUPrepareUpdate_server + 748 (UpdateBrainLibrary.dylib + 352768) [0x1011ea200]
+                                42   _personalize_with_options + 2420 (UpdateBrainLibrary.dylib + 258280) [0x1011d30e8]
+                                  42   personalize_boot_bundle + 2960 (UpdateBrainLibrary.dylib + 187604) [0x1011c1cd4]
+                                    42   AMAuthInstallBundlePersonalizeWithRecoveryOS + 672 (UpdateBrainLibrary.dylib + 2484124) [0x1013f279c]
+                                      42   AMAuthInstallBundlePersonalizePartialWithRecoveryOS + 2452 (UpdateBrainLibrary.dylib + 2474044) [0x1013f003c]
+                                        40   _AMAuthInstallBundlePopulatePersonalizedBundle + 3180 (UpdateBrainLibrary.dylib + 825192) [0x10125d768]
+                                          36   AMAuthInstallApImg4StitchData + 360 (UpdateBrainLibrary.dylib + 2429176) [0x1013e50f8]
+                                            36   _AMAuthInstallApImg4StitchToURL + 292 (UpdateBrainLibrary.dylib + 799180) [0x1012571cc]
+                                              36   _WriteStreamIntoFile + 92 (UpdateBrainLibrary.dylib + 799664) [0x1012573b0]
+                                                36   fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                                  34   __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                                    34   _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                      34   __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                        34   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                                  2    __sfvwrite + 224 (libsystem_c.dylib + 19376) [0x187fffbb0]
+                                                    2    __sflush + 232 (libsystem_c.dylib + 66532) [0x18800b3e4]
+                                                      2    _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                        2    __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                          2    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                          4    AMAuthInstallApImg4StitchData + 248 (UpdateBrainLibrary.dylib + 2429064) [0x1013e5088]
+                                            4    _AMAuthInstallApImg4StitchToURL + 292 (UpdateBrainLibrary.dylib + 799180) [0x1012571cc]
+                                              4    _WriteCFDataIntoFile + 64 (UpdateBrainLibrary.dylib + 799544) [0x101257338]
+                                                4    fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                                  4    __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                                    4    _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                      4    __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                        4    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                        2    _AMAuthInstallBundlePopulatePersonalizedBundle + 3212 (UpdateBrainLibrary.dylib + 825224) [0x10125d788]
+                                          2    AMAuthInstallApImg4StitchRestoreInfoWithAMAI + 508 (UpdateBrainLibrary.dylib + 800252) [0x1012575fc]
+                                            2    AMAuthInstallSupportWriteDataToFileURL + 112 (UpdateBrainLibrary.dylib + 2555700) [0x101403f34]
+                                              2    _AMSupportPlatformWriteDataToFileURLInternal + 124 (UpdateBrainLibrary.dylib + 940304) [0x101279910]
+                                                2    fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                                  2    __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                                    2    _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                      2    __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                        2    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                  1    __UpdateBrainService_event_handler_block_invoke_2 + 64 (UpdateBrainLibrary.dylib + 313072) [0x1011e06f0]
+                    1    logfunction + 32 (UpdateBrainLibrary.dylib + 319900) [0x1011e219c]
+                      1    logfunctionv + 516 (UpdateBrainLibrary.dylib + 319692) [0x1011e20cc]
+                        1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                          1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+
+  Binary Images:
+           0x100270000 -        0x10027bfff  com.apple.MobileSoftwareUpdate.UpdateBrainService 1.0 (1) <56C50F76-F5A3-3379-87BF-9BBC22EA8D9F>  /Volumes/VOLUME/*/com.apple.MobileSoftwareUpdate.UpdateBrainService
+           0x101194000 -        0x1015d7fff  UpdateBrainLibrary.dylib (2422.101.1)                     <F0DCDF7A-0054-3ADE-8663-98745600F36E>  /Volumes/VOLUME/*/UpdateBrainLibrary.dylib
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)                              <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x187ffb000 -        0x18807d047  libsystem_c.dylib (1725.40.4)                             <EB569350-0696-3397-838E-0344948107C0>  /usr/lib/system/libsystem_c.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                       <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                        <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   com.apple.StreamingUnzipService.privileged (com.apple.StreamingUnzipService.privileged)
+UUID:             95B97AFD-8CDE-3CE7-8B48-F1AF9216A7F5
+Path:             /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/XPCServices/com.apple.StreamingUnzipService.privileged.xpc/Contents/MacOS/com.apple.StreamingUnzipService.privileged
+Identifier:       com.apple.StreamingUnzipService.privileged
+Version:          1.0 (1)
+Build Version:    5230
+Project Name:     StreamingZip
+Source Version:   249000000000000
+Resource Coalition: 782 samples "com.apple.nsurlsessiond_privileged"(383)
+On Behalf Of:     782 samples UNKNOWN [413] (782 samples originated by UNKNOWN [17894])
+Architecture:     arm64e
+Start time:       2026-04-14 16:51:42.043 -0400
+End time:         2026-04-14 16:54:07.808 -0400
+Num samples:      782 (75%)
+Primary state:    782 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 782 samples Active
+Power Source:     0 samples on Battery, 782 samples on AC
+  782  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    660  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+      660  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+        660  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+          660  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+            660  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+              660  _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x187fd0104]
+                660  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+                  660  _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x187fcf39c]
+                    660  _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x187fccb1c]
+                      660  _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x187e4df80]
+                        660  _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x187e4f6f0]
+                          660  message_handler + 152 (Foundation + 66476) [0x189a123ac]
+                            660  message_handler_message + 88 (Foundation + 12046720) [0x18a57f180]
+                              660  -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1664 (Foundation + 12040648) [0x18a57d9c8]
+                                660  __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT_S2__ + 16 (Foundation + 187144) [0x189a2fb08]
+                                  660  ??? (com.apple.StreamingUnzipService.privileged + 21316) [0x102039344]
+                                    660  -[NSData(NSData) enumerateByteRangesUsingBlock:] + 120 (Foundation + 9990268) [0x18a38907c]
+                                      660  ??? (com.apple.StreamingUnzipService.privileged + 22084) [0x102039644]
+                                        450  ??? (com.apple.StreamingUnzipService.privileged + 34868) [0x10203c834]
+                                          450  ??? (com.apple.StreamingUnzipService.privileged + 74168) [0x1020461b8]
+                                            450  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                              376  <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894])>
+                                              74   <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894]), p-core>
+                                        210  ??? (com.apple.StreamingUnzipService.privileged + 34524) [0x10203c6dc]
+                                          210  ??? (com.apple.StreamingUnzipService.privileged + 74168) [0x1020461b8]
+                                            210  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                              172  <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894]), p-core>
+                                              38   <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894])>
+    122  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+      122  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+        122  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x187fc4fc8]
+          120  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x187fb6d58]
+            120  _dispatch_continuation_pop + 728 (libdispatch.dylib + 26472) [0x187fb7768]
+              120  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                120  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x187fb2b5c]
+                  120  ??? (com.apple.StreamingUnzipService.privileged + 82704) [0x102048310]
+                    120  ??? (com.apple.StreamingUnzipService.privileged + 78780) [0x1020473bc]
+                      120  ??? (com.apple.StreamingUnzipService.privileged + 79516) [0x10204769c]
+                        120  ??? (com.apple.StreamingUnzipService.privileged + 74168) [0x1020461b8]
+                          120  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                            68   <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894])>
+                            52   <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894]), p-core>
+          2    _dispatch_async_redirect_invoke + 764 (libdispatch.dylib + 24080) [0x187fb6e10]
+            2    _dispatch_continuation_pop + 728 (libdispatch.dylib + 26472) [0x187fb7768]
+              2    _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                2    _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x187fb2b5c]
+                  2    ??? (com.apple.StreamingUnzipService.privileged + 82704) [0x102048310]
+                    2    ??? (com.apple.StreamingUnzipService.privileged + 78780) [0x1020473bc]
+                      1    ??? (com.apple.StreamingUnzipService.privileged + 79516) [0x10204769c]
+                        1    ??? (com.apple.StreamingUnzipService.privileged + 74168) [0x1020461b8]
+                          1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                            1    <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894])>
+                      1    ??? (com.apple.StreamingUnzipService.privileged + 79336) [0x1020475e8]
+                        1    ??? (com.apple.StreamingUnzipService.privileged + 75860) [0x102046854]
+                          1    ??? (com.apple.StreamingUnzipService.privileged + 73576) [0x102045f68]
+                            1    ??? (com.apple.StreamingUnzipService.privileged + 69760) [0x102045080]
+                              1    __open + 8 (libsystem_kernel.dylib + 5764) [0x18812d684]
+                                1    <on behalf of UNKNOWN [413] (originated by UNKNOWN [17894]), p-core>
+
+  Binary Images:
+           0x102034000 -        0x10206bfff  com.apple.StreamingUnzipService.privileged 1.0 (1) <95B97AFD-8CDE-3CE7-8B48-F1AF9216A7F5>  /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/XPCServices/com.apple.StreamingUnzipService.privileged.xpc/Contents/MacOS/com.apple.StreamingUnzipService.privileged
+           0x187e41000 -        0x187e9607f  libxpc.dylib (3089.80.10)                          <3B264F68-2825-3790-8796-4B49581D6425>  /usr/lib/system/libxpc.dylib
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)                       <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                 <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x189a02000 -        0x18a9a5c1f  com.apple.Foundation 6.9 (4302)                    <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

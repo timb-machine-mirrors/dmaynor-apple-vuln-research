@@ -1,0 +1,340 @@
+Date/Time:        2026-04-14 17:15:32.743 -0400
+End time:         2026-04-15 03:59:50.342 -0400
+OS Version:       macOS 26.4.1 (Build 25E253)
+Architecture:     arm64e
+Report Version:   72
+Incident Identifier: E30F8C5A-9A83-4E35-ABC3-30CED9C2BD7F
+
+Data Source:      Microstackshots
+Shared Cache:     2D40543A-792E-37B8-978D-3D7030E1AA81 slid base address 0x180794000, slide 0x794000
+
+Command:          Claude
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.2581.0 (1.2581.0)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  6527A306-91A1-5CC9-BEEB-CEAB5E2169D5
+Resource Coalition: "com.anthropic.claudefordesktop"(1169)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              26690
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.49 MB of file backed memory dirtied over 38658 seconds (55.55 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.49 MB
+Writes duration:  38658s
+Duration:         38657.60s
+Duration Sampled: 27358.83s (event starts 9330.53s before samples, event ends 1968.24s after samples)
+Steps:            113 (1145 samples lost, 10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.81% (431.28 MB / 5520.47 MB)
+
+Time Since Boot:  9528s
+Time Awake Since Boot: 9528s
+Time Since Wake:  n/a (machine hasn't slept)
+
+Total CPU Time:   13.041s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 0, Combined -> 2
+Free disk space:  253.56 GB/460.38 GB, low space threshold 3072 MB
+Vnodes Available: 57.33% (69504/121240)
+Models:           UNKNOWN
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  111  thread_start + 8 (libsystem_pthread.dylib + 7196) [0x180c7ec1c]
+  111  _pthread_start + 136 (libsystem_pthread.dylib + 27736) [0x180c83c58]
+  73   v8::MicrotasksScope::MicrotasksScope(v8::Local<v8::Context>, v8::MicrotasksScope::Type) + 10008 (Electron Framework + 17627656) [0x119cc7a08]
+  73   node::PrincipalRealm::crypto_key_object_public_constructor() const + 13616 (Electron Framework + 3460964) [0x118f44f64]
+  73   node::PrincipalRealm::crypto_key_object_public_constructor() const + 13836 (Electron Framework + 3461184) [0x118f45040]
+  73   node::PrincipalRealm::crypto_key_object_public_constructor() const + 14624 (Electron Framework + 3461972) [0x118f45354]
+  47   node::PrincipalRealm::crypto_key_object_public_constructor() const + 16684 (Electron Framework + 3464032) [0x118f45b60]
+  47   node::PrincipalRealm::crypto_key_object_public_constructor() const + 18528 (Electron Framework + 3465876) [0x118f46294]
+  47   temporal_rs_PlainTime_second + 1620 (Electron Framework + 1093088) [0x118d02de0]
+  45   cppgc::internal::PersistentRegionLock::AssertLocked() + 68104 (Electron Framework + 4981936) [0x1190b84b0]
+  44   fontations_ffi$cxxbridge1$194$font_ref_is_valid + 53180 (Electron Framework + 13258140) [0x11989cd9c]
+  44   fontations_ffi$cxxbridge1$194$font_ref_is_valid + 53468 (Electron Framework + 13258428) [0x11989cebc]
+  44   temporal_rs_PlainDateTime_nanosecond + 10218752 (Electron Framework + 103869796) [0x11ef06d64]
+  44   write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+
+
+Powerstats for:   Claude [26690]
+UUID:             4C4C4405-5555-3144-A1E6-31C9124B6B47
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.2581.0 (1.2581.0)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  6527A306-91A1-5CC9-BEEB-CEAB5E2169D5
+Resource Coalition: 113 samples "com.anthropic.claudefordesktop"(1169)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              501
+Footprint:        164.95 MB -> 261.48 MB (+96.53 MB) (max 527.31 MB )
+Pageins:          5415 pages
+Start time:       2026-04-14 19:51:03.276 -0400
+End time:         2026-04-15 03:27:02.103 -0400
+Num samples:      113 (100%)
+Energy:           7543.40 uWh
+Num threads:      9
+Primary state:    68 samples Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, p-core
+User Activity:    42 samples Idle, 71 samples Active
+Power Source:     0 samples on Battery, 113 samples on AC
+  111  thread_start + 8 (libsystem_pthread.dylib + 7196) [0x180c7ec1c]
+    111  _pthread_start + 136 (libsystem_pthread.dylib + 27736) [0x180c83c58]
+      73   v8::MicrotasksScope::MicrotasksScope(v8::Local<v8::Context>, v8::MicrotasksScope::Type) + 10008 (Electron Framework + 17627656) [0x119cc7a08]
+        73   node::PrincipalRealm::crypto_key_object_public_constructor() const + 13616 (Electron Framework + 3460964) [0x118f44f64]
+          73   node::PrincipalRealm::crypto_key_object_public_constructor() const + 13836 (Electron Framework + 3461184) [0x118f45040]
+            73   node::PrincipalRealm::crypto_key_object_public_constructor() const + 14624 (Electron Framework + 3461972) [0x118f45354]
+              47   node::PrincipalRealm::crypto_key_object_public_constructor() const + 16684 (Electron Framework + 3464032) [0x118f45b60]
+                47   node::PrincipalRealm::crypto_key_object_public_constructor() const + 18528 (Electron Framework + 3465876) [0x118f46294]
+                  47   temporal_rs_PlainTime_second + 1620 (Electron Framework + 1093088) [0x118d02de0]
+                    45   cppgc::internal::PersistentRegionLock::AssertLocked() + 68104 (Electron Framework + 4981936) [0x1190b84b0]
+                      44   fontations_ffi$cxxbridge1$194$font_ref_is_valid + 53180 (Electron Framework + 13258140) [0x11989cd9c]
+                        44   fontations_ffi$cxxbridge1$194$font_ref_is_valid + 53468 (Electron Framework + 13258428) [0x11989cebc]
+                          44   temporal_rs_PlainDateTime_nanosecond + 10218752 (Electron Framework + 103869796) [0x11ef06d64]
+                            44   write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                              3    <Non-Frontmost App>
+                              3    <e-core>
+                              2    <Non-Frontmost App, e-core>
+                      1    rust_png$cxxbridge1$194$convert_writer_into_stream_writer + 94196 (Electron Framework + 37061476) [0x11af50364]
+                        1    rust_png$cxxbridge1$194$convert_writer_into_stream_writer + 94436 (Electron Framework + 37061716) [0x11af50454]
+                          1    v8::StackFrame::GetLocation() const + 54640 (Electron Framework + 19891928) [0x119ef06d8]
+                            1    v8::StackFrame::GetLocation() const + 54740 (Electron Framework + 19892028) [0x119ef073c]
+                              1    v8::StackFrame::GetLocation() const + 55540 (Electron Framework + 19892828) [0x119ef0a5c]
+                                1    __open + 8 (libsystem_kernel.dylib + 5780) [0x180c40694]
+                                  1    <e-core>
+                    2    rust_png$cxxbridge1$194$convert_writer_into_stream_writer + 125640 (Electron Framework + 37092920) [0x11af57e38]
+                      2    v8::internal::MoveTracedReference(unsigned long**, unsigned long**) + 25904 (Electron Framework + 5658812) [0x11915d8bc]
+                        2    __close_nocancel + 8 (libsystem_kernel.dylib + 9604) [0x180c41584]
+              26   node::PrincipalRealm::crypto_key_object_public_constructor() const + 17160 (Electron Framework + 3464508) [0x118f45d3c]
+                26   node::PrincipalRealm::crypto_key_object_public_constructor() const + 22192 (Electron Framework + 3469540) [0x118f470e4]
+                  26   temporal_rs_PlainTime_second + 1620 (Electron Framework + 1093088) [0x118d02de0]
+                    13   v8::Object::SetIntegrityLevel(v8::Local<v8::Context>, v8::IntegrityLevel) + 47528 (Electron Framework + 31605016) [0x11aa1c118]
+                      13   v8::Object::SetIntegrityLevel(v8::Local<v8::Context>, v8::IntegrityLevel) + 47608 (Electron Framework + 31605096) [0x11aa1c168]
+                        13   v8::Object::SetIntegrityLevel(v8::Local<v8::Context>, v8::IntegrityLevel) + 47716 (Electron Framework + 31605204) [0x11aa1c1d4]
+                          13   v8::Object::SetIntegrityLevel(v8::Local<v8::Context>, v8::IntegrityLevel) + 47856 (Electron Framework + 31605344) [0x11aa1c260]
+                            13   v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 260952 (Electron Framework + 41884404) [0x11b3e9af4]
+                              13   ares_llist_node_next + 34808 (Electron Framework + 34066184) [0x11ac74f08]
+                                13   cxxbridge1$box$rust_png$ResultOfStreamWriter$drop + 131344 (Electron Framework + 33029580) [0x11ab77dcc]
+                                  13   rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 40264 (Electron Framework + 21986052) [0x11a0efb04]
+                                    13   rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41196 (Electron Framework + 21986984) [0x11a0efea8]
+                                      7    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41476 (Electron Framework + 21987264) [0x11a0effc0]
+                                        7    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                          7    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                            7    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                                              6    <e-core>
+                                      6    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41512 (Electron Framework + 21987300) [0x11a0effe4]
+                                        6    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                          6    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                            6    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                                              4    <e-core>
+                    8    cxxbridge1$box$xml_ffi$XmlReadState$drop + 91916 (Electron Framework + 38659776) [0x11b0d66c0]
+                      5    cxxbridge1$box$xml_ffi$XmlReadState$drop + 95696 (Electron Framework + 38663556) [0x11b0d7584]
+                        5    cxxbridge1$box$xml_ffi$XmlReadState$drop + 96660 (Electron Framework + 38664520) [0x11b0d7948]
+                          5    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 121700 (Electron Framework + 33403616) [0x11abd32e0]
+                            5    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 122392 (Electron Framework + 33404308) [0x11abd3594]
+                              5    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 126464 (Electron Framework + 33408380) [0x11abd457c]
+                                5    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 125276 (Electron Framework + 33407192) [0x11abd40d8]
+                                  5    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 126076 (Electron Framework + 33407992) [0x11abd43f8]
+                                    5    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                      5    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                        5    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                      3    cxxbridge1$box$xml_ffi$XmlReadState$drop + 92768 (Electron Framework + 38660628) [0x11b0d6a14]
+                        3    v8::FunctionTemplate::RemovePrototype() + 137304 (Electron Framework + 36661356) [0x11aeee86c]
+                          3    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 122392 (Electron Framework + 33404308) [0x11abd3594]
+                            3    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 126464 (Electron Framework + 33408380) [0x11abd457c]
+                              3    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 125276 (Electron Framework + 33407192) [0x11abd40d8]
+                                3    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 126076 (Electron Framework + 33407992) [0x11abd43f8]
+                                  3    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                    3    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                      3    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                    3    v8::Message::GetStartColumn(v8::Local<v8::Context>) const + 170516 (Electron Framework + 32440876) [0x11aae822c]
+                      3    v8::Message::GetStartColumn(v8::Local<v8::Context>) const + 171332 (Electron Framework + 32441692) [0x11aae855c]
+                        2    v8::Message::GetStartColumn(v8::Local<v8::Context>) const + 176620 (Electron Framework + 32446980) [0x11aae9a04]
+                          2    v8::Message::GetStartColumn(v8::Local<v8::Context>) const + 178160 (Electron Framework + 32448520) [0x11aaea008]
+                            1    v8::Symbol::GetAsyncIterator(v8::Isolate*) + 82408 (Electron Framework + 39431672) [0x11b192df8]
+                              1    v8::Symbol::GetAsyncIterator(v8::Isolate*) + 83264 (Electron Framework + 39432528) [0x11b193150]
+                                1    rust_png$cxxbridge1$194$finish_encoding + 266468 (Electron Framework + 34764276) [0x11ad1f5f4]
+                                  1    rust_png$cxxbridge1$194$finish_encoding + 266824 (Electron Framework + 34764632) [0x11ad1f758]
+                                    1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 40264 (Electron Framework + 21986052) [0x11a0efb04]
+                                      1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41056 (Electron Framework + 21986844) [0x11a0efe1c]
+                                        1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41476 (Electron Framework + 21987264) [0x11a0effc0]
+                                          1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                            1    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                              1    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                                                1    <e-core>
+                            1    v8::Symbol::GetAsyncIterator(v8::Isolate*) + 82368 (Electron Framework + 39431632) [0x11b192dd0]
+                              1    v8::Symbol::GetAsyncIterator(v8::Isolate*) + 84576 (Electron Framework + 39433840) [0x11b193670]
+                                1    node::sqlite::DatabaseSync::SetIgnoreNextSQLiteError(bool) + 47616 (Electron Framework + 38494160) [0x11b0adfd0]
+                                  1    v8::internal::ThreadIsolation::UnregisterWasmAllocation(unsigned long, unsigned long) + 63180 (Electron Framework + 37555136) [0x11afc8bc0]
+                                    1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 40264 (Electron Framework + 21986052) [0x11a0efb04]
+                                      1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41056 (Electron Framework + 21986844) [0x11a0efe1c]
+                                        1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41476 (Electron Framework + 21987264) [0x11a0effc0]
+                                          1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                            1    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                              1    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                                                1    <e-core>
+                        1    v8::Message::GetStartColumn(v8::Local<v8::Context>) const + 175504 (Electron Framework + 32445864) [0x11aae95a8]
+                          1    _v8_internal_Node_Print(void*) + 12087128 (Electron Framework + 78192108) [0x11d689dec]
+                            1    _v8_internal_Node_Print(void*) + 12087176 (Electron Framework + 78192156) [0x11d689e1c]
+                              1    v8::Message::GetStartColumn(v8::Local<v8::Context>) const + 179448 (Electron Framework + 32449808) [0x11aaea510]
+                                1    _v8_internal_Node_Print(void*) + 11987168 (Electron Framework + 78092148) [0x11d671774]
+                                  1    node::sqlite::DatabaseSync::SetIgnoreNextSQLiteError(bool) + 48048 (Electron Framework + 38494592) [0x11b0ae180]
+                                    1    node::NodePlatform::GetPageAllocator() + 91756 (Electron Framework + 6540476) [0x119234cbc]
+                                      1    node::NodePlatform::GetPageAllocator() + 92000 (Electron Framework + 6540720) [0x119234db0]
+                                        1    __unlinkat + 8 (libsystem_kernel.dylib + 43764) [0x180c49af4]
+                    2    cppgc::internal::PersistentRegionLock::AssertLocked() + 68104 (Electron Framework + 4981936) [0x1190b84b0]
+                      1    node::PrincipalRealm::crypto_key_object_secret_constructor() const + 51804 (Electron Framework + 33951456) [0x11ac58ee0]
+                        1    node::PrincipalRealm::crypto_key_object_secret_constructor() const + 52196 (Electron Framework + 33951848) [0x11ac59068]
+                          1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 40264 (Electron Framework + 21986052) [0x11a0efb04]
+                            1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41056 (Electron Framework + 21986844) [0x11a0efe1c]
+                              1    rust_png$cxxbridge1$194$Reader$try_get_mdcv_chunk + 41476 (Electron Framework + 21987264) [0x11a0effc0]
+                                1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                  1    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                    1    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                      1    v8::String::StringEquals(v8::Local<v8::String>) const + 86572 (Electron Framework + 31045620) [0x11a9937f4]
+                        1    v8::String::StringEquals(v8::Local<v8::String>) const + 87384 (Electron Framework + 31046432) [0x11a993b20]
+                          1    v8::String::StringEquals(v8::Local<v8::String>) const + 87700 (Electron Framework + 31046748) [0x11a993c5c]
+                            1    v8::Isolate::Dispose() + 414512 (Electron Framework + 24198628) [0x11a30bde4]
+                              1    v8::Isolate::Dispose() + 416332 (Electron Framework + 24200448) [0x11a30c500]
+                                1    v8::Isolate::Dispose() + 423328 (Electron Framework + 24207444) [0x11a30e054]
+                                  1    temporal_rs_PlainDateTime_nanosecond + 8626112 (Electron Framework + 102277156) [0x11ed82024]
+                                    1    cxxbridge1$box$xml_ffi$XmlReadState$drop + 96660 (Electron Framework + 38664520) [0x11b0d7948]
+                                      1    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 121700 (Electron Framework + 33403616) [0x11abd32e0]
+                                        1    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 122392 (Electron Framework + 33404308) [0x11abd3594]
+                                          1    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 126464 (Electron Framework + 33408380) [0x11abd457c]
+                                            1    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 125276 (Electron Framework + 33407192) [0x11abd40d8]
+                                              1    v8::Object::ObjectProtoToString(v8::Local<v8::Context>) + 126076 (Electron Framework + 33407992) [0x11abd43f8]
+                                                1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 805600 (Electron Framework + 42429052) [0x11b46ea7c]
+                                                  1    v8::Value::IsArrayBuffer() const + 22796 (Electron Framework + 20854552) [0x119fdb718]
+                                                    1    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+      38   uv_cancel + 556 (Electron Framework + 43492772) [0x11b5725a4]
+        31   write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+          14   <Effective Thread QoS Default, Requested Thread QoS Default, e-core>
+          10   <Effective Thread QoS Default, Requested Thread QoS Default>
+          5    <Non-Frontmost App, Effective Thread QoS Default, Requested Thread QoS Default>
+          2    <Non-Frontmost App, Effective Thread QoS Default, Requested Thread QoS Default, e-core>
+        4    writev + 8 (libsystem_kernel.dylib + 19340) [0x180c43b8c]
+          3    <Non-Frontmost App, Effective Thread QoS Default, Requested Thread QoS Default>
+          1    <Effective Thread QoS Default, Requested Thread QoS Default>
+        3    uv__fs_post + 1232 (Electron Framework + 43518240) [0x11b578920]
+          3    __open + 8 (libsystem_kernel.dylib + 5780) [0x180c40694]
+            3    <Effective Thread QoS Default, Requested Thread QoS Default, e-core>
+  1    start_wqthread + 8 (libsystem_pthread.dylib + 7184) [0x180c7ec10]
+    1    _pthread_wqthread + 292 (libsystem_pthread.dylib + 11968) [0x180c7fec0]
+      1    _dispatch_workloop_worker_thread + 720 (libdispatch.dylib + 83764) [0x180adb734]
+        1    _dispatch_root_queue_drain_deferred_wlh + 284 (libdispatch.dylib + 85556) [0x180adbe34]
+          1    _dispatch_lane_invoke + 392 (libdispatch.dylib + 43820) [0x180ad1b2c]
+            1    _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 41008) [0x180ad1030]
+              1    _dispatch_client_callout + 16 (libdispatch.dylib + 111792) [0x180ae24b0]
+                1    _dispatch_call_block_and_release + 32 (libdispatch.dylib + 6696) [0x180ac8a28]
+                  1    thunk for @escaping @callee_guaranteed @Sendable () -> () + 28 (swift_addon.node + 540512) [0x3560e3f60]
+                    1    closure #1 in Logger.writeCoworkdLogs(_:) + 524 (swift_addon.node + 1820768) [0x35621c860]
+                      1    -[NSConcreteFileHandle writeData:] + 188 (Foundation + 312288) [0x18257b3e0]
+                        1    -[NSData(NSData) enumerateByteRangesUsingBlock:] + 120 (Foundation + 263076) [0x18256f3a4]
+                          1    __34-[NSConcreteFileHandle writeData:]_block_invoke + 72 (Foundation + 312492) [0x18257b4ac]
+                            1    write + 8 (libsystem_kernel.dylib + 18484) [0x180c43834]
+                              1    <Non-Frontmost App, Effective Thread QoS Utility, Requested Thread QoS Utility>
+  1    start + 6992 (dyld + 130468) [0x1808c7da4]
+    1    ElectronMain + 120 (Electron Framework + 43582520) [0x11b588438]
+      1    v8::Context::FromSnapshot(v8::Isolate*, unsigned long, v8::DeserializeInternalFieldsCallback, v8::ExtensionConfiguration*, v8::MaybeLocal<v8::Value>, v8::MicrotaskQueue*, v8::DeserializeContextDataCallback, v8::DeserializeAPIWrapperCallback) + 93052 (Electron Framework + 22803440) [0x11a1b73f0]
+        1    v8::Context::FromSnapshot(v8::Isolate*, unsigned long, v8::DeserializeInternalFieldsCallback, v8::ExtensionConfiguration*, v8::MaybeLocal<v8::Value>, v8::MicrotaskQueue*, v8::DeserializeContextDataCallback, v8::DeserializeAPIWrapperCallback) + 94404 (Electron Framework + 22804792) [0x11a1b7938]
+          1    v8::Isolate::GetDataFromSnapshotOnce(unsigned long) + 42368 (Electron Framework + 28023540) [0x11a6b1af4]
+            1    v8::Isolate::GetDataFromSnapshotOnce(unsigned long) + 56144 (Electron Framework + 28037316) [0x11a6b50c4]
+              1    v8::Isolate::RequestInterrupt(void (*)(v8::Isolate*, void*), void*) + 22692 (Electron Framework + 33791824) [0x11ac31f50]
+                1    v8::Isolate::RequestInterrupt(void (*)(v8::Isolate*, void*), void*) + 22944 (Electron Framework + 33792076) [0x11ac3204c]
+                  1    node::AsyncWrap::IsDoneInitializing() const + 23716 (Electron Framework + 33132164) [0x11ab90e84]
+                    1    node::AsyncWrap::IsDoneInitializing() const + 23892 (Electron Framework + 33132340) [0x11ab90f34]
+                      1    node::inspector::InspectorSocket::Shutdown(node::inspector::ProtocolHandler*) + 1432 (Electron Framework + 25056956) [0x11a3dd6bc]
+                        1    v8::ScriptCompiler::ScriptStreamingTask::Run() + 67256 (Electron Framework + 24673944) [0x11a37fe98]
+                          1    v8::V8::SetEntropySource(bool (*)(unsigned char*, unsigned long)) + 28316 (Electron Framework + 30489704) [0x11a90bc68]
+                            1    v8::V8::SetEntropySource(bool (*)(unsigned char*, unsigned long)) + 28804 (Electron Framework + 30490192) [0x11a90be50]
+                              1    -[NSApplication run] + 368 (AppKit + 180540) [0x18515e13c]
+                                1    -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:] + 72 (AppKit + 12379048) [0x185d003a8]
+                                  1    -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:] + 688 (AppKit + 12379804) [0x185d0069c]
+                                    1    _DPSNextEvent + 576 (AppKit + 233604) [0x18516b084]
+                                      1    _DPSBlockUntilNextEventMatchingListInMode + 228 (AppKit + 7229860) [0x1858171a4]
+                                        1    _BlockUntilNextEventMatchingListInMode + 48 (HIToolbox + 2400572) [0x18dca113c]
+                                          1    ReceiveNextEventCommon + 488 (HIToolbox + 788668) [0x18db178bc]
+                                            1    RunCurrentEventLoopInMode + 320 (HIToolbox + 775520) [0x18db14560]
+                                              1    _CFRunLoopRunSpecificWithOptions + 532 (CoreFoundation + 1371104) [0x180e11be0]
+                                                1    __CFRunLoopRun + 820 (CoreFoundation + 509156) [0x180d3f4e4]
+                                                  1    __CFRunLoopDoSources0 + 232 (CoreFoundation + 514240) [0x180d408c0]
+                                                    1    __CFRunLoopDoSource0 + 172 (CoreFoundation + 514900) [0x180d40b54]
+                                                      1    __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ + 28 (CoreFoundation + 515008) [0x180d40bc0]
+                                                        1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 476680 (Electron Framework + 42100132) [0x11b41e5a4]
+                                                          1    v8::String::ExternalStringResource::UpdateDataCache() + 8048 (Electron Framework + 3346996) [0x118f29234]
+                                                            1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 477360 (Electron Framework + 42100812) [0x11b41e84c]
+                                                              1    v8::Value::Uint32Value(v8::Local<v8::Context>) const + 90344 (Electron Framework + 1090244) [0x118d022c4]
+                                                                1    temporal_rs_PlainTime_second + 1620 (Electron Framework + 1093088) [0x118d02de0]
+                                                                  1    rust_png$cxxbridge1$194$Reader$output_bits_per_component + 369244 (Electron Framework + 13750876) [0x11991525c]
+                                                                    1    v8::CodeEvent::GetScriptLine() + 113236 (Electron Framework + 5607616) [0x1191510c0]
+                                                                      1    v8::internal::compiler::CompilationDependencies::CompilationDependencyHash::operator()(v8::internal::compiler::CompilationDependency const*) const + 547524 (Electron Framework + 42170976) [0x11b42fa60]
+                                                                        1    node::PrincipalRealm::inspector_disable_network_tracking() const + 6204 (Electron Framework + 1169876) [0x118d159d4]
+                                                                          1    v8::internal::compiler::CompilationDependencies::DependOnStableMap(v8::internal::compiler::MapRef) + 16684 (Electron Framework + 3724568) [0x118f85518]
+                                                                            1    node::PrincipalRealm::inspector_disable_network_tracking() const + 5928 (Electron Framework + 1169600) [0x118d158c0]
+                                                                              1    node::PrincipalRealm::inspector_disable_network_tracking() const + 6204 (Electron Framework + 1169876) [0x118d159d4]
+                                                                                1    rust_png$cxxbridge1$194$Reader$interlaced + 160512 (Electron Framework + 9923764) [0x11956ecb4]
+                                                                                  1    node::PrincipalRealm::internal_binding_loader() const + 153600 (Electron Framework + 8202668) [0x1193ca9ac]
+                                                                                    1    v8::ScriptCompiler::ConsumeCodeCacheTask::SourceTextAvailable(v8::Isolate*, v8::Local<v8::String>, v8::ScriptOrigin const&) + 27148 (Electron Framework + 21542488) [0x11a083658]
+                                                                                      1    v8::ScriptCompiler::ConsumeCodeCacheTask::SourceTextAvailable(v8::Isolate*, v8::Local<v8::String>, v8::ScriptOrigin const&) + 27804 (Electron Framework + 21543144) [0x11a0838e8]
+                                                                                        1    temporal_rs_PlainDateTime_nanosecond + 6766412 (Electron Framework + 100417456) [0x11ebbbfb0]
+                                                                                          1    node::PrincipalRealm::tick_callback_function() const + 280264 (Electron Framework + 45128908) [0x11b701ccc]
+                                                                                            1    node::PrincipalRealm::tick_callback_function() const + 280528 (Electron Framework + 45129172) [0x11b701dd4]
+                                                                                              1    node::AsyncWrap::~AsyncWrap() + 6320 (Electron Framework + 43666764) [0x11b59cd4c]
+                                                                                                1    node::PrincipalRealm::tick_callback_function() const + 417396 (Electron Framework + 45266040) [0x11b723478]
+                                                                                                  1    node::CallbackScope::~CallbackScope() + 56 (Electron Framework + 45981500) [0x11b7d1f3c]
+                                                                                                    1    node::InternalCallbackScope::Close() + 648 (Electron Framework + 45983188) [0x11b7d25d4]
+                                                                                                      1    v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) + 388 (Electron Framework + 2158624) [0x118e07020]
+                                                                                                        1    v8::Function::Call(v8::Isolate*, v8::Local<v8::Context>, v8::Local<v8::Value>, int, v8::Local<v8::Value>*) + 3796 (Electron Framework + 2162032) [0x118e07d70]
+                                                                                                          1    ??? [0x15dc4b0bc]
+                                                                                                            1    ??? [0x15dc4b3c4]
+                                                                                                              1    ??? [0x156849b4c]
+                                                                                                                1    ??? [0x15dc50500]
+                                                                                                                  1    v8::CpuProfileNode::GetHitLineCount() const + 11080 (Electron Framework + 782224) [0x118cb6f90]
+                                                                                                                    1    v8::Isolate::SuppressMicrotaskExecutionScope::SuppressMicrotaskExecutionScope(v8::Isolate*, v8::MicrotaskQueue*) + 132 (Electron Framework + 783056) [0x118cb72d0]
+                                                                                                                      1    v8::Isolate::SuppressMicrotaskExecutionScope::SuppressMicrotaskExecutionScope(v8::Isolate*, v8::MicrotaskQueue*) + 228 (Electron Framework + 783152) [0x118cb7330]
+                                                                                                                        1    v8::Function::NewInstanceWithSideEffectType(v8::Local<v8::Context>, int, v8::Local<v8::Value>*, v8::SideEffectType) const + 2204 (Electron Framework + 195392) [0x118c27b40]
+                                                                                                                          1    ??? [0x15dc4b2bc]
+                                                                                                                            1    ??? [0x15dc7ee6c]
+                                                                                                                              1    ??? [0x15dd74f98]
+                                                                                                                                1    ??? [0x15dc908a0]
+                                                                                                                                  1    ??? [0x15dc4e3c0]
+                                                                                                                                    1    ??? [0x1564cf764]
+                                                                                                                                      1    ??? [0x15dca7c68]
+                                                                                                                                        1    ??? [0x1564cea5c]
+                                                                                                                                          1    ??? [0x1564ce5b8]
+                                                                                                                                            1    ??? [0x1564cd758]
+                                                                                                                                              1    ??? [0x1563be95c]
+                                                                                                                                                1    ??? [0x1564cc1a4]
+                                                                                                                                                  1    ??? [0x15dc503ec]
+                                                                                                                                                    1    node::fs::RegisterExternalReferences(node::ExternalReferenceRegistry*) + 20172 (Electron Framework + 47048764) [0x11b8d683c]
+                                                                                                                                                      1    uv_fs_rename + 256 (Electron Framework + 43527028) [0x11b57ab74]
+                                                                                                                                                        1    uv__fs_post + 1280 (Electron Framework + 43518288) [0x11b578950]
+                                                                                                                                                          1    __rename + 8 (libsystem_kernel.dylib + 18572) [0x180c4388c]
+                                                                                                                                                            1    <Effective Thread QoS User Interactive, Requested Thread QoS User Interactive, e-core>
+
+  Binary Images:
+           0x102484000 -        0x10248bfff  com.anthropic.claudefordesktop 1.2581.0 (1.2581.0) <4C4C4405-5555-3144-A1E6-31C9124B6B47>  /Applications/Claude.app/Contents/MacOS/Claude
+           0x118bf8000 -        0x1234dbfff  com.github.Electron.framework (41.2.0)             <4C4C444F-5555-3144-A1A1-03BDEF9F5482>  /Applications/Claude.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
+           0x1808a8000 -        0x18094dec7  dyld (1376.6)                                      <9F682DCF-340C-3BFA-BCDD-DD702F30313E>  /usr/lib/dyld
+           0x180ac7000 -        0x180b0e23f  libdispatch.dylib (1542.100.32)                    <E17AA23F-DB2A-3302-B14C-F6B08C540FCF>  /usr/lib/system/libdispatch.dylib
+           0x180c3f000 -        0x180c7c28f  libsystem_kernel.dylib (12377.101.15)              <51565B39-F595-3E96-A217-FEF29815057A>  /usr/lib/system/libsystem_kernel.dylib
+           0x180c7d000 -        0x180c89b3b  libsystem_pthread.dylib (539.100.4)                <E7A73008-0C09-31E3-9DD9-0C61652F0E85>  /usr/lib/system/libsystem_pthread.dylib
+           0x180cc3000 -        0x181220c5f  com.apple.CoreFoundation 6.9 (4424.1.402)          <04941709-2330-3BF8-9213-6D33964DB448>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x18252f000 -        0x1835111df  com.apple.Foundation 6.9 (4424.1.402)              <8E9A5C62-7E95-3047-81E7-735AE1AEE5F8>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x185132000 -        0x186854abf  com.apple.AppKit 6.9 (2685.50.120)                 <59E23BD5-D01E-305A-B96F-A5790356049A>  /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+           0x18da57000 -        0x18dd5205f  com.apple.HIToolbox 2.1.1 (1249.3)                 <BCB81496-C81F-3D3E-A617-CCCA047989E0>  /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+           0x356060000 -        0x35736bfff  swift_addon.node (0)                               <0F73AD31-0FD0-3878-BC3E-883A9AB194CF>  /Applications/Claude.app/Contents/Resources/app.asar.unpacked/node_modules/@ant/claude-swift/build/Release/swift_addon.node

@@ -1,0 +1,266 @@
+{
+  "config" : {
+    "per_service_timeout" : 30,
+    "sel_range" : "0-20",
+    "timeout" : 60
+  },
+  "results" : [
+    {
+      "class" : "ApplePMPv2",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleSPUAppInterface",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleSPUHIDDevice",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleMultitouchDevice",
+      "findings" : [
+        {
+          "input_size" : 0,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 4,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 8,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 16,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 32,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 64,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 128,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 256,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 512,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 1024,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "input_size" : 4096,
+          "output_size" : 4096,
+          "selector" : 9,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        }
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "IODisplayWrangler",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleHIDTransportBootloaderRTBuddy",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleBTM",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleM2ScalerCSCDriver",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleMobileApNonce",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleCLCD2",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleCLPC",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleHPMInterfaceType18",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleAVE2Driver",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AIDImageDownloader",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleStockholmControl",
+      "findings" : [
+
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 252,
+      "status" : "OPENED"
+    },
+    {
+      "class" : "AppleS8000AESAccelerator",
+      "findings" : [
+        {
+          "input_size" : 0,
+          "output_size" : 4096,
+          "selector" : 2,
+          "severity" : "INFO",
+          "type" : "SELECTOR_ACCEPTS"
+        },
+        {
+          "scalar_out_count" : 16,
+          "scalar_values" : [
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0",
+            "0x0"
+          ],
+          "selector" : 2,
+          "severity" : "INFO",
+          "type" : "SCALAR_ACCEPTS"
+        }
+      ],
+      "interesting_findings" : 0,
+      "selectors_probed" : 26,
+      "status" : "OPENED"
+    }
+  ],
+  "stats" : {
+    "interesting" : 0,
+    "selectors_probed" : 3806,
+    "services_tested" : 16,
+    "total_findings" : 13
+  },
+  "timestamp" : "2026-04-15 11:12:28 +0000"
+}

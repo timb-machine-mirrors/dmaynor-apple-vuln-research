@@ -1,0 +1,608 @@
+Date/Time:        2026-04-14 08:33:50.627 -0400
+End time:         2026-04-14 16:35:40.486 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 0661EE46-768B-4575-84BB-644FA0B39DF1
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x187c94000, slide 0x7c94000
+
+Command:          biomesyncd
+Path:             /usr/libexec/biomesyncd
+Codesigning ID:   com.apple.biomesyncd
+Resource Coalition: "com.apple.biomesyncd"(833)
+On Behalf Of:     190 samples UNKNOWN [655] (190 samples originated by UNKNOWN [655])
+Architecture:     arm64e
+Parent:           launchd [1]
+PID:              39557
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.49 MB of file backed memory dirtied over 28910 seconds (74.28 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.49 MB
+Writes duration:  28910s
+Duration:         28909.86s
+Duration Sampled: 164.59s (event starts 28745.18s before samples)
+Steps:            906 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 8.38% (449.72 MB / 5369.62 MB)
+
+Time Since Boot:  1717455s
+Time Awake Since Boot: 201811s
+Time Since Wake:  19s
+
+Total CPU Time:   168.338s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  228.62 GB/460.38 GB, low space threshold 3072 MB
+Low Power Mode:   Enabled (for first 1.2s of samples)
+Vnodes Available: 64.70% (78472/121293)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  190  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+  190  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+  190  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+  190  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+  190  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+  190  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+  189  _dispatch_mach_msg_async_reply_invoke + 340 (libdispatch.dylib + 129784) [0x187fd0af8]
+  189  <deduplicated_symbol> + 16 (libdispatch.dylib + 113412) [0x187fccb04]
+  189  _xpc_connection_call_reply_async + 96 (libxpc.dylib + 64872) [0x187e50d68]
+  189  _xpc_connection_reply_callout + 124 (libxpc.dylib + 65140) [0x187e50e74]
+  189  __88-[NSXPCConnection _sendInvocation:orArguments:count:methodSignature:selector:withProxy:]_block_invoke_3 + 188 (Foundation + 12054604) [0x18a58104c]
+  189  -[NSXPCConnection _decodeAndInvokeReplyBlockWithEvent:sequence:replyInfo:] + 528 (Foundation + 12037772) [0x18a57ce8c]
+  189  __NSXPCCONNECTION_IS_CALLING_OUT_TO_REPLY_BLOCK__ + 16 (Foundation + 65524) [0x189a11ff4]
+  189  -[NSInvocation invoke] + 424 (CoreFoundation + 306252) [0x1881f9c4c]
+  189  __invoking___ + 148 (CoreFoundation + 306628) [0x1881f9dc4]
+  189  __85-[RPCompanionLinkClient sendRequestID:request:destinationID:options:responseHandler:]_block_invoke_4 + 216 (Rapport + 85656) [0x1a26d6e98]
+  189  ??? (biomesyncd + 65476) [0x102467fc4]
+  189  ??? (biomesyncd + 66208) [0x1024682a0]
+  189  ??? (biomesyncd + 123340) [0x1024761cc]
+  189  ??? (biomesyncd + 47952) [0x102463b50]
+  189  ??? (biomesyncd + 55236) [0x1024657c4]
+  189  ??? (biomesyncd + 238764) [0x1024924ac]
+  183  ??? (biomesyncd + 229812) [0x1024901b4]
+  164  ??? (biomesyncd + 102348) [0x102470fcc]
+  150  ??? (biomesyncd + 101996) [0x102470e6c]
+  150  ??? (biomesyncd + 108476) [0x1024727bc]
+  150  ??? (biomesyncd + 143272) [0x10247afa8]
+  150  ??? (biomesyncd + 129356) [0x10247794c]
+  150  ??? (biomesyncd + 143460) [0x10247b064]
+  113  ??? (biomesyncd + 109900) [0x102472d4c]
+  113  ??? (biomesyncd + 140672) [0x10247a580]
+  113  ??? (biomesyncd + 167284) [0x102480d74]
+  113  ??? (biomesyncd + 302524) [0x1024a1dbc]
+  113  ??? (biomesyncd + 312712) [0x1024a4588]
+  113  sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+  113  sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+  113  sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+  113  vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+  113  sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+  113  sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+  113  pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+  113  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+  113  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+
+
+Powerstats for:   biomesyncd [39557]
+UUID:             3E96CF16-A8B3-34F3-946A-4E2825C3ED26
+Path:             /usr/libexec/biomesyncd
+Codesigning ID:   com.apple.biomesyncd
+Resource Coalition: 190 samples "com.apple.biomesyncd"(833)
+On Behalf Of:     190 samples UNKNOWN [655] (190 samples originated by UNKNOWN [655])
+Architecture:     arm64e
+Parent:           launchd [1]
+UID:              501
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        9040 KB -> 8496 KB (-544 KB) (max 17.11 MB )
+Pageins:          1491 pages
+Start time:       2026-04-14 16:33:19.593 -0400
+End time:         2026-04-14 16:35:40.399 -0400
+Num samples:      190 (21%)
+Num threads:      4
+Primary state:    190 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 190 samples Active
+Power Source:     0 samples on Battery, 190 samples on AC
+  190  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    190  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+      190  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+        190  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+          190  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+            190  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+              189  _dispatch_mach_msg_async_reply_invoke + 340 (libdispatch.dylib + 129784) [0x187fd0af8]
+                189  <deduplicated_symbol> + 16 (libdispatch.dylib + 113412) [0x187fccb04]
+                  189  _xpc_connection_call_reply_async + 96 (libxpc.dylib + 64872) [0x187e50d68]
+                    189  _xpc_connection_reply_callout + 124 (libxpc.dylib + 65140) [0x187e50e74]
+                      189  __88-[NSXPCConnection _sendInvocation:orArguments:count:methodSignature:selector:withProxy:]_block_invoke_3 + 188 (Foundation + 12054604) [0x18a58104c]
+                        189  -[NSXPCConnection _decodeAndInvokeReplyBlockWithEvent:sequence:replyInfo:] + 528 (Foundation + 12037772) [0x18a57ce8c]
+                          189  __NSXPCCONNECTION_IS_CALLING_OUT_TO_REPLY_BLOCK__ + 16 (Foundation + 65524) [0x189a11ff4]
+                            189  -[NSInvocation invoke] + 424 (CoreFoundation + 306252) [0x1881f9c4c]
+                              189  __invoking___ + 148 (CoreFoundation + 306628) [0x1881f9dc4]
+                                189  __85-[RPCompanionLinkClient sendRequestID:request:destinationID:options:responseHandler:]_block_invoke_4 + 216 (Rapport + 85656) [0x1a26d6e98]
+                                  189  ??? (biomesyncd + 65476) [0x102467fc4]
+                                    189  ??? (biomesyncd + 66208) [0x1024682a0]
+                                      189  ??? (biomesyncd + 123340) [0x1024761cc]
+                                        189  ??? (biomesyncd + 47952) [0x102463b50]
+                                          189  ??? (biomesyncd + 55236) [0x1024657c4]
+                                            189  ??? (biomesyncd + 238764) [0x1024924ac]
+                                              183  ??? (biomesyncd + 229812) [0x1024901b4]
+                                                164  ??? (biomesyncd + 102348) [0x102470fcc]
+                                                  150  ??? (biomesyncd + 101996) [0x102470e6c]
+                                                    150  ??? (biomesyncd + 108476) [0x1024727bc]
+                                                      150  ??? (biomesyncd + 143272) [0x10247afa8]
+                                                        150  ??? (biomesyncd + 129356) [0x10247794c]
+                                                          150  ??? (biomesyncd + 143460) [0x10247b064]
+                                                            113  ??? (biomesyncd + 109900) [0x102472d4c]
+                                                              113  ??? (biomesyncd + 140672) [0x10247a580]
+                                                                113  ??? (biomesyncd + 167284) [0x102480d74]
+                                                                  113  ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                                    113  ??? (biomesyncd + 312712) [0x1024a4588]
+                                                                      113  sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                        113  sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                                          113  sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                            113  vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                              113  sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                113  sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                  113  pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                    113  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                      113  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                        113  <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                            28   ??? (biomesyncd + 110164) [0x102472e54]
+                                                              28   ??? (biomesyncd + 25984) [0x10245e580]
+                                                                28   ??? (biomesyncd + 281976) [0x10249cd78]
+                                                                  28   ??? (biomesyncd + 167888) [0x102480fd0]
+                                                                    28   ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                                      28   ??? (biomesyncd + 312712) [0x1024a4588]
+                                                                        28   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                          28   sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                                            28   sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                              28   vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                                28   sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                  28   sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                    28   pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                      28   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                        28   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                          27   <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                                                          1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655]), p-core>
+                                                            8    ??? (biomesyncd + 109428) [0x102472b74]
+                                                              8    ??? (biomesyncd + 172160) [0x102482080]
+                                                                8    ??? (biomesyncd + 167284) [0x102480d74]
+                                                                  8    ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                                    8    ??? (biomesyncd + 312712) [0x1024a4588]
+                                                                      8    sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                        8    sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                                          8    sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                            8    vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                              8    sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                8    sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                  8    pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                    8    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                      8    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                        8    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                            1    ??? (biomesyncd + 109376) [0x102472b40]
+                                                              1    ??? (biomesyncd + 84080) [0x10246c870]
+                                                                1    -[BMStreamDatastore deleteEventAtBookmark:outTombstoneBookmark:] + 580 (BiomeStorage + 63232) [0x1c9927700]
+                                                                  1    -[BMStoreEnumerator nextEventWithContext:] + 88 (BiomeStorage + 22708) [0x1c991d8b4]
+                                                                    1    __64-[BMStreamDatastore deleteEventAtBookmark:outTombstoneBookmark:]_block_invoke + 436 (BiomeStorage + 63980) [0x1c99279ec]
+                                                                      1    -[BMFrameStore markFrameAsRemoved:] + 112 (BiomeStorage + 50964) [0x1c9924714]
+                                                                        1    -[BMFrameStore(V2) markFrameAsRemovedV2:] + 128 (BiomeStorage + 136252) [0x1c993943c]
+                                                                          1    -[BMFrameStore(V2) eraseFrameAtOffsetTableV2:] + 156 (BiomeStorage + 113764) [0x1c9933c64]
+                                                                            1    _platform_memset + 140 (libsystem_platform.dylib + 12604) [0x18817913c]
+                                                                              1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                  14   ??? (biomesyncd + 102056) [0x102470ea8]
+                                                    14   ??? (biomesyncd + 111096) [0x1024731f8]
+                                                      14   ??? (biomesyncd + 29880) [0x10245f4b8]
+                                                        14   ??? (biomesyncd + 168276) [0x102481154]
+                                                          14   ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                            14   ??? (biomesyncd + 312712) [0x1024a4588]
+                                                              12   sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                12   sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                  12   sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                    12   sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                      12   sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                        12   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                          12   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                            12   <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                              2    sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                2    sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                                  2    sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                    2    vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                      2    sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                        2    sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                          2    pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                            2    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                              2    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                2    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                19   ??? (biomesyncd + 102232) [0x102470f58]
+                                                  11   ??? (biomesyncd + 103688) [0x102471508]
+                                                    11   ??? (biomesyncd + 278308) [0x10249bf24]
+                                                      11   ??? (biomesyncd + 303720) [0x1024a2268]
+                                                        11   ??? (biomesyncd + 302648) [0x1024a1e38]
+                                                          11   ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                            11   ??? (biomesyncd + 312712) [0x1024a4588]
+                                                              9    sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                9    sqlite3VdbeExec + 53668 (libsqlite3.dylib + 271244) [0x1900c538c]
+                                                                  9    sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                    9    vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                      9    sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                        9    sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                          9    pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                            9    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                              9    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                9    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                              2    sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                2    sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                  2    sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                    2    sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                      2    sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                        2    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                          2    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                            2    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                  8    ??? (biomesyncd + 103672) [0x1024714f8]
+                                                    8    ??? (CloudKitDistributedSync + 797032) [0x241261968]
+                                                      8    ??? (CloudKitDistributedSync + 903968) [0x24127bb20]
+                                                        8    ??? (CloudKitDistributedSync + 797348) [0x241261aa4]
+                                                          8    ??? (CloudKitDistributedSync + 918844) [0x24127f53c]
+                                                            8    ??? (CloudKitDistributedSync + 907148) [0x24127c78c]
+                                                              8    ??? (CloudKitDistributedSync + 919152) [0x24127f670]
+                                                                8    ??? (CloudKitDistributedSync + 797884) [0x241261cbc]
+                                                                  8    ??? (biomesyncd + 106068) [0x102471e54]
+                                                                    8    ??? (biomesyncd + 278308) [0x10249bf24]
+                                                                      8    ??? (biomesyncd + 303720) [0x1024a2268]
+                                                                        8    ??? (biomesyncd + 302648) [0x1024a1e38]
+                                                                          8    ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                                            8    ??? (biomesyncd + 312712) [0x1024a4588]
+                                                                              7    sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                7    sqlite3VdbeExec + 53668 (libsqlite3.dylib + 271244) [0x1900c538c]
+                                                                                  7    sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                                    7    vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                                      7    sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                        7    sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                          7    pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                            7    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                              7    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                7    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                                              1    sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                                1    sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                                  1    sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                                    1    sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                                      1    sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                                        1    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                          1    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                            1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                              6    ??? (biomesyncd + 229668) [0x102490124]
+                                                3    ??? (biomesyncd + 227836) [0x10248f9fc]
+                                                  3    -[NSConcreteFileHandle writeData:error:] + 36 (Foundation + 10136800) [0x18a3acce0]
+                                                    3    -[NSConcreteFileHandle writeData:] + 196 (Foundation + 10136488) [0x18a3acba8]
+                                                      3    -[NSData(NSData) enumerateByteRangesUsingBlock:] + 120 (Foundation + 9990268) [0x18a38907c]
+                                                        3    __34-[NSConcreteFileHandle writeData:]_block_invoke + 80 (Foundation + 10136700) [0x18a3acc7c]
+                                                          3    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                            3    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                1    ??? (biomesyncd + 227252) [0x10248f7b4]
+                                                  1    -[NSConcreteFileHandle writeData:error:] + 36 (Foundation + 10136800) [0x18a3acce0]
+                                                    1    -[NSConcreteFileHandle writeData:] + 196 (Foundation + 10136488) [0x18a3acba8]
+                                                      1    -[NSData(NSData) enumerateByteRangesUsingBlock:] + 120 (Foundation + 9990268) [0x18a38907c]
+                                                        1    __34-[NSConcreteFileHandle writeData:]_block_invoke + 80 (Foundation + 10136700) [0x18a3acc7c]
+                                                          1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                            1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                1    ??? (biomesyncd + 227200) [0x10248f780]
+                                                  1    ??? (biomesyncd + 28072) [0x10245eda8]
+                                                    1    ??? (biomesyncd + 167888) [0x102480fd0]
+                                                      1    ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                        1    ??? (biomesyncd + 312712) [0x1024a4588]
+                                                          1    sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                            1    sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                              1    sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                1    vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                  1    sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                    1    sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                      1    pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                        1    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                          1    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                            1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+                                                1    ??? (biomesyncd + 227092) [0x10248f714]
+                                                  1    ??? (biomesyncd + 226436) [0x10248f484]
+                                                    1    -[BMFileManager createDirectoryAtPath:error:] + 112 (BiomeFoundation + 104856) [0x1bf9dd998]
+                                                      1    -[BMFileManager fileHandleForFileAtPath:flags:protection:error:] + 712 (BiomeFoundation + 101632) [0x1bf9dcd00]
+                                                        1    __64-[BMFileManager fileHandleForFileAtPath:flags:protection:error:]_block_invoke + 56 (BiomeFoundation + 101948) [0x1bf9dce3c]
+                                                          1    -[_BMDirectFileManager _fileHandleForFileAtPath:flags:protection:error:] + 92 (BiomeFoundation + 157944) [0x1bf9ea8f8]
+                                                            1    -[_BMDirectFileManager setUpWithError:] + 120 (BiomeFoundation + 157452) [0x1bf9ea70c]
+                                                              1    bm_openat_dprotected + 432 (BiomeFoundation + 141452) [0x1bf9e688c]
+                                                                1    _bm_set_protection_class + 80 (BiomeFoundation + 144416) [0x1bf9e7420]
+                                                                  1    __fcntl + 8 (libsystem_kernel.dylib + 6320) [0x18812d8b0]
+                                                                    1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+              1    _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x187fd0104]
+                1    _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+                  1    _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x187fcf39c]
+                    1    _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x187fccb1c]
+                      1    _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x187e4df80]
+                        1    _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x187e4f6f0]
+                          1    message_handler + 152 (Foundation + 66476) [0x189a123ac]
+                            1    message_handler_message + 88 (Foundation + 12046720) [0x18a57f180]
+                              1    -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1200 (Foundation + 12040184) [0x18a57d7f8]
+                                1    __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT_S4__ + 16 (Foundation + 371524) [0x189a5cb44]
+                                  1    -[RPCompanionLinkClient companionLinkReceivedRequestID:request:options:responseHandler:] + 320 (Rapport + 86048) [0x1a26d7020]
+                                    1    ??? (biomesyncd + 244536) [0x102493b38]
+                                      1    ??? (biomesyncd + 243716) [0x102493804]
+                                        1    ??? (biomesyncd + 52332) [0x102464c6c]
+                                          1    ??? (biomesyncd + 237896) [0x102492148]
+                                            1    ??? (biomesyncd + 230928) [0x102490610]
+                                              1    ??? (biomesyncd + 97452) [0x10246fcac]
+                                                1    ??? (biomesyncd + 87956) [0x10246d794]
+                                                  1    ??? (biomesyncd + 89432) [0x10246dd58]
+                                                    1    ??? (biomesyncd + 278088) [0x10249be48]
+                                                      1    ??? (biomesyncd + 303720) [0x1024a2268]
+                                                        1    ??? (biomesyncd + 302648) [0x1024a1e38]
+                                                          1    ??? (biomesyncd + 302524) [0x1024a1dbc]
+                                                            1    ??? (biomesyncd + 312712) [0x1024a4588]
+                                                              1    sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                1    sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                  1    sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                    1    sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                      1    sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                        1    unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                          1    guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                            1    <on behalf of UNKNOWN [655] (originated by UNKNOWN [655])>
+
+  Binary Images:
+           0x102458000 -        0x1024ebfff  biomesyncd (200.6)                                       <3E96CF16-A8B3-34F3-946A-4E2825C3ED26>  /usr/libexec/biomesyncd
+           0x187e41000 -        0x187e9607f  libxpc.dylib (3089.80.10)                                <3B264F68-2825-3790-8796-4B49581D6425>  /usr/lib/system/libxpc.dylib
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)                             <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                      <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                       <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x188176000 -        0x18817e4af  libsystem_platform.dylib (359.80.2)                      <62C9CD37-272D-3D2D-9A1C-6F4EF24F7EC7>  /usr/lib/system/libsystem_platform.dylib
+           0x1881af000 -        0x1886f82bf  com.apple.CoreFoundation 6.9 (4302)                      <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x189a02000 -        0x18a9a5c1f  com.apple.Foundation 6.9 (4302)                          <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x190083000 -        0x19026a3f3  libsqlite3.dylib (381)                                   <4B2A53D8-FDF5-3D5E-8FDE-3D87C905D5CB>  /usr/lib/libsqlite3.dylib
+           0x1a26c2000 -        0x1a27b3a5f  com.apple.Rapport 7.1 (715.2)                            <3B8E317C-C4F5-3F5A-A0BE-62DFA12816D3>  /System/Library/PrivateFrameworks/Rapport.framework/Versions/A/Rapport
+           0x1bf9c4000 -        0x1bfa1acff  com.apple.biome.BiomeFoundation 1.0 (200.6)              <713156C1-0B57-3241-95EB-F78A7A7F6C5E>  /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+           0x1c9918000 -        0x1c995b63f  com.apple.biome.BiomeStorage 1.0 (200.6)                 <121DE42E-EADA-393B-B2CC-237B33243A6B>  /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+           0x24119f000 -        0x2412a67ff  com.apple.cloudkit.CloudKitDistributedSync 1.0 (2340.14) <5ECD216E-D12A-37A0-8C45-E13DFB2526A6>  /System/Library/PrivateFrameworks/CloudKitDistributedSync.framework/Versions/A/CloudKitDistributedSync
+
+
+Powerstats for:   bsdtar
+UUID:             25C70524-4F9F-3259-8009-1A5E8079A692
+Path:             /usr/bin/bsdtar
+Codesigning ID:   com.apple.bsdtar
+Resource Coalition: 261 samples "com.apple.Terminal"(912)
+Architecture:     arm64
+Start time:       2026-04-14 16:33:41.546 -0400
+End time:         2026-04-14 16:35:14.026 -0400
+Num samples:      261 (29%)
+Primary state:    261 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 261 samples Active
+Power Source:     0 samples on Battery, 261 samples on AC
+  261  start + 7184 (dyld + 36180) [0x187da5d54]
+    261  main + 8764 (bsdtar + 12648) [0x100813168]
+      261  tar_mode_x + 124 (bsdtar + 19532) [0x100814c4c]
+        261  read_archive + 2444 (bsdtar + 18616) [0x1008148b8]
+          260  archive_read_extract2 + 208 (libarchive.2.dylib + 858208) [0x197d66860]
+            260  copy_data + 176 (libarchive.2.dylib + 858524) [0x197d6699c]
+              260  archive_write_data_block + 128 (libarchive.2.dylib + 700160) [0x197d3ff00]
+                260  _archive_write_disk_data_block + 180 (libarchive.2.dylib + 208728) [0x197cc7f58]
+                  260  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                    16   <e-core>
+          1    archive_read_extract2 + 100 (libarchive.2.dylib + 858100) [0x197d667f4]
+            1    archive_write_header + 64 (libarchive.2.dylib + 699900) [0x197d3fdfc]
+              1    _archive_write_disk_header + 1744 (libarchive.2.dylib + 204812) [0x197cc700c]
+                1    restore_entry + 252 (libarchive.2.dylib + 215016) [0x197cc97e8]
+                  1    create_filesystem_object + 216 (libarchive.2.dylib + 221168) [0x197ccaff0]
+                    1    create_filesystem_object_at + 1292 (libarchive.2.dylib + 223456) [0x197ccb8e0]
+                      1    __openat + 8 (libsystem_kernel.dylib + 9628) [0x18812e59c]
+
+  Binary Images:
+           0x100810000 -        0x100827fff  bsdtar (160.60.3)                   <25C70524-4F9F-3259-8009-1A5E8079A692>  /usr/bin/bsdtar
+           0x187d9d000 -        0x187e3c713  dyld (1340)                         <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3) <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x197c95000 -        0x197d8cb7f  libarchive.2.dylib (160.60.3)       <980CBA3C-08C6-39E5-BF56-75C2589FC55B>  /usr/lib/libarchive.2.dylib
+
+
+Powerstats for:   com.apple.Virtualization.VirtualMachine
+UUID:             CAAC536D-08A7-3A4A-B027-A07EE149167E
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Resource Coalition: 135 samples "com.anthropic.claudefordesktop"(4372)
+Architecture:     arm64
+Start time:       2026-04-14 16:33:40.551 -0400
+End time:         2026-04-14 16:34:53.892 -0400
+Num samples:      135 (15%)
+Primary state:    135 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 135 samples Active
+Power Source:     0 samples on Battery, 135 samples on AC
+  135  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x18816aba8]
+    135  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x18816fc08]
+      135  ??? (com.apple.Virtualization.VirtualMachine + 3862128) [0x104526e70]
+        135  ??? (com.apple.Virtualization.VirtualMachine + 3862968) [0x1045271b8]
+          135  ??? (com.apple.Virtualization.VirtualMachine + 3521900) [0x1044d3d6c]
+            135  pwritev + 8 (libsystem_kernel.dylib + 64472) [0x18813bbd8]
+              32   <e-core>
+
+  Binary Images:
+           0x104178000 -        0x1045e7fff  com.apple.Virtualization.VirtualMachine 1.0 (259.4.2) <CAAC536D-08A7-3A4A-B027-A07EE149167E>  /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                   <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                    <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+
+
+Powerstats for:   curl
+UUID:             0BAEB7CC-AC96-3E48-AD34-0BEAFB03E1B0
+Path:             /usr/bin/curl
+Codesigning ID:   com.apple.curl
+Resource Coalition: 75 samples "com.apple.Terminal"(912)
+Architecture:     arm64
+Start time:       2026-04-14 16:33:39.728 -0400
+End time:         2026-04-14 16:35:10.485 -0400
+Num samples:      75 (8%)
+Primary state:    75 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 75 samples Active
+Power Source:     0 samples on Battery, 75 samples on AC
+  75  start + 7184 (dyld + 36180) [0x187da5d54]
+    75  ??? (curl + 39492) [0x100035a44]
+      75  ??? (curl + 41020) [0x10003603c]
+        75  ??? (curl + 42476) [0x1000365ec]
+          75  curl_easy_perform + 272 (libcurl.4.dylib + 86616) [0x1a431e258]
+            75  curl_multi_perform + 204 (libcurl.4.dylib + 241504) [0x1a4343f60]
+              75  multi_runsingle + 1888 (libcurl.4.dylib + 243564) [0x1a434476c]
+                75  Curl_readwrite + 448 (libcurl.4.dylib + 337552) [0x1a435b690]
+                  75  Curl_conn_recv + 48 (libcurl.4.dylib + 25676) [0x1a430f44c]
+                    75  cf_h2_recv + 192 (libcurl.4.dylib + 168096) [0x1a43320a0]
+                      75  h2_progress_ingress + 360 (libcurl.4.dylib + 172496) [0x1a43331d0]
+                        75  h2_process_pending_input + 88 (libcurl.4.dylib + 179816) [0x1a4334e68]
+                          75  nghttp2_session_mem_recv2 + 8756 (libapple_nghttp2.dylib + 59568) [0x197e308b0]
+                            75  on_data_chunk_recv + 108 (libcurl.4.dylib + 176296) [0x1a43340a8]
+                              75  Curl_xfer_write_resp + 68 (libcurl.4.dylib + 341688) [0x1a435c6b8]
+                                75  cw_download_write + 524 (libcurl.4.dylib + 278392) [0x1a434cf78]
+                                  70  cw_out_write + 84 (libcurl.4.dylib + 442048) [0x1a4374ec0]
+                                    70  cw_out_do_write + 168 (libcurl.4.dylib + 442552) [0x1a43750b8]
+                                      70  cw_out_ptr_flush + 184 (libcurl.4.dylib + 443380) [0x1a43753f4]
+                                        70  ??? (curl + 9540) [0x10002e544]
+                                          70  fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                            53  __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                              53  _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                53  __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                  13  <p-core>
+                                            17  __sfvwrite + 224 (libsystem_c.dylib + 19376) [0x187fffbb0]
+                                              17  __sflush + 232 (libsystem_c.dylib + 66532) [0x18800b3e4]
+                                                17  _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                  17  __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                    4   <p-core>
+                                  5   inflate_stream + 220 (libcurl.4.dylib + 30472) [0x1a4310708]
+                                    5   cw_out_write + 84 (libcurl.4.dylib + 442048) [0x1a4374ec0]
+                                      5   cw_out_do_write + 168 (libcurl.4.dylib + 442552) [0x1a43750b8]
+                                        5   cw_out_ptr_flush + 184 (libcurl.4.dylib + 443380) [0x1a43753f4]
+                                          5   ??? (curl + 9540) [0x10002e544]
+                                            5   fwrite + 316 (libsystem_c.dylib + 135056) [0x18801bf90]
+                                              4   __sfvwrite + 456 (libsystem_c.dylib + 19608) [0x187fffc98]
+                                                4   _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                  4   __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                    4   <p-core>
+                                              1   __sfvwrite + 224 (libsystem_c.dylib + 19376) [0x187fffbb0]
+                                                1   __sflush + 232 (libsystem_c.dylib + 66532) [0x18800b3e4]
+                                                  1   _swrite + 108 (libsystem_c.dylib + 74588) [0x18800d35c]
+                                                    1   __write_nocancel + 8 (libsystem_kernel.dylib + 19408) [0x188130bd0]
+                                                      1   <p-core>
+
+  Binary Images:
+           0x10002c000 -        0x100067fff  curl (162)                          <0BAEB7CC-AC96-3E48-AD34-0BEAFB03E1B0>  /usr/bin/curl
+           0x187d9d000 -        0x187e3c713  dyld (1340)                         <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x187ffb000 -        0x18807d047  libsystem_c.dylib (1725.40.4)       <EB569350-0696-3397-838E-0344948107C0>  /usr/lib/system/libsystem_c.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3) <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x197e22000 -        0x197e3a22b  libapple_nghttp2.dylib (37)         <8CD32C25-599A-38F7-AE08-1066E92ACC77>  /usr/lib/libapple_nghttp2.dylib
+           0x1a4309000 -        0x1a438a29f  libcurl.4.dylib (162)               <7DAF1527-FDB0-3672-8A4F-E75B925F3FEA>  /usr/lib/libcurl.4.dylib
+
+
+Powerstats for:   ditto
+UUID:             329F3C52-458D-39BE-909A-6DF9AA784A6F
+Path:             /usr/bin/ditto
+Codesigning ID:   com.apple.ditto
+Resource Coalition: 65 samples "com.anthropic.claudefordesktop"(9249)
+Architecture:     arm64
+Start time:       2026-04-14 16:35:25.101 -0400
+End time:         2026-04-14 16:35:26.726 -0400
+Num samples:      65 (7%)
+Primary state:    65 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 65 samples Active
+Power Source:     0 samples on Battery, 65 samples on AC
+  65  start + 7184 (dyld + 36180) [0x187da5d54]
+    65  ??? (ditto + 7136) [0x100e4dbe0]
+      65  BOMCopierCopyWithOptions + 1184 (Bom + 5800) [0x199bf36a8]
+        65  _BOMCopierCopyFromPKZip + 804 (Bom + 191896) [0x199c20d98]
+          65  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+            65  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+              65  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                65  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                  65  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                    65  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                      59  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                        59  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                          57  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                            57  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                              54  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                54  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                  39  _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                    39  _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                      39  _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                        39  _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                          39  _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                            39  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                              4   <e-core>
+                                  15  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                    15  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                      9   _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                        9   _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                          5   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                            5   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                              5   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                                5   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                                  5   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                    5   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                      1   <e-core>
+                                          4   _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                            4   _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                              4   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                                4   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                                  4   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                                    4   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                                      4   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                        4   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                          2   <e-core>
+                                      6   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                        6   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                          6   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                            6   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                              6   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                6   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                  1   <e-core>
+                              3   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                3   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                  3   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                    3   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                      3   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                        3   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                          2   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                            2   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                              2   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                2   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                  2   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                    2   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                      6   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                        6   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                          6   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                            6   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                              6   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                6   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                  1   <e-core>
+
+  Binary Images:
+           0x100e4c000 -        0x100e5bfff  ditto (270)                         <329F3C52-458D-39BE-909A-6DF9AA784A6F>  /usr/bin/ditto
+           0x187d9d000 -        0x187e3c713  dyld (1340)                         <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3) <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x199bf2000 -        0x199c675e3  com.apple.bom 14.0 (270)            <F3B66218-0616-3EF9-A434-73E57CD8CE32>  /System/Library/PrivateFrameworks/Bom.framework/Versions/A/Bom
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

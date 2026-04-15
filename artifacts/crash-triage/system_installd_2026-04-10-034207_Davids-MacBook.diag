@@ -1,0 +1,402 @@
+Date/Time:        2026-04-09 13:10:50.099 -0400
+End time:         2026-04-10 03:42:06.680 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: B667A923-C628-4327-ABB8-32043808DE73
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x187c94000, slide 0x7c94000
+
+Command:          system_installd
+Path:             /System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/system_installd
+Resource Coalition: "com.apple.system_installd"(1012)
+On Behalf Of:     208 samples softwareupdated [561] (208 samples originated by UNKNOWN [17894])
+Architecture:     arm64
+PID:              15088
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.48 MB of file backed memory dirtied over 52277 seconds (41.08 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.48 MB
+Writes duration:  52277s
+Duration:         52276.58s
+Duration Sampled: 48847.25s (event starts 3429.12s before samples, event ends 0.21s after samples)
+Steps:            471 (12 gigacycles/step, 10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 4.11% (220.44 MB / 5369.62 MB)
+
+Advisory levels:  Battery -> 2, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  227.70 GB/460.38 GB, low space threshold 3072 MB
+Low Power Mode:   Enabled
+Vnodes Available: 62.16% (75394/121293)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  208  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+  202  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+  202  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+  202  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+  202  _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x187fbbfc4]
+  202  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+  202  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+  202  _dispatch_lane_serial_drain + 944 (libdispatch.dylib + 42420) [0x187fbb5b4]
+  202  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+  202  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x187fb2b5c]
+  202  ??? (AppleFSCompression + 18992) [0x197629a30]
+  202  ??? (AppleFSCompression + 18532) [0x197629864]
+  131  ??? (AppleFSCompression + 22420) [0x19762a794]
+  131  pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+
+
+Powerstats for:   system_installd [15088]
+UUID:             9429ACFE-7ED7-3137-BD3A-45735FFAEE96
+Path:             /System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/system_installd
+Resource Coalition: 208 samples "com.apple.system_installd"(1012)
+On Behalf Of:     208 samples softwareupdated [561] (208 samples originated by UNKNOWN [17894])
+Architecture:     arm64
+Sudden Term:      Tracked (allows idle exit)
+Footprint:        188.70 MB -> 179.44 MB (-9488 KB) (max 346.25 MB )
+Pageins:          208 pages
+Start time:       2026-04-10 03:41:14.849 -0400
+End time:         2026-04-10 03:42:06.469 -0400
+Num samples:      208 (44%)
+Num threads:      20
+Primary state:    208 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Utility, Requested Thread QoS Utility, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 208 samples Active
+Power Source:     208 samples on Battery, 0 samples on AC
+  208  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    202  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+      202  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+        202  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+          202  _dispatch_lane_invoke + 388 (libdispatch.dylib + 44996) [0x187fbbfc4]
+            202  _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+              202  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+                202  _dispatch_lane_serial_drain + 944 (libdispatch.dylib + 42420) [0x187fbb5b4]
+                  202  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                    202  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x187fb2b5c]
+                      202  ??? (AppleFSCompression + 18992) [0x197629a30]
+                        202  ??? (AppleFSCompression + 18532) [0x197629864]
+                          131  ??? (AppleFSCompression + 22420) [0x19762a794]
+                            131  pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                              108  <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                              23   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+                          51   ??? (AppleFSCompression + 20564) [0x19762a054]
+                            51   pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                              41   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+                              10   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                          16   ??? (AppleFSCompression + 22356) [0x19762a754]
+                            16   pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                              11   <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+                              5    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                          1    ??? (AppleFSCompression + 28648) [0x19762bfe8]
+                            1    pwrite + 8 (libsystem_kernel.dylib + 17436) [0x18813041c]
+                              1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+                          1    ??? (AppleFSCompression + 25172) [0x19762b254]
+                            1    __fcntl + 8 (libsystem_kernel.dylib + 6320) [0x18812d8b0]
+                              1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+                          1    ??? (AppleFSCompression + 22292) [0x19762a714]
+                            1    __fcntl + 8 (libsystem_kernel.dylib + 6320) [0x18812d8b0]
+                              1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                          1    ??? (AppleFSCompression + 22220) [0x19762a6cc]
+                            1    ??? (AppleFSCompression + 22648) [0x19762a878]
+                              1    __open + 8 (libsystem_kernel.dylib + 5764) [0x18812d684]
+                                1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+    6    _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+      6    _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+        6    _dispatch_root_queue_drain + 736 (libdispatch.dylib + 82236) [0x187fc513c]
+          6    <deduplicated_symbol> + 32 (libdispatch.dylib + 231900) [0x187fe99dc]
+            6    _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+              6    _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x187fc24d0]
+                6    -[PKInstall _installMain:] + 2332 (PackageKit + 91952) [0x1b1429730]
+                  6    -[PKInstallOperationController run] + 140 (PackageKit + 356556) [0x1b146a0cc]
+                    6    -[PKInstallOperation start] + 92 (PackageKit + 360572) [0x1b146b07c]
+                      6    -[NSOperation start] + 640 (Foundation + 119560) [0x189a1f308]
+                        6    __NSOPERATION_IS_INVOKING_MAIN__ + 16 (Foundation + 120536) [0x189a1f6d8]
+                          6    -[PKExtractInstallOperation main] + 304 (PackageKit + 372092) [0x1b146dd7c]
+                            5    -[PKExtractInstallOperation _extractAllSpecifiersOnceAndReturnFailingSpecifier:andError:] + 308 (PackageKit + 371568) [0x1b146db70]
+                              5    -[PKExtractInstallOperation _extractPayloadForPackageSpecifier:error:] + 740 (PackageKit + 370968) [0x1b146d918]
+                                5    -[PKPayloadCopier run] + 2852 (PackageKit + 440380) [0x1b147e83c]
+                                  5    BOMCopierCopyWithOptions + 1068 (Bom + 5684) [0x199bf3634]
+                                    5    _BOMCopierCopyFromCPIO + 364 (Bom + 190696) [0x199c208e8]
+                                      5    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                        5    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                          5    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                            5    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                              5    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                5    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                  5    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                    5    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                      5    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                        5    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                          4    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                            4    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                              4    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                3    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                                  2    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                    1    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                                      1    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                        1    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                                          1    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                            1    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                                              1    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                                1    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                                                  1    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                                    1    _copyDir + 1228 (Bom + 18416) [0x199bf67f0]
+                                                                                      1    _copyFromCPIO + 928 (Bom + 212152) [0x199c25cb8]
+                                                                                        1    _copyDir + 696 (Bom + 17884) [0x199bf65dc]
+                                                                                          1    _makeDestDir + 76 (Bom + 19476) [0x199bf6c14]
+                                                                                            1    mkdir + 8 (libsystem_kernel.dylib + 10100) [0x18812e774]
+                                                                                              1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                                                    1    _copyDir + 696 (Bom + 17884) [0x199bf65dc]
+                                                                      1    _makeDestDir + 76 (Bom + 19476) [0x199bf6c14]
+                                                                        1    mkdir + 8 (libsystem_kernel.dylib + 10100) [0x18812e774]
+                                                                          1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                                                  1    _copyFromCPIO + 864 (Bom + 212088) [0x199c25c78]
+                                                                    1    _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                                                      1    _copyDataFork + 3668 (Bom + 206464) [0x199c24680]
+                                                                        1    BOMFileOpenWithSys + 112 (Bom + 24116) [0x199bf7e34]
+                                                                          1    _open_with_static_content + 48 (PackageKit + 68584) [0x1b1423be8]
+                                                                            1    __open + 8 (libsystem_kernel.dylib + 5764) [0x18812d684]
+                                                                              1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                                                                1    _copyDir + 1620 (Bom + 18808) [0x199bf6978]
+                                                                  1    __setattrlist + 8 (libsystem_kernel.dylib + 17524) [0x188130474]
+                                                                    1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894]), e-core>
+                                                          1    _copyFromCPIO + 864 (Bom + 212088) [0x199c25c78]
+                                                            1    _copyFile + 1652 (Bom + 22352) [0x199bf7750]
+                                                              1    __lchown + 8 (libsystem_kernel.dylib + 26864) [0x1881328f0]
+                                                                1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+                            1    -[PKExtractInstallOperation _extractAllSpecifiersOnceAndReturnFailingSpecifier:andError:] + 244 (PackageKit + 371504) [0x1b146db30]
+                              1    -[PKExtractInstallOperation _extractBomForPackageSpecifier:error:] + 132 (PackageKit + 368788) [0x1b146d094]
+                                1    @objc static NSData._writeData(toPath:data:options:reportProgress:) + 100 (Foundation + 4607220) [0x189e66cf4]
+                                  1    specialized static NSData._writeData(toPath:data:options:reportProgress:) + 380 (Foundation + 4654024) [0x189e723c8]
+                                    1    closure #1 in writeToFileNoAux(path:buffer:options:attributes:reportProgress:) + 428 (Foundation + 4644092) [0x189e6fcfc]
+                                      1    write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                        1    <on behalf of softwareupdated [561] (originated by UNKNOWN [17894])>
+
+  Binary Images:
+           0x102e74000 -                ???  system_installd                        <9429ACFE-7ED7-3137-BD3A-45735FFAEE96>  /System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/system_installd
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)           <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)    <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)     <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x189a02000 -        0x18a9a5c1f  com.apple.Foundation 6.9 (4302)        <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x197625000 -        0x197630343  com.apple.AppleFSCompression 174 (1.0) <0634E802-D138-3EC4-BDBF-116A76242920>  /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+           0x199bf2000 -        0x199c675e3  com.apple.bom 14.0 (270)               <F3B66218-0616-3EF9-A434-73E57CD8CE32>  /System/Library/PrivateFrameworks/Bom.framework/Versions/A/Bom
+           0x1b1413000 -        0x1b14df21f  com.apple.PackageKit 3.0 (1491.80.2)   <ACA62330-6D04-3864-A299-DCE781E23A52>  /System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/PackageKit
+
+
+Powerstats for:   secd
+UUID:             A3E2E297-2A00-3AF6-8229-E8E752CA85E7
+Path:             /usr/libexec/secd
+Codesigning ID:   com.apple.secd
+Resource Coalition: 32 samples "com.apple.secd"(615)
+Architecture:     arm64e
+Start time:       2026-04-10 03:39:48.801 -0400
+End time:         2026-04-10 03:40:47.449 -0400
+Num samples:      32 (7%)
+Primary state:    29 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS User Initiated, Requested Thread QoS User Initiated, Override Thread QoS Unspecified, e-core
+User Activity:    0 samples Idle, 32 samples Active
+Power Source:     32 samples on Battery, 0 samples on AC
+  32  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    29  _pthread_wqthread + 232 (libsystem_pthread.dylib + 11792) [0x18816be10]
+      29  _dispatch_worker_thread2 + 180 (libdispatch.dylib + 83844) [0x187fc5784]
+        29  _dispatch_root_queue_drain + 364 (libdispatch.dylib + 81864) [0x187fc4fc8]
+          29  _dispatch_async_redirect_invoke + 580 (libdispatch.dylib + 23896) [0x187fb6d58]
+            29  _dispatch_continuation_pop + 596 (libdispatch.dylib + 26340) [0x187fb76e4]
+              29  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                29  _dispatch_block_async_invoke2 + 148 (libdispatch.dylib + 70864) [0x187fc24d0]
+                  29  __NSOQSchedule_f + 164 (Foundation + 118640) [0x189a1ef70]
+                    29  __NSOPERATIONQUEUE_IS_STARTING_AN_OPERATION__ + 16 (Foundation + 118912) [0x189a1f080]
+                      29  ??? (secd + 2010236) [0x1049c2c7c]
+                        29  -[NSOperation start] + 640 (Foundation + 119560) [0x189a1f308]
+                          29  __NSOPERATION_IS_INVOKING_MAIN__ + 16 (Foundation + 120536) [0x189a1f6d8]
+                            28  ??? (secd + 1273144) [0x10490ed38]
+                              28  ??? (secd + 1269808) [0x10490e030]
+                                28  ??? (secd + 1544960) [0x104951300]
+                                  28  ??? (secd + 2114188) [0x1049dc28c]
+                                    28  ??? (secd + 1545368) [0x104951498]
+                                      28  ??? (secd + 2061960) [0x1049cf688]
+                                        28  ??? (secd + 893016) [0x1048b2058]
+                                          28  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x187fc2940]
+                                            28  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                              25  ??? (secd + 893228) [0x1048b212c]
+                                                25  ??? (secd + 885712) [0x1048b03d0]
+                                                  25  ??? (secd + 886364) [0x1048b065c]
+                                                    15  sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                      15  sqlite3VdbeExec + 53668 (libsqlite3.dylib + 271244) [0x1900c538c]
+                                                        15  sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                          15  vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                            15  sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                              15  sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                15  pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                  15  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                    15  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                    10  sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                      10  sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                        10  sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                          10  sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                            10  sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                              10  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                10  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                              3   ??? (secd + 893576) [0x1048b2288]
+                                                3   sqlite3_exec + 2000 (libsqlite3.dylib + 36376) [0x19008be18]
+                                                  2   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                    2   sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                      2   sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                        2   vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                          2   sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                            2   sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                              2   pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                2   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                  2   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                  1   sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                    1   sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                      1   sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                        1   sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                          1   sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                            1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                              1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                            1   ??? (secd + 1273352) [0x10490ee08]
+                              1   ??? (secd + 1267572) [0x10490d774]
+                                1   ??? (secd + 1544960) [0x104951300]
+                                  1   ??? (secd + 2114188) [0x1049dc28c]
+                                    1   ??? (secd + 1545368) [0x104951498]
+                                      1   ??? (secd + 2061960) [0x1049cf688]
+                                        1   ??? (secd + 893016) [0x1048b2058]
+                                          1   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x187fc2940]
+                                            1   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                              1   ??? (secd + 893228) [0x1048b212c]
+                                                1   ??? (secd + 885712) [0x1048b03d0]
+                                                  1   ??? (secd + 886364) [0x1048b065c]
+                                                    1   sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                      1   sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                        1   sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                          1   sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                            1   sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                              1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+    3   _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+      3   _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+        3   _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+          3   _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+            3   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+              3   _dispatch_mach_invoke + 472 (libdispatch.dylib + 127236) [0x187fd0104]
+                3   _dispatch_lane_serial_drain + 332 (libdispatch.dylib + 41808) [0x187fbb350]
+                  3   _dispatch_mach_msg_invoke + 464 (libdispatch.dylib + 123804) [0x187fcf39c]
+                    3   _dispatch_client_callout4 + 16 (libdispatch.dylib + 113436) [0x187fccb1c]
+                      3   _xpc_connection_mach_event + 1488 (libxpc.dylib + 53120) [0x187e4df80]
+                        3   _xpc_connection_call_event_handler + 112 (libxpc.dylib + 59120) [0x187e4f6f0]
+                          3   message_handler + 152 (Foundation + 66476) [0x189a123ac]
+                            3   message_handler_message + 88 (Foundation + 12046720) [0x18a57f180]
+                              3   -[NSXPCConnection _decodeAndInvokeMessageWithEvent:reply:flags:] + 1208 (Foundation + 12040192) [0x18a57d800]
+                                3   __NSXPCCONNECTION_IS_CALLING_OUT_TO_EXPORTED_OBJECT__ + 16 (Foundation + 304336) [0x189a4c4d0]
+                                  3   -[NSInvocation invoke] + 424 (CoreFoundation + 306252) [0x1881f9c4c]
+                                    3   __invoking___ + 148 (CoreFoundation + 306628) [0x1881f9dc4]
+                                      3   _CF_forwarding_prep_0 + 96 (CoreFoundation + 301184) [0x1881f8880]
+                                        3   ___forwarding___ + 1032 (CoreFoundation + 302408) [0x1881f8d48]
+                                          3   ??? (CloudKit + 1865636) [0x192ac97a4]
+                                            3   ck_call_or_dispatch_async_if_not_key + 84 (CloudKit + 3222700) [0x192c14cac]
+                                              3   _dispatch_block_invoke_direct + 284 (libdispatch.dylib + 27700) [0x187fb7c34]
+                                                3   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                                  3   ??? (CloudKit + 1866644) [0x192ac9b94]
+                                                    3   -[NSInvocation invokeWithTarget:] + 64 (CoreFoundation + 1560484) [0x18832bfa4]
+                                                      3   -[NSInvocation invoke] + 424 (CoreFoundation + 306252) [0x1881f9c4c]
+                                                        3   __invoking___ + 148 (CoreFoundation + 306628) [0x1881f9dc4]
+                                                          3   ??? (CloudKit + 2023008) [0x192aefe60]
+                                                            3   ??? (secd + 1595672) [0x10495d918]
+                                                              3   ??? (secd + 1589060) [0x10495bf44]
+                                                                3   ??? (secd + 2326840) [0x104a10138]
+                                                                  3   ??? (secd + 2352024) [0x104a16398]
+                                                                    3   ??? (secd + 1544960) [0x104951300]
+                                                                      3   ??? (secd + 2114188) [0x1049dc28c]
+                                                                        3   ??? (secd + 1545368) [0x104951498]
+                                                                          3   ??? (secd + 2061960) [0x1049cf688]
+                                                                            3   ??? (secd + 893016) [0x1048b2058]
+                                                                              3   _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x187fc2940]
+                                                                                3   _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                                                                  3   ??? (secd + 893228) [0x1048b212c]
+                                                                                    3   ??? (secd + 885712) [0x1048b03d0]
+                                                                                      3   ??? (secd + 886364) [0x1048b065c]
+                                                                                        2   sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                                                          2   sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                                                            2   sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                                                              2   sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                                                                2   sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                                                                  2   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                    2   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                      2   <Effective Thread QoS Default, Requested Thread QoS Utility>
+                                                                                        1   sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                                                          1   sqlite3VdbeExec + 53668 (libsqlite3.dylib + 271244) [0x1900c538c]
+                                                                                            1   sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                                                              1   vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                                                                1   sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                                                                  1   sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                                                                    1   pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                                                                      1   unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                                                                        1   guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                                                          1   <Effective Thread QoS Utility, Requested Thread QoS Utility>
+
+  Binary Images:
+           0x1047d8000 -        0x104babfff  secd (61901.80.25)                            <A3E2E297-2A00-3AF6-8229-E8E752CA85E7>  /usr/libexec/secd
+           0x187e41000 -        0x187e9607f  libxpc.dylib (3089.80.10)                     <3B264F68-2825-3790-8796-4B49581D6425>  /usr/lib/system/libxpc.dylib
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)                  <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)           <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)            <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x1881af000 -        0x1886f82bf  com.apple.CoreFoundation 6.9 (4302)           <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x189a02000 -        0x18a9a5c1f  com.apple.Foundation 6.9 (4302)               <187E7913-B154-30A7-8070-852767AAC3CF>  /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+           0x190083000 -        0x19026a3f3  libsqlite3.dylib (381)                        <4B2A53D8-FDF5-3D5E-8FDE-3D87C905D5CB>  /usr/lib/libsqlite3.dylib
+           0x192902000 -        0x192d174bf  com.apple.cloudkit.CloudKit 2340.14 (2340.14) <18CEB259-437C-381D-B8FB-A2A76E848CB2>  /System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit
+
+
+Powerstats for:   com.apple.Virtualization.VirtualMachine (com.apple.Virtualization.VirtualMachine)
+UUID:             CAAC536D-08A7-3A4A-B027-A07EE149167E
+Path:             /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+Identifier:       com.apple.Virtualization.VirtualMachine
+Version:          1.0 (259.4.2)
+Build Version:    174
+Project Name:     Virtualization
+Source Version:   259004002000000
+Resource Coalition: 26 samples "com.anthropic.claudefordesktop"(4372)
+Architecture:     arm64e
+Start time:       2026-04-10 03:41:28.247 -0400
+End time:         2026-04-10 03:41:42.901 -0400
+Num samples:      26 (6%)
+Primary state:    26 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 26 samples Active
+Power Source:     26 samples on Battery, 0 samples on AC
+  26  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x18816aba8]
+    26  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x18816fc08]
+      26  ??? (com.apple.Virtualization.VirtualMachine + 3862128) [0x104526e70]
+        26  ??? (com.apple.Virtualization.VirtualMachine + 3862968) [0x1045271b8]
+          26  ??? (com.apple.Virtualization.VirtualMachine + 3521900) [0x1044d3d6c]
+            26  pwritev + 8 (libsystem_kernel.dylib + 64472) [0x18813bbd8]
+              8   <e-core>
+
+  Binary Images:
+           0x104178000 -        0x1045e7fff  com.apple.Virtualization.VirtualMachine 1.0 (259.4.2) <CAAC536D-08A7-3A4A-B027-A07EE149167E>  /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                   <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                    <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

@@ -1,0 +1,249 @@
+Date/Time:        2026-04-08 04:52:36.448 -0400
+End time:         2026-04-08 18:12:00.674 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: E28BEF52-8CD2-48E8-9AC3-AEACD4D66DF4
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x187c94000, slide 0x7c94000
+
+Command:          ditto
+Path:             /usr/bin/ditto
+Codesigning ID:   com.apple.ditto
+Resource Coalition: "com.microsoft.VSCode"(1431)
+Architecture:     arm64
+PID:              17352
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.54 MB of file backed memory dirtied over 47964 seconds (44.77 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.54 MB
+Writes duration:  47964s
+Duration:         47964.23s
+Duration Sampled: 44503.69s (event starts 3460.52s before samples)
+Steps:            73 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.78% (417.62 MB / 5369.62 MB)
+
+Advisory levels:  Battery -> 2, User -> 2, ThermalPressure -> 0, Combined -> 2
+Free disk space:  227.62 GB/460.38 GB, low space threshold 3072 MB
+Low Power Mode:   Enabled
+Vnodes Available: 67.58% (81975/121293)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  58  start + 7184 (dyld + 36180) [0x187da5d54]
+  58  ??? (ditto + 7136) [0x100cadbe0]
+  58  BOMCopierCopyWithOptions + 1184 (Bom + 5800) [0x199bf36a8]
+  58  _BOMCopierCopyFromPKZip + 804 (Bom + 191896) [0x199c20d98]
+  58  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  58  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  58  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  58  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  58  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  58  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  57  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  57  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  57  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  57  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  53  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  53  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  30  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  30  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  18  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+  18  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+  10  _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+  10  _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+  10  _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+  10  _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+  10  _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+  10  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+
+
+Powerstats for:   ditto [17352]
+UUID:             329F3C52-458D-39BE-909A-6DF9AA784A6F
+Path:             /usr/bin/ditto
+Codesigning ID:   com.apple.ditto
+Resource Coalition: 58 samples "com.microsoft.VSCode"(1431)
+Architecture:     arm64
+Footprint:        2320 KB -> 2448 KB (+128 KB)
+Start time:       2026-04-08 17:11:06.367 -0400
+End time:         2026-04-08 18:12:00.658 -0400
+Num samples:      58 (79%)
+Num threads:      1
+Primary state:    58 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS User Interactive, Override Thread QoS Unspecified, p-core
+User Activity:    58 samples Idle, 0 samples Active
+Power Source:     58 samples on Battery, 0 samples on AC
+  58  start + 7184 (dyld + 36180) [0x187da5d54]
+    58  ??? (ditto + 7136) [0x100cadbe0]
+      58  BOMCopierCopyWithOptions + 1184 (Bom + 5800) [0x199bf36a8]
+        58  _BOMCopierCopyFromPKZip + 804 (Bom + 191896) [0x199c20d98]
+          58  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+            58  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+              58  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                58  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                  58  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                    58  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                      57  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                        57  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                          57  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                            57  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                              53  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                53  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                  30  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                    30  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                      18  _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                        18  _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                          10  _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                            10  _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                              10  _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                                10  _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                                  10  _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                    10  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                          8   _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                            8   _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                              5   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                                5   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                                  5   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                                    5   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                                      5   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                        5   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                              3   _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                                3   _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                                  2   _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                                    2   _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                                      2   _copyFromPKZip + 1208 (Bom + 11428) [0x199bf4ca4]
+                                                        2   _copyDir + 1280 (Bom + 18468) [0x199bf6824]
+                                                          2   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                                            2   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                                              2   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                                                2   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                                                  2   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                                    2   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                                  1   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                                    1   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                                      1   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                                        1   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                                          1   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                            1   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                      12  _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                        12  _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                          11  _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                            11  _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                              11  _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                                11  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                                          1   _copyDataFork + 3668 (Bom + 206464) [0x199c24680]
+                                            1   BOMFileOpenWithSys + 112 (Bom + 24116) [0x199bf7e34]
+                                              1   BomSys_open + 32 (Bom + 24556) [0x199bf7fec]
+                                                1   __open + 8 (libsystem_kernel.dylib + 5764) [0x18812d684]
+                                  23  _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                    23  _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                      23  _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                        23  _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                          23  _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                            23  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                              4   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                                4   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                                  4   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                                    4   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                                      4   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                        4   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+                      1   _copyFromPKZip + 1156 (Bom + 11376) [0x199bf4c70]
+                        1   _copyFile + 1084 (Bom + 21784) [0x199bf7518]
+                          1   _copyDataFork + 5052 (Bom + 207848) [0x199c24be8]
+                            1   _executeBomCopySpecification + 476 (Bom + 26184) [0x199bf8648]
+                              1   _BOMFileDirectWrite + 192 (Bom + 28116) [0x199bf8dd4]
+                                1   write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+
+  Binary Images:
+           0x100cac000 -        0x100cbbfff  ditto (270)                         <329F3C52-458D-39BE-909A-6DF9AA784A6F>  /usr/bin/ditto
+           0x187d9d000 -        0x187e3c713  dyld (1340)                         <044CD67E-3A0A-3CA4-8BB3-A9687D5328FE>  /usr/lib/dyld
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3) <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x199bf2000 -        0x199c675e3  com.apple.bom 14.0 (270)            <F3B66218-0616-3EF9-A434-73E57CD8CE32>  /System/Library/PrivateFrameworks/Bom.framework/Versions/A/Bom
+
+
+Powerstats for:   PerfPowerServices
+UUID:             8C37D317-F129-3FE5-A425-3CB966F32B7A
+Path:             /usr/libexec/PerfPowerServices
+Resource Coalition: 4 samples "com.apple.PerfPowerServices"(327)
+On Behalf Of:     1 sample UNKNOWN [379] (1 sample originated by UNKNOWN [379])
+Architecture:     arm64e
+Start time:       2026-04-08 08:34:24.643 -0400
+End time:         2026-04-08 15:08:59.892 -0400
+Num samples:      4 (5%)
+Primary state:    4 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Background, Requested Thread QoS Background, Override Thread QoS Unspecified, e-core
+User Activity:    4 samples Idle, 0 samples Active
+Power Source:     4 samples on Battery, 0 samples on AC
+  4  start_wqthread + 8 (libsystem_pthread.dylib + 7068) [0x18816ab9c]
+    4  _pthread_wqthread + 292 (libsystem_pthread.dylib + 11852) [0x18816be4c]
+      4  _dispatch_workloop_worker_thread + 692 (libdispatch.dylib + 85356) [0x187fc5d6c]
+        4  _dispatch_root_queue_drain_deferred_wlh + 292 (libdispatch.dylib + 87156) [0x187fc6474]
+          4  _dispatch_lane_invoke + 440 (libdispatch.dylib + 45048) [0x187fbbff8]
+            4  _dispatch_lane_serial_drain + 740 (libdispatch.dylib + 42216) [0x187fbb4e8]
+              4  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                4  _dispatch_call_block_and_release + 32 (libdispatch.dylib + 7004) [0x187fb2b5c]
+                  4  -[PLCoreStorage flushCachesWithReason:] + 956 (PowerlogCore + 214396) [0x1b988c57c]
+                    4  -[PLStorageCache flushStagingEntryCacheToDatabase] + 960 (PowerlogCore + 104212) [0x1b9871714]
+                      4  -[__NSDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:] + 288 (CoreFoundation + 1941908) [0x188389194]
+                        4  __NSDICTIONARY_IS_CALLING_OUT_TO_A_BLOCK__ + 24 (CoreFoundation + 214976) [0x1881e37c0]
+                          4  __50-[PLStorageCache flushStagingEntryCacheToDatabase]_block_invoke.191 + 2420 (PowerlogCore + 108164) [0x1b9872684]
+                            4  -[PLStorageCache enumerateEntryCache:withBlock:] + 272 (PowerlogCore + 81716) [0x1b986bf34]
+                              4  __50-[PLStorageCache flushStagingEntryCacheToDatabase]_block_invoke.214 + 2048 (PowerlogCore + 111600) [0x1b98733f0]
+                                4  -[PLSQLiteConnection writeEntry:] + 1040 (PowerlogCore + 603912) [0x1b98eb708]
+                                  4  -[PLSQLiteConnection performStatement:] + 252 (PowerlogCore + 590432) [0x1b98e8260]
+                                    4  +[PLUtilities dispatchSyncIfNotCallerQueue:withBlock:] + 168 (PowerlogCore + 373948) [0x1b98b34bc]
+                                      4  _dispatch_lane_barrier_sync_invoke_and_complete + 56 (libdispatch.dylib + 72000) [0x187fc2940]
+                                        4  _dispatch_client_callout + 16 (libdispatch.dylib + 113364) [0x187fccad4]
+                                          4  __39-[PLSQLiteConnection performStatement:]_block_invoke + 72 (PowerlogCore + 590656) [0x1b98e8340]
+                                            4  -[PLSQLStatement perform] + 192 (PowerlogCore + 720456) [0x1b9907e48]
+                                              3  sqlite3_step + 2020 (libsqlite3.dylib + 215264) [0x1900b78e0]
+                                                3  sqlite3VdbeExec + 52580 (libsqlite3.dylib + 270156) [0x1900c4f4c]
+                                                  3  sqlite3VdbeHalt + 1788 (libsqlite3.dylib + 104316) [0x19009c77c]
+                                                    3  vdbeCommit + 1240 (libsqlite3.dylib + 298684) [0x1900cbebc]
+                                                      3  sqlite3BtreeCommitPhaseOne + 160 (libsqlite3.dylib + 300120) [0x1900cc458]
+                                                        3  sqlite3PagerCommitPhaseOne + 372 (libsqlite3.dylib + 373016) [0x1900de118]
+                                                          3  pagerWalFrames + 1076 (libsqlite3.dylib + 790844) [0x19014413c]
+                                                            3  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                              3  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+                                                                1  <on behalf of UNKNOWN [379] (originated by UNKNOWN [379])>
+                                              1  sqlite3_step + 3300 (libsqlite3.dylib + 216544) [0x1900b7de0]
+                                                1  sqlite3WalDefaultHook + 80 (libsqlite3.dylib + 375008) [0x1900de8e0]
+                                                  1  sqlite3_wal_checkpoint_v2 + 716 (libsqlite3.dylib + 644296) [0x1901204c8]
+                                                    1  sqlite3BtreeCheckpoint + 364 (libsqlite3.dylib + 1339696) [0x1901ca130]
+                                                      1  sqlite3WalCheckpoint + 4848 (libsqlite3.dylib + 464448) [0x1900f4640]
+                                                        1  unixWrite + 176 (libsqlite3.dylib + 373996) [0x1900de4ec]
+                                                          1  guarded_pwrite_np + 8 (libsystem_kernel.dylib + 17836) [0x1881305ac]
+
+  Binary Images:
+           0x102478000 -                ???  PerfPowerServices                   <8C37D317-F129-3FE5-A425-3CB966F32B7A>  /usr/libexec/PerfPowerServices
+           0x187fb1000 -        0x187ff7e5f  libdispatch.dylib (1542.0.4)        <4C58AB31-F363-3E75-A8F8-302105812DBF>  /usr/lib/system/libdispatch.dylib
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3) <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)  <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+           0x1881af000 -        0x1886f82bf  com.apple.CoreFoundation 6.9 (4302) <646518BB-A6E8-3DA7-AB32-9D97BCBDC25D>  /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+           0x190083000 -        0x19026a3f3  libsqlite3.dylib (381)              <4B2A53D8-FDF5-3D5E-8FDE-3D87C905D5CB>  /usr/lib/libsqlite3.dylib
+           0x1b9858000 -        0x1b9973c1f  com.apple.PowerlogCore 1.0 (1)      <9216601B-F88C-3029-9491-EC8C8DE212AF>  /System/Library/PrivateFrameworks/PowerlogCore.framework/Versions/A/PowerlogCore
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports

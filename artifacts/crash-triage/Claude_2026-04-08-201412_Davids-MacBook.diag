@@ -1,0 +1,105 @@
+Date/Time:        2026-04-08 20:13:46.985 -0400
+End time:         2026-04-08 20:14:06.833 -0400
+OS Version:       macOS 26.3.2 (Build 25D2140)
+Architecture:     arm64e
+Report Version:   67
+Incident Identifier: 40F33FCE-D4EB-4240-9CF5-294E5FF1AA8A
+
+Data Source:      Microstackshots
+Shared Cache:     DE464D88-406A-33D0-9E2A-6EE09509013E slid base address 0x187c94000, slide 0x7c94000
+
+Command:          Claude
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.1062.0 (1.1062.0)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  089F4634-BB42-5E2C-AE4D-216000570BA3
+Resource Coalition: "com.anthropic.claudefordesktop"(4372)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+PID:              17398
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.50 MB of file backed memory dirtied over 20 seconds (108.20 MB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.50 MB
+Writes duration:  20s
+Duration:         19.85s
+Duration Sampled: 7.34s (event starts 12.48s before samples)
+Steps:            144 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 7.34% (394.16 MB / 5369.62 MB)
+
+Time Since Wake:  0s
+
+Advisory levels:  Battery -> 2, User -> 2, ThermalPressure -> 0, Combined -> 2
+Free disk space:  235.95 GB/460.38 GB, low space threshold 3072 MB
+Low Power Mode:   Enabled
+Vnodes Available: 66.28% (80388/121293)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  144  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x18816aba8]
+  144  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x18816fc08]
+  144  uv_cancel + 556 (Electron Framework + 43127800) [0x1194a53f8]
+  137  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+
+
+Powerstats for:   Claude [17398]
+UUID:             4C4C4410-5555-3144-A10F-F34B819F743B
+Path:             /Applications/Claude.app/Contents/MacOS/Claude
+Identifier:       com.anthropic.claudefordesktop
+Version:          1.1062.0 (1.1062.0)
+Team ID:          Q6L2SF6YDW
+Is First Party:   No
+Beta Identifier:  089F4634-BB42-5E2C-AE4D-216000570BA3
+Resource Coalition: 144 samples "com.anthropic.claudefordesktop"(4372)
+Architecture:     arm64
+Parent:           UNKNOWN [1]
+UID:              501
+Footprint:        158.45 MB -> 167.77 MB (+9536 KB) (max 183.42 MB )
+Start time:       2026-04-08 20:13:59.462 -0400
+End time:         2026-04-08 20:14:06.803 -0400
+Num samples:      144 (100%)
+Num threads:      4
+Primary state:    144 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    144 samples Idle, 0 samples Active
+Power Source:     144 samples on Battery, 0 samples on AC
+  144  thread_start + 8 (libsystem_pthread.dylib + 7080) [0x18816aba8]
+    144  _pthread_start + 136 (libsystem_pthread.dylib + 27656) [0x18816fc08]
+      144  uv_cancel + 556 (Electron Framework + 43127800) [0x1194a53f8]
+        137  write + 8 (libsystem_kernel.dylib + 18464) [0x188130820]
+          26   <e-core>
+        7    writev + 8 (libsystem_kernel.dylib + 19320) [0x188130b78]
+          2    <e-core>
+
+  Binary Images:
+           0x100750000 -                ???  com.anthropic.claudefordesktop 1.1062.0 (1.1062.0) <4C4C4410-5555-3144-A10F-F34B819F743B>  /Applications/Claude.app/Contents/MacOS/Claude
+           0x116b84000 -        0x12124bfff  com.github.Electron.framework (40.8.5)             <4C4C44A4-5555-3144-A193-E6D41061C3DB>  /Applications/Claude.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework
+           0x18812c000 -        0x18816849f  libsystem_kernel.dylib (12377.91.3)                <78EC33A6-6330-3836-8900-EB90836936E8>  /usr/lib/system/libsystem_kernel.dylib
+           0x188169000 -        0x188175acb  libsystem_pthread.dylib (539.80.3)                 <0596A7B6-BCE2-3F06-A2E8-3EAAB5371ED8>  /usr/lib/system/libsystem_pthread.dylib
+
+System Profile:
+Network Service: Wi-Fi, AirPort, en0
+Boot Volume File System Type: apfs
+Memory Module: LPDDR5, Hynix
+Thunderbolt Bus: 
+Display: Color LCD, spdisplays_2408x1506Retina, Main, MirrorOff, Online
+Model: Mac17,5, BootROM 13822.81.10, proc 6:2:4:0 processors, 8 GB, SMC 
+Graphics: Apple A18 Pro, Apple A18 Pro, Built-In
+AirPort: spairport_wireless_card_type_wifi (0x14C3, 0x7932), MTK_driverkit-290.14 "MTK_driverkit-290.14" Mar  6 2026 19:03:09
+IO80211_driverkit-1540.16 "IO80211_driverkit-1540.16" Mar  6 2026 18:57:38
+AirPort: 
+Bluetooth: Version (null), 0 services, 0 devices, 0 incoming serial ports
