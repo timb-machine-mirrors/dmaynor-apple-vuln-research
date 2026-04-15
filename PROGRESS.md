@@ -2,7 +2,7 @@
 
 ## Timeline
 
-### 2026-04-15 — VS66.3/VS66.4 Deep Probe Complete — Iteration 4
+### 2026-04-15 — VS66 All Remaining Tasks Complete — Iteration 4
 
 **VS66.4: Keychain Deep Probe (securityd/secd):**
 - Tested SecItemAdd/Delete/Update from unprivileged: ALL block on macOS auth prompt for legacy keychain. Data protection keychain returns errSecMissingEntitlement. Write path properly gated.
@@ -12,6 +12,13 @@
 - Trust settings: read OK (160 system CAs), write BLOCKED (auth prompt). Cannot inject trusted certs from unprivileged.
 - System keychain readable: 41 items including Bluetooth identity keys (Identity Root, Encryption Root, etc.)
 - Overall: keychain values + writes properly gated; metadata exposure is by-design but enables credential service mapping.
+
+**VS66.2: CoreAuthentication Agent Fuzzing:**
+- Built coreauth_fuzz.m — 5 fuzz categories, 41 test cases targeting CoreAuthentication.agent
+- No daemon crashes: coreauthd agent (PID 1018) and daemon (PID 868) survived all inputs
+- Invalid policies throw client-side NSExceptions (not server crashes) — robust error handling
+- 100KB strings, NaN/Inf durations, rapid connect/disconnect (40 cycles), 50 concurrent threads — all handled
+- userauthd bootstrap still rejects all service types (fuzzing the actual daemon is blocked at connection level)
 
 **VS66.3: mach_vm_reallocate Kernel + VM_FLAGS_FIXED:**
 - Kernel binary analysis: Located MIG dispatch table at __DATA_CONST (0x165b68), subsystem 4800-4830. Routine 4829 has argc=12. vm_map_reallocate function identified in kernel __func__ string cluster. Full disassembly blocked by stripped symbols + PAC encoding.
