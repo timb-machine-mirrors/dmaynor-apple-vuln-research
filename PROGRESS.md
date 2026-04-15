@@ -19,6 +19,11 @@
 - **iOS 26 Cross-Platform CONFIRMED:** `vm_reallocate` (32-bit compat) present in iOS 26.4 SDK. Maps to same kernel handler — ZERO_FILL_SOURCE bug applies to iOS.
 - V-046 elevated: now MANUALLY VERIFIED with concrete info disclosure evidence.
 
+**VS66.4 Partial:**
+- securityd/secd architecture documented: securityd=MachPlusPlus (72 ops), secd=raw C XPC (connection rejected).
+- Keychain access from unprivileged via Security.framework: 82 generic passwords, 2 internet passwords, 6 keys, 2 certs, 159 root CAs.
+- **Key finding:** macOS access group filter is IGNORED for unsigned code — same 82 items returned regardless of specified access group (Safari credit-cards, APSD, etc.). Confirms V-034 and extends it.
+
 ### 2026-03-15 — Diagnostic Triage (no new crashes) — Iteration 26
 
 **V&S.30: Diagnostic Report Triage:**
