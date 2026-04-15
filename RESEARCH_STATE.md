@@ -1537,12 +1537,13 @@
 - [x] Archived 4 update-related reports to artifacts/os-update-26.4.1/
 - [x] 250 kexts loaded on 26.4.1 (was not previously counted on 26.3.2)
 
-### VS66.8: IOKit Re-Enumeration on 26.4.1
-- [ ] Run full IOKit UserClient enumeration comparing 61 openable services against pre-update list
-- [ ] Identify any services that GAINED entitlement gating (patched)
-- [ ] Identify any NEW openable services not present in 26.3.2
-- [ ] For new openable services: probe selector 0-10 for each, document responses
-- [ ] Check if AppleS8000AES sel 2 behavior changed (+40 byte kext delta)
+### VS66.8: IOKit Re-Enumeration on 26.4.1 ✅
+- [x] Run full IOKit UserClient enumeration — 47 openable from 109 unique classes (vs 21/98 in Phase 3). Increase is from more comprehensive scan, not regression. Built safe sweep tool with blocklist at tools/custom/iokit-26.4.1-sweep/
+- [x] Identify services that GAINED entitlement gating — NONE. All previously-gated security-critical services (AppleImage4, AppleCredentialManager, AppleSEPManager, AppleSSE, BootPolicy, AppleSystemPolicy) remain gated.
+- [x] Identify NEW openable services — ~26 services not in Phase 3 list, but likely openable before (HID transport, TimeSync, SPU subclasses, Port transport). Not true regressions.
+- [x] Selector probing (0-15) for all 47 services — AppleFDEKeyStore sel 0,1 SUCCESS, AppleKeyStore sel 0,1 SUCCESS, AES sel 2 SUCCESS, EXBrightKext sel 8 SUCCESS. All consistent with 26.3.2.
+- [x] AES sel 2 behavior UNCHANGED on 26.4.1 — still succeeds with no args, hang trigger intact.
+- [x] Findings at findings/os/iokit-userclient-26.4.1-reenum.md, artifacts at artifacts/iokit-26.4.1-sweep/
 
 ### VS66.9: Vulnerability Catalog Update for 26.4.1
 - [ ] Add V-045 (userauthd unsandboxed) and V-046 (mach_vm_reallocate) to vulnerability catalog

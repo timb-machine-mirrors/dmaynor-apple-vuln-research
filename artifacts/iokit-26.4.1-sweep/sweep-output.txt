@@ -1,0 +1,170 @@
+=== IOKit UserClient Sweep (26.4.1 Safe) ===
+UID: 501, EUID: 501
+Blocklist: AppleSunriseBluetooth, AMFI, HCI_IPC, Sunrise
+Selector probing: DISABLED
+
+[OPEN] IOPMrootDomain (UC: RootDomainUserClient) type=0 → SUCCESS
+[DENY] AppleT8101GPIOIC (UC: AppleGPIOUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[DENY] AppleInterruptControllerV3 (UC: AppleInterruptControllerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleSPMIController (UC: AppleARMSPMIControllerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] XSPMIController (UC: AppleARMSPMIControllerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] ApplePTD (UC: ApplePTDUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] IODARTMapper (UC: IODARTMapperClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleProcessorTraceNub (UC: AppleProcessorTraceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] com_apple_driver_FairPlayIOKit (UC: com_apple_driver_FairPlayIOKitUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AUC (UC: AUCUserClient) type=0 → SUCCESS
+[DENY] AppleT8110DART (UC: IODARTClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleT8140MemCacheController (UC: AppleMCCUserClientV2) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleARMSPMIDevice (UC: AppleARMSPMIDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] XSPMIQueueProxy (UC: AppleARMSPMIDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleT8140PMGR (UC: ApplePMGRUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[DENY] ApplePPMCPMS (UC: ApplePPMUserClient) type=0 → 0xe00002c7 (kIOReturnBadArgument)
+[OPEN] AppleDockConnectAIC (UC: IOAccessoryManagerUserClient) type=0 → SUCCESS
+[OPEN] AppleHPMInterfaceType18 (UC: IOAccessoryManagerUserClient) type=0 → SUCCESS
+[DENY] AppleHPMLDCMType2 (UC: IOPortFeatureLDCMUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[OPEN] RTBuddy (UC: RTBuddyUserClient) type=0 → SUCCESS
+[DENY] AppleSEPManager (UC: AppleSEPUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleDockChannel (UC: AppleDockChannelUserClient) type=0 → SUCCESS
+[DENY] AppleCredentialManager (UC: AppleCredentialManagerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleDiskImagesController (UC: DIDeviceCreatorUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleFDEKeyStore (UC: AppleFDEKeyStoreUserClient) type=0 → SUCCESS
+[DENY] AppleHPMARMSPMI (UC: AppleHPMUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleIPAppender (UC: AppleIPAppenderUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleRSMChannelController (UC: AppleRSMChannelControllerClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[OPEN] AppleKeyStore (UC: AppleKeyStoreUserClient) type=0 → SUCCESS
+[DENY] AppleUIOMem (UC: AppleUIOMemUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[OPEN] AIDImageDownloader (UC: AppleFirmwareUpdateUserClient) type=0 → SUCCESS
+[DENY] AppleARMPMUPowerSensor (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleARMPMUTempSensor (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleM68Buttons (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleMesaShim (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleEmbeddedNVMeTemperatureSensor (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleSPUCT817 (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] EXBrightKext (UC: EXBrightKextUserClient) type=0 → SUCCESS
+[DENY] AppleHIDKeyboardEventDriverV2 (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleUserHIDEventService (UC: IOHIDEventServiceUserClient) type=0 → 0xe00002bc (kIOReturnError)
+[DENY] EndpointSecurityDriver (UC: EndpointSecurityDriverClient) type=0 → 0xe00002e6 (UNKNOWN)
+[DENY] IOHDIXController (UC: IOHDIXControllerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleHIDTransportBootloaderRTBuddy (UC: AppleHIDTransportBootloaderUserClient) type=0 → SUCCESS
+[OPEN] AppleHIDTransportBootloaderCBOR (UC: AppleHIDTransportBootloaderUserClient) type=0 → SUCCESS
+[OPEN] AppleHIDTransportDeviceFIFO (UC: AppleHIDTransportDeviceUserClient) type=0 → SUCCESS
+[OPEN] AppleHIDTransportManagement (UC: AppleHIDTransportInterfaceUserClient) type=0 → SUCCESS
+[OPEN] AppleHIDTransportInterface (UC: AppleHIDTransportInterfaceUserClient) type=0 → SUCCESS
+[DENY] CoreAnalyticsHub (UC: CoreAnalyticsUserClient) type=0 → 0xe00002c5 (kIOReturnExclusiveAccess)
+[OPEN] IOUSBMassStorageResource (UC: IOUSBMassStorageUserClient) type=0 → SUCCESS
+[DENY] IOUserEthernetResource (UC: IOUserEthernetResourceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] IOReportHub (UC: IOReportUserClient) type=0 → SUCCESS
+[DENY] AppleSecureRepair (UC: AppleSecureRepairUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[BLOCK] AppleMobileFileIntegrity (UC: AppleMobileFileIntegrityUserClient) — SKIPPED (safety blocklist)
+[DENY] AppleGCResource (UC: AppleGCResourceDeviceUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[DENY] AppleSystemPolicy (UC: AppleSystemPolicyUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] BootPolicy (UC: BootPolicyUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] IOHIDResource (UC: IOHIDResourceDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] IONetworkStack (UC: IONetworkStackUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] com_apple_filesystems_lifs (UC: AppleLIFSUserClient) type=0 → SUCCESS
+[DENY] AppleARMQuadSPIDevice (UC: AppleARMQuadSPIDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleARMSPIDevice (UC: AppleARMSPIDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleARMIICDevice (UC: AppleARMIICUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleT8140PCIe (UC: AppleEmbeddedPCIEUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleSMCKeysEndpoint (UC: AppleSMCClient) type=0 → SUCCESS
+[OPEN] IOTimeSyncTranslationMach (UC: IOTimeSyncUserClient) type=0 → SUCCESS
+[OPEN] IOTimeSyncDomain (UC: IOTimeSyncDomainUserClient) type=0 → SUCCESS
+[DENY] IOTimeSyncDaemonService (UC: IOTimeSyncDaemonUserClient) type=0 → 0xe00002c1 (kIOReturnNotPrivileged)
+[OPEN] ApplePMPv2 (UC: ApplePMPv2UserClient) type=0 → SUCCESS
+[OPEN] AppleAuthCPRelay (UC: AppleAuthCPUserClient) type=0 → SUCCESS
+[OPEN] AppleCLPC (UC: AppleCLPCUserClient) type=0 → SUCCESS
+[DENY] AppleEpochManager (UC: AppleEpochManagerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleSMCSensorDispatcher (UC: AppleSMCSensorDispatcherUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleDCPLinkServiceSoC (UC: AppleDCPLinkService) type=0 → 0xe00002bd (kIOReturnNoMemory)
+[OPEN] AppleStockholmControl (UC: AppleStockholmControlUserClient) type=0 → SUCCESS
+[DENY] AppleSmartBatteryManager (UC: AppleSmartBatteryManagerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] AppleSmartIO (UC: AppleSmartIOUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleBTM (UC: IOHIDLibUserClient) type=0 → SUCCESS
+[OPEN] AppleSPUHIDDevice (UC: IOHIDLibUserClient) type=0 → SUCCESS
+[OPEN] AppleCS42L83Mikey (UC: IOHIDLibUserClient) type=0 → SUCCESS
+[OPEN] AppleHIDTransportHIDDevice (UC: IOHIDLibUserClient) type=0 → SUCCESS
+[DENY] IOHIDUserDevice (UC: IOHIDLibUserClient) type=0 → 0xe00002c7 (kIOReturnBadArgument)
+[OPEN] IOPortTransportStateCC (UC: IOPortTransportUserClient) type=0 → SUCCESS
+[OPEN] IOPortTransportStateUSB2 (UC: IOPortTransportUserClient) type=0 → SUCCESS
+[OPEN] DCPDPControllerProxy (UC: DCPDPControllerProxyUserClient) type=0 → SUCCESS
+[OPEN] DCPAVControllerProxy (UC: DCPAVControllerProxyUserClient) type=0 → SUCCESS
+[DENY] AppleSandDollar (UC: AppleMesaUserClient) type=0 → 0xe00002bd (kIOReturnNoMemory)
+[OPEN] IODPPortService (UC: IODPPortUserClient) type=0 → SUCCESS
+[OPEN] AppleAPFSContainer (UC: AppleAPFSUserClient) type=0 → SUCCESS
+[DENY] AppleTrustedAccessoryManager (UC: AppleTrustedAccessoryManagerUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleS8000AESAccelerator (UC: IOAESAcceleratorUserClient) type=0 → SUCCESS
+[DENY] AppleImage4 (UC: AppleImage4UserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleMobileApNonce (UC: AppleMobileApNonceUserClient) type=0 → SUCCESS
+[OPEN] AppleSPUHIDInterface (UC: AppleSPUUserClient) type=0 → SUCCESS
+[OPEN] AppleSPUAppInterface (UC: AppleSPUUserClient) type=0 → SUCCESS
+[OPEN] AppleSPUAppDriver (UC: AppleSPUAppDriverUserClient) type=0 → SUCCESS
+[OPEN] AppleSPUProfileDriver (UC: AppleSPUProfileDriverUserClient) type=0 → SUCCESS
+[DENY] IOPAudioIsolatedVoiceTriggerDevice (UC: IOPAudioVoiceTriggerDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] IOPAudioClientManagerDevice (UC: IOPAudioClientManagerDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] IOPAudioLPMicDevice (UC: IOPAudioLPMicDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] IOPAudioIsolatedIOBufferDevice (UC: IOPAudioIsolatedIOBufferDeviceUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[DENY] CoreKDLDriver (UC: CoreKDLUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleBiometricServices (UC: AppleBiometricServicesUserClient) type=0 → SUCCESS
+[DENY] AppleSSE (UC: AppleSSEUserClient) type=0 → 0xe00002c2 (kIOReturnNoDevice)
+[OPEN] AppleMultitouchDevice (UC: AppleMultitouchDeviceUserClient) type=0 → SUCCESS
+[OPEN] IOTimeSyncClockManager (UC: IOTimeSyncClockManagerUserClient) type=0 → SUCCESS
+[DENY] IOAVBNub (UC: IOAVBNubUserClient) type=0 → 0xe00002bc (kIOReturnError)
+[OPEN] IOAVBValidate (UC: IOAVBValidateUserClient) type=0 → SUCCESS
+[OPEN] AppleSCSISubsystemGlobals (UC: SCSISubsystemGlobalsUserClient) type=0 → SUCCESS
+[OPEN] IOTimeSyncgPTPManager (UC: IOTimeSyncgPTPManagerUserClient) type=0 → SUCCESS
+
+=== Summary ===
+Total services: 1054
+With UserClient: 109 unique
+Blocked (safety): 1
+Opened (type=0): 47
+Denied: 61
+
+=== Opened Services List ===
+  1. IOPMrootDomain
+  2. AUC
+  3. AppleDockConnectAIC
+  4. AppleHPMInterfaceType18
+  5. RTBuddy
+  6. AppleDockChannel
+  7. AppleFDEKeyStore
+  8. AppleKeyStore
+  9. AIDImageDownloader
+  10. EXBrightKext
+  11. AppleHIDTransportBootloaderRTBuddy
+  12. AppleHIDTransportBootloaderCBOR
+  13. AppleHIDTransportDeviceFIFO
+  14. AppleHIDTransportManagement
+  15. AppleHIDTransportInterface
+  16. IOUSBMassStorageResource
+  17. IOReportHub
+  18. com_apple_filesystems_lifs
+  19. AppleSMCKeysEndpoint
+  20. IOTimeSyncTranslationMach
+  21. IOTimeSyncDomain
+  22. ApplePMPv2
+  23. AppleAuthCPRelay
+  24. AppleCLPC
+  25. AppleStockholmControl
+  26. AppleBTM
+  27. AppleSPUHIDDevice
+  28. AppleCS42L83Mikey
+  29. AppleHIDTransportHIDDevice
+  30. IOPortTransportStateCC
+  31. IOPortTransportStateUSB2
+  32. DCPDPControllerProxy
+  33. DCPAVControllerProxy
+  34. IODPPortService
+  35. AppleAPFSContainer
+  36. AppleS8000AESAccelerator
+  37. AppleMobileApNonce
+  38. AppleSPUHIDInterface
+  39. AppleSPUAppInterface
+  40. AppleSPUAppDriver
+  41. AppleSPUProfileDriver
+  42. AppleBiometricServices
+  43. AppleMultitouchDevice
+  44. IOTimeSyncClockManager
+  45. IOAVBValidate
+  46. AppleSCSISubsystemGlobals
+  47. IOTimeSyncgPTPManager
