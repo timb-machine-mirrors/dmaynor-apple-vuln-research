@@ -114,3 +114,26 @@ Running under constraints from `autonomous-loop-safety-constraints` skill:
   firmware version Sunrise_mt7932_FW_4.1020260209 (2026-02-09).
   DEV==PRD firmware image (byte identical). V-053 site→addr binding
   unresolved (probable PC-tagged logging via DEXT sidecar map).
+
+## Iteration 5 — 2026-04-16 ~02:28 local
+
+### Task: T1 — WLAN UserClient method table (partial)
+
+- DEXT is universal (x86_64 + arm64e), 11.76 MB
+- Linked frameworks: PCIDriverKit, NetworkingDriverKit, IO80211DriverKit
+  (private), CoreCaptureDriverKit — the UserClient base class lives in
+  IO80211DriverKit, shipped in dyld shared cache/cryptex (not standalone)
+- nm on DEXT shows 4 IO80211APIUserClient methods called internally:
+  createEventPipe, destroyEventPipe, getRingMD (plus Thn80 thunks)
+- The `sMethods[]` dispatch table is in IO80211Family.kext, fileset-
+  linked into /System/Library/KernelCollections/BootKernelExtensions.kc
+  (67 MB) — standalone binary not available without ipsw kernel extract
+- Userspace IO80211.framework tbd lists ~200 Apple80211* exports,
+  including 30+ IE parsers (P2P, HE, VHT, RSN, ANQP, etc.) — good
+  surface for userspace parser auditing
+- Access model confirmed: allow-any-userclient-access at DEXT level means
+  the kernel-side UserClient opens without entitlement check; individual
+  methods may still gate, but that can't be determined without the kext
+- Wrote: findings/hw/wifi/mt7932-wlan-userclient-methods-20260416.md
+- Next iteration should extract IO80211Family from the kernelcache using
+  ipsw kernel kexts extract, then feed to class-dump for sMethods[]
