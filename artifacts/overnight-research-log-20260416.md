@@ -172,3 +172,34 @@ Breakthrough: extracted the full sMethods[] table from IO80211Family.kext.
 
 - Double-free: unchanged (0x9463cc=48, 0x929990=2, 0x936248=1)
 - Anomalies incrementing normally
+
+## Iteration 7 — 2026-04-16 ~02:52 local
+
+### Task: T5 — Active WLAN selector probe (BLOCKED on UserClient type)
+
+- Enumerated all 4 WLAN interface services (AppleSunriseWLANInfraInterface,
+  SoftAP, AWDLInterface, LowLatencyInterface — all class IOUserNetworkWLAN)
+- Built C probe harness (/tmp/wlan_selector_probe2.c), compiled with
+  clang -framework IOKit
+- IOServiceOpen returned kIOReturnError on type=0 for all 4 services;
+  types 1-3 also failed
+- Root cause: DEXT newUserClient() maps type integers to specific UC
+  property dicts (IO80211APIUserClientProperties, CoreCaptureDataPipe
+  UserClientProperties, CoreCaptureLogPipeUserClientProperties). Type=0
+  doesn't match any.
+- Next: reverse `newUserClient` in AppleSunriseWLAN.dext to find the
+  type-integer-to-class mapping, OR dtrace airportd to capture live type
+  numbers
+- Wrote: findings/hw/wifi/mt7932-wlan-selector-probe-20260416.md
+
+### Capture state
+
+- Both tmux sessions alive, no new double-free addresses
+- 0x9463cc=48, 0x929990=2, 0x936248=1
+
+### Secondary observation
+- IORegistry shows several IOUserUserClient instances already open on BT:
+  AppleSunriseBluetoothIPCClient × 4. BT remains on kill-capture
+  blocklist — not touching. Noted for future (static-only) BT work.
+- AppleSunriseHALClient class is cross-referenced by both WLAN and BT
+  stacks — worth a separate audit iteration.
