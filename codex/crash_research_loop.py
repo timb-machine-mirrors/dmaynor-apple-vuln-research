@@ -31,6 +31,7 @@ DEFAULT_PANIC_DIRS = [
     pathlib.Path("/Library/Logs/DiagnosticReports"),
     pathlib.Path("/Library/Logs/PanicReporter"),
 ]
+DEFAULT_PERSISTED_KERNELCACHE_NAME = "kernelcache-25E253-arm64e.macho"
 
 DEFAULT_BINARY_ROOTS = [
     pathlib.Path("/System/Library/Extensions"),
@@ -39,7 +40,7 @@ DEFAULT_BINARY_ROOTS = [
     pathlib.Path("/System/Library/DriverExtensions"),
 ]
 
-GHIDRA_RELATIVE_SCRIPT = pathlib.Path("ghidra_scripts") / "CrashDecompiler.py"
+GHIDRA_RELATIVE_SCRIPT = pathlib.Path("ghidra_scripts") / "CrashDecompiler.java"
 DEFAULT_REPORT_PATH = pathlib.Path("~/research/findings.md").expanduser()
 DEFAULT_STATE_PATH = pathlib.Path(".state/crash_research_state.json")
 DEFAULT_REPORT_MIRROR_PATH = pathlib.Path("artifacts/findings.md")
@@ -63,6 +64,8 @@ class CrashRecord:
     fault_address: str | None
     faulting_module: str | None
     faulting_binary: str | None
+    module_load_address: str | None
+    module_end_address: str | None
     module_kind: str | None
     signature: str
     backtrace: list[str]
@@ -86,6 +89,7 @@ class AnalysisResult:
     analysis_time: str
     notes: list[str]
     finding_status: str
+    analysis_target: str | None
 
 
 class StateStore:
@@ -141,8 +145,11 @@ class ReportWriter:
         entry = self._render_entry(analysis)
         with self._lock:
             for target in filter(None, [self.path, self.mirror_path]):
-                with target.open("a") as handle:
-                    handle.write(entry)
+                text = target.read_text() if target.exists() else ""
+                if text and not text.endswith("\n"):
+                    text += "\n"
+                updated = self._upsert_entry(text, analysis.crash.signature, entry)
+                target.write_text(updated)
 
     def _ensure_report_file(self, path: pathlib.Path) -> None:
         if path.exists() and path.stat().st_size > 0:
@@ -166,7 +173,7 @@ class ReportWriter:
         backtrace = "\n".join(f"- `{frame}`" for frame in crash.backtrace[:8]) or "- Not captured."
 
         return textwrap.dedent(
-            f"""
+            f"""\
             ## {crash.signature}
 
             - First seen: `{crash_time}`
@@ -174,6 +181,7 @@ class ReportWriter:
             - Process: `{crash.process_name or "unknown"}`
             - Faulting module: `{crash.faulting_module or "unknown"}`
             - Faulting binary: `{binary}`
+            - Analysis target: `{analysis.analysis_target or "unresolved"}`
             - Module kind: `{crash.module_kind or "unknown"}`
             - Fault address: `{crash.fault_address or "unknown"}`
             - Finding status: `{analysis.finding_status}`
@@ -217,9 +225,18 @@ class ReportWriter:
             ### Notes
 
             {notes}
-
             """
+        ) + "\n"
+
+    def _upsert_entry(self, report_text: str, signature: str, entry: str) -> str:
+        pattern = re.compile(
+            rf"(?ms)^\s*## {re.escape(signature)}\n.*?(?=^\s*## |\Z)"
         )
+        if pattern.search(report_text):
+            return pattern.sub(entry, report_text, count=1).rstrip() + "\n"
+        if not report_text:
+            return entry
+        return report_text.rstrip() + "\n\n" + entry
 
 
 class CrashParser:
@@ -261,6 +278,8 @@ class CrashParser:
             fault_address=fault_address,
             faulting_module=module,
             faulting_binary=binary,
+            module_load_address=self._find_module_load_address(text, module),
+            module_end_address=self._find_module_end_address(text, module),
             module_kind=kind,
             signature=signature,
             backtrace=backtrace,
@@ -300,6 +319,8 @@ class CrashParser:
             fault_address=fault_address,
             faulting_module=module,
             faulting_binary=binary,
+            module_load_address=self._find_module_load_address(panic_source, module),
+            module_end_address=self._find_module_end_address(panic_source, module),
             module_kind=kind,
             signature=signature,
             backtrace=backtrace,
@@ -444,33 +465,64 @@ class CrashParser:
         lines = [line.rstrip() for line in text.splitlines()[:40]]
         return "\n".join(lines)
 
+    def _find_module_load_address(self, text: str, module: str | None) -> str | None:
+        if not module:
+            return None
+        patterns = [
+            rf"{re.escape(module)}[^@\n]*@0x([0-9a-fA-F]+)->0x([0-9a-fA-F]+)",
+            rf"^\s*(0x[0-9a-fA-F]+)\s*-\s*(0x[0-9a-fA-F]+)\s+.*{re.escape(module)}.*$",
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, text, re.MULTILINE)
+            if match:
+                return normalize_hex(match.group(1))
+        return None
+
+    def _find_module_end_address(self, text: str, module: str | None) -> str | None:
+        if not module:
+            return None
+        patterns = [
+            rf"{re.escape(module)}[^@\n]*@0x([0-9a-fA-F]+)->0x([0-9a-fA-F]+)",
+            rf"^\s*(0x[0-9a-fA-F]+)\s*-\s*(0x[0-9a-fA-F]+)\s+.*{re.escape(module)}.*$",
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, text, re.MULTILINE)
+            if match:
+                return normalize_hex(match.group(2))
+        return None
+
 
 class GhidraAnalyzer:
-    def __init__(self, script_dir: pathlib.Path) -> None:
+    def __init__(self, script_dir: pathlib.Path, repo_root: pathlib.Path) -> None:
         self.script_dir = script_dir
+        self.repo_root = repo_root
         self.analyze_headless = self._find_analyze_headless()
+        self.ipsw = shutil.which("ipsw")
 
     def available(self) -> bool:
         return self.analyze_headless is not None
 
-    def analyze(self, crash: CrashRecord) -> tuple[str, dict[str, object], list[str]]:
-        if not crash.faulting_binary:
-            return "skipped-no-binary", {}, ["No resolved binary path for crash."]
+    def analyze(self, crash: CrashRecord) -> tuple[str, dict[str, object], list[str], str | None]:
+        if not crash.faulting_binary and not crash.faulting_module:
+            return "skipped-no-binary", {}, ["No resolved binary path or module for crash."], None
         if not crash.fault_address:
-            return "skipped-no-address", {}, ["Crash report did not expose a fault address."]
+            return "skipped-no-address", {}, ["Crash report did not expose a fault address."], None
         if not self.analyze_headless:
-            return "skipped-no-ghidra", {}, ["Could not locate Ghidra analyzeHeadless."]
+            return "skipped-no-ghidra", {}, ["Could not locate Ghidra analyzeHeadless."], None
 
-        binary = pathlib.Path(crash.faulting_binary)
-        if not binary.exists():
-            return "skipped-missing-binary", {}, [f"Resolved binary does not exist: {binary}"]
-        if not binary.is_file():
-            return "skipped-nonimportable-bundle", {}, [
-                f"Resolved path is a driver bundle without an importable on-disk Mach-O: {binary}"
-            ]
+        target = self._prepare_analysis_target(crash)
+        if target["status"] != "ok":
+            return target["status"], {}, target["notes"], target["description"]
+
+        binary = pathlib.Path(target["binary"])
+        target_address = str(target["address"])
+        notes: list[str] = list(target["notes"])
 
         project_root = pathlib.Path(tempfile.mkdtemp(prefix="ghidra-crash-"))
-        json_output = project_root / "analysis.json"
+        ghidra_home = project_root / "home"
+        ghidra_home.mkdir(parents=True, exist_ok=True)
+        output_root = pathlib.Path(tempfile.mkdtemp(prefix="ghidra-output-"))
+        json_output = output_root / "analysis.json"
         script = self.script_dir / GHIDRA_RELATIVE_SCRIPT.name
         project_name = sanitize_project_name(binary.stem)
         cmd = [
@@ -483,28 +535,39 @@ class GhidraAnalyzer:
             str(self.script_dir),
             "-postScript",
             script.name,
-            crash.fault_address,
+            target_address,
             str(json_output),
             "-deleteProject",
         ]
-
-        notes: list[str] = []
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900, check=False)
+            env = os.environ.copy()
+            env["HOME"] = str(ghidra_home)
+            env["USER_HOME"] = str(ghidra_home)
+            existing_java_opts = env.get("JAVA_TOOL_OPTIONS", "").strip()
+            injected_java_opts = f"-Duser.home={ghidra_home}"
+            env["JAVA_TOOL_OPTIONS"] = f"{existing_java_opts} {injected_java_opts}".strip()
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900, check=False, env=env)
             if proc.returncode != 0:
-                notes.append(proc.stderr.strip() or proc.stdout.strip() or "Ghidra returned a non-zero exit status.")
-                return "ghidra-failed", {}, notes
+                notes.append(summarize_ghidra_process_output(proc.stdout, proc.stderr))
+                return "ghidra-failed", {}, notes, target["description"]
             if not json_output.exists():
                 notes.append("Ghidra completed without producing analysis JSON.")
-                return "ghidra-no-output", {}, notes
+                process_output = summarize_ghidra_process_output(proc.stdout, proc.stderr)
+                if process_output:
+                    notes.append(process_output)
+                return "ghidra-no-output", {}, notes, target["description"]
             payload = json.loads(json_output.read_text())
-            if proc.stderr.strip():
-                notes.append(proc.stderr.strip())
-            return "ok", payload, notes
+            payload["target_address"] = target_address
+            return "ok", payload, notes, target["description"]
         except subprocess.TimeoutExpired:
-            return "ghidra-timeout", {}, ["Ghidra headless analysis timed out after 900 seconds."]
+            notes.append("Ghidra headless analysis timed out after 900 seconds.")
+            return "ghidra-timeout", {}, notes, target["description"]
         finally:
             shutil.rmtree(project_root, ignore_errors=True)
+            shutil.rmtree(output_root, ignore_errors=True)
+            cleanup_dir = target.get("cleanup_dir")
+            if cleanup_dir:
+                shutil.rmtree(pathlib.Path(cleanup_dir), ignore_errors=True)
 
     def _find_analyze_headless(self) -> pathlib.Path | None:
         if os.environ.get("GHIDRA_ANALYZE_HEADLESS"):
@@ -530,6 +593,122 @@ class GhidraAnalyzer:
             if candidate.exists():
                 return candidate
         return None
+
+    def _prepare_analysis_target(self, crash: CrashRecord) -> dict[str, object]:
+        if crash.faulting_binary:
+            binary = pathlib.Path(crash.faulting_binary)
+            if binary.exists() and binary.is_file():
+                return {
+                    "status": "ok",
+                    "binary": str(binary),
+                    "address": crash.fault_address,
+                    "description": str(binary),
+                    "notes": [],
+                }
+
+        if crash.faulting_module and crash.module_kind == "kext":
+            kernelcache = self._find_persisted_kernelcache()
+            if not kernelcache:
+                return {
+                    "status": "skipped-missing-kernelcache",
+                    "description": None,
+                    "notes": ["No persisted arm64e kernelcache artifact was found for Apple-driver extraction."],
+                }
+            if not self.ipsw:
+                return {
+                    "status": "skipped-no-ipsw",
+                    "description": str(kernelcache),
+                    "notes": ["`ipsw` is not installed, so the loop cannot extract individual kexts from the persisted kernelcache."],
+                }
+
+            extraction_dir = pathlib.Path(tempfile.mkdtemp(prefix="ipsw-kext-"))
+            extracted = self._extract_kext_from_kernelcache(kernelcache, crash.faulting_module, extraction_dir)
+            if not extracted:
+                shutil.rmtree(extraction_dir, ignore_errors=True)
+                return {
+                    "status": "skipped-kext-extract-failed",
+                    "description": str(kernelcache),
+                    "notes": [f"Failed to extract {crash.faulting_module} from {kernelcache} with ipsw."],
+                }
+
+            translated = translate_kernelcache_address(
+                binary=extracted,
+                crash_address=crash.fault_address,
+                module_load_address=crash.module_load_address,
+            )
+            if not translated:
+                shutil.rmtree(extraction_dir, ignore_errors=True)
+                return {
+                    "status": "skipped-address-translation",
+                    "description": f"{crash.faulting_module} extracted from {kernelcache}",
+                    "notes": [
+                        "Extracted kext successfully, but could not translate the panic PC into the extracted image's address space."
+                    ],
+                }
+
+            return {
+                "status": "ok",
+                "binary": str(extracted),
+                "address": translated,
+                "description": f"{crash.faulting_module} extracted from {kernelcache}",
+                "notes": [
+                    f"Using kernelcache-backed extraction path for {crash.faulting_module}.",
+                    f"Translated crash PC {crash.fault_address} using load base {crash.module_load_address} -> {translated}.",
+                ],
+                "cleanup_dir": str(extraction_dir),
+            }
+
+        if crash.faulting_binary:
+            binary = pathlib.Path(crash.faulting_binary)
+            if binary.exists() and not binary.is_file():
+                return {
+                    "status": "skipped-nonimportable-bundle",
+                    "description": str(binary),
+                    "notes": [f"Resolved path is a driver bundle without an importable on-disk Mach-O: {binary}"],
+                }
+
+        return {
+            "status": "skipped-no-binary",
+            "description": None,
+            "notes": ["No analyzable binary target could be prepared for this crash."],
+        }
+
+    def _find_persisted_kernelcache(self) -> pathlib.Path | None:
+        repo_root = find_git_root(self.repo_root) or self.repo_root
+        candidates = [
+            repo_root / "artifacts" / DEFAULT_PERSISTED_KERNELCACHE_NAME,
+            self.repo_root / "artifacts" / DEFAULT_PERSISTED_KERNELCACHE_NAME,
+        ]
+        for candidate in candidates:
+            if candidate.exists():
+                return candidate
+        return None
+
+    def _extract_kext_from_kernelcache(
+        self,
+        kernelcache: pathlib.Path,
+        bundle_id: str,
+        output_dir: pathlib.Path,
+    ) -> pathlib.Path | None:
+        cmd = [
+            str(self.ipsw),
+            "kernel",
+            "extract",
+            str(kernelcache),
+            bundle_id,
+            "-o",
+            str(output_dir),
+            "--force",
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if proc.returncode != 0:
+            LOG.warning("ipsw kernel extract failed for %s: %s", bundle_id, (proc.stderr or proc.stdout).strip())
+            return None
+        extracted = output_dir / bundle_id
+        if extracted.exists():
+            return extracted
+        matches = sorted(output_dir.iterdir())
+        return matches[0] if matches else None
 
 
 class GitSync:
@@ -564,7 +743,7 @@ class GitSync:
         if not force and now - self._last_sync < self.min_interval:
             return
 
-        rel_paths = [os.path.relpath(path, self.repo_root) for path in self.tracked_paths if path.exists()]
+        rel_paths = [rel for rel in (self._repo_relative(path) for path in self.tracked_paths if path.exists()) if rel]
         if not rel_paths:
             return
         if not self._has_changes(rel_paths):
@@ -592,6 +771,12 @@ class GitSync:
         proc = self._run_git(["branch", "--show-current"], capture_output=True)
         branch = proc.stdout.strip()
         return branch or "main"
+
+    def _repo_relative(self, path: pathlib.Path) -> str | None:
+        try:
+            return str(path.resolve().relative_to(self.repo_root.resolve()))
+        except ValueError:
+            return None
 
     def _run_git(
         self,
@@ -636,7 +821,7 @@ class CrashResearchLoop:
         self.poll_interval = poll_interval
         self.diagnostic_dirs = list(diagnostic_dirs)
         self.panic_dirs = list(panic_dirs)
-        self.analyzer = GhidraAnalyzer(pathlib.Path(__file__).with_name("ghidra_scripts"))
+        self.analyzer = GhidraAnalyzer(pathlib.Path(__file__).with_name("ghidra_scripts"), repo_root=self.repo_root)
         self.git_sync = GitSync.from_repo(
             repo_root=self.repo_root,
             tracked_paths=filter(None, [resolved_state_path, resolved_report_mirror]),
@@ -742,7 +927,7 @@ class CrashResearchLoop:
         )
 
     def _analyze_signature(self, crash: CrashRecord) -> AnalysisResult | None:
-        ghidra_status, ghidra_payload, notes = self.analyzer.analyze(crash)
+        ghidra_status, ghidra_payload, notes, analysis_target = self.analyzer.analyze(crash)
         bug_class = classify_bug(crash, ghidra_payload)
         severity = rate_severity(crash, bug_class)
         root_cause = summarize_root_cause(crash, ghidra_payload, bug_class)
@@ -761,6 +946,7 @@ class CrashResearchLoop:
             analysis_time=datetime.now(timezone.utc).isoformat(),
             notes=notes,
             finding_status=finding_status_for(ghidra_status, ghidra_payload),
+            analysis_target=analysis_target,
         )
 
 
@@ -841,6 +1027,15 @@ def normalize_address_for_signature(value: str | None) -> str:
         return value
 
 
+def normalize_hex(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        return hex(int(value, 16))
+    except ValueError:
+        return value
+
+
 def normalize_frame(frame: str) -> str:
     frame = re.sub(r"0x[0-9a-fA-F]+", "ADDR", frame)
     frame = re.sub(r"\s+", " ", frame)
@@ -884,6 +1079,40 @@ def decode_escaped_panic_string(value: str | None) -> str | None:
         return json.loads(f'"{value}"')
     except json.JSONDecodeError:
         return value.replace("\\/", "/")
+
+
+def translate_kernelcache_address(
+    binary: pathlib.Path,
+    crash_address: str | None,
+    module_load_address: str | None,
+) -> str | None:
+    crash = parse_hex(crash_address)
+    module_base = parse_hex(module_load_address)
+    text_exec_base = get_text_exec_vmaddr(binary)
+    if crash is None or module_base is None or text_exec_base is None:
+        return None
+    translated = crash - module_base + text_exec_base
+    return hex(translated)
+
+
+def get_text_exec_vmaddr(binary: pathlib.Path) -> int | None:
+    proc = subprocess.run(
+        ["otool", "-l", str(binary)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+
+    lines = proc.stdout.splitlines()
+    for idx, line in enumerate(lines):
+        if line.strip() == "segname __TEXT_EXEC":
+            for follow in lines[idx + 1 : idx + 8]:
+                stripped = follow.strip()
+                if stripped.startswith("vmaddr "):
+                    return parse_hex(stripped.split()[-1])
+    return None
 
 
 def bundle_executable_path(path: pathlib.Path) -> str:
@@ -938,7 +1167,7 @@ def summarize_exception_codes(value: str | None, limit: int = 180) -> str:
 
 def finding_status_for(ghidra_status: str, ghidra_payload: dict[str, object]) -> str:
     if ghidra_status == "ok" and string_or_none(ghidra_payload.get("decompiled_code")):
-        return "confirmed"
+        return "probable"
     return "candidate"
 
 
@@ -994,6 +1223,7 @@ def summarize_root_cause(crash: CrashRecord, ghidra_payload: dict[str, object], 
     function_name = string_or_none(ghidra_payload.get("function_name")) or "unknown_function"
     entry = string_or_none(ghidra_payload.get("function_entry")) or "unknown-entry"
     decomp = string_or_none(ghidra_payload.get("decompiled_code")) or ""
+    instructions = list_of_strings(ghidra_payload.get("instructions"))
     clues: list[str] = []
 
     if bug_class == "null dereference":
@@ -1009,6 +1239,16 @@ def summarize_root_cause(crash: CrashRecord, ghidra_payload: dict[str, object], 
         interesting = extract_interesting_snippet(decomp)
         if interesting:
             clues.append(f"Ghidra recovered `{interesting}` from `{function_name}` at `{entry}`, which anchors the likely failing code path.")
+        if "vector" in decomp.lower() and "resize" in function_name.lower():
+            clues.append(
+                "The translated crash PC lands inside a vector resize path that allocates or extends backing storage and then zero-fills new elements."
+            )
+        crash_instruction = instruction_for_address(
+            instructions,
+            string_or_none(ghidra_payload.get("target_address")) or crash.fault_address,
+        )
+        if crash_instruction and "str " in crash_instruction.lower():
+            clues.append(f"The crash-site instruction was `{crash_instruction}`, so the fault occurred on a store into the computed destination buffer.")
     else:
         clues.append("Static confirmation is still pending because Ghidra did not return a decompiled function for this crash yet.")
     if crash.exception_codes:
@@ -1019,6 +1259,7 @@ def summarize_root_cause(crash: CrashRecord, ghidra_payload: dict[str, object], 
 
 def suggest_test_inputs(crash: CrashRecord, ghidra_payload: dict[str, object], bug_class: str) -> list[str]:
     decomp = (string_or_none(ghidra_payload.get("decompiled_code")) or "").lower()
+    function_name = (string_or_none(ghidra_payload.get("function_name")) or "").lower()
     suggestions: list[str] = []
 
     if "externalmethod" in decomp or "ioexternalmethoddispatch" in decomp:
@@ -1033,6 +1274,9 @@ def suggest_test_inputs(crash: CrashRecord, ghidra_payload: dict[str, object], b
         suggestions.append("Stress DMA or register access paths with rapid open/close cycles and concurrent calls across multiple clients.")
     if "deserialize" in decomp or "xml" in decomp or "osunserialize" in decomp:
         suggestions.append("Feed malformed serialized payloads with deep nesting, duplicate keys, and truncated length fields.")
+    if "resize" in function_name or "std::vector" in decomp or "vector<" in decomp:
+        suggestions.append("Sweep element-count and size arguments across 0, 1, current length, growth-threshold, and near-overflow values to stress reallocation and zero-fill loops.")
+        suggestions.append("Mutate requests that grow containers from empty or partially initialized state, especially after allocation failure or interrupted setup paths.")
     if bug_class == "null dereference":
         suggestions.append("Probe initialization and teardown paths with partially constructed objects and invalid handle lifetimes.")
     if bug_class == "use-after-free":
@@ -1047,9 +1291,42 @@ def suggest_test_inputs(crash: CrashRecord, ghidra_payload: dict[str, object], b
 def extract_interesting_snippet(decompilation: str) -> str | None:
     for line in decompilation.splitlines():
         stripped = line.strip()
-        if any(token in stripped.lower() for token in ["memcpy", "memmove", "copyin", "copyout", "release", "free", "externalmethod"]):
+        if any(
+            token in stripped.lower()
+            for token in ["memcpy", "memmove", "copyin", "copyout", "release", "free", "externalmethod", "resize", "vector"]
+        ):
             return stripped[:180]
     return None
+
+
+def instruction_for_address(instructions: list[str], address: str | None) -> str | None:
+    if not address:
+        return None
+    raw = address.lower().removeprefix("0x")
+    for instruction in instructions:
+        if instruction.lower().startswith(raw):
+            return instruction
+    return None
+
+
+def summarize_ghidra_process_output(stdout: str, stderr: str) -> str:
+    lines = []
+    for line in f"{stdout}\n{stderr}".splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("Picked up JAVA_TOOL_OPTIONS:"):
+            continue
+        if stripped.startswith("openjdk version"):
+            continue
+        if stripped.startswith("OpenJDK Runtime Environment"):
+            continue
+        if stripped.startswith("OpenJDK 64-Bit Server VM"):
+            continue
+        lines.append(stripped)
+    if not lines:
+        return "Ghidra returned a non-zero exit status."
+    return "\n".join(lines[:80])
 
 
 def parse_hex(value: str | None) -> int | None:
