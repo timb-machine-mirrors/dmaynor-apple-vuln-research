@@ -10,6 +10,7 @@
 - Runs Ghidra headless against the resolved binary and decompiles the function containing the crash address when possible.
 - Classifies the likely bug class with lightweight heuristics.
 - Derives runnable follow-up jobs from each analyzed crash and executes them automatically when a matching local harness exists.
+- Can seed proactive target campaigns that run safe probes and narrow fuzz jobs even before a crash exists.
 - Appends a running report to `~/research/findings.md`.
 - Mirrors the report into `artifacts/findings.md` and checkpoints `.state/` plus the mirror into git.
 - Persists processed-file and processed-signature state in `.state/crash_research_state.json`.
@@ -45,6 +46,8 @@ The live CLI runner emits a job heartbeat at startup and every 5 minutes after t
 
 The same heartbeat now includes follow-up execution counts for queued, running, succeeded, failed, blocked, and timed-out replay/fuzz jobs.
 
+`run_loop.sh` now also seeds the `usb-uvdm-uarp` campaign, which targets the live USB-C PD / AppleUVDM stack plus adjacent UARP updater services.
+
 The repo tracks only the managed runtime artifacts:
 
 - `artifacts/findings.md`
@@ -61,3 +64,15 @@ When the loop can map a crash to a known local harness, it enqueues follow-up wo
 - Other driver crashes: targeted `iokit_discovery_fuzz --target <service>`
 
 Follow-up stdout/stderr and JSON outputs are written under `artifacts/followup-jobs/`, and each finding entry records the current queued/running/completed status for its associated follow-up jobs.
+
+## Proactive campaigns
+
+Campaigns let the loop work a target area before it has already produced a crash signature. The first built-in campaign is:
+
+- `usb-uvdm-uarp`: safe UARP XPC probing plus narrow name-based sweeps for `AppleUVDM`, `DataEP1`, `DataEP2`, and `AppleUVDMAceInterface` when those USB-C transport nodes are live on the host
+
+Run it manually with:
+
+```bash
+python3 crash_research_loop.py --campaign usb-uvdm-uarp --once --verbose
+```

@@ -46,6 +46,8 @@ DEFAULT_REPORT_PATH = pathlib.Path("~/research/findings.md").expanduser()
 DEFAULT_STATE_PATH = pathlib.Path(".state/crash_research_state.json")
 DEFAULT_REPORT_MIRROR_PATH = pathlib.Path("artifacts/findings.md")
 DEFAULT_FOLLOWUP_OUTPUT_ROOT = pathlib.Path("artifacts/followup-jobs")
+USB_UVDM_UARP_CAMPAIGN = "usb-uvdm-uarp"
+SUPPORTED_CAMPAIGNS = (USB_UVDM_UARP_CAMPAIGN,)
 
 CRASH_FILE_SUFFIXES = {
     ".crash",
@@ -298,6 +300,8 @@ class ReportWriter:
         followup_jobs: list[FollowupJob],
         provenance: list[CrashProvenance],
     ) -> str:
+        if analysis.crash.report_type == "campaign":
+            return self._render_campaign_entry(analysis, followup_jobs)
         crash = analysis.crash
         binary = crash.faulting_binary or "unresolved"
         crash_time = crash.event_time or "unknown"
@@ -374,6 +378,44 @@ class ReportWriter:
 
             {notes}
             """
+        ) + "\n"
+
+    def _render_campaign_entry(
+        self,
+        analysis: AnalysisResult,
+        followup_jobs: list[FollowupJob],
+    ) -> str:
+        crash = analysis.crash
+        test_inputs = "\n".join(f"- {item}" for item in analysis.test_inputs) or "- None."
+        notes = "\n".join(f"- {item}" for item in analysis.notes) or "- None."
+        followup_jobs_block = format_followup_jobs_markdown(followup_jobs)
+        return textwrap.dedent(
+            f"""\
+## {crash.signature}
+
+- Kind: `campaign`
+- First queued: `{crash.event_time or "unknown"}`
+- Target cluster: `{crash.faulting_module or "unknown"}`
+- Analysis target: `{analysis.analysis_target or "unknown"}`
+- Finding status: `{analysis.finding_status}`
+- Priority: `{analysis.severity}`
+
+### Why This Target
+
+{analysis.root_cause}
+
+### Planned Inputs
+
+{test_inputs}
+
+### Autonomous Follow-up Jobs
+
+{followup_jobs_block}
+
+### Notes
+
+{notes}
+"""
         ) + "\n"
 
     def _upsert_entry(self, report_text: str, signature: str, entry: str) -> str:
@@ -956,6 +998,7 @@ class CrashResearchLoop:
         workers: int,
         followup_workers: int,
         followup_timeout: int,
+        campaigns: Iterable[str],
         diagnostic_dirs: Iterable[pathlib.Path],
         panic_dirs: Iterable[pathlib.Path],
         git_push: bool,
@@ -985,10 +1028,12 @@ class CrashResearchLoop:
         self.analysis_cache: dict[str, AnalysisResult] = {}
         self.status_interval = status_interval
         self.followup_timeout = followup_timeout
+        self.campaigns = list(dict.fromkeys(campaigns))
         self._last_status_log = 0.0
         self._last_observed_signature: str | None = None
         self._last_completed_signature: str | None = None
         self._resume_followup_jobs()
+        self._seed_campaign_jobs()
 
     def run_forever(self) -> None:
         self._log_status(force=True, reason="startup")
@@ -1172,6 +1217,30 @@ class CrashResearchLoop:
             self.pending_followups[job.job_id] = self.followup_executor.submit(self._run_followup_job, job)
             LOG.info("Queued follow-up job %s for %s", job.recipe, analysis.crash.signature)
         return self.state.jobs_for_signature(analysis.crash.signature)
+
+    def _seed_campaign_jobs(self) -> None:
+        for campaign in self.campaigns:
+            seeded = build_campaign_seed(campaign, self.repo_root, self.followup_timeout)
+            if not seeded:
+                LOG.warning("Unknown campaign requested: %s", campaign)
+                continue
+            analysis, jobs = seeded
+            signature = analysis.crash.signature
+            self.analysis_cache[signature] = analysis
+            for job in jobs:
+                if self.state.has_followup_job(job.job_id):
+                    continue
+                self.state.upsert_followup_job(job)
+                self.pending_followups[job.job_id] = self.followup_executor.submit(self._run_followup_job, job)
+                LOG.info("Queued campaign job %s for %s", job.recipe, signature)
+            self.reporter.append(
+                analysis,
+                followup_jobs=self.state.jobs_for_signature(signature),
+                provenance=[],
+            )
+            self.state.mark_signature_reported(analysis)
+            if self.git_sync:
+                self.git_sync.checkpoint(reason=sanitize_project_name(signature), force=True)
 
     def _run_followup_job(self, job: FollowupJob) -> FollowupJob:
         job = dataclasses.replace(job, status="running", started_at=datetime.now(timezone.utc).isoformat())
@@ -1362,21 +1431,29 @@ def infer_crash_provenance(
             continue
         matched_by: list[str] = []
         confidence_score = 0
+        signal_matches = 0
 
         if service_name and job.service_name and service_name == job.service_name:
             matched_by.append(f"service:{service_name}")
             confidence_score += 2
+            signal_matches += 1
         elif service_name and job.service_name and job.service_name in (crash.faulting_module or ""):
             matched_by.append(f"module:{job.service_name}")
             confidence_score += 1
+            signal_matches += 1
 
         command_name = pathlib.Path(job.command[0]).name.lower() if job.command else ""
         if task_name and command_name and command_name in task_name.lower():
             matched_by.append(f"task:{task_name}")
             confidence_score += 2
+            signal_matches += 1
         elif crash.process_name and command_name and command_name in crash.process_name.lower():
             matched_by.append(f"process:{crash.process_name}")
             confidence_score += 1
+            signal_matches += 1
+
+        if signal_matches == 0:
+            continue
 
         if job.status == "running":
             matched_by.append("time_window:running")
@@ -1459,6 +1536,10 @@ def derive_service_name(crash: CrashRecord) -> str | None:
 def stable_followup_job_id(signature: str, recipe: str, service_name: str | None) -> str:
     digest = hashlib.sha1(f"{signature}:{recipe}:{service_name or 'none'}".encode("utf-8")).hexdigest()[:12]
     return f"{sanitize_project_name(signature)}-{sanitize_project_name(recipe)}-{digest}"
+
+
+def campaign_signature(campaign: str) -> str:
+    return f"campaign:{campaign}"
 
 
 def build_followup_jobs(
@@ -1559,6 +1640,164 @@ def build_followup_jobs(
     return jobs
 
 
+def build_campaign_seed(
+    campaign: str,
+    repo_root: pathlib.Path,
+    default_timeout: int,
+) -> tuple[AnalysisResult, list[FollowupJob]] | None:
+    if campaign != USB_UVDM_UARP_CAMPAIGN:
+        return None
+
+    signature = campaign_signature(campaign)
+    event_time = datetime.now(timezone.utc).isoformat()
+    crash = CrashRecord(
+        source_path=f"campaign://{campaign}",
+        report_type="campaign",
+        process_name="proactive campaign",
+        event_time=event_time,
+        exception_type="target profile",
+        exception_codes=None,
+        signal=None,
+        fault_address=None,
+        faulting_module="AppleUVDM / UARP USB-C PD",
+        faulting_binary=None,
+        module_load_address=None,
+        module_end_address=None,
+        module_kind="campaign",
+        signature=signature,
+        backtrace=[],
+        raw_excerpt="",
+        binary_candidates=[],
+        metadata={"campaign": campaign},
+    )
+    analysis = AnalysisResult(
+        crash=crash,
+        ghidra_status="campaign",
+        ghidra_function=None,
+        ghidra_entry=None,
+        ghidra_decompilation=None,
+        ghidra_instruction_window=[],
+        bug_class="campaign",
+        severity="high",
+        root_cause=(
+            "This campaign focuses on the USB-C PD/UARP/UVDM stack instead of generic USB host parsing. "
+            "The always-on surface on this host is the UARP updater cluster, which exposes multiple reachable "
+            "mach services under report-only sandboxes while mediating firmware-update and PD-controller flows. "
+            "The kernel-side UVDM branch is treated as attach-dependent: prior platform enumeration showed "
+            "AppleUVDM/DataEP nodes on Port 1, but the live sweep may report zero matches when that transport "
+            "is not currently active. The goal is to turn either branch into a concrete crash that the main "
+            "pipeline can attribute and, for drivers, decompile automatically."
+        ),
+        test_inputs=[
+            "Probe reachable UARP and MobileAccessoryUpdater mach services with empty dictionaries, command keys, and short-lived async connections.",
+            "Sweep the live registry names `AppleUVDM`, `DataEP1`, `DataEP2`, and `AppleUVDMAceInterface` when present to identify selectors that accept malformed struct input.",
+            "Treat zero-match UVDM sweeps as a host-state signal rather than a tool failure, and pivot effort toward the always-on UARP updater services until the transport becomes active.",
+            "Avoid direct `AppleHPMUserClient` fuzzing until a mediated path or entitlement bypass exists, because raw HPM opens are already known to be gated on this host.",
+        ],
+        analysis_time=event_time,
+        notes=[
+            "Direct `AppleHPMUserClient` opens are already known to be permission-gated on this host, so the campaign starts with UARP and conditionally active UVDM nodes rather than the raw HPM userclient.",
+            "Campaign jobs are safe probes or narrow selector sweeps; they do not intentionally invoke bless, mount, NVRAM writes, or broad all-services fuzzing.",
+        ],
+        finding_status="campaign",
+        analysis_target="USB-C PD/UVDM + UARP updater cluster",
+        provenance=[],
+    )
+    jobs = build_usb_uvdm_uarp_campaign_jobs(signature, repo_root, default_timeout)
+    return analysis, jobs
+
+
+def build_usb_uvdm_uarp_campaign_jobs(
+    signature: str,
+    repo_root: pathlib.Path,
+    default_timeout: int,
+) -> list[FollowupJob]:
+    git_root = find_git_root(repo_root) or repo_root
+    output_root = repo_root / DEFAULT_FOLLOWUP_OUTPUT_ROOT / sanitize_project_name(signature)
+    uarp_root = git_root / "tools" / "custom" / "uarp-probe"
+    name_fuzz_runner = repo_root / "tools" / "run_usb_name_fuzz.sh"
+    jobs: list[FollowupJob] = []
+
+    def add_job(
+        recipe: str,
+        title: str,
+        rationale: str,
+        command: list[str],
+        artifact_leaf: str,
+        service_name: str,
+        success_exit_codes: list[int] | None = None,
+        timeout_seconds: int | None = None,
+    ) -> None:
+        jobs.append(
+            FollowupJob(
+                job_id=stable_followup_job_id(signature, recipe, service_name),
+                signature=signature,
+                title=title,
+                rationale=rationale,
+                recipe=recipe,
+                command=command,
+                cwd=str(git_root),
+                timeout_seconds=timeout_seconds or default_timeout,
+                artifact_dir=str(output_root / artifact_leaf),
+                service_name=service_name,
+                success_exit_codes=success_exit_codes or [0],
+            )
+        )
+
+    uarp_xpc_probe = uarp_root / "uarp_xpc_probe2"
+    if uarp_xpc_probe.exists():
+        add_job(
+            recipe="usb-uarp-xpc-probe",
+            title="UARP XPC surface probe",
+            rationale="Map which UARP and MobileAccessoryUpdater mach services stay alive or reject malformed empty-dictionary traffic from an unprivileged client.",
+            command=[str(uarp_xpc_probe)],
+            artifact_leaf="usb-uarp-xpc-probe",
+            service_name="UARPUpdaterServiceUSBPD",
+            timeout_seconds=min(default_timeout, 120),
+        )
+
+    uarp_bless_probe = uarp_root / "uarp_bless_probe_v2"
+    if uarp_bless_probe.exists():
+        add_job(
+            recipe="usb-uarp-bless-probe",
+            title="Accessory updater XPC probe",
+            rationale="Exercise the accessible accessory updater endpoints without invoking bless, mount, or NVRAM mutation.",
+            command=[str(uarp_bless_probe)],
+            artifact_leaf="usb-uarp-bless-probe",
+            service_name="USBCAccessoryUpdaterService",
+            timeout_seconds=min(default_timeout, 120),
+        )
+
+    if name_fuzz_runner.exists():
+        for target_name, recipe, title in [
+            ("AppleUVDM", "usb-uvdm-transport-name-fuzz", "UVDM transport name sweep"),
+            ("DataEP1", "usb-uvdm-endpoint1-name-fuzz", "UVDM DataEP1 name sweep"),
+            ("DataEP2", "usb-uvdm-endpoint2-name-fuzz", "UVDM DataEP2 name sweep"),
+            ("AppleUVDMAceInterface", "usb-uvdm-ace-name-fuzz", "UVDM ACE interface name sweep"),
+        ]:
+            add_job(
+                recipe=recipe,
+                title=title,
+                rationale=f"Run narrow selector fuzzing against the live registry name `{target_name}` instead of relying on class-based matching for the UVDM stack.",
+                command=[
+                    "zsh",
+                    str(name_fuzz_runner),
+                    "--name",
+                    target_name,
+                    "--selectors",
+                    "0-24",
+                    "--output",
+                    str(output_root / recipe / "results.json"),
+                ],
+                artifact_leaf=recipe,
+                service_name="AppleUVDM",
+                success_exit_codes=[0, 2],
+                timeout_seconds=min(max(default_timeout, 120), 180),
+            )
+
+    return jobs
+
+
 def selector_window_for_bug_class(bug_class: str) -> str:
     if bug_class == "null dereference":
         return "0-16"
@@ -1610,6 +1849,9 @@ def summarize_followup_job_output(
     block_reason = followup_permission_block_reason(stdout, stderr)
     if block_reason:
         return block_reason
+    probe_summary = summarize_probe_output(job, stdout, stderr)
+    if probe_summary:
+        return probe_summary
     summary = summarize_followup_artifacts(job, artifact_dir)
     if summary:
         return summary
@@ -1643,16 +1885,48 @@ def summarize_followup_artifacts(job: FollowupJob, artifact_dir: pathlib.Path) -
         interesting_count = summary.get("interesting_count", 0)
         selectors = summary.get("interesting_selectors", [])
         return f"Found {interesting_count} interesting selectors: {selectors[:12]}."
-    if job.recipe == "iokit-targeted-discovery-fuzz":
+    if job.recipe == "iokit-targeted-discovery-fuzz" or (
+        job.recipe.startswith("usb-uvdm-")
+        and (job.recipe.endswith("discovery-fuzz") or job.recipe.endswith("name-fuzz"))
+    ):
         payload = read_json_if_exists(artifact_dir / "results.json")
         if not payload:
             return None
         stats = payload.get("stats", {})
+        if "services_matched" in stats:
+            return (
+                f"Services matched={stats.get('services_matched', 0)}, "
+                f"opened={stats.get('services_opened', 0)}, "
+                f"selectors probed={stats.get('selectors_probed', 0)}, "
+                f"findings={stats.get('total_findings', 0)}, "
+                f"interesting={stats.get('interesting', 0)}."
+            )
         return (
             f"Services tested={stats.get('services_tested', 0)}, "
             f"selectors probed={stats.get('selectors_probed', 0)}, "
             f"findings={stats.get('total_findings', 0)}, interesting={stats.get('interesting', 0)}."
         )
+    return None
+
+
+def summarize_probe_output(job: FollowupJob, stdout: str, stderr: str) -> str | None:
+    combined = f"{stdout}\n{stderr}"
+    if job.recipe == "usb-uarp-xpc-probe":
+        accepted = len(re.findall(r"ACCEPTED - got dictionary reply", combined))
+        timed_out = len(re.findall(r"TIMEOUT \(3s\)", combined))
+        rejected = len(re.findall(r"REJECTED \(connection invalid\)", combined))
+        interrupted = len(re.findall(r"INTERRUPTED \(service crashed/rejected\)", combined))
+        return (
+            f"UARP endpoints accepted={accepted}, timed_out={timed_out}, "
+            f"rejected={rejected}, interrupted={interrupted}."
+        )
+    if job.recipe == "usb-uarp-bless-probe":
+        match = re.search(r"Accessible:\s*(\d+)\s*\|\s*Rejected:\s*(\d+)\s*\|\s*Other:\s*(\d+)", combined)
+        if match:
+            return (
+                f"Accessible endpoints={match.group(1)}, rejected={match.group(2)}, "
+                f"other_results={match.group(3)}."
+            )
     return None
 
 
@@ -1957,6 +2231,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--followup-timeout", type=int, default=180)
     parser.add_argument("--git-sync-interval", type=int, default=60)
     parser.add_argument("--status-interval", type=int, default=300)
+    parser.add_argument(
+        "--campaign",
+        action="append",
+        default=[],
+        choices=list(SUPPORTED_CAMPAIGNS),
+        help="Seed proactive target campaigns in addition to crash-triggered follow-up jobs.",
+    )
     parser.add_argument("--no-git-push", action="store_true", help="Commit managed artifacts locally without pushing.")
     parser.add_argument("--once", action="store_true", help="Scan once and exit.")
     parser.add_argument(
@@ -1981,6 +2262,7 @@ def main() -> int:
         workers=args.workers,
         followup_workers=args.followup_workers,
         followup_timeout=args.followup_timeout,
+        campaigns=args.campaign,
         diagnostic_dirs=DEFAULT_DIAGNOSTIC_DIRS,
         panic_dirs=DEFAULT_PANIC_DIRS,
         git_push=not args.no_git_push,
