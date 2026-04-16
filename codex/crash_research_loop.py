@@ -9,6 +9,7 @@ import json
 import logging
 import os
 import pathlib
+import plistlib
 import re
 import shutil
 import subprocess
@@ -84,6 +85,7 @@ class AnalysisResult:
     test_inputs: list[str]
     analysis_time: str
     notes: list[str]
+    finding_status: str
 
 
 class StateStore:
@@ -173,6 +175,7 @@ class ReportWriter:
             - Faulting binary: `{binary}`
             - Module kind: `{crash.module_kind or "unknown"}`
             - Fault address: `{crash.fault_address or "unknown"}`
+            - Finding status: `{analysis.finding_status}`
             - Bug class: `{analysis.bug_class}`
             - Severity: `{analysis.severity}`
             - Ghidra status: `{analysis.ghidra_status}`
@@ -186,7 +189,7 @@ class ReportWriter:
             ### Crash Context
 
             - Exception type: `{crash.exception_type or "unknown"}`
-            - Exception codes: `{crash.exception_codes or "unknown"}`
+            - Exception summary: `{summarize_exception_codes(crash.exception_codes)}`
             - Signal: `{crash.signal or "unknown"}`
             - Key metadata: `{json.dumps(crash.metadata, sort_keys=True)}`
 
@@ -274,15 +277,15 @@ class CrashParser:
             or self._search_value(text, r'"date"\s*:\s*"([^"]+)"')
             or self._search_value(text, r'"timestamp"\s*:\s*"([^"]+)"')
         )
-        panic_string = (
+        raw_panic_string = (
             self._search_value(text, r"^panic\(cpu .*?\):\s+(.+)$", multiline=True)
             or self._search_value(text, r'"panicString"\s*:\s*"((?:[^"\\]|\\.)*)"')
         )
-        if panic_string:
-            panic_string = bytes(panic_string, "utf-8").decode("unicode_escape")
-        fault_address = self._find_fault_address(text)
-        backtrace = self._extract_panic_backtrace(text)
-        module, binary, kind, candidates = self._resolve_module_from_panic(text, backtrace)
+        panic_string = decode_escaped_panic_string(raw_panic_string)
+        panic_source = "\n".join(filter(None, [panic_string, text]))
+        fault_address = self._find_fault_address(panic_source)
+        backtrace = self._extract_panic_backtrace(panic_source)
+        module, binary, kind, candidates = self._resolve_module_from_panic(panic_source, backtrace)
         signature = self._build_signature(module, panic_string, fault_address, backtrace)
 
         return CrashRecord(
@@ -460,6 +463,10 @@ class GhidraAnalyzer:
         binary = pathlib.Path(crash.faulting_binary)
         if not binary.exists():
             return "skipped-missing-binary", {}, [f"Resolved binary does not exist: {binary}"]
+        if not binary.is_file():
+            return "skipped-nonimportable-bundle", {}, [
+                f"Resolved path is a driver bundle without an importable on-disk Mach-O: {binary}"
+            ]
 
         project_root = pathlib.Path(tempfile.mkdtemp(prefix="ghidra-crash-"))
         json_output = project_root / "analysis.json"
@@ -651,6 +658,14 @@ class CrashResearchLoop:
             except Exception as exc:  # pragma: no cover - defensive loop guard
                 LOG.exception("Failed to process %s: %s", path, exc)
 
+    def wait_for_pending(self) -> None:
+        for signature, future in list(self.pending.items()):
+            try:
+                future.result()
+            except Exception as exc:  # pragma: no cover - defensive loop guard
+                LOG.exception("Pending analysis failed for %s: %s", signature, exc)
+        self._collect_finished_work()
+
     def _discover_candidate_files(self) -> list[pathlib.Path]:
         seen: set[pathlib.Path] = set()
         paths: list[pathlib.Path] = []
@@ -659,6 +674,8 @@ class CrashResearchLoop:
                 continue
             for entry in sorted(directory.iterdir(), key=lambda item: item.stat().st_mtime_ns):
                 if not entry.is_file():
+                    continue
+                if entry.name.startswith("."):
                     continue
                 if entry.suffix not in CRASH_FILE_SUFFIXES and "panic" not in entry.name.lower():
                     continue
@@ -717,6 +734,7 @@ class CrashResearchLoop:
             test_inputs=test_inputs,
             analysis_time=datetime.now(timezone.utc).isoformat(),
             notes=notes,
+            finding_status=finding_status_for(ghidra_status, ghidra_payload),
         )
 
 
@@ -725,15 +743,16 @@ def resolve_binary_path(module_name: str | None) -> str | None:
         return None
     candidate = pathlib.Path(module_name)
     if candidate.exists():
-        return str(candidate)
+        return bundle_executable_path(candidate)
 
     simple = module_name.split("/")[-1]
+    bundle_name = simple.split(".")[-1]
     if "." in simple:
         basename = simple.rsplit(".", 1)[0]
     else:
         basename = simple
 
-    search_terms = [module_name, simple, basename]
+    search_terms = [module_name, simple, basename, bundle_name]
     for root in DEFAULT_BINARY_ROOTS:
         if not root.exists():
             continue
@@ -742,10 +761,13 @@ def resolve_binary_path(module_name: str | None) -> str | None:
                 continue
             exact = list(root.rglob(term))
             if exact:
-                return str(exact[0])
+                return bundle_executable_path(exact[0])
             suffix = list(root.rglob(f"{term}*"))
             if suffix:
-                return str(suffix[0])
+                return bundle_executable_path(suffix[0])
+        bundle_match = resolve_bundle_id_under_root(root, module_name)
+        if bundle_match:
+            return str(bundle_match)
     return None
 
 
@@ -759,6 +781,8 @@ def module_kind(module_name: str | None, binary_path: str | None) -> str | None:
 
 
 def is_driver_crash(crash: CrashRecord) -> bool:
+    if crash.module_kind in {"kext", "dext"}:
+        return True
     material = " ".join(
         filter(
             None,
@@ -770,7 +794,15 @@ def is_driver_crash(crash: CrashRecord) -> bool:
             ],
         )
     ).lower()
-    return ".kext" in material or ".dext" in material or "systemextensions" in material or "driverextensions" in material
+    driver_markers = [
+        ".kext",
+        ".dext",
+        "systemextensions",
+        "driverextensions",
+        "com.apple.driver.",
+        "com.apple.iokit.",
+    ]
+    return any(marker in material for marker in driver_markers)
 
 
 def normalize_address_for_signature(value: str | None) -> str:
@@ -811,6 +843,71 @@ def resolve_runtime_path(repo_root: pathlib.Path, path: pathlib.Path) -> pathlib
     return repo_root / path
 
 
+def decode_escaped_panic_string(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        return json.loads(f'"{value}"')
+    except json.JSONDecodeError:
+        return value.replace("\\/", "/")
+
+
+def bundle_executable_path(path: pathlib.Path) -> str:
+    if path.is_file():
+        return str(path)
+    if path.suffix in {".kext", ".dext", ".bundle", ".plugin"}:
+        info_candidates = [
+            path / "Contents" / "Info.plist",
+            path / "Info.plist",
+        ]
+        for info_path in info_candidates:
+            if not info_path.exists():
+                continue
+            try:
+                with info_path.open("rb") as handle:
+                    info = plistlib.load(handle)
+            except Exception:
+                continue
+            executable = info.get("CFBundleExecutable")
+            if executable:
+                executable_candidates = [
+                    info_path.parent / "MacOS" / executable,
+                    path / executable,
+                ]
+                for executable_path in executable_candidates:
+                    if executable_path.exists():
+                        return str(executable_path)
+    return str(path)
+
+
+def resolve_bundle_id_under_root(root: pathlib.Path, bundle_id: str) -> pathlib.Path | None:
+    for info_path in root.rglob("Info.plist"):
+        try:
+            with info_path.open("rb") as handle:
+                info = plistlib.load(handle)
+        except Exception:
+            continue
+        if info.get("CFBundleIdentifier") != bundle_id:
+            continue
+        return pathlib.Path(bundle_executable_path(info_path.parent.parent if info_path.parent.name == "Contents" else info_path.parent))
+    return None
+
+
+def summarize_exception_codes(value: str | None, limit: int = 180) -> str:
+    if not value:
+        return "unknown"
+    first_line = value.strip().splitlines()[0]
+    if len(first_line) <= limit:
+        return first_line
+    return first_line[: limit - 3].rstrip() + "..."
+
+
+def finding_status_for(ghidra_status: str, ghidra_payload: dict[str, object]) -> str:
+    if ghidra_status == "ok" and string_or_none(ghidra_payload.get("decompiled_code")):
+        return "confirmed"
+    return "candidate"
+
+
 def string_or_none(value: object) -> str | None:
     if value is None:
         return None
@@ -827,12 +924,14 @@ def list_of_strings(value: object) -> list[str]:
 def classify_bug(crash: CrashRecord, ghidra_payload: dict[str, object]) -> str:
     decomp = (string_or_none(ghidra_payload.get("decompiled_code")) or "").lower()
     instructions = "\n".join(list_of_strings(ghidra_payload.get("instructions"))).lower()
-    combined = "\n".join([decomp, instructions, crash.raw_excerpt.lower()])
+    combined = "\n".join([decomp, instructions, (crash.exception_codes or "").lower()])
     address_value = parse_hex(crash.fault_address)
 
     if address_value is not None and address_value < 0x1000:
         return "null dereference"
-    if "kern_invalid_address at 0x0" in combined or "null" in combined and "deref" in combined:
+    if any(token in combined for token in ["kern_invalid_address at 0x0", "far: 0x0000000000000000", "x0:  0x0000000000000000"]):
+        return "null dereference"
+    if "null" in combined and "deref" in combined:
         return "null dereference"
     if any(token in combined for token in ["release(", "free(", "osobject::release", "retaincount", "dealloc", "delete "]):
         if any(token in combined for token in ["->", "*", "[", "load", "ldr", "str "]):
@@ -876,8 +975,10 @@ def summarize_root_cause(crash: CrashRecord, ghidra_payload: dict[str, object], 
         interesting = extract_interesting_snippet(decomp)
         if interesting:
             clues.append(f"Ghidra recovered `{interesting}` from `{function_name}` at `{entry}`, which anchors the likely failing code path.")
+    else:
+        clues.append("Static confirmation is still pending because Ghidra did not return a decompiled function for this crash yet.")
     if crash.exception_codes:
-        clues.append(f"Crash metadata reports `{crash.exception_codes}`, which is folded into the triage decision.")
+        clues.append(f"Crash metadata reports `{summarize_exception_codes(crash.exception_codes)}`, which is folded into the triage decision.")
 
     return " ".join(clues)
 
@@ -963,7 +1064,7 @@ def main() -> int:
     )
     if args.once:
         loop.scan_once()
-        loop._collect_finished_work()
+        loop.wait_for_pending()
         return 0
     loop.run_forever()
     return 0
