@@ -47,8 +47,6 @@ CRASH_FILE_SUFFIXES = {
     ".crash",
     ".ips",
     ".panic",
-    ".spin",
-    ".diag",
 }
 
 
@@ -233,6 +231,8 @@ class CrashParser:
         text = path.read_text(errors="replace")
         if "panic(" in text or path.suffix == ".panic" or "Kernel Extensions in backtrace" in text:
             return self._parse_panic(path, text)
+        if "Exception Type:" not in text and '"exception"' not in text.lower():
+            return None
         return self._parse_crash(path, text)
 
     def _parse_crash(self, path: pathlib.Path, text: str) -> CrashRecord | None:
@@ -269,8 +269,17 @@ class CrashParser:
         )
 
     def _parse_panic(self, path: pathlib.Path, text: str) -> CrashRecord | None:
-        event_time = self._search_value(text, r"^Date/Time:\s+(.+)$", multiline=True)
-        panic_string = self._search_value(text, r"^panic\(cpu .*?\):\s+(.+)$", multiline=True)
+        event_time = (
+            self._search_value(text, r"^Date/Time:\s+(.+)$", multiline=True)
+            or self._search_value(text, r'"date"\s*:\s*"([^"]+)"')
+            or self._search_value(text, r'"timestamp"\s*:\s*"([^"]+)"')
+        )
+        panic_string = (
+            self._search_value(text, r"^panic\(cpu .*?\):\s+(.+)$", multiline=True)
+            or self._search_value(text, r'"panicString"\s*:\s*"((?:[^"\\]|\\.)*)"')
+        )
+        if panic_string:
+            panic_string = bytes(panic_string, "utf-8").decode("unicode_escape")
         fault_address = self._find_fault_address(text)
         backtrace = self._extract_panic_backtrace(text)
         module, binary, kind, candidates = self._resolve_module_from_panic(text, backtrace)
@@ -318,16 +327,15 @@ class CrashParser:
 
     def _extract_panic_backtrace(self, text: str) -> list[str]:
         frames: list[str] = []
-        in_section = False
-        for line in text.splitlines():
-            stripped = line.strip()
-            if stripped.startswith("Kernel Extensions in backtrace"):
-                in_section = True
-                continue
-            if in_section:
-                if not stripped:
-                    break
-                frames.append(stripped)
+        block = self._search_value(
+            text,
+            r"Kernel Extensions in backtrace:\n(?P<body>(?:\s+.+\n)+)",
+        )
+        if block:
+            for line in block.splitlines():
+                stripped = line.strip()
+                if stripped:
+                    frames.append(stripped)
         if frames:
             return frames
         for line in text.splitlines():
@@ -377,17 +385,31 @@ class CrashParser:
     ) -> tuple[str | None, str | None, str | None, list[str]]:
         candidates = []
         for line in backtrace:
-            if ":" not in line:
-                continue
-            module = line.split(":", 1)[0].strip()
-            if module:
-                candidates.append(module)
+            module_match = re.match(r"^([A-Za-z0-9._-]+)(?:\(|:)", line)
+            if module_match:
+                candidates.append(module_match.group(1))
         if not candidates:
-            kext_matches = re.findall(r"^\s*([A-Za-z0-9._-]+)\([^)]*\)\[[0-9a-fx]+\]", text, re.MULTILINE | re.IGNORECASE)
+            kext_matches = re.findall(
+                r"^\s*([A-Za-z0-9._-]+)\([^)]*\)\[[^\]]+\]@",
+                text,
+                re.MULTILINE | re.IGNORECASE,
+            )
             candidates.extend(kext_matches)
+        if not candidates:
+            dext_matches = re.findall(
+                r"([A-Za-z0-9._/-]+\.dext(?:/[A-Za-z0-9._/-]+)?)",
+                text,
+                re.IGNORECASE,
+            )
+            candidates.extend(dext_matches)
+        candidates = unique_list(
+            module
+            for module in candidates
+            if ".apple." in module or ".driver." in module or ".dext" in module.lower()
+        )
         module = candidates[0] if candidates else None
         binary = resolve_binary_path(module) if module else None
-        return module, binary, module_kind(module, binary), unique_list(candidates)
+        return module, binary, module_kind(module, binary), candidates
 
     def _find_fault_address(self, text: str) -> str | None:
         for pattern in self.FAULT_ADDRESS_PATTERNS:
