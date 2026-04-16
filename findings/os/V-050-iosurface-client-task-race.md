@@ -53,3 +53,50 @@ in the IOSurface zone we identified earlier (iokit.IOSurface, 992 bytes).
 2. Rapidly close connections while another thread looks them up
 3. Monitor kernel logs for the fClientTask error
 4. If the error rate is high, attempt to use the returned surface
+
+## Deep Analysis: find_surface Internals (from kext disassembly)
+
+### Function Flow (IOSurfaceRoot::find_surface)
+
+```
+1. Validate surfaceID < self+0xD8 (surface count)
+2. Load array base: self+0xD0 (PAC-signed base pointer)
+3. Compute array[surfaceID]: PAC-checked bounds, then raw load
+4. Load surface = array[surfaceID]  ← NO PAC on individual entries!
+5. If surface == NULL → return NULL
+6. Compare surface->surfaceID (+0x10) with requested → PANIC if mismatch!
+7. Load surface->ownerTask (+0x170) → THIS is fClientTask
+8. If task matches → return surface
+9. If not → check userClient knows_surface
+10. If not → log error "fClientTask = 0 not found"
+```
+
+### Critical Finding: Panic on ID Mismatch
+
+At `0xfffffe000a809570`, if `array[surfaceID]->surfaceID != surfaceID`:
+```asm
+ldr w8, [x21, #0x10]     ; load surface->surfaceID  
+bl  _panic                ; KERNEL PANIC!
+```
+
+If the surface array entry is corrupted to point to attacker-controlled
+memory, the attacker controls what gets read at +0x10. If it doesn't match
+the expected ID, the kernel panics with attacker-controlled register state.
+If it DOES match, the code continues reading from the fake surface.
+
+### Surface Array Properties
+
+- Location: IOSurfaceRoot+0xD0 (PAC-signed pointer)
+- Entry size: 8 bytes (raw IOSurface* pointers, NOT individually PAC-signed)
+- Baseline: ~126 entries (1008 bytes) → kalloc.1024
+- V-047 CAN target kalloc.1024 (set input[0x7C] = 1024)
+
+### Chain Assessment
+
+V-047 + V-050 chain is **theoretically viable** but requires:
+1. V-047 stale data landing in the same kalloc.1024 zone as the surface array
+2. The array allocation reusing the stale slot
+3. Overcoming grow-copy semantics (new array copies from old before freeing old)
+
+The surface array entries being un-PAC'd raw pointers is the key gap:
+Apple PAC-protects the array BASE but not individual ENTRIES within it.
