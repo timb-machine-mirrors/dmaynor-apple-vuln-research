@@ -57,3 +57,41 @@ A bug in submitDecodeCMD or createDecoder reachable via malformed video = remote
 - [ ] Fuzz `createDecoder` with valid H.264/HEVC parameter structures
 - [ ] Investigate `corruptSIODecryptDataBuffer` (debug method)
 - [ ] Investigate `setupTestAppDecryption` (test method)
+
+## Debug Method Analysis (2026-04-15)
+
+### corruptSIODecryptDataBuffer
+
+**Called from:** `processFrameDone+0xFC` (runs after each decoded frame)
+**Gate:** `self+0xE30 != 0 OR self+0xE34 != 0` (set during DRM session setup)
+**NO debug gate** — `PE_i_can_has_debugger` is NOT imported by this kext.
+
+**What it does:**
+1. Checks crypto mode: `self+0xa7fc & 0xFFFFFFFD == 1`
+2. Indexes into array at `self+0x3A0` using `param3 % 17 * 8`
+3. Loads decrypt buffer pointer, NULLs the slot
+4. Bounds-checks `param1 + param2 <= buffer_size`
+5. Calls `bzero(buffer + 0x8 + param1, min(param2, 64))`
+
+**Impact:** Zeroes up to 64 bytes within a DRM decryption data buffer.
+Parameters come from decoded frame results. If frame parameters are
+controllable via malformed video, this enables targeted zeroing of
+DRM decrypt state.
+
+### setupTestAppDecryption
+
+**Called from:** `createDecoderHelper_UserParser+0x1D4` (sel 0 path)
+**NO debug gate** — directly in the decoder creation flow.
+
+Called with the full `_sAppleAVDCreateDecoderIn` struct and the UserClient pointer.
+Sets up test-mode decryption parameters that may bypass production DRM checks.
+
+## Significance
+
+Both methods run in the **normal video decoding path** without any debug
+or development-mode checks. A malicious video file processed by Safari
+or FaceTime reaches `createDecoder` → `setupTestAppDecryption`, and each
+decoded frame triggers `processFrameDone` → `corruptSIODecryptDataBuffer`.
+
+This is a potential **DRM bypass** and/or **memory corruption** vector
+reachable from the network via malicious video content.
