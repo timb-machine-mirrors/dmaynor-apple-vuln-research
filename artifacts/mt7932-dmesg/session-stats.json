@@ -1,0 +1,59 @@
+{
+  "start_time": "2026-04-16T02:58:48.910700+00:00",
+  "duration_seconds": 10.1,
+  "total_lines": 1432,
+  "lines_per_second": 141.81,
+  "dslp_wake_count": 0,
+  "anomaly_count": 69,
+  "event_type_counts": {
+    "anomalies": 69,
+    "error_any": 66,
+    "unknown": 1067,
+    "drv_tx_cmd": 47,
+    "fw_smartcca": 5,
+    "fw_coex": 117,
+    "fw_cmd": 47,
+    "fw_pm_transition": 60,
+    "drv_perf_nan": 5,
+    "drv_perf": 4,
+    "drv_per": 5,
+    "drv_link_quality": 5,
+    "drv_ipv6": 2,
+    "drv_skb_rx": 1,
+    "drv_skb_tx": 1
+  },
+  "cmd_id_frequency": {
+    "0xf7": 38,
+    "0x7e": 8,
+    "0x85": 10,
+    "0x82": 10,
+    "0x81": 3,
+    "0xc4": 11,
+    "0x88": 5,
+    "0xcd": 1,
+    "0xf9": 2,
+    "0x79": 2,
+    "0x99": 3,
+    "0xbb": 1
+  },
+  "cmd_id_names": {
+    "0xf7": "UNKNOWN",
+    "0x7e": "PERF_REPORT",
+    "0x85": "LINK_QUALITY",
+    "0x82": "STATS_UPDATE",
+    "0x81": "PM_CTRL",
+    "0xc4": "SCAN_OR_ROAM",
+    "0x88": "UNKNOWN_88",
+    "0xcd": "UNKNOWN",
+    "0xf9": "UNKNOWN",
+    "0x79": "UNKNOWN",
+    "0x99": "UNKNOWN",
+    "0xbb": "UNKNOWN"
+  },
+  "last_pm_state": "PM_STATE_ACTIVE_MODE",
+  "files": {
+    "raw": "/Users/dmaynor/code/apple-vuln-research/artifacts/mt7932-dmesg/raw-20260415-225848.log",
+    "parsed": "/Users/dmaynor/code/apple-vuln-research/artifacts/mt7932-dmesg/parsed-20260415-225848.jsonl",
+    "anomalies": "/Users/dmaynor/code/apple-vuln-research/artifacts/mt7932-dmesg/anomalies-20260415-225848.log"
+  }
+}

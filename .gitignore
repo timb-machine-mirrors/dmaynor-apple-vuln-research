@@ -32,3 +32,8 @@ logs/
 artifacts/system-logs/*/unified-log.txt
 agent-monitor.log
 artifacts/kernelcache-*.macho
+
+# MT7932 dmesg tap: keep anomalies + session-stats, skip huge raw/parsed streams
+artifacts/mt7932-dmesg/raw-*.log
+artifacts/mt7932-dmesg/parsed-*.jsonl
+artifacts/mt7932-dmesg/console.log
