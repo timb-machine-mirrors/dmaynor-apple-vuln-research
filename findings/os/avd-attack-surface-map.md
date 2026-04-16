@@ -95,3 +95,49 @@ decoded frame triggers `processFrameDone` → `corruptSIODecryptDataBuffer`.
 
 This is a potential **DRM bypass** and/or **memory corruption** vector
 reachable from the network via malicious video content.
+
+## Initialization Gate Analysis (2026-04-15)
+
+### self+0x208 Write Locations
+
+| Function | Value Written | Purpose |
+|----------|--------------|---------|
+| `start()` | 0 (wzr) | Clear on initialization |
+| `setCallback()` | **1** | **Opens the gate** |
+| `createDecoder()` | 2 (on success) | Mark decoder active |
+| `destroyDecoder()` | 0 | Reset after destroy |
+| `clientClose()` | 0 | Reset on disconnect |
+| `stop()` | value | Cleanup |
+
+### Gate Unlock Path
+
+`setCallback` (sel 9) sets `self+0x208 = 1`, BUT:
+- The dispatch table does NOT set `allowAsync` for sel 9
+- The handler reads `asyncWakePort` from args, which is only set for async calls
+- Without async, port = NULL → handler returns Error
+- **Selector 9 is UNREACHABLE from userspace via direct IOKit calls**
+
+The only way to initialize AppleAVD is through **VideoToolbox framework**,
+which internally uses a private IOKit interface to call setCallback.
+
+### VideoToolbox Path Testing
+
+Created VTDecompressionSession (H.264 baseline, 64x64), then:
+- Submitted 5 malformed H.264 IDR frames (garbage, oversized, zero-length, 64KB, truncated)
+- All returned kVTVideoDecoderBadDataErr (-12909) — no crashes
+- No new DiagnosticReports generated
+- Hardware decoder parameter validation is robust
+
+### Implications
+
+The AppleAVD IOKit interface is **defense-in-depth gated**:
+1. Direct IOKit: gate blocks all decoder operations
+2. Async-only selector: prevents userspace from opening the gate
+3. Framework path: VideoToolbox validates before passing to kernel
+4. Hardware decoder: rejects malformed parameters before processing
+
+To reach `corruptSIODecryptDataBuffer`, an attacker needs:
+1. A valid video stream that passes VTB validation
+2. DRM-encrypted content (sets the E30/E34 flags)
+3. Frame decode completion (triggers processFrameDone)
+4. Specific decode result parameters that control the corruption
