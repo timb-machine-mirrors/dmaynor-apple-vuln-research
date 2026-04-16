@@ -11,6 +11,7 @@ import os
 import pathlib
 import plistlib
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -44,6 +45,7 @@ GHIDRA_RELATIVE_SCRIPT = pathlib.Path("ghidra_scripts") / "CrashDecompiler.java"
 DEFAULT_REPORT_PATH = pathlib.Path("~/research/findings.md").expanduser()
 DEFAULT_STATE_PATH = pathlib.Path(".state/crash_research_state.json")
 DEFAULT_REPORT_MIRROR_PATH = pathlib.Path("artifacts/findings.md")
+DEFAULT_FOLLOWUP_OUTPUT_ROOT = pathlib.Path("artifacts/followup-jobs")
 
 CRASH_FILE_SUFFIXES = {
     ".crash",
@@ -92,6 +94,29 @@ class AnalysisResult:
     analysis_target: str | None
 
 
+@dataclasses.dataclass
+class FollowupJob:
+    job_id: str
+    signature: str
+    title: str
+    rationale: str
+    recipe: str
+    command: list[str]
+    cwd: str
+    timeout_seconds: int
+    artifact_dir: str
+    service_name: str | None
+    success_exit_codes: list[int] = dataclasses.field(default_factory=lambda: [0])
+    status: str = "queued"
+    created_at: str = dataclasses.field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    started_at: str | None = None
+    completed_at: str | None = None
+    exit_code: int | None = None
+    stdout_path: str | None = None
+    stderr_path: str | None = None
+    summary: str | None = None
+
+
 class StateStore:
     def __init__(self, path: pathlib.Path) -> None:
         self.path = path
@@ -100,9 +125,13 @@ class StateStore:
         self._state = {
             "processed_files": {},
             "signature_reports": {},
+            "followup_jobs": {},
         }
         if self.path.exists():
             self._state = json.loads(self.path.read_text())
+        self._state.setdefault("processed_files", {})
+        self._state.setdefault("signature_reports", {})
+        self._state.setdefault("followup_jobs", {})
 
     def processed_signature(self, crash: CrashRecord) -> str | None:
         return self._state["signature_reports"].get(crash.signature)
@@ -125,6 +154,54 @@ class StateStore:
             self._state["signature_reports"][analysis.crash.signature] = analysis.analysis_time
             self._flush()
 
+    def has_followup_job(self, job_id: str) -> bool:
+        return job_id in self._state["followup_jobs"]
+
+    def upsert_followup_job(self, job: FollowupJob) -> None:
+        with self._lock:
+            self._state["followup_jobs"][job.job_id] = dataclasses.asdict(job)
+            self._flush()
+
+    def get_followup_job(self, job_id: str) -> FollowupJob | None:
+        payload = self._state["followup_jobs"].get(job_id)
+        if not payload:
+            return None
+        return FollowupJob(**payload)
+
+    def jobs_for_signature(self, signature: str) -> list[FollowupJob]:
+        jobs = [
+            FollowupJob(**payload)
+            for payload in self._state["followup_jobs"].values()
+            if payload.get("signature") == signature
+        ]
+        jobs.sort(key=lambda job: (job.created_at, job.recipe, job.job_id))
+        return jobs
+
+    def recoverable_followup_jobs(self) -> list[FollowupJob]:
+        jobs = []
+        for payload in self._state["followup_jobs"].values():
+            if payload.get("status") in {"queued", "running"}:
+                payload = dict(payload)
+                payload["status"] = "queued"
+                payload["started_at"] = None
+                jobs.append(FollowupJob(**payload))
+        jobs.sort(key=lambda job: (job.created_at, job.recipe, job.job_id))
+        return jobs
+
+    def followup_status_counts(self) -> dict[str, int]:
+        counts = {
+            "queued": 0,
+            "running": 0,
+            "succeeded": 0,
+            "failed": 0,
+            "blocked": 0,
+            "timed_out": 0,
+        }
+        for payload in self._state["followup_jobs"].values():
+            status = payload.get("status", "queued")
+            counts[status] = counts.get(status, 0) + 1
+        return counts
+
     def _flush(self) -> None:
         self.path.write_text(json.dumps(self._state, indent=2, sort_keys=True))
 
@@ -141,8 +218,8 @@ class ReportWriter:
         if self.mirror_path:
             self._ensure_report_file(self.mirror_path)
 
-    def append(self, analysis: AnalysisResult) -> None:
-        entry = self._render_entry(analysis)
+    def append(self, analysis: AnalysisResult, followup_jobs: list[FollowupJob] | None = None) -> None:
+        entry = self._render_entry(analysis, followup_jobs=followup_jobs or [])
         with self._lock:
             for target in filter(None, [self.path, self.mirror_path]):
                 text = target.read_text() if target.exists() else ""
@@ -159,7 +236,7 @@ class ReportWriter:
             "This report is maintained automatically by `crash_research_loop.py`.\n\n"
         )
 
-    def _render_entry(self, analysis: AnalysisResult) -> str:
+    def _render_entry(self, analysis: AnalysisResult, followup_jobs: list[FollowupJob]) -> str:
         crash = analysis.crash
         binary = crash.faulting_binary or "unresolved"
         crash_time = crash.event_time or "unknown"
@@ -171,6 +248,7 @@ class ReportWriter:
         test_inputs = "\n".join(f"- {item}" for item in analysis.test_inputs) or "- No follow-on input ideas extracted."
         notes = "\n".join(f"- {item}" for item in analysis.notes) or "- None."
         backtrace = "\n".join(f"- `{frame}`" for frame in crash.backtrace[:8]) or "- Not captured."
+        followup_jobs_block = format_followup_jobs_markdown(followup_jobs)
 
         return textwrap.dedent(
             f"""\
@@ -221,6 +299,10 @@ class ReportWriter:
             ### Additional Test Inputs
 
             {test_inputs}
+
+            ### Autonomous Follow-up Jobs
+
+            {followup_jobs_block}
 
             ### Notes
 
@@ -806,6 +888,8 @@ class CrashResearchLoop:
         state_path: pathlib.Path,
         poll_interval: int,
         workers: int,
+        followup_workers: int,
+        followup_timeout: int,
         diagnostic_dirs: Iterable[pathlib.Path],
         panic_dirs: Iterable[pathlib.Path],
         git_push: bool,
@@ -829,11 +913,16 @@ class CrashResearchLoop:
             min_interval=git_sync_interval,
         )
         self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+        self.followup_executor = concurrent.futures.ThreadPoolExecutor(max_workers=followup_workers)
         self.pending: dict[str, concurrent.futures.Future[AnalysisResult | None]] = {}
+        self.pending_followups: dict[str, concurrent.futures.Future[FollowupJob]] = {}
+        self.analysis_cache: dict[str, AnalysisResult] = {}
         self.status_interval = status_interval
+        self.followup_timeout = followup_timeout
         self._last_status_log = 0.0
         self._last_observed_signature: str | None = None
         self._last_completed_signature: str | None = None
+        self._resume_followup_jobs()
 
     def run_forever(self) -> None:
         self._log_status(force=True, reason="startup")
@@ -843,6 +932,7 @@ class CrashResearchLoop:
 
     def scan_once(self) -> None:
         self._collect_finished_work()
+        self._collect_finished_followups()
         for path in self._discover_candidate_files():
             try:
                 self._handle_file(path)
@@ -850,6 +940,7 @@ class CrashResearchLoop:
             except Exception as exc:  # pragma: no cover - defensive loop guard
                 LOG.exception("Failed to process %s: %s", path, exc)
         self._collect_finished_work()
+        self._collect_finished_followups()
         self._log_status()
 
     def wait_for_pending(self) -> None:
@@ -859,6 +950,12 @@ class CrashResearchLoop:
             except Exception as exc:  # pragma: no cover - defensive loop guard
                 LOG.exception("Pending analysis failed for %s: %s", signature, exc)
         self._collect_finished_work()
+        for job_id, future in list(self.pending_followups.items()):
+            try:
+                future.result()
+            except Exception as exc:  # pragma: no cover - defensive loop guard
+                LOG.exception("Pending follow-up job failed for %s: %s", job_id, exc)
+        self._collect_finished_followups()
 
     def _discover_candidate_files(self) -> list[pathlib.Path]:
         seen: set[pathlib.Path] = set()
@@ -904,26 +1001,47 @@ class CrashResearchLoop:
             result = future.result()
             if not result:
                 continue
-            self.reporter.append(result)
+            self.analysis_cache[signature] = result
+            jobs = self._schedule_followup_jobs(result)
+            self.reporter.append(result, followup_jobs=jobs)
             self.state.mark_signature_reported(result)
             if self.git_sync:
                 self.git_sync.checkpoint(reason=sanitize_project_name(signature), force=True)
             self._last_completed_signature = signature
             LOG.info("Updated findings report for %s", signature)
 
+    def _collect_finished_followups(self) -> None:
+        finished = [job_id for job_id, future in self.pending_followups.items() if future.done()]
+        for job_id in finished:
+            future = self.pending_followups.pop(job_id)
+            job = future.result()
+            analysis = self.analysis_cache.get(job.signature)
+            if analysis:
+                self.reporter.append(analysis, followup_jobs=self.state.jobs_for_signature(job.signature))
+            if self.git_sync:
+                self.git_sync.checkpoint(reason=sanitize_project_name(f"followup-{job.recipe}"), force=True)
+            LOG.info("Follow-up job %s finished with status=%s", job.job_id, job.status)
+
     def _log_status(self, force: bool = False, reason: str = "heartbeat") -> None:
         now = time.time()
         if not force and now - self._last_status_log < self.status_interval:
             return
         self._last_status_log = now
+        followup_counts = self.state.followup_status_counts()
         LOG.info(
-            "Status [%s]: pending_jobs=%d tracked_signatures=%d processed_files=%d last_observed=%s last_completed=%s",
+            "Status [%s]: pending_jobs=%d tracked_signatures=%d processed_files=%d last_observed=%s last_completed=%s followups=queued:%d running:%d ok:%d failed:%d blocked:%d timed_out:%d",
             reason,
             len(self.pending),
             len(self.state._state["signature_reports"]),
             len(self.state._state["processed_files"]),
             self._last_observed_signature or "none",
             self._last_completed_signature or "none",
+            followup_counts.get("queued", 0),
+            followup_counts.get("running", 0),
+            followup_counts.get("succeeded", 0),
+            followup_counts.get("failed", 0),
+            followup_counts.get("blocked", 0),
+            followup_counts.get("timed_out", 0),
         )
 
     def _analyze_signature(self, crash: CrashRecord) -> AnalysisResult | None:
@@ -948,6 +1066,68 @@ class CrashResearchLoop:
             finding_status=finding_status_for(ghidra_status, ghidra_payload),
             analysis_target=analysis_target,
         )
+
+    def _resume_followup_jobs(self) -> None:
+        for job in self.state.recoverable_followup_jobs():
+            self.state.upsert_followup_job(job)
+            self.pending_followups[job.job_id] = self.followup_executor.submit(self._run_followup_job, job)
+
+    def _schedule_followup_jobs(self, analysis: AnalysisResult) -> list[FollowupJob]:
+        jobs = self.state.jobs_for_signature(analysis.crash.signature)
+        if jobs:
+            return jobs
+        jobs = build_followup_jobs(analysis, self.repo_root, self.followup_timeout)
+        for job in jobs:
+            if self.state.has_followup_job(job.job_id):
+                continue
+            self.state.upsert_followup_job(job)
+            self.pending_followups[job.job_id] = self.followup_executor.submit(self._run_followup_job, job)
+            LOG.info("Queued follow-up job %s for %s", job.recipe, analysis.crash.signature)
+        return self.state.jobs_for_signature(analysis.crash.signature)
+
+    def _run_followup_job(self, job: FollowupJob) -> FollowupJob:
+        job = dataclasses.replace(job, status="running", started_at=datetime.now(timezone.utc).isoformat())
+        artifact_dir = pathlib.Path(job.artifact_dir)
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        stdout_path = artifact_dir / "stdout.txt"
+        stderr_path = artifact_dir / "stderr.txt"
+        self.state.upsert_followup_job(job)
+        try:
+            proc = subprocess.run(
+                job.command,
+                cwd=job.cwd,
+                text=True,
+                capture_output=True,
+                timeout=job.timeout_seconds,
+                check=False,
+            )
+            stdout_path.write_text(proc.stdout or "")
+            stderr_path.write_text(proc.stderr or "")
+            status = classify_followup_job_status(job, proc.returncode, proc.stdout, proc.stderr)
+            summary = summarize_followup_job_output(job, proc.returncode, artifact_dir, proc.stdout, proc.stderr)
+            completed = dataclasses.replace(
+                job,
+                status=status,
+                completed_at=datetime.now(timezone.utc).isoformat(),
+                exit_code=proc.returncode,
+                stdout_path=str(stdout_path),
+                stderr_path=str(stderr_path),
+                summary=summary,
+            )
+        except subprocess.TimeoutExpired as exc:
+            stdout_path.write_text(exc.stdout or "")
+            stderr_path.write_text(exc.stderr or "")
+            completed = dataclasses.replace(
+                job,
+                status="timed_out",
+                completed_at=datetime.now(timezone.utc).isoformat(),
+                exit_code=None,
+                stdout_path=str(stdout_path),
+                stderr_path=str(stderr_path),
+                summary=f"Timed out after {job.timeout_seconds}s.",
+            )
+        self.state.upsert_followup_job(completed)
+        return completed
 
 
 def resolve_binary_path(module_name: str | None) -> str | None:
@@ -1070,6 +1250,232 @@ def find_git_root(start: pathlib.Path) -> pathlib.Path | None:
         if (candidate / ".git").exists():
             return candidate
     return None
+
+
+def derive_service_name(crash: CrashRecord) -> str | None:
+    candidates: list[str] = []
+    if crash.faulting_module:
+        candidates.append(crash.faulting_module.split("/")[-1])
+        candidates.append(crash.faulting_module.rsplit(".", 1)[-1])
+    if crash.faulting_binary:
+        candidates.append(pathlib.Path(crash.faulting_binary).stem)
+    for candidate in candidates:
+        cleaned = candidate.replace(".kext", "").replace(".dext", "").strip()
+        if not cleaned:
+            continue
+        if cleaned.startswith("com.apple."):
+            cleaned = cleaned.rsplit(".", 1)[-1]
+        return cleaned
+    return None
+
+
+def stable_followup_job_id(signature: str, recipe: str, service_name: str | None) -> str:
+    digest = hashlib.sha1(f"{signature}:{recipe}:{service_name or 'none'}".encode("utf-8")).hexdigest()[:12]
+    return f"{sanitize_project_name(signature)}-{sanitize_project_name(recipe)}-{digest}"
+
+
+def build_followup_jobs(
+    analysis: AnalysisResult,
+    repo_root: pathlib.Path,
+    default_timeout: int,
+) -> list[FollowupJob]:
+    crash = analysis.crash
+    service_name = derive_service_name(crash)
+    if not service_name:
+        return []
+
+    git_root = find_git_root(repo_root) or repo_root
+    tool_root = git_root / "tools" / "custom" / "iokit-discovery-fuzzer"
+    output_root = repo_root / DEFAULT_FOLLOWUP_OUTPUT_ROOT / sanitize_project_name(crash.signature)
+    jobs: list[FollowupJob] = []
+
+    def add_job(
+        recipe: str,
+        title: str,
+        rationale: str,
+        command: list[str],
+        artifact_leaf: str,
+        success_exit_codes: list[int] | None = None,
+        timeout_seconds: int | None = None,
+    ) -> None:
+        artifact_dir = output_root / artifact_leaf
+        jobs.append(
+            FollowupJob(
+                job_id=stable_followup_job_id(crash.signature, recipe, service_name),
+                signature=crash.signature,
+                title=title,
+                rationale=rationale,
+                recipe=recipe,
+                command=command,
+                cwd=str(git_root),
+                timeout_seconds=timeout_seconds or default_timeout,
+                artifact_dir=str(artifact_dir),
+                service_name=service_name,
+                success_exit_codes=success_exit_codes or [0],
+            )
+        )
+
+    if service_name == "AppleJPEGDriver":
+        selector_probe = tool_root / "jpeg_selector_probe"
+        if selector_probe.exists():
+            add_job(
+                recipe="applejpeg-safe-selector-probe",
+                title="Safe selector minimization",
+                rationale="Map which AppleJPEGDriver selectors accept empty or zero inputs without replaying the known panic payload.",
+                command=[
+                    str(selector_probe),
+                    "--range",
+                    "0",
+                    "63",
+                    "--output",
+                    str(output_root / "applejpeg-safe-selector-probe" / "selector_probe.json"),
+                ],
+                artifact_leaf="applejpeg-safe-selector-probe",
+                success_exit_codes=[0, 2],
+                timeout_seconds=min(default_timeout, 120),
+            )
+        safe_probe = tool_root / "v047_jpeg_poc"
+        if safe_probe.exists():
+            add_job(
+                recipe="applejpeg-safe-probe",
+                title="Safe gated-path probe",
+                rationale="Run the documented safe AppleJPEGDriver probe path to validate the vulnerable selector preconditions without re-triggering the kernel panic.",
+                command=[str(safe_probe), "--probe"],
+                artifact_leaf="applejpeg-safe-probe",
+                success_exit_codes=[0],
+                timeout_seconds=min(default_timeout, 120),
+            )
+        return jobs
+
+    discovery_fuzzer = tool_root / "iokit_discovery_fuzz"
+    if discovery_fuzzer.exists():
+        selector_window = selector_window_for_bug_class(analysis.bug_class)
+        add_job(
+            recipe="iokit-targeted-discovery-fuzz",
+            title="Targeted IOKit rediscovery fuzz",
+            rationale=f"Re-run the targeted IOKit discovery fuzzer against {service_name} using the crash-informed selector window `{selector_window}`.",
+            command=[
+                str(discovery_fuzzer),
+                "--target",
+                service_name,
+                "--timeout",
+                str(min(max(default_timeout, 120), 600)),
+                "--selectors",
+                selector_window,
+                "--output",
+                str(output_root / "iokit-targeted-discovery-fuzz" / "results.json"),
+            ],
+            artifact_leaf="iokit-targeted-discovery-fuzz",
+            success_exit_codes=[0, 2],
+            timeout_seconds=min(max(default_timeout, 120), 600),
+        )
+    return jobs
+
+
+def selector_window_for_bug_class(bug_class: str) -> str:
+    if bug_class == "null dereference":
+        return "0-16"
+    if bug_class == "out-of-bounds access":
+        return "0-32"
+    if bug_class == "use-after-free":
+        return "0-24"
+    return "0-20"
+
+
+def format_followup_jobs_markdown(jobs: list[FollowupJob]) -> str:
+    if not jobs:
+        return "- No runnable follow-up jobs were derived from this crash yet."
+    lines = []
+    for job in jobs:
+        detail = f"`{job.status}` `{job.title}`"
+        if job.summary:
+            detail += f" — {job.summary}"
+        else:
+            detail += f" — {job.rationale}"
+        detail += f" Artifacts: `{job.artifact_dir}`."
+        detail += f" Command: `{shlex.join(job.command)}`."
+        lines.append(f"- {detail}")
+    return "\n".join(lines)
+
+
+def summarize_followup_job_output(
+    job: FollowupJob,
+    exit_code: int,
+    artifact_dir: pathlib.Path,
+    stdout: str,
+    stderr: str,
+) -> str:
+    block_reason = followup_permission_block_reason(stdout, stderr)
+    if block_reason:
+        return block_reason
+    summary = summarize_followup_artifacts(job, artifact_dir)
+    if summary:
+        return summary
+    tail = summarize_command_output(stdout, stderr)
+    if tail:
+        return f"Exit {exit_code}. {tail}"
+    return f"Exit {exit_code}. No summarized findings extracted."
+
+
+def classify_followup_job_status(job: FollowupJob, exit_code: int, stdout: str, stderr: str) -> str:
+    if followup_permission_block_reason(stdout, stderr):
+        return "blocked"
+    if exit_code in job.success_exit_codes:
+        return "succeeded"
+    return "failed"
+
+
+def followup_permission_block_reason(stdout: str, stderr: str) -> str | None:
+    combined = f"{stderr}\n{stdout}".lower()
+    if "0xe00002e2" in combined or "not permitted" in combined or "ioserviceopen failed" in combined:
+        return "Blocked by IOServiceOpen permission checks on this host."
+    return None
+
+
+def summarize_followup_artifacts(job: FollowupJob, artifact_dir: pathlib.Path) -> str | None:
+    if job.recipe == "applejpeg-safe-selector-probe":
+        payload = read_json_if_exists(artifact_dir / "selector_probe.json")
+        if not payload:
+            return None
+        summary = payload.get("summary", {})
+        interesting_count = summary.get("interesting_count", 0)
+        selectors = summary.get("interesting_selectors", [])
+        return f"Found {interesting_count} interesting selectors: {selectors[:12]}."
+    if job.recipe == "iokit-targeted-discovery-fuzz":
+        payload = read_json_if_exists(artifact_dir / "results.json")
+        if not payload:
+            return None
+        stats = payload.get("stats", {})
+        return (
+            f"Services tested={stats.get('services_tested', 0)}, "
+            f"selectors probed={stats.get('selectors_probed', 0)}, "
+            f"findings={stats.get('total_findings', 0)}, interesting={stats.get('interesting', 0)}."
+        )
+    return None
+
+
+def read_json_if_exists(path: pathlib.Path) -> dict[str, object] | None:
+    if not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return None
+    if isinstance(payload, dict):
+        return payload
+    return None
+
+
+def summarize_command_output(stdout: str, stderr: str, max_lines: int = 3) -> str | None:
+    lines = []
+    for line in f"{stderr}\n{stdout}".splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        lines.append(stripped)
+    if not lines:
+        return None
+    return " ".join(lines[:max_lines])
 
 
 def decode_escaped_panic_string(value: str | None) -> str | None:
@@ -1345,6 +1751,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--report-mirror", type=pathlib.Path, default=DEFAULT_REPORT_MIRROR_PATH)
     parser.add_argument("--poll-interval", type=int, default=30)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--followup-workers", type=int, default=1)
+    parser.add_argument("--followup-timeout", type=int, default=180)
     parser.add_argument("--git-sync-interval", type=int, default=60)
     parser.add_argument("--status-interval", type=int, default=300)
     parser.add_argument("--no-git-push", action="store_true", help="Commit managed artifacts locally without pushing.")
@@ -1369,6 +1777,8 @@ def main() -> int:
         state_path=args.state,
         poll_interval=args.poll_interval,
         workers=args.workers,
+        followup_workers=args.followup_workers,
+        followup_timeout=args.followup_timeout,
         diagnostic_dirs=DEFAULT_DIAGNOSTIC_DIRS,
         panic_dirs=DEFAULT_PANIC_DIRS,
         git_push=not args.no_git_push,

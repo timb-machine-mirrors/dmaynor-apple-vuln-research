@@ -12,6 +12,8 @@ exec /usr/bin/env python3 "$SCRIPT_DIR/crash_research_loop.py" \
   --state "$SCRIPT_DIR/.state/crash_research_state.json" \
   --poll-interval 30 \
   --workers 2 \
+  --followup-workers 1 \
+  --followup-timeout 180 \
   --git-sync-interval 60 \
   --status-interval 300 \
   --verbose
