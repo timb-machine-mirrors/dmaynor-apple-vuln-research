@@ -40,6 +40,8 @@ Run it directly from the CLI:
 ./run_loop.sh
 ```
 
+The live CLI runner emits a job heartbeat at startup and every 5 minutes after that with pending analysis count, tracked signatures, processed files, and the last observed/completed crash signature.
+
 The repo tracks only the managed runtime artifacts:
 
 - `artifacts/findings.md`

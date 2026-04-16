@@ -625,6 +625,7 @@ class CrashResearchLoop:
         panic_dirs: Iterable[pathlib.Path],
         git_push: bool,
         git_sync_interval: int,
+        status_interval: int,
     ) -> None:
         self.repo_root = pathlib.Path(__file__).resolve().parent
         resolved_state_path = resolve_runtime_path(self.repo_root, state_path)
@@ -644,8 +645,13 @@ class CrashResearchLoop:
         )
         self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
         self.pending: dict[str, concurrent.futures.Future[AnalysisResult | None]] = {}
+        self.status_interval = status_interval
+        self._last_status_log = 0.0
+        self._last_observed_signature: str | None = None
+        self._last_completed_signature: str | None = None
 
     def run_forever(self) -> None:
+        self._log_status(force=True, reason="startup")
         while True:
             self.scan_once()
             time.sleep(self.poll_interval)
@@ -659,6 +665,7 @@ class CrashResearchLoop:
             except Exception as exc:  # pragma: no cover - defensive loop guard
                 LOG.exception("Failed to process %s: %s", path, exc)
         self._collect_finished_work()
+        self._log_status()
 
     def wait_for_pending(self) -> None:
         for signature, future in list(self.pending.items()):
@@ -694,6 +701,7 @@ class CrashResearchLoop:
         if not crash:
             return
         LOG.info("Observed %s -> %s", path.name, crash.signature)
+        self._last_observed_signature = crash.signature
         if not is_driver_crash(crash):
             LOG.info("Skipping non-driver crash %s", crash.signature)
             return
@@ -715,7 +723,23 @@ class CrashResearchLoop:
             self.state.mark_signature_reported(result)
             if self.git_sync:
                 self.git_sync.checkpoint(reason=sanitize_project_name(signature), force=True)
+            self._last_completed_signature = signature
             LOG.info("Updated findings report for %s", signature)
+
+    def _log_status(self, force: bool = False, reason: str = "heartbeat") -> None:
+        now = time.time()
+        if not force and now - self._last_status_log < self.status_interval:
+            return
+        self._last_status_log = now
+        LOG.info(
+            "Status [%s]: pending_jobs=%d tracked_signatures=%d processed_files=%d last_observed=%s last_completed=%s",
+            reason,
+            len(self.pending),
+            len(self.state._state["signature_reports"]),
+            len(self.state._state["processed_files"]),
+            self._last_observed_signature or "none",
+            self._last_completed_signature or "none",
+        )
 
     def _analyze_signature(self, crash: CrashRecord) -> AnalysisResult | None:
         ghidra_status, ghidra_payload, notes = self.analyzer.analyze(crash)
@@ -1045,6 +1069,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--poll-interval", type=int, default=30)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--git-sync-interval", type=int, default=60)
+    parser.add_argument("--status-interval", type=int, default=300)
     parser.add_argument("--no-git-push", action="store_true", help="Commit managed artifacts locally without pushing.")
     parser.add_argument("--once", action="store_true", help="Scan once and exit.")
     parser.add_argument(
@@ -1071,6 +1096,7 @@ def main() -> int:
         panic_dirs=DEFAULT_PANIC_DIRS,
         git_push=not args.no_git_push,
         git_sync_interval=args.git_sync_interval,
+        status_interval=args.status_interval,
     )
     if args.once:
         loop.scan_once()
