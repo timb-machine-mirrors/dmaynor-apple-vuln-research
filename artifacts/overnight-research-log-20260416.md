@@ -83,3 +83,34 @@ Running under constraints from `autonomous-loop-safety-constraints` skill:
 ### Artifacts to commit this iteration
 - findings/hw/wifi/mt7932-double-free-source-localized.md
 - this log update
+
+## Iteration 4 — 2026-04-16 ~02:20 local
+
+### Task: XPC MachServices enumeration (Part B Task 1)
+
+- Enumerated :MachServices across 422 LaunchDaemons under
+  /System/Library/LaunchDaemons
+- 316 daemons expose at least one service; 666 services total
+- Top attack-surface daemons: bluetoothd (15), AirPlayXPCHelper (14),
+  lsd (13), icloud.searchpartyd (12), audiomxd (12), configd (11)
+- Flagged: ExposureNotification still shipping, ULLAConcierge audio
+  diagnostics, non-Apple-namespace Heimdal (org.h5l.*) services
+- AirPlayXPCHelper endpointstream* services look like codec parsers —
+  good static RE target
+- accessoryupdaterd (7 services) intersects with UARP firmware update
+  research — should map how DEXT firmware updates route through it
+- Wrote: findings/os/xpc-machservices-audit-20260416.md
+
+### Capture state at time of iter
+
+- Tap: 3.84M lines, 2529 anomalies, 363.9/s
+- Double-free: 0x9463cc=48, 0x929990=2, 0x936248=1 (no new addresses)
+
+### Subagent status
+
+- MT7932 firmware disasm subagent (launched earlier) completed,
+  committed as e58c501. Identified 5-section firmware load image,
+  trailer at 0x1229c0, primary Thumb-2 code at runtime addr 0xE0200040,
+  firmware version Sunrise_mt7932_FW_4.1020260209 (2026-02-09).
+  DEV==PRD firmware image (byte identical). V-053 site→addr binding
+  unresolved (probable PC-tagged logging via DEXT sidecar map).
