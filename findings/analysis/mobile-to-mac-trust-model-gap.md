@@ -93,3 +93,25 @@ Apple should audit all A-series-origin IOKit drivers on macOS for:
 4. Shared memory regions mappable without entitlements
 
 The fix is straightforward: add `IOUserClientEntitlementRequired` or equivalent access controls to drivers that were designed for iOS's restricted environment. AppleAVD's async-only gate demonstrates that driver-level enforcement works — it should be the standard, not the exception.
+
+## Bonus: MT7932 WiFi Firmware Debug Logging in Production dmesg
+
+The MediaTek MT7932 WiFi chip leaks its **entire firmware debug trace** to
+`dmesg` on a production release kernel. No SIP disable, no boot-args, no
+entitlements required. Any unprivileged process reading `dmesg` gets:
+
+- **Firmware command IDs and sequence numbers** (`CMD_ID:0x7e SEQ:209 LEN:344`)
+- **Secure buffer operations** (`SECBUF:1` — crypto/key management path)
+- **Rate adaptation internals** (MCS, BW, NSS, STBC, per-antenna RSSI, PER%)
+- **Smart CCA state machine** (noise floor, energy detection threshold, scoreboard)
+- **Power management transitions** (ACTIVE → WAIT_PS_READY → POWER_SAVE → DSLP)
+- **DMA operations** (`_whPwrCtrlDoDmashdlRsetflow reset done`)
+- **Deep sleep wake counts** (`WAKE UP FROM DSLP cnt 129532`)
+
+This is the equivalent of having a JTAG debug console to the WiFi firmware
+without any physical access or privilege escalation. MediaTek shipped their
+development-level logging on Apple's production hardware.
+
+Combined with the existing MT7932 findings from Report #2 (JTAG backdoor,
+test-driver entitlement, no firmware signature validation), the WiFi chip
+is a comprehensively documented attack surface reachable from unprivileged.
