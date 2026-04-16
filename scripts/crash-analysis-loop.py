@@ -46,7 +46,9 @@ GHIDRA_HOME = "/opt/homebrew/Cellar/ghidra/12.0.4/libexec"
 ANALYZE_HEADLESS = f"{GHIDRA_HOME}/support/analyzeHeadless"
 
 # Kernelcache for kext extraction
-KC_DECOMPRESSED = "/tmp/kc_dec/kernelcache.im4p.decompressed"
+KC_DECOMPRESSED_PERSIST = str(Path("/Users/dmaynor/code/apple-vuln-research/artifacts/kernelcache-25E253-arm64e.macho"))
+KC_DECOMPRESSED_TMP = "/tmp/kc_dec/kernelcache.im4p.decompressed"
+KC_DECOMPRESSED = KC_DECOMPRESSED_PERSIST if os.path.exists(KC_DECOMPRESSED_PERSIST) else KC_DECOMPRESSED_TMP
 
 # ============================================================================
 # Crash Parser
