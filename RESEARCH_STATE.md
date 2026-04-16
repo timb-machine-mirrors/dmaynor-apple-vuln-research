@@ -1589,3 +1589,19 @@
 - [ ] Write formal Apple Security Research report (#7)
 - **Severity: CRITICAL (CVSS 7.5)** — unprivileged kernel panic, instant reboot, no user interaction
 - **Cross-platform risk: HIGH** — AppleJPEGDriver present on ALL Apple Silicon (iPhone, iPad, Mac)
+
+### VS66.10: Rapport Daemon / Framework Attack Surface Mapping (2026-04-16)
+Discovered while triaging benign UI events: `rapportd` (`_rapport`) is the trust + discovery substrate beneath Handoff, Universal Clipboard, Continuity Camera/Sketch/Markup, Apple Watch unlock, AirDrop (modern), HomeKit pairing, Find My, Personal Hotspot auto-prompt, and (macOS 15+/26) iPhone Mirroring + cross-device Apple Intelligence relays. Same daemon runs on iPhone — cross-platform leverage is high. macOS 26 added new device classes (`RPRemoteDisplayDevice`, `CMContinuityCaptureTransportRapportDevice`, `DuetSync` capability bits) that haven't been audited.
+- [ ] Enumerate rapportd binary, entitlements, sandbox profile (`/System/Library/PrivateFrameworks/Rapport.framework/Versions/A/Support/rapportd`)
+- [ ] Map all Mach/XPC services rapportd registers (`launchctl print system | grep rapport`)
+- [ ] Catalog Rapport.framework ObjC classes — focus on RPCompanionLinkClient, RPDevice, RPRemoteDisplayDevice, RPRemoteDeviceManager, RPRemoteCommand handlers
+- [ ] Enumerate BLE GATT services advertised by rapportd (use `bluetoothd` log + bleutil + LightBlue scan from a peer)
+- [ ] Identify which Continuity features are entitlement-gated vs unauthenticated peer-reachable
+- [ ] Audit XPC handler decode paths for type confusion / missing length checks (use `xpc_shell` + Frida hooks on `xpc_object_t` deserializers)
+- [ ] Test connection from unpaired/untrusted peer — what handlers respond before pairing trust check fires?
+- [ ] CVE history review: CVE-2021-30727, CVE-2022-32849, CVE-2024-23230 — check for variants/regressions on macOS 26
+- [ ] New macOS 26 surface: `RPRemoteDisplayDevice` reverse-engineer (powers Mac mini Handoff icon-in-Dock + iPhone Mirroring); `CMContinuityCaptureTransportRapportDevice` discovery callback fan-out (6+ observers per advertisement is unusual — possible state-machine bug surface)
+- [ ] Cross-platform: confirm same rapportd binary on iPhone 16 Pro (t8140 IPSW), enumerate entitlement diff
+- **Why interesting:** crosses BLE → WiFi-P2P → IPC → high-privilege OS state, root-equivalent Continuity actions (clipboard, file transfer, app handoff) reachable from peer-trust establishment, runs on every Apple device. Long-tail CVE surface.
+- **Severity if exploitable:** HIGH (peer-reachable) to CRITICAL (pre-trust handler bug)
+- **Cross-platform risk: HIGH** — identical daemon on iPhone/iPad/Mac/Watch/HomePod

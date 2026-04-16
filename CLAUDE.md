@@ -106,6 +106,7 @@ See `docs/srd-compliance.md` for full details.
 8. Exclave framework (16+ services, alwaysonexclavesd unsandboxed root)
 9. 21 DART units (all `dart,t8110` — single bug affects all coprocessors)
 10. ANE DirectPathClient — any app access on Neo (entitlement-gated on Air)
+11. **Rapport daemon + framework** (VS66.10) — trust/discovery substrate for Handoff, iPhone Mirroring, Continuity Camera, AirDrop, AppleWatch unlock, Apple Intelligence cross-device relays. Same daemon on iPhone/iPad/Mac/Watch. New macOS 26 device classes (RPRemoteDisplayDevice, DuetSync caps) unaudited. Cross-platform leverage: HIGH.
 
 **Deprioritized (properly gated or limited impact):**
 - ISP (67MB MMIO, but ExclusiveAccess locked by cameracaptured)
