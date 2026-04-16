@@ -242,8 +242,8 @@ fffffe0009210fe8 brk #0x800
 
             ### Autonomous Follow-up Jobs
 
-            - `queued` `Safe selector minimization` — Map which AppleJPEGDriver selectors accept empty or zero inputs without replaying the known panic payload. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/jpeg_selector_probe --range 0 63 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe/selector_probe.json`.
-- `queued` `Safe gated-path probe` — Run the documented safe AppleJPEGDriver probe path to validate the vulnerable selector preconditions without re-triggering the kernel panic. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/v047_jpeg_poc --probe`.
+            - `succeeded` `Safe selector minimization` — Found 63 interesting selectors: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/jpeg_selector_probe --range 0 63 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe/selector_probe.json`.
+- `succeeded` `Safe gated-path probe` — Exit 0. === Safe Probe Mode === [+] AppleJPEGDriver opened (conn=0x1e0b) [*] initializeDecoder (sel 0): 0x0 (SUCCESS) Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/v047_jpeg_poc --probe`.
 
             ### Notes
 
