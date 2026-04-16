@@ -92,6 +92,20 @@ class AnalysisResult:
     notes: list[str]
     finding_status: str
     analysis_target: str | None
+    provenance: list["CrashProvenance"]
+
+
+@dataclasses.dataclass
+class CrashProvenance:
+    job_id: str
+    recipe: str
+    title: str
+    confidence: str
+    matched_by: list[str]
+    status_at_observation: str
+    observed_at: str
+    service_name: str | None
+    command: list[str]
 
 
 @dataclasses.dataclass
@@ -115,6 +129,7 @@ class FollowupJob:
     stdout_path: str | None = None
     stderr_path: str | None = None
     summary: str | None = None
+    observed_crash_signatures: list[str] = dataclasses.field(default_factory=list)
 
 
 class StateStore:
@@ -126,12 +141,14 @@ class StateStore:
             "processed_files": {},
             "signature_reports": {},
             "followup_jobs": {},
+            "crash_provenance": {},
         }
         if self.path.exists():
             self._state = json.loads(self.path.read_text())
         self._state.setdefault("processed_files", {})
         self._state.setdefault("signature_reports", {})
         self._state.setdefault("followup_jobs", {})
+        self._state.setdefault("crash_provenance", {})
 
     def processed_signature(self, crash: CrashRecord) -> str | None:
         return self._state["signature_reports"].get(crash.signature)
@@ -202,6 +219,36 @@ class StateStore:
             counts[status] = counts.get(status, 0) + 1
         return counts
 
+    def all_followup_jobs(self) -> list[FollowupJob]:
+        jobs = [FollowupJob(**payload) for payload in self._state["followup_jobs"].values()]
+        jobs.sort(key=lambda job: (job.created_at, job.recipe, job.job_id))
+        return jobs
+
+    def record_crash_provenance(self, signature: str, provenance: list[CrashProvenance]) -> None:
+        if not provenance:
+            return
+        with self._lock:
+            existing = {
+                entry["job_id"]: entry for entry in self._state["crash_provenance"].get(signature, [])
+            }
+            for item in provenance:
+                existing[item.job_id] = dataclasses.asdict(item)
+                job_payload = self._state["followup_jobs"].get(item.job_id)
+                if job_payload is not None:
+                    observed = list(job_payload.get("observed_crash_signatures", []))
+                    if signature not in observed:
+                        observed.append(signature)
+                    job_payload["observed_crash_signatures"] = observed
+            merged = sorted(existing.values(), key=lambda entry: (entry["observed_at"], entry["job_id"]))
+            self._state["crash_provenance"][signature] = merged
+            self._flush()
+
+    def provenance_for_signature(self, signature: str) -> list[CrashProvenance]:
+        entries = self._state["crash_provenance"].get(signature, [])
+        provenance = [CrashProvenance(**entry) for entry in entries]
+        provenance.sort(key=lambda item: (item.observed_at, item.job_id))
+        return provenance
+
     def _flush(self) -> None:
         self.path.write_text(json.dumps(self._state, indent=2, sort_keys=True))
 
@@ -218,8 +265,17 @@ class ReportWriter:
         if self.mirror_path:
             self._ensure_report_file(self.mirror_path)
 
-    def append(self, analysis: AnalysisResult, followup_jobs: list[FollowupJob] | None = None) -> None:
-        entry = self._render_entry(analysis, followup_jobs=followup_jobs or [])
+    def append(
+        self,
+        analysis: AnalysisResult,
+        followup_jobs: list[FollowupJob] | None = None,
+        provenance: list[CrashProvenance] | None = None,
+    ) -> None:
+        entry = self._render_entry(
+            analysis,
+            followup_jobs=followup_jobs or [],
+            provenance=provenance or [],
+        )
         with self._lock:
             for target in filter(None, [self.path, self.mirror_path]):
                 text = target.read_text() if target.exists() else ""
@@ -236,7 +292,12 @@ class ReportWriter:
             "This report is maintained automatically by `crash_research_loop.py`.\n\n"
         )
 
-    def _render_entry(self, analysis: AnalysisResult, followup_jobs: list[FollowupJob]) -> str:
+    def _render_entry(
+        self,
+        analysis: AnalysisResult,
+        followup_jobs: list[FollowupJob],
+        provenance: list[CrashProvenance],
+    ) -> str:
         crash = analysis.crash
         binary = crash.faulting_binary or "unresolved"
         crash_time = crash.event_time or "unknown"
@@ -249,6 +310,7 @@ class ReportWriter:
         notes = "\n".join(f"- {item}" for item in analysis.notes) or "- None."
         backtrace = "\n".join(f"- `{frame}`" for frame in crash.backtrace[:8]) or "- Not captured."
         followup_jobs_block = format_followup_jobs_markdown(followup_jobs)
+        provenance_block = format_crash_provenance_markdown(provenance)
 
         return textwrap.dedent(
             f"""\
@@ -299,6 +361,10 @@ class ReportWriter:
             ### Additional Test Inputs
 
             {test_inputs}
+
+            ### Follow-up Provenance
+
+            {provenance_block}
 
             ### Autonomous Follow-up Jobs
 
@@ -982,6 +1048,15 @@ class CrashResearchLoop:
         crash = self.parser.parse(path)
         if not crash:
             return
+        observed_at = datetime.now(timezone.utc)
+        provenance = infer_crash_provenance(crash, observed_at, self.state.all_followup_jobs())
+        if provenance:
+            self.state.record_crash_provenance(crash.signature, provenance)
+            LOG.info(
+                "Crash %s likely overlaps follow-up jobs: %s",
+                crash.signature,
+                ", ".join(item.job_id for item in provenance),
+            )
         LOG.info("Observed %s -> %s", path.name, crash.signature)
         self._last_observed_signature = crash.signature
         if not is_driver_crash(crash):
@@ -1003,7 +1078,11 @@ class CrashResearchLoop:
                 continue
             self.analysis_cache[signature] = result
             jobs = self._schedule_followup_jobs(result)
-            self.reporter.append(result, followup_jobs=jobs)
+            self.reporter.append(
+                result,
+                followup_jobs=jobs,
+                provenance=self.state.provenance_for_signature(signature),
+            )
             self.state.mark_signature_reported(result)
             if self.git_sync:
                 self.git_sync.checkpoint(reason=sanitize_project_name(signature), force=True)
@@ -1017,7 +1096,11 @@ class CrashResearchLoop:
             job = future.result()
             analysis = self.analysis_cache.get(job.signature)
             if analysis:
-                self.reporter.append(analysis, followup_jobs=self.state.jobs_for_signature(job.signature))
+                self.reporter.append(
+                    analysis,
+                    followup_jobs=self.state.jobs_for_signature(job.signature),
+                    provenance=self.state.provenance_for_signature(job.signature),
+                )
             if self.git_sync:
                 self.git_sync.checkpoint(reason=sanitize_project_name(f"followup-{job.recipe}"), force=True)
             LOG.info("Follow-up job %s finished with status=%s", job.job_id, job.status)
@@ -1065,6 +1148,7 @@ class CrashResearchLoop:
             notes=notes,
             finding_status=finding_status_for(ghidra_status, ghidra_payload),
             analysis_target=analysis_target,
+            provenance=self.state.provenance_for_signature(crash.signature),
         )
 
     def _resume_followup_jobs(self) -> None:
@@ -1252,6 +1336,105 @@ def find_git_root(start: pathlib.Path) -> pathlib.Path | None:
     return None
 
 
+def parse_iso_datetime(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def infer_crash_provenance(
+    crash: CrashRecord,
+    observed_at: datetime,
+    jobs: list[FollowupJob],
+) -> list[CrashProvenance]:
+    service_name = derive_service_name(crash)
+    task_name = crash_task_name(crash)
+    matches: list[CrashProvenance] = []
+    for job in jobs:
+        if not is_job_temporally_relevant(job, observed_at):
+            continue
+        matched_by: list[str] = []
+        confidence_score = 0
+
+        if service_name and job.service_name and service_name == job.service_name:
+            matched_by.append(f"service:{service_name}")
+            confidence_score += 2
+        elif service_name and job.service_name and job.service_name in (crash.faulting_module or ""):
+            matched_by.append(f"module:{job.service_name}")
+            confidence_score += 1
+
+        command_name = pathlib.Path(job.command[0]).name.lower() if job.command else ""
+        if task_name and command_name and command_name in task_name.lower():
+            matched_by.append(f"task:{task_name}")
+            confidence_score += 2
+        elif crash.process_name and command_name and command_name in crash.process_name.lower():
+            matched_by.append(f"process:{crash.process_name}")
+            confidence_score += 1
+
+        if job.status == "running":
+            matched_by.append("time_window:running")
+            confidence_score += 2
+        else:
+            matched_by.append("time_window:recent")
+            confidence_score += 1
+
+        if confidence_score <= 0:
+            continue
+        matches.append(
+            CrashProvenance(
+                job_id=job.job_id,
+                recipe=job.recipe,
+                title=job.title,
+                confidence=provenance_confidence(confidence_score),
+                matched_by=matched_by,
+                status_at_observation=job.status,
+                observed_at=observed_at.isoformat(),
+                service_name=job.service_name,
+                command=job.command,
+            )
+        )
+    matches.sort(key=lambda item: (provenance_sort_key(item.confidence), item.job_id))
+    return matches
+
+
+def is_job_temporally_relevant(job: FollowupJob, observed_at: datetime, recent_seconds: int = 180) -> bool:
+    started_at = parse_iso_datetime(job.started_at)
+    completed_at = parse_iso_datetime(job.completed_at)
+    if job.status == "running":
+        return started_at is None or started_at <= observed_at
+    if completed_at is not None and 0 <= (observed_at - completed_at).total_seconds() <= recent_seconds:
+        return True
+    if started_at is not None and 0 <= (observed_at - started_at).total_seconds() <= recent_seconds:
+        return True
+    return False
+
+
+def provenance_confidence(score: int) -> str:
+    if score >= 5:
+        return "high"
+    if score >= 3:
+        return "medium"
+    return "low"
+
+
+def provenance_sort_key(confidence: str) -> int:
+    order = {"high": 0, "medium": 1, "low": 2}
+    return order.get(confidence, 3)
+
+
+def crash_task_name(crash: CrashRecord) -> str | None:
+    panicked_task = crash.metadata.get("panicked_task") if crash.metadata else None
+    if panicked_task:
+        first_line = panicked_task.splitlines()[0]
+        if ":" in first_line:
+            return first_line.rsplit(":", 1)[-1].strip()
+        return first_line.strip()
+    return crash.process_name
+
+
 def derive_service_name(crash: CrashRecord) -> str | None:
     candidates: list[str] = []
     if crash.faulting_module:
@@ -1395,6 +1578,21 @@ def format_followup_jobs_markdown(jobs: list[FollowupJob]) -> str:
         detail += f" Artifacts: `{job.artifact_dir}`."
         detail += f" Command: `{shlex.join(job.command)}`."
         lines.append(f"- {detail}")
+    return "\n".join(lines)
+
+
+def format_crash_provenance_markdown(provenance: list[CrashProvenance]) -> str:
+    if not provenance:
+        return "- No active or recently completed follow-up job was matched to this crash at observation time."
+    lines = []
+    for item in provenance:
+        reason = ", ".join(item.matched_by)
+        lines.append(
+            "- "
+            f"`{item.confidence}` confidence via `{item.job_id}` (`{item.recipe}`) "
+            f"while job status was `{item.status_at_observation}`. "
+            f"Matched by `{reason}`. Command: `{shlex.join(item.command)}`."
+        )
     return "\n".join(lines)
 
 
