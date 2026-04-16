@@ -554,10 +554,10 @@ class GitSync:
         push: bool,
         min_interval: int,
     ) -> "GitSync | None":
-        git_dir = repo_root / ".git"
-        if not git_dir.exists():
+        actual_repo_root = find_git_root(repo_root)
+        if not actual_repo_root:
             return None
-        return cls(repo_root=repo_root, tracked_paths=tracked_paths, push=push, min_interval=min_interval)
+        return cls(repo_root=actual_repo_root, tracked_paths=tracked_paths, push=push, min_interval=min_interval)
 
     def checkpoint(self, reason: str, force: bool = False) -> None:
         now = time.time()
@@ -658,6 +658,7 @@ class CrashResearchLoop:
                 self.state.mark_file_processed(path)
             except Exception as exc:  # pragma: no cover - defensive loop guard
                 LOG.exception("Failed to process %s: %s", path, exc)
+        self._collect_finished_work()
 
     def wait_for_pending(self) -> None:
         for signature, future in list(self.pending.items()):
@@ -842,6 +843,14 @@ def resolve_runtime_path(repo_root: pathlib.Path, path: pathlib.Path) -> pathlib
     if path.is_absolute():
         return path
     return repo_root / path
+
+
+def find_git_root(start: pathlib.Path) -> pathlib.Path | None:
+    current = start.resolve()
+    for candidate in [current, *current.parents]:
+        if (candidate / ".git").exists():
+            return candidate
+    return None
 
 
 def decode_escaped_panic_string(value: str | None) -> str | None:
