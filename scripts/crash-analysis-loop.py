@@ -542,6 +542,55 @@ def analyze_crash(crash: CrashReport, ghidra: GhidraAnalyzer) -> dict:
     return analysis
 
 
+REPO_DIR = Path("/Users/dmaynor/code/apple-vuln-research")
+
+def _auto_commit_push(iteration: int, new_count: int):
+    """Auto-commit and push findings to protect against crashes."""
+    try:
+        # Add research findings and crash analysis artifacts
+        files_to_add = [
+            str(FINDINGS_MD),
+            str(STATE_FILE),
+            str(CRASHES_DIR),
+        ]
+        # Also add any findings in the repo
+        repo_findings = REPO_DIR / "findings"
+        if repo_findings.exists():
+            files_to_add.append(str(repo_findings))
+
+        for f in files_to_add:
+            subprocess.run(["git", "-C", str(REPO_DIR), "add", f],
+                          capture_output=True, timeout=10)
+
+        # Check if there's anything to commit
+        status = subprocess.run(
+            ["git", "-C", str(REPO_DIR), "status", "--porcelain"],
+            capture_output=True, text=True, timeout=10
+        )
+        if not status.stdout.strip():
+            return  # Nothing to commit
+
+        msg = f"Auto-commit: crash monitor iteration {iteration}"
+        if new_count > 0:
+            msg = f"Auto-commit: {new_count} new crash(es) analyzed (iteration {iteration})"
+
+        subprocess.run(
+            ["git", "-C", str(REPO_DIR), "commit", "-m", msg],
+            capture_output=True, timeout=30
+        )
+        result = subprocess.run(
+            ["git", "-C", str(REPO_DIR), "push", "origin", "main"],
+            capture_output=True, text=True, timeout=60
+        )
+        if result.returncode == 0:
+            print(f"  [git] Committed and pushed (iteration {iteration})")
+        else:
+            print(f"  [git] Push failed: {result.stderr[:100]}")
+
+    except (subprocess.TimeoutExpired, Exception) as e:
+        print(f"  [git] Auto-commit error: {e}")
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="Autonomous crash analysis loop")
@@ -628,8 +677,14 @@ def main():
             report.generate()
 
         # Save state
-        update_heartbeat(iteration, "idle", stats)
         save_state(state)
+
+        # Auto-commit and push research findings every 5 iterations or when new crashes found
+        if new_crashes or iteration % 5 == 0:
+            update_heartbeat(iteration, "committing", stats)
+            _auto_commit_push(iteration, len(new_crashes))
+
+        update_heartbeat(iteration, "idle", stats)
 
         if args.once or args.backfill:
             print(f"\nSingle pass complete. {len(new_crashes)} crashes processed.")
