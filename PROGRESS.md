@@ -2,6 +2,71 @@
 
 ## Timeline
 
+### 2026-04-15 (overnight) — MT7932 Firmware Observability + Kernel-Log Leak Survey
+
+Autonomous session driven by user authorization "continue anything that
+pops into your brain to further the platform research, not just jpeg
+or wifi." All work read-only / static; never touched chip dynamically.
+
+**Two live overnight captures running in tmux:**
+- `mt7932-tap` — dmesg firmware log stream → parsed JSONL + anomalies
+  log (running since 22:59 w/ 20+ min idle baseline before stimulus
+  driver started)
+- `mt7932-stim` — labeled stimulus driver on 5-min rotation across 8
+  read-only stimulus categories. ~104 stimulus events by morning.
+
+**Tools produced tonight:**
+- `tools/custom/mt7932-dmesg-tap/mt7932_tap.py` — rebuilt after source
+  file was lost from disk; parser parity with live JSONL (7 event
+  types added: drv_cca_stats, drv_station_stats, drv_traffic_counters,
+  drv_dns_intercept, fw_kalive, fw_kalive_free, error_real)
+- `tools/custom/mt7932-stimulus-driver/stimulus_driver.py` — 8
+  read-only stimuli with begin/end JSON markers
+- `tools/custom/mt7932-stimulus-driver/analyze_correlation.py` —
+  stimulus↔CMD_ID correlation analyzer. Smoke-tested: already flags
+  `http_get_small ↔ fw_kalive_free` at 3.44x baseline (V-053
+  neighborhood).
+
+**Findings produced tonight:**
+- `findings/hw/wifi/mt7932-firmware-static-analysis.md` — MediaTek
+  shipped `IZUBA_WIFI_RAM_CODE_MT7932_1_2_idxlog.bin` (3,312 entries,
+  195 source files) in the DEXT bundle, world-readable. Every dmesg
+  line from the chip maps to `source_file.c:line`. V-053 double-free
+  precisely located: warning at `txm_cmm.c:3423`, companion log at
+  `keep_alive.c:1556`, root-cause hint at `keep_alive.c:1536`
+  ("force clear previous msduinfo"). mDNS parser runs in firmware
+  with 6 overflow log sites; NAN runs in firmware. High-complexity
+  files: roaming.c (202 logs), ais_fsm.c (143), mdns.c (80),
+  keep_alive.c (66).
+- `findings/os/dmesg-kernel-log-leak-survey-2026-04-15.md` — 2-hour
+  unified kernel log survey found 30+ Apple subsystems leaking
+  security-relevant state to the kernel log. Highlights:
+  AppleMesaSEPDriver debug assertions leak Apple internal XBS
+  build-root UUID + source paths with 10K+ line numbers in
+  production; AppleSEPGenericTransfer logs every SEP command code +
+  length; AppleBiometricServices logs every TouchID extPerform
+  (timing side channel); **AppleH16CameraInterface logs camera
+  UserClient open/close with process name + PID — TCC bypass for
+  camera-use observation**; AppleH17PPlatformErrorHandler leaks
+  raw kernel pointer despite `<private>` wrapper; AppleSystemPolicy
+  logs every app launch with full path + PID; AppleSEPKeyStore logs
+  every failed op with PID + selector + source line; kernel
+  networking logs UDP connect() with process name + PID.
+- `findings/analysis/mt7932-firmware-observability-primitive.md` —
+  synthesis: reframes firmware observability as a three-stage
+  research primitive (observe → symbolicate → correlate). Extends
+  the mobile-to-mac trust model gap class: not only entitlements,
+  but debug-log visibility and DEXT-bundle readability.
+
+**Log-tap diversity (idle baseline, 20 min):** 235,521 events, 20
+event types, 24 unique firmware CMD_IDs, 48 unique (cmd_id, len)
+pairs, 3,244 unique COEX message shapes, 8 `fw_kalive_free` events
+(V-053 neighborhood), 8 `error_real` events.
+
+**Skill extracted:** `~/.claude/skills/recovering-deleted-python-script-from-running-process/SKILL.md`
+captures the technique used to rebuild the tap after its source was
+lost mid-run.
+
 ### 2026-04-15 — V-047: AppleJPEGDriver Kernel Panic (CRITICAL)
 
 **IOKit discovery fuzzer triggered a kernel panic in AppleJPEGDriver.**

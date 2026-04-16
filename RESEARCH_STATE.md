@@ -1,8 +1,33 @@
 # Research State
 
-## Status: VERIFICATION_AND_SYNTHESIS
-## Last Updated: 2026-04-14
-## Current Phase: Post-36 — Verification & Synthesis Mode (26.4.1 update delta in progress)
+## Status: VERIFICATION_AND_SYNTHESIS + LIVE CAPTURES
+## Last Updated: 2026-04-15 (overnight autonomous session)
+## Current Phase: Post-36 — Verification & Synthesis + MT7932 Live Observability
+
+### Live captures running (overnight 2026-04-15 → 2026-04-16):
+- tmux session `mt7932-tap` — dmesg firmware log stream capture
+- tmux session `mt7932-stim` — 5-min stimulus rotation (8 read-only stimuli)
+
+### New tools (in tools/custom/):
+- `mt7932-dmesg-tap/` — parses MediaTek firmware log stream
+- `mt7932-stimulus-driver/` — labeled WiFi activity driver
+- `mt7932-stimulus-driver/analyze_correlation.py` — post-hoc correlator
+
+### New findings (this session):
+- `findings/hw/wifi/mt7932-firmware-static-analysis.md` — idxlog RE, V-053 site
+- `findings/os/dmesg-kernel-log-leak-survey-2026-04-15.md` — 30+ subsystem leaks
+- `findings/analysis/mt7932-firmware-observability-primitive.md` — synthesis
+
+### Post-wake-up tasks:
+1. Don't need to stop anything — captures will be useful until rotated
+2. Run `analyze_correlation.py` to produce morning report across all
+   overnight stimulus events (~104 events, 8 categories)
+3. Read the accumulated `anomalies-*.log` for any real firmware
+   events (double-free, fabric coredump, real errors) collected
+   overnight
+4. Optional: rsync raw+parsed streams to `/Volumes/X9_Pro/` before
+   rotation; restart tap using the on-disk rebuild (parser parity
+   confirmed)
 
 ---
 

@@ -1,0 +1,466 @@
+&.6>FNTTTTTT 
+AFw@9I
+X!`: 
+X!b: 
+(:1 P 
+:1 F 
+b:  P
+F7@9<]
+ 0>o 4
+>/#p8A
+4?/#p??#T
+#p?/#T
+'@2I
+[>?#T@
+#p>/#T8
+:2 P0
+44444444*$0
+x:1 P#
+BB(iBP(s:@
+D H!@4
+C>?qCD
+C.7qCI
+P.7qCI
+'.7qEI
+).GT/.WT0I
+FeUUPc
+>?qH8!
+>?qh8!
+T/.gT0.
+T/>gT0
+>F#33P!
+../patch/common/sys_patch_common_mcu.c
+YOYO: to INT32K...
+YOYO: to BG32K...
+[0x%x]GPIO:%x
+%s-%d u4polarity = %u
+CBTOP dump CR: 0x%x, val: 0x%x
+CONNINFRA sel CR: 0x1806015C, status CR: 0x180602C8 loop start
+CONNINFRA sel: 0x%08x, Val: 0x%08x
+CONNINFRA sel CR: 0x1806015C, status CR: 0x180602C8 loop end
+CONNINFRA STRAP: 0x%08x, Val: 0x%08x
+CONNINFRA bus cr: 0x%08x, Val: 0x%08x
+CONNINFRA off domain cr: 0x180602D4, Val: 0x%08x
+CONNINFRA off domain bus hang!!!
+CONNINFRA off domain cr: 0x18001000, Val: 0x%08x
+CONNINFRA sel CR: 0x18060138, status CR: 0x18060150 loop start
+CONNINFRA sel CR: 0x18060138, status CR: 0x18060150 loop end
+7c060010: 0x%08x, config space 0x488: 0x%08x, 0x48C: 0x%08x
+74030150: 0x%08x, 74030154: 0x%08x, 74030D40: 0x%08x
+74030184: 0x%08x, 74031204: 0x%08x, 74031210: 0x%08x, 740301d4: 0x%08x
+WF bar: 0x%08x, barH: 0x%08x, BT bar: 0x%08x, barH: 0x%08x
+Dbg flag for error: 0x%08x
+Dbg flag for L1.2 error: 0x%08x
+PERST_Monitor_Handler
+pWFThread MODULE CASE Error
+MODULE CASE Error
+MODULE NUM Reserved
+INVALID ModuleNum[%d]
+;BUS DBG (0x%x) = 0x%x
+;bus timeout dbg: 
+==>%s(), SHA_mon triggered %d times
+../patch/bgf/sys_patch_mcu.c
+BGF_DEVAPC_WRAPPER_U_DEVICE_APC_DEVICE_APC_VIO_SHFT_STA_0 == 0x%x
+bit_value == 0x%x
+vio_sta_array[0] == 0x%x
+==>%s(), DEVAPC triggered
+DEVAPC IRQ handler
+SHA_MON IRQ handler
+%s-%d BGF L0 Reset
+%s-%d BGF L0.5 Reset
+PLP:UL-s
+PLP:L-s
+%s(), pcie_f32k_pwr_state polling timeout
+PLP:L-e
+PLP:UL-e
+CCIF 0 IRQ handler
+CCIF 1 IRQ handler
+==>%s(), Done
+Patch_pcie_set_low_power_hw_mode
+sha_monitor_irq_handler
+devapc_irq_handler
+MCU_Patch_init
+ENTRY_cos_set_reset_handler
+../patch/bgf/sys_patch_btdma.c
+BTDMA_LISR
+[0x%08x]WFD %d
+[0x%08x]BSTO %d 0x%x
+../patch/bgf/sys_patch_tra_pcie.c
+../patch/bgf/sys_patch_ipc_mmio_db_msi.c
+PCIe link down detection
+R(0x%08x)=0x%08x
+Debug SOP Uart Log
+Debug SOP End
+TXP mcu remain length
+RXP host remain length
+HBIU status
+BTDMA internal status
+W(0x%08x)=0x%08x, R(0x%08x)=0x%08x
+|../patch/bgf/sys_patch_ipc_slpctrl.c
+../patch/bgf/sys_patch_ipc_tra_queue.c
+../patch/bgf/sys_patch_ipc_io.c
+../patch/bgf/sys_patch_ipc_mtr.c
+& &$&(&,&0&4&8&<&@&D&H&L&P&T&X&\&`&d&h&l&p&t&x&|&
+& &$&(&,&0&4&8&<&@&D&H&L&P&T&X&\&`&d&h&l&p&t&x&|&
+& &$&(&,&0&4&8&<&@&D&H&L&P&T&X&\&`&d&h&l&p&t&x&|&
+& &$&(&,&0&4&8&<&@&D&H&L&P&T&X&\&`&d&h&l&p&t&x&|&
+& &$&(&,&0&4&8&<&@&D&H&L&P&T&X&\&`&d&h&l&p&t&x&|&
+& &$&(&,&0&4&8&<&@&D&H&L&P&T&X&\&`&d&h&l&p&t&x&|&
+B$B*B2B8B@BFBNBTB\BbBjBpBxB~B
+C C&C.C4C<CBCJCPCXC^CfClCtCzC
+B$B*B2B8B@BFBNBTB\BbBjBpBxB~B
+C C&C.C4C<CBCJCPCXC^CfClCtCzC
+B"B*B0B8B>BFBLBTBZBbBhBpBvB~B
+C&C,C4C:CBCHCPCVC^CdClCrCzC
+B"B*B0B8B>BFBLBTBZBbBhBpBvB~B
+C&C,C4C:CBCHCPCVC^CdClCrCzC
+B"B(B0B6B>BDBLBRBZB`BhBnBvB|B
+C$C,C2C:C@CHCNCVC\CdCjCrCxC
+B"B(B0B6B>BDBLBRBZB`BhBnBvB|B
+C$C,C2C:C@CHCNCVC\CdCjCrCxC
+/$/(/./2/8/</B/F/L/P/V/Z/`/d/j/n/t/x/~/
+0"0(0,02060<0@0F0J0P0T0Z0^0d0h0n0r0x0|0
+/$/(/./2/8/</B/F/L/P/V/Z/`/d/j/n/t/x/~/
+0"0(0,02060<0@0F0J0P0T0Z0^0d0h0n0r0x0|0
+/$/(/./2/8/</B/F/L/P/V/Z/`/d/j/n/t/x/~/
+0"0(0,02060<0@0F0J0P0T0Z0^0d0h0n0r0x0|0
+/$/(/./2/8/</B/F/L/P/V/Z/`/d/j/n/t/x/~/
+0"0(0,02060<0@0F0J0P0T0Z0^0d0h0n0r0x0|0
+/"/(/,/2/6/</@/F/J/P/T/Z/^/d/h/n/r/x/|/
+0"0&0,00060:0@0D0J0N0T0X0^0b0h0l0r0v0|0
+/"/(/,/2/6/</@/F/J/P/T/Z/^/d/h/n/r/x/|/
+0"0&0,00060:0@0D0J0N0T0X0^0b0h0l0r0v0|0
+!?}?5?
+Z4@5^J@ 
+888888888888888888888888888888888888888888888
+888888888888888888888888888888888888888888888
+q`'tGs
+ID @aD0
+Tn.'To
+D @aD0#0
+PD D$.0
+HD R7X1
+MD Q,D0
+>H$B@
+YD %4@B
+"*6HXflr|
+@!D@0@
+ID p"D0
+D p#D0
+D p#D0
+ID p&<3
+ID p%<3
+ID p&<3
+D s.X1
+D s.X1
+D s.X3
+YD s*@1
+YD s0@3
+YD s+@1
+FD tD@D
+FD tO@5
+FD tB@B(
+B!D$@!
+D t-X5
+FD t.X5
+FD t0@5
+D t3@5
+D tR@1
+D tS@5
+HY>7HV
+PD r)D2
+PD r(@1
+uLV@RZ
+PD r5H
+D r6@1
+.26:BR
+PD r2.7
+ID `*<3=
+D `*<3=:<M
+HD dx@3
+*D mp@3
+*D mo<3
+$*28>HP
+::XXXXXXX$>
+~DzDLT~
+].'TuZ(
+"(.4:@FLRX^d
+F'w~P!
+F'w}P!
+F'w|P!
+F'w{P!
+F'wzP!
+F'wwP!
+!P0j`DP
+nUD d?
+OD d>@3@
+fD l.@5-
+MD ak.7p
+9>goI.
+.GTk<]
+.gTj.wTk
+`.gTj.wTk
+`.WTkLU
+D 7"<3
+FD 7"<3
+D 4K@1
+D 4$D0
+PD 4L@8
+A@!0WZ
+PD 4T@1
+PD 44D0
+PD 4=@E-
+PD 4dD0
+Z`p:Zh
+D 90<3
+HD 2O@3
+HD 2P@1
+HD 2K<=
+8D 2NB
+HD 2M<=
+*D 8?D0""
+*D 8684
+*D 8,<3
+D 8+@B
+.gTt.G
+D0#0@B?
+D 8+D0
+*D 8?D0
+Tn.'To
+Tm.'To
+To.WTl
+D 8+D0
+D 8>D0DD
+*D 8>@4
+*D 8'@3
+D 8$<3
+*D 8$.7
+D 3/@C
+ULP@d.
+.gTs.'Tn
+*D 8IX1
+*D 8G<3
+*D 8ID0P
+D 8JD0
+*D 8B<3
+*D 8@<3
+3Z` &Z`@$Zh
+D 1*<=
+7ZP 5ZX
+MD 1%.7sJ
+MD 1/@B
+MD 1-.7sI
+MD 1O@4-
+,.'TuZ 
+D 5ID0
+D 5ID0
+YD 5+@BB
+D 5ID0
+.7sIZ0
+.7sI<M
+YD 5;X3
+YD 5;@H
+YD 5;D0
+YD 5>@3
+OD 32@B
+D 33D0
+OD 32@5
+u.gTq.
+D 3+@3
+D 33X6
+D 32D0
+OD 32D0
+D 33D0UU
+D 33X1
+D 33D0@
+D 33D0@
+D 33D0@
+*D 8$@5<
+>gs)>gs(D
+>gsi>gsh>gsg>gsf>g
+*D H-@3
+*D H-X1
+*D H!@4
+D^hnvzzZh
+D J[<L
+l@!$I
+D J].0
+D J,@1
+ID JK@1
+ID J(@0
+D J&.0
+D J1@1
+MD A'D0
+ID @9@6
+D @7D0
+YD E-<0
+D E-@c
+D D"D0
+PD D#.0
+HD B'@5
+HD B'@5
+ID @J@D
+ID @e@1
+>/S`<<
+fD F(<0s
+D F(@c
++D Px<0
+@2D@6
+ID PZ@5
+D PhD0
+ID PkD0
+D PwD0
+z.GT[N
+ID P>PB
+ID P>@3
+ID P1PB
+ID P0@5!
+A.gTlZ`
+D P]@0
+ID PL@5
+.7sH<M
+D PF@1
+ID P=@4
+ID P8@3
+ID P4@3
+ID P3@1
+ID P<X1
+ID P<@1
+.gTkLs?
+D R*<3
+D R!D0
+D R!D0"
+D R0@B
+D R!D0f
+D R!D0w
+D R/X4
+HD R7X1
+D R!D0
+HD R4@4
+D Q%D0
+MD Q)D0!@
+MD Q)D0  
+NBB@$I
+D S7D0
+AD0""D@
+D0""D@33
+|L`@,H
+ }L`B}
+ BL`?H\
+ AL`@-H
+'Z`#(Z`Y
+@.wTs.'Tt
+6La@!.7Ts
+XB"sZhL
+"(.4:@I
+J.7zqP
+'@!W@
+$B.,$OC
+AB!0$B 
+(B"sD
+.0@$Z0
+@$>h@(P
+@(. @$
+Nc.P5 .@5!
+ 6LpBjH
+e.@(LZH@
+ >@(LD 
+ >((PB#
+ D "`F
+v.p#z.`5
+@>h#`<o
+p>gzu>gzt>`
+>7L~>'L}
+ >h&,<o
+OD #%@3
+OD #$@3
+OD #.@1
+.7Tk<@(0<
+.7Tk<@(0<
+<P(0<,
+<`(0<<
+<`(0<<
+.'Tk<0(0<
+<`(0<<
+.7Tk<@(0<
+.'Tk<0(0<
+YD %3@E
+Z0@GZ8
+YD %7@E
+.WTjD 
+7Z0@)Z0
+D %>@1
+D $YD0
+D $<D0
+D $AD0
+D $}X3
+D #"@4
+D  ,D0
+PD $,D0
+PD $aD0
+D $|X1
+D $~D0
+PD $~D0
+D $,D0
+PD $L@1
+PD $N@1
+PD $P@1
+PD $|X36
+D $n@1
+PD $o@8
+D $|D02
+PD $|X1
+D $}X4
+PD $}X4
+PD $p@3
+PD $z@8
+OD #8D03
+v>wTl>wTm>wTn>wTo>wTp>wTq>wTr>wTs>wTt>wT{>wT|>wT}>wT~>wT
+=.7TuN3
+OD #8D03
+>`s>g}
+D #1X3q
+D #1X1
+D #1B1
+`.wTp.
+OD #1@2
+D #2D0
+D #4X1
+D @;D0
+@. s.
+*D ($D0  
+*D ()D0 !
+@[<`@Z
+Bc8$@c
+@Z` "\
+<hAG<hAF<hAE<hAD<hAC<hABD
+D0#6<@AG
+D0#8<@AF
+D0#9<@AE
+D0#:<@AD
+D0#;<@AC
+D0#<<@AB
+(:  I
+WDT LISR
+../bluetooth/system/debug/sys_log_interface_emi.c
+26010914
+NMLKJIHG/0
+NMLKJIHG/0
+BT HW IRQ handler
+../bluetooth/brm/procedure/ll_uslc_scan.c
+../bluetooth/dm/hci/tc_cmd_emi.c
+2GIB1GIB
+../coexistence/interface/_core/conn_coex_cmm.c
+../coexistence/interface/_core/conn_coex_cmm_mcif.c
+SBC handler
+9IB<$D
+DIBC[IA
+%IB<'IH`SD
+IA6FIJH
+IJF7@1
+D aJ@B`
+IA6"IA>
+t-neptune-dev-mt7932-ccn9-2440-CheerD-20260112-MT7932_E2_ASIC_ROM_RAM_CE_SUPP_OFLD_BT-20260109145431
+<<
+!$'*,.0247:=@CEGIKN
+20260112233839a
