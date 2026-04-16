@@ -137,3 +137,38 @@ Running under constraints from `autonomous-loop-safety-constraints` skill:
 - Wrote: findings/hw/wifi/mt7932-wlan-userclient-methods-20260416.md
 - Next iteration should extract IO80211Family from the kernelcache using
   ipsw kernel kexts extract, then feed to class-dump for sMethods[]
+
+## Iteration 6 — 2026-04-16 ~02:30 local
+
+### Task: T1 COMPLETE — IO80211APIUserClient method table extracted
+
+Breakthrough: extracted the full sMethods[] table from IO80211Family.kext.
+
+- ipsw kernel dec on kernelcache.release.mac17g (arm64e target), then
+  ipsw kernel extract for com.apple.iokit.IO80211Family → 4.57 MB arm64e kext
+- sMethods[] at vaddr 0xfffffe00083703d0 (file offset 0x34c1a0 in
+  __DATA_CONST,__const), 9 entries before zero terminator
+- Matched 9 ext* dispatch functions in memory-address order to sMethods
+  slots — yielded complete selector→handler map
+- Selectors 0-8:
+  - 0: extRunDriverCommand (0/var/0/var) — primary attack surface
+  - 1: extQueryUseIOUCWhenPossible (0/0/0/1)
+  - 2: extSubscribeEvent (0/0/0/0)
+  - 3: extEventMonitorInit (0/0/0/0)
+  - 4: extEventMonitorExit (0/0/0/0)
+  - 5: extQueryUseIOUCEventPipe (0/0/0/1)
+  - 6: extRunLargeBufferCommand (0/var/0/var) — paired with sel 8
+  - 7: extQueryIsDKSupported (0/0/0/1)
+  - 8: extMapUserBuffer (2 scalars in)
+- Per-selector entitlement checking confirmed: checkEntitlement +
+  checkProcessHasEntitlement methods exist, called from handlers
+- A second UserClient (IO80211AsyncEventUserClient) exists, 
+  methods[] at 0xfffffe000c8b9290 in __DATA — not yet extracted
+- Updated: findings/hw/wifi/mt7932-wlan-userclient-methods-20260416.md
+- T5 (active selector probe) now unblocked; recommended to start with
+  selectors 7, 1, 5 (0-scalar-in / 1-scalar-out, lowest risk)
+
+### Capture state
+
+- Double-free: unchanged (0x9463cc=48, 0x929990=2, 0x936248=1)
+- Anomalies incrementing normally

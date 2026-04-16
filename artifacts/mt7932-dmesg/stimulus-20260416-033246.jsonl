@@ -63,3 +63,7 @@
 {"ts": "2026-04-16T06:03:04.294080+00:00", "phase": "end", "label": "idle_baseline", "exit": 0, "duration_s": 0.0, "stdout_tail": "", "stderr_tail": ""}
 {"ts": "2026-04-16T06:08:04.310494+00:00", "phase": "begin", "label": "http_get_medium", "cmd": "curl -sS -o /dev/null -w '%{size_download} bytes in %{time_total}s\\n' https://www.apple.com/"}
 {"ts": "2026-04-16T06:08:04.410650+00:00", "phase": "end", "label": "http_get_medium", "exit": 0, "duration_s": 0.09754387499924633, "stdout_tail": "247770 bytes in 0.054303s", "stderr_tail": ""}
+{"ts": "2026-04-16T06:13:04.397846+00:00", "phase": "begin", "label": "http_get_small", "cmd": "curl -sS -o /dev/null -w '%{size_download} bytes in %{time_total}s\\n' https://www.apple.com/favicon.ico"}
+{"ts": "2026-04-16T06:13:04.480834+00:00", "phase": "end", "label": "http_get_small", "exit": 0, "duration_s": 0.08049537500119186, "stdout_tail": "22382 bytes in 0.045928s", "stderr_tail": ""}
+{"ts": "2026-04-16T06:18:04.489778+00:00", "phase": "begin", "label": "networksetup_getinfo", "cmd": "networksetup -getinfo Wi-Fi"}
+{"ts": "2026-04-16T06:18:04.528923+00:00", "phase": "end", "label": "networksetup_getinfo", "exit": 0, "duration_s": 0.03616895800041675, "stdout_tail": "IPv6 IP address: none\nIPv6 Router: none\nWi-Fi ID: 10:a1:da:29:ca:f0", "stderr_tail": ""}

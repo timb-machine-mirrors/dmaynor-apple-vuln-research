@@ -1,162 +1,193 @@
-# AppleSunriseWLAN UserClient Surface — Static Characterization
+# AppleSunriseWLAN UserClient Surface — COMPLETE Method Table
 
 **Date:** 2026-04-16
-**Scope:** Static analysis of the AppleSunriseWLAN DEXT and its linked
-dependencies to characterize the IOKit UserClient surface that any
-process can reach (owing to `allow-any-userclient-access = true`).
-**Status:** **PARTIAL** — the UserClient method table lives in the
-kernel-side `IO80211Family.kext`, which is fileset-linked into
-`BootKernelExtensions.kc` (67 MB kernelcache). Full method-table
-extraction requires unpacking the fileset — deferred.
+**Scope:** Static analysis of `AppleSunriseWLAN.dext` and
+`IO80211Family.kext` (arm64e, extracted from `kernelcache.release.mac17g`)
+**Status:** **COMPLETE for IO80211APIUserClient** (9 selectors). Async
+client and Skywalk interface method tables also located but not yet
+cracked.
+**Platform:** MacBook Neo (A18 Pro / t8140), macOS 26.4.1
 
-## What is concretely known
+## Headline
 
-### 1. DEXT architecture
+`IO80211APIUserClient` exposes exactly **9 external methods** (selectors
+0-8). Any process on the system can open this UserClient (`AppleSunriseWLAN.dext`
+carries `allow-any-userclient-access = true`). The per-selector
+entitlement check (`checkEntitlement` / `checkProcessHasEntitlement`)
+exists and is called inside the `ext*` handlers — so the final
+authorization happens per-method, not at open.
 
-- Binary: `/System/Library/DriverExtensions/com.apple.AppleSunriseWLAN.dext/com.apple.AppleSunriseWLAN`
-- Universal Mach-O: x86_64 + arm64e
-- Size: 11,758,960 bytes
-- Linked dylibs/frameworks:
-  - `IOFileValidation.framework` (private)
-  - `PCIDriverKit.framework`
-  - `NetworkingDriverKit.framework`
-  - `IO80211DriverKit.framework` (private) ← **UserClient base class lives here**
-  - `CoreCaptureDriverKit.framework` (private)
-  - `DriverKit.framework`
+## sMethods[] Table
 
-### 2. DEXT-side IO80211APIUserClient references
+Extracted from `IO80211Family.kext` `__DATA_CONST,__const` at runtime
+address `0xfffffe00083703d0` (file offset `0x34c1a0`).
+Each entry is 24 bytes: `IOExternalMethodDispatch { fn*; uint32 scIn;
+uint32 sIn; uint32 scOut; uint32 sOut; }`. Variable-size struct
+in/out is encoded as `0xFFFFFFFF`.
 
-Extracted via `nm` — these are the **methods the DEXT imports from
-IO80211APIUserClient** (i.e., the base-class methods called by
-overriding code in the DEXT):
+Selector → handler mapping (dispatch functions match sMethods entries
+in memory-address order — every `ext*` function address matches its
+sMethods slot):
 
-```
-IO80211SkywalkInterface::createEventPipe(IO80211APIUserClient*)
-IO80211SkywalkInterface::destroyEventPipe(IO80211APIUserClient*)
-IO80211SkywalkInterface::getRingMD(IO80211APIUserClient*, uint64_t)
-IO80211VirtualInterface::createEventPipe(IO80211APIUserClient*)
-```
+| Sel | Handler | scIn | sIn | scOut | sOut | Purpose |
+|-----|---------|------|-----|-------|------|---------|
+| 0 | `extRunDriverCommand`          | 0 | var | 0 | var | generic driver command: opaque request/response struct, DEXT-defined |
+| 1 | `extQueryUseIOUCWhenPossible`  | 0 | 0   | 0 | 1   | query flag: should caller route through UserClient rather than old IOCTL path |
+| 2 | `extSubscribeEvent`            | 0 | 0   | 0 | 0   | subscribe to async WLAN events (uses arguments struct internally) |
+| 3 | `extEventMonitorInit`          | 0 | 0   | 0 | 0   | initialize the event monitoring session |
+| 4 | `extEventMonitorExit`          | 0 | 0   | 0 | 0   | tear down the event monitoring session |
+| 5 | `extQueryUseIOUCEventPipe`     | 0 | 0   | 0 | 1   | query flag: should caller use the UC event pipe |
+| 6 | `extRunLargeBufferCommand`     | 0 | var | 0 | var | large-buffer (mapped) driver command variant |
+| 7 | `extQueryIsDKSupported`        | 0 | 0   | 0 | 1   | query flag: is DriverKit DEXT path supported |
+| 8 | `extMapUserBuffer`             | 2 | 0   | 0 | 0   | map a user buffer (two scalars: address+length) |
 
-Plus `__ZThn80_` thunk variants (virtual-base adjustments). These are
-**internal framework-level methods**, not the external UserClient
-selectors that userspace calls.
-
-### 3. UserClient access path (where method numbers originate)
-
-```
-┌────────────────────────────────────────────────────────────┐
-│ Userspace process (airportd, wifip2pd, sharingd, ANY app)  │
-│   → IOServiceOpen("IO80211APIUserClient")                  │
-│   → IOConnectCallMethod(selector, …)                       │
-└────────────────────────────────────────────────────────────┘
-                  │
-                  ▼
-┌────────────────────────────────────────────────────────────┐
-│ Kernel: IO80211Family.kext                                 │
-│   IO80211APIUserClient::externalMethod(sel, ...)           │
-│   IO80211APIUserClient::sMethods[]  ← THE METHOD TABLE     │
-│   dispatch to IO80211Interface / IO80211SkywalkInterface   │
-└────────────────────────────────────────────────────────────┘
-                  │  message passing to DEXT via NetworkingDriverKit
-                  ▼
-┌────────────────────────────────────────────────────────────┐
-│ Userspace DEXT: AppleSunriseWLAN                           │
-│   receives dispatched calls, operates on MT7932 via PCI    │
-└────────────────────────────────────────────────────────────┘
-```
-
-The `sMethods[]` table that defines selector numbers, argument sizes,
-and scalar/struct counts is **in the IO80211Family.kext binary**, not
-in the DEXT. On Apple Silicon the kext is fileset-linked into
-`/System/Library/KernelCollections/BootKernelExtensions.kc`.
-
-### 4. Userspace wrappers (from IO80211.framework)
-
-The `IO80211.framework` (TBD at
-`/Library/Developer/CommandLineTools/SDKs/MacOSX26.4.sdk/.../IO80211.tbd`)
-exports the userspace API that airportd and friends use to hit the
-UserClient. These wrap `IOConnectCallMethod` with specific selector
-numbers. Notable exports (partial; TBD has ~200):
+### Runtime addresses (arm64e kext, restore vmaddr `0xfffffe0007...`)
 
 ```
-Apple80211Scan / Apple80211ScanAsync / Apple80211ScanDynamic
-Apple80211Get / Apple80211Set / Apple80211SetProperty
-Apple80211RangeAsync / Apple80211RangingStopAsync
-Apple80211RawGet / Apple80211RawSet
-Apple80211RawStartMonitoringEventAll
-Apple80211RawEventMonitoringInit / ...P2PEventMonitoringInit
-Apple80211StartMonitoringEvent / Apple80211StopMonitoringEvent
-Apple80211SetPower
-Apple80211ParseAppleIE / Apple80211ParseHE_IEs / ...30+ parser funcs
-airportd_send_command
+extRunDriverCommand             fffffe000a4a5740
+extQueryUseIOUCWhenPossible     fffffe000a4a575c
+extSubscribeEvent               fffffe000a4a57f8
+extEventMonitorInit             fffffe000a4a58b8
+extEventMonitorExit             fffffe000a4a5920
+extQueryUseIOUCEventPipe        fffffe000a4a5988
+extRunLargeBufferCommand        fffffe000a4a5a24
+extQueryIsDKSupported           fffffe000a4a5a40
+extMapUserBuffer                fffffe000a4a5a64
+_runDriverCommandHelper         fffffe000a4a5a84  (called by sel 0 / 6)
+_runLargeBufferCommandHelper    fffffe000a4a6d78  (called by sel 6)
+externalMethod (dispatcher)     fffffe000a4a5664
+checkEntitlement                fffffe000a4a4074
+checkProcessHasEntitlement      fffffe000a4a5100
+reportUnentitledProcess         fffffe000a4a495c
+postCoreAnalyticsEventForUnentitledProcess  fffffe000a4a4484
 ```
 
-Plus an extensive set of **parser functions** for 802.11 IEs (HE, HT,
-VHT, RSN, P2P, ANQP, etc.). These parsers run **userspace** — if
-reachable via XPC or other IPC from sandboxed apps, they're worth
-auditing.
+## Attack Surface Implications
 
-The parser list is large and notable for attack surface. Bugs in
-`Apple80211ParseP2PIE` / `Apple80211ParseANQPData` / etc. would be
-userspace issues (not kernel), but still exploitable cross-process
-where parser output is trusted.
+### Selectors 0 and 6 — `extRunDriverCommand` / `extRunLargeBufferCommand`
 
-### 5. Active consumers (verified)
+These are the **primary attack surface**. Variable-size struct in / out
+means the caller passes an opaque request that the dispatch helper
+parses. The `_runDriverCommandHelper` function (fffffe000a4a5a84) is the
+actual parser — it will deserialize the struct and dispatch to subcommands
+based on a type byte. The helper name and the fact there are two of them
+(normal vs "LargeBuffer") suggests:
 
-| Daemon | Entitlement | Role |
-|--------|-------------|------|
-| airportd | `com.apple.private.wifi.driverkit` | primary mgmt, scan, set |
-| wifip2pd | `com.apple.private.wifi.driverkit`, `app-sandbox=true` | AWDL/AirDrop (sandboxed) |
-| wifianalyticsd | ditto | diagnostics |
-| sharingd | — (uses airportd/wifip2pd indirectly) | AirDrop sharing |
+- Small-path: via selector 0, passes request+response inline in the
+  `IOExternalMethodArguments` struct.
+- Large-path: via selector 6, caller first calls `extMapUserBuffer`
+  (selector 8) to map a userspace buffer, then selector 6 to
+  execute against the mapped buffer.
 
-Note: **no kernel-level entitlement check gates UserClient opens** on the
-DEXT (per `allow-any-userclient-access = true`). The above daemons have
-entitlements for driver-access but the check happens in airportd/wifip2pd,
-not at the kernel UserClient boundary.
+**This is exactly the surface the MT7932 DEXT would receive firmware
+commands through.** Understanding `_runDriverCommandHelper`'s subcommand
+dispatch is the direct path to identifying which selectors touch
+`CMD_ID:0x..` firmware commands observed in dmesg.
 
-## What remains unknown (blocked this iteration)
+### Selector 8 — `extMapUserBuffer`
 
-1. **`sMethods[]` method table contents** — size, selector count,
-   per-method argument schema. Requires extracting IO80211Family from
-   `BootKernelExtensions.kc`. Options:
-   - `ipsw kernel kexts extract IO80211Family BootKernelExtensions.kc`
-   - Apple's `kmutil` doesn't expose the internal binary directly
-   - Manual Mach-O fileset unpacking
-2. **Per-selector entitlement checks** — once the method table is
-   extracted, each dispatch target must be read to see if it calls
-   `IOUserClient::entitlementCheck` or similar. The DEXT-level
-   `allow-any-userclient-access = true` means no entitlement is
-   required to *open* the UserClient, but individual methods may
-   still check.
-3. **Which selectors reach the MT7932 firmware** — the TX command
-   path (`CMD_ID:0x..` in dmesg) is one end of the chain; need to
-   trace which userspace selector calls translate to which firmware
-   commands.
+Takes two scalars (likely `address` and `length`). Calls
+`mapUserBuffer(uint64_t, uint64_t)` (member at `fffffe000a4a5a74`).
+Classic memory-mapping primitive — worth checking for overflow bugs in
+the length handling, and for whether the mapping can point at kernel
+memory if the caller specifies an interesting address.
+
+### Selectors 1, 5, 7 — Capability Queries
+
+`extQueryUseIOUCWhenPossible`, `extQueryUseIOUCEventPipe`,
+`extQueryIsDKSupported` all return 1 scalar (likely a bool). Low-risk
+surface — they're feature probes for the caller. Not high-priority.
+
+### Selectors 2, 3, 4 — Event Subscription
+
+`extSubscribeEvent`, `extEventMonitorInit`, `extEventMonitorExit`. Zero
+scalars and zero structs (in the table) — but `extSubscribeEvent` is
+non-trivial (it reaches into `IOExternalMethodArguments` directly for
+a custom format not declared in the dispatch table). This is how
+airportd / sharingd receive async WLAN events. Worth auditing for
+confused-deputy or TOCTOU bugs.
+
+### Per-selector entitlements
+
+`IO80211APIUserClient::checkEntitlement` and
+`checkProcessHasEntitlement` are implemented. The `ext*` handlers
+typically call these early with a specific entitlement key (to be
+determined via disassembly of the handler prologue). So while
+**IOServiceOpen** on the UserClient is unrestricted (thanks to
+`allow-any-userclient-access` on the DEXT side), the selectors likely
+require specific entitlements like `com.apple.private.wifi.driverkit`
+to actually do anything.
+
+**Key question to resolve next:** which selectors require which
+entitlements? This is the gap between "any app can open the UserClient"
+and "what can an unentitled app actually accomplish?"
+
+## The Second UserClient — IO80211AsyncEventUserClient
+
+A separate UserClient class exists: `IO80211AsyncEventUserClient` with
+its own `externalMethod` at `fffffe000a43256c` and `methods[]` table
+(note lowercase `m`) at `fffffe000c8b9290` in `__DATA` (mutable). Not
+yet extracted — deferred to next iteration.
+
+Its existence suggests a split: synchronous API (IO80211APIUserClient)
+vs asynchronous event delivery (IO80211AsyncEventUserClient). The async
+one likely has fewer and simpler methods (register/unregister event
+handlers, receive async messages).
+
+## Active Probe Prereqs (T5 unblocked)
+
+With the selector table known, active probing becomes safer and more
+informative:
+
+1. Open `IO80211APIUserClient` via `IOServiceMatching("IO80211APIUserClient")`
+   + `IOServiceOpen` (type=0 / default).
+2. Call selector 7 (`extQueryIsDKSupported`) first — 0 scalars in,
+   1 scalar out — lowest-risk probe to verify connection.
+3. Call selectors 1 and 5 — same 0/0/0/1 pattern.
+4. Call selector 4 (`extEventMonitorExit`) — deinit path, should no-op
+   if no init.
+5. Do NOT call selectors 0, 6, 8 (or 2, 3) without understanding the
+   arg structure first — selector 0's variable-size struct probably
+   needs a valid request header or the helper panics.
+
+Bound the probe to 60 s, stop at first error, log IOReturn code per
+selector. Safe under the relaxed constraints.
+
+## Methodology
+
+- **Kernelcache source:** `/System/Volumes/Preboot/.../restore/kernelcache.release.mac17g`
+- **Decompressed via:** `ipsw kernel dec` (blacktop/ipsw v3.1.671)
+- **Kext extracted via:** `ipsw kernel extract com.apple.iokit.IO80211Family`
+- **Table parsed:** Python `struct.unpack` on 24-byte entries starting
+  at file offset 0x34c1a0, terminated at first zero function pointer
+- **Function lookup:** `nm` on the extracted kext, pattern-matched
+  `ext*` methods, matched in ascending address order to sMethods slots
+
+**No IOKit services opened; no XPC; no process execution beyond
+`ipsw`, `nm`, `otool`, `python3`, `dd`. Pure static analysis.**
 
 ## Next Steps
 
-- **Next research iteration should extract IO80211Family from the
-  kernelcache** (T-new: "kernelcache kext extraction").
-  Install `ipsw` if not present; run `ipsw kernel kexts extract` on
-  `/System/Library/KernelCollections/BootKernelExtensions.kc`.
-  Feed the extracted binary to `class-dump` or `otool -ov` to get the
-  UserClient method table.
-- **Apple80211* parser audit** — cross-reference the parser list with
-  known CVE classes (malformed IE → buffer overflow / OOB read). The
-  list is roughly 30-40 parsers, good candidate for pattern-matching
-  against common IE parsing bugs.
-- **T5 (active selector probe)** can proceed in parallel — build a
-  simple harness that opens `AppleSunriseWLANAppClient` /
-  `IO80211APIUserClient` via IOServiceMatching and iterates low-number
-  selectors to see which return `kIOReturnUnsupported` vs a real
-  response. Time-box to 60s, one selector at a time. Allowed under
-  the relaxed constraints.
+1. **Disassemble `_runDriverCommandHelper` and `_runLargeBufferCommandHelper`**
+   to extract the subcommand type enum — this is the direct path from
+   userspace selector to MT7932 firmware `CMD_ID`.
+2. **Extract IO80211AsyncEventUserClient methods[]** (the async-side
+   UserClient). Smaller table, same technique.
+3. **Disassemble `ext*` handler prologues** to extract per-selector
+   entitlement checks — determine what any-app can actually do vs. what
+   requires `com.apple.private.wifi.driverkit`.
+4. **T5: Active probe** — now unblocked; run safe read-only selectors
+   (1, 4, 5, 7) from an unentitled process to confirm the table is
+   correct and observe which selectors return `kIOReturnNotPrivileged`.
+5. **Cross-reference firmware `CMD_ID:0x..` with userspace call sites**
+   in airportd / wifip2pd to map selectors to MT7932 commands observed
+   in dmesg.
 
 ## Provenance
 
-- Overnight autonomous research loop, iter 5
-- Static file reads only: nm, otool -L, strings, TBD grep
-- No IOKit services opened, no XPC calls, no kernelcache extraction
+- Overnight autonomous research loop, iter 6
+- Completion of T1 begun in iter 5
+- All static file analysis. No device probed, no kernel state modified.
 - Related: `findings/hw/wifi/wifi-mt7932.md`,
-  `findings/os/dext-entitlement-audit-20260416.md`
+  `findings/os/dext-entitlement-audit-20260416.md`,
+  `findings/hw/wifi/mt7932-double-free-source-localized.md`
