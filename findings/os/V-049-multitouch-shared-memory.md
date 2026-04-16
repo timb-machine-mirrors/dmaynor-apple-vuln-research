@@ -106,3 +106,44 @@ initialization beyond `setSendsFrames`. These would allow:
 If the init gate can be opened, this is a **TCC bypass** — injecting
 input events bypasses the Accessibility permission that normally gates
 synthetic input via CGEventPost.
+
+## V-051 Deep Analysis: issueDriverRequest Command Dispatcher
+
+### Jump Table (19 commands, 8 unique handlers)
+
+| Cmd | Handler | Notes |
+|-----|---------|-------|
+| 1 | 0x...129c | Calls vtable+0x3A8 + 0x920 + 0x8D0 (full pipeline) |
+| 3 | 0x...1510 | Calls vtable+0x8D8 (device-specific, with bool gate) |
+| 4 | 0x...1ad0 | Separate handler |
+| 7 | 0x...1c08 | Separate handler |
+| 8 | 0x...1650 | Separate handler |
+| 10 | 0x...129c | Same as cmd 1 |
+| 11 | 0x...1858 | Separate handler |
+| 15 | 0x...1964 | Separate handler |
+| 16 | 0x...1e88 | Separate handler |
+| 17 | 0x...1d00 | Separate handler |
+| 18 | 0x...13a4 | Calls vtable+0x3A8 + 0x920 |
+| 19 | 0x...1750 | Separate handler |
+| 2,5,6,9,12-14 | 0x...1f18 | Unsupported (error return) |
+
+### Key Finding: Commands Reach Hardware
+
+All handlers make PAC-authenticated virtual method calls into 
+`AppleMultitouchDevice` through vtable offsets (+0x3A8, +0x920, +0x8D0, +0x8D8).
+These are NOT no-ops — they communicate with the trackpad hardware controller
+via SPI bus.
+
+### Trampoline Attack Path
+
+1. `issueDriverRequest` sends commands to trackpad controller firmware
+2. Firmware processes commands and generates touch frame responses
+3. Touch frames are written to the 2MB shared memory buffer
+4. Kernel reads from shared memory buffer for HID processing
+5. If firmware can be manipulated to produce malformed frames →
+   kernel processes corrupted data from "trusted" hardware source
+6. The shared memory is WRITABLE from userspace — we can also
+   directly inject malformed frame data without going through firmware
+
+This creates a **dual attack surface**: both through firmware commands
+and through direct shared memory corruption.
