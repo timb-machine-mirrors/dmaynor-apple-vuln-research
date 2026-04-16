@@ -1063,7 +1063,11 @@ class CrashResearchLoop:
             LOG.info("Skipping non-driver crash %s", crash.signature)
             return
         if self.state.processed_signature(crash):
-            LOG.info("Crash signature already documented: %s", crash.signature)
+            if provenance and crash.signature not in self.pending:
+                LOG.info("Refreshing documented crash signature with provenance: %s", crash.signature)
+                self.pending[crash.signature] = self.executor.submit(self._analyze_signature, crash)
+            else:
+                LOG.info("Crash signature already documented: %s", crash.signature)
             return
         if crash.signature in self.pending:
             return
@@ -1077,10 +1081,10 @@ class CrashResearchLoop:
             if not result:
                 continue
             self.analysis_cache[signature] = result
-            jobs = self._schedule_followup_jobs(result)
+            self._schedule_followup_jobs(result)
             self.reporter.append(
                 result,
-                followup_jobs=jobs,
+                followup_jobs=self.state.jobs_for_signature(signature),
                 provenance=self.state.provenance_for_signature(signature),
             )
             self.state.mark_signature_reported(result)
