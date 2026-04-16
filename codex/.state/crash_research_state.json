@@ -1,9 +1,68 @@
 {
+  "followup_jobs": {
+    "com.apple.driver.AppleJPEGDriver_a4a72cfd3d39-applejpeg-safe-probe-eb567fec0fd4": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe",
+      "command": [
+        "/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/v047_jpeg_poc",
+        "--probe"
+      ],
+      "completed_at": "2026-04-16T01:55:58.980759+00:00",
+      "created_at": "2026-04-16T01:55:58.951637+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": 0,
+      "job_id": "com.apple.driver.AppleJPEGDriver_a4a72cfd3d39-applejpeg-safe-probe-eb567fec0fd4",
+      "rationale": "Run the documented safe AppleJPEGDriver probe path to validate the vulnerable selector preconditions without re-triggering the kernel panic.",
+      "recipe": "applejpeg-safe-probe",
+      "service_name": "AppleJPEGDriver",
+      "signature": "com.apple.driver.AppleJPEGDriver:a4a72cfd3d39",
+      "started_at": "2026-04-16T01:55:58.972578+00:00",
+      "status": "succeeded",
+      "stderr_path": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe/stderr.txt",
+      "stdout_path": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe/stdout.txt",
+      "success_exit_codes": [
+        0
+      ],
+      "summary": "Exit 0. === Safe Probe Mode === [+] AppleJPEGDriver opened (conn=0x1e0b) [*] initializeDecoder (sel 0): 0x0 (SUCCESS)",
+      "timeout_seconds": 120,
+      "title": "Safe gated-path probe"
+    },
+    "com.apple.driver.AppleJPEGDriver_a4a72cfd3d39-applejpeg-safe-selector-probe-91e6019a7d02": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe",
+      "command": [
+        "/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/jpeg_selector_probe",
+        "--range",
+        "0",
+        "63",
+        "--output",
+        "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe/selector_probe.json"
+      ],
+      "completed_at": "2026-04-16T01:55:58.972274+00:00",
+      "created_at": "2026-04-16T01:55:58.951541+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": 2,
+      "job_id": "com.apple.driver.AppleJPEGDriver_a4a72cfd3d39-applejpeg-safe-selector-probe-91e6019a7d02",
+      "rationale": "Map which AppleJPEGDriver selectors accept empty or zero inputs without replaying the known panic payload.",
+      "recipe": "applejpeg-safe-selector-probe",
+      "service_name": "AppleJPEGDriver",
+      "signature": "com.apple.driver.AppleJPEGDriver:a4a72cfd3d39",
+      "started_at": "2026-04-16T01:55:58.952230+00:00",
+      "status": "succeeded",
+      "stderr_path": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe/stderr.txt",
+      "stdout_path": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe/stdout.txt",
+      "success_exit_codes": [
+        0,
+        2
+      ],
+      "summary": "Found 63 interesting selectors: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12].",
+      "timeout_seconds": 120,
+      "title": "Safe selector minimization"
+    }
+  },
   "processed_files": {
     "/Library/Logs/DiagnosticReports/JetsamEvent-2026-04-14-170754.ips": "1776200874518243203:375567",
     "/Library/Logs/DiagnosticReports/panic-full-2026-04-15-173311.0002.panic": "1776288815378397090:1268649"
   },
   "signature_reports": {
-    "com.apple.driver.AppleJPEGDriver:a4a72cfd3d39": "2026-04-16T01:32:40.499984+00:00"
+    "com.apple.driver.AppleJPEGDriver:a4a72cfd3d39": "2026-04-16T01:55:50.917292+00:00"
   }
 }

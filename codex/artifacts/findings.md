@@ -240,6 +240,11 @@ fffffe0009210fe8 brk #0x800
 - Mutate requests that grow containers from empty or partially initialized state, especially after allocation failure or interrupted setup paths.
 - Probe initialization and teardown paths with partially constructed objects and invalid handle lifetimes.
 
+            ### Autonomous Follow-up Jobs
+
+            - `queued` `Safe selector minimization` — Map which AppleJPEGDriver selectors accept empty or zero inputs without replaying the known panic payload. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/jpeg_selector_probe --range 0 63 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-selector-probe/selector_probe.json`.
+- `queued` `Safe gated-path probe` — Run the documented safe AppleJPEGDriver probe path to validate the vulnerable selector preconditions without re-triggering the kernel panic. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/iokit-discovery-fuzzer/v047_jpeg_poc --probe`.
+
             ### Notes
 
             - Using kernelcache-backed extraction path for com.apple.driver.AppleJPEGDriver.
