@@ -133,23 +133,24 @@ class ReportWriter:
         if self.mirror_path:
             self.mirror_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
-        if not self.path.exists():
-            self.path.write_text(
-                "# Apple Silicon Security Research Findings\n\n"
-                "This report is maintained automatically by `crash_research_loop.py`.\n\n"
-            )
-        self._sync_mirror()
+        self._ensure_report_file(self.path)
+        if self.mirror_path:
+            self._ensure_report_file(self.mirror_path)
 
     def append(self, analysis: AnalysisResult) -> None:
+        entry = self._render_entry(analysis)
         with self._lock:
-            with self.path.open("a") as handle:
-                handle.write(self._render_entry(analysis))
-            self._sync_mirror()
+            for target in filter(None, [self.path, self.mirror_path]):
+                with target.open("a") as handle:
+                    handle.write(entry)
 
-    def _sync_mirror(self) -> None:
-        if not self.mirror_path:
+    def _ensure_report_file(self, path: pathlib.Path) -> None:
+        if path.exists() and path.stat().st_size > 0:
             return
-        self.mirror_path.write_text(self.path.read_text())
+        path.write_text(
+            "# Apple Silicon Security Research Findings\n\n"
+            "This report is maintained automatically by `crash_research_loop.py`.\n\n"
+        )
 
     def _render_entry(self, analysis: AnalysisResult) -> str:
         crash = analysis.crash
