@@ -1,0 +1,951 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import dataclasses
+import hashlib
+import json
+import logging
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import tempfile
+import textwrap
+import threading
+import time
+from datetime import datetime, timezone
+from typing import Iterable
+
+
+LOG = logging.getLogger("crash_research_loop")
+
+DEFAULT_DIAGNOSTIC_DIRS = [
+    pathlib.Path("/Library/Logs/DiagnosticReports"),
+]
+
+DEFAULT_PANIC_DIRS = [
+    pathlib.Path("/Library/Logs/DiagnosticReports"),
+    pathlib.Path("/Library/Logs/PanicReporter"),
+]
+
+DEFAULT_BINARY_ROOTS = [
+    pathlib.Path("/System/Library/Extensions"),
+    pathlib.Path("/Library/Extensions"),
+    pathlib.Path("/Library/SystemExtensions"),
+    pathlib.Path("/System/Library/DriverExtensions"),
+]
+
+GHIDRA_RELATIVE_SCRIPT = pathlib.Path("ghidra_scripts") / "CrashDecompiler.py"
+DEFAULT_REPORT_PATH = pathlib.Path("~/research/findings.md").expanduser()
+DEFAULT_STATE_PATH = pathlib.Path(".state/crash_research_state.json")
+DEFAULT_REPORT_MIRROR_PATH = pathlib.Path("artifacts/findings.md")
+
+CRASH_FILE_SUFFIXES = {
+    ".crash",
+    ".ips",
+    ".panic",
+    ".spin",
+    ".diag",
+}
+
+
+@dataclasses.dataclass
+class CrashRecord:
+    source_path: str
+    report_type: str
+    process_name: str | None
+    event_time: str | None
+    exception_type: str | None
+    exception_codes: str | None
+    signal: str | None
+    fault_address: str | None
+    faulting_module: str | None
+    faulting_binary: str | None
+    module_kind: str | None
+    signature: str
+    backtrace: list[str]
+    raw_excerpt: str
+    binary_candidates: list[str]
+    metadata: dict[str, str]
+
+
+@dataclasses.dataclass
+class AnalysisResult:
+    crash: CrashRecord
+    ghidra_status: str
+    ghidra_function: str | None
+    ghidra_entry: str | None
+    ghidra_decompilation: str | None
+    ghidra_instruction_window: list[str]
+    bug_class: str
+    severity: str
+    root_cause: str
+    test_inputs: list[str]
+    analysis_time: str
+    notes: list[str]
+
+
+class StateStore:
+    def __init__(self, path: pathlib.Path) -> None:
+        self.path = path
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
+        self._state = {
+            "processed_files": {},
+            "signature_reports": {},
+        }
+        if self.path.exists():
+            self._state = json.loads(self.path.read_text())
+
+    def processed_signature(self, crash: CrashRecord) -> str | None:
+        return self._state["signature_reports"].get(crash.signature)
+
+    def should_process_file(self, path: pathlib.Path) -> bool:
+        stat = path.stat()
+        fingerprint = f"{stat.st_mtime_ns}:{stat.st_size}"
+        previous = self._state["processed_files"].get(str(path))
+        return previous != fingerprint
+
+    def mark_file_processed(self, path: pathlib.Path) -> None:
+        stat = path.stat()
+        fingerprint = f"{stat.st_mtime_ns}:{stat.st_size}"
+        with self._lock:
+            self._state["processed_files"][str(path)] = fingerprint
+            self._flush()
+
+    def mark_signature_reported(self, analysis: AnalysisResult) -> None:
+        with self._lock:
+            self._state["signature_reports"][analysis.crash.signature] = analysis.analysis_time
+            self._flush()
+
+    def _flush(self) -> None:
+        self.path.write_text(json.dumps(self._state, indent=2, sort_keys=True))
+
+
+class ReportWriter:
+    def __init__(self, path: pathlib.Path, mirror_path: pathlib.Path | None = None) -> None:
+        self.path = path
+        self.mirror_path = mirror_path
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        if self.mirror_path:
+            self.mirror_path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
+        if not self.path.exists():
+            self.path.write_text(
+                "# Apple Silicon Security Research Findings\n\n"
+                "This report is maintained automatically by `crash_research_loop.py`.\n\n"
+            )
+        self._sync_mirror()
+
+    def append(self, analysis: AnalysisResult) -> None:
+        with self._lock:
+            with self.path.open("a") as handle:
+                handle.write(self._render_entry(analysis))
+            self._sync_mirror()
+
+    def _sync_mirror(self) -> None:
+        if not self.mirror_path:
+            return
+        self.mirror_path.write_text(self.path.read_text())
+
+    def _render_entry(self, analysis: AnalysisResult) -> str:
+        crash = analysis.crash
+        binary = crash.faulting_binary or "unresolved"
+        crash_time = crash.event_time or "unknown"
+        decomp = analysis.ghidra_decompilation or "Ghidra did not return decompiled output."
+        decomp = decomp.strip()
+        if len(decomp) > 3000:
+            decomp = decomp[:3000].rstrip() + "\n/* truncated */"
+        instruction_block = "\n".join(analysis.ghidra_instruction_window) or "No nearby instructions captured."
+        test_inputs = "\n".join(f"- {item}" for item in analysis.test_inputs) or "- No follow-on input ideas extracted."
+        notes = "\n".join(f"- {item}" for item in analysis.notes) or "- None."
+        backtrace = "\n".join(f"- `{frame}`" for frame in crash.backtrace[:8]) or "- Not captured."
+
+        return textwrap.dedent(
+            f"""
+            ## {crash.signature}
+
+            - First seen: `{crash_time}`
+            - Report source: `{crash.source_path}`
+            - Process: `{crash.process_name or "unknown"}`
+            - Faulting module: `{crash.faulting_module or "unknown"}`
+            - Faulting binary: `{binary}`
+            - Module kind: `{crash.module_kind or "unknown"}`
+            - Fault address: `{crash.fault_address or "unknown"}`
+            - Bug class: `{analysis.bug_class}`
+            - Severity: `{analysis.severity}`
+            - Ghidra status: `{analysis.ghidra_status}`
+            - Function: `{analysis.ghidra_function or "unresolved"}`
+            - Function entry: `{analysis.ghidra_entry or "unknown"}`
+
+            ### Root Cause Analysis
+
+            {analysis.root_cause}
+
+            ### Crash Context
+
+            - Exception type: `{crash.exception_type or "unknown"}`
+            - Exception codes: `{crash.exception_codes or "unknown"}`
+            - Signal: `{crash.signal or "unknown"}`
+            - Key metadata: `{json.dumps(crash.metadata, sort_keys=True)}`
+
+            ### Stack Summary
+
+            {backtrace}
+
+            ### Decompiled Function
+
+            ```c
+            {decomp}
+            ```
+
+            ### Nearby Instructions
+
+            ```asm
+            {instruction_block}
+            ```
+
+            ### Additional Test Inputs
+
+            {test_inputs}
+
+            ### Notes
+
+            {notes}
+
+            """
+        )
+
+
+class CrashParser:
+    FAULT_ADDRESS_PATTERNS = [
+        re.compile(r"KERN_INVALID_ADDRESS at 0x([0-9a-fA-F]+)"),
+        re.compile(r"Fault CR2:\s*0x([0-9a-fA-F]+)"),
+        re.compile(r"pc:\s*0x([0-9a-fA-F]+)"),
+        re.compile(r"Exception Subtype:\s*KERN_INVALID_ADDRESS at 0x([0-9a-fA-F]+)"),
+        re.compile(r"VM Fault.*?address 0x([0-9a-fA-F]+)", re.IGNORECASE),
+    ]
+
+    def parse(self, path: pathlib.Path) -> CrashRecord | None:
+        text = path.read_text(errors="replace")
+        if "panic(" in text or path.suffix == ".panic" or "Kernel Extensions in backtrace" in text:
+            return self._parse_panic(path, text)
+        return self._parse_crash(path, text)
+
+    def _parse_crash(self, path: pathlib.Path, text: str) -> CrashRecord | None:
+        process_name = self._search_value(text, r"^Process:\s+(.+?)(?: \[|\n)", multiline=True)
+        event_time = self._search_value(text, r"^Date/Time:\s+(.+)$", multiline=True)
+        exception_type = self._search_value(text, r"^Exception Type:\s+(.+)$", multiline=True)
+        exception_codes = self._search_value(text, r"^Exception Codes:\s+(.+)$", multiline=True)
+        signal = self._search_value(text, r"^Exception Note:\s+(.+)$", multiline=True)
+        fault_address = self._find_fault_address(text)
+        backtrace = self._extract_crash_backtrace(text)
+        module, binary, kind, candidates = self._resolve_module_from_frames(backtrace, text)
+        signature = self._build_signature(module, exception_type, fault_address, backtrace)
+
+        return CrashRecord(
+            source_path=str(path),
+            report_type="crash",
+            process_name=process_name,
+            event_time=event_time,
+            exception_type=exception_type,
+            exception_codes=exception_codes,
+            signal=signal,
+            fault_address=fault_address,
+            faulting_module=module,
+            faulting_binary=binary,
+            module_kind=kind,
+            signature=signature,
+            backtrace=backtrace,
+            raw_excerpt=self._excerpt(text),
+            binary_candidates=candidates,
+            metadata={
+                "termination": self._search_value(text, r"^Termination Reason:\s+(.+)$", multiline=True) or "",
+                "thread": self._search_value(text, r"^Triggered by Thread:\s+(.+)$", multiline=True) or "",
+            },
+        )
+
+    def _parse_panic(self, path: pathlib.Path, text: str) -> CrashRecord | None:
+        event_time = self._search_value(text, r"^Date/Time:\s+(.+)$", multiline=True)
+        panic_string = self._search_value(text, r"^panic\(cpu .*?\):\s+(.+)$", multiline=True)
+        fault_address = self._find_fault_address(text)
+        backtrace = self._extract_panic_backtrace(text)
+        module, binary, kind, candidates = self._resolve_module_from_panic(text, backtrace)
+        signature = self._build_signature(module, panic_string, fault_address, backtrace)
+
+        return CrashRecord(
+            source_path=str(path),
+            report_type="panic",
+            process_name="kernel_task",
+            event_time=event_time,
+            exception_type="kernel panic",
+            exception_codes=panic_string,
+            signal=None,
+            fault_address=fault_address,
+            faulting_module=module,
+            faulting_binary=binary,
+            module_kind=kind,
+            signature=signature,
+            backtrace=backtrace,
+            raw_excerpt=self._excerpt(text),
+            binary_candidates=candidates,
+            metadata={
+                "panicked_task": self._search_value(text, r"Panicked task .*?:\s+(.+)$", multiline=True) or "",
+                "loaded_kexts": str(len(candidates)),
+            },
+        )
+
+    def _search_value(self, text: str, pattern: str, multiline: bool = False) -> str | None:
+        flags = re.MULTILINE if multiline else 0
+        match = re.search(pattern, text, flags)
+        if not match:
+            return None
+        return match.group(1).strip()
+
+    def _extract_crash_backtrace(self, text: str) -> list[str]:
+        match = re.search(r"Thread \d+ Crashed:\n(?P<body>.*?)(?:\n\n|\Z)", text, re.DOTALL)
+        if not match:
+            return []
+        frames = []
+        for line in match.group("body").splitlines():
+            stripped = line.strip()
+            if re.match(r"^\d+\s+", stripped):
+                frames.append(stripped)
+        return frames
+
+    def _extract_panic_backtrace(self, text: str) -> list[str]:
+        frames: list[str] = []
+        in_section = False
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("Kernel Extensions in backtrace"):
+                in_section = True
+                continue
+            if in_section:
+                if not stripped:
+                    break
+                frames.append(stripped)
+        if frames:
+            return frames
+        for line in text.splitlines():
+            stripped = line.strip()
+            if stripped.startswith("Panicked task"):
+                frames.append(stripped)
+            if stripped.startswith("lr:") or stripped.startswith("fp:"):
+                frames.append(stripped)
+        return frames
+
+    def _resolve_module_from_frames(
+        self, backtrace: list[str], text: str
+    ) -> tuple[str | None, str | None, str | None, list[str]]:
+        candidates: list[str] = []
+        for frame in backtrace:
+            match = re.match(r"^\d+\s+(\S+)\s+", frame)
+            if not match:
+                continue
+            image = match.group(1)
+            if ".kext" in frame.lower() or ".dext" in frame.lower() or image.endswith(("dext", "kext")):
+                candidates.append(image)
+        for image in candidates:
+            binary = resolve_binary_path(image)
+            kind = module_kind(image, binary)
+            return image, binary, kind, unique_list(candidates)
+
+        binary_images = re.findall(r"^\s*(0x[0-9a-f]+ - 0x[0-9a-f]+)\s+(.+?)\s+<", text, re.MULTILINE | re.IGNORECASE)
+        for _, image in binary_images:
+            if ".kext" in image.lower() or ".dext" in image.lower():
+                candidates.append(image.strip())
+        for image in candidates:
+            binary = resolve_binary_path(image)
+            kind = module_kind(image, binary)
+            return image, binary, kind, unique_list(candidates)
+
+        top_frame = backtrace[0] if backtrace else None
+        module = None
+        if top_frame:
+            match = re.match(r"^\d+\s+(\S+)\s+", top_frame)
+            if match:
+                module = match.group(1)
+        binary = resolve_binary_path(module) if module else None
+        return module, binary, module_kind(module, binary), unique_list(candidates)
+
+    def _resolve_module_from_panic(
+        self, text: str, backtrace: list[str]
+    ) -> tuple[str | None, str | None, str | None, list[str]]:
+        candidates = []
+        for line in backtrace:
+            if ":" not in line:
+                continue
+            module = line.split(":", 1)[0].strip()
+            if module:
+                candidates.append(module)
+        if not candidates:
+            kext_matches = re.findall(r"^\s*([A-Za-z0-9._-]+)\([^)]*\)\[[0-9a-fx]+\]", text, re.MULTILINE | re.IGNORECASE)
+            candidates.extend(kext_matches)
+        module = candidates[0] if candidates else None
+        binary = resolve_binary_path(module) if module else None
+        return module, binary, module_kind(module, binary), unique_list(candidates)
+
+    def _find_fault_address(self, text: str) -> str | None:
+        for pattern in self.FAULT_ADDRESS_PATTERNS:
+            match = pattern.search(text)
+            if match:
+                return f"0x{match.group(1).lower()}"
+        return None
+
+    def _build_signature(
+        self,
+        module: str | None,
+        exception: str | None,
+        fault_address: str | None,
+        backtrace: list[str],
+    ) -> str:
+        material = "|".join(
+            [
+                module or "unknown-module",
+                exception or "unknown-exception",
+                normalize_address_for_signature(fault_address),
+                "|".join(normalize_frame(frame) for frame in backtrace[:4]),
+            ]
+        )
+        digest = hashlib.sha256(material.encode()).hexdigest()[:12]
+        return f"{(module or 'unknown').replace(' ', '_')}:{digest}"
+
+    def _excerpt(self, text: str) -> str:
+        lines = [line.rstrip() for line in text.splitlines()[:40]]
+        return "\n".join(lines)
+
+
+class GhidraAnalyzer:
+    def __init__(self, script_dir: pathlib.Path) -> None:
+        self.script_dir = script_dir
+        self.analyze_headless = self._find_analyze_headless()
+
+    def available(self) -> bool:
+        return self.analyze_headless is not None
+
+    def analyze(self, crash: CrashRecord) -> tuple[str, dict[str, object], list[str]]:
+        if not crash.faulting_binary:
+            return "skipped-no-binary", {}, ["No resolved binary path for crash."]
+        if not crash.fault_address:
+            return "skipped-no-address", {}, ["Crash report did not expose a fault address."]
+        if not self.analyze_headless:
+            return "skipped-no-ghidra", {}, ["Could not locate Ghidra analyzeHeadless."]
+
+        binary = pathlib.Path(crash.faulting_binary)
+        if not binary.exists():
+            return "skipped-missing-binary", {}, [f"Resolved binary does not exist: {binary}"]
+
+        project_root = pathlib.Path(tempfile.mkdtemp(prefix="ghidra-crash-"))
+        json_output = project_root / "analysis.json"
+        script = self.script_dir / GHIDRA_RELATIVE_SCRIPT.name
+        project_name = sanitize_project_name(binary.stem)
+        cmd = [
+            str(self.analyze_headless),
+            str(project_root),
+            project_name,
+            "-import",
+            str(binary),
+            "-scriptPath",
+            str(self.script_dir),
+            "-postScript",
+            script.name,
+            crash.fault_address,
+            str(json_output),
+            "-deleteProject",
+        ]
+
+        notes: list[str] = []
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900, check=False)
+            if proc.returncode != 0:
+                notes.append(proc.stderr.strip() or proc.stdout.strip() or "Ghidra returned a non-zero exit status.")
+                return "ghidra-failed", {}, notes
+            if not json_output.exists():
+                notes.append("Ghidra completed without producing analysis JSON.")
+                return "ghidra-no-output", {}, notes
+            payload = json.loads(json_output.read_text())
+            if proc.stderr.strip():
+                notes.append(proc.stderr.strip())
+            return "ok", payload, notes
+        except subprocess.TimeoutExpired:
+            return "ghidra-timeout", {}, ["Ghidra headless analysis timed out after 900 seconds."]
+        finally:
+            shutil.rmtree(project_root, ignore_errors=True)
+
+    def _find_analyze_headless(self) -> pathlib.Path | None:
+        if os.environ.get("GHIDRA_ANALYZE_HEADLESS"):
+            candidate = pathlib.Path(os.environ["GHIDRA_ANALYZE_HEADLESS"]).expanduser()
+            if candidate.exists():
+                return candidate
+
+        from_path = shutil.which("analyzeHeadless")
+        if from_path:
+            return pathlib.Path(from_path)
+
+        ghidra_run = shutil.which("ghidraRun")
+        if ghidra_run:
+            libexec = pathlib.Path(os.path.realpath(ghidra_run)).parent.parent / "libexec" / "support" / "analyzeHeadless"
+            if libexec.exists():
+                return libexec
+
+        for candidate in [
+            pathlib.Path("/opt/homebrew/opt/ghidra/libexec/support/analyzeHeadless"),
+            pathlib.Path("/opt/homebrew/Cellar/ghidra/12.0.4/libexec/support/analyzeHeadless"),
+            pathlib.Path("/Applications/Ghidra.app/Contents/MacOS/support/analyzeHeadless"),
+        ]:
+            if candidate.exists():
+                return candidate
+        return None
+
+
+class GitSync:
+    def __init__(
+        self,
+        repo_root: pathlib.Path,
+        tracked_paths: Iterable[pathlib.Path],
+        push: bool,
+        min_interval: int,
+    ) -> None:
+        self.repo_root = repo_root
+        self.tracked_paths = [path for path in tracked_paths if path is not None]
+        self.push = push
+        self.min_interval = min_interval
+        self._last_sync = 0.0
+
+    @classmethod
+    def from_repo(
+        cls,
+        repo_root: pathlib.Path,
+        tracked_paths: Iterable[pathlib.Path],
+        push: bool,
+        min_interval: int,
+    ) -> "GitSync | None":
+        git_dir = repo_root / ".git"
+        if not git_dir.exists():
+            return None
+        return cls(repo_root=repo_root, tracked_paths=tracked_paths, push=push, min_interval=min_interval)
+
+    def checkpoint(self, reason: str, force: bool = False) -> None:
+        now = time.time()
+        if not force and now - self._last_sync < self.min_interval:
+            return
+
+        rel_paths = [os.path.relpath(path, self.repo_root) for path in self.tracked_paths if path.exists()]
+        if not rel_paths:
+            return
+        if not self._has_changes(rel_paths):
+            return
+
+        self._run_git(["add", "--", *rel_paths])
+        if not self._has_staged_changes():
+            return
+
+        commit_message = f"research: checkpoint {reason}"
+        self._run_git(["commit", "-m", commit_message], check=False)
+        if self.push:
+            self._run_git(["push", "origin", self._current_branch()], check=False)
+        self._last_sync = now
+
+    def _has_changes(self, rel_paths: list[str]) -> bool:
+        proc = self._run_git(["status", "--short", "--", *rel_paths], capture_output=True)
+        return bool(proc.stdout.strip())
+
+    def _has_staged_changes(self) -> bool:
+        proc = self._run_git(["diff", "--cached", "--name-only"], capture_output=True)
+        return bool(proc.stdout.strip())
+
+    def _current_branch(self) -> str:
+        proc = self._run_git(["branch", "--show-current"], capture_output=True)
+        branch = proc.stdout.strip()
+        return branch or "main"
+
+    def _run_git(
+        self,
+        args: list[str],
+        capture_output: bool = False,
+        check: bool = True,
+    ) -> subprocess.CompletedProcess[str]:
+        proc = subprocess.run(
+            ["git", *args],
+            cwd=self.repo_root,
+            text=True,
+            capture_output=capture_output,
+            check=False,
+        )
+        if check and proc.returncode != 0:
+            raise RuntimeError(f"git {' '.join(args)} failed: {proc.stderr or proc.stdout}")
+        if proc.returncode != 0:
+            LOG.warning("git %s failed: %s", " ".join(args), (proc.stderr or proc.stdout).strip())
+        return proc
+
+
+class CrashResearchLoop:
+    def __init__(
+        self,
+        report_path: pathlib.Path,
+        report_mirror_path: pathlib.Path | None,
+        state_path: pathlib.Path,
+        poll_interval: int,
+        workers: int,
+        diagnostic_dirs: Iterable[pathlib.Path],
+        panic_dirs: Iterable[pathlib.Path],
+        git_push: bool,
+        git_sync_interval: int,
+    ) -> None:
+        self.repo_root = pathlib.Path(__file__).resolve().parent
+        resolved_state_path = resolve_runtime_path(self.repo_root, state_path)
+        resolved_report_mirror = resolve_runtime_path(self.repo_root, report_mirror_path) if report_mirror_path else None
+        self.parser = CrashParser()
+        self.reporter = ReportWriter(report_path.expanduser(), mirror_path=resolved_report_mirror)
+        self.state = StateStore(resolved_state_path)
+        self.poll_interval = poll_interval
+        self.diagnostic_dirs = list(diagnostic_dirs)
+        self.panic_dirs = list(panic_dirs)
+        self.analyzer = GhidraAnalyzer(pathlib.Path(__file__).with_name("ghidra_scripts"))
+        self.git_sync = GitSync.from_repo(
+            repo_root=self.repo_root,
+            tracked_paths=filter(None, [resolved_state_path, resolved_report_mirror]),
+            push=git_push,
+            min_interval=git_sync_interval,
+        )
+        self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=workers)
+        self.pending: dict[str, concurrent.futures.Future[AnalysisResult | None]] = {}
+
+    def run_forever(self) -> None:
+        while True:
+            self.scan_once()
+            time.sleep(self.poll_interval)
+
+    def scan_once(self) -> None:
+        self._collect_finished_work()
+        for path in self._discover_candidate_files():
+            try:
+                self._handle_file(path)
+                self.state.mark_file_processed(path)
+            except Exception as exc:  # pragma: no cover - defensive loop guard
+                LOG.exception("Failed to process %s: %s", path, exc)
+
+    def _discover_candidate_files(self) -> list[pathlib.Path]:
+        seen: set[pathlib.Path] = set()
+        paths: list[pathlib.Path] = []
+        for directory in self.diagnostic_dirs + self.panic_dirs:
+            if not directory.exists():
+                continue
+            for entry in sorted(directory.iterdir(), key=lambda item: item.stat().st_mtime_ns):
+                if not entry.is_file():
+                    continue
+                if entry.suffix not in CRASH_FILE_SUFFIXES and "panic" not in entry.name.lower():
+                    continue
+                if entry in seen:
+                    continue
+                if not self.state.should_process_file(entry):
+                    continue
+                paths.append(entry)
+                seen.add(entry)
+        return paths
+
+    def _handle_file(self, path: pathlib.Path) -> None:
+        crash = self.parser.parse(path)
+        if not crash:
+            return
+        LOG.info("Observed %s -> %s", path.name, crash.signature)
+        if not is_driver_crash(crash):
+            LOG.info("Skipping non-driver crash %s", crash.signature)
+            return
+        if self.state.processed_signature(crash):
+            LOG.info("Crash signature already documented: %s", crash.signature)
+            return
+        if crash.signature in self.pending:
+            return
+        self.pending[crash.signature] = self.executor.submit(self._analyze_signature, crash)
+
+    def _collect_finished_work(self) -> None:
+        finished = [sig for sig, future in self.pending.items() if future.done()]
+        for signature in finished:
+            future = self.pending.pop(signature)
+            result = future.result()
+            if not result:
+                continue
+            self.reporter.append(result)
+            self.state.mark_signature_reported(result)
+            if self.git_sync:
+                self.git_sync.checkpoint(reason=sanitize_project_name(signature), force=True)
+            LOG.info("Updated findings report for %s", signature)
+
+    def _analyze_signature(self, crash: CrashRecord) -> AnalysisResult | None:
+        ghidra_status, ghidra_payload, notes = self.analyzer.analyze(crash)
+        bug_class = classify_bug(crash, ghidra_payload)
+        severity = rate_severity(crash, bug_class)
+        root_cause = summarize_root_cause(crash, ghidra_payload, bug_class)
+        test_inputs = suggest_test_inputs(crash, ghidra_payload, bug_class)
+        return AnalysisResult(
+            crash=crash,
+            ghidra_status=ghidra_status,
+            ghidra_function=string_or_none(ghidra_payload.get("function_name")),
+            ghidra_entry=string_or_none(ghidra_payload.get("function_entry")),
+            ghidra_decompilation=string_or_none(ghidra_payload.get("decompiled_code")),
+            ghidra_instruction_window=list_of_strings(ghidra_payload.get("instructions")),
+            bug_class=bug_class,
+            severity=severity,
+            root_cause=root_cause,
+            test_inputs=test_inputs,
+            analysis_time=datetime.now(timezone.utc).isoformat(),
+            notes=notes,
+        )
+
+
+def resolve_binary_path(module_name: str | None) -> str | None:
+    if not module_name:
+        return None
+    candidate = pathlib.Path(module_name)
+    if candidate.exists():
+        return str(candidate)
+
+    simple = module_name.split("/")[-1]
+    if "." in simple:
+        basename = simple.rsplit(".", 1)[0]
+    else:
+        basename = simple
+
+    search_terms = [module_name, simple, basename]
+    for root in DEFAULT_BINARY_ROOTS:
+        if not root.exists():
+            continue
+        for term in search_terms:
+            if not term:
+                continue
+            exact = list(root.rglob(term))
+            if exact:
+                return str(exact[0])
+            suffix = list(root.rglob(f"{term}*"))
+            if suffix:
+                return str(suffix[0])
+    return None
+
+
+def module_kind(module_name: str | None, binary_path: str | None) -> str | None:
+    material = " ".join(filter(None, [module_name, binary_path])).lower()
+    if ".dext" in material or "systemextensions" in material or "driverextensions" in material:
+        return "dext"
+    if ".kext" in material or "extensions" in material:
+        return "kext"
+    return None
+
+
+def is_driver_crash(crash: CrashRecord) -> bool:
+    material = " ".join(
+        filter(
+            None,
+            [
+                crash.faulting_module,
+                crash.faulting_binary,
+                *crash.binary_candidates,
+                crash.raw_excerpt,
+            ],
+        )
+    ).lower()
+    return ".kext" in material or ".dext" in material or "systemextensions" in material or "driverextensions" in material
+
+
+def normalize_address_for_signature(value: str | None) -> str:
+    if not value:
+        return "unknown-address"
+    try:
+        address = int(value, 16)
+        return f"0x{address & ~0xF:x}"
+    except ValueError:
+        return value
+
+
+def normalize_frame(frame: str) -> str:
+    frame = re.sub(r"0x[0-9a-fA-F]+", "ADDR", frame)
+    frame = re.sub(r"\s+", " ", frame)
+    return frame.strip()
+
+
+def unique_list(values: Iterable[str]) -> list[str]:
+    seen = set()
+    result = []
+    for value in values:
+        if value in seen:
+            continue
+        seen.add(value)
+        result.append(value)
+    return result
+
+
+def sanitize_project_name(value: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", value)[:80]
+
+
+def resolve_runtime_path(repo_root: pathlib.Path, path: pathlib.Path) -> pathlib.Path:
+    path = path.expanduser()
+    if path.is_absolute():
+        return path
+    return repo_root / path
+
+
+def string_or_none(value: object) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
+
+
+def list_of_strings(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [str(item) for item in value]
+
+
+def classify_bug(crash: CrashRecord, ghidra_payload: dict[str, object]) -> str:
+    decomp = (string_or_none(ghidra_payload.get("decompiled_code")) or "").lower()
+    instructions = "\n".join(list_of_strings(ghidra_payload.get("instructions"))).lower()
+    combined = "\n".join([decomp, instructions, crash.raw_excerpt.lower()])
+    address_value = parse_hex(crash.fault_address)
+
+    if address_value is not None and address_value < 0x1000:
+        return "null dereference"
+    if "kern_invalid_address at 0x0" in combined or "null" in combined and "deref" in combined:
+        return "null dereference"
+    if any(token in combined for token in ["release(", "free(", "osobject::release", "retaincount", "dealloc", "delete "]):
+        if any(token in combined for token in ["->", "*", "[", "load", "ldr", "str "]):
+            return "use-after-free"
+    if any(token in combined for token in ["memcpy", "memmove", "copyin", "copyout", "bcopy", "strncpy", "snprintf", "index", "length", "size"]):
+        return "out-of-bounds access"
+    if "array" in combined or "bounds" in combined or "offset" in combined:
+        return "out-of-bounds access"
+    return "unknown memory-safety issue"
+
+
+def rate_severity(crash: CrashRecord, bug_class: str) -> str:
+    kind = crash.module_kind or "unknown"
+    if kind == "kext":
+        if bug_class in {"use-after-free", "out-of-bounds access"}:
+            return "critical"
+        return "high"
+    if kind == "dext":
+        if bug_class == "use-after-free":
+            return "high"
+        return "medium"
+    return "medium"
+
+
+def summarize_root_cause(crash: CrashRecord, ghidra_payload: dict[str, object], bug_class: str) -> str:
+    function_name = string_or_none(ghidra_payload.get("function_name")) or "unknown_function"
+    entry = string_or_none(ghidra_payload.get("function_entry")) or "unknown-entry"
+    decomp = string_or_none(ghidra_payload.get("decompiled_code")) or ""
+    clues: list[str] = []
+
+    if bug_class == "null dereference":
+        clues.append("The fault address is near zero, which is consistent with a missing pointer validation before dereference.")
+    elif bug_class == "out-of-bounds access":
+        clues.append("The decompiled path references length/index-sensitive operations, which is a common indicator of unchecked bounds.")
+    elif bug_class == "use-after-free":
+        clues.append("The function contains lifetime-management cues such as free/release/dealloc patterns before later memory access.")
+    else:
+        clues.append("The crash is driver-originated, but the available static cues are insufficient to pin the issue to one memory-safety subtype.")
+
+    if decomp:
+        interesting = extract_interesting_snippet(decomp)
+        if interesting:
+            clues.append(f"Ghidra recovered `{interesting}` from `{function_name}` at `{entry}`, which anchors the likely failing code path.")
+    if crash.exception_codes:
+        clues.append(f"Crash metadata reports `{crash.exception_codes}`, which is folded into the triage decision.")
+
+    return " ".join(clues)
+
+
+def suggest_test_inputs(crash: CrashRecord, ghidra_payload: dict[str, object], bug_class: str) -> list[str]:
+    decomp = (string_or_none(ghidra_payload.get("decompiled_code")) or "").lower()
+    suggestions: list[str] = []
+
+    if "externalmethod" in decomp or "ioexternalmethoddispatch" in decomp:
+        suggestions.append("Fuzz IOUserClient selectors with undersized scalar and structure inputs to stress `externalMethod` dispatch.")
+    if "copyin" in decomp or "copyout" in decomp:
+        suggestions.append("Exercise user-client entry points with boundary-crossing buffer sizes and unmapped user pointers.")
+    if any(token in decomp for token in ["memcpy", "memmove", "bcopy", "strncpy"]):
+        suggestions.append("Vary source and destination lengths around exact structure boundaries, including zero, one, and max-sized lengths.")
+    if "setproperty" in decomp or "getproperty" in decomp:
+        suggestions.append("Mutate serialized properties and dictionary keys to include oversized blobs, missing keys, and nested collections.")
+    if "ioread" in decomp or "iowrite" in decomp or "dma" in decomp:
+        suggestions.append("Stress DMA or register access paths with rapid open/close cycles and concurrent calls across multiple clients.")
+    if "deserialize" in decomp or "xml" in decomp or "osunserialize" in decomp:
+        suggestions.append("Feed malformed serialized payloads with deep nesting, duplicate keys, and truncated length fields.")
+    if bug_class == "null dereference":
+        suggestions.append("Probe initialization and teardown paths with partially constructed objects and invalid handle lifetimes.")
+    if bug_class == "use-after-free":
+        suggestions.append("Race close, terminate, and asynchronous callback paths to force object reuse after release.")
+    if bug_class == "out-of-bounds access":
+        suggestions.append("Sweep index and length parameters just below and above known structure or array boundaries.")
+    if not suggestions:
+        suggestions.append("Capture adjacent code paths in the same dispatch table and fuzz neighboring selectors with structured mutations.")
+    return unique_list(suggestions)
+
+
+def extract_interesting_snippet(decompilation: str) -> str | None:
+    for line in decompilation.splitlines():
+        stripped = line.strip()
+        if any(token in stripped.lower() for token in ["memcpy", "memmove", "copyin", "copyout", "release", "free", "externalmethod"]):
+            return stripped[:180]
+    return None
+
+
+def parse_hex(value: str | None) -> int | None:
+    if not value:
+        return None
+    try:
+        return int(value, 16)
+    except ValueError:
+        return None
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Autonomous Apple Silicon crash triage and Ghidra analysis loop.")
+    parser.add_argument("--report", type=pathlib.Path, default=DEFAULT_REPORT_PATH)
+    parser.add_argument("--state", type=pathlib.Path, default=DEFAULT_STATE_PATH)
+    parser.add_argument("--report-mirror", type=pathlib.Path, default=DEFAULT_REPORT_MIRROR_PATH)
+    parser.add_argument("--poll-interval", type=int, default=30)
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--git-sync-interval", type=int, default=60)
+    parser.add_argument("--no-git-push", action="store_true", help="Commit managed artifacts locally without pushing.")
+    parser.add_argument("--once", action="store_true", help="Scan once and exit.")
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="Enable debug logging.",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
+    loop = CrashResearchLoop(
+        report_path=args.report,
+        report_mirror_path=args.report_mirror,
+        state_path=args.state,
+        poll_interval=args.poll_interval,
+        workers=args.workers,
+        diagnostic_dirs=DEFAULT_DIAGNOSTIC_DIRS,
+        panic_dirs=DEFAULT_PANIC_DIRS,
+        git_push=not args.no_git_push,
+        git_sync_interval=args.git_sync_interval,
+    )
+    if args.once:
+        loop.scan_once()
+        loop._collect_finished_work()
+        return 0
+    loop.run_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
