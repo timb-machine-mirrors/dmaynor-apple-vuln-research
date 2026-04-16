@@ -24,10 +24,28 @@
     "detail" : "Connection created"
   },
   {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.uarppersonalization.btleserver",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
     "result" : "OK",
     "endpoint" : "com.apple.accessoryupdater.uarp",
     "test" : "connect",
     "detail" : "Connection created"
+  },
+  {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.uarppersonalization.btleserver",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
   },
   {
     "result" : "OK",
@@ -36,22 +54,10 @@
     "detail" : "Connection created"
   },
   {
-    "result" : "OK",
-    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
-    "test" : "connect",
-    "detail" : "Connection created"
-  },
-  {
-    "result" : "OK",
-    "endpoint" : "com.apple.uarppersonalization",
-    "test" : "connect",
-    "detail" : "Connection created"
-  },
-  {
-    "result" : "OK",
-    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
-    "test" : "connect",
-    "detail" : "Connection created"
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
   },
   {
     "result" : "INTERRUPTED",
@@ -60,16 +66,16 @@
     "detail" : "Interrupted"
   },
   {
-    "result" : "CONNECTION_INTERRUPTED",
-    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
-    "test" : "event",
-    "detail" : "Service crashed or reset connection"
+    "result" : "OK",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "connect",
+    "detail" : "Connection created"
   },
   {
-    "result" : "CONNECTION_INTERRUPTED",
-    "endpoint" : "com.apple.accessoryupdater.uarp",
-    "test" : "event",
-    "detail" : "Service crashed or reset connection"
+    "result" : "OK",
+    "endpoint" : "com.apple.uarppersonalization",
+    "test" : "connect",
+    "detail" : "Connection created"
   },
   {
     "result" : "CONNECTION_INTERRUPTED",
@@ -79,13 +85,25 @@
   },
   {
     "result" : "INTERRUPTED",
-    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "endpoint" : "com.apple.uarppersonalization",
     "test" : "empty_dict",
     "detail" : "Interrupted"
   },
   {
+    "result" : "OK",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "connect",
+    "detail" : "Connection created"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
     "result" : "INTERRUPTED",
-    "endpoint" : "com.apple.accessoryupdater.uarp",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
     "test" : "empty_dict",
     "detail" : "Interrupted"
   },
@@ -96,34 +114,10 @@
     "detail" : "Connection created"
   },
   {
-    "result" : "INTERRUPTED",
-    "endpoint" : "com.apple.uarppersonalization",
-    "test" : "empty_dict",
-    "detail" : "Interrupted"
-  },
-  {
-    "result" : "CONNECTION_INTERRUPTED",
-    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
-    "test" : "event",
-    "detail" : "Service crashed or reset connection"
-  },
-  {
-    "result" : "INTERRUPTED",
-    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
-    "test" : "empty_dict",
-    "detail" : "Interrupted"
-  },
-  {
     "result" : "CONNECTION_INTERRUPTED",
     "endpoint" : "com.apple.accessoryupdater.launchauhelper",
     "test" : "event",
     "detail" : "Service crashed or reset connection"
-  },
-  {
-    "result" : "INTERRUPTED",
-    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
-    "test" : "empty_dict",
-    "detail" : "Interrupted"
   },
   {
     "result" : "OK",
@@ -138,6 +132,12 @@
     "detail" : "Service rejected connection (entitlement\/sandbox)"
   },
   {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
     "result" : "CONNECTION_INVALID",
     "endpoint" : "com.apple.accessoryupdater.launchauhelper.entitled",
     "test" : "empty_dict",
@@ -150,6 +150,18 @@
     "detail" : "Connection rejected\/invalidated"
   },
   {
+    "result" : "INTERRUPTED",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "empty_dict",
+    "detail" : "Interrupted"
+  },
+  {
+    "result" : "CONNECTION_INTERRUPTED",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "test" : "event",
+    "detail" : "Service crashed or reset connection"
+  },
+  {
     "result" : "ALIVE",
     "endpoint" : "com.apple.accessoryupdater.observer",
     "test" : "nsxpc",
@@ -158,18 +170,6 @@
   {
     "result" : "ALIVE",
     "endpoint" : "com.apple.accessoryupdater.uarp",
-    "test" : "nsxpc",
-    "detail" : "Connection survived 2s - endpoint accessible"
-  },
-  {
-    "result" : "ALIVE",
-    "endpoint" : "com.apple.uarppersonalization",
-    "test" : "nsxpc",
-    "detail" : "Connection survived 2s - endpoint accessible"
-  },
-  {
-    "result" : "ALIVE",
-    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
     "test" : "nsxpc",
     "detail" : "Connection survived 2s - endpoint accessible"
   },
@@ -187,13 +187,25 @@
   },
   {
     "result" : "ALIVE",
-    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
+    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
     "test" : "nsxpc",
     "detail" : "Connection survived 2s - endpoint accessible"
   },
   {
     "result" : "ALIVE",
-    "endpoint" : "com.apple.MobileAccessoryUpdater.defaultClient",
+    "endpoint" : "com.apple.uarppersonalization",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessoryupdater.uarp.standaloneCommandListener",
+    "test" : "nsxpc",
+    "detail" : "Connection survived 2s - endpoint accessible"
+  },
+  {
+    "result" : "ALIVE",
+    "endpoint" : "com.apple.accessoryupdater.launchauhelper",
     "test" : "nsxpc",
     "detail" : "Connection survived 2s - endpoint accessible"
   },

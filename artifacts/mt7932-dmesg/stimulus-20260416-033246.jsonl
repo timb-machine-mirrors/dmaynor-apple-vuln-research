@@ -9,3 +9,13 @@
 {"ts": "2026-04-16T03:47:50.549392+00:00", "phase": "end", "label": "http_get_medium", "exit": 0, "duration_s": 0.07756400000016583, "stdout_tail": "247770 bytes in 0.063300s", "stderr_tail": ""}
 {"ts": "2026-04-16T03:52:50.553356+00:00", "phase": "begin", "label": "networksetup_getnet", "cmd": "networksetup -getairportnetwork en0"}
 {"ts": "2026-04-16T03:52:50.601337+00:00", "phase": "end", "label": "networksetup_getnet", "exit": 0, "duration_s": 0.041672541000025376, "stdout_tail": "You are not associated with an AirPort network.", "stderr_tail": ""}
+{"ts": "2026-04-16T03:57:50.602596+00:00", "phase": "begin", "label": "idle_baseline", "cmd": "(no-op)"}
+{"ts": "2026-04-16T03:57:50.603298+00:00", "phase": "end", "label": "idle_baseline", "exit": 0, "duration_s": 0.0, "stdout_tail": "", "stderr_tail": ""}
+{"ts": "2026-04-16T04:02:50.606685+00:00", "phase": "begin", "label": "dns_burst", "cmd": "sh -c 'for i in $(seq 1 10); do dig +short apple.com @10.10.10.1 >/dev/null; done'"}
+{"ts": "2026-04-16T04:02:50.792391+00:00", "phase": "end", "label": "dns_burst", "exit": 0, "duration_s": 0.18528500000002168, "stdout_tail": "", "stderr_tail": ""}
+{"ts": "2026-04-16T04:07:50.796288+00:00", "phase": "begin", "label": "networksetup_getinfo", "cmd": "networksetup -getinfo Wi-Fi"}
+{"ts": "2026-04-16T04:07:50.823982+00:00", "phase": "end", "label": "networksetup_getinfo", "exit": 0, "duration_s": 0.02625633299976471, "stdout_tail": "IPv6 IP address: none\nIPv6 Router: none\nWi-Fi ID: 10:a1:da:29:ca:f0", "stderr_tail": ""}
+{"ts": "2026-04-16T04:12:50.820022+00:00", "phase": "begin", "label": "idle_baseline", "cmd": "(no-op)"}
+{"ts": "2026-04-16T04:12:50.820325+00:00", "phase": "end", "label": "idle_baseline", "exit": 0, "duration_s": 0.0, "stdout_tail": "", "stderr_tail": ""}
+{"ts": "2026-04-16T04:17:50.972960+00:00", "phase": "begin", "label": "http_get_small", "cmd": "curl -sS -o /dev/null -w '%{size_download} bytes in %{time_total}s\\n' https://www.apple.com/favicon.ico"}
+{"ts": "2026-04-16T04:17:51.041775+00:00", "phase": "end", "label": "http_get_small", "exit": 0, "duration_s": 0.06766412500019214, "stdout_tail": "22382 bytes in 0.043641s", "stderr_tail": ""}
