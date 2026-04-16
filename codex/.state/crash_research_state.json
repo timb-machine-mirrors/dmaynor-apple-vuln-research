@@ -1,5 +1,194 @@
 {
+  "crash_provenance": {},
   "followup_jobs": {
+    "campaign_usb-uvdm-uarp-usb-uarp-bless-probe-4f40eac0c3b6": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uarp-bless-probe",
+      "command": [
+        "/Users/dmaynor/code/apple-vuln-research/tools/custom/uarp-probe/uarp_bless_probe_v2"
+      ],
+      "completed_at": null,
+      "created_at": "2026-04-16T02:31:11.692105+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": null,
+      "job_id": "campaign_usb-uvdm-uarp-usb-uarp-bless-probe-4f40eac0c3b6",
+      "observed_crash_signatures": [],
+      "rationale": "Exercise the accessible accessory updater endpoints without invoking bless, mount, or NVRAM mutation.",
+      "recipe": "usb-uarp-bless-probe",
+      "service_name": "USBCAccessoryUpdaterService",
+      "signature": "campaign:usb-uvdm-uarp",
+      "started_at": null,
+      "status": "queued",
+      "stderr_path": null,
+      "stdout_path": null,
+      "success_exit_codes": [
+        0
+      ],
+      "summary": null,
+      "timeout_seconds": 120,
+      "title": "Accessory updater XPC probe"
+    },
+    "campaign_usb-uvdm-uarp-usb-uarp-xpc-probe-ffc0c9f5a4fa": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uarp-xpc-probe",
+      "command": [
+        "/Users/dmaynor/code/apple-vuln-research/tools/custom/uarp-probe/uarp_xpc_probe2"
+      ],
+      "completed_at": null,
+      "created_at": "2026-04-16T02:31:11.692077+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": null,
+      "job_id": "campaign_usb-uvdm-uarp-usb-uarp-xpc-probe-ffc0c9f5a4fa",
+      "observed_crash_signatures": [],
+      "rationale": "Map which UARP and MobileAccessoryUpdater mach services stay alive or reject malformed empty-dictionary traffic from an unprivileged client.",
+      "recipe": "usb-uarp-xpc-probe",
+      "service_name": "UARPUpdaterServiceUSBPD",
+      "signature": "campaign:usb-uvdm-uarp",
+      "started_at": "2026-04-16T02:31:11.692666+00:00",
+      "status": "running",
+      "stderr_path": null,
+      "stdout_path": null,
+      "success_exit_codes": [
+        0
+      ],
+      "summary": null,
+      "timeout_seconds": 120,
+      "title": "UARP XPC surface probe"
+    },
+    "campaign_usb-uvdm-uarp-usb-uvdm-ace-name-fuzz-a059d429c33b": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-ace-name-fuzz",
+      "command": [
+        "zsh",
+        "/Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh",
+        "--name",
+        "AppleUVDMAceInterface",
+        "--selectors",
+        "0-24",
+        "--output",
+        "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-ace-name-fuzz/results.json"
+      ],
+      "completed_at": null,
+      "created_at": "2026-04-16T02:31:11.692183+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": null,
+      "job_id": "campaign_usb-uvdm-uarp-usb-uvdm-ace-name-fuzz-a059d429c33b",
+      "observed_crash_signatures": [],
+      "rationale": "Run narrow selector fuzzing against the live registry name `AppleUVDMAceInterface` instead of relying on class-based matching for the UVDM stack.",
+      "recipe": "usb-uvdm-ace-name-fuzz",
+      "service_name": "AppleUVDM",
+      "signature": "campaign:usb-uvdm-uarp",
+      "started_at": null,
+      "status": "queued",
+      "stderr_path": null,
+      "stdout_path": null,
+      "success_exit_codes": [
+        0,
+        2
+      ],
+      "summary": null,
+      "timeout_seconds": 180,
+      "title": "UVDM ACE interface name sweep"
+    },
+    "campaign_usb-uvdm-uarp-usb-uvdm-endpoint1-name-fuzz-463de776df16": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint1-name-fuzz",
+      "command": [
+        "zsh",
+        "/Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh",
+        "--name",
+        "DataEP1",
+        "--selectors",
+        "0-24",
+        "--output",
+        "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint1-name-fuzz/results.json"
+      ],
+      "completed_at": null,
+      "created_at": "2026-04-16T02:31:11.692153+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": null,
+      "job_id": "campaign_usb-uvdm-uarp-usb-uvdm-endpoint1-name-fuzz-463de776df16",
+      "observed_crash_signatures": [],
+      "rationale": "Run narrow selector fuzzing against the live registry name `DataEP1` instead of relying on class-based matching for the UVDM stack.",
+      "recipe": "usb-uvdm-endpoint1-name-fuzz",
+      "service_name": "AppleUVDM",
+      "signature": "campaign:usb-uvdm-uarp",
+      "started_at": null,
+      "status": "queued",
+      "stderr_path": null,
+      "stdout_path": null,
+      "success_exit_codes": [
+        0,
+        2
+      ],
+      "summary": null,
+      "timeout_seconds": 180,
+      "title": "UVDM DataEP1 name sweep"
+    },
+    "campaign_usb-uvdm-uarp-usb-uvdm-endpoint2-name-fuzz-91cd0ab4a0f9": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint2-name-fuzz",
+      "command": [
+        "zsh",
+        "/Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh",
+        "--name",
+        "DataEP2",
+        "--selectors",
+        "0-24",
+        "--output",
+        "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint2-name-fuzz/results.json"
+      ],
+      "completed_at": null,
+      "created_at": "2026-04-16T02:31:11.692168+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": null,
+      "job_id": "campaign_usb-uvdm-uarp-usb-uvdm-endpoint2-name-fuzz-91cd0ab4a0f9",
+      "observed_crash_signatures": [],
+      "rationale": "Run narrow selector fuzzing against the live registry name `DataEP2` instead of relying on class-based matching for the UVDM stack.",
+      "recipe": "usb-uvdm-endpoint2-name-fuzz",
+      "service_name": "AppleUVDM",
+      "signature": "campaign:usb-uvdm-uarp",
+      "started_at": null,
+      "status": "queued",
+      "stderr_path": null,
+      "stdout_path": null,
+      "success_exit_codes": [
+        0,
+        2
+      ],
+      "summary": null,
+      "timeout_seconds": 180,
+      "title": "UVDM DataEP2 name sweep"
+    },
+    "campaign_usb-uvdm-uarp-usb-uvdm-transport-name-fuzz-c310c3e3169a": {
+      "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-transport-name-fuzz",
+      "command": [
+        "zsh",
+        "/Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh",
+        "--name",
+        "AppleUVDM",
+        "--selectors",
+        "0-24",
+        "--output",
+        "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-transport-name-fuzz/results.json"
+      ],
+      "completed_at": null,
+      "created_at": "2026-04-16T02:31:11.692136+00:00",
+      "cwd": "/Users/dmaynor/code/apple-vuln-research",
+      "exit_code": null,
+      "job_id": "campaign_usb-uvdm-uarp-usb-uvdm-transport-name-fuzz-c310c3e3169a",
+      "observed_crash_signatures": [],
+      "rationale": "Run narrow selector fuzzing against the live registry name `AppleUVDM` instead of relying on class-based matching for the UVDM stack.",
+      "recipe": "usb-uvdm-transport-name-fuzz",
+      "service_name": "AppleUVDM",
+      "signature": "campaign:usb-uvdm-uarp",
+      "started_at": null,
+      "status": "queued",
+      "stderr_path": null,
+      "stdout_path": null,
+      "success_exit_codes": [
+        0,
+        2
+      ],
+      "summary": null,
+      "timeout_seconds": 180,
+      "title": "UVDM transport name sweep"
+    },
     "com.apple.driver.AppleJPEGDriver_a4a72cfd3d39-applejpeg-safe-probe-eb567fec0fd4": {
       "artifact_dir": "/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/com.apple.driver.AppleJPEGDriver_a4a72cfd3d39/applejpeg-safe-probe",
       "command": [
@@ -63,6 +252,7 @@
     "/Library/Logs/DiagnosticReports/panic-full-2026-04-15-173311.0002.panic": "1776288815378397090:1268649"
   },
   "signature_reports": {
+    "campaign:usb-uvdm-uarp": "2026-04-16T02:31:11.691776+00:00",
     "com.apple.driver.AppleJPEGDriver:a4a72cfd3d39": "2026-04-16T01:55:50.917292+00:00"
   }
 }

@@ -249,3 +249,38 @@ fffffe0009210fe8 brk #0x800
 
             - Using kernelcache-backed extraction path for com.apple.driver.AppleJPEGDriver.
 - Translated crash PC 0xfffffe003ed68f14 using load base 0xfffffe003ed5d9b0 -> 0xfffffe0009210f14.
+
+## campaign:usb-uvdm-uarp
+
+- Kind: `campaign`
+- First queued: `2026-04-16T02:31:11.691776+00:00`
+- Target cluster: `AppleUVDM / UARP USB-C PD`
+- Analysis target: `USB-C PD/UVDM + UARP updater cluster`
+- Finding status: `campaign`
+- Priority: `high`
+
+### Why This Target
+
+This campaign focuses on the USB-C PD/UARP/UVDM stack instead of generic USB host parsing. The always-on surface on this host is the UARP updater cluster, which exposes multiple reachable mach services under report-only sandboxes while mediating firmware-update and PD-controller flows. The kernel-side UVDM branch is treated as attach-dependent: prior platform enumeration showed AppleUVDM/DataEP nodes on Port 1, but the live sweep may report zero matches when that transport is not currently active. The goal is to turn either branch into a concrete crash that the main pipeline can attribute and, for drivers, decompile automatically.
+
+### Planned Inputs
+
+- Probe reachable UARP and MobileAccessoryUpdater mach services with empty dictionaries, command keys, and short-lived async connections.
+- Sweep the live registry names `AppleUVDM`, `DataEP1`, `DataEP2`, and `AppleUVDMAceInterface` when present to identify selectors that accept malformed struct input.
+- Treat zero-match UVDM sweeps as a host-state signal rather than a tool failure, and pivot effort toward the always-on UARP updater services until the transport becomes active.
+- Avoid direct `AppleHPMUserClient` fuzzing until a mediated path or entitlement bypass exists, because raw HPM opens are already known to be gated on this host.
+
+### Autonomous Follow-up Jobs
+
+- `running` `UARP XPC surface probe` — Map which UARP and MobileAccessoryUpdater mach services stay alive or reject malformed empty-dictionary traffic from an unprivileged client. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uarp-xpc-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/uarp-probe/uarp_xpc_probe2`.
+- `queued` `Accessory updater XPC probe` — Exercise the accessible accessory updater endpoints without invoking bless, mount, or NVRAM mutation. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uarp-bless-probe`. Command: `/Users/dmaynor/code/apple-vuln-research/tools/custom/uarp-probe/uarp_bless_probe_v2`.
+- `queued` `UVDM transport name sweep` — Run narrow selector fuzzing against the live registry name `AppleUVDM` instead of relying on class-based matching for the UVDM stack. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-transport-name-fuzz`. Command: `zsh /Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh --name AppleUVDM --selectors 0-24 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-transport-name-fuzz/results.json`.
+- `queued` `UVDM DataEP1 name sweep` — Run narrow selector fuzzing against the live registry name `DataEP1` instead of relying on class-based matching for the UVDM stack. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint1-name-fuzz`. Command: `zsh /Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh --name DataEP1 --selectors 0-24 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint1-name-fuzz/results.json`.
+- `queued` `UVDM DataEP2 name sweep` — Run narrow selector fuzzing against the live registry name `DataEP2` instead of relying on class-based matching for the UVDM stack. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint2-name-fuzz`. Command: `zsh /Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh --name DataEP2 --selectors 0-24 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-endpoint2-name-fuzz/results.json`.
+- `queued` `UVDM ACE interface name sweep` — Run narrow selector fuzzing against the live registry name `AppleUVDMAceInterface` instead of relying on class-based matching for the UVDM stack. Artifacts: `/Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-ace-name-fuzz`. Command: `zsh /Users/dmaynor/code/apple-vuln-research/codex/tools/run_usb_name_fuzz.sh --name AppleUVDMAceInterface --selectors 0-24 --output /Users/dmaynor/code/apple-vuln-research/codex/artifacts/followup-jobs/campaign_usb-uvdm-uarp/usb-uvdm-ace-name-fuzz/results.json`.
+
+### Notes
+
+- Direct `AppleHPMUserClient` opens are already known to be permission-gated on this host, so the campaign starts with UARP and conditionally active UVDM nodes rather than the raw HPM userclient.
+- Campaign jobs are safe probes or narrow selector sweeps; they do not intentionally invoke bless, mount, NVRAM writes, or broad all-services fuzzing.
+
