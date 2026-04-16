@@ -141,3 +141,39 @@ To reach `corruptSIODecryptDataBuffer`, an attacker needs:
 2. DRM-encrypted content (sets the E30/E34 flags)
 3. Frame decode completion (triggers processFrameDone)
 4. Specific decode result parameters that control the corruption
+
+## VTB Port Hijack Attempt (2026-04-15)
+
+VTB creates 51 new mach ports (36 SEND rights). Attempting IOConnectCallMethod
+on any VTB-owned port results in **process kill (SIGKILL)** — kernel enforces
+IOKit connection ownership validation. Cannot hijack VTB's initialized connection.
+
+## Codec Support + DRM Property Analysis
+
+| Codec | HW Decode | Session |
+|-------|-----------|---------|
+| H.264 | YES | Creates |
+| HEVC | YES (param issues) | Failed (bad params) |
+| VP9 | NO | Unsupported |
+| AV1 | NO | Unsupported |
+| ProRes 4444 | YES | Creates |
+| ProRes 422 | YES | Creates |
+
+VTB exposes 39 session properties. DRM properties (`ContentHasFairPlayProtection`,
+`OutputDecryptedContent`, `RequireDecryptionContext`) return "not available" —
+**FairPlay entitlement gated at framework level**.
+
+Without FairPlay entitlements, cannot trigger:
+- `setCryptSession` (sets DRM flags at self+0xE30/0xE34)
+- `corruptSIODecryptDataBuffer` (needs DRM flags active)
+- `setupTestAppDecryption` (called during DRM decoder creation)
+
+## Summary: AppleAVD Attack Feasibility
+
+| Path | Feasibility | Blocker |
+|------|-------------|---------|
+| Direct IOKit | BLOCKED | setCallback unreachable (async-only selector) |
+| VTB port hijack | BLOCKED | Kernel kills process on foreign port access |
+| Malformed H.264 | Handled gracefully | VTB + HW validate parameters |
+| DRM debug methods | BLOCKED | FairPlay entitlement required |
+| ProRes decode | Possible | Needs investigation (different code path) |
