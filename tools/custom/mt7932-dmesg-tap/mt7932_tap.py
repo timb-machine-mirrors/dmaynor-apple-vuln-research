@@ -113,6 +113,46 @@ _DRV_IPV6_RX = re.compile(r"ICMPv6:")
 _DRV_SKB_RX_RX = re.compile(r"SkbTracerRx")
 _DRV_SKB_TX_RX = re.compile(r"SkbTracer\]")
 
+# Additional parsers matching the original (pre-rebuild) tap behavior.
+_DRV_CCA_STATS_RX = re.compile(
+    r"updatePerChannelStats:.*?CCA:(?P<cca>\d+)\s+TxCCA:(?P<txcca>\d+)\s+"
+    r"OCCA:(?P<occa>\d+)\s+ICCA:(?P<icca>\d+)"
+)
+_DRV_STATION_STATS_RX = re.compile(
+    r"gl_io80211_get_stats_station:.*?CCA\s+(?P<cca>\d+)\s+"
+    r"\(S:(?P<s>\d+)\s+O:(?P<o>\d+)\s+I:(?P<i>\d+)\)\s+"
+    r"RSSI\s+(?P<rssi0>-?\d+)\s+(?P<rssi1>-?\d+)\s+"
+    r"SNR\s+(?P<snr0>-?\d+)\s+(?P<snr1>-?\d+)\s+"
+    r"NOISE\s+(?P<noise>-?\d+)\s+"
+    r"DWELL_TIME\s+(?P<dwell>\d+)"
+)
+_DRV_TRAFFIC_COUNTERS_RX = re.compile(
+    r"gl_io80211_get_wcl_traffic_counters:.*?"
+    r"AC0\s+(?P<ac0_tx>\d+)\s+(?P<ac0_rx>\d+)\s+"
+    r"AC1\s+(?P<ac1_tx>\d+)\s+(?P<ac1_rx>\d+)\s+"
+    r"AC2\s+(?P<ac2_tx>\d+)\s+(?P<ac2_rx>\d+)\s+"
+    r"AC3\s+(?P<ac3_tx>\d+)\s+(?P<ac3_rx>\d+)"
+)
+_DRV_DNS_INTERCEPT_RX = re.compile(
+    r"qmHandleRxDnsPackets:.*?TransID\[(?P<trans_id>0x[0-9a-fA-F]+)\]\s+"
+    r"SSN\[(?P<ssn>\d+)\](?:\s+TID\[(?P<tid>\d+)\])?"
+)
+_FW_KALIVE_SEND_RX = re.compile(
+    r"Sending\s+KALIVE\[(?P<kalive_id>\d+)\]:\s+bssidx:(?P<bss_idx>\d+),\s+"
+    r"(?P<msduinfo>[0-9a-fA-F]+)"
+)
+_FW_KALIVE_FREED_RX = re.compile(
+    r"kalive\s+frame\[(?P<kalive_id>\d+)\],\s+msduinfo\s+(?P<msduinfo>[0-9a-fA-F]+)\s+"
+    r"has been freed,\s+(?P<flag>\d+)"
+)
+# "Real" errors worth surfacing (vs the routine drv.E "INIT ERROR" stats prints).
+_FW_EARLY_ABORT_RX = re.compile(r"\[Early Abort\]")
+_REAL_ERROR_KEYWORDS = re.compile(
+    r"(Early Abort|PANIC|BUG:|assert\s*\(|NULL.*deref|watchdog|fatal|Traceback|"
+    r"stack smash|segv|SIGSEGV|unrecoverable|cannot recover)",
+    re.IGNORECASE,
+)
+
 
 def parse_line(line: str, now_iso: str) -> dict[str, Any]:
     """Classify a dmesg line and pull out structured fields."""
@@ -172,6 +212,34 @@ def parse_line(line: str, now_iso: str) -> dict[str, Any]:
 
         if _FW_FABRIC_RX.search(line):
             ev["type"] = "fw_fabric_coredump"
+            ev["data"] = {"msg": line.strip()}
+            return ev
+
+        # Keepalive frame lifecycle — V-053 sits in this path. Match "freed"
+        # before "send" so the more specific regex wins.
+        m = _FW_KALIVE_FREED_RX.search(line)
+        if m:
+            ev["type"] = "fw_kalive_free"
+            ev["data"] = {
+                "kalive_id": int(m.group("kalive_id")),
+                "msduinfo": m.group("msduinfo"),
+                "flag": int(m.group("flag")),
+            }
+            return ev
+        m = _FW_KALIVE_SEND_RX.search(line)
+        if m:
+            ev["type"] = "fw_kalive"
+            ev["data"] = {
+                "kalive_id": int(m.group("kalive_id")),
+                "bss_idx": int(m.group("bss_idx")),
+                "msduinfo": m.group("msduinfo"),
+            }
+            return ev
+
+        # "Real" errors — [Early Abort], panics, asserts, etc. Distinguished
+        # from the routine drv.E "INIT ERROR" stats-print flood.
+        if _REAL_ERROR_KEYWORDS.search(line):
+            ev["type"] = "error_real"
             ev["data"] = {"msg": line.strip()}
             return ev
 
@@ -237,6 +305,59 @@ def parse_line(line: str, now_iso: str) -> dict[str, Any]:
 
         if _DRV_SKB_TX_RX.search(line):
             ev["type"] = "drv_skb_tx"
+            return ev
+
+        # CCA / station / traffic / DNS-intercept parsers — drv.E lines that
+        # look like errors but are routine stats prints. Matched before the
+        # real-error filter so they don't get flagged.
+        m = _DRV_CCA_STATS_RX.search(line)
+        if m:
+            ev["type"] = "drv_cca_stats"
+            ev["data"] = {
+                "cca": int(m.group("cca")),
+                "txcca": int(m.group("txcca")),
+                "occa": int(m.group("occa")),
+                "icca": int(m.group("icca")),
+            }
+            return ev
+
+        m = _DRV_STATION_STATS_RX.search(line)
+        if m:
+            ev["type"] = "drv_station_stats"
+            ev["data"] = {
+                "cca": int(m.group("cca")),
+                "cca_s": int(m.group("s")),
+                "cca_o": int(m.group("o")),
+                "cca_i": int(m.group("i")),
+                "rssi": int(m.group("rssi0")),
+                "snr": int(m.group("snr0")),
+                "noise": int(m.group("noise")),
+                "dwell_time": int(m.group("dwell")),
+            }
+            return ev
+
+        m = _DRV_TRAFFIC_COUNTERS_RX.search(line)
+        if m:
+            ev["type"] = "drv_traffic_counters"
+            ev["data"] = {
+                f"ac{n}_{d}": int(m.group(f"ac{n}_{d}"))
+                for n in range(4) for d in ("tx", "rx")
+            }
+            return ev
+
+        m = _DRV_DNS_INTERCEPT_RX.search(line)
+        if m:
+            ev["type"] = "drv_dns_intercept"
+            d = {"trans_id": m.group("trans_id"), "ssn": int(m.group("ssn"))}
+            if m.group("tid") is not None:
+                d["tid"] = int(m.group("tid"))
+            ev["data"] = d
+            return ev
+
+        # If the line is drv.E and matches real-error keywords, upgrade.
+        if ev["level"] == "E" and _REAL_ERROR_KEYWORDS.search(line):
+            ev["type"] = "error_real"
+            ev["data"] = {"msg": line.strip()}
             return ev
 
     return ev
