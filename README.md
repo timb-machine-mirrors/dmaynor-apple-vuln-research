@@ -7,10 +7,18 @@ Systematic security research targeting Apple's A18 Pro chip (MacBook Neo / Mac17
 ## Research Highlights
 
 - **47 confirmed vulnerabilities** across kernel, drivers, coprocessors, and userspace services
+- **Severity distribution:** 5 CRITICAL, 8 HIGH (from current confirmed set)
 - **6 formal security reports** prepared for Apple Security Research (4 submitted; 2 pending submission)
 - **88 custom tool directories** in `tools/custom/` (**73 registered** in `tools/registry/TOOL_REGISTRY.md`)
 - **729+ completed research tasks** across 36+ phases and post-phase verification iterations
 - **Cross-platform coverage**: 42 kexts shared between macOS and iOS (17% of total), enabling Mac-developed primitives to be assessed for iPhone applicability
+
+### Latest Findings (2026-04-15)
+
+- **V-047 (CRITICAL):** AppleJPEGDriver kernel panic reachable from unprivileged processes (`findings/os/V-047-applejpegdriver-kernel-panic.md`)
+- **MT7932 firmware symbolication breakthrough:** world-readable idxlog with 3,312 entries enabling direct source-file:line mapping, including V-053 neighborhood (`findings/hw/wifi/mt7932-firmware-static-analysis.md`)
+- **Kernel log exposure survey:** 30+ subsystems leaking security-relevant state, including camera-use observation and SEP operation metadata (`findings/os/dmesg-kernel-log-leak-survey-2026-04-15.md`)
+- **Cross-cutting synthesis:** MT7932 observability primitive formalized as observe→symbolicate→correlate workflow (`findings/analysis/mt7932-firmware-observability-primitive.md`)
 
 ### Filed Reports
 
