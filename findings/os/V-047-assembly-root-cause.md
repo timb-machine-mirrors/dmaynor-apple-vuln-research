@@ -117,3 +117,50 @@ The attacker controls:
 1. **Which zone** the allocation lands in (via +0x7C value range)
 2. **How many bytes overflow** (via +0x7C exceeding zone boundary)
 3. **What data overflows** (via +0x84 content — "CORRUPT!" confirmed in registers)
+
+## CRITICAL UPDATE: Hardware DMA Overflow (from deep Ghidra RE)
+
+The OOB triggered by `+0x30=1` (IOSurface mode with invalid ID) is NOT a software
+memmove overflow. It is a **hardware DMA overflow** from the JPEG accelerator.
+
+### The Actual Overflow Mechanism
+
+```
+startEncoderExt (sel 5)
+  → queue_io_gated
+    → setupBuffersForCoding_gated
+      → IOSurface lookup by ID (input+0x30)
+      → Map IOSurface memory descriptor into DART (IOMMU)
+      → doRestOfBufferSetupForEncode_gated
+        → AppleJPEGDart::mapMemoryDescriptor (dest surface)
+        → AppleJPEGDart::mapMemoryDescriptor (source surface)
+        → Store DMA physical addresses in request
+    → RequestHandling::requestSetup
+    → begin_io_gated
+      → Program JPEG hardware with dimensions from input struct
+      → JPEG hardware DMA writes encoded data to mapped buffer
+      → Buffer size from IOSurface, dimensions from attacker input
+      → >>> HARDWARE DMA WRITES PAST BUFFER BOUNDARY <<<
+```
+
+When `+0x30` contains an invalid IOSurface ID, the driver's lookup returns
+a surface that doesn't match the dimensions specified in `+0x14` (width) and
+`+0x18` (height). The JPEG hardware is programmed to encode at the attacker's
+dimensions but writes to a buffer sized for the (smaller) actual surface.
+
+### Why PGZ Catches It
+
+PGZ places guard pages at kalloc zone boundaries. The JPEG hardware DMA write
+hits the guard page and faults. But PGZ is:
+1. **Probabilistic** — doesn't guard every allocation
+2. **macOS 26+ only** — not present on older macOS, iOS, watchOS, tvOS
+3. **Zone-specific** — doesn't cover all allocation paths
+
+### Impact
+
+A hardware DMA overflow is MORE dangerous than a software memmove because:
+1. DMA bypasses CPU-side memory protections (KASAN, stack cookies, etc.)
+2. DMA writes directly to physical memory via DART mappings
+3. The JPEG hardware writes compressed image data — partially attacker-controlled
+4. DART bypass SIDs could extend the write range (see V-047 chain analysis)
+5. Combined with NECP heap grooming, adjacent physical pages can be targeted
