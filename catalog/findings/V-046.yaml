@@ -1,0 +1,55 @@
+id: V-046
+slug: mach-vm-reallocate-kernel-primitive
+title: mach_vm_reallocate() New Kernel Primitive (26.4.1)
+status: active
+
+verification_state: manually_verified
+exploitability_state: primitive_confirmed
+disclosure_state: internal
+severity_current: medium
+
+severity_history:
+  - date: 2026-04-15
+    value: medium
+    reason: manually verified primitive and zero-fill-source contract violation
+
+cross_platform: likely
+platforms:
+  - macOS 26.4.1
+  - iOS 26.x
+chips:
+  - t8140
+components:
+  - XNU vm_map subsystem
+  - MIG routine 4829
+primitives:
+  - heap_shaping
+  - stale_data_retention
+  - vm_reallocate
+tags:
+  - kernel
+  - mig
+  - vm
+
+finding_path: findings/os/mach_vm_reallocate_analysis.md
+report_paths: []
+artifact_paths:
+  - artifacts/vm-reallocate-zerofill/test_output_20260415.txt
+tool_paths:
+  - tools/custom/vm-reallocate-probe/test_zerofill_infodisclosure.c
+related_findings:
+  - V-041
+
+summary: >
+  New kernel VM primitive in 26.4.1. In-place growth can preserve stale
+  data despite ZERO_FILL_SOURCE, making it a useful shaping primitive and
+  potential chain component rather than a standalone end-user exploit.
+
+next_actions:
+  - Complete kernel disassembly for routine 4829
+  - Evaluate race potential around in-place growth
+  - Decide whether this graduates from internal to disclosure candidate
+notes: >
+  Verification and exploitability are intentionally separated here.
+  The primitive is real and manually verified, but it is not yet tracked
+  as report-ready.
