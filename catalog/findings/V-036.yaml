@@ -1,0 +1,54 @@
+id: V-036
+slug: networksetup-dns-proxy-hijack
+title: networksetup DNS/Proxy Hijack (All Writes From UID 501)
+status: active
+
+verification_state: manually_verified
+exploitability_state: report_ready
+disclosure_state: drafted
+severity_current: high
+
+severity_history:
+  - date: 2026-03-15
+    value: high
+    reason: E2E-confirmed DNS/proxy hijack moved to high severity
+
+cross_platform: false
+platforms:
+  - macOS
+chips:
+  - Apple Silicon
+components:
+  - /usr/sbin/networksetup
+  - SystemConfiguration
+primitives:
+  - confused_deputy
+  - dns_hijack
+  - proxy_mitm
+  - wifi_dos
+tags:
+  - cli
+  - macOS
+  - authz
+
+finding_path: findings/analysis/vulnerability-catalog.md
+report_paths:
+  - reports/05-networksetup-dns-proxy-hijack.md
+artifact_paths: []
+tool_paths: []
+related_findings:
+  - V-005
+  - V-039
+
+summary: >
+  Any unprivileged process can invoke networksetup to modify DNS, proxy,
+  PAC, search domains, Wi-Fi power, and network locations without an
+  authentication dialog because the binary's AuthorizationServices
+  entitlement satisfies the underlying authorization rule.
+
+next_actions:
+  - Submit report 05 to Apple
+  - Replace markdown-only status references with this record as source of truth
+notes: >
+  Canonical mutable state for V-036. If severity, disclosure, or
+  exploitability changes, update this file first.
