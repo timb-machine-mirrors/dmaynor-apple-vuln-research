@@ -2,12 +2,14 @@
 
 Systematic security research targeting Apple's A18 Pro chip (MacBook Neo / Mac17,5) — the first A-series SoC shipped in a Mac laptop. The MacBook Neo is used as an authorized Apple Security Research Device (SRD) and doubles as a high-visibility proxy for iPhone 16 Pro research, since A18 Pro is identical silicon across both product lines.
 
+**Status (2026-04-15):** Post-Phase-36 verification/synthesis is active, with live MT7932 firmware observability captures and ongoing vulnerability triage.
+
 ## Research Highlights
 
-- **44 confirmed vulnerabilities** across kernel, drivers, coprocessors, and userspace services
-- **6 formal security reports** filed with Apple Security Research (4 submitted; 2 pending)
-- **73 custom research tools** built and documented in `tools/registry/`
-- **729 completed research tasks** across 36+ phases
+- **47 confirmed vulnerabilities** across kernel, drivers, coprocessors, and userspace services
+- **6 formal security reports** prepared for Apple Security Research (4 submitted; 2 pending submission)
+- **88 custom tool directories** in `tools/custom/` (**73 registered** in `tools/registry/TOOL_REGISTRY.md`)
+- **729+ completed research tasks** across 36+ phases and post-phase verification iterations
 - **Cross-platform coverage**: 42 kexts shared between macOS and iOS (17% of total), enabling Mac-developed primitives to be assessed for iPhone applicability
 
 ### Filed Reports
@@ -42,10 +44,11 @@ artifacts/         — Raw dumps, binary artifacts, exported data
 reports/           — Formal vulnerability reports ready for submission
 tools/             — Custom tools and tool registry
   registry/        — Tool documentation and metadata
-  custom/          — Custom-built research tools (73 total)
+  custom/          — Custom-built research tools (88 directories; 73 registry-tracked)
 docs/              — Design docs, specs, research plans
 scripts/           — Automation and orchestration scripts
 findings-air-m5/   — Parallel findings track for M5 Air baseline
+baseline-26.4.1-20260414_194030/ — Timestamped baseline capture snapshots and comparison artifacts (example naming format)
 ```
 
 State files:
