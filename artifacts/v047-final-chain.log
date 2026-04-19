@@ -1,0 +1,35 @@
+=== V-047 Final Chain: NECP Exhaust + Deterministic OOB ===
+PID=1163 UID=501
+
+[Phase 1] NECP flood — 4 threads × 50K clients...
+  [NECP-1] 10000 clients
+  [NECP-0] 10000 clients
+  [NECP-2] 10000 clients
+  [NECP-3] 10000 clients
+  [NECP-1] 20000 clients
+  [NECP-2] 20000 clients
+  [NECP-0] 20000 clients
+  [NECP-3] 20000 clients
+  [NECP-2] 30000 clients
+  [NECP-1] 30000 clients
+  [NECP-0] 30000 clients
+  [NECP-3] 30000 clients
+  [NECP-1] 40000 clients
+  [NECP-2] 40000 clients
+  [NECP-0] 40000 clients
+  [NECP-3] 40000 clients
+  [NECP-1] 50000 clients
+  [NECP-1] done: 50000 clients
+  [NECP-2] 50000 clients
+  [NECP-2] done: 50000 clients
+  [NECP-0] 50000 clients
+  [NECP-0] done: 50000 clients
+  [NECP-3] 50000 clients
+  [NECP-3] done: 50000 clients
+[+] NECP flood complete
+
+[Phase 2] IOSurface spray...
+[+] 4000 exhaust + 100 canaries + 50 holes
+
+[Phase 3] Deterministic OOB trigger (variant 1)...
+iter=0
