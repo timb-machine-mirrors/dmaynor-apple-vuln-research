@@ -159,23 +159,39 @@ int main() {
     uint8_t output[4096];
     int corruption_found = 0;
 
-    for (int attempt = 0; attempt < 1000 && !corruption_found; attempt++) {
-        /* Fully random input */
+    /* Save full input bytes to a separate file for replay.
+     * After crash, last written entry = the crash trigger. */
+    int inputfd = open("/Users/dmaynor/v047-pgz-inputs.bin",
+                       O_WRONLY | O_CREAT | O_TRUNC, 0644);
+
+    for (int attempt = 0; attempt < 2000 && !corruption_found; attempt++) {
+        /* Fully random — no capping. Let the crash happen.
+         * With PGZ exhausted, OOB will be unguarded.
+         * NULL derefs still crash but that's a different path. */
         arc4random_buf(input, sizeof(input));
 
-        /* Cap resize to avoid NULL deref but allow OOB */
-        uint32_t resize = *(uint32_t *)(input + 0x7C);
-        if (resize > 0x10000)
-            *(uint32_t *)(input + 0x7C) = resize & 0xFFFF;
-
-        /* Stamp data region */
+        /* Stamp data region with CORRUPT! */
         for (int j = 0x84; j < 4096 - 7; j += 8)
             memcpy(input + j, "CORRUPT!", 8);
 
-        if (attempt % 100 == 0) {
-            char line[64];
-            snprintf(line, sizeof(line), "attempt=%d\n", attempt);
-            if (logfd >= 0) { write(logfd, line, strlen(line)); fcntl(logfd, F_FULLFSYNC); }
+        /* Log attempt number + first 128 bytes + offset 0x7C value */
+        {
+            char line[512];
+            uint32_t resize = *(uint32_t *)(input + 0x7C);
+            int len = snprintf(line, sizeof(line),
+                "attempt=%d resize=0x%08x hex=", attempt, resize);
+            for (int b = 0; b < 128; b++)
+                len += snprintf(line + len, sizeof(line) - len, "%02x", input[b]);
+            len += snprintf(line + len, sizeof(line) - len, "\n");
+            if (logfd >= 0) { write(logfd, line, len); fcntl(logfd, F_FULLFSYNC); }
+        }
+
+        /* Also save full 4096-byte input for exact replay */
+        if (inputfd >= 0) {
+            uint32_t marker = attempt;
+            write(inputfd, &marker, 4);
+            write(inputfd, input, 4096);
+            fcntl(inputfd, F_FULLFSYNC);
         }
 
         size_t outsz = sizeof(output);
