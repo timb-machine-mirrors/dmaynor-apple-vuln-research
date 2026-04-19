@@ -1,0 +1,92 @@
+# V-047 Assembly-Level Root Cause — Zone Boundary Mismatch
+
+**Date:** 2026-04-19
+**Source:** objdump of extracted AppleJPEGDriver 7.7.9 arm64e
+
+## The Exact Bug (ARM64 Assembly)
+
+At `startDecoderExt + 0x144` (address `fffffe00095c5d40`):
+
+```asm
+; w9 = *(uint32*)(input + 0x7C)    — attacker-controlled size
+; x8 = *(long*)(input + 0x30)      — IOSurface mode flag
+
+ldr   w9, [x19, #0x7c]          ; read size from user input
+str   w9, [x21, #0x3a0]         ; store in request object
+
+cbz   x8, safe_path             ; if +0x30 == 0, skip (safe path)
+
+lsr   x1, x9, #2               ; num_elements = size >> 2
+add   x0, x21, #0x3d8           ; &request->vector
+bl    vector::resize             ; alloc = num_elements * 4 bytes
+                                 ; BUT: kalloc may give LESS
+
+ldr   w8, [x21, #0x3a0]         ; RELOAD original size (not alloc size!)
+ldr   x23, [x21, #0x3d8]        ; vector begin
+ldr   x25, [x21, #0x3e8]        ; vector capacity
+
+and   x24, x8, #0xfffffffc      ; copy_size = original_size & ~3
+cmp   w8, #4
+b.lo  skip_copy
+; SOURCE: input + 0x84 (attacker data)
+; DEST:   vector begin (kernel heap)
+; SIZE:   copy_size (from original input, NOT allocation size)
+bl    _memmove                  ; >>> OVERFLOW HERE <<<
+
+; BOUNDS CHECK — AFTER THE COPY
+sub   x8, x25, x23              ; capacity - begin
+cmp   x8, x24                   ; >= copy_size?
+b.ge  ok
+brk   #0x800                    ; trap (but heap already corrupted)
+```
+
+## Why It Overflows
+
+The kernel zone allocator (`kalloc`) allocates in fixed-size buckets:
+- kalloc.64, kalloc.128, kalloc.256, ..., kalloc.4096, kalloc.6144, kalloc.8192, ...
+
+When `vector::resize(N)` requests N×4 bytes, the allocator gives the
+**smallest bucket that fits**. If N×4 exceeds the bucket size by even
+1 byte, the allocation comes from the NEXT bucket — but the copy uses
+the ORIGINAL size, not the bucket size.
+
+### Example Overflow
+
+```
+input+0x7C = 0x1804  (6148)
+resize(0x1804 >> 2) = resize(0x601) → requests 0x1804 bytes (6148)
+kalloc.6144 bucket gives 6144 bytes (bucket max)
+memmove copies 6148 bytes into 6144-byte buffer
+>>> 4 bytes overflow into adjacent object <<<
+```
+
+### Controlling the Overflow Size
+
+| input+0x7C | resize(val>>2) | Requested | kalloc Zone | Given | Overflow |
+|------------|---------------|-----------|-------------|-------|----------|
+| 0x0100 | resize(64) | 256 | kalloc.256 | 256 | 0 |
+| 0x0104 | resize(65) | 260 | kalloc.288? | varies | 0-4 |
+| 0x1800 | resize(1536) | 6144 | kalloc.6144 | 6144 | 0 |
+| 0x1804 | resize(1537) | 6148 | kalloc.6144 | 6144 | **4** |
+| 0x1808 | resize(1538) | 6152 | kalloc.6144 | 6144 | **8** |
+| 0x2000 | resize(2048) | 8192 | kalloc.8192 | 8192 | 0 |
+| 0x2004 | resize(2049) | 8196 | kalloc.8192 | 8192 | **4** |
+
+The overflow size = `(input+0x7C & ~3) - kalloc_zone_capacity`.
+
+## Deterministic OOB Values
+
+To trigger a controlled 4-byte overflow in kalloc.6144:
+```
+input+0x7C = 0x1804
+```
+
+To trigger a controlled 4-byte overflow in kalloc.4096:
+```
+input+0x7C = 0x1004
+```
+
+The attacker controls:
+1. **Which zone** the allocation lands in (via +0x7C value range)
+2. **How many bytes overflow** (via +0x7C exceeding zone boundary)
+3. **What data overflows** (via +0x84 content — "CORRUPT!" confirmed in registers)
