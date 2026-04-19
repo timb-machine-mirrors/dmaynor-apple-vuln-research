@@ -1,0 +1,53 @@
+id: V-047
+slug: applejpegdriver-deterministic-kernel-panic
+title: AppleJPEGDriver deterministic kernel panic
+status: active
+
+verification_state: manually_verified
+exploitability_state: poc_reproduced
+disclosure_state: internal
+severity_current: critical
+
+severity_history:
+  - date: 2026-04-15
+    value: critical
+    reason: deterministic kernel panic from unprivileged process with working PoC
+
+cross_platform: true
+platforms:
+  - macOS 26.4.1
+  - Apple Silicon family
+chips:
+  - t8140
+components:
+  - AppleJPEGDriver
+  - IOKit UserClient
+primitives:
+  - kernel_panic
+  - local_dos
+  - unprivileged_iokit
+tags:
+  - kernel
+  - jpeg
+  - iokit
+  - poc
+
+finding_path: findings/os/V-047-applejpegdriver-kernel-panic.md
+report_paths:
+  - reports/V-047-AppleJPEGDriver-PoC/v047_deterministic_poc.m
+artifact_paths:
+  - artifacts/crash-triage/panic-full-2026-04-15-173311.0002.panic
+tool_paths: []
+related_findings: []
+
+summary: >
+  AppleJPEGDriver can be opened from an unprivileged process and triggered
+  into a deterministic kernel panic via crafted struct input. The PoC is
+  concrete and the finding is already beyond surface mapping.
+
+next_actions:
+  - Formalize report package if not already submitted
+  - Add selector/input minimization results to canonical record when available
+notes: >
+  This record exists so future state changes do not have to be inferred
+  from PROGRESS.md timeline entries.
