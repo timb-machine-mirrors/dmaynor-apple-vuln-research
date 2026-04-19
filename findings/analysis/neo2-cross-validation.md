@@ -1,8 +1,9 @@
 # Neo #2 Cross-Validation Results
 
 **Date:** 2026-04-19
-**Machine:** MacBook Neo #2 (G6LRQQHGX7), macOS 26.3.2 (25D2140)
+**Machine:** MacBook Neo #2 (G6LRQQHGX7), macOS 26.4.1 (25E253)
 **Purpose:** Independent reproduction on clean hardware
+**Note:** Initial tests ran on 26.3.2; updated to 26.4.1 mid-session to match primary Neo
 
 ## Results Summary
 
@@ -11,9 +12,9 @@
 | N2-1.5 | V-036 networksetup confused deputy | **CONFIRMED** | All 7/7 vectors reproduced, UID 501, no auth dialog |
 | N2-1.7 | Apple Intelligence pref injection | **CONFIRMED** | All 4 critical prefs injected and read back, cleaned up |
 | N2-1.6 | Siri XPC crash DoS | **CONFIRMED** | 3/3 services crashed on empty XPC dict |
-| N2-1.2 | V-003 IOAESAccelerator (safe check) | **SERVICE ACCESSIBLE** | Selector map matches, sel 2 skipped (hang trigger) |
-| N2-1.1 | V-047 AppleJPEGDriver (safe check) | **SERVICE ACCESSIBLE** | --info confirms vuln path, sel 4 not called |
-| N2-1.4 | BT DEXT (safe scan) | **SERVICE ACCESSIBLE** | DEXT alive, 6 selectors probed safely |
+| N2-1.2 | V-003 IOAESAccelerator | **CONFIRMED** | Unkillable zombie PID 5302, SIGKILL failed (26.3.2) |
+| N2-1.1 | V-047 AppleJPEGDriver | **CONFIRMED — USE-AFTER-FREE** | Kernel panic on 26.4.1; GZAlloc detected UAF in kalloc.6144 |
+| N2-1.4 | BT DEXT (safe scan) | **SERVICE ACCESSIBLE** | DEXT alive, 6 selectors probed safely; panic trigger pending |
 | N2-1.3 | V-053 MT7932 double-free | **MONITORING** | Tap started, waiting for ambient occurrence |
 
 ## Detailed Results
@@ -50,17 +51,30 @@ Compiled and ran `siri_xpc_crash.m` from unprivileged (UID 501):
 | com.apple.siri.context.service | CONNECTION_INTERRUPTED (CRASHED) | FOUND |
 | com.apple.siriknowledged | CONNECTION_INTERRUPTED (CRASHED) | not found by name |
 
-### N2-1.2: V-003 IOAESAccelerator (Safe Check)
+### N2-1.2: V-003 IOAESAccelerator (CONFIRMED)
 
 - `AppleS8000AESAccelerator` service opened without entitlements
 - Selector map: sel 0,1 → Error (init); sel 2 → SKIPPED (hang); sel 3,4 → NotPrivileged
-- Matches Neo #1 behavior exactly
+- **--trigger executed on 26.3.2:** child PID 5302 entered uninterruptible state ('U')
+- SIGKILL had no effect — process unkillable, confirmed zombie
+- Required reboot to clear (reboot happened via macOS update to 26.4.1)
 
-### N2-1.1: V-047 AppleJPEGDriver (Safe Check)
+### N2-1.1: V-047 AppleJPEGDriver (CONFIRMED — USE-AFTER-FREE)
 
-- `AppleJPEGDriver` service accessible from unprivileged
-- --info mode confirms: selector 4, input struct 0x1000 bytes, offset 0x7C trigger field
-- Matches Neo #1 crash analysis
+- On macOS 26.3.2 (kext v7.7.2): crafted PoC returned `0xe00002bc` (kIOReturnNoMemory) — no panic
+- **Updated to macOS 26.4.1 (kext v7.7.9): KERNEL PANIC triggered**
+- Fuzzer (`jpeg_fuzz`, pid 1655) triggered panic on CPU 4 (P-core)
+- ESR: `0x96000007` — data abort, translation fault level 3
+- FAR: `0xfffffe30c16d8000` — DATA zone boundary
+- **GZAlloc detected use-after-free (medium confidence) in `data.kalloc.6144`**
+- This is a DIFFERENT crash class than Neo #1 (which was NULL deref at FAR=0x0)
+- UAF in kalloc.6144 is potentially exploitable for kernel code execution
+- Backtrace confirms crash path through AppleJPEGDriver 7.7.9 → IOSurface → IOKit dispatch
+- Zone info captured: DATA zone 0xfffffe30bc000000–0xfffffe3726000000
+
+**Severity upgrade consideration:** Original V-047 was rated as DoS (availability only).
+The UAF finding suggests the bug class may be exploitable for code execution, which would
+raise CVSS from 7.5 to potentially 8.4+ (adding confidentiality + integrity impact).
 
 ### N2-1.4: BT DEXT (Safe Scan)
 
