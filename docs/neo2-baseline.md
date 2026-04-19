@@ -17,15 +17,15 @@
 | Hardware UUID | 6A03FF7B-50D8-5166-912C-371974A440E9 |
 | Provisioning UDID | 00008140-000159C61E08801C |
 | Activation Lock | Enabled |
-| System Firmware | 13822.81.10 |
-| OS Loader | 13822.81.10 |
+| System Firmware | 18000.101.7 |
+| OS Loader | 18000.101.7 |
 
 ## Software State
 
 | Field | Value |
 |-------|-------|
-| macOS Version | 26.3.2 (25D2140) |
-| Kernel | Darwin 25.3.0 (xnu-12377.91.3~2/RELEASE_ARM64_T8140) |
+| macOS Version | 26.4.1 (25E253) |
+| Kernel | Darwin 25.4.0 (xnu-12377.101.15~1/RELEASE_ARM64_T8140) |
 | SIP | Enabled |
 | Boot Args | (none set) |
 | Boot Mode | Normal |
@@ -64,7 +64,7 @@ disk3 (APFS container, 245.1 GB):
 
 | Interface | Type | Details |
 |-----------|------|---------|
-| en0 | Wi-Fi (AirPort) | 10.10.10.85 via DHCP |
+| en0 | Wi-Fi (AirPort) | 10.10.10.85 via DHCP (post-26.4.1 update) |
 | en1 | Ethernet | DHCP (no link at baseline) |
 
 ## Comparison to Primary Neo
@@ -74,9 +74,9 @@ Both units are identical hardware (Mac17,5, A18 Pro t8140, 8 GB, 256 GB SSD).
 | Property | Neo #1 (Primary) | Neo #2 (Sacrificial) |
 |----------|-------------------|----------------------|
 | Serial | (see primary baseline) | G6LRQQHGX7 |
-| macOS | 26.3.2 (25D2140) | 26.3.2 (25D2140) |
-| Kernel | xnu-12377.91.3~2 | xnu-12377.91.3~2 |
-| Firmware | 13822.81.10 | 13822.81.10 |
+| macOS | 26.4.1 (25E253) | 26.4.1 (25E253) |
+| Kernel | xnu-12377.101.15~1 | xnu-12377.101.15~1 |
+| Firmware | 18000.101.7 | 18000.101.7 |
 | SIP | Enabled | Enabled |
 | Role | Safe research only | Destructive/hardware OK |
 
