@@ -1,0 +1,52 @@
+id: V-006
+slug: apple-intelligence-preference-injection
+title: Apple Intelligence Preference Injection — Runtime Consumed, Zero Validation
+status: active
+
+verification_state: manually_verified
+exploitability_state: primitive_confirmed
+disclosure_state: reported
+severity_current: high
+
+severity_history:
+  - date: 2026-03-14
+    value: high
+    reason: preference injection and runtime consumption manually verified; reported to Apple
+
+cross_platform: true
+platforms:
+  - macOS Apple Intelligence-capable systems
+  - related Apple Intelligence-capable platforms
+chips: []
+components:
+  - intelligenceflowd
+  - Apple Intelligence preference domains
+  - NSUserDefaults / CFPreferences consumption path
+primitives:
+  - preference_injection
+  - safety_bypass
+  - inference_redirection
+tags:
+  - apple-intelligence
+  - prefs
+  - ai
+  - safety
+
+finding_path: findings/analysis/vulnerability-catalog.md
+report_paths: []
+artifact_paths: []
+tool_paths:
+  - tools/custom/intelligence-probe/intel_safety_bypass
+related_findings: []
+
+summary: >
+  Apple Intelligence preference values are consumed at runtime with zero
+  integrity validation, enabling safety-control bypasses and related
+  planner/inference manipulation from a non-sandboxed local process.
+
+next_actions:
+  - Decide whether end-to-end chain testing changes exploitability_state
+  - Replace summary-only status mentions with references to this record
+notes: >
+  This record intentionally distinguishes manual verification of the
+  primitive from any stronger claim about end-to-end autonomous misuse.
