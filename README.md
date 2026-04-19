@@ -48,7 +48,7 @@ tools/             — Custom tools and tool registry
 docs/              — Design docs, specs, research plans
 scripts/           — Automation and orchestration scripts
 findings-air-m5/   — Parallel findings track for M5 Air baseline
-baseline-26.4.1-*/ — Baseline capture snapshots and comparison artifacts
+baseline-26.4.1-YYYYMMDD_HHMMSS/ — Timestamped baseline capture snapshots and comparison artifacts
 ```
 
 State files:
