@@ -1,9 +1,16 @@
-# KDP over WiFi is effectively broken on MacBook Neo (A18 Pro + MT7932)
+# KDP is architecturally unreachable on MacBook Neo (A18 Pro)
 
-**Date:** 2026-04-19
+**Date:** 2026-04-19 (updated with DriverKit root cause same day)
 **Target:** MacBook Neo #2 (Mac17,5, A18 Pro t8140)
 **macOS:** 26.4.1 (25E253)
 **Severity:** Research blocker / platform observation
+
+**TL;DR:** Interactive KDP kernel debugging is impossible on MacBook Neo
+without Apple-internal hardware. Not fixable by swapping network interfaces.
+Both WiFi (MT7932) and third-party USB-C Ethernet dongles use DriverKit
+(userspace) drivers, which freeze when the kernel halts for KDP. The Neo
+has no Thunderbolt, so Apple's TB-native in-kernel Ethernet drivers are
+unavailable. Must use passive `.panic` file capture instead.
 
 ## Summary
 
@@ -81,12 +88,98 @@ The MacBook Neo has **no Thunderbolt** — USB-C is backed by Synopsys DWC3
 
 Confirmed via `ioreg -p IOUSB` and `ifconfig -a` across multiple replug cycles.
 
+## USB-C Ethernet dongle ALSO does not work
+
+Tested with a Realtek RTL8153-based USB-C→Gigabit Ethernet adapter:
+
+| Layer | Neo #1 | Neo #2 |
+|-------|--------|--------|
+| Dongle (identical model) | en5 @ 192.168.100.10/16 | en2 @ 192.168.100.20/16 |
+| Link state | UP, 1000baseT full-duplex | UP |
+| Ping latency (normal) | 1.1ms | 1.1ms |
+| SSH works | yes | yes |
+| KDP works | **NO** | **NO** |
+
+Boot-args set on Neo #2: `debug=0x144 kdp_match_name=en2 -v`.
+
+When kernel panics / halts for KDP, Wireshark on Neo #1 shows **ARP
+"Who-has 192.168.100.20" requests going unanswered**. The dongle's
+MAC is in the ARP cache, ping fails, kdp-remote returns `KDP_REATTACH
+failed`. This is distinct from the "total silence" pattern seen with
+the MT7932 WiFi — ARP reaches the dongle, but the dongle's driver
+cannot reply.
+
+## Root cause: DriverKit userspace drivers
+
+Every third-party USB-to-Ethernet adapter on Apple Silicon runs via
+**DriverKit** — Apple's mandatory sandboxed userspace driver framework.
+For our specific Realtek dongle:
+
+```
+$ kmutil showloaded | grep realtek
+com.apple.driver.usb.realtek8153patcher (5.0.0)  # chipset patcher
+com.apple.iokit.IOUserEthernet (1.0.1)           # generic user-ethernet shim
+```
+
+`IOUserEthernet` is the giveaway — "User" means DriverKit userspace
+driver. The actual packet TX/RX path is:
+
+```
+kernel → IOUserEthernet (DriverKit shim) → userspace DEXT process → USB bus → wire
+```
+
+When the kernel halts at `debug=0x144`, the DriverKit process also
+stops scheduling (userspace can't run while the kernel is in debug
+halt). ARP replies and KDP packets never get sent. The in-kernel ARP
+responder that KDP relies on is only useful when there's an in-kernel
+driver to actually transmit — there isn't.
+
+## WiFi hits the same wall
+
+MT7932 WiFi is also a DriverKit driver:
+```
+MTK_driverkit-290.14 + test-driver entitlement (see Report #2)
+```
+
+So neither WiFi (MT7932/DEXT) nor Ethernet (Realtek/DEXT) can carry
+KDP on Neo, for the same architectural reason.
+
+## What WOULD work (but isn't available on Neo)
+
+- **Apple Thunderbolt Ethernet adapter** — uses in-kernel
+  `AppleThunderboltIPDriver`. But Neo has no Thunderbolt.
+- **Built-in Ethernet on some Macs (Mac Studio, Mac Pro)** — in-kernel
+  driver. Neo doesn't have built-in Ethernet.
+- **KanziCable** — Apple-internal serial debug over USB-C. Not
+  publicly available.
+- **Internal UART-1** (`/dev/cu.debug-console` on AppleSamsungSerial)
+  — accessible only via board-level probe of test points.
+
+## Conclusion: KDP is structurally impossible on Neo without Apple internals
+
+The MacBook Neo (first A-series Mac laptop) has a specific combination
+of constraints that makes interactive kernel debugging impossible for
+public researchers:
+
+1. No Thunderbolt → no Apple in-kernel Ethernet path
+2. No built-in Ethernet → no motherboard in-kernel Ethernet path
+3. Any USB or WiFi network interface uses DriverKit → userspace
+   driver freezes with kernel
+4. Apple Silicon boot process locks NVRAM boot-args behind SIP →
+   can modify args, but they can't enable anything that bypasses (3)
+
+This is a platform-wide regression for research. Older Intel MacBooks
+had gigabit Ethernet with in-kernel drivers that made KDP trivial;
+the Neo's form factor and SoC choices eliminate that.
+
 ## Only reliable paths
 
-1. **USB-C → Ethernet adapter** (external dongle): creates `en1` that
-   doesn't depend on MT7932. Set `kdp_match_name=en1`. Expected to work.
+1. **~~USB-C → Ethernet adapter~~** (external dongle): **TESTED, DOES
+   NOT WORK.** See "USB-C Ethernet dongle ALSO does not work" section
+   below. DriverKit userspace driver freezes with kernel halt.
 2. **Passive `.panic` file capture**: kernel writes panic log to
-   `/Library/Logs/DiagnosticReports/` on reboot. No KDP required.
+   `/Library/Logs/DiagnosticReports/` on reboot. No KDP required. This
+   is what we'll use.
 3. **Internal UART-1 debug console** (`AppleSamsungSerial` on
    `uart-1,samsung`, exposed as `/dev/cu.debug-console`): accessible
    only via board-level probing (test points on logic board). Future

@@ -3,7 +3,7 @@
 # Run when Neo #2 has panicked (halted by debug=0x144)
 set -e
 
-NEO2=10.10.10.85
+NEO2=192.168.100.20  # Neo #2 via direct Ethernet (en2 on Neo #2 <-> en5 on Neo #1, static)
 KC=/Users/dmaynor/code/apple-vuln-research/artifacts/kernelcache-25E253-arm64e.macho
 
 echo "=== KDP attach to Neo #2 (${NEO2}) ==="
