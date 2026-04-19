@@ -74,6 +74,33 @@ memmove copies 6148 bytes into 6144-byte buffer
 
 The overflow size = `(input+0x7C & ~3) - kalloc_zone_capacity`.
 
+## UPDATE: Crash Path Analysis
+
+The crash PC at kext+0xb364 is actually in the **cleanup path** (IOFreeTypeImpl)
+after `queue_io_gated` returns. The OOB does not happen in the vector::resize +
+memmove code shown above — that path requires specific +0x7C values to overflow.
+
+The actual OOB happens deeper in the call chain:
+```
+startEncoderExt → queue_io_gated → setupBuffersForCoding_gated
+  → doRestOfBufferSetupForEncode_gated
+```
+
+When `+0x30` is a non-zero invalid value (not a real IOSurface ID), the driver's
+internal state becomes inconsistent between the IOSurface dimensions and the
+DMA buffer setup. The OOB occurs during buffer preparation, not during the
+scan data vector copy.
+
+This means the OOB is triggered by:
+1. Setting +0x30 to any non-zero value (enters IOSurface mode)
+2. No valid IOSurface exists with that ID
+3. Driver proceeds with inconsistent buffer state
+4. Buffer operation overflows during encode/decode setup
+
+The vector::resize + memmove path (controlled by +0x7C) is a SEPARATE overflow
+that requires +0x7C values crossing kalloc zone boundaries. Both are valid OOB
+vectors, but the +0x30=1 deterministic trigger uses the IOSurface mismatch path.
+
 ## Deterministic OOB Values
 
 To trigger a controlled 4-byte overflow in kalloc.6144:
