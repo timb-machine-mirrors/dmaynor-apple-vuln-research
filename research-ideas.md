@@ -624,11 +624,12 @@ Document any regression.
 
 ## IDEA-006: Dig frame type 0x01 handler by disassembly
 
-- **Status:** PENDING
+- **Status:** ACTIVE
 - **Priority:** LOW
 - **Iterations:** 0
 - **Max iterations:** 2
 - **Created:** 2026-04-21
+- **Last-run:** 2026-04-21
 - **Context:** Phase 4 confirmed frame type 0x01 is silently handled
   pre-trust across 8 payload variants. Most likely benign (keepalive), but
   worth a quick disassembly pass to confirm. Not a fuzzing target; a
