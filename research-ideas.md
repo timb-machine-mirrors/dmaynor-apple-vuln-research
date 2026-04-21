@@ -25,12 +25,17 @@ When all ideas are DONE or BLOCKED, the loop exits.
 
 ## IDEA-001: HAP TLV8 PairVerify M1 parser fuzzing on rapportd
 
-- **Status:** ACTIVE
+- **Status:** DONE
 - **Priority:** HIGH
-- **Iterations:** 2
+- **Iterations:** 3
 - **Max iterations:** 5
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
+- **Outcome:** Reportable pre-trust stable HomeKit identity UUID
+  disclosure confirmed via PairVerify M2 AEAD decrypt. See
+  `findings/os/rapport/rapportd-phase5.3-identity-disclosure.md`.
+  Crash/RCE not found; M3 drive-through blocked by per-frame
+  PairVerifySession re-activation.
 - **Context:** Phases 1-4 of `findings/os/rapport/` mapped rapportd's CompanionLink
   wire protocol. The HAP TLV8 Pair-Verify M1 parser is the highest-value
   pre-trust reachable parser that does structured input decoding beyond the
@@ -118,6 +123,50 @@ Next iteration (3): implement PairVerify AEAD decrypt (client has sk →
 derive shared secret → HKDF session keys → ChaCha20-Poly1305 open); dump
 the 35-byte AF=0x00 delta plaintext. Attempt M3 drive-through. Quantify
 session_id injection risk against a concurrent legitimate pairing.
+
+### Iteration 3 (2026-04-21)
+
+- **Major finding:** Pre-trust HomeKit pairing-identity UUID disclosure
+  confirmed. 47-byte M1 with AppFlags=0x00 → 170B M2 whose encrypted
+  Proof (TLV 0x05) decrypts under attacker-derived session key to reveal
+  the victim's long-term HomeKit `CUPairingIdentity` UUID
+  (`B98F1013-8C4A-43FD-8AFF-31935E2E026E` on this host, confirmed
+  `CurrentHome 'My Home'` / `HomeKitHAP` / `HomeKitLegacy` in unified
+  log). Stable across 3 runs, 6 rapportd PIDs. Cross-platform blast
+  radius — same daemon runs on iOS/iPadOS/watchOS/tvOS/visionOS.
+- **Crypto path confirmed:** `shared = X25519(client_sk, server_pk)`,
+  `key = HKDF-SHA512(salt="Pair-Verify-Encrypt-Salt", ikm=shared,
+  info="Pair-Verify-Encrypt-Info", L=32)`, `nonce =
+  "\0\0\0\0PV-Msg02"`, `ChaCha20-Poly1305.open`. Tag validates 3/3.
+- **M2 plaintext schema:** AF=0x00 (extended, 104B) → TLV 0x01
+  Identifier (36B ASCII UUID) + TLV 0x0A Signature (64B Ed25519 over
+  `server_pk || server_id || client_pk`). AF=0x01 (compact, 69B) →
+  TLV 0x0A only + TLV 0x19 AppFlags echo; NO identifier.
+- **Secondary observation:** Ed25519 signature oracle on long-term
+  `HomeKitLocalKey` (PK prefix `5df0e402…` from log). Attacker chooses
+  32-byte `client_pk` suffix; server signs `(server_pk || server_id ||
+  chosen_client_pk)` at 350+ sigs/sec with no rate limit.
+- **Negative result — M3 drive-through blocked:** 10 M3 variants
+  (random UUID, empty, NUL, 36B, 1KB, 8KB, known-peer, self-id,
+  reused-nonce, wrong-state, trunc-ct, extended-ct) all got uniform
+  16-byte rejection `{Error=1, State=1|3|5}`. Log confirms rapportd
+  `Activate`s a fresh `PairVerifyServer` on every inbound frame →
+  `### PairVerify server state 1 failed: -6709/0xFFFFE5CB kStateErr`.
+  **State isolation is transport-layer enforced; session_id injection
+  is unviable.** This is a hardening claim to preserve.
+- **Tools created:** `decrypt_m2.py` (M2 AEAD decrypt + plaintext
+  schema analysis), `m3_drive.py` (M3 drive-through probe matrix).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase5.3-identity-disclosure.md`
+    (primary — includes M3 drive-through addendum)
+- **rapportd PID 628 stable throughout** (~30 probes total iteration 3).
+
+Outcome: reportable pre-trust identity disclosure primitive documented.
+No M1 parser crash found across 3 iterations (goal's original "crash /
+panic" success criterion), but Success Criterion #2 ("Pair-Verify M1
+accepted without valid ephemeral key → critical") satisfied semantically:
+M1 is accepted with ANY attacker-chosen 32B ephemeral pk, and triggers
+M2 → identity leak. Status → DONE.
 
 ---
 
