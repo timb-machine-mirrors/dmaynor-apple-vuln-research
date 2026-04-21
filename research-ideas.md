@@ -174,7 +174,7 @@ M2 → identity leak. Status → DONE.
 
 - **Status:** ACTIVE
 - **Priority:** HIGH
-- **Iterations:** 2
+- **Iterations:** 3
 - **Max iterations:** 4
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
@@ -262,6 +262,63 @@ Next iteration (3): trigger analysis. Options:
    hardware (allowed per CLAUDE.md — authorized R&D) to observe
    `_appSvcPrePair._tcp` advertisement briefly and snapshot the wire
    format. No LAN traffic — 127.0.0.1 only.
+
+### Iteration 3 (2026-04-21)
+
+- **Major primitive — `com.apple.rapport` preference-injection surface
+  confirmed.** Sandbox profile `com.apple.rapportd.sb` grants rapportd
+  `user-preference-read user-preference-write` on `com.apple.rapport`.
+  Any unprivileged non-sandboxed process running as the logged-in user
+  (uid 501) can cross-process write arbitrary keys into
+  `~/Library/Preferences/com.apple.rapport.plist`. Marker-key probe
+  confirmed: cfprefsd accepted the write, plist mtime advanced,
+  readback round-tripped, cleanup succeeded. This is the same
+  macOS cross-process preference-injection pattern that turned
+  `disableToolBoxAllowList` into a reportable bug on
+  `intelligenceflowd`.
+- **66 injectable `_pref*` ivars enumerated from rapportd's Obj-C
+  metadata.** 10 of them have their exact NSUserDefaults key string
+  directly confirmed in the `__cstring` section: `xpcMatchingTestMode`,
+  `ignoreCompanionLinkChecks`, `ignoreRemoteDisplayChecks`,
+  `hasAppleTVForce`, `hasMacForce`, `hasHomePodForce`, `hasiPadForce`,
+  `hasRealityDeviceForce`, `isSignedInForce`, `applyNoiWiFiToUSB`.
+  Highest-value unconfirmed candidates (by ivar name):
+  `_prefAllowPairingServer` (directly addresses iteration 2 blocker if
+  it enables the `_appSvcPrePair._tcp` listener from an unprivileged
+  write), `_prefDisableSelfIdentityRolling` (freezes the Phase 5.3
+  UUID leak into a persistent fingerprint), `_prefMeDeviceIsMeOverride`
+  (local-device identity spoof).
+- **Confused-deputy scan complete.** 17 running process paths hold
+  `com.apple.rapport.Client` and/or `PairingManager.{Read,Write,
+  RemovePeer,HomeKit}`. Notables: **Safari** (web-reachable renderer
+  with `PairingManager.Read/Write/RemovePeer` + shared-preference
+  read-write), **ControlCenter** (`rapport.Client` + all PairingManager
+  + shared-preference read-only), `mediaremoted`, `AirPlayXPCHelper`,
+  `akd`, `AMPDeviceDiscoveryAgent`, `homed`, `sharingd`. Each is a
+  candidate confused-deputy for `savePairedPeer:options:` or
+  `getPairingIdentity:` XPC forwarding.
+- **Xref dead-end (non-blocking):** tried to find disassembly xrefs
+  from the string-address `0x1001895dd` (xpcMatchingTestMode) and its
+  peers into rapportd code. Binary lacks `__DATA,__cfstring`, so the
+  classic `adrp+add` to CFString-body pattern doesn't apply. Obj-C
+  messages likely build NSStrings via `[NSString stringWithUTF8String:]`
+  or via literal pool symbol-resolution paths that annotate via
+  `__objc_methname`. Not worth burning a whole iteration on; the
+  primitive is confirmed via runtime write/read.
+- **What we did NOT do (intentionally):** flip any real rapportd knob
+  (`xpcMatchingTestMode`, `hasMacForce`, `ignoreCompanionLinkChecks`,
+  etc.) on a production machine. Reserved for Neo #2 destructive-test
+  unit per `memory/project_second_neo.md`.
+- **Tools created:**
+  - `tools/custom/rapport-probe/pref_audit.sh` (read-only sandbox grant
+    + 66-ivar audit).
+  - `tools/custom/rapport-probe/pref_inject_probe.sh` (marker-key
+    write probe; self-cleaning).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase6.3-preference-injection-primitive.md`
+    (primary — includes 10-confirmed-key table, 17-holder confused-deputy
+    list, and 2-step chain plan).
+- **rapportd PID 628 stable** throughout (no flipping, only marker write).
 
 ### Iteration 1 (2026-04-21)
 

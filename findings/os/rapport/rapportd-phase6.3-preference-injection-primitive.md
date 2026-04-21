@@ -236,6 +236,34 @@ Either chain requires the "what does the key actually do" confirmation
 step (option A above) — not dangerous on its own, just a disassembly
 grind.
 
+## Confused-deputy scan (iteration 2 option b — fast pass)
+
+17 live, running process paths hold `com.apple.rapport.Client` and/or
+`PairingManager.{Read,Write,RemovePeer,HomeKit}`. Full list in
+`artifacts/rapport/iter-idea002-3-pref-audit/rapport_client_holders.txt`.
+The interesting ones for confused-deputy / preference-injection chaining:
+
+| Process | Entitlements of note | Chain candidate? |
+|---|---|---|
+| **Safari** (`Safari.app`) | `PairingManager.Read/Write/RemovePeer` + `shared-preference.read-write` | Yes — web-reachable renderer process with PairingManager write. Worth a separate IDEA. |
+| **ControlCenter** | `rapport.Client` + `PairingManager.{Read,Write,HomeKit}` + `shared-preference.read-only` | Yes — accepts user click events that may translate to PairingManager writes. |
+| `mediaremoted` | `PairingManager.{Read,Write,RemovePeer}` + `rapport.SessionPaired` + `shared-preference.read-write` | Indirect — handles media remote discovery. |
+| `AirPlayXPCHelper` | `PairingManager.{Read,Write,HomeKit}` + `rapport.Client` | Direct pairing broker. |
+| `akd` (AuthKit) | `PairingManager.{Read,Write}` + `shared-preference.read-write` | AppleID-integrated — mainline pair. |
+| `AMPDeviceDiscoveryAgent` | `PairingManager.{Read,Write,RemovePeer}` | iTunes/iOS device pairing broker. |
+| `homed` | `PairingManager.{Read,HomeKit}` + `rapport.Client` | HomeKit-centric reader — read-only on PairingManager, less direct write. |
+| `locationd` / `milod` / `accountsd` / `itunescloudd` / `diagnosticextensionsd` / `sharingd` / `WiFiAgent` | various subsets | Minor. |
+
+**Observation.** Not one of these processes is sandboxed in a way that
+would block them from writing `com.apple.rapport` — they're all running
+in the user session. But that's not the main lever. The chaining lever
+is: if any of them have an XPC protocol that forwards attacker-influenced
+data through a `PairingManager.savePairedPeer:` or
+`CUPairingDaemon.savePairedPeer:options:` call (the XPC method we
+enumerated in iteration 2), it's an unauthorized-pairing insertion
+chain. A focused audit of any one of these daemons' client-facing XPC
+interfaces would be a new IDEA worth queuing.
+
 ## Cross-platform note
 
 Same daemon (rapportd, CoreUtils framework, same sandbox profile text)
