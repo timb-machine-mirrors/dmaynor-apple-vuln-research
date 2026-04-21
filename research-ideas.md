@@ -444,17 +444,29 @@ distributed-actor invocation codec bit-level.
 
 ## IDEA-003: LargeReceivePairVerify parser (>16 KiB pre-trust reach)
 
-- **Status:** ACTIVE
+- **Status:** DONE
 - **Priority:** MEDIUM
-- **Iterations:** 1
+- **Iterations:** 2
 - **Max iterations:** 3
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
-- **Context:** Phase 4 found `LargeReceivePairVerify` symbol in rapportd —
-  a PairVerify variant that accepts bodies larger than the normal 16 KiB
-  dispatch cap. `LargeReceivePairVerify` is likely how cert chains get
-  delivered in AppleID-flavored PairVerify. Reachable pre-trust via the
-  Large Frame path (len ≥ ~8 MiB).
+- **Outcome:** Thesis refuted. `LargeReceivePairVerify` is the enum-
+  string for RPAutoBugCapture issue type 5 (context
+  `receivePairVerifyHeader`), not a parser path. No >16 KiB pre-trust
+  PairVerify reach exists. PairVerify body cap is exactly 16384 bytes;
+  oversize bodies are silently dropped AND fire type-5 telemetry on
+  retail devices (≈1 report / 5s rate-limit). Findings preserved in
+  `findings/os/rapport/rapportd-phase7-largereceive-refutation.md`.
+  Parallel side-discovery: ftype 0x0A PreAuthRequest unauth version
+  fingerprinting — see
+  `findings/os/rapport/rapportd-phase7-preauth-frame-discovery.md`.
+- **Context:** Phase 4 found `LargeReceivePairVerify` symbol in rapportd
+  and assumed it was a PairVerify variant that accepts >16 KiB cert
+  chains. Iteration 2 binary analysis + active probing proved it is
+  the 6th entry in a 6-string enum (index 0=Unknown, 1=Assertion,
+  2=Stale-Client, 3=LargeSend, 4=LargeReceive, 5=LargeReceivePairVerify)
+  passed as `issueType` to
+  `-[RPAutoBugCapture reportIssueOfType:issueContext:processName:...]`.
 
 ### Goal
 
@@ -466,6 +478,63 @@ malformed DER, chains that loop, etc.).
 
 - Cert-parse crash / OOB read → critical (pre-trust reachable bug)
 - 3 iterations without reaching the parser → DONE
+
+### Iteration 2 (2026-04-21)
+
+- **Thesis refuted.** Binary analysis confirmed `LargeReceivePairVerify`
+  is string index 5 in a 6-entry enum of RPAutoBugCapture issue-type
+  names (`0=Unknown, 1=Assertion, 2=Stale-Client, 3=LargeSend,
+  4=LargeReceive, 5=LargeReceivePairVerify`). The enum appears twice
+  in __TEXT at file offsets 0x1a64bb and 0x3bb41f. Format string
+  consumer: `Failed to report issue of type %d (context %@) for process
+  %@: error %@ (%@)`. Log evidence shows type 4 pairs with context
+  `receiveFrameHeader` (top-level oversize frame) and type 5 pairs with
+  context `receivePairVerifyHeader` (PairVerify body oversize).
+- **PairVerify body cap is exactly 16384 bytes (= 16 KiB, = 2^14).**
+  Binary-search confirmed:
+  - `size=16384` → 135-byte M2 reply (PairVerifySign success)
+  - `size=16385` → no reply, silent rejection
+  - every size > 16384 triggers RPAutoBugCapture type 5
+    (`receivePairVerifyHeader`)
+- **No "8-byte-length Large Frame encoding" exists.** Wire format is
+  consistently `[u8 ftype][u24 BE length][body]`. The Phase-4 "Large
+  Frame" log message is a size-branch in the receiver, not a different
+  wire format.
+- **Major side-discovery:** ftype **0x0A = PreAuthRequest** is a pre-trust
+  unauthenticated frame handler. Any parseable OPACK dict body gets
+  `PreAuthResponse {"_sv": "715.2"}` (rapportd version) from ftype 0x0B.
+  Content-insensitive, size-insensitive up to 16 MiB. Unauthenticated
+  version-fingerprinting primitive across every Apple device on the LAN.
+  Documented in `rapportd-phase7-preauth-frame-discovery.md`.
+- **Additional frame types identified** (from `Ignoring unhandled frame
+  0xNN (NAME)` logs during sweep):
+  - `0x09 = P_OPACK` (Plain OPACK)
+  - `0x0A = PreAuthRequest` / `0x0B = PreAuthResponse`
+  - `0x11 = SessionStartResponse`
+  - `0x12 = SessionData`
+- **Telemetry rate-limit:** RPAutoBugCapture type 5 fires ~1/5s even under
+  rapid-fire oversize probing. Attackers can stay inside the 5s window
+  to minimize retail-device diagnostic reports.
+- **Tools created:**
+  - `tools/custom/rapport-probe/large_receive_probe.py` — four-hypothesis
+    probe scaffold (A ftype sweep, B multi-byte type, C u64 length,
+    D TLV8 fragmentation).
+  - `tools/custom/rapport-probe/ftype_0a_probe.py` — focused PreAuth
+    characterization.
+  - `tools/custom/rapport-probe/pairverify_cap_probe.py` — binary search
+    of PairVerify size cap.
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase7-largereceive-refutation.md`
+    (primary — refutation + precise cap)
+  - `findings/os/rapport/rapportd-phase7-preauth-frame-discovery.md`
+    (side-discovery — ftype 0x0A/0x0B unauth protocol)
+- **rapportd PID 628 stable** throughout iteration (~100 probes, no
+  crashes, no panics, no state corruption).
+
+Outcome: DONE via thesis refutation plus collateral PreAuth discovery.
+No pre-trust path exists to a >16 KiB PairVerify parser. The cert-chain
+parser is reachable ONLY post-Pair-Setup via an authenticated HAP session
+on the ≤16384-byte body path.
 
 ---
 
