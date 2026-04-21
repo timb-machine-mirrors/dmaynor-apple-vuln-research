@@ -81,6 +81,44 @@ Next iteration: run mutation matrix (TLV8 PublicKey length edge cases,
 duplicate State, fragmented TLVs, OPACK recursion depth, LargeReceive
 PairVerify path with multi-MB certs) against confirmed ftype 0x05.
 
+### Iteration 2 (2026-04-21)
+
+- **Major escalation (Phase 5.1):** 5 of 15 OPACK variants on ftype 0x05
+  reached `PairVerify server M1 -- start request` and got fully-signed M2
+  responses (131B frames). **Pre-trust, unauthenticated peer forces
+  rapportd to do ECDH + Ed25519 sign + AEAD seal.** CUPairingSession
+  extracts TLV8 from **top-level `_pd` only** (nested `_pd` NOT extracted;
+  alternative keys `data`/`tlv`/`_x`/`_pv` rejected). Extra sibling keys
+  (`_i`, `_sessionID`, `k0..k99`, `n`, nested arrays) silently tolerated.
+- **Phase 5.2 — AppFlags proof divergence:** TLV8 AppFlags (0x19) bit 0 = 1
+  (RPIdentity) → compact 85B proof; bit 0 = 0 → extended 120B proof
+  (+35 bytes). Deterministic. Attacker controls client sk → can derive
+  shared secret and decrypt delta → candidate stable device fingerprint
+  leak. Decrypt pending (Phase 5.4).
+- **Phase 5.3 — amplification:** Sustained single-thread flood = **350
+  PairVerifySign/sec**, 1751 sigs in 5s, 100% success, no rate limit,
+  no log rate-warning. Cross-platform LAN-adjacent CPU/battery attack.
+- **OPACK recursion:** raw-bytes nested dict up to 100,000 levels
+  (300 KB body) — no crash, no reply, no anomaly. No stack-exhaustion bug.
+- **Large body (ftype 0x05 u24 length):** >16 KB silently rejected with
+  `RPAutoBugCapture type 5 (receivePairVerifyHeader)`. LargeReceive path
+  needs the 8-byte-length Large Frame encoding — deferred to IDEA-003.
+- **TLV8 matrix (41 cases):** 11 PairVerifySign successes. 10 kOverrunErr
+  (wrong PK len), 4 kNotFoundErr, 2 kMalformedErr (OOB/truncated). Parser
+  HAP-permissive: dup State tolerated, reordered TLVs accepted, unknown
+  types silently skipped.
+- **Tools created:** `capture_m2.py`, `capture_m2_appflags.py`, `deep_fuzz.py`.
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase5.1-pairverify-m1-m2-reach.md`
+  - `findings/os/rapport/rapportd-phase5.2-appflags-proof-size-divergence.md`
+  - `findings/os/rapport/rapportd-phase5.3-pre-trust-crypto-amplification.md`
+- **rapportd PID 628 stable throughout** (~1800 probes total).
+
+Next iteration (3): implement PairVerify AEAD decrypt (client has sk →
+derive shared secret → HKDF session keys → ChaCha20-Poly1305 open); dump
+the 35-byte AF=0x00 delta plaintext. Attempt M3 drive-through. Quantify
+session_id injection risk against a concurrent legitimate pairing.
+
 ---
 
 ## IDEA-002: RPPairingDistributedActor on `_appSvcPrePair._tcp`
