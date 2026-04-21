@@ -1,8 +1,11 @@
 # V-047 Root Cause Analysis — Ghidra Decompilation
 
-**Date:** 2026-04-19
-**Analyst:** Ghidra headless + manual review
+**Date:** 2026-04-19 (updated 2026-04-21)
+**Analyst:** Ghidra headless + manual review + ARM64 disassembly
 **Kext:** AppleJPEGDriver 7.7.9 (com.apple.driver.AppleJPEGDriver)
+**Binary:** `artifacts/AppleJPEGDriver-7.7.9-arm64e.macho`
+**Decompilation:** `artifacts/AppleJPEGDriver-decompiled.c` (60 functions)
+**Deep decompilation:** `.tmp/jpeg-deep.c` (54 functions), `.tmp/jpeg-setup.c` (10), `.tmp/jpeg-encode-deep.c` (30)
 **Functions:** startDecoderExt (sel 4), startEncoderExt (sel 5)
 
 ## Bug Class: Post-Copy Bounds Check (CWE-787: Out-of-bounds Write)

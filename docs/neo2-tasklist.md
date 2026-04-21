@@ -1,20 +1,41 @@
 # Neo #2 (Sacrificial) — Research Task List
 
-**Machine:** MacBook Neo #2, Serial G6LRQQHGX7, macOS 26.3.2 (25D2140)
+**Machine:** MacBook Neo #2, Serial G6LRQQHGX7, macOS 26.4.1 (25E253)
 **Role:** Destructive testing, hardware probing, cross-validation
 **Created:** 2026-04-19
+**Updated:** 2026-04-21
 
 ## Phase N2-1: Cross-Validate Existing Findings
 
-These reproduce confirmed vulns on clean hardware to strengthen reports.
+- [x] N2-1.1: V-047 AppleJPEGDriver kernel panic — **CONFIRMED** (12+ panics, 3 bug classes, deterministic PoC)
+- [x] N2-1.2: V-003 IOAESAccelerator unkillable zombie — **CONFIRMED** (PID 5302, SIGKILL failed)
+- [ ] N2-1.3: V-053 MT7932 double-free — monitoring, not yet observed on Neo #2
+- [ ] N2-1.4: BT DEXT kernel panic — safe scan done, panic trigger pending
+- [x] N2-1.5: V-036 networksetup DNS/proxy hijack — **CONFIRMED** (7/7 vectors)
+- [x] N2-1.6: Siri XPC crash DoS — **CONFIRMED** (3/3 services)
+- [x] N2-1.7: Apple Intelligence pref injection — **CONFIRMED** (4 critical prefs)
 
-- [ ] N2-1.1: Reproduce V-047 AppleJPEGDriver kernel panic (CRITICAL)
-- [ ] N2-1.2: Reproduce V-003 IOAESAccelerator unkillable zombie hang
-- [ ] N2-1.3: Reproduce V-053 MT7932 double-free (0x9463cc) — confirm ambient occurrence
-- [ ] N2-1.4: Reproduce BT DEXT kernel panic (3 vectors from Report #2)
-- [ ] N2-1.5: Reproduce V-036 networksetup DNS/proxy hijack (7 attack vectors)
-- [ ] N2-1.6: Reproduce Siri XPC crash DoS (3 services)
-- [ ] N2-1.7: Reproduce Apple Intelligence preference injection (19 keys)
+## Phase N2-V047: V-047 Deep Research (COMPLETED 2026-04-19)
+
+Extensive V-047 analysis performed on Neo #2. Key results:
+
+- [x] Deterministic crash PoC: `memset(0xFF, 4096)` + sel 5 → instant panic
+- [x] Deterministic OOB PoC: validation bypass + `+0x30=1` → OOB in kalloc.6144
+- [x] "CORRUPT!" attacker data confirmed in kernel registers x12-x15
+- [x] 12+ kernel panics across 6 kalloc zones (64, 6144, 32768, mbuf.2k + UAF + NULL)
+- [x] Clean-config crash: SIP enabled, no boot-args, stock macOS 26.4.1
+- [x] Ghidra RE: extracted kext binary, decompiled 120+ functions
+- [x] Identified 6 validation bypass fields for startEncoderExt/startDecoderExt
+- [x] Two OOB paths: vector zone mismatch (+0x7C) and IOSurface state (+0x30)
+- [x] Hardware DMA overflow mechanism: JPEG accelerator writes via DART
+- [x] Correct IOSurface ID placement: +0x00=dest, +0x08=src, +0x30=flag
+- [x] Successful JPEG decode from unprivileged (sel 4, kr=0)
+- [x] Asymmetric dimension validation: dest checked, source NOT checked
+- [x] V-047c: setPowerState timeout panic (third bug class)
+- [x] DMA UAF PoC built: free IOSurface during 10s setPowerState window
+- [ ] DMA UAF execution: pending run
+- [ ] Kernel heap information leak via encode→decode chain
+- [ ] Full exploitation chain: heap corruption → kernel r/w → root
 
 ## Phase N2-2: SIP-Disabled Research (DESTRUCTIVE)
 

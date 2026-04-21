@@ -13,9 +13,9 @@
 | N2-1.7 | Apple Intelligence pref injection | **CONFIRMED** | All 4 critical prefs injected and read back, cleaned up |
 | N2-1.6 | Siri XPC crash DoS | **CONFIRMED** | 3/3 services crashed on empty XPC dict |
 | N2-1.2 | V-003 IOAESAccelerator | **CONFIRMED** | Unkillable zombie PID 5302, SIGKILL failed (26.3.2) |
-| N2-1.1 | V-047 AppleJPEGDriver | **CONFIRMED x2 — USE-AFTER-FREE** | Kernel panic on 26.4.1; GZAlloc detected UAF in kalloc.6144; reproduced twice |
+| N2-1.1 | V-047 AppleJPEGDriver | **CONFIRMED — 3 BUG CLASSES** | 12+ panics, 6 zones, deterministic PoC, Ghidra RE, DMA overflow |
 | N2-1.4 | BT DEXT (safe scan) | **SERVICE ACCESSIBLE** | DEXT alive, 6 selectors probed safely; panic trigger pending |
-| N2-1.3 | V-053 MT7932 double-free | **MONITORING** | Tap started, waiting for ambient occurrence |
+| N2-1.3 | V-053 MT7932 double-free | **MONITORING** | Not yet observed on Neo #2 |
 
 ## Detailed Results
 
