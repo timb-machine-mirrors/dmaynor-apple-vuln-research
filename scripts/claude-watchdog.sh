@@ -36,6 +36,6 @@ sleep 30
 
 # Create tmux session and run claude with continue prompt
 tmux new-session -d -s "$TMUX_SESSION" -c "$REPO_DIR" \
-    "claude -c --yes \"$PROMPT\" 2>&1 | tee -a $REPO_DIR/.tmp/claude-session.log"
+    "echo \"$PROMPT\" | claude --dangerously-skip-permissions -c 2>&1 | tee -a $REPO_DIR/.tmp/claude-session.log; sleep 86400"
 
 echo "$(date): Claude session started in tmux '$TMUX_SESSION'" >> "$LOG"
