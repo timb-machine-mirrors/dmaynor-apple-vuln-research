@@ -1,0 +1,35 @@
+
+=== OPACK recursion depth ===
+  raw_dict depth=     10: bodylen=      77 reply=none
+  raw_dict depth=    100: bodylen=     347 reply=none
+  raw_dict depth=   1000: bodylen=    3047 reply=none
+  raw_dict depth=   5000: bodylen=   15047 reply=none
+  raw_dict depth=  10000: bodylen=   30047 reply=none
+  raw_dict depth=  50000: bodylen=  150047 reply=none
+  raw_dict depth= 100000: bodylen=  300047 reply=none
+--- raw nested arrays ---
+  raw_arr depth=     10: bodylen=      63 reply=none
+  raw_arr depth=    100: bodylen=     153 reply=none
+  raw_arr depth=   1000: bodylen=    1053 reply=none
+  raw_arr depth=   5000: bodylen=    5053 reply=none
+  raw_arr depth=  10000: bodylen=   10053 reply=none
+  raw_arr depth=  50000: bodylen=   50053 reply=none
+--- python-encoder dict (hits python limit ~500) ---
+  dict depth=    5: bodylen=    62 reply=none
+  dict depth=   10: bodylen=    77 reply=none
+  dict depth=   20: bodylen=   107 reply=none
+  dict depth=   50: bodylen=   197 reply=none
+  dict depth=  100: bodylen=   347 reply=none
+  dict depth=  200: bodylen=   647 reply=none
+  arr  depth=   10: bodylen=   107 reply=06000083e1435f70
+  arr  depth=   50: bodylen=   147 reply=none
+  arr  depth=  100: bodylen=   197 reply=none
+  arr  depth=  500: python RecursionError during encode
+  arr  depth= 2000: python RecursionError during encode
+  arr  depth=10000: python RecursionError during encode
+LOG: 2026-04-21 16:05:37.083 Df rapportd[628:1d056] [com.apple.CoreUtils:CUTCPConnection] [CLinkCnx-1403] Abort reads: peer=127.0.0.1:51616, self=127.0.0.1:49152, error=kConnectionErr (Read EOF)
+LOG: 2026-04-21 16:05:41.841 Df rapportd[628:1d056] [com.apple.CoreUtils:CUTCPConnection] [CLinkCnx-1404] Abort reads: peer=127.0.0.1:51617, self=127.0.0.1:49152, error=kConnectionErr (Read EOF)
+LOG: 2026-04-21 16:05:46.585 Df rapportd[628:1d056] [com.apple.CoreUtils:CUTCPConnection] [CLinkCnx-1405] Abort reads: peer=127.0.0.1:51619, self=127.0.0.1:49152, error=kConnectionErr (Read EOF)
+LOG: 2026-04-21 16:05:47.336 Df rapportd[628:1d056] [com.apple.CoreUtils:CUTCPConnection] [CLinkCnx-1406] Abort reads: peer=127.0.0.1:51620, self=127.0.0.1:49152, error=kConnectionErr (Read EOF)
+LOG: 2026-04-21 16:05:52.093 Df rapportd[628:1d056] [com.apple.CoreUtils:CUTCPConnection] [CLinkCnx-1407] Abort reads: peer=127.0.0.1:51621, self=127.0.0.1:49152, error=kConnectionErr (Read EOF)
+LOG: 2026-04-21 16:05:56.846 Df rapportd[628:1d056] [com.apple.CoreUtils:CUTCPConnection] [CLinkCnx-1408] Abort reads: peer=127.0.0.1:51622, self=127.0.0.1:49152, error=kConnectionErr (Read EOF)
