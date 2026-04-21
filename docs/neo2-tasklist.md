@@ -45,7 +45,7 @@ Things blocked on Neo #1 because SIP must stay enabled.
 - [ ] N2-2.2: Kernel debugging via lldb (set boot-args `debug=0x144`)
 - [ ] N2-2.3: dtrace kernel probes — syscall, fbt, io providers on IOKit paths
 - [ ] N2-2.4: Dump full kernel memory layout with SIP off (kernel slide, zone info)
-- [ ] N2-2.5: Load custom kexts for IOKit fuzzing harness
+- [ ] N2-2.5: Load custom kexts for IOKit fuzzing harness (BUILD PIPELINE READY — see `tools/custom/xdci-usb-device-mode/Makefile`)
 - [ ] N2-2.6: Access TCC.db directly (bypassed with SIP off)
 - [ ] N2-2.7: Instrument AMFI policy decisions with dtrace
 - [ ] N2-2.8: Kernel core dump on panic (boot-arg `keepsyms=1 debug=0x144`)

@@ -129,3 +129,8 @@ BT DEXT panic and V-053 double-free still pending.
 - Ghidra + OpenJDK installed via Homebrew
 - ipsw tool installed for kernelcache extraction
 - `.tmp/` directory created (gitignored) for working files
+- **Custom kext development pipeline** established (from XDCI research on Neo #1)
+  - Makefile, Info.plist template, build/load/unload workflow
+  - Compiles arm64e kexts: `xcrun clang -mkernel` → `kextutil` to load
+  - Requires SIP disabled
+  - Enables: kernel memory r/w, DART inspection, IOKit driver hooks, PGZ bypass
