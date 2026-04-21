@@ -198,6 +198,57 @@ M2 → identity leak. Status → DONE.
 - Unauthenticated remote method invocation → critical
 - 3 iterations with no reachable actor methods → DONE
 
+### Iteration 1 (2026-04-21)
+
+- **Attack surface fully mapped via symbol inventory** — no live reach
+  yet because the pre-pair listener is NOT advertising on this host.
+- **13 remote methods** on `RPPairingDistributedActor` (Swift distributed
+  actor, uses stdlib `libswift_Concurrency` `_swift_distributedActor_remote_initialize`).
+  **8 of 13 are pre-SPAKE2+-authentication reachable** (pre-trust):
+  `shareIdentity`, `resolveBonjour(clientPublicKey:)`, `resolveBonjourCompleted`,
+  `startPairVerify(createEncryptionStream:)`, `startPairVerifyWithSessionID`,
+  `processPairVerifyData`, `processPairVerifyDataWithSessionID`,
+  `exchangePAKEIdentities(clientIdentity:deviceName:givenName:familyName:)`.
+- **Transport stack confirmed:**
+  `RPPairingDistributedActor → prePairingActorSystem (custom Swift
+  DistributedActorSystem, codec in CoreUtilsSwift.framework shared-cache
+  stub) → RPNWListener / RPNWConnection (Network.framework wrapper) →
+  Bonjour `_appSvcPrePair._tcp` over TCP`. PAKE is **SPAKE2+** with legacy
+  SPAKE fallback.
+- **Advertise gating is solid on this host:** `dns-sd -B _appSvcPrePair._tcp`
+  returns nothing; `lsof -p rapportd` shows only CompanionLink TCP 49152;
+  zero `prepair|DistributedActor|resolveBonjour|pakeConfiguration` log
+  entries in 24h. Pre-pair listener activates only when an RPPairingSession
+  registers a PAKE credential — triggered by user flows (iPhone/iPad Setup,
+  HomeKit accessory pair, AppleTV setup, Vision Pro pair, Watch unlock
+  bootstrap). Open question: is there an XPC path
+  (`com.apple.rapport.Client` / `RPPairingDaemonXPCConnection`) that lets
+  an unsandboxed or poorly-entitled process register a PAKE credential
+  without user gesture? Defer to next iteration.
+- **Source-file path leaks** (AppleInternal BuildRoots) —
+  `…/Rapport/Pairing/RPPairingDistributedActor.swift` and 4 siblings.
+- **83+ entitlements** including full AppleID/IDMS tokens, PairingManager
+  Read/Write/HomeKit, Bluetooth system/internal, CompanionLink — post-
+  compromise of rapportd = very broad device authority.
+- **Tools created:** `tools/custom/rapport-probe/prepair_recon.sh`
+  (passive recon: lsof, dns-sd -B/-Z, 24h log scan, LISTEN-count sanity
+  check).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase6-prepair-distributed-actor-surface.md`
+- **rapportd PID 628 stable** (no probes sent — passive recon only).
+
+Next iteration (2): (a) enumerate XPC services hosted by rapportd and
+look for a `registerPAKECredential` or equivalent reachable from an
+unprivileged client (`launchctl print gui/$UID/com.apple.rapportd`,
+`RPPairingDaemonXPCConnection` interface protocol); (b) if no unprivileged
+XPC trigger exists, manually trigger a HomeKit-accessory or AppleTV
+setup flow to make `_appSvcPrePair._tcp` advertise, then connect from
+127.0.0.1 and dump the actor-system handshake + exercise
+`resolveBonjour(clientPublicKey:)` pre-SPAKE2+ for an unauthenticated
+identity leak analogous to IDEA-001 Phase 5.3; (c) extract
+`CoreUtilsSwift.framework` from dyld shared cache to reverse the
+distributed-actor invocation codec bit-level.
+
 ---
 
 ## IDEA-003: LargeReceivePairVerify parser (>16 KiB pre-trust reach)
