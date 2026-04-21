@@ -1,0 +1,181 @@
+# Research Ideas Queue
+
+Ideas loop (`scripts/ideas-loop.sh`) picks the first idea whose `Status` is
+`PENDING` or `ACTIVE`, runs a Claude session on it, and expects the assistant
+to either increment `Iterations` or set `Status: DONE` before exiting.
+
+**Status values:** `PENDING` · `ACTIVE` · `DONE` · `BLOCKED`
+
+**Rules for the assistant:**
+
+1. Pick the first idea with `Status: PENDING` or `Status: ACTIVE`.
+2. Set its `Status: ACTIVE` when you start.
+3. Work on it for the current iteration. Commit your work to git before exiting.
+4. Update the idea's `Iterations:` count (add 1) and `Last-run:` date.
+5. Decide whether the idea is exhausted:
+   - Clear exploit / crash / reportable bug → `Status: DONE`, add `Outcome:` line
+   - No productive angles left after 3+ iterations → `Status: DONE`, add `Outcome: exhausted, no finding`
+   - Further work needs resources you don't have (e.g. iPhone IPSW) → `Status: BLOCKED`, add `Blocker:` line
+   - Still productive angles remain → keep `Status: ACTIVE`
+6. Append findings / notes inline under the idea as an `### Iteration N (YYYY-MM-DD)` subsection.
+
+When all ideas are DONE or BLOCKED, the loop exits.
+
+---
+
+## IDEA-001: HAP TLV8 PairVerify M1 parser fuzzing on rapportd
+
+- **Status:** PENDING
+- **Priority:** HIGH
+- **Iterations:** 0
+- **Max iterations:** 5
+- **Created:** 2026-04-21
+- **Context:** Phases 1-4 of `findings/os/rapport/` mapped rapportd's CompanionLink
+  wire protocol. The HAP TLV8 Pair-Verify M1 parser is the highest-value
+  pre-trust reachable parser that does structured input decoding beyond the
+  simple 4-byte frame header.
+- **Tooling:** `tools/custom/rapport-probe/rapport_probe.py` (greet+send),
+  live log via `/usr/bin/log show --predicate 'process == "rapportd"'`.
+
+### Goal
+
+Send crafted HAP TLV8 Pair-Verify M1 frames to `127.0.0.1:49152`, mutating
+TLV8 structure: duplicate `State` (0x06), wrong-size `PublicKey` (0x03) ≠
+32 bytes, missing required TLV, AppFlags bit patterns, multi-fragment edge
+cases. Watch rapportd log for parse errors, crashes, state desync, or
+pair-verify completion without valid identity.
+
+### Success criteria
+
+- rapportd crash / panic → escalate to formal writeup
+- Pair-Verify M1 accepted without valid ephemeral key → critical
+- 3 iterations with no new dispatch behavior → DONE (exhausted)
+
+### Safety
+
+127.0.0.1 only. rapportd auto-restarts via KeepAlive on crash.
+
+---
+
+## IDEA-002: RPPairingDistributedActor on `_appSvcPrePair._tcp`
+
+- **Status:** PENDING
+- **Priority:** HIGH
+- **Iterations:** 0
+- **Max iterations:** 4
+- **Created:** 2026-04-21
+- **Context:** Phase 1 recon identified Swift distributed actors used for
+  pre-pairing RPC: `RPPairingDistributedActor`, `prePairingActorSystem`,
+  `_appSvcPrePair._tcp` Bonjour service. Swift distributed actors
+  serialize function calls over the wire — parser bugs in the transport
+  codec or distributed-actor dispatch are reachable before full pairing.
+
+### Goal
+
+1. Discover whether rapportd advertises `_appSvcPrePair._tcp` on this
+   machine. Confirm via `dns-sd -Z _appSvcPrePair._tcp local.`
+2. If advertised, probe the TCP port and capture the wire format.
+3. Identify the Swift distributed-actor protocol (NSXPC-over-TCP,
+   Tightbeam, or custom). Enumerate available remote methods.
+4. Send malformed method invocations and observe handling.
+
+### Success criteria
+
+- Unauthenticated remote method invocation → critical
+- 3 iterations with no reachable actor methods → DONE
+
+---
+
+## IDEA-003: LargeReceivePairVerify parser (>16 KiB pre-trust reach)
+
+- **Status:** PENDING
+- **Priority:** MEDIUM
+- **Iterations:** 0
+- **Max iterations:** 3
+- **Created:** 2026-04-21
+- **Context:** Phase 4 found `LargeReceivePairVerify` symbol in rapportd —
+  a PairVerify variant that accepts bodies larger than the normal 16 KiB
+  dispatch cap. `LargeReceivePairVerify` is likely how cert chains get
+  delivered in AppleID-flavored PairVerify. Reachable pre-trust via the
+  Large Frame path (len ≥ ~8 MiB).
+
+### Goal
+
+Send a frame that routes into `LargeReceivePairVerify` and explore its
+TLV/certificate-chain parser with malformed input (oversized certs,
+malformed DER, chains that loop, etc.).
+
+### Success criteria
+
+- Cert-parse crash / OOB read → critical (pre-trust reachable bug)
+- 3 iterations without reaching the parser → DONE
+
+---
+
+## IDEA-004: Historical CVE regression test on rapport v715.2
+
+- **Status:** PENDING
+- **Priority:** MEDIUM
+- **Iterations:** 0
+- **Max iterations:** 2
+- **Created:** 2026-04-21
+- **Context:** Three known Rapport-family CVEs exist: CVE-2021-30727
+  (integer overflow in CompanionLink), CVE-2022-32849 (RCE via
+  CompanionLink), CVE-2024-23230 (OOB write in Rapport). macOS 26's
+  rapportd is v715.2; these were all patched in older versions. Worth
+  confirming there's no regression.
+
+### Goal
+
+Find the public PoC / writeup for each CVE (Project Zero, ZDI, blog posts,
+security bulletins), port to rapport v715.2, run and confirm patch.
+Document any regression.
+
+### Success criteria
+
+- Any CVE reproduces on v715.2 → immediate writeup + disclosure
+- All three patched → DONE with confirmation
+
+---
+
+## IDEA-005: Cross-platform diff — same rapportd on iPhone 16 Pro?
+
+- **Status:** BLOCKED
+- **Priority:** MEDIUM
+- **Iterations:** 0
+- **Created:** 2026-04-21
+- **Blocker:** Requires iPhone 16 Pro IPSW extraction (not currently on
+  this machine). Extract IPSW to obtain iOS 18.x/19.x rapportd binary,
+  diff against macOS 26.4.1 rapportd, note iOS-specific code paths.
+- **Unblock:** either pull an IPSW or accept that this is a Phase-6+ task.
+
+---
+
+## IDEA-006: Dig frame type 0x01 handler by disassembly
+
+- **Status:** PENDING
+- **Priority:** LOW
+- **Iterations:** 0
+- **Max iterations:** 2
+- **Created:** 2026-04-21
+- **Context:** Phase 4 confirmed frame type 0x01 is silently handled
+  pre-trust across 8 payload variants. Most likely benign (keepalive), but
+  worth a quick disassembly pass to confirm. Not a fuzzing target; a
+  reversing task.
+
+### Goal
+
+Identify the handler via Hopper / Ghidra / LLDB. Look for the dispatch
+table in CoreUtils' `CUCompanionLinkConnection` or similar. Confirm the
+handler is benign.
+
+### Success criteria
+
+- Handler identified + confirmed benign → DONE
+- Handler identified + reaches security-relevant code → escalate
+
+---
+
+## Completed / Archived
+
+(Move DONE ideas here so `Status: PENDING|ACTIVE` is a clean pick list.)
