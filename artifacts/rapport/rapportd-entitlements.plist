@@ -1,0 +1,437 @@
+[Dict]
+	[Key] application-identifier
+	[Value]
+		[String] com.apple.rapportd
+	[Key] com.apple.CompanionLink
+	[Value]
+		[Bool] true
+	[Key] com.apple.PairingManager.HomeKit
+	[Value]
+		[Bool] true
+	[Key] com.apple.PairingManager.Read
+	[Value]
+		[Bool] true
+	[Key] com.apple.PairingManager.Write
+	[Value]
+		[Bool] true
+	[Key] com.apple.SiriVOXService.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.SystemConfiguration.SCDynamicStore-write-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.accounts.appleaccount.fullaccess
+	[Value]
+		[Bool] true
+	[Key] com.apple.accounts.idms.fullaccess
+	[Value]
+		[Bool] true
+	[Key] com.apple.ahp
+	[Value]
+		[Bool] true
+	[Key] com.apple.appletv.pbs.allow-screen-saver
+	[Value]
+		[Bool] true
+	[Key] com.apple.appletv.pbs.allow-sleep
+	[Value]
+		[Bool] true
+	[Key] com.apple.appletv.pbs.allow-wake
+	[Value]
+		[Bool] true
+	[Key] com.apple.appletv.pbs.mediaremote
+	[Value]
+		[Bool] true
+	[Key] com.apple.appletv.pbs.user-profiles
+	[Value]
+		[Bool] true
+	[Key] com.apple.authkit.client.private
+	[Value]
+		[Bool] true
+	[Key] com.apple.avfoundation.allows-access-to-device-list
+	[Value]
+		[Bool] true
+	[Key] com.apple.bluetooth.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.bluetooth.system
+	[Value]
+		[Bool] true
+	[Key] com.apple.cdp.utility
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.coreduetd.context
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.driverkit.userclient-access
+	[Value]
+		[Array]
+			[String] com.apple.DriverKit-AppleBCMWLAN
+	[Key] com.apple.developer.hardened-process
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.homekit.background-mode
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.icloud-container-environment
+	[Value]
+		[String] Development
+	[Key] com.apple.developer.icloud-services
+	[Value]
+		[Array]
+			[String] CloudKit
+	[Key] com.apple.extensionkit.host.extension-point-identifiers
+	[Value]
+		[Array]
+			[String] com.apple.network.application-service
+	[Key] com.apple.findmy.findmylocate.friendshipservice
+	[Value]
+		[Bool] true
+	[Key] com.apple.findmy.findmylocate.locationservice
+	[Value]
+		[Bool] true
+	[Key] com.apple.findmy.findmylocate.settings
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboard.debugapplications
+	[Value]
+		[Bool] true
+	[Key] com.apple.frontboard.launchapplications
+	[Value]
+		[Bool] true
+	[Key] com.apple.hid.manager.user-access-device
+	[Value]
+		[Bool] true
+	[Key] com.apple.homekit.private-spi-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.icloud.fmfd.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.mediaremote.device-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.nearbyd.beacon
+	[Value]
+		[Bool] true
+	[Key] com.apple.nearbyd.diagnostics
+	[Value]
+		[Bool] true
+	[Key] com.apple.nearbyd.xpc
+	[Value]
+		[Bool] true
+	[Key] com.apple.nearbyinteraction.background
+	[Value]
+		[Bool] true
+	[Key] com.apple.networkd_privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.hce
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.hwmanager
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.session.fieldOperations
+	[Value]
+		[Bool] true
+	[Key] com.apple.nfcd.session.reader.internal
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.MobileGestalt.AllowedProtectedKeys
+	[Value]
+		[Array]
+			[String] EthernetMacAddress
+			[String] SerialNumber
+			[String] UniqueDeviceID
+			[String] WifiAddressData
+			[String] WifiAddress
+	[Key] com.apple.private.SkyLight.displaycontrol
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.associated-domains
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.avfoundation.capture.desk-view-camera.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.ckks
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.spi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.cloudkit.systemService
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.contacts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.coreservices.canmapbundleidtouuid
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.corewifi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.driverkit.driver-access
+	[Value]
+		[Array]
+			[String] com.apple.private.wifi.driverkit
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.hid.client.event-dispatch
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.hid.client.event-monitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homehubd
+	[Value]
+		[Array]
+			[String] endpoint-read
+	[Key] com.apple.private.homekit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homekit.pairing-identity
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.homekit.pairing-identity.private
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.ids.messaging
+	[Value]
+		[Array]
+			[String] com.apple.private.alloy.coreduet.sync
+			[String] com.apple.private.alloy.nearby
+	[Key] com.apple.private.ids.messaging.high-priority
+	[Value]
+		[Array]
+			[String] com.apple.private.alloy.coreduet.sync
+			[String] com.apple.private.alloy.nearby
+	[Key] com.apple.private.ids.messaging.urgent-priority
+	[Value]
+		[Array]
+			[String] com.apple.private.alloy.coreduet.sync
+			[String] com.apple.private.alloy.nearby
+	[Key] com.apple.private.ids.remoteurlconnection
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.ids.session
+	[Value]
+		[Array]
+			[String] com.apple.private.alloy.coreduet.sync
+			[String] com.apple.private.alloy.nearby
+	[Key] com.apple.private.imcore.imremoteurlconnection
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.kernel.global-proc-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.neagent
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nearbyinteraction.device-presence
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nearbyinteraction.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.necp.policies
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nehelper.privileged
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.interface-control
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.octagon
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.restricted-application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.rapportd
+	[Key] com.apple.private.security.storage.HomeKit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.sharing.unlock-manager
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.skywalk.observe-all
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.skywalk.observe-stats
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.skywalk.register-kernel-pipe
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.skywalk.register-user-pipe
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceLiverpool
+			[String] kTCCServiceAddressBook
+			[String] kTCCServiceBluetoothPeripheral
+			[String] kTCCServiceWillow
+	[Key] com.apple.private.usernotifications.bundle-identifiers
+	[Value]
+		[Array]
+			[String] com.apple.RPUserNotificationAppSignIn
+	[Key] com.apple.private.userprofiles.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.rapport.Client
+	[Value]
+		[Bool] true
+	[Key] com.apple.rapport.NearbyInvitation
+	[Value]
+		[Bool] true
+	[Key] com.apple.rapport.siri-audio
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.assertions.rapportd
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.application-groups
+	[Value]
+		[Array]
+			[String] group.com.apple.rapportd
+	[Key] com.apple.security.exception.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOHIDLibUserClient
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.nearbyd.xpc.nearbyinteraction
+			[String] com.apple.CompanionLink
+			[String] com.apple.findmy.findmylocate.settings
+			[String] com.apple.findmy.findmylocate.friendshipservice
+			[String] com.apple.findmy.findmylocate.locationservice
+			[String] com.apple.rapport
+			[String] com.apple.rapport.NearbyInvitation
+			[String] com.apple.securityd.ckks
+			[String] com.apple.SharedWebCredentials
+			[String] com.apple.SiriVOXService.client
+			[String] com.apple.StatusKit.local
+			[String] com.apple.symptom_diagnostics
+			[String] com.apple.wifip2pd
+			[String] com.apple.bluetooth.xpc
+			[String] com.apple.private.corewifi-xpc
+			[String] com.apple.telephonyutilities.callservicesdaemon.callstatecontroller
+			[String] com.apple.mobileactivationd
+			[String] com.apple.mobile.keybagd.UserManager.xpc
+			[String] com.apple.nfcd.hwmanager
+			[String] com.apple.frontboard.systemappservices
+			[String] com.apple.SBUserNotification
+			[String] com.apple.userprofiles
+			[String] com.apple.cloudd
+			[String] com.apple.contactsd
+			[String] com.apple.rapport.RPPairing
+			[String] com.apple.sharingd.pairedcontactmanager
+			[String] com.apple.sharing.airdrop.service
+	[Key] com.apple.security.exception.shared-preference.read-only
+	[Value]
+		[Array]
+			[String] com.apple.coredevice
+			[String] com.apple.cameracapture
+			[String] com.apple.appletvservices
+	[Key] com.apple.security.exception.shared-preference.read-write
+	[Value]
+		[Array]
+			[String] com.apple.rapportd
+			[String] com.apple.purplebuddy
+			[String] rapportd
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.server
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.temporary-exception.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOUserUserClient
+			[String] IO80211APIUserClient
+	[Key] com.apple.security.ts.mach-task-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.sharing.Client
+	[Value]
+		[Bool] true
+	[Key] com.apple.sharing.DeviceDiscovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.sharing.Services
+	[Value]
+		[Bool] true
+	[Key] com.apple.sharing.Session
+	[Value]
+		[Bool] true
+	[Key] com.apple.sharing.airdrop.service
+	[Value]
+		[Bool] true
+	[Key] com.apple.springboard.CFUserNotification
+	[Value]
+		[Bool] true
+	[Key] com.apple.springboard.opensensitiveurl
+	[Value]
+		[Bool] true
+	[Key] com.apple.symptom_diagnostics.report
+	[Value]
+		[Bool] true
+	[Key] com.apple.usermanagerd.persona.fetch
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.awdl
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.events
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.events.private
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.manager-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifi.wow
+	[Value]
+		[Bool] true
+	[Key] com.apple.wifip2pd
+	[Value]
+		[Bool] true
+	[Key] com.apple.wlan.authentication
+	[Value]
+		[Bool] true
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] apple
+			[String] com.apple.airplay.pairing
+			[String] com.apple.hap.pairing
+			[String] com.apple.pairing
+			[String] com.apple.sharing.appleidauthentication
+			[String] com.apple.rapport
+			[String] InternetAccounts
+			[String] com.apple.ProtectedCloudStorage
+	[Key] platform-application
+	[Value]
+		[Bool] true
+	[Key] seatbelt-profiles
+	[Value]
+		[Array]
+			[String] rapportd
