@@ -13,7 +13,7 @@
 REPO_DIR="$HOME/code/apple-vuln-research"
 TMUX_SESSION="neo2-claude"
 LOG="$REPO_DIR/.tmp/claude-watchdog.log"
-PROMPT="You are on Neo #2 (sacrificial MacBook Neo). The machine just rebooted, likely from a kernel panic during V-047 research. Check the latest panic log at /Library/Logs/DiagnosticReports/ and the research state, then continue where we left off. Read CLAUDE.md and the neo2-tasklist for context."
+PROMPT="You are on Neo #2 (sacrificial MacBook Neo). The machine just rebooted from a kernel panic. Read .tmp/RESUME_STATE.md for exactly where we left off and what to do next. Also check the latest panic log in /Library/Logs/DiagnosticReports/ for new crash data. Update RESUME_STATE.md before triggering any new crashes. Weapons free — keep working toward the goal in RESUME_STATE.md."
 
 mkdir -p "$REPO_DIR/.tmp"
 
