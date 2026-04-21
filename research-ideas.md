@@ -172,12 +172,29 @@ M2 → identity leak. Status → DONE.
 
 ## IDEA-002: RPPairingDistributedActor on `_appSvcPrePair._tcp`
 
-- **Status:** ACTIVE
+- **Status:** DONE
 - **Priority:** HIGH
-- **Iterations:** 3
+- **Iterations:** 4
 - **Max iterations:** 4
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
+- **Outcome:** Pre-pair distributed-actor wire surface fully mapped (13
+  remote methods, 8 pre-SPAKE2+) but live reach never achieved — the
+  `_appSvcPrePair._tcp` listener is activation-gated behind an entitled
+  XPC call path (`com.apple.rapport.Client` or `PairingManager.*`).
+  Iteration 4 static analysis refined the Phase 6.3 pref-inject
+  primitive: of 65 `_pref*` ivars, 19 are pref-injectable (including
+  auth-bypass-shaped `ignoreCompanionLinkChecks`,
+  `ignoreRemoteDisplayChecks`, `xpcMatchingTestMode`, and
+  `hasMacForce` / `isSignedInForce` family) and 46 are internal-only —
+  the iteration 3 "smoking-gun candidates" `_prefAllowPairingServer`,
+  `_prefDisableSelfIdentityRolling`, `_prefMeDeviceIsMeOverride` are
+  all internal-only. Highest-value candidate for pref-inject →
+  bonjour-listener activation chain: `applicationServicePairingEnabled`
+  (matches `_applicationServicePairing._tcp` = `_appSvcPrePair._tcp`
+  service type exactly). Verification requires destructive flip on
+  Neo #2 — reserved as future IDEA-007 target. See
+  `findings/os/rapport/rapportd-phase6.4-pref-injectability-refinement.md`.
 - **Context:** Phase 1 recon identified Swift distributed actors used for
   pre-pairing RPC: `RPPairingDistributedActor`, `prePairingActorSystem`,
   `_appSvcPrePair._tcp` Bonjour service. Swift distributed actors
@@ -319,6 +336,58 @@ Next iteration (3): trigger analysis. Options:
     (primary — includes 10-confirmed-key table, 17-holder confused-deputy
     list, and 2-step chain plan).
 - **rapportd PID 628 stable** throughout (no flipping, only marker write).
+
+### Iteration 4 (2026-04-21)
+
+- **Attack-surface tightening via static analysis.** Extracted all 65
+  `_pref*` ivars from rapportd's Obj-C metadata via `otool -arch arm64e
+  -ov` and cross-referenced each against rapportd's full string pool
+  using 3 casing variants (first-char-lower, cap-first, all-caps-prefix-
+  lower). Result: **19 INJECTABLE** `_pref*` ivars (plain-string
+  NSUserDefaults key exists) and **46 INTERNAL-ONLY** ivars (no match
+  anywhere in the binary; set by code/XPC logic instead).
+- **Iteration 3's suspected smoking-gun ivars are all INTERNAL-ONLY:**
+  `_prefAllowPairingServer`, `_prefDisableSelfIdentityRolling`,
+  `_prefMeDeviceIsMeOverride`, `_prefEnableDiscovery`, `_prefServerEnabled`,
+  `_prefHomeKitEnabled`, `_prefNearbyActionV2`, `_prefTrackWhileAsleepState`,
+  `_prefBLEClient`, `_prefBLEServer`, `_prefPrivateDiscoveryEnabled`.
+  Mitigation claim: the Phase 6.3 pref-inject primitive does NOT reach
+  these knobs. This is actually a substantive tightening of iteration
+  3's attack-surface estimate.
+- **19 confirmed pref-injectable keys (via ivar name match):**
+  `appSignIn`, `applyNoiWiFiToUSB`, `btPipeEnabled`, `CompanionAuthentication`
+  (cap-first), `hasAppleTVForce`, `hasHomePodForce`, `hasiPadForce`,
+  `hasMacForce`, `hasRealityDeviceForce`, `hidEnabled`, `idsEnabled`,
+  `ignoreCompanionLinkChecks`, `ignoreRemoteDisplayChecks`, `ipEnabled`,
+  `isSignedInForce`, `oneTimeDateRequestedResetCompleted`, `siriEnabled`,
+  `touchEnabled`, `xpcMatchingTestMode`. Plus **19 additional non-ivar keys**
+  (read via `CFPreferencesCopyAppValue` at-site, no ivar binding) including
+  `airdropPINPairingEnabled`, `applicationServicePairingEnabled`, `testMode`,
+  `clServerEnabled`/`rdServerEnabled`/`clClientEnabled`/`rdClientEnabled`,
+  `privateLoggingEnabled`, etc.
+- **#1 candidate chain — `applicationServicePairingEnabled` → pre-pair
+  listener:** The pref key's stem matches the Bonjour service type
+  `_applicationServicePairing._tcp` = `_appSvcPrePair._tcp` exactly — the
+  original IDEA-002 target. Hypothesis: flipping this pref to `YES` from
+  an unprivileged shell starts advertisement of the distributed-actor
+  transport without needing the `com.apple.rapport.Client` entitlement
+  that iteration 1/2 identified as the activation gate. Deferred to
+  Neo #2 destructive verification — would be "IDEA-007" if queued.
+- **6 `RP*XPCConnection` classes enumerated** with their entitlement-gate
+  selector names: `RPCompanionLinkXPCConnection`, `RPDaemonXPCConnection`,
+  `RPPeopleXPCConnection`, `RPPrivateXPCConnection`,
+  `RPRemoteDisplayXPCConnection`, `RPStatusUpdatableXPCConnection`.
+  Each has `_entitledAndReturnError:` (or a 2-arg variant); `RPDaemonXPCConnection`
+  uses `_entitledForLabel:error:`. The `com.apple.rapport.RPPairing`
+  endpoint is gated separately by `CUPairingDaemon.listener:shouldAcceptNewConnection:`
+  (in CoreUtils, outside rapportd).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase6.4-pref-injectability-refinement.md`
+    (primary — full tables and verification plan)
+- **Artifacts:** `artifacts/rapport/pref-ivar-injectability-map-2026-04-21.txt`
+  (raw 65-row classification).
+- **rapportd PID 628 stable throughout** (zero probes, zero pref writes
+  this iteration — all static analysis of on-disk binary).
 
 ### Iteration 1 (2026-04-21)
 
