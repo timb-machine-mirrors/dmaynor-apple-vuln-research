@@ -57,13 +57,26 @@ The A18 Pro (t8140) is identical silicon to iPhone 16 Pro. MacBook Neo serves as
 - **Mac-only surfaces**: MediaTek MT7932 WiFi/BT (iPhone uses Broadcom)
 - **Strategy**: develop and test IOKit/Mach/kernel primitives on Mac where you have visibility, then assess iPhone applicability
 
-## Reports Filed (2026-03-14)
+## Apple Bounty Submission Rule
 
-4 reports submitted to Apple Security Research:
-1. TXM kernel panic via AMFI sel 16 (CVSS 7.7) — bricked M5 Air
-2. BT DEXT kernel panic, 3 vectors (CVSS 7.5) — MT7932 only
-3. Apple Intelligence preference injection (CVSS 3.3) — debug keys in prod
-4. Siri XPC crash DoS, 3 services (CVSS 4.0)
+**If we don't have a working exploit, Apple doesn't care.**
+
+All 5 reports submitted to Apple have been dismissed as "not materially relevant to security" — including V-047 with a deterministic PoC, 12+ kernel panics, attacker data in registers, Ghidra RE, and PGZ-confirmed OOB across 6 zones. Apple's bounty program pays for demonstrated code execution, not bug reports. Do NOT submit to Apple until the finding includes a full chain from unprivileged to kernel code execution (or equivalent proven impact). Anything less will be dismissed regardless of technical depth.
+
+**Alternatives for findings without full exploitation:**
+- ZDI (Trend Micro) — pays for documented kernel bugs without requiring full exploit
+- Black Hat / DEF CON — research talks, the story matters more than the shell
+- Project Zero — full disclosure, maximum pressure
+- Public disclosure — blog post + PoC release
+
+## Reports Filed
+
+5 reports submitted to Apple Security Research — **ALL DISMISSED**:
+1. TXM kernel panic via AMFI sel 16 (CVSS 7.7) — bricked M5 Air — **DISMISSED**
+2. BT DEXT kernel panic, 3 vectors (CVSS 7.5) — MT7932 only — **DISMISSED**
+3. Apple Intelligence preference injection (CVSS 3.3) — debug keys in prod — **DISMISSED**
+4. Siri XPC crash DoS, 3 services (CVSS 4.0) — **DISMISSED**
+5. V-047 AppleJPEGDriver kernel panic + OOB (3 bug classes, deterministic PoC) — **DISMISSED**
 
 ## ⚠️ Reports Pending Submission — SRD Prompt-Reporting Requirement
 
