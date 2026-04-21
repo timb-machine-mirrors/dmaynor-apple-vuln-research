@@ -1,0 +1,35 @@
+=== whoami ===
+uid=501(dmaynor) gid=20(staff) groups=20(staff),101(access_bpf),12(everyone),61(localaccounts),79(_appserverusr),80(admin),81(_appserveradm),701(com.apple.sharepoint.group.1),33(_appstore),98(_lpadmin),100(_lpoperator),204(_developer),250(_analyticsusers),395(com.apple.access_ftp),398(com.apple.access_screensharing),399(com.apple.access_ssh),400(com.apple.access_remote_ae)
+
+=== snapshot BEFORE ===
+{
+    familySyncedName = MacBookNeoDayOneTestRig;
+    frPruneLastSecs = "798465377.2283911";
+    oneTimeDateRequestedResetCompleted = 1;
+    pdFriendSyncStart = "798009125.1401941";
+}
+
+=== writing marker: com.apple.rapport __iter_idea002_3_marker=iter3-1776805252 ===
+write exit=0
+
+=== read back ===
+readback=iter3-1776805252
+
+=== on-disk plist ===
+-rw-------@ 1 dmaynor  staff  246 Apr 21 17:00 /Users/dmaynor/Library/Preferences/com.apple.rapport.plist
+-- mtime shift since write --
+mtime=Apr 21 17:00:52 2026 owner=dmaynor/staff perm=-rw-------
+
+=== snapshot AFTER ===
+{
+    "__iter_idea002_3_marker" = "iter3-1776805252";
+    familySyncedName = MacBookNeoDayOneTestRig;
+    frPruneLastSecs = "798465377.2283911";
+    oneTimeDateRequestedResetCompleted = 1;
+    pdFriendSyncStart = "798009125.1401941";
+}
+
+=== cleanup ===
+cleanup exit=0
+post-cleanup readback=2026-04-21 17:00:52.615 defaults[9944:154261] 
+The domain/default pair of (com.apple.rapport, __iter_idea002_3_marker) does not exist

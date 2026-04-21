@@ -1,0 +1,71 @@
+=== rapportd (PID) ===
+  PID 628
+
+=== Sandbox preference grants ===
+111:(allow user-preference-read
+112:	(preference-domain "com.apple.homed")
+114:(allow user-preference-read user-preference-write
+115:	(preference-domain "com.apple.facetime.bag")
+116:	(preference-domain "com.apple.imessage.bag")
+117:	(preference-domain "com.apple.rapport")
+
+=== Current com.apple.rapport values ===
+{
+    familySyncedName = MacBookNeoDayOneTestRig;
+    frPruneLastSecs = "798465377.2283911";
+    oneTimeDateRequestedResetCompleted = 1;
+    pdFriendSyncStart = "798009125.1401941";
+}
+
+=== Obj-C _pref* selectors (rapportd) ===
+
+=== Key-name strings (candidates) ===
+airdropPINPairingEnabled
+applicationServicePairingEnabled
+browseMode
+btPipeEnabled
+clClientEnabled
+clientMode
+clServerEnabled
+discoveryMode
+identitySyncServiceEnabled
+liveAudioEnabled
+metricsEnabled
+nearFieldSeverDiscoveryEnabled
+privateLoggingEnabled
+rdClientEnabled
+rdServerEnabled
+selfAccessorySiriEnabled
+shouldForceSingleBandAWDLMode
+siriEnabled
+testMode
+textInputEnabled
+touchEnabled
+wakeOnWirelessEnabled
+xpcMatchingTestMode
+
+=== Debug / test / auth-bypass keys ===
+Allowed Application Services
+allowedMACAddresses
+allowUnauthenticated
+internalAuthFlags
+Skipping auto-connect for watch discovered device: %@
+Skipping connection without identifier or IDS identifier (%@) 
+Skipping friend account identities update, empty friend suggestions
+Skipping friend account identities update, not needed
+Skipping new connection when at our limit of %d: %@
+Skipping no-auto-connect device: %@
+Skipping non-synced duplicate item: %@ vs %@ (rev %u vs %u)
+Skipping PairVerify for our own bonjour device
+Skipping prune family account identity: active, %@
+Skipping prune family account identity: premature, %ll{dur}, %@
+Skipping prune friend account identity: active, %@
+Skipping prune friend account identity: premature, %ll{dur}, %@
+Skipping prune friend accounts: invalid prune seconds %lld
+Skipping prune friend device identity: active, %@, %@
+Skipping prune friends: bad clock, %{DateCF}
+Skipping prune friends: too soon, last %ll{dur}, min %{dur}
+Skipping remaining devices ...
+Skipping removed family identity: %@
+Skipping requested family identity: requested %ll{dur} ago, %@
+testMode
