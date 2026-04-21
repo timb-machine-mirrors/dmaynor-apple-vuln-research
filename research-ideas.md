@@ -444,11 +444,12 @@ distributed-actor invocation codec bit-level.
 
 ## IDEA-003: LargeReceivePairVerify parser (>16 KiB pre-trust reach)
 
-- **Status:** PENDING
+- **Status:** ACTIVE
 - **Priority:** MEDIUM
-- **Iterations:** 0
+- **Iterations:** 1
 - **Max iterations:** 3
 - **Created:** 2026-04-21
+- **Last-run:** 2026-04-21
 - **Context:** Phase 4 found `LargeReceivePairVerify` symbol in rapportd —
   a PairVerify variant that accepts bodies larger than the normal 16 KiB
   dispatch cap. `LargeReceivePairVerify` is likely how cert chains get
