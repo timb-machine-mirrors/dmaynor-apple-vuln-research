@@ -174,7 +174,7 @@ M2 → identity leak. Status → DONE.
 
 - **Status:** ACTIVE
 - **Priority:** HIGH
-- **Iterations:** 1
+- **Iterations:** 2
 - **Max iterations:** 4
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
