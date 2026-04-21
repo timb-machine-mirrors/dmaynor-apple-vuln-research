@@ -1,5 +1,6 @@
 #!/bin/bash
 # claude-watchdog.sh — Auto-restart Claude Code after kernel panic reboot
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 #
 # Checks if a Claude Code session is running from ~/code/apple-vuln-research/
 # If not, starts one with -c (continue) flag in a tmux session.
