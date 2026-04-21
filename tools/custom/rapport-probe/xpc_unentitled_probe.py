@@ -25,8 +25,11 @@ import time
 
 # ---- libxpc bindings ----------------------------------------------------
 
-libxpc = ctypes.CDLL(ctypes.util.find_library("xpc") or "/usr/lib/libxpc.dylib")
-libsystem = ctypes.CDLL("/usr/lib/libSystem.dylib")
+# On macOS 11+ most system dylibs live only in the dyld shared cache — they
+# are not on disk. libSystem re-exports libxpc, so load libSystem and resolve
+# xpc_* through it.
+libxpc = ctypes.CDLL(ctypes.util.find_library("System") or "/usr/lib/libSystem.B.dylib")
+libsystem = libxpc
 
 _XPC_TYPE_ERROR = ctypes.c_void_p.in_dll(libxpc, "_xpc_type_error")
 _XPC_TYPE_DICTIONARY = ctypes.c_void_p.in_dll(libxpc, "_xpc_type_dictionary")

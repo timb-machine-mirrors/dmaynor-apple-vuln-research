@@ -198,6 +198,71 @@ M2 → identity leak. Status → DONE.
 - Unauthenticated remote method invocation → critical
 - 3 iterations with no reachable actor methods → DONE
 
+### Iteration 2 (2026-04-21)
+
+- **Architectural breakthrough — XPC attack surface fully mapped.** All
+  11 rapportd mach endpoints probed from an unentitled (uid 501) process
+  via NSXPCConnection. `com.apple.rapport.RPPairing` is the **only**
+  endpoint that invalidates on connect — its
+  `CUPairingDaemon.listener:shouldAcceptNewConnection:` gate fires in
+  ~5 ms. Other 10 endpoints accept the connection but reject unknown
+  NSXPC methods at protocol-schema time. launchd imposes **no ACL** —
+  gate is in-process.
+- **`CUPairingDaemonXPCInterface` fully enumerated (8 required methods)**
+  via `dlopen("/System/Library/PrivateFrameworks/CoreUtils.framework/CoreUtils")`
+  + Obj-C runtime reflection (bypasses dyld-shared-cache-only binary
+  placement). Interface exposes: `getPairingIdentityWithOptions:` →
+  **same stable HomeKit UUID** we exfiltrated in Phase 5.3 via the
+  network, but through RPPairing XPC. `savePairedPeer:options:` →
+  **unauthorized-pairing insertion** primitive for any confused deputy.
+  `removePairedPeer:` / `deletePairingIdentityWithOptions:` → trust-graph
+  DoS primitives.
+- **CUPairingSession (100 methods)** is the state machine IDEA-001
+  fuzzed over the network. Its `setFixedPIN:` is the
+  **PAKE-credential registration API** — exclusively reachable behind
+  the RPPairing entitlement gate. That confirms iteration 1's
+  reachability gap: the pre-pair `_appSvcPrePair._tcp` listener only
+  bootstraps after an entitled process calls
+  `CUPairingManager.startPairingReceiverController:` and installs a
+  `fixedPIN` on a `CUPairingSession`. **No unprivileged PAKE-credential
+  path was found.**
+- **Test-mode primitives live in production.** `CUPairingDaemon` ships
+  `-setTestMode:`, `-testMode`, `-testListenerEndpoint` in release. If
+  `testMode` can be flipped via an unprivileged preference write, the
+  test endpoint may bypass the production entitlement check. Not
+  exercised this iteration — open for iteration 3 via the
+  `apple-vuln-research-macos-preference-injection-audit` skill.
+- **Distributed-actor wire format still unreachable.** `RPPairingDistributedActor`
+  ⇒ `prePairingActorSystem` ⇒ `_appSvcPrePair._tcp` is gated behind
+  `CUPairingDaemon.activate → CUPairingSession → setFixedPIN →
+  RPPairingReceiverController.start → prePairingActor.publishTask()`.
+  The activation pathway requires a caller with
+  `com.apple.rapport.Client` (or PairingManager.*) entitlement.
+- **Tools created:**
+  - `tools/custom/rapport-probe/xpc_unentitled_probe.swift` (NSXPCConnection
+    probe; invalidation/interruption classifier).
+  - `tools/custom/rapport-probe/xpc_unentitled_probe.py` (ctypes libxpc
+    probe, libSystem re-export trick).
+  - `tools/custom/rapport-probe/reflect_cupairingdaemon.m` (dlopen +
+    objc runtime reflection — avoids dsc_extractor).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase6.2-xpc-attack-surface.md` (primary)
+  - `artifacts/rapport/iter-idea002-2-xpc-surface-reflection.txt` (raw)
+- **rapportd PID 628 stable** throughout (~30 XPC probes).
+
+Next iteration (3): trigger analysis. Options:
+(a) preference injection audit on `com.apple.rapportd` / `com.apple.coreutils`
+   for a writable key that flips `CUPairingDaemon.testMode` → testListenerEndpoint
+   bypass.
+(b) confused-deputy scan: enumerate processes holding
+   `com.apple.rapport.Client` / `PairingManager.Read|Write|HomeKit` and
+   identify one whose client-facing XPC forwards
+   `savePairedPeer` or `getPairingIdentity` with attacker-influenced data.
+(c) manual trigger of a legitimate HomeKit-pair or AppleTV-setup flow on
+   hardware (allowed per CLAUDE.md — authorized R&D) to observe
+   `_appSvcPrePair._tcp` advertisement briefly and snapshot the wire
+   format. No LAN traffic — 127.0.0.1 only.
+
 ### Iteration 1 (2026-04-21)
 
 - **Attack surface fully mapped via symbol inventory** — no live reach

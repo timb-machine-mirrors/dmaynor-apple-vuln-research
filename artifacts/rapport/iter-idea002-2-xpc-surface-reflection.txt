@@ -1,0 +1,388 @@
+[OK] dlopen /System/Library/PrivateFrameworks/CoreUtils.framework/CoreUtils
+[OK] dlopen /System/Library/PrivateFrameworks/CoreUtilsSwift.framework/CoreUtilsSwift
+[OK] dlopen /System/Library/PrivateFrameworks/Rapport.framework/Rapport
+
+=== CLASS CUPairingDaemon  (super=NSObject)
+  -- 44 instance methods --
+    - [CUPairingDaemon detailedDescription]   @16@0:8
+    - [CUPairingDaemon setTestMode:]   v20@0:8B16
+    - [CUPairingDaemon testListenerEndpoint]   @16@0:8
+    - [CUPairingDaemon activate]   v16@0:8
+    - [CUPairingDaemon testMode]   B16@0:8
+    - [CUPairingDaemon findPairedPeer:options:error:]   @40@0:8@16Q24^i32
+    - [CUPairingDaemon _copyHomeKitWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon _copyHomeKitLocalPairingIDWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon dispatchQueue]   @16@0:8
+    - [CUPairingDaemon initStandalone]   @16@0:8
+    - [CUPairingDaemon _removePairedPeer:options:removeAdminAllowed:]   i36@0:8@16Q24B32
+    - [CUPairingDaemon deleteIdentityWithOptions:]   i24@0:8Q16
+    - [CUPairingDaemon _copyHomeKitExWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon _copyHomeKitWithOptionsHAP:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon _invalidate]   v16@0:8
+    - [CUPairingDaemon _rpIdentityUpdate]   v16@0:8
+    - [CUPairingDaemon _copyPairedPeersWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon _savePairedPeer:options:removeAdminAllowed:]   i36@0:8@16Q24B32
+    - [CUPairingDaemon .cxx_destruct]   v16@0:8
+    - [CUPairingDaemon invalidate]   v16@0:8
+    - [CUPairingDaemon removePairedPeer:options:]   i32@0:8@16Q24
+    - [CUPairingDaemon _findPairedPeer:options:error:]   @40@0:8@16Q24^i32
+    - [CUPairingDaemon _copyIdentityWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon getIdentityWithOptions:completionHandler:]   v32@0:8Q16@?24
+    - [CUPairingDaemon reset]   v16@0:8
+    - [CUPairingDaemon init]   @16@0:8
+    - [CUPairingDaemon _connectionInvalidated:]   v24@0:8@16
+    - [CUPairingDaemon _activate]   v16@0:8
+    - [CUPairingDaemon copyIdentityWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon description]   @16@0:8
+    - [CUPairingDaemon _deleteIdentityWithOptions:]   i24@0:8Q16
+    - [CUPairingDaemon copyPairedPeersWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon listener:shouldAcceptNewConnection:]   B32@0:8@16@24
+    - [CUPairingDaemon setDispatchQueue:]   v24@0:8@16
+    - [CUPairingDaemon _copyOrCreateWithOptions:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon _removeDups:]   v24@0:8@16
+    - [CUPairingDaemon removePairedPeer:options:removeAdminAllowed:]   i36@0:8@16Q24B32
+    - [CUPairingDaemon dealloc]   v16@0:8
+    - [CUPairingDaemon _findHomeKitExPairedPeer:options:error:]   @40@0:8@16Q24^i32
+    - [CUPairingDaemon savePairedPeer:options:removeAdminAllowed:]   i36@0:8@16Q24B32
+    - [CUPairingDaemon _saveIdentity:options:]   i32@0:8@16Q24
+    - [CUPairingDaemon _copyHomeKitWithOptionsKeychain:error:]   @32@0:8Q16^i24
+    - [CUPairingDaemon _findHomeKitPairedPeer:options:error:]   @40@0:8@16Q24^i32
+    - [CUPairingDaemon savePairedPeer:options:]   i32@0:8@16Q24
+  -- 1 class methods --
+    + [CUPairingDaemon sharedPairingDaemon]   @16@0:8
+  -- 1 protocols --
+    <NSXPCListenerDelegate>
+
+=== CLASS CUPairingSession  (super=NSObject)
+  -- 100 instance methods --
+    - [CUPairingSession localize]   B16@0:8
+    - [CUPairingSession flags]   I16@0:8
+    - [CUPairingSession setShowPINHandlerEx:]   v24@0:8@?16
+    - [CUPairingSession peerAppleID]   @16@0:8
+    - [CUPairingSession promptForPINHandler]   @?16@0:8
+    - [CUPairingSession localeIdentifier]   @16@0:8
+    - [CUPairingSession _tryPIN:]   v24@0:8@16
+    - [CUPairingSession myAppleID]   @16@0:8
+    - [CUPairingSession myAppleIDInfoClient]   @16@0:8
+    - [CUPairingSession setMyAppleIDInfoClient:]   v24@0:8@16
+    - [CUPairingSession setLabel:]   v24@0:8@16
+    - [CUPairingSession setSessionType:]   v20@0:8I16
+    - [CUPairingSession setShowPINHandler:]   v24@0:8@?16
+    - [CUPairingSession setFlags:]   v20@0:8I16
+    - [CUPairingSession pinTypeActual]   I16@0:8
+    - [CUPairingSession setLanguageCode:]   v24@0:8@16
+    - [CUPairingSession _cleanup]   v16@0:8
+    - [CUPairingSession sessionType]   I16@0:8
+    - [CUPairingSession setMyAppleID:]   v24@0:8@16
+    - [CUPairingSession setMfiCertificateData:]   v24@0:8@16
+    - [CUPairingSession activate]   v16@0:8
+    - [CUPairingSession hidePINHandler]   @?16@0:8
+    - [CUPairingSession setFixedPIN:]   v24@0:8@16
+    - [CUPairingSession signDataHandler]   @?16@0:8
+    - [CUPairingSession setPromptForPINHandler:]   v24@0:8@?16
+    - [CUPairingSession mfiToken]   @16@0:8
+    - [CUPairingSession receivedData:]   v24@0:8@16
+    - [CUPairingSession setSendDataHandler:]   v24@0:8@?16
+    - [CUPairingSession additionalPeerInfo]   @16@0:8
+    - [CUPairingSession setAdditionalPeerInfo:]   v24@0:8@16
+    - [CUPairingSession setFindPeerHandler:]   v24@0:8@?16
+    - [CUPairingSession dispatchQueue]   @16@0:8
+    - [CUPairingSession acl]   @16@0:8
+    - [CUPairingSession setPinType:]   v20@0:8I16
+    - [CUPairingSession setAllowedMACAddresses:]   v24@0:8@16
+    - [CUPairingSession showPINHandlerEx]   @?16@0:8
+    - [CUPairingSession allowedMACAddresses]   @16@0:8
+    - [CUPairingSession pinType]   I16@0:8
+    - [CUPairingSession setHidePINHandler:]   v24@0:8@?16
+    - [CUPairingSession mfiProductType]   @16@0:8
+    - [CUPairingSession setAcl:]   v24@0:8@16
+    - [CUPairingSession setLocaleIdentifier:]   v24@0:8@16
+    - [CUPairingSession setVerifySignatureHandler:]   v24@0:8@?16
+    - [CUPairingSession setMfiToken:]   v24@0:8@16
+    - [CUPairingSession setSignDataHandler:]   v24@0:8@?16
+    - [CUPairingSession selfAppFlags]   Q16@0:8
+    - [CUPairingSession setPeerAppleID:]   v24@0:8@16
+    - [CUPairingSession peerAppFlags]   Q16@0:8
+    - [CUPairingSession receivedMessageData:]   v24@0:8@16
+    - [CUPairingSession verifySignatureHandler]   @?16@0:8
+    - [CUPairingSession peerInfo]   @16@0:8
+    - [CUPairingSession setSelfAppFlags:]   v24@0:8Q16
+    - [CUPairingSession peerDeviceClass]   i16@0:8
+    - [CUPairingSession sendDataHandler]   @?16@0:8
+    - [CUPairingSession openStreamWithName:error:]   @32@0:8@16^@24
+    - [CUPairingSession findPeerHandler]   @?16@0:8
+    - [CUPairingSession peerProductType]   @16@0:8
+    - [CUPairingSession pairedPeer]   @16@0:8
+    - [CUPairingSession groupInfoSelf]   @16@0:8
+    - [CUPairingSession mfiSerialNumber]   @16@0:8
+    - [CUPairingSession setExtraFlags:]   v24@0:8Q16
+    - [CUPairingSession setLocalize:]   v20@0:8B16
+    - [CUPairingSession label]   @16@0:8
+    - [CUPairingSession extraFlags]   Q16@0:8
+    - [CUPairingSession .cxx_destruct]   v16@0:8
+    - [CUPairingSession invalidate]   v16@0:8
+    - [CUPairingSession appInfoPeer]   @16@0:8
+    - [CUPairingSession _receivedData:flags:]   v28@0:8@16I24
+    - [CUPairingSession setCompletionHandler:]   v24@0:8@?16
+    - [CUPairingSession fixedPIN]   @16@0:8
+    - [CUPairingSession showPINHandler]   @?16@0:8
+    - [CUPairingSession setGroupInfoSelf:]   v24@0:8@16
+    - [CUPairingSession appInfoSelf]   @16@0:8
+    - [CUPairingSession init]   @16@0:8
+    - [CUPairingSession groupInfoPeer]   @16@0:8
+    - [CUPairingSession _activate]   v16@0:8
+    - [CUPairingSession setAppInfoSelf:]   v24@0:8@16
+    - [CUPairingSession tryPIN:]   v24@0:8@16
+    - [CUPairingSession setCopyIdentityHandler:]   v24@0:8@?16
+    - [CUPairingSession completionHandler]   @?16@0:8
+    - [CUPairingSession _completed:]   v24@0:8@16
+    - [CUPairingSession additionalSelfInfo]   @16@0:8
+    - [CUPairingSession copyIdentityHandler]   @?16@0:8
+    - [CUPairingSession setDispatchQueue:]   v24@0:8@16
+    - [CUPairingSession aclActual]   @16@0:8
+    - [CUPairingSession deriveKeyWithSaltPtr:saltLen:infoPtr:infoLen:keyLen:outputKeyPtr:]   i64@0:8r^v16Q24r^v32Q40Q48^v56
+    - [CUPairingSession savePeerHandler]   @?16@0:8
+    - [CUPairingSession sendMessageDataHandler]   @?16@0:8
+    - [CUPairingSession setAdditionalSelfInfo:]   v24@0:8@16
+    - [CUPairingSession setMfiProductType:]   v24@0:8@16
+    - [CUPairingSession dealloc]   v16@0:8
+    - [CUPairingSession languageCode]   @16@0:8
+    - [CUPairingSess  [MISS] class CUPairingServer not found
+  [MISS] class CUPairingSPAKE2 not found
+  [MISS] class CUPAKEConfig not found
+  [MISS] class RPPairingReceiverController not found
+  [MISS] class RPPairingDistributedActor not found
+  [MISS] class RPPairingDaemon not found
+  [MISS] class RPDaemon not found
+  [MISS] class _TtC8rapportd25RPPairingDistributedActor not found
+  [MISS] class _TtC7Rapport22RPPairingSenderControl not found
+  [MISS] class _TtC7Rapport24RPPairingSenderController not found
+ion openStreamWithName:type:error:]   @36@0:8@16i24^@28
+    - [CUPairingSession setMfiSerialNumber:]   v24@0:8@16
+    - [CUPairingSession setPeerDeviceClass:]   v20@0:8i16
+    - [CUPairingSession setPeerProductType:]   v24@0:8@16
+    - [CUPairingSession mfiCertificateData]   @16@0:8
+    - [CUPairingSession setSavePeerHandler:]   v24@0:8@?16
+    - [CUPairingSession setSendMessageDataHandler:]   v24@0:8@?16
+    - [CUPairingSession closeStream:]   v24@0:8@16
+  -- 0 class methods --
+  -- 0 protocols --
+
+=== CLASS _TtC7Rapport27RPPairingReceiverController  (super=NSObject)
+  -- 14 instance methods --
+    - [_TtC7Rapport27RPPairingReceiverController stop]   v16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController initWithQueue:]   @24@0:8@16
+    - [_TtC7Rapport27RPPairingReceiverController encodeWithCoder:]   v24@0:8@16
+    - [_TtC7Rapport27RPPairingReceiverController queue]   @16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController .cxx_destruct]   v16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController init]   @16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController start]   v16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController initWithCoder:]   @24@0:8@16
+    - [_TtC7Rapport27RPPairingReceiverController setQueue:]   v24@0:8@16
+    - [_TtC7Rapport27RPPairingReceiverController pairingValueUIVisible]   B16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController pairingValueUpdated:]   v24@0:8@16
+    - [_TtC7Rapport27RPPairingReceiverController pairingValueUpdatedHandler]   @?16@0:8
+    - [_TtC7Rapport27RPPairingReceiverController setPairingValueUIVisible:]   v20@0:8B16
+    - [_TtC7Rapport27RPPairingReceiverController setPairingValueUpdatedHandler:]   v24@0:8@?16
+  -- 1 class methods --
+    + [_TtC7Rapport27RPPairingReceiverController supportsSecureCoding]   B16@0:8
+  -- 2 protocols --
+    <NSSecureCoding>
+    <Rapport.RPPairingReceiverControllerXPCClientInterface>
+
+=== PROTOCOL RPDaemonXPCServerInterface
+  -- 16 required instance methods --
+    - diagnosticCommand:params:completion:   v40@0:8@16@24@?32
+    - diagnosticLogControl:completion:   v32@0:8@16@?24
+    - removeAdHocPairedIdentity:completion:   v32@0:8@16@?24
+    - activateAssertionWithIdentifier:   v24@0:8@16
+    - addOrUpdateIdentity:completion:   v32@0:8@16@?24
+    - diagnosticShow:level:completion:   v36@0:8@16i24@?28
+    - regenerateTemporarySelfIdentityWithCompletion:   v24@0:8@?16
+    - regenerateSelfIdentity:withCompletion:   v32@0:8@16@?24
+    - primaryAccountSignedOutWithCompletion:   v24@0:8@?16
+    - addOrUpdateIdentity:source:completion:   v36@0:8@16i24@?28
+    - primaryAccountSignedInWithCompletion:   v24@0:8@?16
+    - getIdentitiesWithFlags:completion:   v28@0:8I16@?20
+    - removeSessionPairedIdentity:completion:   v32@0:8@16@?24
+    - serverCreateDeviceMappingInternal:applicationService:deviceID:endpointID:completion:   v52@0:8i16@20@28@36@?44
+    - serverExchangeQUICPublicKeyFor:publicKey:completion:   v40@0:8@16@24@?32
+    - serverSetAutoMappingInternal:completion:   v28@0:8B16@?20
+  -- 0 optional instance methods --
+
+=== PROTOCOL RPCompanionLinkXPCServerInterface
+  -- 22 required instance methods --
+    - companionLinkActivateAssertion:completion:   v32@0:8@16@?24
+    - companionLinkActivateClient:completion:   v32@0:8@16@?24
+    - companionLinkCreateDeviceToEndpointMappingForDeviceID:completion:   v32@0:8@16@?24
+    - companionLinkDeregisterEventID:completion:   v32@0:8@16@?24
+    - companionLinkDeregisterProfileID:completion:   v32@0:8@16@?24
+    - companionLinkDeregisterRequestID:completion:   v32@0:8@16@?24
+    - companionLinkInvalidateAssertion:   v24@0:8@16
+    - companionLinkRegisterEventID:options:completion:   v40@0:8@16@24@?32
+    - companionLinkRegisterProfileID:completion:   v32@0:8@16@?24
+    - companionLinkRegisterRequestID:options:completion:   v40@0:8@16@24@?32
+    - companionLinkRemoveLocalDeviceAsContextCollector:   v24@0:8@?16
+    - companionLinkSendEventID:event:destinationID:options:nwActivityToken:completion:   v64@0:8@16@24@32@40@48@?56
+    - companionLinkSendRequestID:request:destinationID:options:nwActivityToken:responseHan  [MISS] protocol CUPairingDaemonXPCServerInterface not found
+  [MISS] protocol CUPairingDaemonXPCClientInterface not found
+  [MISS] protocol RPPairingReceiverControllerXPCClientInterface not found
+dler:   v64@0:8@16@24@32@40@48@?56
+    - companionLinkSetLocalDeviceAsContextCollector:   v24@0:8@?16
+    - companionLinkTriggerEnhancedDiscovery:useCase:completion:   v36@0:8@16I24@?28
+    - companionLinkTryPassword:   v24@0:8@16
+    - companionLinkUpdateClient:   v24@0:8@16
+    - xpcDiscoveryActivate:completion:   v32@0:8@16@?24
+    - xpcDiscoveryUpdate:   v24@0:8@16
+    - xpcServerActivate:completion:   v32@0:8@16@?24
+    - xpcServerUpdate:   v24@0:8@16
+    - xpcSessionActivate:completion:   v32@0:8@16@?24
+  -- 0 optional instance methods --
+
+=== PROTOCOL CUPairingDaemonXPCInterface
+  -- 8 required instance methods --
+    - deletePairingIdentityWithOptions:completion:   v32@0:8Q16@?24
+    - getPairedPeersWithOptions:completion:   v32@0:8Q16@?24
+    - showWithCompletion:   v24@0:8@?16
+    - getPairingIdentityWithOptions:completion:   v32@0:8Q16@?24
+    - savePairedPeer:options:completion:   v40@0:8@16Q24@?32
+    - removePairedPeer:options:completion:   v40@0:8@16Q24@?32
+    - startMonitoringWithOptions:   v24@0:8Q16
+    - findPairedPeer:options:completion:   v40@0:8@16Q24@?32
+  -- 0 optional instance methods --
+
+=== PROTOCOL CUPairingManagerXPCInterface
+  -- 0 required instance methods --
+  -- 5 optional instance methods --
+    - pairingIdentityCreated:options:   v32@0:8@16Q24
+    - pairingIdentityDeletedWithOptions:   v24@0:8Q16
+    - pairedPeerRemoved:options:   v32@0:8@16Q24
+    - pairedPeerAdded:options:   v32@0:8@16Q24
+    - pairedPeerChanged:options:   v32@0:8@16Q24
+
+=== PROTOCOL Rapport.RPPairingDaemonXPCInterface
+  -- 2 required instance methods --
+    - startPairingReceiverController:   v24@0:8@16
+    - pairingValueUIVisibleUpdated:   v20@0:8B16
+  -- 0 optional instance methods --
+
+=== PROTOCOL Rapport.RPPairingReceiverControllerXPCClientInterface
+  -- 1 required instance methods --
+    - pairingValueUpdated:   v24@0:8@16
+  -- 0 optional instance methods --
+
+=== PROTOCOL RPPrivateDiscoveryXPCDaemonInterface
+  -- 4 required instance methods --
+    - xpcPrivateAdvertiserActivate:completion:   v32@0:8@16@?24
+    - xpcPrivateAdvertiserUpdate:completion:   v32@0:8@16@?24
+    - xpcPrivateDiscoveryActivate:completion:   v32@0:8@16@?24
+    - xpcPrivateDiscoveryUpdate:completion:   v32@0:8@16@?24
+  -- 0 optional instance methods --
+
+=== PROTOCOL RPPeopleXPCDaemonInterface
+  -- 4 required instance methods --
+    - xpcPeopleAddAppleID:completion:   v32@0:8@16@?24
+    - xpcPeopleDiscoveryActivate:completion:   v32@0:8@16@?24
+    - xpcPeopleDiscoveryUpdate:   v24@0:8@16
+    - xpcPeopleRemoveAppleID:completion:   v32@0:8@16@?24
+  -- 0 optional instance methods --
+
+=== PROTOCOL RPRemoteDisplayXPCClientInterface
+  -- 0 required instance methods --
+  -- 20 optional instance methods --
+    - remoteDisplayReceivedRequestID:request:options:responseHandler:   v48@0:8@16@24@32@?40
+    - remoteDisplayNotifyDiscoverySessionState:forDevice:startReason:   v32@0:8C16@20C28
+    - remoteDisplayAuthCompleted:   v24@0:8@16
+    - remoteDisplayChangedDevice:changes:   v28@0:8@16I24
+    - remoteDisplayDedicatedDeviceChanged:   v24@0:8@16
+    - remoteDisplayDeviceSelected:   v24@0:8@16
+    - remoteDisplayFoundDevice:   v24@0:8@16
+    - remoteDisplayHidePasswordWithFlags:   v20@0:8I16
+    - remoteDisplayLostDevice:   v24@0:8@16
+    - remoteDisplayPersonDeclined   v16@0:8
+    - remoteDisplayPromptForPasswordWithFlags:throttleSeconds:   v24@0:8I16i20
+    - remoteDisplayReceivedEventID:event:options:   v40@0:8@16@24@32
+    - remoteDisplayReceivedEventID:event:options:sessionID:   v48@0:8@16@24@32@40
+    - remoteDisplayReceivedRequestID:request:options:responseHandler:sessionID:   v56@0:8@16@24@32@?40@48
+    - remoteDisplaySessionEndedWithID:   v24@0:8@16
+    - remoteDisplaySessionError:   v24@0:8@16
+    - remoteDisplayShowPassword:flags:   v28@0:8@16I24
+    - remoteDisplayStartServerSessionID:device:linkType:completion:   v48@0:8@16@24@32@?40
+    - remoteDisplayUpdateDataLinkType:   v24@0:8@16
+    - remoteDisplayUpdateErrorFlags:   v24@0:8Q16
+
+=== Pairing-named classes in runtime
+  Foundation.ICUPatternGenerator
+  Foundation.ICUPercentNumberFormatter
+  Rapport.RPPairingPINInfo
+  Rapport.RPPairingBonjourResolveResponse
+  RPPrivateDiscovery
+  RPPrivateAdvertiser
+  RPPerson
+  RPPeopleDiscovery
+  CUSPAKEM3
+  CUSPAKEM2
+  CUSPAKEM1
+  CUSPAKEVerifier
+  CUSPAKEProver
+  CUSPAKECommon
+  CUPowerSourceLEDInfo
+  CUPowerSource
+  CUPowerSourceMonitor
+  CUPairingStream
+  CUPairedPeer
+  CUPairingIdentity
+  CUPairingManager
+  CUPairingXPCConnection
+  CUNANPairingShowInfo
+  CUNANPairingPromptInfo
+  SecOfferedPAKEIdentity
+  SPAKE2WebVerifier
+  SPAKE2Verifier
+  SPAKE2WebProver
+  SPAKE2Prover
+  SPAKE2Common
+  Rapport.RPPairingReceiverController
+  CUPairingSession
+  CUPairingDaemon
+
+=== Pairing-named protocols in runtime
+  RPPrivateDiscoveryXPCDaemonInterface
+  RPStatusUpdatableXPCClientInterface
+  RPSiriAudioXPCClientInterface
+  CommonSessionApplicationXPCServerCallbackProtocol
+  KCSharingXPCClientProtocol
+  KCSharingXPCServerProtocol
+  RPCompanionLinkXPCClientInterface
+  RPCompanionLinkXPCServerInterface
+  RPPeopleXPCClientInterface
+  RPNearFieldXPCClientInterface
+  SPAKE2Protocol
+  RPNearFieldXPCClientInterfaceOld
+  RPNearbyInvitationXPCClientInterface
+  CUMessageSessionXPCClientInterface
+  AudioApplicationXPCServerCallbackProtocol
+  CUMessageSessionXPCServerInterface
+  NSXPCServerProtocol
+  SessionManagerXPCServerCallbackProtocol
+  RPDaemonXPCClientInterface
+  RPDaemonXPCServerInterface
+  RPUIAgentXPCClientInterface
+  RPUIAgentXPCServerInterface
+  TKSmartCardTokenRegistrationXPCClient
+  SecuritydXPCClientInterface
+  Rapport.RPPairingDaemonXPCInterface
+  CUPairingManagerXPCInterface
+  RPPrivateDiscoveryXPCClientInterface
+  WiFiAwarePublisherPairingDelegate
+  CUPairingDaemonXPCInterface
+  BSXPCServerClient
+  RPRemoteDisplayXPCClientInterface
+  RPPeopleXPCDaemonInterface
+  Rapport.RPPairingReceiverControllerXPCClientInterface
+  UMXPCClient
+  KCSharingMessagingdXPCServerProtocol
+  SPAKE2ProtocolWeb
+  SPAKE2ProtocolBase
+  IONodeSessionXPCServerCallbackProtocol
+  WiFiAwareDataSessionPairingDelegate
