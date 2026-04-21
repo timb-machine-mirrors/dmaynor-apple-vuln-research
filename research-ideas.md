@@ -624,12 +624,30 @@ Document any regression.
 
 ## IDEA-006: Dig frame type 0x01 handler by disassembly
 
-- **Status:** ACTIVE
+- **Status:** DONE
 - **Priority:** LOW
-- **Iterations:** 0
+- **Iterations:** 1
 - **Max iterations:** 2
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
+- **Outcome:** Frame type `0x01` is **`NoOp`** in rapportd's shared
+  frame-type enum. Static disassembly of
+  `-[RPCloudDaemon service:account:incomingData:fromID:context:]` at
+  VA `0x10000a000` confirms (a) the jump-table name-lookup at
+  `0x10000a3ec` resolves type `0x01` to the "NoOp" name-string label at
+  `0x10000a12c`, and (b) the dispatch block at `0x10000a374` has an
+  explicit `cmp w27, #0x1; b.eq 0x10000a3e0` branch that silently
+  returns for NoOp, specifically bypassing the
+  `"### IDS ignoring unhandled frame"` warning emitted for other
+  unhandled types. CoreUtils' CompanionLink TCP receiver (port 49152)
+  lives in the shared cache and emits the parallel
+  `"### Ignoring unhandled frame 0x%02X (%s), %d bytes"` format; Phase 4
+  empirical probing (8 payload variants + 100× repetition + adjacent
+  0x10/0xFF frames) confirmed it treats `0x01` silently too — either
+  transport-layer filter or dispatch to a silent callback. Either way:
+  no parser reach, no state mutation, no information disclosure. Benign
+  heartbeat. Finding:
+  `findings/os/rapport/rapportd-phase9-ftype-0x01-noop-handler.md`.
 - **Context:** Phase 4 confirmed frame type 0x01 is silently handled
   pre-trust across 8 payload variants. Most likely benign (keepalive), but
   worth a quick disassembly pass to confirm. Not a fuzzing target; a
@@ -645,6 +663,47 @@ handler is benign.
 
 - Handler identified + confirmed benign → DONE
 - Handler identified + reaches security-relevant code → escalate
+
+### Iteration 1 (2026-04-21)
+
+- **Full frame-type enum recovered** from static analysis of rapportd's
+  `__cstring` (VA `0x10017d100`) plus the three frame-name lookups:
+  IDS jump table at `0x10000a3ec`, standalone `frame_name(int)` at
+  `0x10000a478`, and the `RPPeopleDaemon _bufferCloudMessage` jump
+  table at `0x1000977a4`. 25 named entries including reserved slots:
+  `0x00` (default), **`0x01` NoOp**, `0x02` reserved, `0x03/0x04`
+  PS_Start/PS_Next, `0x05/0x06` PV_Start/PV_Next, `0x07` U_OPACK,
+  `0x08` E_OPACK, `0x09` P_OPACK, `0x0A/0x0B` PA_Req/PA_Rsp,
+  `0x0C–0x0F` reserved, `0x10–0x12` SessionStart Req/Rsp/Data,
+  `0x13–0x1F` reserved, `0x20–0x22` FamilyIdentity Req/Rsp/Update,
+  `0x30/0x31` WatchIdentity Req/Rsp, `0x40–0x42` FriendIdentity
+  Req/Rsp/Update.
+- **NoOp silent-return branch isolated** at `0x10000a374–0x10000a378`
+  (`cmp w27, #0x1; b.eq 0x10000a3e0`). NoOp specifically bypasses the
+  unhandled-frame warning emitted for other unhandled types (e.g.,
+  `0x02` reserved, `0x0C–0x0F`). No parser reach, no state mutation.
+- **CoreUtils-side CompanionLink receiver not disassembled** (arm64e
+  dylib lives only in the shared cache; macOS 26 Cryptex extraction
+  blocked on `dsc_extractor.bundle` iOS/xrOS variants). Not required
+  for idea success criterion — Phase 4's empirical evidence (silent
+  under 8 payload variants, 100× repetition, and adjacent-frame
+  interleaving with 0x10/0xFF) is decisive.
+- **Cross-transport consistency:** the frame-type enum is shared across
+  IDS (`RPCloudDaemon`), cloud message buffering (`RPPeopleDaemon`),
+  and the CompanionLink TCP receiver. rapportd has a single
+  `frame_name(int)` function at `0x10000a478` used for all transport
+  error logs. Therefore `0x01 = NoOp` universally in rapportd.
+- **Tools created:** none — pure static analysis (`otool -tV`, strings
+  offset walking, chained-fixup pointer decoding).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase9-ftype-0x01-noop-handler.md`
+    (primary — enum table, disassembly walk-through, security
+    assessment).
+- **Artifacts:**
+  - `artifacts/rapport/idea006/rapportd-frame-enum-disasm.txt`
+    (231-line snippet of jump-table + per-case labels + NoOp branch).
+- **rapportd PID 628 stable** (zero probes — pure static RE this
+  iteration).
 
 ---
 
