@@ -1,41 +1,65 @@
 #!/bin/bash
-# claude-watchdog.sh — Auto-restart Claude Code after kernel panic reboot
+# claude-watchdog.sh — Auto crash loop + Claude on success
+#
+# After each reboot:
+#   1. Check latest panic log for stack corruption (DEAD in lr or stack_protector)
+#   2. If found → start Claude to analyze and build exploit
+#   3. If not found → run v047_lr_hunt again (will crash → reboot → repeat)
+#
+# Install: LaunchAgent com.research.claude-watchdog.plist (RunAtLoad + every 120s)
+
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
-#
-# Checks if a Claude Code session is running from ~/code/apple-vuln-research/
-# If not, starts one with -c (continue) flag in a tmux session.
-#
-# Install: crontab -e → add:
-#   * * * * * /Users/dmaynor/code/apple-vuln-research/scripts/claude-watchdog.sh
-#
-# Or as a LaunchAgent (more reliable after login):
-#   ~/Library/LaunchAgents/com.research.claude-watchdog.plist
 
 REPO_DIR="$HOME/code/apple-vuln-research"
-TMUX_SESSION="neo2-claude"
+BINARY="$REPO_DIR/.tmp/v047_lr_hunt"
+SOURCE="$REPO_DIR/tools/custom/iokit-discovery-fuzzer/v047_lr_hunt.m"
 LOG="$REPO_DIR/.tmp/claude-watchdog.log"
-PROMPT="You are on Neo #2 (sacrificial MacBook Neo). The machine just rebooted from a kernel panic. Read .tmp/RESUME_STATE.md for exactly where we left off and what to do next. Also check the latest panic log in /Library/Logs/DiagnosticReports/ for new crash data. Update RESUME_STATE.md before triggering any new crashes. Weapons free — keep working toward the goal in RESUME_STATE.md."
+TMUX_SESSION="neo2-claude"
 
 mkdir -p "$REPO_DIR/.tmp"
 
-# Check if tmux session exists with claude running
+# Don't run if Claude or lr_hunt is already running
+if pgrep -f "v047_lr_hunt" > /dev/null 2>&1; then
+    exit 0
+fi
 if tmux has-session -t "$TMUX_SESSION" 2>/dev/null; then
-    # Session exists — check if claude process is alive inside it
-    CLAUDE_PID=$(pgrep -f "claude.*apple-vuln-research" 2>/dev/null)
-    if [ -n "$CLAUDE_PID" ]; then
-        # Claude is running, nothing to do
-        exit 0
+    exit 0
+fi
+
+echo "$(date): Watchdog checking panic logs..." >> "$LOG"
+
+# Check latest panic for stack corruption (our breakthrough marker)
+LATEST_PANIC=$(ls -t /Library/Logs/DiagnosticReports/*.panic 2>/dev/null | head -1)
+if [ -n "$LATEST_PANIC" ]; then
+    if grep -q "stack_protector\|stack memory corruption" "$LATEST_PANIC" 2>/dev/null; then
+        # Check if lr contains our DEAD marker
+        if grep -q "DEAD" "$LATEST_PANIC" 2>/dev/null; then
+            echo "$(date): !!! STACK CORRUPTION WITH MARKERS FOUND !!!" >> "$LOG"
+            echo "$(date): Starting Claude to analyze and exploit..." >> "$LOG"
+
+            # Start Claude in tmux
+            PROMPT="BREAKTHROUGH: Stack corruption with offset markers detected in latest panic. Read .tmp/RESUME_STATE.md. Check the latest panic at $LATEST_PANIC — look for DEAD markers in lr/fp. Extract the offset that controls the return address. Build the exploit."
+            tmux new-session -d -s "$TMUX_SESSION" -c "$REPO_DIR" \
+                "claude --dangerously-skip-permissions -p \"$PROMPT\" 2>&1 | tee -a $REPO_DIR/.tmp/claude-session.log"
+            exit 0
+        fi
+
+        # Stack corruption but without our markers (like the 0x42 hit)
+        echo "$(date): Stack corruption found but no DEAD markers yet" >> "$LOG"
     fi
 fi
 
-# No claude session found — start one
-echo "$(date): Starting Claude Code session (post-reboot recovery)" >> "$LOG"
+# No stack corruption — run another crash cycle
+echo "$(date): No stack corruption yet. Running v047_lr_hunt..." >> "$LOG"
 
-# Wait a bit for system to settle after boot
-sleep 30
+# Compile if needed
+if [ ! -f "$BINARY" ]; then
+    clang -framework Foundation -framework IOKit -O2 -fobjc-arc \
+          -o "$BINARY" "$SOURCE" 2>/dev/null
+fi
 
-# Create tmux session and run claude with continue prompt
-tmux new-session -d -s "$TMUX_SESSION" -c "$REPO_DIR" \
-    "echo \"$PROMPT\" | claude --dangerously-skip-permissions -c 2>&1 | tee -a $REPO_DIR/.tmp/claude-session.log; sleep 86400"
+# Wait for system to settle
+sleep 15
 
-echo "$(date): Claude session started in tmux '$TMUX_SESSION'" >> "$LOG"
+# Run it (will crash the kernel → reboot → this script runs again)
+"$BINARY" >> "$LOG" 2>&1
