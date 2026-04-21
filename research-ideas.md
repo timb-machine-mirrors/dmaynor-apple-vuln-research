@@ -1,5 +1,10 @@
 # Research Ideas Queue
 
+## ALL IDEAS COMPLETE
+
+(IDEA-001..004,006 = DONE; IDEA-005 = BLOCKED on iPhone IPSW. Queue a new
+ batch of ideas in this file to resume the loop.)
+
 Ideas loop (`scripts/ideas-loop.sh`) picks the first idea whose `Status` is
 `PENDING` or `ACTIVE`, runs a Claude session on it, and expects the assistant
 to either increment `Iterations` or set `Status: DONE` before exiting.
