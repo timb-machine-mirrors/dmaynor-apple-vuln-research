@@ -66,8 +66,7 @@ All 5 reports submitted to Apple have been dismissed as "not materially relevant
 **Alternatives for findings without full exploitation:**
 - ZDI (Trend Micro) — pays for documented kernel bugs without requiring full exploit
 - Black Hat / DEF CON — research talks, the story matters more than the shell
-- Project Zero — full disclosure, maximum pressure
-- Public disclosure — blog post + PoC release
+- Continue building toward full chain, then resubmit to Apple with exploit
 
 ## Reports Filed
 
