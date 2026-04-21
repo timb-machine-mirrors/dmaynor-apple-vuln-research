@@ -172,11 +172,12 @@ M2 → identity leak. Status → DONE.
 
 ## IDEA-002: RPPairingDistributedActor on `_appSvcPrePair._tcp`
 
-- **Status:** PENDING
+- **Status:** ACTIVE
 - **Priority:** HIGH
-- **Iterations:** 0
+- **Iterations:** 1
 - **Max iterations:** 4
 - **Created:** 2026-04-21
+- **Last-run:** 2026-04-21
 - **Context:** Phase 1 recon identified Swift distributed actors used for
   pre-pairing RPC: `RPPairingDistributedActor`, `prePairingActorSystem`,
   `_appSvcPrePair._tcp` Bonjour service. Swift distributed actors
