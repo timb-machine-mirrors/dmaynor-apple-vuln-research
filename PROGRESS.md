@@ -2,6 +2,36 @@
 
 ## Timeline
 
+### 2026-04-21 — USB XDCI Device Mode Research (Kernel Debug Transport)
+
+Interactive session focused on enabling kernel debugging between two MacBook Neos via USB device mode.
+
+**Problem:** No viable kernel debug transport on MacBook Neo — no Thunderbolt (hardware absent), USB Ethernet freezes on NMI, serial debug requires Apple debug cables or DFU.
+
+**Key discoveries:**
+- A18 Pro has a DWC3-based USB device controller (`AppleUSBXDCIARM`) — loaded but disabled
+- Device tree property `usb-device-disable=1` on `usb-drd` node (set by iBoot) gates XDCI activation
+- Boot-arg `force-usb-device` forces XHCI port role but doesn't override device tree check
+- Successfully switched USB port role via `IOAccessoryManagerUserClient` selector 1 (`extConfigureUSBMode`)
+- Mapped full IOAccessoryManager dispatch table (38 selectors) from kernel cache
+- KIS debug channels (8x `/dev/cu.kis-*`) appeared during DFU revive — proves debug serial hardware works
+- Identified `usb-device-disable` as the single gate to full XDCI activation
+
+**Tools produced:**
+- `tools/custom/xdci-usb-device-mode/xdci_switch.c` — IOAccessoryManager/XDCI/UVDM probe tool
+- `tools/custom/xdci-usb-device-mode/xdci_mode.c` — USB port role switcher
+- `tools/custom/xdci-usb-device-mode/XDCIEnable.c` — Kext to patch device tree and trigger XDCI re-probe
+- `tools/custom/xdci-usb-device-mode/KernelProbe.c` — Ring buffer kernel event logger kext
+- `tools/custom/xdci-usb-device-mode/kprobe_reader.c` — Userspace ring buffer reader
+
+**Findings:** `findings/hw/usb-xdci-device-mode-research.md`
+
+**Next:** Build/load XDCIEnable kext to patch `usb-device-disable` at runtime and trigger XDCI activation. If successful, this gives two-machine kernel debugging over USB-C without Thunderbolt.
+
+**Reference:** ThinkPad xDCI enablement (https://xairy.io/articles/thinkpad-xdci) — analogous approach on Intel, Apple uses device tree properties instead of PMC registers.
+
+---
+
 ### 2026-04-15 (overnight) — MT7932 Firmware Observability + Kernel-Log Leak Survey
 
 Autonomous session driven by user authorization "continue anything that
