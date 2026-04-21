@@ -27,7 +27,7 @@ When all ideas are DONE or BLOCKED, the loop exits.
 
 - **Status:** ACTIVE
 - **Priority:** HIGH
-- **Iterations:** 1
+- **Iterations:** 2
 - **Max iterations:** 5
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
