@@ -25,17 +25,18 @@ When all ideas are DONE or BLOCKED, the loop exits.
 
 ## IDEA-001: HAP TLV8 PairVerify M1 parser fuzzing on rapportd
 
-- **Status:** PENDING
+- **Status:** ACTIVE
 - **Priority:** HIGH
-- **Iterations:** 0
+- **Iterations:** 1
 - **Max iterations:** 5
 - **Created:** 2026-04-21
+- **Last-run:** 2026-04-21
 - **Context:** Phases 1-4 of `findings/os/rapport/` mapped rapportd's CompanionLink
   wire protocol. The HAP TLV8 Pair-Verify M1 parser is the highest-value
   pre-trust reachable parser that does structured input decoding beyond the
   simple 4-byte frame header.
-- **Tooling:** `tools/custom/rapport-probe/rapport_probe.py` (greet+send),
-  live log via `/usr/bin/log show --predicate 'process == "rapportd"'`.
+- **Tooling:** `tools/custom/rapport-probe/` — `rapport_probe.py`, new
+  `tlv8_fuzz.py`, `opack.py`, `pairverify_fuzz.py`.
 
 ### Goal
 
@@ -54,6 +55,31 @@ pair-verify completion without valid identity.
 ### Safety
 
 127.0.0.1 only. rapportd auto-restarts via KeepAlive on crash.
+
+### Iteration 1 (2026-04-21)
+
+- **Major finding:** PairSetup AND PairVerify both pre-trust reachable
+  on TCP 49152. Frame-type dispatch map **confirmed**: `0x03, 0x04` →
+  PairSetup receive; `0x05, 0x06` → PairVerify receive; `0x07` is
+  named `U_OPACK` (unencrypted OPACK).
+- Wire format is NOT raw HAP TLV8 as Phase 2 hypothesized. It is
+  **OPACK NSDictionary** with key `_pd` containing the TLV8 blob as
+  NSData. Naive TLV8 body decoded as NSDate → `kTypeErr`.
+- Fixed OPACK encoder (had dict/array tag prefixes swapped: dict is
+  0xE?, array is 0xD?). Subsequent OPACK-wrapped `{_pd: tlv8}` body
+  reached PairSetup state machine's `PSGuest completion` step, which
+  returned `kNotFoundErr` — deepest unauthenticated-reach yet.
+- New developer-instrumented anomaly found: `RPAutoBugCapture` type 5
+  with context `receivePairVerifyHeader` fires on oversize PairVerify
+  bodies (distinct from Phase 3's type 4 `receiveFrameHeader`).
+- No crashes. rapportd PID stable at 628 throughout iteration.
+- **Tools created:** `opack.py` (OPACK encoder subset), `tlv8_fuzz.py`
+  (raw TLV8 mutations), `pairverify_fuzz.py` (OPACK-wrapped fuzzer).
+- **Finding doc:** `findings/os/rapport/rapportd-phase5-pairverify-surface.md`
+
+Next iteration: run mutation matrix (TLV8 PublicKey length edge cases,
+duplicate State, fragmented TLVs, OPACK recursion depth, LargeReceive
+PairVerify path with multi-MB certs) against confirmed ftype 0x05.
 
 ---
 
