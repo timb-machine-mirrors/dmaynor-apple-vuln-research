@@ -1,0 +1,41 @@
+[coarse] probe sizes
+  size=     50 reply=YES (135B)
+  size=    100 reply=YES (135B)
+  size=    500 reply=YES (135B)
+  size=   1000 reply=YES (135B)
+  size=   2000 reply=YES (135B)
+  size=   4000 reply=YES (135B)
+  size=   6000 reply=YES (135B)
+  size=   8000 reply=YES (135B)
+  size=  10000 reply=YES (135B)
+  size=  12000 reply=YES (135B)
+  size=  14000 reply=YES (135B)
+  size=  15000 reply=YES (135B)
+  size=  15500 reply=YES (135B)
+  size=  16000 reply=YES (135B)
+  size=  16200 reply=YES (135B)
+  size=  16300 reply=YES (135B)
+  size=  16384 reply=YES (135B)
+  size=  16385 reply=NO  (0B)
+    -- TRANSITION between previous and 16385 --
+  size=  16400 reply=NO  (0B)
+  size=  16500 reply=NO  (0B)
+  size=  17000 reply=NO  (0B)
+  size=  20000 reply=NO  (0B)
+  size=  32000 reply=NO  (0B)
+  size=  64000 reply=NO  (0B)
+  size= 100000 reply=NO  (0B)
+
+[sweep] binary-search around observed transition
+  size=  14000 reply=YES
+  size=  17000 reply=NO 
+  size=  15500 reply=YES
+  size=  16250 reply=YES
+  size=  16625 reply=NO 
+  size=  16437 reply=NO 
+  size=  16343 reply=YES
+  size=  16390 reply=NO 
+  size=  16366 reply=YES
+  size=  16378 reply=YES
+
+Cap between 16378 and 16390 (inclusive/exclusive)

@@ -1,0 +1,65 @@
+_btPipeSetup:withPriority:
+_irkMetricsSetup
+_metricsSubmissionSetup
+_setupHIDGCDeviceWithOptions:andReturnError:
+_setupHIDGCSenderIDIfNeeded
+_setupHIDSenderIDIfNeeded
+_setupHIDTouchDeviceAndReturnError:
+_setupHome
+-[RPCompanionLinkDaemon _btPipeSetup:withPriority:]
+-[RPCompanionLinkDaemon _btPipeSetup:withPriority:]_block_invoke_2
+-[RPHIDDaemon _setupHIDGCSenderIDIfNeeded]
+-[RPHIDDaemon _setupHIDSenderIDIfNeeded]
+-[RPNWNetworkAgent setupAssertHandlers:]
+-[RPNWNetworkAgent setupAssertHandlers:]_block_invoke
+-[RPNWNetworkAgent setupAssertHandlers:]_block_invoke_2
+-[RPNWNetworkAgent setupBrowseHandlers]
+-[RPNWNetworkAgent setupBrowseHandlers]_block_invoke
+-[RPNWNetworkAgent setupFlowHandlers]
+-[RPNWNetworkAgent setupFlowHandlers]_block_invoke
+-[RPNWNetworkAgent setupListenHandlers]
+-[RPNWNetworkAgent setupListenHandlers]_block_invoke
+-[RPNWNetworkAgent setupPolicyForDDUIResolveAgent]
+-[RPNWNetworkAgent setupPolicyWithQueue:browseAgent:]
+-[RPNWNetworkAgent setupResolveHandlers]
+-[RPNWNetworkAgent setupResolveHandlers]_block_invoke
+-[RPNWNetworkAgent setupResolveHandlers]_block_invoke_2
+-[RPNWNetworkAgent setupResolveHandlersForDDUIResolveAgent]
+-[RPNWNetworkAgent setupResolveHandlersForDDUIResolveAgent]_block_invoke
+-[RPNWNetworkAgent setupResolveHandlersForDDUIResolveAgent]_block_invoke_2
++[RPNWFramer setupDaemonFramer:token:receiveHandler:closeHandler:]_block_invoke
++[RPNWFramer setupDaemonFramer:token:receiveHandler:closeHandler:]_block_invoke_2
+AccessorySetup
+AppleTVSetup
+ATVSetup
+Discovery session state change after client session setup of session paired device: %@ with start reason %s
+Discovery session state change after server session setup of session paired device: %@ _deviceSessionPaired:%@
+HomePodSetup
+HomePodSetupV2
+iOSSetup
+LegacyHomePodSetup
+MacSetup
+pairSetupACL
+PhotoSetup
+PrimarySetup
+ProximityServiceAccessorySetup
+ProximityServiceDeviceSetup
+SecondarySetup
+setPairSetupACL:
+setPairSetupDisabled:
+setupAssertHandlers:
+setupBrowseHandlers
+setupDaemonFramer:token:receiveHandler:closeHandler:
+setUpdateHandler:
+setupFlowHandlers
+setupListenHandlers
+setupPolicyForDDUIResolveAgent
+setupPolicyWithQueue:browseAgent:
+setupResolveHandlers
+setupResolveHandlersForDDUIResolveAgent
+SetupStatus
+SharingHomePodSetup
+SplitSetup
+synchSetupStateFromStereoCounterpart
+WatchSetup
+WHASetup

@@ -540,17 +540,28 @@ on the ≤16384-byte body path.
 
 ## IDEA-004: Historical CVE regression test on rapport v715.2
 
-- **Status:** ACTIVE
+- **Status:** DONE
 - **Priority:** MEDIUM
-- **Iterations:** 0
+- **Iterations:** 1
 - **Max iterations:** 2
 - **Created:** 2026-04-21
 - **Last-run:** 2026-04-21
-- **Context:** Three known Rapport-family CVEs exist: CVE-2021-30727
-  (integer overflow in CompanionLink), CVE-2022-32849 (RCE via
-  CompanionLink), CVE-2024-23230 (OOB write in Rapport). macOS 26's
-  rapportd is v715.2; these were all patched in older versions. Worth
-  confirming there's no regression.
+- **Outcome:** Seed CVE IDs in context (CVE-2021-30727, CVE-2022-32849,
+  CVE-2024-23230) were speculative and do **not** map to rapportd —
+  they correspond to Crash Reporter, iCloud Photo Library, and
+  SharedFileList respectively, unrelated to rapportd/CompanionLink.
+  The only public rapportd-linked CVE is **CVE-2025-31203** (CoreUtils
+  integer-overflow LAN DoS, AirBorne cluster, Oligo 2025), and it is
+  patched on v715.2: PairVerify body cap enforced exactly at 16384
+  bytes, rapportd PID 628 stable across 35+ oversize probes. The
+  remaining 16 AirBorne CVEs target AirPlay receiver code, not
+  rapportd (confirmed by string-scan — no `mcProcessor`/`setProxied`/
+  `getProperty`/`setProperty`/`CFPropertyListCreateWithData` in
+  rapportd binary). See
+  `findings/os/rapport/rapportd-phase8-cve-regression-audit.md`.
+- **Context:** Seed CVEs in original context were speculative. Actual
+  rapportd-linked CVE cluster is Oligo's "AirBorne" (2025). macOS 26
+  rapportd is v715.2; CoreUtils DoS patched.
 
 ### Goal
 
@@ -562,6 +573,39 @@ Document any regression.
 
 - Any CVE reproduces on v715.2 → immediate writeup + disclosure
 - All three patched → DONE with confirmation
+
+### Iteration 1 (2026-04-21)
+
+- **Seed CVEs debunked.** Advisory-level search confirmed the three
+  seed CVE IDs are not rapportd bugs. No PoC or public research ties
+  them to CompanionLink/rapportd. Do not re-prime future ideas with
+  speculative CVE IDs.
+- **Actual rapportd-linked CVE cluster identified:** Oligo "AirBorne"
+  (2025-04-28), 17 CVEs total. String-scan of rapportd binary against
+  the named AirBorne symbols (`mcProcessor_requestProcessSetProxied
+  Property`, `/getProperty`, `/setProperty`, `CFPropertyListCreate
+  WithData`, `CFDictionaryGetValue`) returned **zero matches**. Those
+  bugs live in the AirPlay receiver stack, not rapportd. 16 of 17
+  CVEs are therefore out-of-scope for this idea.
+- **One rapportd-relevant CVE**: **CVE-2025-31203** (CoreUtils
+  integer overflow → LAN DoS). rapportd links
+  `CoreUtils.framework`, so this patch lands in rapportd's receive
+  path. Live verification via `pairverify_cap_probe.py` confirmed
+  body cap = 16384 bytes exactly (consistent with IDEA-003 Phase 7),
+  rapportd PID 628 stable across oversize probes. Patch enforced.
+- **Side note:** the 16384-byte PairVerify body cap discovered in
+  IDEA-003 now has a concrete CVE attribution (CVE-2025-31203) — it's
+  Apple's "improved input validation" mitigation for Oligo's
+  CoreUtils integer overflow report.
+- **Tools created:** none (reused `pairverify_cap_probe.py` from
+  IDEA-003).
+- **Findings written:**
+  - `findings/os/rapport/rapportd-phase8-cve-regression-audit.md`
+- **Artifacts:**
+  - `artifacts/rapport/idea004/rapportd-airborne-string-scan.txt`
+  - `artifacts/rapport/idea004/pairverify-cap-reverify-2026-04-21-*.txt`
+- **rapportd PID 628 stable** throughout (~35 oversize probes this
+  iteration).
 
 ---
 
