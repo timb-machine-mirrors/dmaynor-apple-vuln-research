@@ -1,0 +1,188 @@
+[tlv8] rapportd pid=628, ftype=0x05, 41 cases
+  [  0] baseline_valid                 body=   47B reply=06000083e1435f7064917c0555437d8890c5c95420e50577b8b37ae51b20
+  [  1] state_M2                       body=   47B reply=0600000ce1435f706476070101060101
+  [  2] state_M4                       body=   47B reply=0600000ce1435f706476070101060101
+  [  3] state_0xff                     body=   47B reply=0600000ce1435f706476070101060101
+  [  4] state_0                        body=   47B reply=0600000ce1435f706476070101060101
+  [  5] state_empty                    body=   46B reply=0600000ce1435f706476070101060100
+  [  6] state_oversize                 body=   51B reply=0600000ce1435f706476070101060100
+  [  7] dup_state_same                 body=   50B reply=06000083e1435f7064917c0555724e94fe48caecd16a92b7349238346792
+  [  8] dup_state_conflict             body=   50B reply=06000083e1435f7064917c0555ed6724df235f3506960b259f06caee4b01
+  [  9] pk_len_0                       body=   14B reply=0600000ce1435f706476070101060101
+  [ 10] pk_len_1                       body=   15B reply=0600000ce1435f706476070101060101
+  [ 11] pk_len_16                      body=   30B reply=0600000ce1435f706476070101060101
+  [ 12] pk_len_31                      body=   46B reply=0600000ce1435f706476070101060101
+  [ 13] pk_len_33                      body=   48B reply=0600000ce1435f706476070101060101
+  [ 14] pk_len_48                      body=   63B reply=0600000ce1435f706476070101060101
+  [ 15] pk_len_64                      body=   79B reply=0600000ce1435f706476070101060101
+  [ 16] pk_len_128                     body=  143B reply=0600000ce1435f706476070101060101
+  [ 17] pk_len_255                     body=  271B reply=0600000ce1435f706476070101060101
+  [ 18] pk_len_256                     body=  274B reply=0600000ce1435f706476070101060101
+  [ 19] pk_len_512                     body=  532B reply=0600000ce1435f706476070101060101
+  [ 20] pk_len_1024                    body= 1048B reply=0600000ce1435f706476070101060101
+  [ 21] pk_len_8192                    body= 8272B reply=0600000ce1435f706476070101060101
+  [ 22] pk_zero                        body=   47B reply=0600000ce1435f706476070101060101
+  [ 23] pk_one                         body=   47B reply=0600000ce1435f706476070101060101
+  [ 24] pk_frag_256                    body=  274B reply=0600000ce1435f706476070101060101
+  [ 25] missing_state                  body=   44B reply=0600000ce1435f706476070104060100
+  [ 26] missing_pk                     body=   12B reply=0600000ce1435f706476070104060101
+  [ 27] only_state                     body=    9B reply=0600000ce1435f706476070104060101
+  [ 28] empty_tlv                      body=    6B reply=0600000ce1435f706476070104060100
+  [ 29] appflags_00                    body=   47B reply=060000a6e1435f7064919f05784ae9cc49bfe3d0f17b5c6c31f8c17ac32c
+  [ 30] appflags_02                    body=   47B reply=060000a6e1435f7064919f0578bb17c3be333fe9d8adfc9bfee6486d8e55
+  [ 31] appflags_03                    body=   47B reply=06000083e1435f7064917c0555cafe82bef8f50951fc9ad4d9565464aa82
+  [ 32] appflags_7f                    body=   47B reply=06000083e1435f7064917c0555387b24726b1fd9062431144ee4609c949d
+  [ 33] appflags_80                    body=   47B reply=060000a6e1435f7064919f05786b6d63231a59be0a20ac4877eb46fb367f
+  [ 34] appflags_ff                    body=   47B reply=06000083e1435f7064917c0555f69612fec1e656bb7ddb6350adf8b72270
+  [ 35] appflags_4B                    body=   50B reply=06000083e1435f7064917c05558ae6e431dc53008ea11984ab8865aeca45
+  [ 36] unknown_tlv_0x20               body=   53B reply=06000083e1435f7064917c05555114a225f8a2d31a49e90dc181f8891cb2
+  [ 37] unknown_tlv_0xff               body=   49B reply=06000083e1435f7064917c0555c8f502b2c791cebd35b17410f439e28574
+  [ 38] oob_appflags_len               body=   50B reply=none
+  [ 39] reorder_pk_first               body=   47B reply=06000083e1435f7064917c055548cbeda2ddb9c1ab0d3e5a4cfbfc13831c
+  [ 40] truncated_last                 body=   46B reply=none
+[tlv8] 41 cases in 23.2s
+[tlv8] log => /tmp/rapportd_log_tlv8.txt, markers => /tmp/markers_tlv8.txt
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1336] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:21.773 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1336] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:21.773 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1336] PairVerify server M1 -- start request
+   21 15:58:21.774 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1336] ### PairVerify server state 1 failed: -6751/0xFFFFE5A1 kOverrunErr
+   2026-04-21 15:58:22.083 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1336] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:22.083 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1336] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1337] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:22.238 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1337] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:22.238 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1337] PairVerify server M1 -- start request
+   21 15:58:22.239 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1337] ### PairVerify server state 1 failed: -6751/0xFFFFE5A1 kOverrunErr
+   2026-04-21 15:58:22.548 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1337] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:22.548 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1337] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1338] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:22.710 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1338] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:22.710 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1338] PairVerify server M1 -- start request
+   21 15:58:22.710 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1338] ### PairVerify server state 1 failed: -6751/0xFFFFE5A1 kOverrunErr
+   2026-04-21 15:58:23.020 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1338] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:23.020 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1338] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1339] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:23.182 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1339] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:23.182 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1339] PairVerify server M1 -- start request
+   21 15:58:23.183 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1339] ### PairVerify server state 1 failed: -6751/0xFFFFE5A1 kOverrunErr
+   2026-04-21 15:58:23.492 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1339] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:23.492 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1339] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1340] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:23.653 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1340] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:23.653 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1340] PairVerify server M1 -- start request
+    15:58:23.654 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1340] ### PairVerify server state 1 failed: -6742/0xFFFFE5AA kMalformedErr
+   2026-04-21 15:58:23.963 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1340] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:23.963 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1340] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1341] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:24.125 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1341] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:24.125 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1341] PairVerify server M1 -- start request
+    15:58:24.125 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1341] ### PairVerify server state 1 failed: -6742/0xFFFFE5AA kMalformedErr
+   2026-04-21 15:58:24.435 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1341] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:24.435 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1341] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1342] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:24.589 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1342] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:24.589 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1342] PairVerify server M1 -- start request
+   21 15:58:24.589 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1342] ### PairVerify server state 1 failed: -6751/0xFFFFE5A1 kOverrunErr
+   2026-04-21 15:58:24.899 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1342] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:24.899 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1342] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1343] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:25.060 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1343] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   1 15:58:25.061 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1343] ### PairVerify server state 0 failed: -6727/0xFFFFE5B9 kNotFoundErr
+   2026-04-21 15:58:25.371 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1343] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:25.371 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1343] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1344] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:25.529 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1344] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:25.529 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1344] PairVerify server M1 -- start request
+   1 15:58:25.530 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1344] ### PairVerify server state 1 failed: -6727/0xFFFFE5B9 kNotFoundErr
+   2026-04-21 15:58:25.831 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1344] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:25.831 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1344] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1345] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:25.992 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1345] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:25.992 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1345] PairVerify server M1 -- start request
+   1 15:58:25.992 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1345] ### PairVerify server state 1 failed: -6727/0xFFFFE5B9 kNotFoundErr
+   2026-04-21 15:58:26.300 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1345] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:26.300 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1345] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1346] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:26.461 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1346] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   1 15:58:26.461 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1346] ### PairVerify server state 0 failed: -6727/0xFFFFE5B9 kNotFoundErr
+   2026-04-21 15:58:26.771 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1346] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:26.771 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1346] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1347] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:26.928 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1347] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:26.928 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1347] PairVerify server M1 -- start request
+   2026-04-21 15:58:26.929 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1347] PairVerifySign: Not using RPI: CF 0x0 < >, AF 0x0 < >
+   2026-04-21 15:58:26.949 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1347] PairVerify server M2 -- start response
+   2026-04-21 15:58:27.236 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1347] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:27.236 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1347] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1348] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:27.397 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1348] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:27.397 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1348] PairVerify server M1 -- start request
+   2026-04-21 15:58:27.398 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1348] PairVerifySign: Not using RPI: CF 0x0 < >, AF 0x2 < >
+   2026-04-21 15:58:27.413 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1348] PairVerify server M2 -- start response
+   2026-04-21 15:58:27.707 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1348] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:27.707 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1348] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1349] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:27.868 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1349] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:27.868 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1349] PairVerify server M1 -- start request
+   2026-04-21 15:58:27.869 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1349] PairVerifySign success: CF 0x0 < >, AF 0x3 < RPIdentity >
+   2026-04-21 15:58:27.869 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1349] PairVerify server M2 -- start response
+   2026-04-21 15:58:28.178 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1349] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:28.178 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1349] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1350] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:28.337 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1350] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:28.337 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1350] PairVerify server M1 -- start request
+   2026-04-21 15:58:28.338 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1350] PairVerifySign success: CF 0x0 < >, AF 0x7F < RPIdentity >
+   2026-04-21 15:58:28.338 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1350] PairVerify server M2 -- start response
+   2026-04-21 15:58:28.647 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1350] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:28.647 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1350] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1351] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:28.805 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1351] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:28.805 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1351] PairVerify server M1 -- start request
+   2026-04-21 15:58:28.805 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1351] PairVerifySign: Not using RPI: CF 0x0 < >, AF 0x80 < >
+   2026-04-21 15:58:28.821 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1351] PairVerify server M2 -- start response
+   2026-04-21 15:58:29.115 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1351] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:29.115 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1351] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1352] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:29.276 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1352] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:29.276 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1352] PairVerify server M1 -- start request
+   2026-04-21 15:58:29.277 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1352] PairVerifySign success: CF 0x0 < >, AF 0xFF < RPIdentity >
+   2026-04-21 15:58:29.277 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1352] PairVerify server M2 -- start response
+   2026-04-21 15:58:29.577 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1352] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:29.577 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1352] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1353] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:29.738 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1353] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:29.738 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1353] PairVerify server M1 -- start request
+   2026-04-21 15:58:29.739 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1353] PairVerifySign success: CF 0x0 < >, AF 0xFFFFFFFF < RPIdentity >
+   2026-04-21 15:58:29.739 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1353] PairVerify server M2 -- start response
+   2026-04-21 15:58:30.048 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1353] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:30.048 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1353] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1354] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:30.209 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1354] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:30.209 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1354] PairVerify server M1 -- start request
+   2026-04-21 15:58:30.210 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1354] PairVerifySign success: CF 0x0 < >, AF 0x1 < RPIdentity >
+   2026-04-21 15:58:30.210 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1354] PairVerify server M2 -- start response
+   2026-04-21 15:58:30.519 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1354] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:30.519 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1354] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1355] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:30.681 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1355] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:30.681 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1355] PairVerify server M1 -- start request
+   2026-04-21 15:58:30.681 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1355] PairVerifySign success: CF 0x0 < >, AF 0x1 < RPIdentity >
+   2026-04-21 15:58:30.682 Df rapportd[628:1c34d] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1355] PairVerify server M2 -- start response
+   2026-04-21 15:58:30.991 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1355] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:30.991 Df rapportd[628:1c34d] [com.apple.rapport:CLinkCnx] [1355] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1356] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:31.152 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1356] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:31.152 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1356] ### PairVerify server completion failed: Invalid, kUnderrunErr
+   2026-04-21 15:58:33.464 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1356] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:33.464 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1356] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1357] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:33.626 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1357] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:33.626 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1357] PairVerify server M1 -- start request
+   2026-04-21 15:58:33.626 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1357] PairVerifySign success: CF 0x0 < >, AF 0x1 < RPIdentity >
+   2026-04-21 15:58:33.626 Df rapportd[628:1c1f9] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1357] PairVerify server M2 -- start response
+   2026-04-21 15:58:33.936 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1357] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:33.936 Df rapportd[628:1c1f9] [com.apple.rapport:CLinkCnx] [1357] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
+   01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1358] Activate: sessionType=PairVerifyServer, flags=[HomeKit], extraFlags=[], pinType=Unknown, fixedPIN=no
+   2026-04-21 15:58:34.098 Df rapportd[628:1c01b] [com.apple.CoreUtils:CUPairingSession] [CLinkCnx-1358] PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+   2026-04-21 15:58:34.098 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1358] ### PairVerify server completion failed: Invalid, kUnderrunErr
+   2026-04-21 15:58:36.400 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1358] ### Receive failed: kConnectionErr (Read EOF)
+   2026-04-21 15:58:36.400 Df rapportd[628:1c01b] [com.apple.rapport:CLinkCnx] [1358] ### Server error: kNetworkErr (TCP cnx error) -> kConnectionErr (Read EOF)
