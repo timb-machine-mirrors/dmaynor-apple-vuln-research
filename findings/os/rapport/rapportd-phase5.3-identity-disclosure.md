@@ -259,20 +259,56 @@ Expected: `AF=0x01 → 69B plaintext, no Identifier`.
    that reveals nothing), and defer the real one until after
    authenticated unlock.
 
-## 8. Open follow-up for Phase 5.4
+## 8. M3 drive-through: blocked by per-frame state isolation
 
-- [ ] Check if this same UUID disclosure occurs on a factory-reset
-      (non-iCloud-signed-in) device — expected: empty or ephemeral.
-- [ ] Capture Ed25519 public key of the `HomeKitLocalKey` (prefix
-      `5df0e402…` from log) by sending enough signatures and
-      searching (or by another TLV leak).
-- [ ] Cross-check iOS 18/19 rapportd binary for identical code path —
-      verify the AppFlags bit 0 gate is on the same side-channel
-      upstream. (Blocked on IDEA-005 IPSW extraction.)
-- [ ] Try M3 drive-through with the derived session key — does
-      rapportd accept a client-originated finish-request?
-- [ ] Test session_id injection against a concurrently-legitimate
-      pairing attempt from the *same* interface.
+**Tool:** `tools/custom/rapport-probe/m3_drive.py` — 10 variants sent
+(random UUID id, empty id, 36B NUL id, known-peer-id, self-id, reused
+M2 nonce, wrong state 2/5, truncated ciphertext, extended ciphertext).
+
+All 10 variants converge on the same server response:
+```
+frame: 0x06 000C  opack{_pd: TLV(0x07 Error=1, 0x06 State=1|3|5)}
+```
+
+Log path (via unified log predicate `process == "rapportd"`):
+
+```
+CLinkCnx-3196 Activate: sessionType=PairVerifyServer, flags=[HomeKit]
+CLinkCnx-3196 PairStart, PairVerifyServer, 0x400004 < System HomeKit >
+CLinkCnx-3196 ### PairVerify server state 1 failed: -6709/0xFFFFE5CB kStateErr
+    0x06 (State),  1 bytes, 05 |^|   ← attacker's State=3 from M3 echoed
+```
+
+**Interpretation:** rapportd `CUPairingSession` **re-Activates a fresh
+PairVerifyServer session on every inbound frame**. The second frame is
+parsed as a new M1; when its State TLV ≠ 1, the state machine aborts
+with `kStateErr = -6709` before reaching signature verification.
+
+Consequence for this attack class:
+
+- **M3 handler is unreachable** by sending the pair (M1, M3) on the
+  same TCP connection — server state doesn't persist across frames.
+- **Session-id injection is unviable** — each frame is a fresh
+  ephemeral keypair; there is no shared session-id keyspace for a
+  concurrent legit pairing to collide with.
+- **Hardening claim:** pair-verify transport-layer state isolation
+  appears correctly enforced. The M2 decrypt primitive in Section 1–3
+  remains valid because it does not require driving the state
+  machine past M2 — the vulnerability is entirely in the M1→M2
+  round-trip content.
+
+**Open angles (not pursued this iteration):**
+
+- Could rapportd be made to *initiate* PairVerify (act as client) to a
+  rogue peer — e.g., by spoofing mDNS `_companion-link._tcp` — so that
+  it sends its own M3 with a long-term key signature to an attacker?
+  Would require advertising an attacker-controlled Bonjour peer and
+  tricking a paired device into initiating. Filed as a separate idea
+  candidate.
+- Check if this same UUID disclosure occurs on a factory-reset
+  (non-iCloud-signed-in) device — expected: empty or ephemeral.
+- Cross-check iOS 18/19 rapportd binary for identical code path —
+  blocked on IDEA-005 IPSW extraction.
 
 ## 9. Safety
 

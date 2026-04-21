@@ -1,0 +1,56 @@
+
+=== probe: random-uuid-id ===
+[random-uuid-id] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: empty-id ===
+[empty-id] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: 36-byte-nul-id ===
+[36-byte-nul-id] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: 1kb-id ===
+    probe exception: ValueError('bytes must be in range(0, 256)')
+
+=== probe: 8kb-id ===
+    probe exception: ValueError('bytes must be in range(0, 256)')
+
+=== probe: known-peer-id ===
+[known-peer-id] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: self-id ===
+[self-id] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: reused-nonce ===
+[reused-nonce] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: wrong-state-2 ===
+[wrong-state-2] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: wrong-state-5 ===
+[wrong-state-5] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: trunc-ct ===
+[trunc-ct] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
+
+=== probe: extended-ct ===
+[extended-ct] reply 16B: 0600000ce1435f706476070101060101…
+    [07] Error        len=   1: 01
+    [06] State        len=   1: 01
