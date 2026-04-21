@@ -540,11 +540,12 @@ on the ≤16384-byte body path.
 
 ## IDEA-004: Historical CVE regression test on rapport v715.2
 
-- **Status:** PENDING
+- **Status:** ACTIVE
 - **Priority:** MEDIUM
 - **Iterations:** 0
 - **Max iterations:** 2
 - **Created:** 2026-04-21
+- **Last-run:** 2026-04-21
 - **Context:** Three known Rapport-family CVEs exist: CVE-2021-30727
   (integer overflow in CompanionLink), CVE-2022-32849 (RCE via
   CompanionLink), CVE-2024-23230 (OOB write in Rapport). macOS 26's
