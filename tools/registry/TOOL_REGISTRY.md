@@ -111,7 +111,13 @@ echo "=== COPILOT ===" && cat /tmp/copilot-opinion.txt
 | llvm | Homebrew LLVM (provides libFuzzer runtime) | Yes |
 | pyimg4 | IM4P firmware extraction (pip3) | Yes |
 
-## Custom Tools (73 — built during campaign)
+## Custom Tools (74 — built during campaign)
+
+### Peer-to-Peer / Network Daemons (Python)
+
+| Tool | Location | Language | Purpose |
+|------|----------|----------|---------|
+| rapport-probe | tools/custom/rapport-probe/ | Python | CompanionLink TCP 49152 prober: greeting capture, frame-type enum via log-scrape, single-frame send (3-byte header [type u8][length u16 BE][payload]). See findings/os/rapport/ |
 
 ### IOKit & Kernel Probes (C)
 
