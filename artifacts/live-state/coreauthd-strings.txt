@@ -1,0 +1,478 @@
+@(#)PROGRAM:coreauthd  PROJECT:CoreAuthentication-2005.100.186
+T@"<LACAnalyticsServiceXPC>",R,N
+T@"<LACCompanionAuthenticationSessionMonitoring>",R,N,V_onenessSessionMonitor
+T@"<LACConcurrentEvaluationService>",R,N,V_concurrentEvaluations
+T@"<LACEnvironmentService>",R,N,V_environment
+T@"<LACEnvironmentServiceXPC>",R,N,V_xpcController
+T@"<LACSharedModeService>",R,N,V_sharedMode
+_serviceManager
+T@"<LACUserService>",R,N,V_userService
+bootstrapSEPWhenPossible:reply:
+changePasswordForUser:to:reply:
+Ti,N,V_notificationToken
+_additionalVerifyInfo
+T@"<AuthenticationHintsDelegate>",R,W,V_hintsDelegate
+T@"<LACAnalyticsService>",R,N,V_analytics
+T@"<LACAnalyticsServiceXPC>",R,N,V_xpcController
+T@"<LACCompanionAuthenticationSessionMonitoring>",R,N,V_phoneIntegrationSessionMonitor
+_onenessService
+T@"<LACEnvironmentServiceXPC>",R,N
+createConnection:legacyService:
+touchIdInstance
+verifyPasscode:
+_createLocalAuthenticationContext:reply:
+_dropTouchIDAssertion
+_evaluateRequest:preflightKey:uiDelegate:reply:
+_evaluatedContext
+_loginTouchIdNoMatch
+_notificationToken
+_notifyToken
+_password
+_phoneIntegrationService
+_receiverAuditTokenData
+_sepBootstrapDone
+_sepBootstrapEnabled
+_serverToken
+_services
+_startMonitoringTouchIDButton
+_startNotificationServices
+_startUserPasswordMonitoring
+_stopMonitoringTouchIDButton
+_storeReturnedTokenContextReference:
+_takeTouchIDAssertion
+_touchIDButtonPressed
+_userService
+_xpcConnection
+_xpcController
+addRecoveryKey:authorizer:reply:
+addRecoveryKey:authorizerKey:reply:
+additionalVerifyInfo:
+allowTransferFromCaller:receiverAuditTokenData:reply:
+allowTransferToProcess:receiverAuditTokenData:reply:
+allowsMultipleClientsForServiceType:
+auditToken
+auditTokenData
+authMethodWithReply:
+authenticateUser:domain:targetDisk:contextRef:reply:
+authenticateUser:domain:targetDisk:reply:
+authenticateUser:targetDisk:contextRef:reply:
+authenticateUser:targetDisk:reply:
+authenticationAction:failing:reply:
+authenticationAttemptFailedForEvent:reply:
+authenticationStartedForEvent:reply:
+authenticationSuccessfulForEvent:reply:
+bootstrapSEP:reply:
+bootstrapSEPWithUID:reply:
+bootstrapServiceWithType:clientConnection:completionHandler:
+bootstrapSessionServiceType:clientID:clientConnection:completionHandler:
+bootstrapSessionServiceType:clientID:completionHandler:
+bootstrapSessionServiceType:serviceClientID:completionHandler:
+cancelServicesForContextID:
+checkCredentialSatisfied:policy:reply:
+companionAuthenticationSessionMonitorDidUpdate:
+connectFromCaller:token:senderAuditTokenData:reply:
+connectToContextWithUUID:callback:clientId:token:senderAuditTokenData:reply:
+createUser:authorizer:reply:
+createUser:recoveryCredential:reply:
+credential
+credentialEncodingSeedWithReply:
+credentialOfType:error:
+credentialOfType:originator:reply:
+credentialOfType:reply:
+credentialsUUIDWithOriginator:reply:
+credentialsUUIDWithReply:
+deletePasswordHintForUserWithUUID:reply:
+deviceHasTouchIDAndSecureDoublePress
+dropTouchIdAssertionWithReason:reply:
+evaluateACL:cfOperation:options:uiDelegate:reply:
+evaluateACL:operation:options:uiDelegate:reply:
+evaluateAccessControl:aksOperation:options:error:
+evaluatePolicy:options:error:
+evaluatePolicy:options:uiDelegate:reply:
+evaluateRequest:uiDelegate:reply:
+failAuthenticationWithError:
+featureFlagUserAuthDaemonEnabled
+fetchPasswordHintForUserWithUUID:reply:
+generatePassword:
+initWithAuthenticator:environmentProvider:sessionMonitor:replyQueue:
+initWithAuthenticator:environmentProvider:sessionMonitor:uiPresenter:replyQueue:
+initWithMachServiceName:
+initWithMachServiceName:options:
+initWithPasscode:acmContext:rawAuditToken:
+initWithReceiverAuditTokenData:sender:
+initWithServerToken:sender:
+initWithXPCConnection:
+initWithXpcQueue:
+interfaceForXPCProtocol:
+isCredentialSet:
+isCredentialSet:originator:reply:
+isCredentialSet:reply:
+isEqualToAuditTokenData:
+isReceiver:allowedToConnectWithServerToken:senderAuditTokenData:
+keyForPreflightOfACL:operation:options:auditToken:uid:
+keyForPreflightOfPolicy:options:auditToken:uid:
+notificationToken
+pauseProcessedEvent:pause:reply:
+pendingAuthentication
+prearmTouchIdWithReply:
+registerService:identifier:
+registerUserForKeybag:authorization:reply:
+resetAllPasswords:targetDisk:reply:
+resetPasswordForUser:authorizer:targetDisk:reply:
+resetPasswordForUser:recoveryCredential:reply:
+resetPasswordForUser:recoveryCredential:targetDisk:reply:
+resetPasswordWithHashForUser:reply:
+runningAuthentication
+serviceLocator
+serviceWithIdentifier:
+setCredential:credentialType:reply:
+setCredential:forProcessedEvent:credentialType:reply:
+setCredential:type:
+setCredential:type:options:originator:reply:
+setCredential:type:options:reply:
+setCredentialsUUID:originator:reply:
+setCredentialsUUID:reply:
+setNotificationToken:
+setServiceLocator:
+setValue:forCredential:completion:
+startServices
+storePasswordHintForUserWithUUID:passwordHint:reply:
+succeedAuthenticationWithDefaultResult
+takeTouchIdAssertionWithReason:reply:
+tokenForTransferFromCaller:reply:
+tokenForTransferToUnknownProcess:
+userService
+valueForCredential:completion:
+verifyFileVaultUser:volumeUuid:options:reply:
+verifyPassword:error:
+verifySEP:reply:
+verifySEPWithReply:
+verifyUser:
+xpcController
+TouchID elevation requires password - restarting
+MainServiceListener has accepted a new connection: %{public}@ hash:%x
+MainServiceListner connection invalidated: %{public}@ hash: %x
+APDaemonServiceListener rejected a new connection due to missing entitlement: %{public}@
+APDaemonServiceListener has accepted a new connection: %{public}@ hash:%x
+APDaemonServiceListener connection invalidated: %{public}@ hash: %x
+APPasswordModuleListener rejected a new connection due to missing entitlement: %{public}@
+APPasswordModuleListener has accepted a new connection: %{public}@ hash:%x
+APPasswordModuleListener connection invalidated: %{public}@ hash: %x
+APTouchIdModuleListener rejected a new connection due to missing entitlement: %{public}@
+APTouchIdModuleListener has accepted a new connection: %{public}@ hash:%x
+APTouchIdModuleListener connection invalidated: %{public}@ hash: %x
+APTokenModuleListener rejected a new connection due to missing entitlement: %{public}@
+APTokenModuleListener has accepted a new connection: %{public}@ hash:%x
+APTokenModuleListener connection invalidated: %{public}@ hash: %x
+Environment has changed (user password)
+Environment has changed (biometric enrollment)
+Environment has changed (biometric lockout state)
+Environment has changed (biometric accessories)
+evaluatePolicy:%d options:%{public}@, uiDelegate:%d on %{public}@ rid:%u
+evaluatePolicy rid:%u returned %{public}@
+evaluateACL:%x operation:%{public}@ options:%{public}@, uiDelegate:%d on %{public}@ rid:%u
+evaluateACL rid:%u returned %{public}@
+pauseProcessedEvent:%d on %{public}@ rid:%u
+pauseProcessedEvent rid:%u returned %{public}@
+setCredential:forProcessedEvent:%d credentialType:%d on %{public}@ rid:%u
+setCredential rid:%u returned %{public}@
+isCredentialSet:%d on %{public}@ rid:%u
+isCredentialSet rid:%u returned %{public}@
+setCredential:type:%d options:%{public}@ on %{public}@ rid:%u
+credentialOfType:%d on %{public}@ rid:%u
+credentialOfType rid:%u returned
+credentialOfType rid:%u returned %{public}@
+setCredentialsUUID on %{public}@ rid:%u
+setCredentialsUUID rid:%u returned
+setCredentialsUUID rid:%u returned %{public}@
+credentialsUUID on %{public}@ rid:%u
+credentialsUUID rid:%u returned
+credentialsUUID rid:%u returned %{public}@
+credentialEncodingSeed on %{public}@ rid:%u
+credentialEncodingSeed rid:%u returned
+credentialEncodingSeed rid:%u returned %{public}@
+authMethodWithReply on %{public}@ rid:%u
+authMethodWithReply rid:%u returned %{public}@
+verifyFileVaultUser:%{public}@ volumeUuid:%{public}@, options:%u on %{public}@ rid:%u
+verifyFileVaultUser rid:%u returned %{public}@
+allowTransferToProcess:%d receiverAuditTokenData:%x on %{public}@ rid:%u
+tokenForTransferToUnknownProcess on %{public}@ rid:%u
+tokenForTransferToUnknownProcess rid:%u returned %x
+tokenForTransferToUnknownProcess rid:%u returned %{public}@
+SEP bootstrap enabled: %d
+prearmTouchIdWithReply
+bootstrapSEPWhenPossible:%u
+Couldn't bootstrap SEP for user %u: %{public}@, DESKTOP UP notification registration: %u
+bootstrapSEPWithUID:%u
+bootstrapSEPWithUID:%u returned %{public}@
+SEP bootstrap skipped
+SEP bootstrap already done
+bootstrapSEP
+bootstrapSEP returned %{public}@
+SEP bootstrap done
+verifySEP
+verifySEP returned %{public}@
+SEP verify skipped
+DisableTouchIDFUSDidChangeNotification received
+FUS is %s by com.apple.preference.touchid
+Dumping status information for coreauthd[%u] (user %u)...
+LAEvaluateAndUpdateACL(%@, %@, %@)
+LAEvaluateAndUpdateACL -> %d, %@
+LABootstrapSEPWithReply(%u, %d)
+LABootstrapSEP(%u)
+LAVerifySEP(%u)
+Unable to create AuthorizationRef
+Failed to get user keychain: %d
+Unable to get Authorization
+Unable to get Authorization data
+Unable to create get password from the authorization
+SecureToken was not created: %{public}@
+SecureToken UUID was not found
+AP2 Token module init
+AP2 Password module init
+Error verifying user
+v24@?0@"<LAContextXPC>"8@"NSError"16
+v40@?0@"<LAContextXPC>"8@"NSUUID"16@"NSString"24@"NSError"32
+password
+Reading of credential (%d) not supported
+Injection of credential (%d) not supported
+Injection of credential (%d) failed rc=%d
+com.apple.CoreAuthentication.daemon
+com.apple.CoreAuthentication.agent
+com.apple.CoreAuthentication.daemon.libxpc
+com.apple.CoreAuthentication.agent.libxpc
+com.apple.LocalAuthentication.AuthenticationHintsProvider
+com.apple.LocalAuthentication.apd
+com.apple.LocalAuthentication.appassword
+com.apple.LocalAuthentication.aptouchid
+com.apple.LocalAuthentication.apctk
+com.apple.ctkd.token-client
+v16@?0@"NSXPCListenerEndpoint"8
+com.apple.LocalAuthentication
+kLACServiceTypeSecureStorage
+kLACServiceTypeEnvironment
+kLACServiceTypeUser
+User service handled by userauthd when feature flag enabled
+kLACServiceTypeAnalytics
+Invalid serviceType: %@
+com.apple.private.CoreAuthentication.SPI
+Verify failed: %x (%d)
+DisableTouchIDFUSDidChangeNotification
+DisableTouchIDFUS
+com.apple.preference.touchid
+com.apple.private.LocalAuthentication.StatusDump
+coreauthd[%u]
+/System/Library/Frameworks/CryptoTokenKit.framework/Contents/MacOS/CryptoTokenKit
+com.apple.LocalAuthentication.LAContext (%@ initially acquired by %d at %@)
+Password authentication timed out.
+Failed generating token: %x (err: %d)
+/System/Library/Frameworks/LocalAuthentication.framework/Support/ModulePlugins/%@.bundle
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/LibSerialization.c
+DeserializeVerifyPolicy
+DeserializeVerifyAclConstraint
+array of ACMCredentialRef
+DeserializeCredentialList
+DeallocCredentialList
+LibSer_ACMDeserializeSEPControlCode
+LibCall_ACMSEPControl_Block
+LibCall_ACMGlobalContextCredentialGetProperty_Block
+LibCall_ACMContextVerifyPolicyWithPreflight_Block
+LibCall_ACMContextVerifyPolicyEx_Block
+LibCall_ACMGlobalContextVerifyPolicy_Block
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/LibCallBlock.c
+LibCall_ACMGetAclAuthMethod_Block
+verifyAclConstraintForOperationCommandInternal
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/CommonUtil.c
+Util_DeallocCredential
+ACMCredential - ACMCredentialDataPassphraseExtractable
+ACMCredential - ACMCredentialDataPassphraseEntered
+ACMCredential - ACMCredentialDataBiometryMatched
+ACMCredential - ACMCredentialDataPasscodeValidated
+ACMCredential - ACMCredentialDataPasscodeValidated2
+ACMCredential - ACMCredentialDataUserOutputDisplayed
+ACMCredential - ACMCredentialDataContinuityUnlock
+ACMCredential - ACMCredentialDataKextDenyList
+ACMCredential - ACMCredentialDataSecureIntent
+ACMCredential - ACMCredentialDataBiometryMatchAttempted
+ACMCredential - ACMCredentialDataAP
+ACMCredential - ACMCredentialDataSignature
+ACMCredential
+Util_AllocCredential
+ACMContextAddCredential
+ACMContextRemoveCredentialsByType
+ACMContextRemoveCredentialsByValue
+ACMContextContainsCredentialType
+ACMContextAddCredentialWithScope
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/ACMLib/ACMLib.c
+ACMGlobalContextAddCredential
+ACMContextRemoveCredentialsByTypeAndScope
+ACMGlobalContextRemoveCredentialsByType
+ACMContextRemoveCredentialsByValueAndScope
+ACMContextRemovePassphraseCredentialsByPurposeAndScope
+ACMContextReplacePassphraseCredentialsWithScope
+ACMContextContainsCredentialTypeEx
+ACMContextContainsPassphraseCredentialWithPurpose
+ACMContextVerifyPolicy
+ACMContextVerifyPolicyWithPreflight
+ACMContextVerifyPolicyEx
+ACMGlobalContextVerifyPolicy
+ACMCredentialGetProperty
+ACMGetAclAuthMethod
+ACMGlobalContextCredentialGetProperty
+ACMContextCredentialGetPropertyEx
+AppleCredentialManager
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/LibCall.c
+LibCall_ACMContexAddCredentialWithScope
+LibCall_ACMContextContainsCredentialTypeEx
+LibCall_ACMContexRemoveCredentialsByTypeAndScope
+LibCall_ACMContextRemoveCredentialsByValueAndScope
+LibCall_ACMContextVerifyPolicyAndCopyRequirementEx
+LibCall_ACMSecContextCopyCredentialsArrayEx
+LibCall_ACMContextCredentialGetProperty
+LibCall_ACMGlobalContextCredentialGetProperty
+LibCall_ACMContextVerifyPolicyEx
+LibCall_ACMSecContextVerifyPolicyAndCopyRequirementEx
+LibCall_ACMGlobalContextVerifyPolicyEx
+verifyAclConstraintInternal
+LibCall_ACMSecContextVerifyAclConstraintAndCopyRequirement
+LibCall_ACMSecCredentialProviderEnrollmentStateChangedForUser
+LibCall_ACMSEPControl
+%s: %s: maxGlobalCredentialAge = %u.
+/log/com.apple.xpc.launchd
+/Keychains
+/db/com.apple.xpc.launchd
+/Library/VoiceServices
+/Library/ApplePushService
+/Library/IdentityServices
+EscrowTokenPeriod
+IOService:/IOResources/AppleKeyStoreTest
+AppleKeyStoreTest
+IOService:/IOResources/AppleKeyStore
+AppleKeyStore
+Error.LocalAuthentication.coreauthd_client
+coreauthd_client
+/System/Library/Frameworks/LocalAuthentication.framework/Contents/MacOS/LocalAuthentication
+com.apple.LocalAuthentication.AP
+keychain-path
+keychain-check-pwd
+UserPassword
+Password
+SecureTokenAddSmartCardToken
+com.apple.CoreAuthentication.daemon.EndpointProvider
+com.apple.private.LocalAuthentication.EndpointProvider
+com.apple.authorizationhost
+LAAuthenticationHintsProvider
+LACContextCallbackXPC
+AuthenticationHintsProvider
+TouchIdPrearmContext
+LAPrearmContextXPC
+PhoneIntegrationService
+LACCompanionAuthenticationService
+AnalyticsService
+LACAnalyticsService
+CredentialStore
+LACCredentialStore
+NSXPCListenerDelegate
+LADaemonXPC
+MainServiceListener
+AuthenticationHintsProviderListener
+LAAuthenticationProviderDaemonProtocol
+APDaemonServiceListener
+LAAuthenticationProviderModule
+APPasswordModuleListener
+APTouchIdModuleListener
+APTokenModuleListener
+LACSecureStorageService
+EnvironmentService
+LACCompanionAuthenticationSessionMonitorObserver
+LACEnvironmentService
+LACEnvironmentServiceXPC
+LACUserServiceXPC
+LACAnalyticsServiceXPC
+LACAnalyticsSessionXPC
+DefaultDaemonServiceManager
+LACServiceManager
+NeuteredDaemonServiceManager
+DaemonServiceManagerFactory
+LAContextXPC
+LACContextExternalizingXPC
+LACXPCClient
+OnenessService
+CompanionService
+ConcurrentEvaluationService
+LACConcurrentEvaluationService
+LACSharedModeService
+DaemonServiceLocator
+LACServiceLocator
+TouchIdProvider
+AuthenticationProviderDaemonImpl
+TokenProvider
+PasswordProvider
+v44@0:8@"<AuthenticationHintsDelegate>"16@"NSString"24B32@?<v@?B@"NSError">36
+v56@0:8@"<AuthenticationHintsDelegate>"16@"NSString"24q32@"NSDictionary"40@?<v@?B@"NSError">48
+@"<AuthenticationHintsDelegate>"
+@"NSXPCConnection"
+@"<LACCompanionAuthenticationControlling>"
+@"<LACCompanionAuthenticationSessionMonitoring>"
+@"<LACAnalyticsServiceXPC>"16@0:8
+@"LACAnalyticsServiceXPCHost"
+v32@0:8@"<LACCredentialRequest>"16@?<v@?@"LACSecureData"@"NSError">24
+v40@0:8@"LACSecureData"16@"<LACCredentialRequest>"24@?<v@?@"NSError">32
+B32@0:8@"NSXPCListener"16@"NSXPCConnection"24
+v24@0:8@?<v@?@"<LACAgentProxyXPC>"@"NSError">16
+v56@0:8@"NSData"16@"<LACContextCallbackXPC>"24Q32q40@?<v@?@"<LAContextXPC>"@"NSUUID"@"NSString"@"NSError">48
+v64@0:8@"NSUUID"16@"<LACContextCallbackXPC>"24Q32@"NSData"40@"NSData"48@?<v@?@"<LAContextXPC>"@"NSString"@"NSError">56
+v24@0:8@?<v@?@"<LAPrearmContextXPC>"@"NSError">16
+v40@0:8@"NSString"16@"NSString"24@?<v@?@"NSXPCListenerEndpoint"@"NSError">32
+@"NSXPCListener"24@0:8@"NSString"16
+v36@0:8q16I24@?<v@?@"NSXPCListenerEndpoint">28
+v24@0:8@?<v@?@"NSXPCListenerEndpoint">16
+@"NSXPCListener"
+v64@0:8@"NSData"16q24@"NSDictionary"32@"NSUUID"40@"NSXPCConnection"48@?<v@?@@"NSError">56
+v48@0:8q16@"NSUUID"24@"NSXPCConnection"32@?<v@?@@"NSError">40
+v24@0:8@"<LACCompanionAuthenticationSessionMonitoring>"16
+@"<LACEnvironmentServiceXPC>"16@0:8
+@"<LACEnvironmentServiceXPC>"
+v40@0:8@"LACUserCredential"16q24@?<v@?@"NSError">32
+v40@0:8@"LACUserCredential"16@"LACUserCredential"24@?<v@?@"NSError">32
+v40@0:8@"LACUserCredential"16@"LACRecoveryCredential"24@?<v@?@"NSError">32
+v40@0:8@"LACUserCredentialHash"16q24@?<v@?@"NSError">32
+v40@0:8@"LACUserCredential"16@"LACUserPassword"24@?<v@?@"NSError">32
+v40@0:8@"LACUserCredential"16@"NSString"24@?<v@?@"NSError">32
+v48@0:8@"LACUserCredential"16q24@"NSString"32@?<v@?@"NSError">40
+v48@0:8@"LACUserCredential"16@"NSString"24@"NSData"32@?<v@?@"NSError">40
+v56@0:8@"LACUserCredential"16q24@"NSString"32@"NSData"40@?<v@?@"NSError">48
+v44@0:8@"LACUserCredential"16I24@"NSString"28@?<v@?@"NSError">36
+v36@0:8@"LACUserCredential"16I24@?<v@?@"NSError">28
+v48@0:8@"LACUserCredential"16@"LACUserCredential"24@"NSString"32@?<v@?@"NSError">40
+v40@0:8@"LACRecoveryKey"16@"LACUserCredential"24@?<v@?@"NSError">32
+v40@0:8@"LACRecoveryKey"16@"LACRecoveryCredential"24@?<v@?@"NSError">32
+v48@0:8@"LACUserCredential"16@"LACRecoveryCredential"24@"NSString"32@?<v@?@"NSError">40
+v32@0:8@"LACUserCredentialHash"16@?<v@?@"NSError">24
+v48@0:8@"LACUserCredential"16@"LACRecoveryKey"24@"NSString"32@?<v@?@"NSError">40
+v48@0:8@"NSUUID"16@"NSString"24@"NSString"32@?<v@?@"<LACAnalyticsSessionXPC>"@"NSError">40
+v32@0:8@"NSUUID"16@?<v@?@"<LACAnalyticsSessionXPC>"@"NSError">24
+v48@0:8@"NSString"16@"NSString"24@"NSXPCConnection"32@?<v@?@"NSXPCListenerEndpoint"@"NSError">40
+@"LACXPCClient"
+@"<LACContextCallbackXPC>"
+@"OnenessService"
+@"PhoneIntegrationService"
+@"<LACServiceManager>"
+@"<LACServiceLocator>"
+@"<LACAnalyticsService>"
+@"<LACConcurrentEvaluationService>"
+@"<LACEnvironmentService>"
+@"<LACSharedModeService>"
+@"<LACUserService>"
+softlink:r:path:/System/Library/Frameworks/CryptoTokenKit.framework/CryptoTokenKit
+softlink:r:path:/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication
+softlink:r:path:/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication
+softlink:r:path:/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication
+softlink:r:path:/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication
+<key>BuildMachineOSBuild</key>
+<string>coreauthd</string>
+<string>com.apple.coreauthd</string>
+<string>coreauthd</string>
+<string>XPC!</string>
+<key>XPCService</key>
+<key>ServiceType</key>
