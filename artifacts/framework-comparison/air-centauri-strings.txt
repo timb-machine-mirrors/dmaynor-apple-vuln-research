@@ -1,0 +1,350 @@
++0x0028: __TEXT
++0x0068: __text
++0x0078: __TEXT
++0x00b8: __auth_stubs
++0x00c8: __TEXT
++0x0108: __objc_methlist
++0x0118: __TEXT
++0x0158: __const
++0x0168: __TEXT
++0x01a8: __gcc_except_tab__TEXT
++0x01f8: __cstring
++0x0208: __TEXT
++0x0248: __oslogstring
++0x0258: __TEXT
++0x0298: __unwind_info
++0x02a8: __TEXT
++0x02e8: __objc_classname__TEXT
++0x0338: __objc_methname
++0x0348: __TEXT
++0x0388: __objc_methtype
++0x0398: __TEXT
++0x03d8: __objc_stubs
++0x03e8: __TEXT
++0x0430: __DATA_CONST
++0x0470: __got
++0x0480: __DATA_CONST
++0x04c0: __const
++0x04d0: __DATA_CONST
++0x0510: __objc_protolist__DATA_CONST
++0x0560: __objc_imageinfo__DATA_CONST
++0x05b0: __objc_selrefs
++0x05c0: __DATA_CONST
++0x0600: __objc_protorefs__DATA_CONST
++0x0658: __AUTH_CONST
++0x0698: __auth_got
++0x06a8: __AUTH_CONST
++0x06e8: __const
++0x06f8: __AUTH_CONST
++0x0738: __cfstring
++0x0748: __AUTH_CONST
++0x0788: __objc_const
++0x0798: __AUTH_CONST
++0x07e0: __DATA
++0x0820: __data
++0x0830: __DATA
++0x0878: __LINKEDIT
++0x08d0: /System/Library/PrivateFrameworks/Centauri.framework/Versions/A/Centauri
++0x09f8: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
++0x0a58: /usr/lib/libobjc.A.dylib
++0x0a90: /usr/lib/libSystem.B.dylib
++0x0ac8: /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
++0x4c48: com.apple.centauri
++0x4c5b: framework
++0x4c65: CENSendHelloCommand
++0x4c79: v16@?0@"NSError"8
++0x4c8b: CENSendHelloCommand_block_invoke
++0x4cac: v16@?0@"NSString"8
++0x4cbf: CENSendRawCommand
++0x4cd1: CENSendRawCommand_block_invoke
++0x4cf0: v16@?0@"NSData"8
++0x4d01: CENSendShellCommand
++0x4d15: CENSendShellCommand_block_invoke
++0x4d36: CENGetPowerStats
++0x4d47: CENGetPowerStats_block_invoke
++0x4d65: v16@?0@"NSDictionary"8
++0x4d7c: CENGetPMUFaultInfo
++0x4d8f: CENGetPMUFaultInfo_block_invoke
++0x4daf: CENCollectLogs
++0x4dbe: fatal
++0x4dc4: non-fatal
++0x4dce: CENCollectLogs_block_invoke
++0x4dea: success
++0x4df2: failure
++0x4dfa: v12@?0B8
++0x4e03: CENPreflightQuery
++0x4e15: CENPreflightQuery_block_invoke
++0x4e34: CENRebootIntoLowPowerMode
++0x4e4e: CENRebootIntoLowPowerMode_block_invoke
++0x4e75: v16@?0q8
++0x4e7e: CENRebootIntoLowPowerModeAsync
++0x4e9d: CENRebootIntoLowPowerModeAsync_block_invoke
++0x4ec9: CENGetSiKPublicKey
++0x4edc: CENGetSiKPublicKey_block_invoke
++0x4efc: CENCheckForNewPowerTables
++0x4f16: CENCheckForNewPowerTables_block_invoke
++0x4f3d: CENSetPowerTableEvaluationReadiness
++0x4f61: CENSetPowerTableEvaluationReadiness_block_invoke
++0x4f92: CENCastPowerTableVote
++0x4fa8: CENCastPowerTableVote_block_invoke
++0x4fcb: com.apple.centaurid.xpc
++0x4fe3: com.apple.centaurid.PowerTableEvaluation
++0x500c: Timestamp
++0x5016: SessionIdentifier
++0x5028: SessionState
++0x5035: NewAssetVersions
++0x5046: PreviousAssetVersions
++0x505c: Success
++0x5064: GenericFailure
++0x5073: ConnectionFailure
++0x5085: ProxyFailure
++0x5092: Unsupported
++0x509e: Busy
++0x50a3: NotReady
++0x50ac: NotFound
++0x50b5: Uninitialized
++0x50c3: RequestingReadiness
++0x50d7: Starting
++0x50e0: RequestingVotes
++0x50f0: Rejected
++0x50f9: Accepted
++0x5102: Aborted
++0x510a: WiFi
++0x5112: %s: 
++0x5117: %s: failed to create XPC connection
++0x513b: %s: error: %{public}@
++0x5151: %s: received response: %{public}@
++0x5173: %s: gid %u, oid %u, payload %lu bytes
++0x5199: %s: error: %@
++0x51a7: %s: received response: %@
++0x51c1: %s: %@
++0x51c8: %s: reset %u
++0x51d5: %s: %s: %{public}@
++0x51e8: %s: received response: %s
++0x5202: %s: data %lu bytes, debug mode %u
++0x5224: %s: received response: %s (%ld)
++0x5244: %s: failed to get remote object proxy
++0x526a: %s: session %{public}@, voter %ld, ready %u
++0x5296: %s: session %{public}@, voter %ld, vote %u
++0x5494: CENXPCServerProtocol
++0x54a9: NSObject
++0x54b2: isProxy
++0x54ba: T@"NSString",?,R,C
++0x54cd: release
++0x54d5: T#,R
++0x54da: preflightQuery:
++0x54ea: T@"NSString",R,C
++0x54fb: TQ,R
++0x5500: UTF8String
++0x550b: autorelease
++0x5517: castPowerTableVoteForSession:client:vote:reply:
++0x5547: checkForNewPowerTables:
++0x555f: class
++0x5565: collectLogs:fatal:reply:
++0x557e: conformsToProtocol:
++0x5592: debugDescription
++0x55a3: description
++0x55af: getPMUFaultInfo:
++0x55c0: getPowerStats:reply:
++0x55d5: getSiKPublicKey:
++0x55e6: hash
++0x55eb: helloCommand:
++0x55f9: initWithMachServiceName:options:
++0x561a: interfaceWithProtocol:
++0x5631: invalidate
++0x563c: isEqual:
++0x5645: isKindOfClass:
++0x5654: isMemberOfClass:
++0x5665: length
++0x566c: performSelector:
++0x567d: performSelector:withObject:
++0x5699: performSelector:withObject:withObject:
++0x56c0: rawCommand:gid:oid:reply:
++0x56da: rebootIntoLowPowerMode:debugMode:reply:
++0x5702: remoteObjectProxyWithErrorHandler:
++0x5725: respondsToSelector:
++0x5739: resume
++0x5740: retain
++0x5747: retainCount
++0x5753: self
++0x5758: setPowerTableEvaluationReadinessForSession:client:ready:reply:
++0x5797: setRemoteObjectInterface:
++0x57b1: shellCommand:reply:
++0x57c5: superclass
++0x57d0: synchronousRemoteObjectProxyWithErrorHandler:
++0x57fe: zone
++0x5803: B24@0:8@16
++0x580e: #16@0:8
++0x5816: @16@0:8
++0x581e: @24@0:8:16
++0x5829: @32@0:8:16@24
++0x5837: @40@0:8:16@24@32
++0x5848: B16@0:8
++0x5850: B24@0:8#16
++0x585b: B24@0:8:16
++0x5866: Vv16@0:8
++0x586f: Q16@0:8
++0x5877: ^{_NSZone=}16@0:8
++0x5889: B24@0:8@"Protocol"16
++0x589e: @"NSString"16@0:8
++0x58b0: v24@0:8@?16
++0x58bc: v40@0:8@16C24C28@?32
++0x58d1: v32@0:8@16@?24
++0x58e0: v28@0:8B16@?20
++0x58ef: v36@0:8@16B24@?28
++0x5901: v44@0:8@16q24B32@?36
++0x5916: v24@0:8@?<v@?@"NSString">16
++0x5932: v40@0:8@"NSData"16C24C28@?<v@?@"NSData">32
++0x595d: v32@0:8@"NSString"16@?<v@?@"NSString">24
++0x5986: v28@0:8B16@?<v@?@"NSDictionary">20
++0x59a9: v36@0:8@"NSString"16B24@?<v@?B>28
++0x59cb: v24@0:8@?<v@?@"NSDictionary">16
++0x59eb: v36@0:8@"NSData"16B24@?<v@?q>28
++0x5a0b: v24@0:8@?<v@?@"NSData">16
++0x5a25: v24@0:8@?<v@?q>16
++0x5a37: v44@0:8@"NSString"16q24B32@?<v@?B>36
++0x6028: __TEXT
++0x6068: __text
++0x6078: __TEXT
++0x60b8: __auth_stubs
++0x60c8: __TEXT
++0x6108: __const
++0x6118: __TEXT
++0x6158: __cstring
++0x6168: __TEXT
++0x61a8: __oslogstring
++0x61b8: __TEXT
++0x61f8: __unwind_info
++0x6208: __TEXT
++0x6250: __DATA_CONST
++0x6290: __got
++0x62a0: __DATA_CONST
++0x62e8: __AUTH_CONST
++0x6328: __auth_got
++0x6338: __AUTH_CONST
++0x6378: __cfstring
++0x6388: __AUTH_CONST
++0x63d0: __LINKEDIT
++0x6428: /System/Library/PrivateFrameworks/CentauriAlphaPatchBay.framework/Versions/A/CentauriAlphaPatchBay
++0x6568: /usr/lib/libSystem.B.dylib
++0x65a0: /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
++0x6608: /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
++0x76f8: wifi_power_bo_2g_temp_threshold
++0x7718: wifi_power_bo_2g_table
++0x772f: wifi_power_bo_5g_temp_threshold
++0x774f: wifi_power_bo_5g_table
++0x7766: wifi_duty_cycle_temp_threshold
++0x7785: wifi_duty_cycle_table
++0x779b: wifi_volt_lo_threshold
++0x77b2: wifi_volt_hi_threshold
++0x77c9: CentauriAlphaPatchBayCopyData
++0x77e7: centauri
++0x77f0: getUint8FromIOReg
++0x7802: getTableFromIOReg
++0x7814: getFloatFromIOReg
++0x7826: %s: failed to load all TVPM data
++0x7847: %s: returning %ld bytes
++0x785f: %s: failed to create CF data
++0x787c: %s: property %s found
++0x7892: %s: number bigger than UINT8_MAX
++0x78b3: %s: property length is not uint32_t size
++0x78dc: %s: property not found or wrong type
++0x7901: %s: service not found
++0x7917: %s: failed to create matching dict
++0x793a: %s: table cell with number bigger than UINT8_MAX
++0x796b: %s: property has wrong type
++0x7987: %s: property length is bigger than buffer size
++0x79b6: %s: property not found
++0x79cd: %s: property length is not float_t size
++0x8028: __TEXT
++0x8068: __text
++0x8078: __TEXT
++0x80b8: __auth_stubs
++0x80c8: __TEXT
++0x8108: __const
++0x8118: __TEXT
++0x8158: __cstring
++0x8168: __TEXT
++0x81a8: __oslogstring
++0x81b8: __TEXT
++0x81f8: __unwind_info
++0x8208: __TEXT
++0x8250: __DATA_CONST
++0x8290: __got
++0x82a0: __DATA_CONST
++0x82e8: __AUTH_CONST
++0x8328: __auth_got
++0x8338: __AUTH_CONST
++0x8378: __cfstring
++0x8388: __AUTH_CONST
++0x83d0: __LINKEDIT
++0x8428: /System/Library/PrivateFrameworks/CentauriBetaPatchBay.framework/Versions/A/CentauriBetaPatchBay
++0x8568: /usr/lib/libSystem.B.dylib
++0x85a0: /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
++0x8608: /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
++0x9060: wlan-idc
++0x9069: bt-coex-spmi-disable
++0x9080: IOPlatformExpertDevice
++0x909b: CentauriBetaPatchBayCopyData
++0x90b8: getIORegNodeName
++0x90c9: IODeviceTree:/options
++0x90df: getStringFromNVRAM
++0x90f2: %s: version=%d, hostPlatformName=%s, isDevBoard=%d, coexSpmiExists=%d, coexSpmiDisable=%d
++0x914c: %s: returning %ld bytes
++0x9164: %s: failed to create CF data
++0x91a5: %s: service not found
++0x91bb: %s: failed to create matching dict
++0x91de: %s: wrong type or wrong length
++0x91fd: %s: variable not found
++0x9214: %s: failed to get options
++0xa028: __TEXT
++0xa068: __text
++0xa078: __TEXT
++0xa0b8: __auth_stubs
++0xa0c8: __TEXT
++0xa108: __const
++0xa118: __TEXT
++0xa158: __gcc_except_tab__TEXT
++0xa1a8: __cstring
++0xa1b8: __TEXT
++0xa1f8: __unwind_info
++0xa208: __TEXT
++0xa248: __objc_methname
++0xa258: __TEXT
++0xa298: __objc_stubs
++0xa2a8: __TEXT
++0xa2f0: __DATA_CONST
++0xa330: __got
++0xa340: __DATA_CONST
++0xa380: __const
++0xa390: __DATA_CONST
++0xa3d0: __objc_imageinfo__DATA_CONST
++0xa420: __objc_selrefs
++0xa430: __DATA_CONST
++0xa478: __AUTH_CONST
++0xa4b8: __auth_got
++0xa4c8: __AUTH_CONST
++0xa508: __const
++0xa518: __AUTH_CONST
++0xa558: __cfstring
++0xa568: __AUTH_CONST
++0xa5b0: __DATA
++0xa5f0: __data
++0xa600: __DATA
++0xa640: __bss
++0xa650: __DATA
++0xa698: __LINKEDIT
++0xa6f0: /System/Library/PrivateFrameworks/CentauriBooter.framework/Versions/A/CentauriBooter
++0xa820: /System/Library/PrivateFrameworks/AirshipCentauriHelper.framework/Versions/A/AirshipCentauriHelper
++0xa8a0: /System/Library/PrivateFrameworks/CentauriController.framework/Versions/A/CentauriController
++0xa918: /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
++0xa988: /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
++0xa9e0: /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
++0xaa40: /System/Library/PrivateFrameworks/AppleConvergedFirmwareUpdater.framework/Versions/A/AppleConvergedFirmwareUpdater
++0xaad0: /usr/lib/libamsupport.dylib
++0xab08: /usr/lib/libMobileGestalt.dylib
++0xab40: /usr/lib/libobjc.A.dylib
++0xab78: /usr/lib/libc++.1.dylib
++0xaba8: /usr/lib/libSystem.B.dylib
++0xabe0: /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
++0xb479: AA9h"
