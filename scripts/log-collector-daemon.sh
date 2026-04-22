@@ -59,8 +59,38 @@ while true; do
     if [ "$dmesg_count" -gt 0 ]; then
         echo "$dmesg_new" > "$OUT_DIR/dmesg-delta-${ts}.txt"
         echo "  dmesg: $dmesg_count new lines"
-        # Check for interesting kernel messages
-        interesting=$(echo "$dmesg_new" | grep -iE "panic|fault|error|assert|violation|deny|corrupt|overflow|oob|uaf|use.after|double.free|null.deref|watchdog|reset|abort" || true)
+
+        # Separate MediaTek firmware logs
+        mtk_fw=$(echo "$dmesg_new" | grep "fw\.\|drv\.\|<FW>" || true)
+        mtk_fw_count=$(echo "$mtk_fw" | grep -c . 2>/dev/null || echo 0)
+        [ -z "$mtk_fw" ] && mtk_fw_count=0
+        if [ "$mtk_fw_count" -gt 0 ]; then
+            echo "$mtk_fw" >> "$OUT_DIR/mediatek-firmware.log"
+            echo "  MT7932 firmware: $mtk_fw_count lines"
+
+            # Parse MT firmware events by subsystem
+            mtk_errors=$(echo "$mtk_fw" | grep "drv\.E\|ERROR" || true)
+            mtk_pm=$(echo "$mtk_fw" | grep "PM-S\|PM_WOW\|POWER" || true)
+            mtk_awdl=$(echo "$mtk_fw" | grep "AWDL" || true)
+            mtk_coex=$(echo "$mtk_fw" | grep "COEX" || true)
+            mtk_ra=$(echo "$mtk_fw" | grep "RA-E\|RA Rate" || true)
+
+            [ -n "$mtk_errors" ] && echo "    MT errors: $(echo "$mtk_errors" | wc -l | tr -d ' ')"
+            [ -n "$mtk_pm" ] && echo "    MT power mgmt: $(echo "$mtk_pm" | wc -l | tr -d ' ')"
+            [ -n "$mtk_awdl" ] && echo "    MT AWDL: $(echo "$mtk_awdl" | wc -l | tr -d ' ')"
+            [ -n "$mtk_coex" ] && echo "    MT coexistence: $(echo "$mtk_coex" | wc -l | tr -d ' ')"
+
+            # Log summary
+            echo "$ts mtk_fw=$mtk_fw_count errors=$(echo "$mtk_errors" | grep -c . 2>/dev/null || echo 0) pm=$(echo "$mtk_pm" | grep -c . 2>/dev/null || echo 0) awdl=$(echo "$mtk_awdl" | grep -c . 2>/dev/null || echo 0)" >> "$OUT_DIR/mediatek-summary.log"
+        fi
+
+        # NOTE: For full MT7932 firmware log parsing with structured events,
+        # anomaly detection, and correlation analysis, use the dedicated tap:
+        #   sudo python3 tools/custom/mt7932-dmesg-tap/mt7932_tap.py
+        # This collector captures raw deltas; the tap provides parsed JSONL.
+
+        # Check for interesting kernel messages (non-MTK)
+        interesting=$(echo "$dmesg_new" | grep -v "fw\.\|drv\.\|<FW>" | grep -iE "panic|fault|error|assert|violation|deny|corrupt|overflow|oob|uaf|use.after|double.free|null.deref|watchdog|reset|abort" || true)
         if [ -n "$interesting" ]; then
             echo "  *** INTERESTING dmesg ***"
             echo "$interesting" | head -5 | sed 's/^/    /'
