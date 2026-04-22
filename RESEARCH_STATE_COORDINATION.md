@@ -18,8 +18,13 @@
 - [ ] GPUCompiler metallib container parsing (libarchive surface) still valid — MTLCompilerService calls same parser as root
 - [x] Test machOFD and sandboxTokens on MTLCompilerService — 3 CRASHES from benign probes: PAC_FAIL on bad llvmVersion, SIGABRT on requestType 0, SIGSEGV on requestType 0x10 (MachO parsed with no validation, attacker data in faulting address)
 - [ ] **HIGH PRIORITY**: Test pluginPath — does client-specified path trigger dlopen in the root MTLCompilerService? If so: arbitrary code loading into unsandboxed root process from any Metal-using app
-- [ ] Investigate requestType 0x10 SIGSEGV deeper — the faulting address contains ASCII from input. RE GPUArchiver::guessDescriptorExtension to understand the MachO parsing path
-- [ ] Capture crash reports from the 3 MTLCompilerService crashes for documentation
+- [x] requestType 0x10 SIGSEGV analyzed — attacker-controlled read address from 1-byte XPC input. FAR=0x4d55545b52b26a2e derived from input. metalfe::GPUArchiver::guessDescriptorExtension parses input as MachO with no validation. NO ROOT NEEDED.
+- [x] 5 crash reports captured in artifacts/mtl-crashes/
+- [x] Code signing flags=0x0 confirmed — no hardened runtime, no library validation
+- [x] pluginPath dlopen validates against prefixes: /Library/Frameworks (root-writable), /System/Library/Frameworks (SSV), /usr/lib/gcc (nonexistent)
+- [ ] **CRITICAL**: Build requestType 0x10 exploit PoC — craft MachO-like input that controls which address gets read. This is an unprivileged info leak from the Metal compiler's address space.
+- [ ] RE metalfe::GPUArchiver::guessDescriptorExtension to map exactly how input bytes become the dereferenced pointer — determine if write primitives exist too
+- [ ] Test on Air: same crashes on M5? Same code signing flags?
 
 ### V-047 AppleJPEGDriver Full Chain
 - [x] Build targeted PoC using RE findings: input[0x7c] = controlled copy length, input[0x84] = copy source — tools/custom/v047-targeted/ with --check/--calc/--fire modes
