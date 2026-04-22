@@ -1,0 +1,72 @@
+Binary | Size | SUID | Entitlements | Frameworks | Flags
+--- | --- | --- | --- | --- | ---
+/usr/bin/aa | 347840 | none | 0
+0 | 5 | fw:Security
+/usr/bin/actool | 135488 | none | 0 | 2 | none
+/usr/bin/aea | 222816 | none | 0
+0 | 4 | fw:Security
+/usr/bin/afclip | 171280 | none | 0 | 5 | none
+/usr/bin/afconvert | 361824 | none | 0 | 8 | none
+/usr/bin/afhash | 136000 | none | 0 | 4 | none
+/usr/bin/afida | 220128 | none | 0 | 5 | none
+/usr/bin/afinfo | 226208 | none | 0 | 7 | none
+/usr/bin/afktool | 227872 | none | 0
+0 | 8 | fw:IOKit
+/usr/bin/afplay | 173728 | none | 0 | 7 | none
+/usr/sbin/ab | 212368 | none | 0 | 10 | none
+/usr/sbin/ac | 134896 | none | 0 | 1 | none
+/usr/sbin/accton | 100992 | none | 0 | 1 | none
+/usr/sbin/amt | 118944 | none | 0 | 2 | none
+/usr/sbin/apachectl | 3832 | none | 0 | 0 | none
+/usr/sbin/appleh13camerad | 3218512 | none | 0
+0 | 27 | DANGER:root,tcc.manager,fw:IOKit,large
+/usr/sbin/appleh16camerad | 9156624 | none | 0
+0 | 27 | DANGER:root,tcc.manager,fw:IOKit,large
+/usr/sbin/appsleepd | 136992 | none | 0 | 1 | none
+/usr/sbin/arp | 136032 | none | 0 | 1 | none
+/usr/sbin/aslmanager | 208336 | none | 0 | 2 | none
+/bin/[ | 101456 | none | 0 | 1 | none
+/bin/bash | 1293840 | none | 0 | 2 | large
+/bin/cat | 118992 | none | 0 | 1 | none
+/bin/chmod | 120656 | none | 0 | 1 | none
+/bin/cp | 153360 | none | 0 | 1 | none
+/bin/csh | 1094688 | none | 0 | 2 | large
+/bin/dash | 274288 | none | 0 | 1 | none
+/bin/date | 135392 | none | 0 | 1 | none
+/bin/dd | 152576 | none | 0 | 2 | none
+/bin/df | 119152 | none | 0 | 3 | none
+/sbin/apfs_hfs_convert | 68 | none | 0
+0 | 10 | DANGER:root,rootless,fw:IOKit
+/sbin/apfs_unlockfv | 154672 | none | 0
+0 | 4 | DANGER:root,rootless,fw:IOKit
+/sbin/disklabel | 137296 | none | 0 | 3 | none
+/sbin/dmesg | 101168 | none | 0 | 1 | none
+/sbin/dynamic_pager | 102320 | none | 0
+0 | 3 | DANGER:root,rootless,fw:SystemConfiguration
+/sbin/fibreconfig | 172656 | none | 0 | 5 | fw:IOKit
+/sbin/fsck | 118960 | none | 0 | 4 | fw:IOKit
+/sbin/fsck_apfs | 66 | none | 0
+0 | 5 | DANGER:root,rootless,fw:IOKit
+/sbin/fsck_cs | 341952 | none | 0
+0 | 7 | DANGER:root,rootless,fw:IOKit
+/sbin/fsck_exfat | 66 | none | 0
+0 | 3 | DANGER:disk-device
+/usr/libexec/adprivacyd | 143488 | none | 0
+0 | 11 | DANGER:tcc.manager
+/usr/libexec/AdvancedCommandsMigrator | 136544 | none | 0
+0 | 7 | fw:Security
+/usr/libexec/AirPlayXPCHelper | 125888 | none | 0
+0 | 20 | fw:Security,IOKit,SystemConfiguration
+/usr/libexec/airportd | 3220672 | none | 0
+0 | 37 | DANGER:root,nvram,rootless,fw:Security,IOKit,Network,SystemConfiguration,large
+/usr/libexec/alwaysonexclavesd | 102176 | none | 0
+0 | 13 | fw:IOKit
+/usr/libexec/amfid | 440896 | none | 0
+0 | 24 | DANGER:nvram,fw:Security,IOKit,LocalAuthentication
+/usr/libexec/amsdstat | 122320 | none | 0 | 7 | fw:IOKit,DiskArbitration
+/usr/libexec/aned | 594272 | none | 0
+0 | 12 | DANGER:root,rootless,fw:Security,IOKit
+/usr/libexec/aneuserd | 576656 | none | 0
+0 | 12 | DANGER:root,rootless,fw:Security,IOKit
+/usr/libexec/aonsensed | 446512 | none | 0
+0 | 22 | DANGER:root,fw:IOKit,CoreBluetooth

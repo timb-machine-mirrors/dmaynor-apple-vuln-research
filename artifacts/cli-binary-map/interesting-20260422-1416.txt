@@ -1,0 +1,43 @@
+/usr/bin/aa | suid= | ent=0
+0 [] | fw=[Security] | size=347840 | parse=[]
+/usr/bin/aea | suid= | ent=0
+0 [] | fw=[Security] | size=222816 | parse=[]
+/usr/bin/afktool | suid= | ent=0
+0 [] | fw=[IOKit] | size=227872 | parse=[]
+/usr/sbin/appleh13camerad | suid= | ent=0
+0 [root,tcc.manager] | fw=[IOKit] | size=3218512 | parse=[]
+/usr/sbin/appleh16camerad | suid= | ent=0
+0 [root,tcc.manager] | fw=[IOKit] | size=9156624 | parse=[]
+/sbin/apfs_hfs_convert | suid= | ent=0
+0 [root,rootless] | fw=[IOKit] | size=68 | parse=[]
+/sbin/apfs_unlockfv | suid= | ent=0
+0 [root,rootless] | fw=[IOKit] | size=154672 | parse=[]
+/sbin/dynamic_pager | suid= | ent=0
+0 [root,rootless] | fw=[SystemConfiguration] | size=102320 | parse=[]
+/sbin/fibreconfig | suid= | ent=0 [] | fw=[IOKit] | size=172656 | parse=[]
+/sbin/fsck | suid= | ent=0 [] | fw=[IOKit] | size=118960 | parse=[]
+/sbin/fsck_apfs | suid= | ent=0
+0 [root,rootless] | fw=[IOKit] | size=66 | parse=[]
+/sbin/fsck_cs | suid= | ent=0
+0 [root,rootless] | fw=[IOKit] | size=341952 | parse=[]
+/sbin/fsck_exfat | suid= | ent=0
+0 [disk-device] | fw=[] | size=66 | parse=[]
+/usr/libexec/adprivacyd | suid= | ent=0
+0 [tcc.manager] | fw=[] | size=143488 | parse=[]
+/usr/libexec/AdvancedCommandsMigrator | suid= | ent=0
+0 [] | fw=[Security] | size=136544 | parse=[]
+/usr/libexec/AirPlayXPCHelper | suid= | ent=0
+0 [] | fw=[Security,IOKit,SystemConfiguration] | size=125888 | parse=[]
+/usr/libexec/airportd | suid= | ent=0
+0 [root,nvram,rootless] | fw=[Security,IOKit,Network,SystemConfiguration] | size=3220672 | parse=[]
+/usr/libexec/alwaysonexclavesd | suid= | ent=0
+0 [] | fw=[IOKit] | size=102176 | parse=[]
+/usr/libexec/amfid | suid= | ent=0
+0 [nvram] | fw=[Security,IOKit,LocalAuthentication] | size=440896 | parse=[]
+/usr/libexec/amsdstat | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=122320 | parse=[]
+/usr/libexec/aned | suid= | ent=0
+0 [root,rootless] | fw=[Security,IOKit] | size=594272 | parse=[]
+/usr/libexec/aneuserd | suid= | ent=0
+0 [root,rootless] | fw=[Security,IOKit] | size=576656 | parse=[]
+/usr/libexec/aonsensed | suid= | ent=0
+0 [root] | fw=[IOKit,CoreBluetooth] | size=446512 | parse=[]

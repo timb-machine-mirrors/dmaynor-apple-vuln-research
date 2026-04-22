@@ -1,0 +1,29 @@
+=== CLI Binary Mapper ===
+Output: /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map
+
+[14:16:22] Scanning /usr/bin...
+  Scanned 11 binaries in /usr/bin
+[14:16:23] Scanning /usr/sbin...
+  Scanned 11 binaries in /usr/sbin
+[14:16:23] Scanning /bin...
+  Scanned 11 binaries in /bin
+[14:16:24] Scanning /sbin...
+  Scanned 11 binaries in /sbin
+[14:16:25] Scanning /usr/libexec...
+  Scanned 11 binaries in /usr/libexec
+
+=== COMPLETE ===
+Total binaries: 55
+Interesting: 23
+SUID/SGID: 0
+Entitled (dangerous):       28
+File parsers: 0
+Network-capable: 0
+
+Files:
+  Summary:     /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map/summary-20260422-1416.txt
+  Interesting: /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map/interesting-20260422-1416.txt
+  SUID/SGID:   /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map/suid-sgid-20260422-1416.txt
+  Entitled:    /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map/entitled-20260422-1416.txt
+  Parsers:     /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map/file-parsers-20260422-1416.txt
+  Network:     /Users/dmaynor/code/apple-vuln-research/artifacts/cli-binary-map/network-capable-20260422-1416.txt
