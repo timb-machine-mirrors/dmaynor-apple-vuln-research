@@ -373,7 +373,7 @@ class Tap:
     def __init__(self, outdir: Path, duration: float | None) -> None:
         self.outdir = outdir
         self.duration = duration
-        self.start_dt = _dt.datetime.now(_dt.UTC)
+        self.start_dt = _dt.datetime.now(_dt.timezone.utc)
         ts = self.start_dt.strftime("%Y%m%d-%H%M%S")
         self.raw_path = outdir / f"raw-{ts}.log"
         self.parsed_path = outdir / f"parsed-{ts}.jsonl"
@@ -401,7 +401,7 @@ class Tap:
     def emit_anomaly(self, kind: str, detail: str, context_line: str) -> None:
         self.anomaly_count += 1
         self.event_type_counts["anomalies"] += 1
-        stamp = _dt.datetime.now(_dt.UTC).isoformat()
+        stamp = _dt.datetime.now(_dt.timezone.utc).isoformat()
         header = f"[ANOMALY {stamp}] {kind}: {detail}"
         body = f"  {context_line}"
         print(header, flush=True)
@@ -418,7 +418,7 @@ class Tap:
         self.total_lines += 1
         self.raw_f.write(line if line.endswith("\n") else line + "\n")
 
-        now_iso = _dt.datetime.now(_dt.UTC).isoformat()
+        now_iso = _dt.datetime.now(_dt.timezone.utc).isoformat()
         ev = parse_line(line, now_iso)
         self.event_type_counts[ev["type"]] += 1
         if ev["level"] == "E":
@@ -462,7 +462,7 @@ class Tap:
             self._last_stats_write = now
 
     def write_stats(self) -> None:
-        duration = (_dt.datetime.now(_dt.UTC) - self.start_dt).total_seconds()
+        duration = (_dt.datetime.now(_dt.timezone.utc) - self.start_dt).total_seconds()
         stats = {
             "start_time": self.start_dt.isoformat(),
             "duration_seconds": round(duration, 1),
