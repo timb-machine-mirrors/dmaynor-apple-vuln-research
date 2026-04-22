@@ -1749,3 +1749,55 @@ V-047's `kalloc.32768` OOB write via AppleJPEGDriver is present on both machines
 - [ ] Compare chip-specific kext entitlements (7 t8140 kexts vs 10 t8142 kexts)
 - [ ] Re-evaluate all kernel heap write vulnerabilities for A18-specific elevated severity
 - [ ] Test V-047 with PGZ exhaustion on A18 — does OOB propagate to adjacent allocations silently?
+- [ ] **Test AppleMCCUserClientV2 access from unprivileged** — MCC RE revealed 22-selector UserClient with testMode (sel 0x12) and PMP quota writes. If it opens without entitlements, direct memory controller manipulation from userspace on A18 Pro.
+
+### Overnight Autonomous Session (2026-04-22)
+
+Fresh Claude session ran overnight enumeration + Ghidra RE with subagents. SIP ON throughout. No active probing.
+
+#### Ghidra RE Results (4 T8140-specific kexts decompiled):
+
+**AppleJPEGDriver** (startDecoderExt crash function):
+- [x] Crash function identified: `startDecoderExt` at offset +0x1A4
+- [x] Bug is write-before-check: `std::vector::resize(input[0x7c] >> 2)` then `memcpy(buf, input+0x84, input[0x7c] & ~3)` — copy before bounds check
+- [x] Input offset 0x7c controls copy length, 0x84 is copy source. x24=0x41414140 is (0x41414141 & 0xFFFFFFFC)
+- [x] Post-copy bounds check (cmp/b.ge/brk) fires AFTER overflow — confirmed write-what-where with attacker-controlled length
+- [x] JPEG binary IDENTICAL on Neo and Air (zero code differences, only relocation fixups differ)
+
+**AppleT8140PMGR** (829 functions, 45 hack/errata paths):
+- [x] Three silicon errata workaround families: sleep/wake register hacks, AXI-to-AF bridge workaround (10 PS registers), power gate retention workaround
+- [x] `_sleepHacks`: clears PMGR_SOC_CLLT.EVENT_CFG and EARLY_WAKEUP_CFG registers
+- [x] `_earlyWakeHacks`: clears bit 10 at MMIO 0xc00, spin-waits on bit 11 (timing errata)
+- [x] NOT reachable from IOKit UserClient — kernel sleep/wake path only
+- [x] Assertion in `_quiesceAxi2afWorkaround` fires if PS registers left on during Awake exit
+
+**AppleT8140MCC** (939 functions, 232 test/debug):
+- [x] **AppleMCCUserClientV2 with 22 selectors exposed to userspace**
+- [x] Selector 0x12: `testMode(true)` — enables test mode with single scalar input, NO auth beyond IOKit connection open
+- [x] Selectors 7/8: `enableDataStreamForTest` — when testMode on, force-writes PMP quota registers controlling M-cache SRAM allocation
+- [x] Selector 0x10: `getDataCollectionMemDescriptor` — maps kernel memory to userspace
+- [x] `clientMemoryForType` maps kernel memory descriptors to userspace for data readback
+- [x] `sysctl debug.mcc_debug` writable, controls logging verbosity
+- [x] MCDataStream test functions compiled out to UndefinedInstructionException stubs in production
+- [x] **NEEDS ACTIVE TESTING: does AppleMCCUserClientV2 open from unprivileged?**
+
+**AppleT8140PCIe** (798 functions, 174 debug/tracer):
+- [x] Three debug tracer subsystems (LTSSM/LinkSpeed/LinkRecovery) with fixed-size buffers
+- [x] Buffer overflow risk LOW — hardcoded sizes match bounds checks exactly
+- [x] `_writeLTSSMDbgReg`: MMIO write with no bounds check on offset parameter — potential arbitrary MMIO write
+- [x] Tracer data path: MMIO→kernel buffer→userland via IOPCIBridge UserClient = info leak from malicious PCIe device
+- [x] Errata #55 "LTSSM stuck in S_L1_IDLE" workaround gated by device tree property
+
+**AppleT8140CLPC** (1808 functions, 461 debug-related):
+- [x] AppleKeyStore crossref is BENIGN — CLPC classifies keystore as perf device type 8 for crypto QoS boost
+- [x] DebugBuild is informational metadata in version info dict, not a code gate
+- [x] UserClient has 24+ methods including write ops but properly entitlement-gated (4 private entitlements + root)
+- [x] 13 boot-args read at start: `validation_disables`, `clpc-disable-cpu-turbo` accessible in production
+
+#### Cross-Platform Comparison Results:
+
+- [x] Kext inventory: 249 Neo, 258 Air, 219 shared. **Security kexts IDENTICAL** — same AMFI, sandbox, DART, SEP, CoreTrust, corecrypto. MTE gap is purely hardware.
+- [x] Air has 6 Thunderbolt kexts + USB4 controller absent on Neo. Neo has MediaTek wireless absent on Air.
+- [x] Private frameworks: 2223 on both, identical sets. Key exports: Centauri `CENSendRawCommand`/`CENSendShellCommand`, ISP `ispExclaveKitCommandChExfiltration`, AMFI `AMFIDemoModeSetState`
+- [x] Binaries (/usr/libexec, /usr/bin, /usr/sbin): identical on both. Runtime differences only (centaurid on Air, ciphermld on Neo)
+- [x] JPEG driver: byte-identical code on both platforms — same vulnerable startDecoderExt, different hardware mitigation (MTE4 vs nothing)
