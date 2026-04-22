@@ -1,0 +1,362 @@
+_agent_plugin
+_plugin_path
+_plugin_safe_path
+_right_name
+_rights
+@(#)PROGRAM:authd  PROJECT:Security-61901.101.4
+/Library/Security/SecurityAgentPlugins
+/Library/Security/SecurityAgentPlugins/StagedPlugins
+/System/Library/CoreServices/SecurityAgentPlugins
+/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle
+/System/Library/Frameworks/DiskArbitration.framework/Contents/MacOS/DiskArbitration
+/System/Library/Frameworks/LocalAuthentication.framework/Contents/MacOS/LocalAuthentication
+/System/Library/Frameworks/OpenDirectory.framework/Contents/MacOS/OpenDirectory
+/System/Library/Frameworks/SystemConfiguration.framework/Contents/MacOS/SystemConfiguration
+/System/Library/PrivateFrameworks/APFS.framework/Contents/MacOS/APFS
+/System/Library/PrivateFrameworks/DiskManagement.framework/Contents/MacOS/DiskManagement
+/System/Library/Security/authorization.plist
+/var/db/auth.db
+%{public}s %i (does NOT satisfy rule), reason %d (engine %llu)
+%{public}s %i expired '%f > %lli' (does NOT satisfy rule) (engine %llu)
+%{public}s %i has uid 0 (does satisfy rule) (engine %llu)
+%{public}s %i invalid (does NOT satisfy rule) (engine %llu)
+%{public}s %i is member of group %{public}s (does satisfy rule) (engine %llu)
+%{public}s %i is not a securetoken user (does NOT satisfy rule) (engine %llu)
+%{public}s %i is session owner (does satisfy rule) (engine %llu)
+%@/%@/Library/Managed Preferences
+%@/%@/Library/Preferences
+%@/%@/var/db/.authdbreset
+%@/%@/var/db/secureaccesstoken.plist
+%@/Library/Preferences
+%s/%s.bundle
+A plugin path is required for install operation
+agent: creating a standard authhost
+agent: staged plugins cleanup
+agent: unable to release send right for audit session, leaking
+analytics: { event: %@, payload: %@ }
+ap-token
+auth_item_t
+auth_item: %s, type=%i, length=%li, flags=%x
+auth_items_t
+auth_rights_t
+auth_token_t
+auth_token: uid=%i, pid=%i, processes=%li least_privileged=%i
+auth: server_init() failed
+authd
+Authd wants to reset the database
+authdb_connection_t
+authdb_get_key_value
+authdb_set_key_value_block_invoke
+authdb_step
+authdb_t
+authdb: %{public}s (will try to recover)
+authdb: %{public}s %{public}s
+authdb: %{public}s %{public}s %{public}s %{public}s
+authdb: %{public}s %{public}s for %{public}s
+authdb: %{public}s modified old=%f, new=%f
+authdb: auth_items bind failed (%i)
+authdb: broken delegates, marking db as corrupt
+authdb: checkpoit failed %i
+authdb: corrupted db, skipping maintenance %{public}s %{public}s
+authdb: create %{public}s (%i) %{public}s
+authdb: current db ver=%lli
+authdb: delaying %{public}s waiting for delegate %{public}s
+authdb: exec, (%i) %{public}s
+authdb: failed to get config %i
+authdb: failed to initialize database %i
+authdb: failed to read plist: %{public}@
+authdb: failed to upgrade DB schema %i
+authdb: file mdate not available %{public}s, err %d
+authdb: finished import, %{public}s
+authdb: finished maintenance
+authdb: freeing extra connection
+authdb: get_key_value (%i) %{public}s
+authdb: initializing database
+authdb: integrity check failed %d
+authdb: integrity check result %{public}s
+authdb: integrity check result: %{public}s
+authdb: integrity check=%{public}s
+authdb: maintenance cannot open database
+authdb: maintenance failed %i
+authdb: open %{public}s (%i) %{public}s
+authdb: prepare (%i) %{public}s
+authdb: right %{public}s new version %lld vs existing version %lld, will update
+authdb: rights = %li
+authdb: rules = %li
+authdb: running from memory
+authdb: set_key_value, step (%i) %{public}s
+authdb: starting import
+authdb: starting maintenance
+authdb: step (%i) %{public}s
+authdb: transaction begin failed %i
+authdb: transaction end failed %i
+authdb: unable to repair kofns
+authdb: updating data_ts
+authdb: upgrading schema from version %lld to version %d
+authdb: warning error %i when running integrity check
+authenticate
+authenticate-platformsso
+authenticate-user
+authenticated as 
+authenticated as %s
+authentication
+authentication-failure
+AuthenticationAuthority
+authenticator
+Authorization client
+Authorization creator
+AUTHORIZATION_COPY_INFO
+AUTHORIZATION_COPY_PRELOGIN_PREFS
+AUTHORIZATION_COPY_PRELOGIN_USERDB
+authorization_copy_prelogin_userdb: database failed %d
+AUTHORIZATION_COPY_RIGHT_PROPERTIES
+AUTHORIZATION_COPY_RIGHTS
+AUTHORIZATION_CREATE
+AUTHORIZATION_CREATE_FROM_EXTERNAL_FORM
+AUTHORIZATION_CREATE_WITH_AUDIT_TOKEN
+AUTHORIZATION_DEV
+AUTHORIZATION_DISMISS
+AUTHORIZATION_FREE
+AUTHORIZATION_MAKE_EXTERNAL_FORM
+AUTHORIZATION_PRELOGIN_SC_OVERRIDE
+AUTHORIZATION_RIGHT_GET
+AUTHORIZATION_RIGHT_REMOVE
+AUTHORIZATION_RIGHT_SET
+AUTHORIZATION_SETUP
+AUTHORIZATION_STAGE_PLUGIN
+authorization-right-obtain
+AuthorizationRef queue
+authorize-right
+authorize-rule
+authtoken: auth %llu finalizing
+authtoken: created auth %llu (PID %d)
+authtoken: failed to generate blob (PID %d)
+authtoken: PID %d is%{public}s entitled for right %{public}s
+B16@?0^{_auth_items_s=}8
+B16@?0^{_credential_s=}8
+B16@?0^{_rule_s=}8
+builtin:authenticate
+builtin:authenticate,privileged
+builtin:reset-password,privileged
+ccaudit: error writing '%{public}s' token (%{public}s)
+ccaudit: invalid '%{public}s' token
+checkpw() succeeded, creating credential for user %{public}s (engine %llu)
+com.apple.auth.user
+com.apple.authd
+com.apple.authd.tcc
+com.apple.authorization
+com.apple.Authorization
+com.apple.authorization.extract-password
+com.apple.authorization.smartcard.override
+com.apple.cryptoTokenKit
+com.apple.CryptoTokenKit
+com.apple.CryptoTokenKit.AuthenticationHintsProvider.agent.libxpc
+com.apple.CryptoTokenKit.AuthenticationHintsProvider.daemon.libxpc
+com.apple.installassistant.requestpassword
+com.apple.LocalAuthentication
+com.apple.private.authorization.modify.all
+com.apple.private.Authorization.SPI
+com.apple.private.AuthorizationServices
+com.apple.security.auth.plugin.access
+com.apple.security.auth.server
+com.apple.security.auth.xpc
+com.apple.security.authhost
+com.apple.security.authorization
+com.apple.system-migration.launch-password
+connectToContextWithUUID:callback:clientId:token:senderAuditTokenData:reply:
+copy_info: no auth token
+copy_rights: authorization failed
+copy_rights: no auth token
+Copying plugin from %{public}@ to %{public}@
+coreauthd_client
+CREATE TABLE delegates_map (r_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE,d_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE,ord INTEGER NOT NULL);CREATE INDEX d_map_d_id ON delegates_map(d_id);CREATE INDEX d_map_r_id ON delegates_map(r_id);CREATE INDEX d_map_r_id_ord ON delegates_map (r_id, ord);CREATE TABLE mechanisms (id INTEGER PRIMARY KEY AUTOINCREMENT UNIQUE,plugin TEXT NOT NULL,param TEXT NOT NULL,privileged INTEGER CHECK (privileged = 0 OR privileged = 1) NOT NULL DEFAULT (0));CREATE UNIQUE INDEX mechanisms_lookup ON mechanisms (plugin,param,privileged);CREATE TABLE mechanisms_map (r_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE,m_id INTEGER NOT NULL REFERENCES mechanisms(id) ON DELETE CASCADE,ord INTEGER NOT NULL);CREATE INDEX m_map_m_id ON mechanisms_map (m_id);CREATE INDEX m_map_r_id ON mechanisms_map (r_id);CREATE INDEX m_map_r_id_ord ON mechanisms_map (r_id, ord);CREATE TABLE rules (id INTEGER PRIMARY KEY AUTOINCREMENT UNIQUE,name TEXT NOT NULL UNIQUE,type INTEGER CHECK (type = 1 OR type = 2) NOT NULL,class INTEGER CHECK (class > 0),'group' TEXT,kofn INTEGER,timeout INTEGER,flags INTEGER,tries INTEGER,version INTEGER NOT NULL DEFAULT (0),created REAL NOT NULL DEFAULT (0),modified REAL NOT NULL DEFAULT (0),hash BLOB,identifier TEXT,requirement BLOB,comment TEXT);CREATE INDEX a_type ON rules (type);CREATE TABLE config ('key' TEXT PRIMARY KEY NOT NULL UNIQUE,value);CREATE TABLE prompts (r_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE,lang TEXT NOT NULL,value TEXT NOT NULL);CREATE INDEX p_r_id ON prompts(r_id);CREATE TABLE buttons (r_id INTEGER NOT NULL REFERENCES rules(id) ON DELETE CASCADE,lang TEXT NOT NULL,value TEXT NOT NULL);CREATE INDEX b_r_id ON buttons(r_id);INSERT INTO config VALUES('version', '1');
+CREATE TABLE rules_history (timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,rule TEXT NOT NULL,version INTEGER NOT NULL,source TEXT NOT NULL,operation INTEGER NOT NULL);
+Creator of authorization has entitlement for right %{public}s and is member of group '%{public}s' (engine %llu)
+Creator of authorization has uid %d, NOT granting right %{public}s (engine %llu)
+Creator of authorization has uid == 0, granting right %{public}s (engine %llu)
+Creator of authorization has VPN entitlement and is member of group '%{public}s' (engine %llu)
+creator-audit-token
+credential
+credential_t
+credential: failed to get user uid %d
+credential: right=%s, shared=%i, creation=%01i:%01i:%01i, valid=%i
+credential: uid=%i, name=%s, shared=%i, creation=%01i:%01i:%01i valid=%i
+credentialOfType:error:
+Credentials (%s) passed in the environment (engine %llu)
+Credentials for FV unlock (engine %llu)
+Credentials passed by LACtx (engine %llu)
+Credentials passed in the environment (engine %llu)
+Credentials UID %d set.
+Credentials UID not found for %s
+customFunction:payload:error:
+Default rule lookup error (missing), using builtin defaults (engine %llu)
+DELETE FROM rules WHERE id = ?
+DROP TABLE buttons; DROP TABLE delegates_map; DROP TABLE mechanisms_map; DROP TABLE rules; DROP TABLE config; DROP TABLE mechanisms; DROP TABLE prompts;
+engine %llu: _preevaluate_class_rule %{public}s
+engine %llu: _preevaluate_rule %{public}s
+engine %llu: * evaluate rule %{public}s (%i)
+engine %llu: ** prepare agent hints for rule %{public}s
+engine %llu: ** rule %{public}s has %u delegates kofn = %lli
+engine %llu: adding %{public}scredential %{public}s (%i) to authorization
+engine %llu: adding %{public}scredential %{public}s (%i) to engine shared: %i
+engine %llu: adding least privileged %{public}scredential %{public}s to authorization
+engine %llu: authenticated as the session owner
+engine %llu: authorize result: %d
+engine %llu: authorizing %{public}s for db modification: %d
+engine %llu: cannot get right properties %{public}s
+engine %llu: checking if rule %{public}s contains password-only item
+engine %llu: checkpw() returned %d; failed to authenticate user %{public}s (uid %u).
+engine %llu: creating session credentials for %d
+engine %llu: credentials passed as env, one try is enough
+engine %llu: denying sheet auth (%d)
+engine %llu: encrypted authorization context data
+engine %llu: evaluate authentication %{public}s
+engine %llu: evaluate right %{public}s
+engine %llu: get right properties %{public}s
+engine %llu: ignoring builtin sheet authenticate
+engine %llu: LA credentials empty
+engine %llu: LA credentials retrieved
+engine %llu: no session credentials available
+engine %llu: password-only item found, forcing SecurityAgent to use password-only UI
+engine %llu: removing password-only flag
+engine %llu: right properties %@
+engine %llu: rule allow, creator of authorization has entitlement for right %{public}s
+engine %llu: rule evaluation remaining: %i, required: %lli
+engine %llu: running authorizationhost with privileged authenticate
+engine %llu: running builtin sheet authenticate
+engine %llu: running builtin sheet privileged authenticate
+engine %llu: user not used password
+engine %llu: using authenticate-platformsso
+engine %llu: using rule %{public}s
+engine[%i]: invalidating %{public}scredential %{public}s (%i)
+Error.LocalAuthentication.coreauthd_client
+Evaluate returned %d, returning errAuthorizationInternal (engine %llu)
+extract-password
+Failed to authorize right '%{public}s' by client '%{public}s' [%d] for authorization created by '%{public}s' [%d] (%X,%d) (%d) (engine %llu)
+Failed to authorize right '%{public}s' by client '%{public}s' [%d] for authorization created by '%{public}s' [%d] (%X,%d) (%i) (engine %llu)
+Failed to copy plugin to secure location: %{public}@
+Failed to create NSString from plugin path
+Failed to find SecureToken for user %{public}@
+Failed to find SecureToken on device node %{public}@ and UUID %{public}@ (%d)
+Failed to load DiskToken from %{public}@
+Failed to move existing staged plugin: %{public}@
+Failed to remove existing staged plugin: %{public}@
+Fatal: authorization denied (DW) (engine %llu)
+Fatal: authorization denied (in DW) (engine %llu)
+Fatal: authorization denied (kAuthorizationFlagExtendRights not set) (engine %llu)
+Fatal: interaction not allowed (kAuthorizationFlagInteractionAllowed not set) (engine %llu)
+FVTokenSecret
+Going to load User DB
+Going to stage plugin %{public}s
+Going to unstage plugins for %d
+hardcoded-authenticate-session-owner
+hardcoded-entitled-session-owner-or-authenticate-session-owner
+HasSecureToken
+INSERT INTO rules VALUES (NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+INSERT INTO rules_history (rule, source, operation, version) VALUES (?,?,?,?)
+internal auth skipped user %{public}s (engine %llu)
+Invalid class for rule or rule not found: %{public}s (engine %llu)
+Invalid plugin name: %{public}@
+Invalid plugin path provided
+Invalid rule class %i (engine %llu)
+Loaded %lu user records from file %{public}@
+Loaded DiskToken from %{public}@
+Loaded SecureToken from device node %{public}@
+loadKEKforUuid:deviceNode:sourcePrebootNode:
+loadUserDatabaseForVolumeUUID:mountPoint:
+loadVEKforVolumeWithUUID:mountPoint:
+loadWithError:
+max_process_rights
+Missing environment for sheet authorization (engine %llu)
+Moving existing staged plugin from %{public}@ to %{public}@
+Not allowed to set wild card rules (engine %llu)
+Old and not updated database found: no %{public}s right is defined
+Old and not updated database found: old %{public}s right is defined
+password
+Password only prompt for SmartCard-enforced user %s, PIN prompt will follow
+password-only
+Password-only flag ignored (engine %llu)
+plugin
+Plugin %{public}@ copied to the secure location %{public}@
+Plugin %{public}s does not exist
+Plugin %{public}s is already safe
+Process %{public}s (PID %d) evaluates %ld rights with flags %08x (engine %llu, token %llu): %{public}@
+process: destroy zombies, %ld auth tokens
+process: PID %d failed to create audit token
+protectedRights
+Removing all credentials-related hints (engine %lld)
+Repairing broken right %{public}s
+required-secure-token
+right
+rightName
+rights
+rightSetResult
+rule
+RULE
+Rule %{public}s does NOT satisfied (rule not shared) (engine %llu)
+Rule %s not found
+Rule deny, creator of authorization is not signed by Apple (engine %llu)
+Rule set to allow (engine %llu)
+Rule set to deny (engine %llu)
+rule_t
+rule: commit, failed for %{public}s (%llu)
+rule: commit, invalid mechanism %{public}s:%{public}s for %{public}s
+rule: commit, missing delegate %{public}s for %{public}s
+rule: invalid rule class
+rule: sql bind, error %i
+rule: sql bind, invalid rule class
+rules
+Sandbox denied authorizing right '%{public}s' by client '%{public}s' [%d] (engine %llu)
+Sandbox denied authorizing right '%{public}s' for authorization created by '%{public}s' [%d] (engine %llu)
+SC authorization failed: %d
+SecureAccessToken
+securetoken-only
+SELECT * FROM rules WHERE name = ? LIMIT 1
+SELECT COUNT(*) AS cnt FROM rules WHERE identifier = ? 
+SELECT COUNT(name) AS cnt FROM rules WHERE name = ? AND type = 1
+SELECT id FROM mechanisms WHERE plugin = ? AND param = ? AND privileged = ? LIMIT 1
+SELECT id,created,identifier,requirement FROM rules WHERE name = ? LIMIT 1
+SELECT name FROM rules WHERE (class = 2) AND (id NOT IN (SELECT r_id FROM delegates_map WHERE r_id = id))
+SELECT name FROM rules WHERE (rules.kofn > 0) AND (id NOT IN (SELECT r_id FROM delegates_map WHERE r_id = id))
+SELECT rules.* FROM rules JOIN delegates_map ON rules.id = delegates_map.d_id WHERE delegates_map.r_id = ? ORDER BY delegates_map.ord ASC
+server: A code signature is required for process %{public}s. To add rights to the Authorization database, your process must have a code signature.
+server: AuthorizationCopyInfo %i
+server: AuthorizationCreateFromExternalForm %d
+server: AuthorizationFree %d (flags:%x)
+server: AuthorizationMakeExternalForm %d
+server: AuthorizationRightGet %d
+server: AuthorizationRightRemove (PID %d): result %d
+server: AuthorizationRightSet denied API abuse process %{public}s already contains %lli rights.
+server: AuthorizationRightSet denied updating '%{public}s' rule is prohibited
+server: AuthorizationRightSet denied, root required to update the 'authenticate' rule
+server: AuthorizationRightSet not allowed to set extract-password. (denied)
+server: AuthorizationRightSet not allowed to update right %{public}s. (denied)
+server: AuthorizationRightSet unable to get rule name (denied)
+server: caller allowed to extract password
+server: caller NOT allowed to extract password
+server: Failed to update rule %{public}s
+server: registering authorization
+server: right %s
+server: Successfully updated rule %{public}s
+server: unregistering authorization
+setting hints for UI authorization
+Shared %{public}s %i (does NOT satisfy rule) (engine %llu)
+Sheet authorization for %{public}@
+softlink:r:path:/System/Library/Frameworks/DiskArbitration.framework/DiskArbitration
+softlink:r:path:/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication
+softlink:r:path:/System/Library/Frameworks/OpenDirectory.framework/OpenDirectory
+softlink:r:path:/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration
+softlink:r:path:/System/Library/PrivateFrameworks/APFS.framework/APFS
+softlink:r:path:/System/Library/PrivateFrameworks/DiskManagement.framework/DiskManagement
+Succeeded authorizing right '%{public}s' by client '%{public}s' [%d] for authorization created by '%{public}s' [%d] (%X,%d) (engine %llu)
+Successfully removed staged plugin: %{public}@
+token-name
+UID %u authenticated as user %{public}s (UID %i) for right '%{public}s'
+UID %u failed to authenticate as user '%{public}s' for right '%{public}s'
+Unable to create rights
+Unable to create SC only authorization: %d
+Unable to create scAuth
+Unable to get details for right %{public}s
+UPDATE rules SET name=?,type=?,class=?,'group'=?,kofn=?,timeout=?,flags=?,tries=?,version=?,created=?,modified=?,hash=?,identifier=?,requirement=?,comment=? WHERE id = ?
+User credential for rule failed (%d) (engine %llu)
+Using authority: %{public}@
