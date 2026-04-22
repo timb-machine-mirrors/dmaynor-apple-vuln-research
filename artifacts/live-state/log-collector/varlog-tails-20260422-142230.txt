@@ -1,0 +1,88 @@
+--- /var/log/system.log (last 20 lines) ---
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887035 11 AVE INFO: AVE_Plugin_HEVC_StartTileSession Enter 0x9c1c00000 0x9bbed4a00 0x9c125bae0 512 512 0x1f0463380 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887054 12 AVE INFO: AVE_Session_HEVC_StartTileSession Enter 0x9c1c00020 0x16b490f30
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887100 12 AVE INFO: AVE_Session_HEVC_StartTileSession Exit 0x9c1c00020 0x16b490f30 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887113 11 AVE INFO: AVE_Plugin_HEVC_StartTileSession Exit 0x9c1c00000 0x9bbed4a00 0x9c125bae0 512 512 0x1f0463380 7500 78 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887198 11 AVE INFO: AVE_Plugin_HEVC_PrepareToEncodeTiles Enter 0x9c1c00000 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887219 12 AVE INFO: AVE_Session_HEVC_Prepare Enter 0x9c1c00020
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434890699 12 AVE INFO: AVE_Session_HEVC_Prepare Exit 0x9c1c00020 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434890771 11 AVE INFO: AVE_Plugin_HEVC_PrepareToEncodeTiles Exit 0x9c1c00000 0 7500 3573 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920579 11 AVE INFO: AVE_Plugin_HEVC_Invalidate Enter 0x9c1c00000 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920700 12 AVE INFO: AVE_Session_HEVC_Stop Enter 0x9c1c00020
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920872 12 AVE INFO: AVE_Session_HEVC_Stop Exit 0x9c1c00020 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920886 11 AVE INFO: AVE_Plugin_HEVC_Invalidate Exit 0x9c1c00000 7500 307 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920904 11 AVE INFO: AVE_Plugin_HEVC_Finalize Enter 0x9c1c00000 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920916 12 AVE INFO: AVE_Session_HEVC_Destroy Enter 0x9c1c00020
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434922824 2 AVE : ID: 7500 Type: 1 Enc: 2 | Input: 9 Proc: 9 Drop: 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434926788 12 AVE INFO: AVE_Session_HEVC_Destroy Exit 0x9c1c00020 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434926826 11 AVE INFO: AVE_Plugin_HEVC_Finalize Exit 0x9c1c00000 7500 5922 0 0
+Apr 22 14:07:46 testMule syslogd[130]: ASL Sender Statistics
+Apr 22 14:13:34 testMule sudo[39590]: DEAD_PROCESS: 39590 ttys004
+Apr 22 14:18:21 testMule syslogd[130]: ASL Sender Statistics
+
+--- /var/log/system.log (last 20 lines) ---
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887035 11 AVE INFO: AVE_Plugin_HEVC_StartTileSession Enter 0x9c1c00000 0x9bbed4a00 0x9c125bae0 512 512 0x1f0463380 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887054 12 AVE INFO: AVE_Session_HEVC_StartTileSession Enter 0x9c1c00020 0x16b490f30
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887100 12 AVE INFO: AVE_Session_HEVC_StartTileSession Exit 0x9c1c00020 0x16b490f30 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887113 11 AVE INFO: AVE_Plugin_HEVC_StartTileSession Exit 0x9c1c00000 0x9bbed4a00 0x9c125bae0 512 512 0x1f0463380 7500 78 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887198 11 AVE INFO: AVE_Plugin_HEVC_PrepareToEncodeTiles Enter 0x9c1c00000 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434887219 12 AVE INFO: AVE_Session_HEVC_Prepare Enter 0x9c1c00020
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434890699 12 AVE INFO: AVE_Session_HEVC_Prepare Exit 0x9c1c00020 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434890771 11 AVE INFO: AVE_Plugin_HEVC_PrepareToEncodeTiles Exit 0x9c1c00000 0 7500 3573 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920579 11 AVE INFO: AVE_Plugin_HEVC_Invalidate Enter 0x9c1c00000 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920700 12 AVE INFO: AVE_Session_HEVC_Stop Enter 0x9c1c00020
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920872 12 AVE INFO: AVE_Session_HEVC_Stop Exit 0x9c1c00020 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920886 11 AVE INFO: AVE_Plugin_HEVC_Invalidate Exit 0x9c1c00000 7500 307 0 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920904 11 AVE INFO: AVE_Plugin_HEVC_Finalize Enter 0x9c1c00000 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434920916 12 AVE INFO: AVE_Session_HEVC_Destroy Enter 0x9c1c00020
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434922824 2 AVE : ID: 7500 Type: 1 Enc: 2 | Input: 9 Proc: 9 Drop: 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434926788 12 AVE INFO: AVE_Session_HEVC_Destroy Exit 0x9c1c00020 0
+Apr 22 13:57:31 testMule Podcasts[43959]: 23434926826 11 AVE INFO: AVE_Plugin_HEVC_Finalize Exit 0x9c1c00000 7500 5922 0 0
+Apr 22 14:07:46 testMule syslogd[130]: ASL Sender Statistics
+Apr 22 14:13:34 testMule sudo[39590]: DEAD_PROCESS: 39590 ttys004
+Apr 22 14:18:21 testMule syslogd[130]: ASL Sender Statistics
+
+--- /var/log/wifi.log (last 20 lines) ---
+Wed Apr 22 14:19:00.576 [airport]/199 @[35247.628982] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x55a98] Processed events, count[  1], @[35247.628960], took 0.000016
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629180] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x56e3e] Processed events, count[  1], @[35247.629157], took 0.000017
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629366] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x55a98] Processed events, count[  1], @[35247.629344], took 0.000016
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629542] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.629514], took 0.000021
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629735] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.629711], took 0.000018
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629956] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.629918], took 0.000023
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630623] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.630102], took 0.000513
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630711] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.630687], took 0.000018
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630760] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.630739], took 0.000015
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630887] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59203] Processed events, count[  1], @[35247.630864], took 0.000016
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.631107] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59203] Processed events, count[  1], @[35247.631083], took 0.000018
+Wed Apr 22 14:19:00.579 [airport]/199 @[35247.631303] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.631280], took 0.000017
+Wed Apr 22 14:19:00.579 [airport]/199 @[35247.631475] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.631450], took 0.000019
+Wed Apr 22 14:19:10.051 [airport]/199 @[35257.103244] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59233] Health check alive, checkin@[35257.103199], fault[0] crash[0] threshold[5 sec], count[11160], gRunLoop: checkin@[35256.186268] count[11191] last[35256.186268] max[7.191616] diff[0.916930], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:19:40.146 [airport]/199 @[35287.198713] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x56e3d] Health check alive, checkin@[35287.198620], fault[0] crash[0] threshold[5 sec], count[11190], gRunLoop: checkin@[35287.187175] count[11222] last[35287.187175] max[7.191616] diff[0.011445], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:20:10.243 [airport]/199 @[35317.295761] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59232] Health check alive, checkin@[35317.295708], fault[0] crash[0] threshold[5 sec], count[11220], gRunLoop: checkin@[35317.185321] count[11252] last[35317.185321] max[7.191616] diff[0.110386], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:20:40.343 [airport]/199 @[35347.395131] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59203] Health check alive, checkin@[35347.395076], fault[0] crash[0] threshold[5 sec], count[11250], gRunLoop: checkin@[35347.183944] count[11282] last[35347.183944] max[7.191616] diff[0.211131], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:21:10.453 [airport]/199 @[35377.503969] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59203] Health check alive, checkin@[35377.503839], fault[0] crash[0] threshold[5 sec], count[11280], gRunLoop: checkin@[35377.182792] count[11312] last[35377.182792] max[7.191616] diff[0.321046], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:21:40.541 [airport]/199 @[35407.588132] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x76666] Health check alive, checkin@[35407.588022], fault[0] crash[0] threshold[5 sec], count[11310], gRunLoop: checkin@[35407.183056] count[11342] last[35407.183056] max[7.191616] diff[0.404965], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:22:10.650 [airport]/199 @[35437.696836] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59232] Health check alive, checkin@[35437.696706], fault[0] crash[0] threshold[5 sec], count[11340], gRunLoop: checkin@[35437.184644] count[11372] last[35437.184644] max[7.191616] diff[0.512062], faults[0], last faulted @count[0], thresholdExceeded[0]
+
+--- /var/log/wifi.log (last 20 lines) ---
+Wed Apr 22 14:19:00.576 [airport]/199 @[35247.628982] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x55a98] Processed events, count[  1], @[35247.628960], took 0.000016
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629180] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x56e3e] Processed events, count[  1], @[35247.629157], took 0.000017
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629366] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x55a98] Processed events, count[  1], @[35247.629344], took 0.000016
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629542] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.629514], took 0.000021
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629735] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.629711], took 0.000018
+Wed Apr 22 14:19:00.577 [airport]/199 @[35247.629956] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.629918], took 0.000023
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630623] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.630102], took 0.000513
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630711] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.630687], took 0.000018
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630760] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.630739], took 0.000015
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.630887] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59203] Processed events, count[  1], @[35247.630864], took 0.000016
+Wed Apr 22 14:19:00.578 [airport]/199 @[35247.631107] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59203] Processed events, count[  1], @[35247.631083], took 0.000018
+Wed Apr 22 14:19:00.579 [airport]/199 @[35247.631303] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.631280], took 0.000017
+Wed Apr 22 14:19:00.579 [airport]/199 @[35247.631475] (airportProcessCommand.m:1756) dq:'com.apple.airportd.server.command.q'/tid[0x59204] Processed events, count[  1], @[35247.631450], took 0.000019
+Wed Apr 22 14:19:10.051 [airport]/199 @[35257.103244] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59233] Health check alive, checkin@[35257.103199], fault[0] crash[0] threshold[5 sec], count[11160], gRunLoop: checkin@[35256.186268] count[11191] last[35256.186268] max[7.191616] diff[0.916930], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:19:40.146 [airport]/199 @[35287.198713] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x56e3d] Health check alive, checkin@[35287.198620], fault[0] crash[0] threshold[5 sec], count[11190], gRunLoop: checkin@[35287.187175] count[11222] last[35287.187175] max[7.191616] diff[0.011445], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:20:10.243 [airport]/199 @[35317.295761] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59232] Health check alive, checkin@[35317.295708], fault[0] crash[0] threshold[5 sec], count[11220], gRunLoop: checkin@[35317.185321] count[11252] last[35317.185321] max[7.191616] diff[0.110386], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:20:40.343 [airport]/199 @[35347.395131] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59203] Health check alive, checkin@[35347.395076], fault[0] crash[0] threshold[5 sec], count[11250], gRunLoop: checkin@[35347.183944] count[11282] last[35347.183944] max[7.191616] diff[0.211131], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:21:10.453 [airport]/199 @[35377.503969] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59203] Health check alive, checkin@[35377.503839], fault[0] crash[0] threshold[5 sec], count[11280], gRunLoop: checkin@[35377.182792] count[11312] last[35377.182792] max[7.191616] diff[0.321046], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:21:40.541 [airport]/199 @[35407.588132] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x76666] Health check alive, checkin@[35407.588022], fault[0] crash[0] threshold[5 sec], count[11310], gRunLoop: checkin@[35407.183056] count[11342] last[35407.183056] max[7.191616] diff[0.404965], faults[0], last faulted @count[0], thresholdExceeded[0]
+Wed Apr 22 14:22:10.650 [airport]/199 @[35437.696836] (airportdMain.m:1902) dq:'com.apple.airportd.server.timer.q'/tid[0x59232] Health check alive, checkin@[35437.696706], fault[0] crash[0] threshold[5 sec], count[11340], gRunLoop: checkin@[35437.184644] count[11372] last[35437.184644] max[7.191616] diff[0.512062], faults[0], last faulted @count[0], thresholdExceeded[0]
+

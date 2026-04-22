@@ -1,0 +1,50 @@
+2026-04-22 14:27:27.348 Df kernel[0:862d9] () 035754.407734 fw.I[8102446] 35754407733-56-<FW>(35743090711: 2:PM-S)pmStaChangeStateConfirm BSS[0], TXS = 0, PM State = 2
+2026-04-22 14:27:27.348 Df kernel[0:862d9] () 035754.407746 fw.I[8102447] 35754407744-57-<FW>(35743090720: 3:PM-S)BSS[0] TRANSITION: [PM_STATE_WAIT_AM_READY] -> [PM_STATE_ACTIVE_MODE]
+2026-04-22 14:27:27.348 Df kernel[0:862d9] () 035754.407762 fw.I[8102448] 35754407761-58-<FW>(35743091017: 4:CMD-S)[STA_PAUSE][WmmIdx=0][WIdx=27][DbdcIdx=0][Lp0=95fbc8][Reason=4][fgTxPause=0]
+2026-04-22 14:27:27.348 Df kernel[0:862d9] () 035754.407776 fw.I[8102449] 35754407775-59-<FW>(35743091028: 5:CMD-S)[STA_PAUSE][WmmIdx=0][WIdx=11][DbdcIdx=0][Lp0=95fbec][Reason=6][fgTxPause=0]
+2026-04-22 14:27:27.348 Df kernel[0:862d9] () 035754.407792 fw.I[8102450] 35754407791-60-<FW>(35743159182: 6:CNM-W)T3Timer,CTsf:3374066577,NTsf:3374179169,ATsf:3374066609,D:(112592:113),tsf=(3,1),Evt:10,llw:0,D:0
+2026-04-22 14:27:27.348 Df kernel[0:862d9] () 035754.407813 fw.I[8102451] 35754407812-61-<FW>(35743220365: 7:RLM-W)[SMART-CCA][Noise Panel] SDB 0/0, ChGroup 4, WF0 -88, WF1 -89, ED_Th -70, Delta 1/6, Window 16/20, Tmp2rDur 120
+2026-04-22 14:27:27.525 Df kernel[0:862d9] () 035754.585244 drv.I[2781559] 35754585235-73-[11]qmHandleEventBssAbsencePresence:(QM INFO) NAF=0,1,2
+2026-04-22 14:27:27.538 Df kernel[0:862d9] () 035754.598344 drv.E[2781560] 35754598339-87-[11]updatePerChannelStats:(INIT ERROR) mlog_per_chnl CCA:2056472315 TxCCA:140098025 OCCA:1520278188 ICCA:135262168
+2026-04-22 14:27:27.538 Df kernel[0:862d9] () 035754.598370 drv.E[2781561] 35754598364-88-[11]updatePerChannelStats:(INIT ERROR) Ch:69->149 PrevsCCA:541029984 Curr_sCCA:541029984 Cnt:3 Avg:397 Total:11928 Dw:889922726 Last:1798430682 CCA:1234262198/39360029/323069471/871832698 Dw:1082
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598738 fw.I[8102476] 35754598736-89-<FW>(35743398473: 0:CNM-E)FSM,E,4,pS,1,cS,1,D,0
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598756 fw.I[8102477] 35754598754-90-<FW>(35743398869: 1:PM-S)[PM_WOW] clear null frame record
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598769 fw.I[8102478] 35754598768-91-<FW>(35743398878: 2:PM-S)pmStaChangeStateConfirm BSS[0], TXS = 0, PM State = 1
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598781 fw.I[8102479] 35754598779-92-<FW>(35743398903: 3:PM-S)BSS[0] TRANSITION: [PM_STATE_WAIT_PS_READY] -> [PM_STATE_POWER_SAVE]
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598795 fw.I[8102480] 35754598794-93-<FW>(35743407798: 4:CNM-E)FSM,E,3,pS,1,cS,1,D,0
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598808 fw.I[8102481] 35754598807-94-<FW>(35743407810: 5:CNM-W)EarlyAbs,1,BrakeTime,10500,OPCH,69
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598821 fw.I[8102482] 35754598820-95-<FW>(35743407818: 6:CNM-W)cnmControlAisRxAck:En:0, B:0,Widx:27,D:0
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598835 fw.I[8102483] 35754598834-96-<FW>(35743407841: 7:CMD-S)[STA_PAUSE][WmmIdx=0][WIdx=11][DbdcIdx=0][Lp0=95fbec][Reason=6][fgTxPause=1]
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598850 fw.I[8102484] 35754598848-97-<FW>(35743408079: 8:CNM-E)FSM,E,3,pS,1,cS,4,D,0
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598862 fw.I[8102485] 35754598861-98-<FW>(35743408388: 9:CNM-W)TLSetWkChnlDbg,cCh,0,pCh,9797632,D,0
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598876 fw.I[8102486] 35754598874-99-<FW>(35743411111:10:RLM-E)eBand[5000000] ucPriChannel[149] eReCal[0] eDbdcBandIdx[0] u4Time[2585]
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598892 fw.I[8102487] 35754598890-100-<FW>(35743411121:11:COEX-S)COEX: Ant_MD En[1],Num[9], b[5000000]bandidx[0]ch[149]mode[0]
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598910 fw.I[8102488] 35754598909-101-<FW>(35743411129:12:RLM-E)PreL: GroupCal[7] CH[5775000] Dbdc[0] IsCached: 1/1/1 DoCal[0] Mcc[1/1] SxPreL[1] Vco[0] PerCh CacheMark0: 0x1581e98[1] CacheMark1: 0x11581e98[1]
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () 035754.598933 fw.I[8102489] 35754598931-102-<FW>(35743411311:13:AWDL-S)AwdlStartEvt,cT,3374318727,eT,3374317568,Slot,0,Awsn,9344,PriCh,149,D,0,Delay,1
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:0 fastDiscoveryOnSince:2513223
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: currentInfraTrafficType:9270 checking if realtime upgrade required with inputPackets:30 outputPackets:70 packetThreshold:50
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: monitorInfraTraffic[9392] Infra Traffic type has changed from Idle to Real Time. AWDL is On
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: monitorInfraTraffic[9471]: Updating infra traffic state from Idle to Real Time
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: setScheduleState[11034]: reason:InfraTrafficStateChange sc:Idle and force:YES, AWDL-restore:No
+2026-04-22 14:27:27.539 Df kernel[0:862d9] () wlan0:com.apple.p2p.stats.awdl0: IO80211AWDLPeerManager::setScheduleState  new_requested_state:Infra Priority change to kAwdlScheduleStateInfraRealTimeNoCachedPeersLowPower
+2026-04-22 14:27:32.966 E  kernel[0:88088] (IOSurface) SID: 0x0 task: <private> buffer: 0x0  buffer->fClientTask = 0x0 not found
+2026-04-22 14:27:33.523 Df kernel[0:88088] [com.apple.rtbuddy.MTP:RTBuddyOSLogEndpoint] RTBuddy(MTP): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:33.524 Df kernel[0:88088] [com.apple.rtbuddy.SMC:RTBuddyOSLogEndpoint] RTBuddy(SMC): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:33.524 Df kernel[0:88088] [com.apple.rtbuddy.AOP:RTBuddyOSLogEndpoint] RTBuddy(AOP): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:33.524 Df kernel[0:88088] [com.apple.rtbuddy.DCP:RTBuddyOSLogEndpoint] RTBuddy(DCP): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:34.022 Df bluetoothd[159:86f60] [com.apple.bluetooth:CBPowerSource] Power source updated CBPowerSource Nm 'Full Pull', SID 28185483, AcCa Headset, AcID 851DA98F-AFCB-CF5D-BA49-9FC6B34CD13D, GID 4F67E091-E066-499F-83FB-E25E30B1E568, PaID Single, PID 0x202D (Device1,8237), VID 0x004C (Apple), VIDSrc Bluetooth, Type 'Accessory Source', TPT Bluetooth LE, CF 0x1 < Attributes >, IF 0x2 < IOKit >, Present yes, MaxC 100%, Battery -89%
+2026-04-22 14:27:34.674 Df kernel[0:88088] sudo[63073] triggered unnest of range 0x1e8000000->0x1ec000000 of DYLD shared region in VM map 0xd205812a4f98cf15. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+2026-04-22 14:27:34.740 Df kernel[0:862d9] () 035761.799437 drv.I[2782212] 35761799435-10-[0]kalPerMonStart:(SW4 INFO) perf monitor started
+2026-04-22 14:27:34.778 Df kernel[0:88086] process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validation
+2026-04-22 14:27:34.778 Df kernel[0:88088] sudo[63149] triggered unnest of range 0x1e8000000->0x1ec000000 of DYLD shared region in VM map 0xd98670acdb11f21f. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+2026-04-22 14:27:34.787 Df log[63151:8808c] [com.apple.log:] log run noninteractively, parent: 63149 (sudo), args: 'log' 'show' '--last' '5m' '--predicate' 'subsystem == "com.apple.kernel" OR process == "kernel" OR eventMessage contains "IOKit" OR eventMessage contains "kext" OR eventMessage contains "panic" OR eve
+2026-04-22 14:27:34.788 Df kernel[0:61f12] [com.apple.rtbuddy.MTP:RTBuddyOSLogEndpoint] RTBuddy(MTP): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:34.788 Df kernel[0:61f12] [com.apple.rtbuddy.SMC:RTBuddyOSLogEndpoint] RTBuddy(SMC): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:34.788 Df kernel[0:61f12] [com.apple.rtbuddy.AOP:RTBuddyOSLogEndpoint] RTBuddy(AOP): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:34.789 Df kernel[0:61f12] [com.apple.rtbuddy.DCP:RTBuddyOSLogEndpoint] RTBuddy(DCP): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:34.789 Df kernel[0:61f12] [com.apple.rtbuddy.DCPEXT:RTBuddyOSLogEndpoint] RTBuddy(DCPEXT): OSLog segment methods. uuid 00000000-0000-0000-0000-000000000000. method 3
+2026-04-22 14:27:34.855 Df kernel[0:862d9] () 035761.915080 drv.I[2782213] sendQueryByStatSource: Sending LQMScalar RSSI stats to LQMData, rssi[0] -33 rssi[1] -39
+2026-04-22 14:27:34.878 Df kernel[0:a17] () 035761.937730 drv.E[2782226] 35761937724-45-[11]updatePerChannelStats:(INIT ERROR) mlog_per_chnl CCA:2057392255 TxCCA:140125808 OCCA:1521091637 ICCA:135293673
+2026-04-22 14:27:34.878 Df kernel[0:a17] () 035761.937785 drv.E[2782227] 35761937779-46-[11]updatePerChannelStats:(INIT ERROR) Ch:69->6 PrevsCCA:541132753 Curr_sCCA:541132753 Cnt:6 Avg:2056 Total:123412 Dw:895389161 Last:1805770124 CCA:1234713483/39366468/323116200/872230815 Dw:1088
+2026-04-22 14:27:34.878 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: isInfraRealtimePacketThresholdAllowed allowed:1 option:32 threshold:50 noRegistrations:1 cachedPeerCount:0 fastDiscoveryInactive:0 fastDiscoveryOnSince:2520562
+2026-04-22 14:27:34.878 Df kernel[0:862d9] () wlan0:com.apple.p2p.awdl0: currentInfraTrafficType:9270 checking if realtime upgrade required with inputPackets:4 outputPackets:4 packetThreshold:50

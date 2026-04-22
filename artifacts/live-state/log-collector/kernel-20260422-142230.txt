@@ -1,0 +1,50 @@
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713774 fw.I[8009769] 35442713772-145-<FW>(35431521853:13:CNM-W)EvtTimerExpired,D:0,CTsf:3062429267(1-3-13907)
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713795 fw.I[8009770] 35442713794-146-<FW>(35431523365:14:NAN-W)EventSWTimerExpired,D:0,CTsf:3062430793(1-3-15433)
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713822 fw.I[8009771] 35442713820-147-<FW>(35431523378:15:CNM-W)TLSetWkChnlDbg,cCh,413952,pCh,9797632,D,0
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713843 fw.I[8009772] 35442713842-148-<FW>(35431523634: 0:MQM-W)mqmForceWmmParametersForCoex Qidx=0 CWmin=0 CWmax=0 Txop=0 Status=0
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713869 fw.I[8009773] 35442713868-149-<FW>(35431523642: 1:MQM-W)mqmForceWmmParametersForCoex fg=0[Vld=31 min=2 max=3 A=7 Tp=0 GT=0]to[Vld=31 min=4 max=10 A=7 Tp=0 GT=0]
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713886 fw.I[8009774] 35442713885-150-<FW>(35431523699: 2:MQM-W)mqmForceWmmParametersForCoex Qidx=1 CWmin=0 CWmax=0 Txop=0 Status=0
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713903 fw.I[8009775] 35442713902-151-<FW>(35431523707: 3:MQM-W)mqmForceWmmParametersForCoex fg=0[Vld=15 min=2 max=3 A=3 Tp=0 GT=0]to[Vld=15 min=4 max=10 A=3 Tp=0 GT=0]
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713919 fw.I[8009776] 35442713918-152-<FW>(35431523765: 4:MQM-W)mqmForceWmmParametersForCoex Qidx=5 CWmin=0 CWmax=0 Txop=0 Status=0
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713936 fw.I[8009777] 35442713935-153-<FW>(35431523774: 5:MQM-W)mqmForceWmmParametersForCoex fg=0[Vld=31 min=2 max=3 A=3 Tp=0 GT=0]to[Vld=31 min=4 max=10 A=3 Tp=0 GT=0]
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713953 fw.I[8009778] 35442713952-154-<FW>(35431526407: 6:COEX-S)COEX: Ant_MD En[1],Num[9], b[5000000]bandidx[0]ch[149]mode[0]
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.713976 fw.I[8009779] 35442713975-155-<FW>(35431526415: 7:RLM-E)PreL: GroupCal[7] CH[5775000] Dbdc[0] IsCached: 1/1/1 DoCal[0] Mcc[1/1] SxPreL[1] Vco[0] PerCh CacheMark0: 0x1581e98[1] CacheMark1: 0x11581e98[1]
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.714052 drv.E[2754559] 35442714045-156-[11]updatePerChannelStats:(INIT ERROR) mlog_per_chnl CCA:2014229976 TxCCA:138316927 OCCA:1481735905 ICCA:133818744
+2026-04-22 14:22:15.654 Df kernel[0:a17] () 035442.714078 drv.E[2754560] 35442714071-157-[11]updatePerChannelStats:(INIT ERROR) Ch:6->149 PrevsCCA:536992254 Curr_sCCA:536992254 Cnt:4 Avg:387 Total:15480 Dw:587625656 Last:1486546065 CCA:296288506/20465786/50004842/225817878 Dw:587625
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787514 fw.I[8009792] 35442787512-170-<FW>(35431534919: 4:CNM-W)T3Timer,CTsf:3062442315,NTsf:3062454826,ATsf:3062442347,D:(12511:13),tsf=(3,1),Evt:10,llw:0,D:0
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787544 fw.I[8009793] 35442787543-171-<FW>(35431535786: 5:COEX-W)SuperMode [0] band0 3330[0xeeeeeeee] 3334[0xe00eeeee] 3338[0x20eeea88] 333c[0x880e00ee] 332C[0x3f00f842]
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787562 fw.I[8009794] 35442787561-172-<FW>(35431548188: 6:AWDL-S)TxPsf,cT:3062455491,eT:3062454826,R:41788,Idx:9,Ch:149,D:0,fgSw:0,CS:4
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787577 fw.I[8009795] 35442787576-173-<FW>(35431548302: 7:PRIVACY-W)100004& T[208]
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787599 fw.I[8009796] 35442787598-174-<FW>(35431548443: 8:CNM-W)T3Timer,CTsf:3062455729,NTsf:3062496255,ATsf:3062455761,D:(40526:41),tsf=(3,1),Evt:9,llw:0,D:0
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787616 fw.I[8009797] 35442787615-175-<FW>(35431549022: 9:COEX-W)SuperMode [0] band0 3330[0xeeeeeeee] 3334[0xe00eeeee] 3338[0x20eeea88] 333c[0x880e00ee] 332C[0x3f00f842]
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787633 fw.I[8009798] 35442787632-176-<FW>(35431589675:10:PM-S)[PM_WOW] pres:0, priChannel:149
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787649 fw.I[8009799] 35442787648-177-<FW>(35431589718:11:AWDL-S)AwdlStartEvt,cT,3062497011,eT,3062497280,Slot,10,Awsn,55848,PriCh,149,D,0,Delay,0
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787668 fw.I[8009800] 35442787667-178-<FW>(35431589806:12:PM-S)[PM_WOW] pres:1, priChannel:149
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787681 fw.I[8009801] 35442787680-179-<FW>(35431589815:13:PM-S)[PM_WOW] force stop KAT by AWDL notify
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787696 fw.I[8009802] 35442787695-180-<FW>(35431589877:14:RLM-W)PreL: HwMcc Ch(5775000) Dbdc(0/0) Mcc(1/1) CalType(0) SxPreL(1)
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787713 fw.I[8009803] 35442787712-181-<FW>(35431589900:15:TXPOWER-E)!SKU VER[3]
+2026-04-22 14:22:15.728 Df kernel[0:a17] () 035442.787729 fw.I[8009804] 35442787728-182-<FW>(35431595681: 0:RLM-W)PreL: HwMcc Ch(6345000) Dbdc(0/0) Mcc(0/0) CalType(0) SxPreL(1)
+2026-04-22 14:22:17.398 Df launchd[1:85de9] [system:] failed lookup: name = com.apple.AppleLOM.Watchdog, flags = 0x1, requestor = watchdogd[119], error = 3: No such process
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.070853 drv.I[2754937] 35448070842-45-[11]find_character_position:(REQ INFO) [RLM] found [US] char_pos[128046]
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.070914 drv.I[2754938] 35448070913-46-[11]rlmDomainTxPwrLimitGetCountryRange:(RLM INFO) [RLM] Found TxPwrLimit table for CountryCode "US" Category[VLP]
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.070998 drv.E[2754939] 35448070996-47-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section cck in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071004 drv.I[2754940] 35448071003-48-[11]rlmDomainTxPwrLimitLoad:(RLM INFO) Find specified section ofdm in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071165 drv.E[2754941] 35448071164-49-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section ht20 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071197 drv.E[2754942] 35448071197-50-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section ht40 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071229 drv.E[2754943] 35448071229-51-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section vht20 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071261 drv.E[2754944] 35448071260-52-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section vht40 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071293 drv.E[2754945] 35448071292-53-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section vht80 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071325 drv.E[2754946] 35448071325-54-[11]rlmDomainTxPwrLimitLoad:(RLM ERROR) Can't find specified section vht160 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071331 drv.I[2754947] 35448071330-55-[11]rlmDomainTxPwrLimitLoad:(RLM INFO) Find specified section ru26 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071335 drv.I[2754948] 35448071335-56-[11]rlmDomainTxPwrLimitLoad:(RLM INFO) Find specified section ru52 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071339 drv.I[2754949] 35448071339-57-[11]rlmDomainTxPwrLimitLoad:(RLM INFO) Find specified section ru106 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:21.011 Df kernel[0:8607f] () 035448.071353 drv.I[2754950] 35448071352-58-[11]rlmDomainTxPwrLimitLoad:(RLM INFO) Find specified section ru242 in TxPwrLimit6G_MT79x1.dat
+2026-04-22 14:22:32.205 Df kernel[0:a17] () 035459.265386 drv.I[2755804] 35459265385-9-<DRV> [11]netif_carrier_ok:(INIT INFO)
+2026-04-22 14:22:32.205 Df kernel[0:a17] () 035459.265394 drv.I[2755805] 35459265392-10-[11]kalPerMonHandler:(SW4 INFO) Tput: 0 > [0][0] [0][0] [0][0] [0][0],Pending[0], Used[0] PER[0 0]
+2026-04-22 14:22:32.206 Df kernel[0:a17] () 035459.265403 drv.I[2755806] 35459265402-11-[11]asicConnac2xFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x85] SEQ[219] SET[0] LEN[92]
+2026-04-22 14:22:32.206 Df kernel[0:a17] () 035459.265412 drv.I[2755807] 35459265411-12-[11]asicConnac2xFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x82] SEQ[220] SET[0] LEN[76]
+2026-04-22 14:22:32.346 Df kernel[0:8607d] process_is_plugin_host: running binary "sudo" in keys-off mode due to entitlement: com.apple.private.security.clear-library-validation
+2026-04-22 14:22:32.346 Df kernel[0:a17] () 035459.405882 drv.I[2755809] 35459405875-25-[11]qmHandleEventBssAbsencePresence:(QM INFO) NAF=0,1,2
+2026-04-22 14:22:32.346 Df kernel[0:8607f] sudo[62278] triggered unnest of range 0x1e8000000->0x1ec000000 of DYLD shared region in VM map 0x4a02462e97124e9d. While not abnormal for debuggers, this increases system memory footprint almost permanently (until the shared region is re-slid).
+2026-04-22 14:22:32.347 Df kernel[0:a17] () 035459.406750 fw.I[8014481] 35459406746-26-<FW>(35448080673: 5:CMD-W)CMD_ID:0x82 SECBUF:1 SEQ:220 LEN:44 FID:52828 ECID:0x00 option:1
+2026-04-22 14:22:32.355 Df log[62280:86083] [com.apple.log:] log run noninteractively, parent: 62278 (sudo), args: 'log' 'show' '--last' '5m' '--predicate' 'subsystem == "com.apple.kernel" OR process == "kernel" OR eventMessage contains "IOKit" OR eventMessage contains "kext" OR eventMessage contains "panic" OR eve
