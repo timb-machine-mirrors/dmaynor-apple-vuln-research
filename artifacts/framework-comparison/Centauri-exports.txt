@@ -1,0 +1,24 @@
+/System/Library/PrivateFrameworks/Centauri.framework/Versions/A/Centauri [arm64e]:
+    -exports:
+        offset      symbol
+        0x00003814  _CENCastPowerTableVote
+        0x0000304C  _CENCheckForNewPowerTables
+        0x00001D94  _CENCollectLogs
+        0x00001A40  _CENGetPMUFaultInfo
+        0x000016D0  _CENGetPowerStats
+        0x00002CF8  _CENGetSiKPublicKey
+        0x583DEC58  _CENPowerTableEvaluationNewAssetVersions
+        0x583DEC38  _CENPowerTableEvaluationNotification
+        0x583DEC60  _CENPowerTableEvaluationPreviousAssetVersions
+        0x000049C8  _CENPowerTableEvaluationReadinessTimeout
+        0x583DEC48  _CENPowerTableEvaluationSessionIdentifier
+        0x583DEC50  _CENPowerTableEvaluationSessionState
+        0x583DEC40  _CENPowerTableEvaluationTimestamp
+        0x000049D0  _CENPowerTableEvaluationVotingTimeout
+        0x00002100  _CENPreflightQuery
+        0x00002454  _CENRebootIntoLowPowerMode
+        0x000027D4  _CENRebootIntoLowPowerModeAsync
+        0x00000B88  _CENSendHelloCommand
+        0x00000F9C  _CENSendRawCommand
+        0x00001354  _CENSendShellCommand
+        0x000034A4  _CENSetPowerTableEvaluationReadiness

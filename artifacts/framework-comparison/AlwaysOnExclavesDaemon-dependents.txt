@@ -1,0 +1,17 @@
+/System/Library/PrivateFrameworks/AlwaysOnExclavesDaemon.framework/Versions/A/AlwaysOnExclavesDaemon [arm64e]:
+    -linked_dylibs:
+        attributes     load path
+        weak-link      /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+                       /usr/lib/libobjc.A.dylib
+                       /usr/lib/libSystem.B.dylib
+                       /System/Library/PrivateFrameworks/AlwaysOnExclavesServices.framework/Versions/A/AlwaysOnExclavesServices
+                       /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+                       /usr/lib/swift/libswiftCore.dylib
+        weak-link      /usr/lib/swift/libswiftCoreFoundation.dylib
+                       /usr/lib/swift/libswiftDispatch.dylib
+        weak-link      /usr/lib/swift/libswiftIOKit.dylib
+        weak-link      /usr/lib/swift/libswiftOSLog.dylib
+        weak-link      /usr/lib/swift/libswiftObjectiveC.dylib
+                       /usr/lib/swift/libswiftXPC.dylib
+        weak-link      /usr/lib/swift/libswift_Builtin_float.dylib
+                       /usr/lib/swift/libswiftos.dylib
