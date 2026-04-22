@@ -1,0 +1,13 @@
+"Assert failed: %s" @%s:%d
+mcc_debug
+enableDataStreamForTest
+%s:%d: enableDataStreamForTest for stream %s size %d from driverInstance %d
+testMode
+updateStreamEntry
+%s:%d: gIOPlatformActiveActionKey
+%s:%d: gIOPlatformSleepActionKey
+%s:%d: gIOPlatformWakeActionKey
+enableDataStreamForTest for stream %s size %d from driverInstance %d
+gIOPlatformActiveActionKey
+gIOPlatformSleepActionKey
+gIOPlatformWakeActionKey

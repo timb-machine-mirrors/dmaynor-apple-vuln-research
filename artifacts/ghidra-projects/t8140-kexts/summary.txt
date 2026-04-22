@@ -1,0 +1,109 @@
+T8140 (A18 Pro) Kernel Extension Strings Analysis Summary
+==========================================================
+Date: 2026-04-22
+Source: kernelcache.decompressed (arm64e boot KC)
+Kext list from: neo-sip-on-20260422/kmutil-showloaded.txt
+Pattern search: debug, test, assert, hack, todo, fixme, bypass, password, key, secret, backdoor, jtag, uart, stability_hacks
+
+7 T8140-specific kexts identified and extracted:
+
+1. com.apple.driver.AppleT8140ANEHAL (228KB, v9.511.3)
+   - ANE (Apple Neural Engine) HAL for T8140
+   - Matches: 0
+   - CLEAN - no debug artifacts found
+
+2. com.apple.driver.AppleT8140 (203KB, v1)
+   - Main SoC platform driver
+   - Matches: 7
+   - NOTABLE: "DCS_PERF_DEBUG", "SOC_PERF_DEBUG", "DISP_PERF_DEBUG", "AVE_PERF_DEBUG"
+     register dump format strings. These expose internal performance debug
+     register names and their offsets -- useful for understanding SoC internals.
+   - Has "err_handler_debug" callback reference
+   - PMC (Power Management Controller) assert format strings with register dumps
+
+3. com.apple.driver.AppleT8140PMGR (150KB, v1)
+   - Power Manager for T8140
+   - Matches: 7
+   - CRITICAL: "ApplePMGR: Applying Sleep hacks..."
+   - CRITICAL: "ApplePMGR: Applying late wake hacks..."
+   - CRITICAL: "ApplePMGR: Applying early wake hacks..."
+   - These "hacks" strings indicate workarounds in the sleep/wake power
+     management path. This is exactly the kind of silicon-level workaround
+     that can indicate immature or fragile code paths. The word "hacks"
+     in production kernel code is notable.
+   - PMC MailBox panic strings with full register state dumps
+
+4. com.apple.driver.AppleT8140CLPC (709KB, v1)
+   - Cluster-Level Performance Controller
+   - Matches: 21
+   - Has "clpc-debug" device tree property reference
+   - Has "clpc-assert-energy" and "clpc-assert-node-energy" properties
+   - Has "DebugBuild" string -- suggests debug/release build variants
+   - References "AppleKeyStore" -- interesting cross-reference for a
+     performance controller
+   - Multiple assertion failure format strings for sampler enable/disable
+   - Game mode and power control key references (AGXGameMode, deadline control)
+   - Largest T8140 kext -- most complex, most attack surface
+
+5. com.apple.driver.AppleT8140MCC (283KB, v1)
+   - Memory Controller Configuration
+   - Matches: 13
+   - NOTABLE: "mcc_debug" property reference
+   - NOTABLE: "enableDataStreamForTest" -- test-mode data streaming function
+   - NOTABLE: "testMode" -- explicit test mode reference
+   - Has sleep/wake/active action key references
+   - "enableDataStreamForTest" appears twice with format string showing
+     stream name, size, and driver instance -- this is a test interface
+     that may be reachable
+
+6. com.apple.driver.AppleT8140PCIe (241KB, v1)
+   - PCIe controller for T8140
+   - Matches: 58 (highest count)
+   - EXTENSIVE debug tracer infrastructure:
+     * LTSSM (Link Training and Status State Machine) debug tracer
+     * Link Speed debug tracer
+     * Link Recovery debug tracer
+   - Device tree properties: dtRegMapPortConfigLTSSMDebugIndex,
+     dtRegMapPortLinkSpeedDebugIndex, dtRegMapPortLinkRcvryDebugIndex
+   - All three tracers have enable/capture/get functions exposed in strings
+   - References AppleT8132PCIe (predecessor) -- shares debug code lineage
+   - The debug tracers allocate buffers dynamically and dump register state
+   - Richest debug infrastructure of all T8140 kexts
+
+7. com.apple.driver.AudioDMAController-T8140 (331KB, v540.26)
+   - Audio DMA controller
+   - Matches: 6
+   - Has "debug", "debugchmask", "debugFacility" properties
+   - Has "Test features:" string -- test feature menu/list
+   - AssertMacros format string present
+
+KEY FINDINGS FOR RESEARCH:
+
+Priority 1 - AppleT8140PMGR "hacks" strings:
+  The sleep/wake "hacks" strings are the most interesting finding. Production
+  kernel code explicitly labeled as "hacks" suggests workarounds for silicon
+  errata or timing issues in the A18 Pro power management. These code paths
+  execute during every sleep/wake cycle and workarounds are historically
+  where bugs hide.
+
+Priority 2 - AppleT8140MCC test mode:
+  "enableDataStreamForTest" and "testMode" in the memory controller suggest
+  a test/debug interface for memory streaming. If reachable from userspace
+  or via IOKit, this could expose memory controller internals.
+
+Priority 3 - AppleT8140PCIe debug tracers:
+  The LTSSM/LinkSpeed/LinkRecovery debug tracer infrastructure is extensive
+  and involves dynamic buffer allocation. Buffer handling in debug tracers
+  is a classic source of kernel memory corruption bugs.
+
+Priority 4 - AppleT8140CLPC "DebugBuild" and AppleKeyStore reference:
+  A performance controller referencing the keystore is architecturally
+  suspicious. The "DebugBuild" string suggests build-variant-dependent
+  behavior that may differ between production and debug builds.
+
+NEXT STEPS:
+- Load AppleT8140PMGR, AppleT8140MCC, and AppleT8140PCIe into Ghidra
+- Trace the "hacks" code paths in PMGR to understand what they modify
+- Check if MCC testMode has any IOKit userspace entry points
+- Analyze PCIe debug tracer buffer allocation for size validation
+- Compare CLPC AppleKeyStore reference to understand the cross-dependency
