@@ -1742,6 +1742,7 @@ V-047's `kalloc.32768` OOB write via AppleJPEGDriver is present on both machines
 - [x] **Implication for all 44 vulnerabilities.** Any kernel heap write finding classified as "DoS only" because hardware would catch exploitation needs re-evaluation on A18 where MTE does not exist.
 
 ### Next Steps
+- [x] Run V-047 PoC on M5 Air — does MTE4 catch the OOB? Compare panic log with Neo's PGZ catch — **YES: ESR 0x96000011 (tag check) vs 0x96000007 (translation fault). MTE4 catches deterministically. Finding: findings/analysis/v047-mte-defense-gap-comparison.md**
 - [ ] Boot Neo into full security, re-check amfi.hsp_enable — isolate SIP effect from silicon
 - [ ] Build RESEARCH_STATE_COORDINATION.md with cross-machine task queue
 - [ ] Detailed per-DART comparison (bypass SIDs, DAPF, granularity) from ioreg raw dumps
