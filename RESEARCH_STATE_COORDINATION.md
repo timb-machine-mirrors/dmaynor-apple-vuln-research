@@ -25,9 +25,10 @@
 - [ ] Cross-platform: run on Air with MTE4 to confirm hardware catches same exploit
 
 ### IOMFB_bics NVMe Persistence
-- [ ] Test display_storage_service XPC: can it trigger BIC data parsing with crafted version?
-- [ ] Test version bypass: craft BIC header with version 2 or 5, verify panelID check skipped
-- [ ] If version bypass works: test write path to NVMe EAN via IOMFB_bics's own IOKit connection
+- [x] Test display_storage_service XPC — CLOSED: DCP firmware-hosted via AFK, unreachable from userspace (CONNECTION_INVALID from uid=0 and uid=501)
+- [x] AppleNVMeEAN IOKit — GATED: opens from unpriv but selectors need com.apple.AppleNVMeEAN.allow (only IOMFB_bics has it)
+- [ ] Test version bypass: craft BIC header with version 2 or 5, verify panelID check skipped — requires reaching IOMFB_bics parsing (how does calibration data get loaded?)
+- [ ] Investigate: what feeds BIC data TO IOMFB_bics? Factory provisioning? OTA update? Is there a userspace path that provides BIC data for the daemon to parse?
 - [ ] Verify persistence: does crafted EAN data survive reboot and get loaded?
 
 ## Priority 2 — New Root Daemon Investigation (from app mapper)
