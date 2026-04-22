@@ -1,0 +1,810 @@
+# AppleT8140PCIe Function List
+# Format: address | name | size | is_debug_related
+# Total functions: 798
+#
+0xfffffe000980fdf0 | ___cxx_global_var_init                                       |     32 bytes | 
+0xfffffe000980fe10 | MetaClass                                                    |     48 bytes | 
+0xfffffe000980fe40 | ~MetaClass                                                   |     56 bytes | 
+0xfffffe000980fe78 | AppleT8132PCIe                                               |     88 bytes | 
+0xfffffe000980fed0 | AppleT8132PCIe                                               |     56 bytes | 
+0xfffffe000980ff08 | ~AppleT8132PCIe                                              |     48 bytes | 
+0xfffffe000980ff38 | ~AppleT8132PCIe                                              |     56 bytes | 
+0xfffffe000980ff70 | ~AppleT8132PCIe                                              |     80 bytes | 
+0xfffffe000980ffc0 | operator.delete                                              |     56 bytes | 
+0xfffffe000980fff8 | getMetaClass                                                 |     28 bytes | 
+0xfffffe0009810014 | MetaClass                                                    |    100 bytes | 
+0xfffffe0009810078 | alloc                                                        |     52 bytes | DEBUG_RELATED
+0xfffffe00098100ac | operator.new                                                 |     48 bytes | 
+0xfffffe00098100dc | AppleT8132PCIe                                               |     48 bytes | 
+0xfffffe000981010c | AppleT8132PCIe                                               |    104 bytes | 
+0xfffffe0009810174 | start                                                        |   1004 bytes | 
+0xfffffe0009810560 | configure                                                    |   3496 bytes | 
+0xfffffe0009811308 | dtRegMapPortConfigIndex                                      |    496 bytes | 
+0xfffffe00098114f8 | dtRegMapPortPhyGlueIndex                                     |    496 bytes | 
+0xfffffe00098116e8 | dtRegMapPortPhyIPIndex                                       |    496 bytes | 
+0xfffffe00098118d8 | dtRegMapApcieAxi2AfIndex                                     |    440 bytes | 
+0xfffffe0009811a90 | dtRegMapApcieCommonIndex                                     |    440 bytes | 
+0xfffffe0009811c48 | dtRegMapPhyIndex                                             |    572 bytes | 
+0xfffffe0009811e84 | dtRegMapPortIntr2AxiIndex                                    |    496 bytes | 
+0xfffffe0009812074 | dtRegMapPortConfigLTSSMDebugIndex                            |    496 bytes | DEBUG_RELATED
+0xfffffe0009812264 | dtRegMapPortDartIndex                                        |    496 bytes | 
+0xfffffe0009812454 | dtRegMapPortLinkSpeedDebugIndex                              |    496 bytes | DEBUG_RELATED
+0xfffffe0009812644 | dtRegMapPortLinkRcvryDebugIndex                              |    496 bytes | DEBUG_RELATED
+0xfffffe0009812834 | getGen3RelatedOffOffset                                      |     64 bytes | 
+0xfffffe0009812874 | _getExpectedLinkWidth                                        |    280 bytes | DEBUG_RELATED
+0xfffffe000981298c | _enableClocks                                                |    376 bytes | DEBUG_RELATED
+0xfffffe0009812b04 | _quiesceClocks                                               |    408 bytes | 
+0xfffffe0009812c9c | _shutdownPciePLLs                                            |    340 bytes | 
+0xfffffe0009812df0 | _readPcieclkgenReg                                           |    596 bytes | 
+0xfffffe0009813044 | _writePcieclkgenReg                                          |    596 bytes | 
+0xfffffe0009813298 | _readCio3PllCoreReg                                          |    596 bytes | 
+0xfffffe00098134ec | _writeCio3PllCoreReg                                         |    596 bytes | 
+0xfffffe0009813740 | _readPhyIPReg                                                |    600 bytes | 
+0xfffffe0009813998 | _writePhyIPReg                                               |    596 bytes | 
+0xfffffe0009813bec | _readPhyCommonReg                                            |     88 bytes | 
+0xfffffe0009813c44 | _writePhyCommonReg                                           |     96 bytes | 
+0xfffffe0009813ca4 | _readPhyPhyReg                                               |     88 bytes | 
+0xfffffe0009813cfc | _writePhyPhyReg                                              |     96 bytes | 
+0xfffffe0009813d5c | _readAxi2AfReg                                               |    600 bytes | 
+0xfffffe0009813fb4 | _writeAxi2AfReg                                              |    596 bytes | 
+0xfffffe0009814208 | _createPortWithRegistryEntry                                 |     48 bytes | 
+0xfffffe0009814238 | _configPciePLLs                                              |    328 bytes | 
+0xfffffe0009814380 | _enableRootComplex                                           |   2900 bytes | DEBUG_RELATED
+0xfffffe0009814ed4 | __ZN17AppleEmbeddedPCIE14_readCommonRegEj_vfpthunk_          |     88 bytes | 
+0xfffffe0009814f2c | __ZN17AppleEmbeddedPCIE15_writeCommonRegEjj_vfpthunk_        |     96 bytes | 
+0xfffffe0009814f8c | __ZN17AppleEmbeddedPCIE11_readPhyRegEj_vfpthunk_             |     88 bytes | 
+0xfffffe0009814fe4 | __ZN17AppleEmbeddedPCIE12_writePhyRegEjj_vfpthunk_           |     96 bytes | 
+0xfffffe0009815044 | _initializePhy                                               |   2860 bytes | 
+0xfffffe0009815b70 | _disableRootComplex                                          |   2120 bytes | DEBUG_RELATED
+0xfffffe00098163b8 | _enableGTBToPTM                                              |    188 bytes | DEBUG_RELATED
+0xfffffe0009816474 | ~MetaClass                                                   |     80 bytes | 
+0xfffffe00098164c4 | setLinkSpeed                                                 |     36 bytes | DEBUG_RELATED
+0xfffffe00098164e8 | getLinkSpeed                                                 |     32 bytes | DEBUG_RELATED
+0xfffffe0009816508 | _getMsiAddress                                               |     28 bytes | 
+0xfffffe0009816524 | getEarlyEndpointPerstCtrl                                    |     32 bytes | 
+0xfffffe0009816544 | operator.delete                                              |     24 bytes | 
+0xfffffe000981655c | _GLOBAL__sub_I_AppleT8132PCIe.cpp                            |      4 bytes | 
+0xfffffe0009816560 | FUN_fffffe0009816560                                         |     20 bytes | 
+0xfffffe0009816574 | __GLOBAL__D_a                                                |      4 bytes | 
+0xfffffe0009816578 | FUN_fffffe0009816578                                         |     28 bytes | 
+0xfffffe0009816594 | ___cxx_global_var_init                                       |     32 bytes | 
+0xfffffe00098165b4 | MetaClass                                                    |     48 bytes | 
+0xfffffe00098165e4 | ~MetaClass                                                   |     56 bytes | 
+0xfffffe000981661c | AppleT8132PCIePort                                           |     88 bytes | 
+0xfffffe0009816674 | AppleT8132PCIePort                                           |     56 bytes | 
+0xfffffe00098166ac | ~AppleT8132PCIePort                                          |     48 bytes | 
+0xfffffe00098166dc | ~AppleT8132PCIePort                                          |     56 bytes | 
+0xfffffe0009816714 | ~AppleT8132PCIePort                                          |     80 bytes | 
+0xfffffe0009816764 | operator.delete                                              |     56 bytes | 
+0xfffffe000981679c | getMetaClass                                                 |     28 bytes | 
+0xfffffe00098167b8 | MetaClass                                                    |    100 bytes | 
+0xfffffe000981681c | alloc                                                        |     52 bytes | DEBUG_RELATED
+0xfffffe0009816850 | operator.new                                                 |     48 bytes | 
+0xfffffe0009816880 | AppleT8132PCIePort                                           |     48 bytes | 
+0xfffffe00098168b0 | AppleT8132PCIePort                                           |    104 bytes | 
+0xfffffe0009816918 | withAPCIeAndRegistryEntry                                    |    156 bytes | 
+0xfffffe00098169b4 | initWithAPCIeAndRegistryEntry                                |   2996 bytes | DEBUG_RELATED
+0xfffffe0009817568 | allocateConfigSpaceBuffer                                    |    256 bytes | DEBUG_RELATED
+0xfffffe0009817668 | serializedConfigRegSpace                                     |   1052 bytes | 
+0xfffffe0009817a84 | initializeRefclkBuffer                                       |     56 bytes | DEBUG_RELATED
+0xfffffe0009817abc | _initializeRefclkBuffer                                      |    384 bytes | DEBUG_RELATED
+0xfffffe0009817c3c | getTRefclkToPerst                                            |     28 bytes | 
+0xfffffe0009817c58 | enablePortHardware                                           |    784 bytes | DEBUG_RELATED
+0xfffffe0009817f68 | _resetPortHardware                                           |   1260 bytes | 
+0xfffffe0009818454 | __ZN21AppleEmbeddedPCIEPort13readConfigRegEj_vfpthunk_       |     88 bytes | 
+0xfffffe00098184ac | __ZN21AppleEmbeddedPCIEPort14writeConfigRegEjj_vfpthunk_     |     96 bytes | 
+0xfffffe000981850c | _setRootPortPerst                                            |    188 bytes | 
+0xfffffe00098185c8 | _initializeRootComplex                                       |   2480 bytes | DEBUG_RELATED
+0xfffffe0009818f78 | disablePortHardware                                          |   1668 bytes | DEBUG_RELATED
+0xfffffe00098195fc | _readPhyLaneReg                                              |    580 bytes | 
+0xfffffe0009819840 | _writePhyLaneReg                                             |    584 bytes | 
+0xfffffe0009819a88 | _setAppclkAutoDis                                            |    188 bytes | 
+0xfffffe0009819b44 | _applyrcTunables                                             |    516 bytes | 
+0xfffffe0009819d48 | setPortEnable                                                |    276 bytes | DEBUG_RELATED
+0xfffffe0009819e5c | setDesiredLinkSpeed                                          |     56 bytes | DEBUG_RELATED
+0xfffffe0009819e94 | setLinkSpeed                                                 |    688 bytes | DEBUG_RELATED
+0xfffffe000981a144 | setDesiredLinkSpeedRetrain                                   |     56 bytes | DEBUG_RELATED
+0xfffffe000981a17c | savedConfigRead16                                            |     44 bytes | 
+0xfffffe000981a1a8 | savedConfigWrite16                                           |     72 bytes | 
+0xfffffe000981a1f0 | enablePortRefclkGating                                       |    116 bytes | DEBUG_RELATED
+0xfffffe000981a264 | hotResetLinkPartner                                          |    632 bytes | DEBUG_RELATED
+0xfffffe000981a4dc | setLtssmEnable                                               |    188 bytes | DEBUG_RELATED
+0xfffffe000981a598 | enablePortPTM                                                |   1068 bytes | DEBUG_RELATED
+0xfffffe000981a9c4 | getLinkUp                                                    |    136 bytes | DEBUG_RELATED
+0xfffffe000981aa4c | isLinkInL2                                                   |    156 bytes | DEBUG_RELATED
+0xfffffe000981aae8 | requestPMEToBroadcast                                        |    140 bytes | 
+0xfffffe000981ab74 | receivedPMEToAck                                             |    136 bytes | 
+0xfffffe000981abfc | _updateRIDToSIDMappings                                      |    592 bytes | 
+0xfffffe000981ae4c | portEnterDeepSleep                                           |    200 bytes | 
+0xfffffe000981af14 | portExitDeepSleep                                            |    100 bytes | 
+0xfffffe000981af78 | readAndClearLinkCdmSts                                       |    160 bytes | DEBUG_RELATED
+0xfffffe000981b018 | logLinkState                                                 |    784 bytes | DEBUG_RELATED
+0xfffffe000981b328 | _enableRASCounters                                           |    664 bytes | DEBUG_RELATED
+0xfffffe000981b5c0 | _captureRASCounter                                           |     92 bytes | DEBUG_RELATED
+0xfffffe000981b61c | _captureRASCounters                                          |    264 bytes | DEBUG_RELATED
+0xfffffe000981b724 | _numTxNPRequests                                             |    232 bytes | DEBUG_RELATED
+0xfffffe000981b80c | _enableLTSSMDebugTracer                                      |    644 bytes | DEBUG_RELATED
+0xfffffe000981ba90 | _writeLTSSMDbgReg                                            |    584 bytes | DEBUG_RELATED
+0xfffffe000981bcd8 | _readLTSSMDbgReg                                             |    580 bytes | DEBUG_RELATED
+0xfffffe000981bf1c | _captureLTSSMDebugTracer                                     |    952 bytes | DEBUG_RELATED
+0xfffffe000981c2d4 | getLTSSMDebugTracer                                          |    424 bytes | DEBUG_RELATED
+0xfffffe000981c47c | _enableLinkSpeedDebugTracer                                  |    660 bytes | DEBUG_RELATED
+0xfffffe000981c710 | _readLinkSpeedDbgReg                                         |    580 bytes | DEBUG_RELATED
+0xfffffe000981c954 | _writeLinkSpeedDbgReg                                        |    584 bytes | DEBUG_RELATED
+0xfffffe000981cb9c | _captureLinkSpeedDebugTracer                                 |    988 bytes | DEBUG_RELATED
+0xfffffe000981cf78 | build_uint64_t                                               |     40 bytes | 
+0xfffffe000981cfa0 | _resetLinkSpeedDebugTracer                                   |     88 bytes | DEBUG_RELATED
+0xfffffe000981cff8 | getLinkSpeedDebugTracer                                      |   1396 bytes | DEBUG_RELATED
+0xfffffe000981d56c | _enableLinkRcvryDebugTracer                                  |    556 bytes | DEBUG_RELATED
+0xfffffe000981d798 | _writeLinkRcvryDbgReg                                        |    584 bytes | DEBUG_RELATED
+0xfffffe000981d9e0 | _captureLinkRcvryDebugHist                                   |    260 bytes | DEBUG_RELATED
+0xfffffe000981dae4 | _readLinkRcvryDbgReg                                         |    580 bytes | DEBUG_RELATED
+0xfffffe000981dd28 | _captureLinkRcvryDebugTracer                                 |    644 bytes | DEBUG_RELATED
+0xfffffe000981dfac | getLinkRcvryDebugTracer                                      |   1396 bytes | DEBUG_RELATED
+0xfffffe000981e520 | clearLinkUpInterrupt                                         |     84 bytes | DEBUG_RELATED
+0xfffffe000981e574 | clearPortInterrupts                                          |     88 bytes | 
+0xfffffe000981e5cc | configMSIRange                                               |    664 bytes | 
+0xfffffe000981e864 | disableAERInterrupts                                         |    288 bytes | DEBUG_RELATED
+0xfffffe000981e984 | disableVectorHard                                            |     96 bytes | DEBUG_RELATED
+0xfffffe000981e9e4 | enableInterrupts                                             |    192 bytes | DEBUG_RELATED
+0xfffffe000981eaa4 | enableVector                                                 |    104 bytes | DEBUG_RELATED
+0xfffffe000981eb0c | getPortInterrupts                                            |     80 bytes | 
+0xfffffe000981eb5c | isAERInterrupt                                               |    136 bytes | 
+0xfffffe000981ebe4 | isAFTimeoutInterrupt                                         |     32 bytes | 
+0xfffffe000981ec04 | isBadRequestInterrupt                                        |    188 bytes | 
+0xfffffe000981ecc0 | isCompleterAbortInterrupt                                    |     32 bytes | 
+0xfffffe000981ece0 | isCompletionTimeoutInterrupt                                 |     32 bytes | 
+0xfffffe000981ed00 | isLinkDownInterrupt                                          |     32 bytes | DEBUG_RELATED
+0xfffffe000981ed20 | isLinkUpInterrupt                                            |     32 bytes | DEBUG_RELATED
+0xfffffe000981ed40 | isLinkBWManagementInterrupt                                  |     32 bytes | DEBUG_RELATED
+0xfffffe000981ed60 | isPortErrorInterrupt                                         |    232 bytes | 
+0xfffffe000981ee48 | _enableCounters                                              |     84 bytes | DEBUG_RELATED
+0xfffffe000981ee9c | _captureCounters                                             |     84 bytes | DEBUG_RELATED
+0xfffffe000981eef0 | _readTimeCounter                                             |    100 bytes | 
+0xfffffe000981ef54 | _readEntriesCounter                                          |    108 bytes | 
+0xfffffe000981efc0 | _readIntr2AxiReg                                             |    580 bytes | 
+0xfffffe000981f204 | _writeIntr2AxiReg                                            |    584 bytes | 
+0xfffffe000981f44c | _readDartReg                                                 |    580 bytes | 
+0xfffffe000981f690 | _writeDartReg                                                |    584 bytes | 
+0xfffffe000981f8d8 | free                                                         |    228 bytes | 
+0xfffffe000981f9bc | ~MetaClass                                                   |     80 bytes | 
+0xfffffe000981fa0c | isConfigAccessAllowed                                        |     32 bytes | 
+0xfffffe000981fa2c | panicOnCA                                                    |     28 bytes | 
+0xfffffe000981fa48 | operator.delete                                              |     24 bytes | 
+0xfffffe000981fa60 | _GLOBAL__sub_I_AppleT8132PCIePort.cpp                        |      4 bytes | 
+0xfffffe000981fa64 | FUN_fffffe000981fa64                                         |     20 bytes | 
+0xfffffe000981fa78 | __GLOBAL__D_a                                                |      4 bytes | 
+0xfffffe000981fa7c | FUN_fffffe000981fa7c                                         |     28 bytes | 
+0xfffffe000981fa98 | ___cxx_global_var_init                                       |     32 bytes | 
+0xfffffe000981fab8 | MetaClass                                                    |     48 bytes | 
+0xfffffe000981fae8 | ~MetaClass                                                   |     56 bytes | 
+0xfffffe000981fb20 | AppleT8140PCIe                                               |     88 bytes | 
+0xfffffe000981fb78 | AppleT8140PCIe                                               |     56 bytes | 
+0xfffffe000981fbb0 | ~AppleT8140PCIe                                              |     48 bytes | 
+0xfffffe000981fbe0 | ~AppleT8140PCIe                                              |     56 bytes | 
+0xfffffe000981fc18 | ~AppleT8140PCIe                                              |     80 bytes | 
+0xfffffe000981fc68 | operator.delete                                              |     56 bytes | 
+0xfffffe000981fca0 | getMetaClass                                                 |     28 bytes | 
+0xfffffe000981fcbc | MetaClass                                                    |    100 bytes | 
+0xfffffe000981fd20 | alloc                                                        |     52 bytes | DEBUG_RELATED
+0xfffffe000981fd54 | operator.new                                                 |     48 bytes | 
+0xfffffe000981fd84 | AppleT8140PCIe                                               |     48 bytes | 
+0xfffffe000981fdb4 | AppleT8140PCIe                                               |    104 bytes | 
+0xfffffe000981fe1c | dtRegMapApcieCommonIndex                                     |    440 bytes | 
+0xfffffe000981ffd4 | dtRegMapApcieAxi2AfIndex                                     |    440 bytes | 
+0xfffffe000982018c | dtRegMapPhyIndex                                             |    580 bytes | 
+0xfffffe00098203d0 | dtRegMapPortConfigIndex                                      |    496 bytes | 
+0xfffffe00098205c0 | dtRegMapPortConfigLTSSMDebugIndex                            |    496 bytes | DEBUG_RELATED
+0xfffffe00098207b0 | dtRegMapPortPhyGlueIndex                                     |    496 bytes | 
+0xfffffe00098209a0 | dtRegMapPortIntr2AxiIndex                                    |    496 bytes | 
+0xfffffe0009820b90 | dtRegMapPortPhyIPIndex                                       |     72 bytes | DEBUG_RELATED
+0xfffffe0009820bd8 | dtRegMapPortDartIndex                                        |     72 bytes | DEBUG_RELATED
+0xfffffe0009820c20 | dtRegMapPortLinkSpeedDebugIndex                              |    496 bytes | DEBUG_RELATED
+0xfffffe0009820e10 | dtRegMapPortLinkRcvryDebugIndex                              |    496 bytes | DEBUG_RELATED
+0xfffffe0009821000 | _enableRootComplex                                           |   2928 bytes | DEBUG_RELATED
+0xfffffe0009821b70 | _disableRootComplex                                          |    120 bytes | DEBUG_RELATED
+0xfffffe0009821be8 | _createPortWithRegistryEntry                                 |     48 bytes | 
+0xfffffe0009821c18 | ~MetaClass                                                   |     80 bytes | 
+0xfffffe0009821c68 | setLinkSpeed                                                 |     36 bytes | DEBUG_RELATED
+0xfffffe0009821c8c | getLinkSpeed                                                 |     32 bytes | DEBUG_RELATED
+0xfffffe0009821cac | _getMsiAddress                                               |     28 bytes | 
+0xfffffe0009821cc8 | getEarlyEndpointPerstCtrl                                    |     32 bytes | 
+0xfffffe0009821ce8 | operator.delete                                              |     24 bytes | 
+0xfffffe0009821d00 | _GLOBAL__sub_I_AppleT8140PCIe.cpp                            |      4 bytes | 
+0xfffffe0009821d04 | FUN_fffffe0009821d04                                         |     20 bytes | 
+0xfffffe0009821d18 | __GLOBAL__D_a                                                |      4 bytes | 
+0xfffffe0009821d1c | FUN_fffffe0009821d1c                                         |     28 bytes | 
+0xfffffe0009821d38 | ___cxx_global_var_init                                       |     32 bytes | 
+0xfffffe0009821d58 | MetaClass                                                    |     48 bytes | 
+0xfffffe0009821d88 | ~MetaClass                                                   |     56 bytes | 
+0xfffffe0009821dc0 | AppleT8140PCIePort                                           |     88 bytes | 
+0xfffffe0009821e18 | AppleT8140PCIePort                                           |     56 bytes | 
+0xfffffe0009821e50 | ~AppleT8140PCIePort                                          |     48 bytes | 
+0xfffffe0009821e80 | ~AppleT8140PCIePort                                          |     56 bytes | 
+0xfffffe0009821eb8 | ~AppleT8140PCIePort                                          |     80 bytes | 
+0xfffffe0009821f08 | operator.delete                                              |     56 bytes | 
+0xfffffe0009821f40 | getMetaClass                                                 |     28 bytes | 
+0xfffffe0009821f5c | MetaClass                                                    |    100 bytes | 
+0xfffffe0009821fc0 | alloc                                                        |     52 bytes | DEBUG_RELATED
+0xfffffe0009821ff4 | operator.new                                                 |     48 bytes | 
+0xfffffe0009822024 | AppleT8140PCIePort                                           |     48 bytes | 
+0xfffffe0009822054 | AppleT8140PCIePort                                           |    104 bytes | 
+0xfffffe00098220bc | withAPCIeAndRegistryEntry                                    |    156 bytes | 
+0xfffffe0009822158 | initWithAPCIeAndRegistryEntry                                |   2444 bytes | DEBUG_RELATED
+0xfffffe0009822ae4 | allocateConfigSpaceBuffer                                    |    256 bytes | DEBUG_RELATED
+0xfffffe0009822be4 | serializedConfigRegSpace                                     |   1052 bytes | 
+0xfffffe0009823000 | initializeRefclkBuffer                                       |     56 bytes | DEBUG_RELATED
+0xfffffe0009823038 | _initializeRefclkBuffer                                      |    384 bytes | DEBUG_RELATED
+0xfffffe00098231b8 | getTRefclkToPerst                                            |     28 bytes | 
+0xfffffe00098231d4 | enablePortHardware                                           |    836 bytes | DEBUG_RELATED
+0xfffffe0009823518 | _resetPortHardware                                           |   1300 bytes | 
+0xfffffe0009823a2c | _setRootPortPerst                                            |    188 bytes | 
+0xfffffe0009823ae8 | _initializeRootComplex                                       |   2480 bytes | DEBUG_RELATED
+0xfffffe0009824498 | disablePortHardware                                          |   1432 bytes | DEBUG_RELATED
+0xfffffe0009824a30 | _readPhyLaneReg                                              |    580 bytes | 
+0xfffffe0009824c74 | _writePhyLaneReg                                             |    584 bytes | 
+0xfffffe0009824ebc | _setAppclkAutoDis                                            |    188 bytes | 
+0xfffffe0009824f78 | _applyrcTunables                                             |    516 bytes | 
+0xfffffe000982517c | setPortEnable                                                |    276 bytes | DEBUG_RELATED
+0xfffffe0009825290 | setDesiredLinkSpeed                                          |     56 bytes | DEBUG_RELATED
+0xfffffe00098252c8 | setLinkSpeed                                                 |    688 bytes | DEBUG_RELATED
+0xfffffe0009825578 | setDesiredLinkSpeedRetrain                                   |     56 bytes | DEBUG_RELATED
+0xfffffe00098255b0 | savedConfigRead16                                            |     44 bytes | 
+0xfffffe00098255dc | savedConfigWrite16                                           |     72 bytes | 
+0xfffffe0009825624 | enablePortRefclkGating                                       |    116 bytes | DEBUG_RELATED
+0xfffffe0009825698 | hotResetLinkPartner                                          |    632 bytes | DEBUG_RELATED
+0xfffffe0009825910 | setLtssmEnable                                               |    188 bytes | DEBUG_RELATED
+0xfffffe00098259cc | enablePortPTM                                                |   1068 bytes | DEBUG_RELATED
+0xfffffe0009825df8 | getLinkUp                                                    |    136 bytes | DEBUG_RELATED
+0xfffffe0009825e80 | isLinkInL2                                                   |    156 bytes | DEBUG_RELATED
+0xfffffe0009825f1c | requestPMEToBroadcast                                        |    140 bytes | 
+0xfffffe0009825fa8 | receivedPMEToAck                                             |    136 bytes | 
+0xfffffe0009826030 | _updateRIDToSIDMappings                                      |    592 bytes | 
+0xfffffe0009826280 | portEnterDeepSleep                                           |    200 bytes | 
+0xfffffe0009826348 | portExitDeepSleep                                            |    100 bytes | 
+0xfffffe00098263ac | readAndClearLinkCdmSts                                       |    160 bytes | DEBUG_RELATED
+0xfffffe000982644c | logLinkState                                                 |    784 bytes | DEBUG_RELATED
+0xfffffe000982675c | _controlTBAMeasurement                                       |     84 bytes | 
+0xfffffe00098267b0 | _collectTBAData                                              |    160 bytes | 
+0xfffffe0009826850 | _enableRASCounters                                           |    664 bytes | DEBUG_RELATED
+0xfffffe0009826ae8 | _captureRASCounter                                           |     92 bytes | DEBUG_RELATED
+0xfffffe0009826b44 | _captureRASCounters                                          |    264 bytes | DEBUG_RELATED
+0xfffffe0009826c4c | _numTxNPRequests                                             |    232 bytes | DEBUG_RELATED
+0xfffffe0009826d34 | _enableLTSSMDebugTracer                                      |    644 bytes | DEBUG_RELATED
+0xfffffe0009826fb8 | _writeLTSSMDbgReg                                            |    584 bytes | DEBUG_RELATED
+0xfffffe0009827200 | _readLTSSMDbgReg                                             |    580 bytes | DEBUG_RELATED
+0xfffffe0009827444 | _captureLTSSMDebugTracer                                     |    952 bytes | DEBUG_RELATED
+0xfffffe00098277fc | getLTSSMDebugTracer                                          |    424 bytes | DEBUG_RELATED
+0xfffffe00098279a4 | _enableLinkSpeedDebugTracer                                  |    660 bytes | DEBUG_RELATED
+0xfffffe0009827c38 | _readLinkSpeedDbgReg                                         |    580 bytes | DEBUG_RELATED
+0xfffffe0009827e7c | _writeLinkSpeedDbgReg                                        |    584 bytes | DEBUG_RELATED
+0xfffffe00098280c4 | _captureLinkSpeedDebugTracer                                 |    988 bytes | DEBUG_RELATED
+0xfffffe00098284a0 | build_uint64_t                                               |     40 bytes | 
+0xfffffe00098284c8 | _resetLinkSpeedDebugTracer                                   |     88 bytes | DEBUG_RELATED
+0xfffffe0009828520 | getLinkSpeedDebugTracer                                      |   1396 bytes | DEBUG_RELATED
+0xfffffe0009828a94 | _enableLinkRcvryDebugTracer                                  |    556 bytes | DEBUG_RELATED
+0xfffffe0009828cc0 | _writeLinkRcvryDbgReg                                        |    584 bytes | DEBUG_RELATED
+0xfffffe0009828f08 | _captureLinkRcvryDebugHist                                   |    260 bytes | DEBUG_RELATED
+0xfffffe000982900c | _readLinkRcvryDbgReg                                         |    580 bytes | DEBUG_RELATED
+0xfffffe0009829250 | _captureLinkRcvryDebugTracer                                 |    644 bytes | DEBUG_RELATED
+0xfffffe00098294d4 | getLinkRcvryDebugTracer                                      |   1396 bytes | DEBUG_RELATED
+0xfffffe0009829a48 | clearLinkUpInterrupt                                         |     84 bytes | DEBUG_RELATED
+0xfffffe0009829a9c | clearPortInterrupts                                          |     88 bytes | 
+0xfffffe0009829af4 | configMSIRange                                               |    664 bytes | 
+0xfffffe0009829d8c | disableAERInterrupts                                         |    288 bytes | DEBUG_RELATED
+0xfffffe0009829eac | disableVectorHard                                            |     96 bytes | DEBUG_RELATED
+0xfffffe0009829f0c | enableInterrupts                                             |    192 bytes | DEBUG_RELATED
+0xfffffe0009829fcc | enableVector                                                 |    104 bytes | DEBUG_RELATED
+0xfffffe000982a034 | getPortInterrupts                                            |     80 bytes | 
+0xfffffe000982a084 | isAERInterrupt                                               |    136 bytes | 
+0xfffffe000982a10c | isAFTimeoutInterrupt                                         |     32 bytes | 
+0xfffffe000982a12c | isBadRequestInterrupt                                        |    188 bytes | 
+0xfffffe000982a1e8 | isCompleterAbortInterrupt                                    |     32 bytes | 
+0xfffffe000982a208 | isCompletionTimeoutInterrupt                                 |     32 bytes | 
+0xfffffe000982a228 | isLinkDownInterrupt                                          |     32 bytes | DEBUG_RELATED
+0xfffffe000982a248 | isLinkUpInterrupt                                            |     32 bytes | DEBUG_RELATED
+0xfffffe000982a268 | isLinkBWManagementInterrupt                                  |     32 bytes | DEBUG_RELATED
+0xfffffe000982a288 | isPortErrorInterrupt                                         |    128 bytes | 
+0xfffffe000982a308 | _enableCounters                                              |     84 bytes | DEBUG_RELATED
+0xfffffe000982a35c | _captureCounters                                             |     84 bytes | DEBUG_RELATED
+0xfffffe000982a3b0 | _readTimeCounter                                             |    100 bytes | 
+0xfffffe000982a414 | _readEntriesCounter                                          |    108 bytes | 
+0xfffffe000982a480 | _readIntr2AxiReg                                             |    580 bytes | 
+0xfffffe000982a6c4 | _writeIntr2AxiReg                                            |    584 bytes | 
+0xfffffe000982a90c | free                                                         |    228 bytes | 
+0xfffffe000982a9f0 | ~MetaClass                                                   |     80 bytes | 
+0xfffffe000982aa40 | isConfigAccessAllowed                                        |     32 bytes | 
+0xfffffe000982aa60 | panicOnCA                                                    |     28 bytes | 
+0xfffffe000982aa7c | operator.delete                                              |     24 bytes | 
+0xfffffe000982aa94 | _GLOBAL__sub_I_AppleT8140PCIePort.cpp                        |      4 bytes | 
+0xfffffe000982aa98 | FUN_fffffe000982aa98                                         |     20 bytes | 
+0xfffffe000982aaac | __GLOBAL__D_a                                                |      4 bytes | 
+0xfffffe000982aab0 | FUN_fffffe000982aab0                                         |     28 bytes | 
+0xfffffe000982aacc | __start                                                      |     36 bytes | 
+0xfffffe000982aaf0 | _OSKextGetCurrentIdentifier                                  |     20 bytes | 
+0xfffffe000982ab04 | _OSKextGetCurrentVersionString                               |     20 bytes | 
+0xfffffe000982ab18 | _OSKextGetCurrentLoadTag                                     |     20 bytes | 
+0xfffffe000982ab2c | __stop                                                       |     36 bytes | 
+0xfffffe000c655038 | copyDTProperty                                               |      1 bytes | 
+0xfffffe000c655040 | getPhysicalAddress                                           |      1 bytes | 
+0xfffffe000c655048 | publishNub                                                   |      1 bytes | 
+0xfffffe000c655050 | getAGPSpace                                                  |      1 bytes | 
+0xfffffe000c655058 | pciMatchNub                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655060 | getAGPStatus                                                 |      1 bytes | 
+0xfffffe000c655068 | initializeNub                                                |      1 bytes | DEBUG_RELATED
+0xfffffe000c655070 | newUserClient                                                |      1 bytes | DEBUG_RELATED
+0xfffffe000c655078 | setProperties                                                |      1 bytes | 
+0xfffffe000c655080 | waitForLinkUp                                                |      1 bytes | DEBUG_RELATED
+0xfffffe000c655088 | constructRange                                               |      1 bytes | 
+0xfffffe000c655090 | createAGPSpace                                               |      1 bytes | 
+0xfffffe000c655098 | resetAGPDevice                                               |      1 bytes | 
+0xfffffe000c6550a0 | commitAGPMemory                                              |      1 bytes | 
+0xfffffe000c6550a8 | destroyAGPSpace                                              |      1 bytes | 
+0xfffffe000c6550b0 | getNubResources                                              |      1 bytes | 
+0xfffffe000c6550b8 | saveDeviceState                                              |      1 bytes | 
+0xfffffe000c6550c0 | warmResetEnable                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c6550c8 | addBridgeIORange                                             |      1 bytes | 
+0xfffffe000c6550d0 | getNubAddressing                                             |      1 bytes | 
+0xfffffe000c6550d8 | releaseAGPMemory                                             |      1 bytes | 
+0xfffffe000c6550e0 | warmResetDisable                                             |      1 bytes | DEBUG_RELATED
+0xfffffe000c6550e8 | createEventSource                                            |      1 bytes | 
+0xfffffe000c6550f0 | findPCICapability                                            |      1 bytes | 
+0xfffffe000c6550f8 | supportsWarmReset                                            |      1 bytes | 
+0xfffffe000c655100 | getDTNubAddressing                                           |      1 bytes | 
+0xfffffe000c655108 | restoreDeviceState                                           |      1 bytes | 
+0xfffffe000c655110 | setDeviceASPMState                                           |      1 bytes | 
+0xfffffe000c655118 | constructProperties                                          |      1 bytes | 
+0xfffffe000c655120 | setDevicePowerState                                          |      1 bytes | 
+0xfffffe000c655128 | spaceFromProperties                                          |      1 bytes | DEBUG_RELATED
+0xfffffe000c655130 | addBridgeMemoryRange                                         |      1 bytes | 
+0xfffffe000c655138 | getAGPRangeAllocator                                         |      1 bytes | DEBUG_RELATED
+0xfffffe000c655140 | _RESERVEDIOPCIBridge14                                       |      1 bytes | 
+0xfffffe000c655148 | _RESERVEDIOPCIBridge15                                       |      1 bytes | 
+0xfffffe000c655150 | _RESERVEDIOPCIBridge16                                       |      1 bytes | 
+0xfffffe000c655158 | _RESERVEDIOPCIBridge17                                       |      1 bytes | 
+0xfffffe000c655160 | _RESERVEDIOPCIBridge18                                       |      1 bytes | 
+0xfffffe000c655168 | _RESERVEDIOPCIBridge19                                       |      1 bytes | 
+0xfffffe000c655170 | _RESERVEDIOPCIBridge20                                       |      1 bytes | 
+0xfffffe000c655178 | _RESERVEDIOPCIBridge21                                       |      1 bytes | 
+0xfffffe000c655180 | _RESERVEDIOPCIBridge22                                       |      1 bytes | 
+0xfffffe000c655188 | _RESERVEDIOPCIBridge23                                       |      1 bytes | 
+0xfffffe000c655190 | _RESERVEDIOPCIBridge24                                       |      1 bytes | 
+0xfffffe000c655198 | _RESERVEDIOPCIBridge25                                       |      1 bytes | 
+0xfffffe000c6551a0 | _RESERVEDIOPCIBridge26                                       |      1 bytes | 
+0xfffffe000c6551a8 | _RESERVEDIOPCIBridge27                                       |      1 bytes | 
+0xfffffe000c6551b0 | _RESERVEDIOPCIBridge28                                       |      1 bytes | 
+0xfffffe000c6551b8 | _RESERVEDIOPCIBridge29                                       |      1 bytes | 
+0xfffffe000c6551c0 | _RESERVEDIOPCIBridge30                                       |      1 bytes | 
+0xfffffe000c6551c8 | _RESERVEDIOPCIBridge31                                       |      1 bytes | 
+0xfffffe000c6551d0 | powerStateForDomainState                                     |      1 bytes | 
+0xfffffe000c6551d8 | extendedFindPCICapability                                    |      1 bytes | 
+0xfffffe000c6551e0 | matchNubWithPropertyTable                                    |      1 bytes | DEBUG_RELATED
+0xfffffe000c6551e8 | maxCapabilityForDomainState                                  |      1 bytes | 
+0xfffffe000c6551f0 | initialPowerStateForDomainState                              |      1 bytes | 
+0xfffffe000c6551f8 | addBridgePrefetchableMemoryRange                             |      1 bytes | 
+0xfffffe000c655200 | init                                                         |      1 bytes | DEBUG_RELATED
+0xfffffe000c655208 | isDTNub                                                      |      1 bytes | 
+0xfffffe000c655210 | probeBus                                                     |      1 bytes | 
+0xfffffe000c655218 | checkLink                                                    |      1 bytes | DEBUG_RELATED
+0xfffffe000c655220 | createNub                                                    |      1 bytes | DEBUG_RELATED
+0xfffffe000c655228 | enableLTR                                                    |      1 bytes | DEBUG_RELATED
+0xfffffe000c655230 | matchKeys                                                    |      1 bytes | 
+0xfffffe000c655238 | _RESERVEDOSMetaClass0                                        |      1 bytes | 
+0xfffffe000c655240 | _RESERVEDOSMetaClass1                                        |      1 bytes | 
+0xfffffe000c655248 | _RESERVEDOSMetaClass2                                        |      1 bytes | 
+0xfffffe000c655250 | _RESERVEDOSMetaClass3                                        |      1 bytes | 
+0xfffffe000c655258 | _RESERVEDOSMetaClass4                                        |      1 bytes | 
+0xfffffe000c655260 | _RESERVEDOSMetaClass5                                        |      1 bytes | 
+0xfffffe000c655268 | _RESERVEDOSMetaClass6                                        |      1 bytes | 
+0xfffffe000c655270 | _RESERVEDOSMetaClass7                                        |      1 bytes | 
+0xfffffe000c655278 | OSMetaClass                                                  |      1 bytes | 
+0xfffffe000c655280 | ~OSMetaClass                                                 |      1 bytes | 
+0xfffffe000c655288 | probe                                                        |      1 bytes | 
+0xfffffe000c655290 | detachAbove                                                  |      1 bytes | 
+0xfffffe000c655298 | setLocation                                                  |      1 bytes | 
+0xfffffe000c6552a0 | setLocation                                                  |      1 bytes | 
+0xfffffe000c6552a8 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552b0 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552b8 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552c0 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552c8 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552d0 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552d8 | setProperty                                                  |      1 bytes | 
+0xfffffe000c6552e0 | attachToChild                                                |      1 bytes | 
+0xfffffe000c6552e8 | childFromPath                                                |      1 bytes | 
+0xfffffe000c6552f0 | setProperties                                                |      1 bytes | 
+0xfffffe000c6552f8 | attachToParent                                               |      1 bytes | 
+0xfffffe000c655300 | removeProperty                                               |      1 bytes | 
+0xfffffe000c655308 | removeProperty                                               |      1 bytes | 
+0xfffffe000c655310 | removeProperty                                               |      1 bytes | 
+0xfffffe000c655318 | detachFromChild                                              |      1 bytes | 
+0xfffffe000c655320 | detachFromParent                                             |      1 bytes | 
+0xfffffe000c655328 | setPropertyTable                                             |      1 bytes | DEBUG_RELATED
+0xfffffe000c655330 | runPropertyAction                                            |      1 bytes | 
+0xfffffe000c655338 | _RESERVEDIORegistryEntry0                                    |      1 bytes | 
+0xfffffe000c655340 | _RESERVEDIORegistryEntry1                                    |      1 bytes | 
+0xfffffe000c655348 | _RESERVEDIORegistryEntry2                                    |      1 bytes | 
+0xfffffe000c655350 | _RESERVEDIORegistryEntry3                                    |      1 bytes | 
+0xfffffe000c655358 | _RESERVEDIORegistryEntry4                                    |      1 bytes | 
+0xfffffe000c655360 | _RESERVEDIORegistryEntry5                                    |      1 bytes | 
+0xfffffe000c655368 | _RESERVEDIORegistryEntry6                                    |      1 bytes | 
+0xfffffe000c655370 | _RESERVEDIORegistryEntry7                                    |      1 bytes | 
+0xfffffe000c655378 | _RESERVEDIORegistryEntry8                                    |      1 bytes | 
+0xfffffe000c655380 | _RESERVEDIORegistryEntry9                                    |      1 bytes | 
+0xfffffe000c655388 | _RESERVEDIORegistryEntry10                                   |      1 bytes | 
+0xfffffe000c655390 | _RESERVEDIORegistryEntry11                                   |      1 bytes | 
+0xfffffe000c655398 | _RESERVEDIORegistryEntry12                                   |      1 bytes | 
+0xfffffe000c6553a0 | _RESERVEDIORegistryEntry13                                   |      1 bytes | 
+0xfffffe000c6553a8 | _RESERVEDIORegistryEntry14                                   |      1 bytes | 
+0xfffffe000c6553b0 | _RESERVEDIORegistryEntry15                                   |      1 bytes | 
+0xfffffe000c6553b8 | _RESERVEDIORegistryEntry16                                   |      1 bytes | 
+0xfffffe000c6553c0 | _RESERVEDIORegistryEntry17                                   |      1 bytes | 
+0xfffffe000c6553c8 | _RESERVEDIORegistryEntry18                                   |      1 bytes | 
+0xfffffe000c6553d0 | _RESERVEDIORegistryEntry19                                   |      1 bytes | 
+0xfffffe000c6553d8 | _RESERVEDIORegistryEntry20                                   |      1 bytes | 
+0xfffffe000c6553e0 | _RESERVEDIORegistryEntry21                                   |      1 bytes | 
+0xfffffe000c6553e8 | _RESERVEDIORegistryEntry22                                   |      1 bytes | 
+0xfffffe000c6553f0 | _RESERVEDIORegistryEntry23                                   |      1 bytes | 
+0xfffffe000c6553f8 | _RESERVEDIORegistryEntry24                                   |      1 bytes | 
+0xfffffe000c655400 | _RESERVEDIORegistryEntry25                                   |      1 bytes | 
+0xfffffe000c655408 | _RESERVEDIORegistryEntry26                                   |      1 bytes | 
+0xfffffe000c655410 | _RESERVEDIORegistryEntry27                                   |      1 bytes | 
+0xfffffe000c655418 | _RESERVEDIORegistryEntry28                                   |      1 bytes | 
+0xfffffe000c655420 | _RESERVEDIORegistryEntry29                                   |      1 bytes | 
+0xfffffe000c655428 | _RESERVEDIORegistryEntry30                                   |      1 bytes | 
+0xfffffe000c655430 | _RESERVEDIORegistryEntry31                                   |      1 bytes | 
+0xfffffe000c655438 | setName                                                      |      1 bytes | 
+0xfffffe000c655440 | setName                                                      |      1 bytes | 
+0xfffffe000c655448 | detachAll                                                    |      1 bytes | 
+0xfffffe000c655450 | safeMetaCast                                                 |      1 bytes | 
+0xfffffe000c655458 | _RESERVEDOSMetaClassBase0                                    |      1 bytes | 
+0xfffffe000c655460 | _RESERVEDOSMetaClassBase1                                    |      1 bytes | 
+0xfffffe000c655468 | _RESERVEDOSMetaClassBase2                                    |      1 bytes | 
+0xfffffe000c655470 | _RESERVEDOSMetaClassBase3                                    |      1 bytes | 
+0xfffffe000c655478 | _RESERVEDOSMetaClassBase4                                    |      1 bytes | 
+0xfffffe000c655480 | _RESERVEDOSMetaClassBase5                                    |      1 bytes | 
+0xfffffe000c655488 | _RESERVEDOSMetaClassBase6                                    |      1 bytes | 
+0xfffffe000c655490 | _RESERVEDOSMetaClassBase7                                    |      1 bytes | 
+0xfffffe000c655498 | Dispatch                                                     |      1 bytes | 
+0xfffffe000c6554b0 | lastBusNum                                                   |      1 bytes | 
+0xfffffe000c6554b8 | _readPhyReg                                                  |      1 bytes | 
+0xfffffe000c6554c0 | _setLaneCfg                                                  |      1 bytes | 
+0xfffffe000c6554c8 | configRead8                                                  |      1 bytes | 
+0xfffffe000c6554d0 | firstBusNum                                                  |      1 bytes | 
+0xfffffe000c6554d8 | _resumePorts                                                 |      1 bytes | 
+0xfffffe000c6554e0 | _writePhyReg                                                 |      1 bytes | 
+0xfffffe000c6554e8 | configRead16                                                 |      1 bytes | 
+0xfffffe000c6554f0 | configRead32                                                 |      1 bytes | 
+0xfffffe000c6554f8 | configWrite8                                                 |      1 bytes | 
+0xfffffe000c655500 | updateReport                                                 |      1 bytes | 
+0xfffffe000c655508 | _resumeClocks                                                |      1 bytes | 
+0xfffffe000c655510 | attachToChild                                                |      1 bytes | 
+0xfffffe000c655518 | configWrite16                                                |      1 bytes | 
+0xfffffe000c655520 | configWrite32                                                |      1 bytes | 
+0xfffffe000c655528 | setPowerState                                                |      1 bytes | 
+0xfffffe000c655530 | _getMapperName                                               |      1 bytes | 
+0xfffffe000c655538 | _readCommonReg                                               |      1 bytes | 
+0xfffffe000c655540 | getBridgeSpace                                               |      1 bytes | 
+0xfffffe000c655548 | ioDeviceMemory                                               |      1 bytes | 
+0xfffffe000c655550 | _getChannelName                                              |      1 bytes | 
+0xfffffe000c655558 | _writeCommonReg                                              |      1 bytes | 
+0xfffffe000c655560 | configureReport                                              |      1 bytes | 
+0xfffffe000c655568 | deviceMemoryRead                                             |      1 bytes | 
+0xfffffe000c655570 | deviceMemoryRead                                             |      1 bytes | 
+0xfffffe000c655578 | _pmHibernationState                                          |      1 bytes | 
+0xfffffe000c655580 | callPlatformFunction                                         |      1 bytes | 
+0xfffffe000c655588 | _applyTunablesFromData                                       |      1 bytes | DEBUG_RELATED
+0xfffffe000c655590 | extendedFindPCICapability                                    |      1 bytes | 
+0xfffffe000c655598 | _disablePortPhyPowerGating                                   |      1 bytes | DEBUG_RELATED
+0xfffffe000c6555a0 | _applyTunablesFromDataWithIndex                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c6555a8 | free                                                         |      1 bytes | 
+0xfffffe000c6555b0 | stop                                                         |      1 bytes | 
+0xfffffe000c6555b8 | busProbe                                                     |      1 bytes | 
+0xfffffe000c6555c0 | AppleEmbeddedPCIE                                            |      1 bytes | 
+0xfffffe000c6555c8 | ~AppleEmbeddedPCIE                                           |      1 bytes | 
+0xfffffe000c6555d8 | initVector                                                   |      1 bytes | 
+0xfffffe000c6555e0 | configRead8                                                  |      1 bytes | 
+0xfffffe000c6555e8 | _mapRIDToSID                                                 |      1 bytes | 
+0xfffffe000c6555f0 | configRead16                                                 |      1 bytes | 
+0xfffffe000c6555f8 | configRead32                                                 |      1 bytes | 
+0xfffffe000c655600 | configWrite8                                                 |      1 bytes | 
+0xfffffe000c655608 | getLinkSpeed                                                 |      1 bytes | DEBUG_RELATED
+0xfffffe000c655610 | handleLinkUp                                                 |      1 bytes | DEBUG_RELATED
+0xfffffe000c655618 | setNVMeReset                                                 |      1 bytes | 
+0xfffffe000c655620 | configWrite16                                                |      1 bytes | 
+0xfffffe000c655628 | configWrite32                                                |      1 bytes | 
+0xfffffe000c655630 | getLinkStatus                                                |      1 bytes | DEBUG_RELATED
+0xfffffe000c655638 | isHardwareOff                                                |      1 bytes | 
+0xfffffe000c655640 | readConfigReg                                                |      1 bytes | 
+0xfffffe000c655648 | _findSIDForRID                                               |      1 bytes | 
+0xfffffe000c655650 | enableNVMeMode                                               |      1 bytes | DEBUG_RELATED
+0xfffffe000c655658 | writeConfigReg                                               |      1 bytes | 
+0xfffffe000c655660 | _collectTBAData                                              |      1 bytes | 
+0xfffffe000c655668 | _deviceMSILimit                                              |      1 bytes | 
+0xfffffe000c655670 | afTimeoutEnable                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c655678 | disableNVMeMode                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c655680 | _legacyInterrupt                                             |      1 bytes | 
+0xfffffe000c655688 | _unmapRIDFromSID                                             |      1 bytes | 
+0xfffffe000c655690 | decodeLTSSMState                                             |      1 bytes | DEBUG_RELATED
+0xfffffe000c655698 | getInterruptType                                             |      1 bytes | 
+0xfffffe000c6556a0 | isIllegalMMUPath                                             |      1 bytes | 
+0xfffffe000c6556a8 | setEndpointReset                                             |      1 bytes | 
+0xfffffe000c6556b0 | configureEndpoint                                            |      1 bytes | 
+0xfffffe000c6556b8 | isLegacyInterrupt                                            |      1 bytes | 
+0xfffffe000c6556c0 | vectorCanBeShared                                            |      1 bytes | 
+0xfffffe000c6556c8 | _linkDownInterrupt                                           |      1 bytes | DEBUG_RELATED
+0xfffffe000c6556d0 | readBridgeConfig32                                           |      1 bytes | 
+0xfffffe000c6556d8 | getMaximumLinkSpeed                                          |      1 bytes | DEBUG_RELATED
+0xfffffe000c6556e0 | setMaximumLinkSpeed                                          |      1 bytes | DEBUG_RELATED
+0xfffffe000c6556e8 | writeBridgeConfig32                                          |      1 bytes | 
+0xfffffe000c6556f0 | getMMURouterErrorLog                                         |      1 bytes | DEBUG_RELATED
+0xfffffe000c6556f8 | _applyTunablesFromData                                       |      1 bytes | DEBUG_RELATED
+0xfffffe000c655700 | _controlTBAMeasurement                                       |      1 bytes | 
+0xfffffe000c655708 | calculateSpaceRequired                                       |      1 bytes | 
+0xfffffe000c655710 | calculateSpaceRequired                                       |      1 bytes | 
+0xfffffe000c655718 | captureLTSSMDebugTracer                                      |      1 bytes | DEBUG_RELATED
+0xfffffe000c655720 | isPMEHandshakeInterrupt                                      |      1 bytes | 
+0xfffffe000c655728 | supportsLegacyInterrupts                                     |      1 bytes | 
+0xfffffe000c655730 | _getProtectionGranularity                                    |      1 bytes | 
+0xfffffe000c655738 | captureLinkRcvryDebugTracer                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655740 | captureLinkSpeedDebugTracer                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655748 | handlePMEHandshakeInterrupt                                  |      1 bytes | 
+0xfffffe000c655750 | isReservedPortConfigRegister                                 |      1 bytes | 
+0xfffffe000c655758 | handleCompleterAbortInterrupt                                |      1 bytes | 
+0xfffffe000c655760 | initWithAPCIeAndRegistryEntry                                |      1 bytes | 
+0xfffffe000c655768 | _registerAsInterruptController                               |      1 bytes | 
+0xfffffe000c655770 | handleCompletionTimeoutInterrupt                             |      1 bytes | 
+0xfffffe000c655778 | init                                                         |      1 bytes | 
+0xfffffe000c655780 | setNub                                                       |      1 bytes | 
+0xfffffe000c655788 | suspend                                                      |      1 bytes | 
+0xfffffe000c655790 | _findDART                                                    |      1 bytes | 
+0xfffffe000c655798 | AppleEmbeddedPCIEPort                                        |      1 bytes | 
+0xfffffe000c6557a0 | ~AppleEmbeddedPCIEPort                                       |      1 bytes | 
+0xfffffe000c6557a8 | causeVector                                                  |      1 bytes | 
+0xfffffe000c6557b0 | getVectorType                                                |      1 bytes | 
+0xfffffe000c6557b8 | causeInterrupt                                               |      1 bytes | 
+0xfffffe000c6557c0 | enableInterrupt                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c6557c8 | handleInterrupt                                              |      1 bytes | 
+0xfffffe000c6557d0 | disableInterrupt                                             |      1 bytes | DEBUG_RELATED
+0xfffffe000c6557d8 | cancelDeferredIPI                                            |      1 bytes | 
+0xfffffe000c6557e0 | registerInterrupt                                            |      1 bytes | 
+0xfffffe000c6557e8 | unregisterInterrupt                                          |      1 bytes | 
+0xfffffe000c6557f0 | setCPUInterruptProperties                                    |      1 bytes | 
+0xfffffe000c6557f8 | getInterruptHandlerAddress                                   |      1 bytes | 
+0xfffffe000c655800 | _RESERVEDIOInterruptController0                              |      1 bytes | 
+0xfffffe000c655808 | _RESERVEDIOInterruptController1                              |      1 bytes | 
+0xfffffe000c655810 | _RESERVEDIOInterruptController2                              |      1 bytes | 
+0xfffffe000c655818 | _RESERVEDIOInterruptController3                              |      1 bytes | 
+0xfffffe000c655820 | _RESERVEDIOInterruptController4                              |      1 bytes | 
+0xfffffe000c655828 | _RESERVEDIOInterruptController5                              |      1 bytes | 
+0xfffffe000c655830 | sendIPI                                                      |      1 bytes | 
+0xfffffe000c655838 | withCapacity                                                 |      1 bytes | DEBUG_RELATED
+0xfffffe000c655848 | _RESERVEDOSObject0                                           |      1 bytes | 
+0xfffffe000c655850 | _RESERVEDOSObject1                                           |      1 bytes | 
+0xfffffe000c655858 | _RESERVEDOSObject2                                           |      1 bytes | 
+0xfffffe000c655860 | _RESERVEDOSObject3                                           |      1 bytes | 
+0xfffffe000c655868 | _RESERVEDOSObject4                                           |      1 bytes | 
+0xfffffe000c655870 | _RESERVEDOSObject5                                           |      1 bytes | 
+0xfffffe000c655878 | _RESERVEDOSObject6                                           |      1 bytes | 
+0xfffffe000c655880 | _RESERVEDOSObject7                                           |      1 bytes | 
+0xfffffe000c655888 | _RESERVEDOSObject8                                           |      1 bytes | 
+0xfffffe000c655890 | _RESERVEDOSObject9                                           |      1 bytes | 
+0xfffffe000c655898 | _RESERVEDOSObject10                                          |      1 bytes | 
+0xfffffe000c6558a0 | _RESERVEDOSObject11                                          |      1 bytes | 
+0xfffffe000c6558a8 | _RESERVEDOSObject12                                          |      1 bytes | 
+0xfffffe000c6558b0 | _RESERVEDOSObject13                                          |      1 bytes | 
+0xfffffe000c6558b8 | _RESERVEDOSObject14                                          |      1 bytes | 
+0xfffffe000c6558c0 | _RESERVEDOSObject15                                          |      1 bytes | 
+0xfffffe000c6558c8 | init                                                         |      1 bytes | 
+0xfffffe000c6558d0 | adjustBusy                                                   |      1 bytes | 
+0xfffffe000c6558d8 | handleOpen                                                   |      1 bytes | 
+0xfffffe000c6558e0 | joinPMtree                                                   |      1 bytes | 
+0xfffffe000c6558e8 | handleClose                                                  |      1 bytes | 
+0xfffffe000c6558f0 | didTerminate                                                 |      1 bytes | 
+0xfffffe000c6558f8 | getBusyState                                                 |      1 bytes | 
+0xfffffe000c655900 | getResources                                                 |      1 bytes | 
+0xfffffe000c655908 | requestProbe                                                 |      1 bytes | 
+0xfffffe000c655910 | tellChangeUp                                                 |      1 bytes | 
+0xfffffe000c655918 | updateReport                                                 |      1 bytes | 
+0xfffffe000c655920 | addPowerChild                                                |      1 bytes | 
+0xfffffe000c655928 | askChangeDown                                                |      1 bytes | 
+0xfffffe000c655930 | matchLocation                                                |      1 bytes | 
+0xfffffe000c655938 | messageClient                                                |      1 bytes | 
+0xfffffe000c655940 | newUserClient                                                |      1 bytes | DEBUG_RELATED
+0xfffffe000c655948 | newUserClient                                                |      1 bytes | DEBUG_RELATED
+0xfffffe000c655950 | setPowerState                                                |      1 bytes | 
+0xfffffe000c655958 | willTerminate                                                |      1 bytes | 
+0xfffffe000c655960 | activityTickle                                               |      1 bytes | 
+0xfffffe000c655968 | applyToClients                                               |      1 bytes | 
+0xfffffe000c655970 | causeInterrupt                                               |      1 bytes | 
+0xfffffe000c655978 | messageClients                                               |      1 bytes | 
+0xfffffe000c655980 | tellChangeDown                                               |      1 bytes | 
+0xfffffe000c655988 | compareProperty                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c655990 | compareProperty                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c655998 | configureReport                                              |      1 bytes | 
+0xfffffe000c6559a0 | enableInterrupt                                              |      1 bytes | DEBUG_RELATED
+0xfffffe000c6559a8 | errnoFromReturn                                              |      1 bytes | 
+0xfffffe000c6559b0 | getDeviceMemory                                              |      1 bytes | 
+0xfffffe000c6559b8 | nextIdleTimeout                                              |      1 bytes | 
+0xfffffe000c6559c0 | powerChangeDone                                              |      1 bytes | 
+0xfffffe000c6559c8 | registerService                                              |      1 bytes | 
+0xfffffe000c6559d0 | setDeviceMemory                                              |      1 bytes | 
+0xfffffe000c6559d8 | terminateClient                                              |      1 bytes | 
+0xfffffe000c6559e0 | allowPowerChange                                             |      1 bytes | 
+0xfffffe000c6559e8 | applyToProviders                                             |      1 bytes | 
+0xfffffe000c6559f0 | disableInterrupt                                             |      1 bytes | DEBUG_RELATED
+0xfffffe000c6559f8 | getInterruptType                                             |      1 bytes | 
+0xfffffe000c655a00 | registerInterest                                             |      1 bytes | 
+0xfffffe000c655a08 | removePowerChild                                             |      1 bytes | 
+0xfffffe000c655a10 | requestTerminate                                             |      1 bytes | 
+0xfffffe000c655a18 | stringFromReturn                                             |      1 bytes | 
+0xfffffe000c655a20 | tellNoChangeDown                                             |      1 bytes | 
+0xfffffe000c655a28 | addNeededResource                                            |      1 bytes | 
+0xfffffe000c655a30 | applyToInterested                                            |      1 bytes | 
+0xfffffe000c655a38 | cancelPowerChange                                            |      1 bytes | 
+0xfffffe000c655a40 | compareProperties                                            |      1 bytes | DEBUG_RELATED
+0xfffffe000c655a48 | getAggressiveness                                            |      1 bytes | 
+0xfffffe000c655a50 | registerInterrupt                                            |      1 bytes | 
+0xfffffe000c655a58 | setAggressiveness                                            |      1 bytes | 
+0xfffffe000c655a60 | lockForArbitration                                           |      1 bytes | 
+0xfffffe000c655a68 | matchPropertyTable                                           |      1 bytes | DEBUG_RELATED
+0xfffffe000c655a70 | matchPropertyTable                                           |      1 bytes | DEBUG_RELATED
+0xfffffe000c655a78 | setIdleTimerPeriod                                           |      1 bytes | 
+0xfffffe000c655a80 | systemWillShutdown                                           |      1 bytes | 
+0xfffffe000c655a88 | _RESERVEDIOService0                                          |      1 bytes | 
+0xfffffe000c655a90 | _RESERVEDIOService1                                          |      1 bytes | 
+0xfffffe000c655a98 | _RESERVEDIOService2                                          |      1 bytes | 
+0xfffffe000c655aa0 | _RESERVEDIOService3                                          |      1 bytes | 
+0xfffffe000c655aa8 | _RESERVEDIOService4                                          |      1 bytes | 
+0xfffffe000c655ab0 | _RESERVEDIOService5                                          |      1 bytes | 
+0xfffffe000c655ab8 | _RESERVEDIOService6                                          |      1 bytes | 
+0xfffffe000c655ac0 | _RESERVEDIOService7                                          |      1 bytes | 
+0xfffffe000c655ac8 | _RESERVEDIOService8                                          |      1 bytes | 
+0xfffffe000c655ad0 | _RESERVEDIOService9                                          |      1 bytes | 
+0xfffffe000c655ad8 | registerPowerDriver                                          |      1 bytes | 
+0xfffffe000c655ae0 | unregisterInterrupt                                          |      1 bytes | 
+0xfffffe000c655ae8 | _RESERVEDIOService10                                         |      1 bytes | 
+0xfffffe000c655af0 | _RESERVEDIOService11                                         |      1 bytes | 
+0xfffffe000c655af8 | _RESERVEDIOService12                                         |      1 bytes | 
+0xfffffe000c655b00 | _RESERVEDIOService13                                         |      1 bytes | 
+0xfffffe000c655b08 | _RESERVEDIOService14                                         |      1 bytes | 
+0xfffffe000c655b10 | _RESERVEDIOService15                                         |      1 bytes | 
+0xfffffe000c655b18 | _RESERVEDIOService16                                         |      1 bytes | 
+0xfffffe000c655b20 | _RESERVEDIOService17                                         |      1 bytes | 
+0xfffffe000c655b28 | _RESERVEDIOService18                                         |      1 bytes | 
+0xfffffe000c655b30 | _RESERVEDIOService19                                         |      1 bytes | 
+0xfffffe000c655b38 | _RESERVEDIOService20                                         |      1 bytes | 
+0xfffffe000c655b40 | _RESERVEDIOService21                                         |      1 bytes | 
+0xfffffe000c655b48 | _RESERVEDIOService22                                         |      1 bytes | 
+0xfffffe000c655b50 | _RESERVEDIOService23                                         |      1 bytes | 
+0xfffffe000c655b58 | _RESERVEDIOService24                                         |      1 bytes | 
+0xfffffe000c655b60 | _RESERVEDIOService25                                         |      1 bytes | 
+0xfffffe000c655b68 | _RESERVEDIOService26                                         |      1 bytes | 
+0xfffffe000c655b70 | _RESERVEDIOService27                                         |      1 bytes | 
+0xfffffe000c655b78 | _RESERVEDIOService28                                         |      1 bytes | 
+0xfffffe000c655b80 | _RESERVEDIOService29                                         |      1 bytes | 
+0xfffffe000c655b88 | _RESERVEDIOService30                                         |      1 bytes | 
+0xfffffe000c655b90 | _RESERVEDIOService31                                         |      1 bytes | 
+0xfffffe000c655b98 | _RESERVEDIOService32                                         |      1 bytes | 
+0xfffffe000c655ba0 | _RESERVEDIOService33                                         |      1 bytes | 
+0xfffffe000c655ba8 | _RESERVEDIOService34                                         |      1 bytes | 
+0xfffffe000c655bb0 | _RESERVEDIOService35                                         |      1 bytes | 
+0xfffffe000c655bb8 | _RESERVEDIOService36                                         |      1 bytes | 
+0xfffffe000c655bc0 | _RESERVEDIOService37                                         |      1 bytes | 
+0xfffffe000c655bc8 | _RESERVEDIOService38                                         |      1 bytes | 
+0xfffffe000c655bd0 | _RESERVEDIOService39                                         |      1 bytes | 
+0xfffffe000c655bd8 | _RESERVEDIOService40                                         |      1 bytes | 
+0xfffffe000c655be0 | _RESERVEDIOService41                                         |      1 bytes | 
+0xfffffe000c655be8 | _RESERVEDIOService42                                         |      1 bytes | 
+0xfffffe000c655bf0 | _RESERVEDIOService43                                         |      1 bytes | 
+0xfffffe000c655bf8 | _RESERVEDIOService44                                         |      1 bytes | 
+0xfffffe000c655c00 | _RESERVEDIOService45                                         |      1 bytes | 
+0xfffffe000c655c08 | _RESERVEDIOService46                                         |      1 bytes | 
+0xfffffe000c655c10 | _RESERVEDIOService47                                         |      1 bytes | 
+0xfffffe000c655c18 | callPlatformFunction                                         |      1 bytes | 
+0xfffffe000c655c20 | callPlatformFunction                                         |      1 bytes | 
+0xfffffe000c655c28 | getDeviceMemoryCount                                         |      1 bytes | 
+0xfffffe000c655c30 | unlockForArbitration                                         |      1 bytes | 
+0xfffffe000c655c38 | powerStateDidChangeTo                                        |      1 bytes | 
+0xfffffe000c655c40 | copyClientWithCategory                                       |      1 bytes | 
+0xfffffe000c655c48 | powerStateWillChangeTo                                       |      1 bytes | 
+0xfffffe000c655c50 | acknowledgeNotification                                      |      1 bytes | 
+0xfffffe000c655c58 | requestPowerDomainState                                      |      1 bytes | 
+0xfffffe000c655c60 | getDeviceMemoryWithIndex                                     |      1 bytes | 
+0xfffffe000c655c68 | mapDeviceMemoryWithIndex                                     |      1 bytes | 
+0xfffffe000c655c70 | powerStateForDomainState                                     |      1 bytes | 
+0xfffffe000c655c78 | maxCapabilityForDomainState                                  |      1 bytes | 
+0xfffffe000c655c80 | initialPowerStateForDomainState                              |      1 bytes | 
+0xfffffe000c655c88 | init                                                         |      1 bytes | DEBUG_RELATED
+0xfffffe000c655c90 | init                                                         |      1 bytes | 
+0xfffffe000c655c98 | open                                                         |      1 bytes | 
+0xfffffe000c655ca0 | stop                                                         |      1 bytes | 
+0xfffffe000c655ca8 | close                                                        |      1 bytes | 
+0xfffffe000c655cb0 | probe                                                        |      1 bytes | 
+0xfffffe000c655cb8 | start                                                        |      1 bytes | 
+0xfffffe000c655cc0 | PMinit                                                       |      1 bytes | 
+0xfffffe000c655cc8 | PMstop                                                       |      1 bytes | 
+0xfffffe000c655cd0 | attach                                                       |      1 bytes | 
+0xfffffe000c655cd8 | detach                                                       |      1 bytes | 
+0xfffffe000c655ce0 | message                                                      |      1 bytes | 
+0xfffffe000c655ce8 | Dispatch                                                     |      1 bytes | 
+0xfffffe000c655cf0 | finalize                                                     |      1 bytes | 
+0xfffffe000c655cf8 | terminate                                                    |      1 bytes | 
+0xfffffe000c655d00 | compareNubName                                               |      1 bytes | 
+0xfffffe000c655d08 | getMetaClass                                                 |      1 bytes | 
+0xfffffe000c655d10 | taggedRetain                                                 |      1 bytes | 
+0xfffffe000c655d18 | taggedRelease                                                |      1 bytes | 
+0xfffffe000c655d20 | taggedRelease                                                |      1 bytes | 
+0xfffffe000c655d28 | getRetainCount                                               |      1 bytes | 
+0xfffffe000c655d30 | instanceConstructed                                          |      1 bytes | 
+0xfffffe000c655d38 | retain                                                       |      1 bytes | 
+0xfffffe000c655d40 | release                                                      |      1 bytes | 
+0xfffffe000c655d48 | release                                                      |      1 bytes | 
+0xfffffe000c655d50 | serialize                                                    |      1 bytes | 
+0xfffffe000c655d58 | compareName                                                  |      1 bytes | 
+0xfffffe000c655d60 | getLocation                                                  |      1 bytes | 
+0xfffffe000c655d68 | getProperty                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655d70 | getProperty                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655d78 | getProperty                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655d80 | getProperty                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655d88 | getProperty                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655d90 | getProperty                                                  |      1 bytes | DEBUG_RELATED
+0xfffffe000c655d98 | compareNames                                                 |      1 bytes | 
+0xfffffe000c655da0 | copyLocation                                                 |      1 bytes | 
+0xfffffe000c655da8 | copyProperty                                                 |      1 bytes | 
+0xfffffe000c655db0 | copyProperty                                                 |      1 bytes | 
+0xfffffe000c655db8 | copyProperty                                                 |      1 bytes | 
+0xfffffe000c655dc0 | copyProperty                                                 |      1 bytes | 
+0xfffffe000c655dc8 | copyProperty                                                 |      1 bytes | 
+0xfffffe000c655dd0 | copyProperty                                                 |      1 bytes | 
+0xfffffe000c655dd8 | getChildEntry                                                |      1 bytes | 
+0xfffffe000c655de0 | applyToParents                                               |      1 bytes | 
+0xfffffe000c655de8 | copyChildEntry                                               |      1 bytes | 
+0xfffffe000c655df0 | getParentEntry                                               |      1 bytes | 
+0xfffffe000c655df8 | applyToChildren                                              |      1 bytes | 
+0xfffffe000c655e00 | copyParentEntry                                              |      1 bytes | 
+0xfffffe000c655e08 | getChildIterator                                             |      1 bytes | 
+0xfffffe000c655e10 | getPathComponent                                             |      1 bytes | 
+0xfffffe000c655e18 | getParentIterator                                            |      1 bytes | 
+0xfffffe000c655e20 | dictionaryWithProperties                                     |      1 bytes | 
+0xfffffe000c655e28 | getName                                                      |      1 bytes | 
+0xfffffe000c655e30 | getPath                                                      |      1 bytes | 
+0xfffffe000c655e38 | inPlane                                                      |      1 bytes | 
+0xfffffe000c655e40 | isChild                                                      |      1 bytes | 
+0xfffffe000c655e48 | copyName                                                     |      1 bytes | 
+0xfffffe000c655e50 | getDepth                                                     |      1 bytes | 
+0xfffffe000c655e58 | isParent                                                     |      1 bytes | 
+0xfffffe000c655e60 | isEqualTo                                                    |      1 bytes | 
+0xfffffe000c655e68 | getLaneCfg                                                   |      1 bytes | 
+0xfffffe000c655e70 | getPortCount                                                 |      1 bytes | 
+0xfffffe000c655e78 | dtRegMapPortMmuIndex                                         |      1 bytes | 
+0xfffffe000c655e80 | dtRegMapApcieConfigIndex                                     |      1 bytes | 
+0xfffffe000c655e88 | taggedRetain                                                 |      1 bytes | 
+0xfffffe000c655e90 | taggedRelease                                                |      1 bytes | 
+0xfffffe000c655e98 | taggedRelease                                                |      1 bytes | 
+0xfffffe000c655ea0 | getRetainCount                                               |      1 bytes | 
+0xfffffe000c655ea8 | retain                                                       |      1 bytes | 
+0xfffffe000c655eb0 | release                                                      |      1 bytes | 
+0xfffffe000c655eb8 | release                                                      |      1 bytes | 
+0xfffffe000c655ec0 | serialize                                                    |      1 bytes | 
+0xfffffe000c655ec8 | getProvider                                                  |      1 bytes | 
+0xfffffe000c655ed0 | getWorkLoop                                                  |      1 bytes | 
+0xfffffe000c655ed8 | handleIsOpen                                                 |      1 bytes | 
+0xfffffe000c655ee0 | getClientIterator                                            |      1 bytes | 
+0xfffffe000c655ee8 | getProviderIterator                                          |      1 bytes | 
+0xfffffe000c655ef0 | serializeProperties                                          |      1 bytes | 
+0xfffffe000c655ef8 | getOpenClientIterator                                        |      1 bytes | 
+0xfffffe000c655f00 | getOpenProviderIterator                                      |      1 bytes | 
+0xfffffe000c655f08 | isOpen                                                       |      1 bytes | 
+0xfffffe000c655f10 | getState                                                     |      1 bytes | 
+0xfffffe000c655f18 | getClient                                                    |      1 bytes | 
+0xfffffe000c655f30 | ___stack_chk_fail                                            |      1 bytes | 
+0xfffffe000c655fb8 | _panic                                                       |      1 bytes | 
+
+// === SUMMARY ===
+// Total functions:     798
+// Decompiled OK:       798
+// Decompile failures:  0
+// Debug/tracer funcs:  174
+// Debug symbols:       616
+
