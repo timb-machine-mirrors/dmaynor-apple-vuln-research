@@ -1,0 +1,87 @@
+Date/Time:        2026-04-22 04:34:54.000 -0400
+End time:         2026-04-22 05:23:26.675 -0400
+OS Version:       macOS 26.4.1 (Build 25E253)
+Architecture:     arm64e
+Report Version:   72
+Incident Identifier: A7B4B4B1-8CDD-45FE-9004-5A18ACFAE598
+
+Data Source:      Microstackshots
+Shared Cache:     2D40543A-792E-37B8-978D-3D7030E1AA81 slid base address 0x182ae0000, slide 0x2ae0000
+
+Command:          ghidra.Ghidra
+Path:             /Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home/bin/java
+Resource Coalition: "com.apple.Terminal"(435)
+Architecture:     arm64
+Parent:           UNKNOWN [2722]
+PID:              2739
+
+Event:            disk writes
+Action taken:     none
+Writes:           2147.49 MB of file backed memory dirtied over 2913 seconds (737.29 KB per second average), exceeding limit of 24.86 KB per second over 86400 seconds
+Writes limit:     2147.48 MB
+Limit duration:   86400s
+Writes caused:    2147.49 MB
+Writes duration:  2913s
+Duration:         2912.67s
+Duration Sampled: 0.88s (event starts 2910.36s before samples, event ends 1.43s after samples)
+Steps:            23 (10.49 MB/step)
+
+Hardware model:   Mac17,5
+Active cpus:      6
+Memory size:      8 GB
+HW page size:     16384
+VM page size:     16384
+Shared cache residency: 11.54% (637.14 MB / 5520.47 MB)
+Boot args:        -v
+
+Time Since Boot:  3111s
+Time Awake Since Boot: 2928s
+Time Since Wake:  1023s
+
+Total CPU Time:   0.426s
+Advisory levels:  Battery -> 3, User -> 2, ThermalPressure -> 1, Combined -> 2
+Free disk space:  135.54 GB/228.23 GB, low space threshold 3072 MB
+Vnodes Available: 71.62% (86676/121030)
+Models:           none
+
+Preferred User Language: en-US
+Country Code:     US
+OS Cryptex File Extents: 1
+
+Heaviest stack for the target process:
+  14  ??? [0x110f6a18c]
+  14  ??? [0x11852b2d8]
+  14  writeSingle + 52 (libjava.dylib + 46808) [0x10090b6d8]
+  14  write + 8 (libsystem_kernel.dylib + 18484) [0x182f8f834]
+
+
+Powerstats for:   ghidra.Ghidra [2739]
+UUID:             2FD5F6D4-7BD2-3BC9-912B-59414A2699BC
+Path:             /Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home/bin/java
+Resource Coalition: 23 samples "com.apple.Terminal"(435)
+Architecture:     arm64
+Parent:           UNKNOWN [2722]
+UID:              501
+Footprint:        202.92 MB -> 337.42 MB (+134.50 MB)
+Start time:       2026-04-22 05:23:24.360 -0400
+End time:         2026-04-22 05:23:25.240 -0400
+Num samples:      23 (100%)
+Energy:           1057.18 uWh
+Num threads:      2
+Primary state:    23 samples Non-Frontmost App, Non-Suppressed, Kernel mode, Effective Thread QoS Default, Requested Thread QoS Default, Override Thread QoS Unspecified, p-core
+User Activity:    0 samples Idle, 23 samples Active
+Power Source:     0 samples on Battery, 23 samples on AC
+  14  ??? [0x110f6a18c]
+    14  ??? [0x11852b2d8]
+      14  writeSingle + 52 (libjava.dylib + 46808) [0x10090b6d8]
+        14  write + 8 (libsystem_kernel.dylib + 18484) [0x182f8f834]
+  9   ??? [0x110f5cdd4]
+    9   ??? [0x11852a968]
+      9   writeBytes + 560 (libjava.dylib + 47436) [0x10090b94c]
+        9   write + 8 (libsystem_kernel.dylib + 18484) [0x182f8f834]
+          3   <e-core>
+
+  Binary Images:
+           0x10081c000 -        0x100827fff  java                                  <2FD5F6D4-7BD2-3BC9-912B-59414A2699BC>  /Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home/bin/java
+           0x100900000 -        0x10091bfff  libjava.dylib (0)                     <BB4FB65B-E2F6-357C-810D-4A26CC872901>  /Library/Java/JavaVirtualMachines/temurin-26.jdk/Contents/Home/lib/libjava.dylib
+           0x182f8b000 -        0x182fc828f  libsystem_kernel.dylib (12377.101.15) <51565B39-F595-3E96-A217-FEF29815057A>  /usr/lib/system/libsystem_kernel.dylib
