@@ -1,0 +1,4055 @@
+=== AppleNVMeEANUC Reverse Engineering Report ===
+Binary: /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/nvme-ean-re/com.apple.iokit.IONVMeFamily
+Date: Wed Apr 22 08:16:27 EDT 2026
+
+========================================
+SECTION 1: All AppleNVMeEANUC Functions
+========================================
+
+Found 62 AppleNVMeEANUC functions:
+  AppleNVMeEANUC::MetaClass::MetaClass @ fffffe000a5d223c
+  AppleNVMeEANUC::MetaClass::~MetaClass @ fffffe000a5d2284
+  AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d228c
+  AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d22c0
+  AppleNVMeEANUC::~AppleNVMeEANUC @ fffffe000a5d22f4
+  AppleNVMeEANUC::~AppleNVMeEANUC @ fffffe000a5d22fc
+  AppleNVMeEANUC::~AppleNVMeEANUC @ fffffe000a5d2304
+  AppleNVMeEANUC::operator.delete @ fffffe000a5d2348
+  AppleNVMeEANUC::getMetaClass @ fffffe000a5d2360
+  AppleNVMeEANUC::MetaClass::MetaClass @ fffffe000a5d2370
+  AppleNVMeEANUC::MetaClass::alloc @ fffffe000a5d23b8
+  AppleNVMeEANUC::operator.new @ fffffe000a5d2420
+  AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d2434
+  AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d248c
+  AppleNVMeEANUC::start @ fffffe000a5d24e4
+  AppleNVMeEANUC::attach @ fffffe000a5d25c8
+  AppleNVMeEANUC::initWithTask @ fffffe000a5d25e8
+  AppleNVMeEANUC::free @ fffffe000a5d26f8
+  AppleNVMeEANUC::clientClose @ fffffe000a5d2714
+  AppleNVMeEANUC::HandleTerminate @ fffffe000a5d2770
+  AppleNVMeEANUC::externalMethod @ fffffe000a5d2854
+  AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a5d2d68
+  AppleNVMeEANUC::MetaClass::~MetaClass @ fffffe000a5d2df8
+  _GLOBAL__sub_I_AppleNVMeEANUC.cpp @ fffffe000a5d2e00
+  AppleNVMeEANUC::ReleaseRequestBuffer @ fffffe000a60227c
+  AppleNVMeEANUC::start @ fffffe000a60230c
+  AppleNVMeEANUC::start @ fffffe000a60233c
+  AppleNVMeEANUC::start @ fffffe000a60236c
+  AppleNVMeEANUC::initWithTask @ fffffe000a60239c
+  AppleNVMeEANUC::externalMethod @ fffffe000a6023cc
+  AppleNVMeEANUC::externalMethod @ fffffe000a6023fc
+  AppleNVMeEANUC::externalMethod @ fffffe000a602418
+  AppleNVMeEANUC::externalMethod @ fffffe000a602448
+  AppleNVMeEANUC::externalMethod @ fffffe000a602464
+  AppleNVMeEANUC::externalMethod @ fffffe000a602494
+  AppleNVMeEANUC::externalMethod @ fffffe000a6024c4
+  AppleNVMeEANUC::externalMethod @ fffffe000a6024e0
+  AppleNVMeEANUC::externalMethod @ fffffe000a602510
+  AppleNVMeEANUC::externalMethod @ fffffe000a602540
+  AppleNVMeEANUC::externalMethod @ fffffe000a60255c
+  AppleNVMeEANUC::externalMethod @ fffffe000a602578
+  AppleNVMeEANUC::externalMethod @ fffffe000a6025a8
+  AppleNVMeEANUC::externalMethod @ fffffe000a6025c4
+  AppleNVMeEANUC::externalMethod @ fffffe000a6025f4
+  AppleNVMeEANUC::externalMethod @ fffffe000a602624
+  AppleNVMeEANUC::externalMethod @ fffffe000a602640
+  AppleNVMeEANUC::externalMethod @ fffffe000a602670
+  AppleNVMeEANUC::externalMethod @ fffffe000a6026a0
+  AppleNVMeEANUC::externalMethod @ fffffe000a6026d0
+  AppleNVMeEANUC::externalMethod @ fffffe000a6026ec
+  AppleNVMeEANUC::externalMethod @ fffffe000a60271c
+  AppleNVMeEANUC::externalMethod @ fffffe000a60274c
+  AppleNVMeEANUC::externalMethod @ fffffe000a60277c
+  AppleNVMeEANUC::externalMethod @ fffffe000a602798
+  AppleNVMeEANUC::externalMethod @ fffffe000a6027b4
+  AppleNVMeEANUC::externalMethod @ fffffe000a6027d0
+  AppleNVMeEANUC::externalMethod @ fffffe000a602800
+  AppleNVMeEANUC::externalMethod @ fffffe000a602830
+  AppleNVMeEANUC::externalMethod @ fffffe000a602860
+  AppleNVMeEANUC::externalMethod @ fffffe000a602890
+  AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a6028c0
+  AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a602944
+
+Found 151 AppleNVMeEAN functions:
+  AppleNVMeEAN::MetaClass::MetaClass @ fffffe000a5cff54
+  AppleNVMeEAN::MetaClass::~MetaClass @ fffffe000a5cff9c
+  AppleNVMeEAN::AppleNVMeEAN @ fffffe000a5cffa4
+  AppleNVMeEAN::AppleNVMeEAN @ fffffe000a5cffd8
+  AppleNVMeEAN::~AppleNVMeEAN @ fffffe000a5d000c
+  AppleNVMeEAN::~AppleNVMeEAN @ fffffe000a5d0014
+  AppleNVMeEAN::~AppleNVMeEAN @ fffffe000a5d001c
+  AppleNVMeEAN::operator.delete @ fffffe000a5d0060
+  AppleNVMeEAN::getMetaClass @ fffffe000a5d0078
+  AppleNVMeEAN::MetaClass::MetaClass @ fffffe000a5d0088
+  AppleNVMeEAN::MetaClass::alloc @ fffffe000a5d00d0
+  AppleNVMeEAN::operator.new @ fffffe000a5d0138
+  AppleNVMeEAN::AppleNVMeEAN @ fffffe000a5d014c
+  AppleNVMeEAN::AppleNVMeEAN @ fffffe000a5d01a4
+  AppleNVMeEAN::Create @ fffffe000a5d01fc
+  AppleNVMeEAN::initWithOptions @ fffffe000a5d02ac
+  AppleNVMeEAN::free @ fffffe000a5d0384
+  AppleNVMeEAN::StartDevice @ fffffe000a5d03f4
+  AppleNVMeEAN::verifyHeaderCRC @ fffffe000a5d04b0
+  AppleNVMeEAN::readHeader @ fffffe000a5d0580
+  AppleNVMeEAN::eanFormat @ fffffe000a5d05e8
+  AppleNVMeEAN::writeHeader @ fffffe000a5d06fc
+  AppleNVMeEAN::syncEAN @ fffffe000a5d0770
+  AppleNVMeEAN::eanWrite @ fffffe000a5d0784
+  AppleNVMeEAN::keyIsAllowed @ fffffe000a5d09a0
+  AppleNVMeEAN::imageSizeCheck @ fffffe000a5d09e4
+  AppleNVMeEAN::addImage @ fffffe000a5d0a78
+  AppleNVMeEAN::updateImage @ fffffe000a5d0c50
+  AppleNVMeEAN::eanWrite @ fffffe000a5d0e48
+  AppleNVMeEAN::eanRead @ fffffe000a5d0f84
+  AppleNVMeEAN::eanErase @ fffffe000a5d1224
+  AppleNVMeEAN::eraseImage @ fffffe000a5d133c
+  AppleNVMeEAN::eanSwap @ fffffe000a5d1724
+  AppleNVMeEAN::eanGetUpdateCount @ fffffe000a5d18e0
+  AppleNVMeEAN::eanGetHeader @ fffffe000a5d19b8
+  AppleNVMeEAN::eanClean @ fffffe000a5d1a50
+  AppleNVMeEAN::keyOnAllowList @ fffffe000a5d1b58
+  AppleNVMeEAN::isImageDataRecoverable @ fffffe000a5d1b90
+  AppleNVMeEAN::NamespaceRequiresSerializedModification @ fffffe000a5d1bc8
+  AppleNVMeEAN::verifyImages @ fffffe000a5d1bd4
+  AppleNVMeEAN::SetPreventPolledIO @ fffffe000a5d1ea8
+  AppleNVMeEAN::newUserClient @ fffffe000a5d1eb4
+  AppleNVMeEAN::MetaClass::~MetaClass @ fffffe000a5d2038
+  _GLOBAL__sub_I_AppleNVMeEAN.cpp @ fffffe000a5d2040
+  AppleNVMeEAN::updateHeaderFields @ fffffe000a600b80
+  AppleNVMeEAN::isEanFormatted @ fffffe000a600cb0
+  AppleNVMeEAN::printHeader @ fffffe000a600d18
+  AppleNVMeEAN::keyUsed @ fffffe000a600f54
+  AppleNVMeEAN::eanGetSize @ fffffe000a600fcc
+  AppleNVMeEAN::Create @ fffffe000a601104
+  AppleNVMeEAN::Create @ fffffe000a601174
+  AppleNVMeEAN::initWithOptions @ fffffe000a6011ac
+  AppleNVMeEAN::initWithOptions @ fffffe000a6011dc
+  AppleNVMeEAN::initWithOptions @ fffffe000a601248
+  AppleNVMeEAN::StartDevice @ fffffe000a601278
+  AppleNVMeEAN::StartDevice @ fffffe000a6012a8
+  AppleNVMeEAN::StartDevice @ fffffe000a6012d8
+  AppleNVMeEAN::verifyHeaderCRC @ fffffe000a601308
+  AppleNVMeEAN::verifyHeaderCRC @ fffffe000a601324
+  AppleNVMeEAN::readHeader @ fffffe000a601354
+  AppleNVMeEAN::readHeader @ fffffe000a601370
+  AppleNVMeEAN::eanFormat @ fffffe000a6013a0
+  AppleNVMeEAN::eanFormat @ fffffe000a6013d0
+  AppleNVMeEAN::eanFormat @ fffffe000a601400
+  AppleNVMeEAN::eanFormat @ fffffe000a60141c
+  AppleNVMeEAN::eanFormat @ fffffe000a601438
+  AppleNVMeEAN::eanFormat @ fffffe000a601454
+  AppleNVMeEAN::writeHeader @ fffffe000a601484
+  AppleNVMeEAN::writeHeader @ fffffe000a6014a0
+  AppleNVMeEAN::eanWrite @ fffffe000a6014d0
+  AppleNVMeEAN::eanWrite @ fffffe000a6014ec
+  AppleNVMeEAN::eanWrite @ fffffe000a60151c
+  AppleNVMeEAN::eanWrite @ fffffe000a60156c
+  AppleNVMeEAN::eanWrite @ fffffe000a601588
+  AppleNVMeEAN::eanWrite @ fffffe000a6015a4
+  AppleNVMeEAN::eanWrite @ fffffe000a6015c0
+  AppleNVMeEAN::eanWrite @ fffffe000a6015dc
+  AppleNVMeEAN::eanWrite @ fffffe000a6015f8
+  AppleNVMeEAN::eanWrite @ fffffe000a601628
+  AppleNVMeEAN::eanWrite @ fffffe000a601658
+  AppleNVMeEAN::addImage @ fffffe000a601688
+  AppleNVMeEAN::addImage @ fffffe000a6016a4
+  AppleNVMeEAN::addImage @ fffffe000a6016d4
+  AppleNVMeEAN::addImage @ fffffe000a601704
+  AppleNVMeEAN::updateImage @ fffffe000a601734
+  AppleNVMeEAN::updateImage @ fffffe000a601750
+  AppleNVMeEAN::updateImage @ fffffe000a60176c
+  AppleNVMeEAN::updateImage @ fffffe000a60179c
+  AppleNVMeEAN::updateImage @ fffffe000a6017b8
+  AppleNVMeEAN::eanWrite @ fffffe000a6017e8
+  AppleNVMeEAN::eanWrite @ fffffe000a601818
+  AppleNVMeEAN::eanWrite @ fffffe000a601834
+  AppleNVMeEAN::eanWrite @ fffffe000a601864
+  AppleNVMeEAN::eanWrite @ fffffe000a601894
+  AppleNVMeEAN::eanRead @ fffffe000a6018c4
+  AppleNVMeEAN::eanRead @ fffffe000a6018e0
+  AppleNVMeEAN::eanRead @ fffffe000a601910
+  AppleNVMeEAN::eanRead @ fffffe000a601960
+  AppleNVMeEAN::eanRead @ fffffe000a60197c
+  AppleNVMeEAN::eanRead @ fffffe000a6019ac
+  AppleNVMeEAN::eanRead @ fffffe000a6019c8
+  AppleNVMeEAN::eanRead @ fffffe000a601a44
+  AppleNVMeEAN::eanRead @ fffffe000a601a74
+  AppleNVMeEAN::eanRead @ fffffe000a601a90
+  AppleNVMeEAN::eanRead @ fffffe000a601ac0
+  AppleNVMeEAN::eanRead @ fffffe000a601af0
+  AppleNVMeEAN::eanErase @ fffffe000a601b20
+  AppleNVMeEAN::eanErase @ fffffe000a601b3c
+  AppleNVMeEAN::eanErase @ fffffe000a601b8c
+  AppleNVMeEAN::eanErase @ fffffe000a601ba8
+  AppleNVMeEAN::eanErase @ fffffe000a601bc4
+  AppleNVMeEAN::eraseImage @ fffffe000a601be0
+  AppleNVMeEAN::eraseImage @ fffffe000a601bfc
+  AppleNVMeEAN::eraseImage @ fffffe000a601c18
+  AppleNVMeEAN::eraseImage @ fffffe000a601c34
+  AppleNVMeEAN::eraseImage @ fffffe000a601c50
+  AppleNVMeEAN::eraseImage @ fffffe000a601c80
+  AppleNVMeEAN::eraseImage @ fffffe000a601cb8
+  AppleNVMeEAN::eraseImage @ fffffe000a601cf0
+  AppleNVMeEAN::eraseImage @ fffffe000a601d0c
+  AppleNVMeEAN::eraseImage @ fffffe000a601d28
+  AppleNVMeEAN::eraseImage @ fffffe000a601d5c
+  AppleNVMeEAN::eanSwap @ fffffe000a601d8c
+  AppleNVMeEAN::eanSwap @ fffffe000a601da8
+  AppleNVMeEAN::eanSwap @ fffffe000a601df8
+  AppleNVMeEAN::eanSwap @ fffffe000a601e48
+  AppleNVMeEAN::eanSwap @ fffffe000a601e64
+  AppleNVMeEAN::eanSwap @ fffffe000a601e80
+  AppleNVMeEAN::eanSwap @ fffffe000a601e9c
+  AppleNVMeEAN::eanSwap @ fffffe000a601eb8
+  AppleNVMeEAN::eanSwap @ fffffe000a601ed4
+  AppleNVMeEAN::eanGetUpdateCount @ fffffe000a601f04
+  AppleNVMeEAN::eanGetUpdateCount @ fffffe000a601f20
+  AppleNVMeEAN::eanGetUpdateCount @ fffffe000a601f70
+  AppleNVMeEAN::eanGetUpdateCount @ fffffe000a601f8c
+  AppleNVMeEAN::eanGetHeader @ fffffe000a601fa8
+  AppleNVMeEAN::eanGetHeader @ fffffe000a601fc4
+  AppleNVMeEAN::eanGetHeader @ fffffe000a601fe0
+  AppleNVMeEAN::eanClean @ fffffe000a602010
+  AppleNVMeEAN::eanClean @ fffffe000a60202c
+  AppleNVMeEAN::eanClean @ fffffe000a602048
+  AppleNVMeEAN::verifyImages @ fffffe000a602064
+  AppleNVMeEAN::verifyImages @ fffffe000a602080
+  AppleNVMeEAN::verifyImages @ fffffe000a60209c
+  AppleNVMeEAN::verifyImages @ fffffe000a6020b8
+  AppleNVMeEAN::verifyImages @ fffffe000a6020e8
+  AppleNVMeEAN::newUserClient @ fffffe000a602118
+  AppleNVMeEAN::newUserClient @ fffffe000a602150
+  AppleNVMeEAN::newUserClient @ fffffe000a602188
+  AppleNVMeEAN::newUserClient @ fffffe000a60221c
+  AppleNVMeEAN::newUserClient @ fffffe000a60224c
+
+--- AppleNVMeEANUC::MetaClass::MetaClass @ fffffe000a5d223c ---
+
+/* AppleNVMeEANUC::MetaClass::MetaClass() */
+
+void __thiscall AppleNVMeEANUC::MetaClass::MetaClass(MetaClass *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)
+           func_0xfffffe000bb10848(this,"AppleNVMeEANUC",PTR_DAT_fffffe00083be9c8,0xf0);
+  *puVar1 = &DAT_fffffe00083cbc80;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::MetaClass::~MetaClass @ fffffe000a5d2284 ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::MetaClass::~MetaClass() */
+
+void __thiscall AppleNVMeEANUC::MetaClass::~MetaClass(MetaClass *this)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d228c ---
+
+/* AppleNVMeEANUC::AppleNVMeEANUC(OSMetaClass const*) */
+
+void __thiscall AppleNVMeEANUC::AppleNVMeEANUC(AppleNVMeEANUC *this,OSMetaClass *param_1)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)func_0xfffffe000bc33004();
+  *puVar1 = &DAT_fffffe00083cb2d8;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d22c0 ---
+
+/* AppleNVMeEANUC::AppleNVMeEANUC(OSMetaClass const*) */
+
+void __thiscall AppleNVMeEANUC::AppleNVMeEANUC(AppleNVMeEANUC *this,OSMetaClass *param_1)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)func_0xfffffe000bc33004();
+  *puVar1 = &DAT_fffffe00083cb2d8;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::~AppleNVMeEANUC @ fffffe000a5d22f4 ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::~AppleNVMeEANUC() */
+
+void __thiscall AppleNVMeEANUC::~AppleNVMeEANUC(AppleNVMeEANUC *this)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- AppleNVMeEANUC::~AppleNVMeEANUC @ fffffe000a5d22fc ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::~AppleNVMeEANUC() */
+
+void __thiscall AppleNVMeEANUC::~AppleNVMeEANUC(AppleNVMeEANUC *this)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- AppleNVMeEANUC::~AppleNVMeEANUC @ fffffe000a5d2304 ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::~AppleNVMeEANUC() */
+
+void __thiscall AppleNVMeEANUC::~AppleNVMeEANUC(AppleNVMeEANUC *this)
+
+{
+  code *pcVar1;
+  ulong unaff_x30;
+  
+  func_0xfffffe000bc3305c();
+  if (((unaff_x30 ^ unaff_x30 << 1) >> 0x3e & 1) != 0) {
+                    /* WARNING: Does not return */
+    pcVar1 = (code *)SoftwareBreakpoint(0xc471,0xfffffe000a5d2344);
+    (*pcVar1)();
+  }
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- AppleNVMeEANUC::operator.delete @ fffffe000a5d2348 ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::operator delete(void*, unsigned long) */
+
+void AppleNVMeEANUC::operator_delete(void *param_1,ulong param_2)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- AppleNVMeEANUC::getMetaClass @ fffffe000a5d2360 ---
+
+/* AppleNVMeEANUC::getMetaClass() const */
+
+undefined1 * AppleNVMeEANUC::getMetaClass(void)
+
+{
+  return &gMetaClass;
+}
+
+
+
+--- AppleNVMeEANUC::MetaClass::MetaClass @ fffffe000a5d2370 ---
+
+/* AppleNVMeEANUC::MetaClass::MetaClass() */
+
+void __thiscall AppleNVMeEANUC::MetaClass::MetaClass(MetaClass *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)
+           func_0xfffffe000bb10848(this,"AppleNVMeEANUC",PTR_DAT_fffffe00083be9c8,0xf0);
+  *puVar1 = &DAT_fffffe00083cbc80;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::MetaClass::alloc @ fffffe000a5d23b8 ---
+
+/* AppleNVMeEANUC::MetaClass::alloc() const */
+
+undefined8 AppleNVMeEANUC::MetaClass::alloc(void)
+
+{
+  undefined8 uVar1;
+  undefined8 *puVar2;
+  
+  uVar1 = func_0xfffffe000bb14298(&AppleNVMeEANUC_ktv,0xf0);
+  puVar2 = (undefined8 *)func_0xfffffe000bc33004(uVar1,&AppleNVMeEANUC::gMetaClass);
+  *puVar2 = &DAT_fffffe00083cb2d8;
+  func_0xfffffe000bb11e90(&AppleNVMeEANUC::gMetaClass);
+  return uVar1;
+}
+
+
+
+--- AppleNVMeEANUC::operator.new @ fffffe000a5d2420 ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::operator new(unsigned long) */
+
+void * __thiscall AppleNVMeEANUC::operator_new(AppleNVMeEANUC *this,ulong param_1)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d2434 ---
+
+/* AppleNVMeEANUC::AppleNVMeEANUC() */
+
+AppleNVMeEANUC * __thiscall AppleNVMeEANUC::AppleNVMeEANUC(AppleNVMeEANUC *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)func_0xfffffe000bc33004(this,&gMetaClass);
+  *puVar1 = &DAT_fffffe00083cb2d8;
+  func_0xfffffe000bb11e90(&gMetaClass);
+  return this;
+}
+
+
+
+--- AppleNVMeEANUC::AppleNVMeEANUC @ fffffe000a5d248c ---
+
+/* AppleNVMeEANUC::AppleNVMeEANUC() */
+
+AppleNVMeEANUC * __thiscall AppleNVMeEANUC::AppleNVMeEANUC(AppleNVMeEANUC *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)func_0xfffffe000bc33004(this,&gMetaClass);
+  *puVar1 = &DAT_fffffe00083cb2d8;
+  func_0xfffffe000bb11e90(&gMetaClass);
+  return this;
+}
+
+
+
+--- AppleNVMeEANUC::start @ fffffe000a5d24e4 ---
+
+/* AppleNVMeEANUC::start(IOService*) */
+
+undefined8 __thiscall AppleNVMeEANUC::start(AppleNVMeEANUC *this,IOService *param_1)
+
+{
+  long *plVar1;
+  IOService *pIVar2;
+  
+  plVar1 = (long *)func_0xfffffe000bb10a08(param_1,AppleNVMeEAN::metaClass);
+  if (plVar1 == (long *)0x0) {
+    start((IOService *)0x0);
+  }
+  else {
+    pIVar2 = (IOService *)(**(code **)(PTR_DAT_fffffe00083bea88 + 0x600))(this,plVar1);
+    if (((ulong)pIVar2 & 1) == 0) {
+      start(pIVar2);
+    }
+    else {
+      pIVar2 = (IOService *)(**(code **)(*plVar1 + 0x600))(plVar1,this,0,0);
+      if (((ulong)pIVar2 & 1) != 0) {
+        *(long **)(this + 0xd8) = plVar1;
+        (**(code **)(*plVar1 + 0x20))(plVar1);
+        return 1;
+      }
+      start(pIVar2);
+    }
+  }
+  return 0;
+}
+
+
+
+--- AppleNVMeEANUC::attach @ fffffe000a5d25c8 ---
+
+/* AppleNVMeEANUC::attach(IOService*) */
+
+void __thiscall AppleNVMeEANUC::attach(AppleNVMeEANUC *this,IOService *param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0xfffffe000a5d25e4. Too many branches
+                        */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(PTR_DAT_fffffe00083bea88 + 0x6b0))(this,param_1,PTR_DAT_fffffe00083bea88 + 0x6b0);
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::initWithTask @ fffffe000a5d25e8 ---
+
+/* AppleNVMeEANUC::initWithTask(task*, void*, unsigned int, OSDictionary*) */
+
+task * AppleNVMeEANUC::initWithTask(task *param_1,void *param_2,uint param_3,OSDictionary *param_4)
+
+{
+  int iVar1;
+  task *ptVar2;
+  undefined8 uVar3;
+  long *plVar4;
+  uint uVar5;
+  OSDictionary *pOVar6;
+  undefined1 auVar7 [16];
+  
+  pOVar6 = param_4;
+  uVar5 = param_3;
+  auVar7 = (**(code **)(PTR_DAT_fffffe00083bea88 + 0x920))();
+  ptVar2 = auVar7._0_8_;
+  if (((ulong)ptVar2 & 1) == 0) {
+    initWithTask(ptVar2,auVar7._8_8_,uVar5,pOVar6);
+  }
+  else {
+    uVar3 = func_0xfffffe000b450d44();
+    plVar4 = (long *)func_0xfffffe000bc33a5c(uVar3,"com.apple.AppleNVMeEAN.allow");
+    if (plVar4 != (long *)0x0) {
+      if (plVar4 == (long *)**(long **)PTR_DAT_fffffe00083beb08) {
+        param_1[0xed] = (task)0x1;
+      }
+      else {
+        func_0xfffffe000bb86ffc("%s::%d:NVMe EAN entitlement value bad\n");
+      }
+      (**(code **)(*plVar4 + 0x28))(plVar4);
+    }
+    iVar1 = func_0xfffffe000bc332a4(param_3,"root");
+    param_1[0xee] = (task)(iVar1 == 0);
+    *(void **)(param_1 + 0xe0) = param_2;
+    *(int *)(param_1 + 0xe8) = (int)param_4;
+  }
+  return ptVar2;
+}
+
+
+
+--- AppleNVMeEANUC::free @ fffffe000a5d26f8 ---
+
+/* AppleNVMeEANUC::free() */
+
+void AppleNVMeEANUC::free(void)
+
+{
+                    /* WARNING: Could not recover jumptable at 0xfffffe000a5d2710. Too many branches
+                        */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(PTR_DAT_fffffe00083bea88 + 0xc0))();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::clientClose @ fffffe000a5d2714 ---
+
+/* AppleNVMeEANUC::clientClose() */
+
+void __thiscall AppleNVMeEANUC::clientClose(AppleNVMeEANUC *this)
+
+{
+  code *pcVar1;
+  ulong unaff_x30;
+  
+  if (*(IOService **)(this + 0xd8) != (IOService *)0x0) {
+    HandleTerminate(this,*(IOService **)(this + 0xd8));
+  }
+  if (((unaff_x30 ^ unaff_x30 << 1) >> 0x3e & 1) != 0) {
+                    /* WARNING: Does not return */
+    pcVar1 = (code *)SoftwareBreakpoint(0xc471,0xfffffe000a5d2764);
+    (*pcVar1)();
+  }
+                    /* WARNING: Could not recover jumptable at 0xfffffe000a5d276c. Too many branches
+                        */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(PTR_DAT_fffffe00083bea88 + 0x930))(this,PTR_DAT_fffffe00083bea88 + 0x930);
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::HandleTerminate @ fffffe000a5d2770 ---
+
+/* AppleNVMeEANUC::HandleTerminate(IOService*) */
+
+undefined8 __thiscall AppleNVMeEANUC::HandleTerminate(AppleNVMeEANUC *this,IOService *param_1)
+
+{
+  int iVar1;
+  
+  this[0xec] = (AppleNVMeEANUC)0x1;
+  iVar1 = (**(code **)(*(long *)param_1 + 0x610))(param_1,this);
+  if (iVar1 != 0) {
+    (**(code **)(*(long *)param_1 + 0x608))(param_1,this,0);
+  }
+  (**(code **)(*(long *)this + 0x6a8))(this,param_1);
+  if (*(long **)(this + 0xd8) != (long *)0x0) {
+    (**(code **)(**(long **)(this + 0xd8) + 0x28))();
+  }
+  *(undefined8 *)(this + 0xd8) = 0;
+  return 0;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a5d2854 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) */
+
+undefined8
+AppleNVMeEANUC::externalMethod
+          (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+          OSObject *param_4,void *param_5)
+
+{
+  ulonglong uVar1;
+  uint uVar2;
+  uint uVar3;
+  code *pcVar4;
+  int iVar5;
+  AppleNVMeEANUC *this;
+  ulong uVar6;
+  long *plVar7;
+  void *pvVar8;
+  IOExternalMethodArguments *extraout_x1;
+  IOExternalMethodArguments *extraout_x1_00;
+  IOExternalMethodArguments *extraout_x1_01;
+  IOExternalMethodArguments *extraout_x1_02;
+  IOMemoryDescriptor *pIVar9;
+  IOExternalMethodDispatch *pIVar10;
+  OSObject *pOVar11;
+  OSObject *pOVar12;
+  AppleNVMeEAN *pAVar13;
+  uint *puVar14;
+  byte bVar15;
+  undefined8 uVar16;
+  IOMemoryDescriptor *pIVar17;
+  undefined1 auVar18 [16];
+  
+  this = (AppleNVMeEANUC *)(ulong)param_1;
+  iVar5 = *(int *)(this + 0xe8);
+  if (iVar5 == 0x45414e52) {
+    bVar15 = (byte)this[0xee] ^ 1;
+  }
+  else {
+    bVar15 = 0;
+  }
+  if (9 < (uint)param_2) {
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    return 0xe00002c2;
+  }
+  pAVar13 = *(AppleNVMeEAN **)(this + 0xd8);
+  if (pAVar13 == (AppleNVMeEAN *)0x0) {
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    return 0xe00002c2;
+  }
+  if (param_3 == (IOExternalMethodDispatch *)0x0) {
+    externalMethod(param_1,param_2,(IOExternalMethodDispatch *)0x0,param_4,param_5);
+    return 0xe00002c2;
+  }
+  if (((byte)this[0xec] & 1) != 0) {
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    return 0xe00002d7;
+  }
+  if (((byte)this[0xed] & 1) == 0) {
+    return 0xe00002e2;
+  }
+  if (9 < (uint)param_2) {
+                    /* WARNING: Does not return */
+    pcVar4 = (code *)SoftwareBreakpoint(1,0xfffffe000a5d2d40);
+    (*pcVar4)();
+  }
+  switch((ulong)param_2 & 0xffffffff) {
+  default:
+    uVar6 = AppleNVMeEAN::isEanFormatted(pAVar13);
+    **(ulong **)(param_3 + 0x48) = uVar6 & 0xffffffff;
+    return 0;
+  case 1:
+    if ((bVar15 & 1) == 0) {
+      auVar18 = AppleNVMeEAN::eanFormat(pAVar13);
+      if (auVar18._0_4_ != 0) {
+        externalMethod(auVar18._0_4_,auVar18._8_8_,param_3,param_4,param_5);
+        return auVar18._0_8_;
+      }
+      return auVar18._0_8_;
+    }
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    break;
+  case 2:
+    if ((bVar15 & 1) == 0) {
+      if (*(int *)(param_3 + 0x28) != 3) {
+        externalMethod(param_1,param_2,param_3,param_4,param_5);
+        return 0xe00002c2;
+      }
+      puVar14 = *(uint **)(param_3 + 0x20);
+      uVar2 = *puVar14;
+      uVar1 = *(ulonglong *)(puVar14 + 2);
+      pOVar12 = *(OSObject **)(puVar14 + 4);
+      if ((iVar5 == 0x45414e52) &&
+         (param_1 = AppleNVMeEAN::isImageDataRecoverable(pAVar13,uVar2), param_2 = extraout_x1,
+         param_1 == 1)) {
+        externalMethod(1,extraout_x1,param_3,param_4,param_5);
+        return 0xe00002cf;
+      }
+      if ((uint)pOVar12 == 0) {
+        externalMethod(param_1,param_2,param_3,param_4,param_5);
+        return 0xe00002c2;
+      }
+      if (((ulong)pOVar12 & 0xfff) != 0) {
+        externalMethod(param_1,param_2,param_3,param_4,param_5);
+        return 0xe00002c2;
+      }
+      pIVar10 = (IOExternalMethodDispatch *)((ulong)pOVar12 & 0xffffffff);
+      pOVar11 = (OSObject *)0x2;
+      auVar18 = CreateRequestBuffer(this,uVar1,(ulonglong)pIVar10,2);
+      pIVar17 = auVar18._0_8_;
+      if (pIVar17 == (IOMemoryDescriptor *)0x0) {
+        externalMethod(0,auVar18._8_8_,pIVar10,pOVar11,param_5);
+        return 0xe00002be;
+      }
+      pIVar9 = pIVar17;
+      auVar18 = AppleNVMeEAN::eanWrite(*(AppleNVMeEAN **)(this + 0xd8),uVar2,pIVar17,(uint)pOVar12);
+      uVar16 = auVar18._0_8_;
+      if (auVar18._0_4_ != 0) {
+        externalMethod(auVar18._0_4_,auVar18._8_8_,(IOExternalMethodDispatch *)pIVar9,pOVar12,
+                       param_5);
+      }
+      goto code_r0xfffffe000a5d2bc8;
+    }
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    break;
+  case 3:
+    externalMethod((uint)param_3,(IOExternalMethodArguments *)pAVar13,param_3,param_4,param_5);
+    return 0;
+  case 4:
+    if (*(int *)(param_3 + 0x28) != 3) {
+      externalMethod(param_1,param_2,param_3,param_4,param_5);
+      return 0xe00002c2;
+    }
+    puVar14 = *(uint **)(param_3 + 0x20);
+    pOVar12 = *(OSObject **)(puVar14 + 4);
+    if ((uint)pOVar12 == 0) {
+      return 0xe00002c2;
+    }
+    if (((ulong)pOVar12 & 0xfff) != 0) {
+      externalMethod(param_1,param_2,param_3,param_4,param_5);
+      return 0xe00002c2;
+    }
+    uVar2 = *puVar14;
+    pIVar10 = (IOExternalMethodDispatch *)((ulong)pOVar12 & 0xffffffff);
+    pOVar11 = (OSObject *)0x1;
+    auVar18 = CreateRequestBuffer(this,*(ulonglong *)(puVar14 + 2),(ulonglong)pIVar10,1);
+    pIVar17 = auVar18._0_8_;
+    if (pIVar17 == (IOMemoryDescriptor *)0x0) {
+      externalMethod(0,auVar18._8_8_,pIVar10,pOVar11,param_5);
+      return 0xe00002be;
+    }
+    pIVar9 = pIVar17;
+    auVar18 = AppleNVMeEAN::eanRead(*(AppleNVMeEAN **)(this + 0xd8),uVar2,pIVar17,(uint)pOVar12);
+    uVar16 = auVar18._0_8_;
+    if (auVar18._0_4_ != 0) {
+      externalMethod(auVar18._0_4_,auVar18._8_8_,(IOExternalMethodDispatch *)pIVar9,pOVar12,param_5)
+      ;
+    }
+    goto code_r0xfffffe000a5d2bc8;
+  case 5:
+    if ((bVar15 & 1) == 0) {
+      uVar2 = **(uint **)(param_3 + 0x20);
+      if (iVar5 == 0x45414e52) {
+        iVar5 = AppleNVMeEAN::isImageDataRecoverable(pAVar13,uVar2);
+        if (iVar5 == 1) {
+          externalMethod(1,extraout_x1_00,param_3,param_4,param_5);
+          return 0xe00002cf;
+        }
+        pAVar13 = *(AppleNVMeEAN **)(this + 0xd8);
+      }
+      auVar18 = AppleNVMeEAN::eanErase(pAVar13,uVar2);
+      if (auVar18._0_4_ != 0) {
+        externalMethod(auVar18._0_4_,auVar18._8_8_,param_3,param_4,param_5);
+        return auVar18._0_8_;
+      }
+      return auVar18._0_8_;
+    }
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    break;
+  case 6:
+    if ((bVar15 & 1) == 0) {
+      uVar2 = **(uint **)(param_3 + 0x20);
+      uVar3 = (*(uint **)(param_3 + 0x20))[2];
+      pIVar10 = (IOExternalMethodDispatch *)(ulong)uVar3;
+      if (iVar5 != 0x45414e52) {
+code_r0xfffffe000a5d2ae8:
+        auVar18 = AppleNVMeEAN::eanSwap(pAVar13,uVar2,uVar3);
+        if (auVar18._0_4_ != 0) {
+          externalMethod(auVar18._0_4_,auVar18._8_8_,pIVar10,param_4,param_5);
+          return auVar18._0_8_;
+        }
+        return auVar18._0_8_;
+      }
+      iVar5 = AppleNVMeEAN::isImageDataRecoverable(pAVar13,uVar2);
+      if (iVar5 == 1) {
+        externalMethod(1,extraout_x1_01,param_3,param_4,param_5);
+      }
+      else {
+        iVar5 = AppleNVMeEAN::isImageDataRecoverable(*(AppleNVMeEAN **)(this + 0xd8),uVar3);
+        if (iVar5 != 1) {
+          pAVar13 = *(AppleNVMeEAN **)(this + 0xd8);
+          goto code_r0xfffffe000a5d2ae8;
+        }
+        externalMethod(1,extraout_x1_02,param_3,param_4,param_5);
+      }
+      return 0xe00002cf;
+    }
+    externalMethod(param_1,param_2,param_3,param_4,param_5);
+    break;
+  case 7:
+    externalMethod((uint)param_3,(IOExternalMethodArguments *)pAVar13,param_3,param_4,param_5);
+    return 0;
+  case 8:
+    if (*(int *)(param_3 + 0x28) != 1) {
+      externalMethod(param_1,param_2,param_3,param_4,param_5);
+      return 0xe00002c2;
+    }
+    if (**(ulonglong **)(param_3 + 0x20) == 0) {
+      return 0xe00002c2;
+    }
+    pIVar10 = (IOExternalMethodDispatch *)0x1000;
+    pOVar12 = (OSObject *)0x1;
+    auVar18 = CreateRequestBuffer(this,**(ulonglong **)(param_3 + 0x20),0x1000,1);
+    pIVar17 = auVar18._0_8_;
+    if (pIVar17 == (IOMemoryDescriptor *)0x0) {
+      externalMethod(0,auVar18._8_8_,pIVar10,pOVar12,param_5);
+      return 0xe00002be;
+    }
+    auVar18 = (**(code **)(*(long *)pIVar17 + 0x228))(pIVar17,0);
+    plVar7 = auVar18._0_8_;
+    if (plVar7 == (long *)0x0) {
+      externalMethod(0,auVar18._8_8_,pIVar10,pOVar12,param_5);
+      uVar16 = 0xe00002be;
+    }
+    else {
+      pAVar13 = *(AppleNVMeEAN **)(this + 0xd8);
+      pvVar8 = (void *)(**(code **)(*plVar7 + 0x138))();
+      auVar18 = AppleNVMeEAN::eanGetHeader(pAVar13,pvVar8);
+      uVar16 = auVar18._0_8_;
+      if (auVar18._0_4_ != 0) {
+        externalMethod(auVar18._0_4_,auVar18._8_8_,pIVar10,pOVar12,param_5);
+      }
+      (**(code **)(*plVar7 + 0x28))(plVar7);
+    }
+code_r0xfffffe000a5d2bc8:
+    (**(code **)(*(long *)pIVar17 + 0x220))(pIVar17,0);
+    (**(code **)(*(long *)pIVar17 + 0x28))(pIVar17);
+    return uVar16;
+  case 9:
+    auVar18 = AppleNVMeEAN::eanClean(pAVar13);
+    if (auVar18._0_4_ != 0) {
+      externalMethod(auVar18._0_4_,auVar18._8_8_,param_3,param_4,param_5);
+      return auVar18._0_8_;
+    }
+    return auVar18._0_8_;
+  }
+  return 0xe00002c1;
+}
+
+
+
+--- AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a5d2d68 ---
+
+/* AppleNVMeEANUC::CreateRequestBuffer(unsigned long long, unsigned long long, unsigned int) */
+
+long * __thiscall
+AppleNVMeEANUC::CreateRequestBuffer
+          (AppleNVMeEANUC *this,ulonglong param_1,ulonglong param_2,uint param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  long *plVar3;
+  undefined1 auVar4 [16];
+  
+  uVar2 = param_3;
+  auVar4 = func_0xfffffe000bc06390(param_1,param_2,param_3,*(undefined8 *)(this + 0xe0));
+  plVar3 = auVar4._0_8_;
+  if (plVar3 == (long *)0x0) {
+    CreateRequestBuffer(0,auVar4._8_8_,uVar2);
+  }
+  else {
+    iVar1 = (**(code **)(*plVar3 + 0x218))(plVar3,param_3);
+    if (iVar1 != 0) {
+      CreateRequestBuffer((ulonglong)plVar3,(ulong)plVar3 & 0xffffffffffff | 0xcda1000000000000,
+                          uVar2);
+      plVar3 = (long *)0x0;
+    }
+  }
+  return plVar3;
+}
+
+
+
+--- AppleNVMeEANUC::MetaClass::~MetaClass @ fffffe000a5d2df8 ---
+
+/* WARNING: Control flow encountered bad instruction data */
+/* AppleNVMeEANUC::MetaClass::~MetaClass() */
+
+void __thiscall AppleNVMeEANUC::MetaClass::~MetaClass(MetaClass *this)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
+
+
+
+--- _GLOBAL__sub_I_AppleNVMeEANUC.cpp @ fffffe000a5d2e00 ---
+
+void _GLOBAL__sub_I_AppleNVMeEANUC_cpp(void)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)
+           func_0xfffffe000bb10848
+                     (&AppleNVMeEANUC::gMetaClass,"AppleNVMeEANUC",PTR_DAT_fffffe00083be9c8,0xf0);
+  *puVar1 = &DAT_fffffe00083cbc80;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::ReleaseRequestBuffer @ fffffe000a60227c ---
+
+/* AppleNVMeEANUC::ReleaseRequestBuffer(IOMemoryDescriptor*) */
+
+void __thiscall
+AppleNVMeEANUC::ReleaseRequestBuffer(AppleNVMeEANUC *this,IOMemoryDescriptor *param_1)
+
+{
+  code *pcVar1;
+  ulong unaff_x30;
+  
+  if (param_1 == (IOMemoryDescriptor *)0x0) {
+    return;
+  }
+  (**(code **)(*(long *)param_1 + 0x220))(param_1,0);
+  if (((unaff_x30 ^ unaff_x30 << 1) >> 0x3e & 1) != 0) {
+                    /* WARNING: Does not return */
+    pcVar1 = (code *)SoftwareBreakpoint(0xc471,0xfffffe000a6022fc);
+    (*pcVar1)();
+  }
+                    /* WARNING: Could not recover jumptable at 0xfffffe000a602304. Too many branches
+                        */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)param_1 + 0x28))(param_1,(undefined8 *)(*(long *)param_1 + 0x28));
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::start @ fffffe000a60230c ---
+
+/* AppleNVMeEANUC::start(IOService*) [clone .cold.1] */
+
+void AppleNVMeEANUC::start(IOService *param_1)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","result");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::start @ fffffe000a60233c ---
+
+/* AppleNVMeEANUC::start(IOService*) [clone .cold.2] */
+
+void AppleNVMeEANUC::start(IOService *param_1)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","result");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::start @ fffffe000a60236c ---
+
+/* AppleNVMeEANUC::start(IOService*) [clone .cold.3] */
+
+void AppleNVMeEANUC::start(IOService *param_1)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != provider )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::initWithTask @ fffffe000a60239c ---
+
+/* AppleNVMeEANUC::initWithTask(task*, void*, unsigned int, OSDictionary*) [clone .cold.1] */
+
+void AppleNVMeEANUC::initWithTask(task *param_1,void *param_2,uint param_3,OSDictionary *param_4)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","result",param_3);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6023cc ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.1] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( fTerminated == false )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6023fc ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.2] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602418 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.3] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","args->scalarInputCount == 1");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602448 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.4] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602464 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.5] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != imageBufferMap )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602494 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.6] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != imageBuffer )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6024c4 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.7] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6024e0 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.8] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","fProvider->isImageDataRecoverable(key2) != UNRECOVERABLE");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602510 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.9] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","fProvider->isImageDataRecoverable(key) != UNRECOVERABLE");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602540 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.10] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a60255c ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.11] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602578 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.12] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","fProvider->isImageDataRecoverable(key) != UNRECOVERABLE");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6025a8 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.13] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6025c4 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.14] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","args->scalarInputCount == 3");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6025f4 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.15] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( imageSize % NVME_PAGE_SIZE ) == 0");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602624 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.16] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602640 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.17] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != imageBuffer )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602670 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.18] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","args->scalarInputCount == 3");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6026a0 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.19] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( imageSize % NVME_PAGE_SIZE ) == 0");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6026d0 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.20] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6026ec ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.21] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != imageBuffer )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a60271c ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.22] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != imageSize )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a60274c ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.23] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","fProvider->isImageDataRecoverable(key) != UNRECOVERABLE");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a60277c ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.24] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602798 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.25] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_1(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6027b4 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.26] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a6027d0 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.27] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != args )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602800 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.28] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != fProvider )");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602830 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.29] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","selector < kAppleNVMeEANMethodCount");
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602860 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.30] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ulong uVar1;
+  long unaff_x19;
+  undefined1 auVar2 [12];
+  
+  auVar2 = ::_OUTLINED_FUNCTION_4(param_1,(int)param_2);
+  uVar1 = AppleNVMeEAN::eanGetSize(auVar2._0_8_,auVar2._8_4_);
+  **(ulong **)(unaff_x19 + 0x48) = uVar1 & 0xffffffff;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::externalMethod @ fffffe000a602890 ---
+
+/* AppleNVMeEANUC::externalMethod(unsigned int, IOExternalMethodArguments*,
+   IOExternalMethodDispatch*, OSObject*, void*) [clone .cold.31] */
+
+void AppleNVMeEANUC::externalMethod
+               (uint param_1,IOExternalMethodArguments *param_2,IOExternalMethodDispatch *param_3,
+               OSObject *param_4,void *param_5)
+
+{
+  ulong uVar1;
+  long unaff_x19;
+  undefined1 auVar2 [12];
+  
+  auVar2 = ::_OUTLINED_FUNCTION_4(param_1,(int)param_2);
+  uVar1 = AppleNVMeEAN::eanGetUpdateCount(auVar2._0_8_,auVar2._8_4_);
+  **(ulong **)(unaff_x19 + 0x48) = uVar1 & 0xffffffff;
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a6028c0 ---
+
+/* AppleNVMeEANUC::CreateRequestBuffer(unsigned long long, unsigned long long, unsigned int) [clone
+   .cold.1] */
+
+void AppleNVMeEANUC::CreateRequestBuffer(ulonglong param_1,ulonglong param_2,uint param_3)
+
+{
+  code *pcVar1;
+  ulong unaff_x30;
+  
+  _IONVMeDebugAssert("AppleNVMe","kIOReturnSuccess == (status)","ReleaseBuffer",0,
+                     "/AppleInternal/Library/BuildRoots/4~CLdcugAiVtdqFEQllxAz2WmE_nBrdyszTIiml-o/Library/Caches/com.apple.xbs/TemporaryDirectory.38cPqq/Sources/IONVMeFamily/Embedded/AppleNVMeEANUC.cpp"
+                     ,0x1db,0);
+  if (((unaff_x30 ^ unaff_x30 << 1) >> 0x3e & 1) != 0) {
+                    /* WARNING: Does not return */
+    pcVar1 = (code *)SoftwareBreakpoint(0xc471,0xfffffe000a602938);
+    (*pcVar1)();
+  }
+                    /* WARNING: Could not recover jumptable at 0xfffffe000a602940. Too many branches
+                        */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)param_1 + 0x28))(param_1,(undefined8 *)(*(long *)param_1 + 0x28));
+  return;
+}
+
+
+
+--- AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a602944 ---
+
+/* AppleNVMeEANUC::CreateRequestBuffer(unsigned long long, unsigned long long, unsigned int) [clone
+   .cold.2] */
+
+void AppleNVMeEANUC::CreateRequestBuffer(ulonglong param_1,ulonglong param_2,uint param_3)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","( 0 != buffer )",param_3);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+========================================
+SECTION 2: externalMethod Analysis
+========================================
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a5d2854
+Size: 244 bytes
+
+Cross-references from externalMethod:
+  Calls: AppleNVMeEANUC::externalMethod @ fffffe000a602830
+  Calls: AppleNVMeEANUC::externalMethod @ fffffe000a602800
+  Calls: AppleNVMeEANUC::externalMethod @ fffffe000a6027d0
+  Calls: AppleNVMeEANUC::externalMethod @ fffffe000a6023cc
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6023cc
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6023fc
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602418
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602448
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602464
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602494
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6024c4
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6024e0
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602510
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602540
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5d2e88
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a60255c
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602578
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6025a8
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5d2e88
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6025c4
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6025f4
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602624
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602640
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602670
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6026a0
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6026d0
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6026ec
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a60271c
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a60274c
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a60277c
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5d2e88
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602798
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_1 @ fffffe000a5d2e60
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6027b4
+Size: 28 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5d2e88
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a6027d0
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602800
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602830
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_3 @ fffffe000a5d2eb0
+  Calls: _OUTLINED_FUNCTION_2 @ fffffe000a5b54f4
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602860
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_4 @ fffffe000a5d2ec8
+  Calls: AppleNVMeEAN::eanGetSize @ fffffe000a600fcc
+
+*** CRITICAL: externalMethod dispatch handler ***
+Address: fffffe000a602890
+Size: 48 bytes
+
+Cross-references from externalMethod:
+  Calls: _OUTLINED_FUNCTION_4 @ fffffe000a5d2ec8
+  Calls: AppleNVMeEAN::eanGetUpdateCount @ fffffe000a5d18e0
+
+========================================
+SECTION 3: Dispatch Table Search
+========================================
+
+
+========================================
+SECTION 4: Entitlement / Privilege Checks
+========================================
+
+String @ fffffe000795a31c: %s::%d:NVMe FWNamespace entitlement value bad
+
+  Referenced by: AppleNVMeFWNamespaceUC::initWithTask @ fffffe000a5bda1c
+String @ fffffe000795e247: %s::%d:NVMe update entitlement value bad
+
+  Referenced by: AppleNVMeUpdateUC::initWithTask @ fffffe000a5ccdac
+String @ fffffe000795e2e1: %s::%d:NVMe tunnel entitlement is false
+
+  Referenced by: AppleNVMeUpdateUC::initWithTask @ fffffe000a5cce1c
+String @ fffffe000795e39a: ( me->fEntitledClient == true )
+  Referenced by: AppleNVMeUpdateUC::FirmwareDownload @ fffffe000a5ff6e0
+  Referenced by: AppleNVMeUpdateUC::FirmwareActivate @ fffffe000a5ff4f4
+String @ fffffe000795f24a: AppleNVMeEAN
+  Referenced by: AppleNVMeEAN::MetaClass::MetaClass @ fffffe000a5d0098
+  Referenced by: AppleNVMeEAN::MetaClass::MetaClass @ fffffe000a5cff64
+  Referenced by: FUN_fffffe000a5d2044 @ fffffe000a5d2058
+String @ fffffe000795f257: site.AppleNVMeEAN
+String @ fffffe000795f285: /AppleInternal/Library/BuildRoots/4~CLdcugAiVtdqFEQllxAz2WmE_nBrdyszTIiml-o/Library/Caches/com.apple.xbs/TemporaryDirectory.38cPqq/Sources/IONVMeFamily/Embedded/AppleNVMeEAN.cpp
+  Referenced by: AppleNVMeEAN::eanRead @ fffffe000a6019fc
+String @ fffffe000795f3b9: virtual bool AppleNVMeEAN::StartDevice(IOService *)
+  Referenced by: AppleNVMeEAN::StartDevice @ fffffe000a5d0450
+  Referenced by: AppleNVMeEAN::StartDevice @ fffffe000a5d0470
+String @ fffffe000795f56e: IOReturn AppleNVMeEAN::eanWrite(uint32_t, IOMemoryDescriptor *, uint32_t)
+String @ fffffe000795f5d2: uint32_t AppleNVMeEAN::eanGetSize(uint32_t)
+  Referenced by: AppleNVMeEAN::eanGetSize @ fffffe000a6010e4
+String @ fffffe000795f636: IOReturn AppleNVMeEAN::eanRead(uint32_t, IOMemoryDescriptor *, uint32_t)
+  Referenced by: AppleNVMeEAN::eanRead @ fffffe000a601a2c
+String @ fffffe000795f750: IOReturn AppleNVMeEAN::eanErase(uint32_t)
+String @ fffffe000795f78f: IOReturn AppleNVMeEAN::eanSwap(uint32_t, uint32_t)
+String @ fffffe000795f7c2: uint32_t AppleNVMeEAN::eanGetUpdateCount(uint32_t)
+String @ fffffe000795fa8e: void AppleNVMeEAN::imageSizeCheck(uint32_t, uint32_t)
+  Referenced by: AppleNVMeEAN::imageSizeCheck @ fffffe000a5d0a54
+String @ fffffe000795fb11: IOReturn AppleNVMeEAN::verifyHeaderCRC()
+  Referenced by: AppleNVMeEAN::verifyHeaderCRC @ fffffe000a5d0538
+String @ fffffe000795fb6c: IOReturn AppleNVMeEAN::updateHeaderFields()
+  Referenced by: AppleNVMeEAN::updateHeaderFields @ fffffe000a600bc8
+  Referenced by: AppleNVMeEAN::updateHeaderFields @ fffffe000a600c0c
+String @ fffffe000795fd68: AppleNVMeEAN.cpp
+  Referenced by: AppleNVMeEAN::verifyImages @ fffffe000a5d1e84
+  Referenced by: AppleNVMeEAN::eraseImage @ fffffe000a601d4c
+String @ fffffe000795fe53: AppleNVMeEANUC
+  Referenced by: AppleNVMeEANUC::MetaClass::MetaClass @ fffffe000a5d2380
+  Referenced by: AppleNVMeEANUC::MetaClass::MetaClass @ fffffe000a5d224c
+  Referenced by: FUN_fffffe000a5d2e04 @ fffffe000a5d2e18
+String @ fffffe000795fe62: site.AppleNVMeEANUC
+String @ fffffe000795fe95: /AppleInternal/Library/BuildRoots/4~CLdcugAiVtdqFEQllxAz2WmE_nBrdyszTIiml-o/Library/Caches/com.apple.xbs/TemporaryDirectory.38cPqq/Sources/IONVMeFamily/Embedded/AppleNVMeEANUC.cpp
+  Referenced by: AppleNVMeEANUC::CreateRequestBuffer @ fffffe000a6028f4
+String @ fffffe000795ff49: com.apple.AppleNVMeEAN.allow
+  Referenced by: AppleNVMeEANUC::initWithTask @ fffffe000a5d2640
+String @ fffffe000795ff66: %s::%d:NVMe EAN entitlement value bad
+
+  Referenced by: AppleNVMeEANUC::initWithTask @ fffffe000a5d267c
+String @ fffffe000795ff8d: virtual bool AppleNVMeEANUC::initWithTask(task_t, void *, UInt32, OSDictionary *)
+  Referenced by: AppleNVMeEANUC::initWithTask @ fffffe000a5d2674
+String @ fffffe000795ffdf: selector < kAppleNVMeEANMethodCount
+  Referenced by: AppleNVMeEANUC::externalMethod @ fffffe000a602840
+String @ fffffe00079603e8: ( isClientEntitled == true )
+  Referenced by: AppleNVMeSMARTUserClient::IsTunnelPermitted @ fffffe000a603558
+String @ fffffe0007960a98: %s::%d:NVMe Namespace Device entitlement value bad
+
+  Referenced by: AppleNVMeNamespaceUC::initWithTask @ fffffe000a5d7388
+String @ fffffe0007960b24: %s::%d:NVMe Namespace Device client is not entitled
+
+  Referenced by: AppleNVMeNamespaceUC::initWithTask @ fffffe000a5d73a8
+String @ fffffe0007960b89: ( fEntitledClient == true )
+  Referenced by: AppleNVMeNamespaceUC::externalMethod @ fffffe000a604290
+String @ fffffe0007964e75: ( clientIsEntitled == true )
+  Referenced by: IONVMeBlockStorageDevice::setProperties @ fffffe000a60a3c8
+String @ fffffe00079650b0: ( 0 != entitlementsDict )
+  Referenced by: IONVMeBlockStorageDevice::ValidateEntitlement @ fffffe000a60b31c
+String @ fffffe000c658c26: __ZN12AppleNVMeEAN9MetaClassD1Ev
+String @ fffffe000c658c47: __ZN12AppleNVMeEAN9MetaClassD0Ev
+String @ fffffe000c658c68: _GLOBAL__sub_I_AppleNVMeEAN.cpp
+String @ fffffe000c658dc0: __ZN14AppleNVMeEANUC9MetaClassD1Ev
+String @ fffffe000c658de3: __ZN14AppleNVMeEANUC9MetaClassD0Ev
+String @ fffffe000c658e06: _GLOBAL__sub_I_AppleNVMeEANUC.cpp
+String @ fffffe000c663f1b: _ZN12AppleNVMeEAN6CreateEjj.cold.1
+String @ fffffe000c663f3e: _ZN12AppleNVMeEAN6CreateEjj.cold.2
+String @ fffffe000c663f61: _ZN12AppleNVMeEAN15initWithOptionsEjj.cold.1
+String @ fffffe000c663f8e: _ZN12AppleNVMeEAN15initWithOptionsEjj.cold.2
+String @ fffffe000c663fbb: _ZN12AppleNVMeEAN15initWithOptionsEjj.cold.3
+String @ fffffe000c663fe8: _ZN12AppleNVMeEAN11StartDeviceEP9IOService.cold.1
+String @ fffffe000c66401a: _ZN12AppleNVMeEAN11StartDeviceEP9IOService.cold.2
+String @ fffffe000c66404c: _ZN12AppleNVMeEAN11StartDeviceEP9IOService.cold.3
+String @ fffffe000c66407e: _ZN12AppleNVMeEAN15verifyHeaderCRCEv.cold.1
+String @ fffffe000c6640aa: _ZN12AppleNVMeEAN15verifyHeaderCRCEv.cold.2
+String @ fffffe000c6640d6: _ZN12AppleNVMeEAN10readHeaderEv.cold.1
+String @ fffffe000c6640fd: _ZN12AppleNVMeEAN10readHeaderEv.cold.2
+String @ fffffe000c664124: _ZN12AppleNVMeEAN9eanFormatEv.cold.1
+String @ fffffe000c664149: _ZN12AppleNVMeEAN9eanFormatEv.cold.2
+String @ fffffe000c66416e: _ZN12AppleNVMeEAN9eanFormatEv.cold.3
+String @ fffffe000c664193: _ZN12AppleNVMeEAN9eanFormatEv.cold.4
+String @ fffffe000c6641b8: _ZN12AppleNVMeEAN9eanFormatEv.cold.5
+String @ fffffe000c6641dd: _ZN12AppleNVMeEAN9eanFormatEv.cold.6
+String @ fffffe000c664202: _ZN12AppleNVMeEAN11writeHeaderEv.cold.1
+String @ fffffe000c66422a: _ZN12AppleNVMeEAN11writeHeaderEv.cold.2
+String @ fffffe000c664252: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.1
+String @ fffffe000c66428c: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.2
+String @ fffffe000c6642c6: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.3
+String @ fffffe000c664300: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.4
+String @ fffffe000c66433a: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.5
+String @ fffffe000c664374: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.6
+String @ fffffe000c6643ae: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.7
+String @ fffffe000c6643e8: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.8
+String @ fffffe000c664422: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.9
+String @ fffffe000c66445c: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.10
+String @ fffffe000c664497: _ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj.cold.11
+String @ fffffe000c6644d2: _ZN12AppleNVMeEAN8addImageEjP18IOMemoryDescriptorjj.cold.1
+String @ fffffe000c66450d: _ZN12AppleNVMeEAN8addImageEjP18IOMemoryDescriptorjj.cold.2
+String @ fffffe000c664548: _ZN12AppleNVMeEAN8addImageEjP18IOMemoryDescriptorjj.cold.3
+String @ fffffe000c664583: _ZN12AppleNVMeEAN8addImageEjP18IOMemoryDescriptorjj.cold.4
+String @ fffffe000c6645be: _ZN12AppleNVMeEAN11updateImageEjjP18IOMemoryDescriptorj.cold.1
+String @ fffffe000c6645fd: _ZN12AppleNVMeEAN11updateImageEjjP18IOMemoryDescriptorj.cold.2
+String @ fffffe000c66463c: _ZN12AppleNVMeEAN11updateImageEjjP18IOMemoryDescriptorj.cold.3
+String @ fffffe000c66467b: _ZN12AppleNVMeEAN11updateImageEjjP18IOMemoryDescriptorj.cold.4
+String @ fffffe000c6646ba: _ZN12AppleNVMeEAN11updateImageEjjP18IOMemoryDescriptorj.cold.5
+String @ fffffe000c6646f9: _ZN12AppleNVMeEAN8eanWriteEjPvj.cold.1
+String @ fffffe000c664720: _ZN12AppleNVMeEAN8eanWriteEjPvj.cold.2
+String @ fffffe000c664747: _ZN12AppleNVMeEAN8eanWriteEjPvj.cold.3
+String @ fffffe000c66476e: _ZN12AppleNVMeEAN8eanWriteEjPvj.cold.4
+String @ fffffe000c664795: _ZN12AppleNVMeEAN8eanWriteEjPvj.cold.5
+String @ fffffe000c6647bc: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.1
+String @ fffffe000c6647f5: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.2
+String @ fffffe000c66482e: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.3
+String @ fffffe000c664867: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.4
+String @ fffffe000c6648a0: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.5
+String @ fffffe000c6648d9: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.6
+String @ fffffe000c664912: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.7
+String @ fffffe000c66494b: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.8
+String @ fffffe000c664984: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.9
+String @ fffffe000c6649bd: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.10
+String @ fffffe000c6649f7: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.11
+String @ fffffe000c664a31: _ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj.cold.12
+String @ fffffe000c664a6b: _ZN12AppleNVMeEAN8eanEraseEj.cold.1
+String @ fffffe000c664a8f: _ZN12AppleNVMeEAN8eanEraseEj.cold.2
+String @ fffffe000c664ab3: _ZN12AppleNVMeEAN8eanEraseEj.cold.3
+String @ fffffe000c664ad7: _ZN12AppleNVMeEAN8eanEraseEj.cold.4
+String @ fffffe000c664afb: _ZN12AppleNVMeEAN8eanEraseEj.cold.5
+String @ fffffe000c664b1f: _ZN12AppleNVMeEAN10eraseImageEj.cold.1
+String @ fffffe000c664b46: _ZN12AppleNVMeEAN10eraseImageEj.cold.2
+String @ fffffe000c664b6d: _ZN12AppleNVMeEAN10eraseImageEj.cold.3
+String @ fffffe000c664b94: _ZN12AppleNVMeEAN10eraseImageEj.cold.4
+String @ fffffe000c664bbb: _ZN12AppleNVMeEAN10eraseImageEj.cold.5
+String @ fffffe000c664be2: _ZN12AppleNVMeEAN10eraseImageEj.cold.6
+String @ fffffe000c664c09: _ZN12AppleNVMeEAN10eraseImageEj.cold.7
+String @ fffffe000c664c30: _ZN12AppleNVMeEAN10eraseImageEj.cold.8
+String @ fffffe000c664c57: _ZN12AppleNVMeEAN10eraseImageEj.cold.9
+String @ fffffe000c664c7e: _ZN12AppleNVMeEAN10eraseImageEj.cold.10
+String @ fffffe000c664ca6: _ZN12AppleNVMeEAN10eraseImageEj.cold.11
+String @ fffffe000c664cce: _ZN12AppleNVMeEAN7eanSwapEjj.cold.1
+String @ fffffe000c664cf2: _ZN12AppleNVMeEAN7eanSwapEjj.cold.2
+String @ fffffe000c664d16: _ZN12AppleNVMeEAN7eanSwapEjj.cold.3
+String @ fffffe000c664d3a: _ZN12AppleNVMeEAN7eanSwapEjj.cold.4
+String @ fffffe000c664d5e: _ZN12AppleNVMeEAN7eanSwapEjj.cold.5
+String @ fffffe000c664d82: _ZN12AppleNVMeEAN7eanSwapEjj.cold.6
+String @ fffffe000c664da6: _ZN12AppleNVMeEAN7eanSwapEjj.cold.7
+String @ fffffe000c664dca: _ZN12AppleNVMeEAN7eanSwapEjj.cold.8
+String @ fffffe000c664dee: _ZN12AppleNVMeEAN7eanSwapEjj.cold.9
+String @ fffffe000c664e12: _ZN12AppleNVMeEAN17eanGetUpdateCountEj.cold.1
+String @ fffffe000c664e40: _ZN12AppleNVMeEAN17eanGetUpdateCountEj.cold.2
+String @ fffffe000c664e6e: _ZN12AppleNVMeEAN17eanGetUpdateCountEj.cold.3
+String @ fffffe000c664e9c: _ZN12AppleNVMeEAN17eanGetUpdateCountEj.cold.4
+String @ fffffe000c664eca: _ZN12AppleNVMeEAN12eanGetHeaderEPv.cold.1
+String @ fffffe000c664ef4: _ZN12AppleNVMeEAN12eanGetHeaderEPv.cold.2
+String @ fffffe000c664f1e: _ZN12AppleNVMeEAN12eanGetHeaderEPv.cold.3
+String @ fffffe000c664f48: _ZN12AppleNVMeEAN8eanCleanEv.cold.1
+String @ fffffe000c664f6c: _ZN12AppleNVMeEAN8eanCleanEv.cold.2
+String @ fffffe000c664f90: _ZN12AppleNVMeEAN8eanCleanEv.cold.3
+String @ fffffe000c664fb4: _ZN12AppleNVMeEAN12verifyImagesEPhjjj.cold.1
+String @ fffffe000c664fe1: _ZN12AppleNVMeEAN12verifyImagesEPhjjj.cold.2
+String @ fffffe000c66500e: _ZN12AppleNVMeEAN12verifyImagesEPhjjj.cold.3
+String @ fffffe000c66503b: _ZN12AppleNVMeEAN12verifyImagesEPhjjj.cold.4
+String @ fffffe000c665068: _ZN12AppleNVMeEAN12verifyImagesEPhjjj.cold.5
+String @ fffffe000c665095: _ZN12AppleNVMeEAN13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient.cold.1
+String @ fffffe000c6650e6: _ZN12AppleNVMeEAN13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient.cold.2
+String @ fffffe000c665137: _ZN12AppleNVMeEAN13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient.cold.3
+String @ fffffe000c665188: _ZN12AppleNVMeEAN13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient.cold.4
+String @ fffffe000c6651d9: _ZN12AppleNVMeEAN13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient.cold.5
+String @ fffffe000c66522a: _ZN14AppleNVMeEANUC5startEP9IOService.cold.1
+String @ fffffe000c665257: _ZN14AppleNVMeEANUC5startEP9IOService.cold.2
+String @ fffffe000c665284: _ZN14AppleNVMeEANUC5startEP9IOService.cold.3
+String @ fffffe000c6652b1: _ZN14AppleNVMeEANUC12initWithTaskEP4taskPvjP12OSDictionary.cold.1
+String @ fffffe000c6652f3: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.1
+String @ fffffe000c665363: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.2
+String @ fffffe000c6653d3: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.3
+String @ fffffe000c665443: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.4
+String @ fffffe000c6654b3: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.5
+String @ fffffe000c665523: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.6
+String @ fffffe000c665593: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.7
+String @ fffffe000c665603: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.8
+String @ fffffe000c665673: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.9
+String @ fffffe000c6656e3: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.10
+String @ fffffe000c665754: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.11
+String @ fffffe000c6657c5: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.12
+String @ fffffe000c665836: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.13
+String @ fffffe000c6658a7: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.14
+String @ fffffe000c665918: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.15
+String @ fffffe000c665989: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.16
+String @ fffffe000c6659fa: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.17
+String @ fffffe000c665a6b: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.18
+String @ fffffe000c665adc: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.19
+String @ fffffe000c665b4d: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.20
+String @ fffffe000c665bbe: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.21
+String @ fffffe000c665c2f: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.22
+String @ fffffe000c665ca0: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.23
+String @ fffffe000c665d11: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.24
+String @ fffffe000c665d82: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.25
+String @ fffffe000c665df3: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.26
+String @ fffffe000c665e64: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.27
+String @ fffffe000c665ed5: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.28
+String @ fffffe000c665f46: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.29
+String @ fffffe000c665fb7: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.30
+String @ fffffe000c666028: _ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv.cold.31
+String @ fffffe000c666099: _ZN14AppleNVMeEANUC19CreateRequestBufferEyyj.cold.1
+String @ fffffe000c6660cd: _ZN14AppleNVMeEANUC19CreateRequestBufferEyyj.cold.2
+String @ fffffe000c670a4e: _ZN24IONVMeBlockStorageDevice19ValidateEntitlementEPKc.cold.1
+String @ fffffe000c674955: __ZL16AppleNVMeEAN_ktv
+String @ fffffe000c67496c: __ZL18AppleNVMeEANUC_ktv
+String @ fffffe000c6751f5: __ZN12AppleNVMeEAN10eanGetSizeEj
+String @ fffffe000c675216: __ZN12AppleNVMeEAN10eraseImageEj
+String @ fffffe000c675237: __ZN12AppleNVMeEAN10gMetaClassE
+String @ fffffe000c675257: __ZN12AppleNVMeEAN10readHeaderEv
+String @ fffffe000c675278: __ZN12AppleNVMeEAN10superClassE
+String @ fffffe000c675298: __ZN12AppleNVMeEAN11StartDeviceEP9IOService
+String @ fffffe000c6752c4: __ZN12AppleNVMeEAN11printHeaderEP9eanHeader
+String @ fffffe000c6752f0: __ZN12AppleNVMeEAN11updateImageEjjP18IOMemoryDescriptorj
+String @ fffffe000c675329: __ZN12AppleNVMeEAN11writeHeaderEv
+String @ fffffe000c67534b: __ZN12AppleNVMeEAN12eanGetHeaderEPv
+String @ fffffe000c67536f: __ZN12AppleNVMeEAN12keyIsAllowedEj
+String @ fffffe000c675392: __ZN12AppleNVMeEAN12verifyImagesEPhjjj
+String @ fffffe000c6753b9: __ZN12AppleNVMeEAN13newUserClientEP4taskPvjP12OSDictionaryPP12IOUserClient
+String @ fffffe000c675404: __ZN12AppleNVMeEAN14imageSizeCheckEjj
+String @ fffffe000c67542a: __ZN12AppleNVMeEAN14isEanFormattedEv
+String @ fffffe000c67544f: __ZN12AppleNVMeEAN14keyOnAllowListEj
+String @ fffffe000c675474: __ZN12AppleNVMeEAN15initWithOptionsEjj
+String @ fffffe000c67549b: __ZN12AppleNVMeEAN15verifyHeaderCRCEv
+String @ fffffe000c6754c1: __ZN12AppleNVMeEAN17eanGetUpdateCountEj
+String @ fffffe000c6754e9: __ZN12AppleNVMeEAN18SetPreventPolledIOEb
+String @ fffffe000c675512: __ZN12AppleNVMeEAN18updateHeaderFieldsEv
+String @ fffffe000c67553b: __ZN12AppleNVMeEAN22isImageDataRecoverableEj
+String @ fffffe000c675568: __ZN12AppleNVMeEAN39NamespaceRequiresSerializedModificationEv
+String @ fffffe000c6755a6: __ZN12AppleNVMeEAN4freeEv
+String @ fffffe000c6755c0: __ZN12AppleNVMeEAN6CreateEjj
+String @ fffffe000c6755dd: __ZN12AppleNVMeEAN7eanReadEjP18IOMemoryDescriptorj
+String @ fffffe000c675610: __ZN12AppleNVMeEAN7eanSwapEjj
+String @ fffffe000c67562e: __ZN12AppleNVMeEAN7keyUsedEjPj
+String @ fffffe000c67564d: __ZN12AppleNVMeEAN7syncEANEv
+String @ fffffe000c67566a: __ZN12AppleNVMeEAN8addImageEjP18IOMemoryDescriptorjj
+String @ fffffe000c67569f: __ZN12AppleNVMeEAN8eanCleanEv
+String @ fffffe000c6756bd: __ZN12AppleNVMeEAN8eanEraseEj
+String @ fffffe000c6756db: __ZN12AppleNVMeEAN8eanWriteEjP18IOMemoryDescriptorj
+String @ fffffe000c67570f: __ZN12AppleNVMeEAN8eanWriteEjPvj
+String @ fffffe000c675730: __ZN12AppleNVMeEAN9MetaClassC1Ev
+String @ fffffe000c675751: __ZN12AppleNVMeEAN9MetaClassC2Ev
+String @ fffffe000c675772: __ZN12AppleNVMeEAN9eanFormatEv
+String @ fffffe000c675791: __ZN12AppleNVMeEAN9metaClassE
+String @ fffffe000c6757af: __ZN12AppleNVMeEANC1EPK11OSMetaClass
+String @ fffffe000c6757d4: __ZN12AppleNVMeEANC1Ev
+String @ fffffe000c6757eb: __ZN12AppleNVMeEANC2EPK11OSMetaClass
+String @ fffffe000c675810: __ZN12AppleNVMeEANC2Ev
+String @ fffffe000c675827: __ZN12AppleNVMeEAND0Ev
+String @ fffffe000c67583e: __ZN12AppleNVMeEAND1Ev
+String @ fffffe000c675855: __ZN12AppleNVMeEAND2Ev
+String @ fffffe000c67586c: __ZN12AppleNVMeEANdlEPvm
+String @ fffffe000c675885: __ZN12AppleNVMeEANnwEm
+String @ fffffe000c67589c: __ZN14AppleNVMeEANUC10gMetaClassE
+String @ fffffe000c6758be: __ZN14AppleNVMeEANUC10superClassE
+String @ fffffe000c6758e0: __ZN14AppleNVMeEANUC11clientCloseEv
+String @ fffffe000c675904: __ZN14AppleNVMeEANUC12initWithTaskEP4taskPvjP12OSDictionary
+String @ fffffe000c675940: __ZN14AppleNVMeEANUC14externalMethodEjP25IOExternalMethodArgumentsP24IOExternalMethodDispatchP8OSObjectPv
+String @ fffffe000c6759aa: __ZN14AppleNVMeEANUC15HandleTerminateEP9IOService
+String @ fffffe000c6759dc: __ZN14AppleNVMeEANUC19CreateRequestBufferEyyj
+String @ fffffe000c675a0a: __ZN14AppleNVMeEANUC20ReleaseRequestBufferEP18IOMemoryDescriptor
+String @ fffffe000c675a4b: __ZN14AppleNVMeEANUC4freeEv
+String @ fffffe000c675a67: __ZN14AppleNVMeEANUC5startEP9IOService
+String @ fffffe000c675a8e: __ZN14AppleNVMeEANUC6attachEP9IOService
+String @ fffffe000c675ab6: __ZN14AppleNVMeEANUC9MetaClassC1Ev
+String @ fffffe000c675ad9: __ZN14AppleNVMeEANUC9MetaClassC2Ev
+String @ fffffe000c675afc: __ZN14AppleNVMeEANUC9metaClassE
+String @ fffffe000c675b1c: __ZN14AppleNVMeEANUCC1EPK11OSMetaClass
+String @ fffffe000c675b43: __ZN14AppleNVMeEANUCC1Ev
+String @ fffffe000c675b5c: __ZN14AppleNVMeEANUCC2EPK11OSMetaClass
+String @ fffffe000c675b83: __ZN14AppleNVMeEANUCC2Ev
+String @ fffffe000c675b9c: __ZN14AppleNVMeEANUCD0Ev
+String @ fffffe000c675bb5: __ZN14AppleNVMeEANUCD1Ev
+String @ fffffe000c675bce: __ZN14AppleNVMeEANUCD2Ev
+String @ fffffe000c675be7: __ZN14AppleNVMeEANUCdlEPvm
+String @ fffffe000c675c02: __ZN14AppleNVMeEANUCnwEm
+String @ fffffe000c682934: __ZN24IONVMeBlockStorageDevice19ValidateEntitlementEPKc
+String @ fffffe000c6875be: __ZNK12AppleNVMeEAN12getMetaClassEv
+String @ fffffe000c6875e2: __ZNK12AppleNVMeEAN9MetaClass5allocEv
+String @ fffffe000c687608: __ZNK14AppleNVMeEANUC12getMetaClassEv
+String @ fffffe000c68762e: __ZNK14AppleNVMeEANUC9MetaClass5allocEv
+String @ fffffe000c688345: __ZTV12AppleNVMeEAN
+String @ fffffe000c688359: __ZTV14AppleNVMeEANUC
+String @ fffffe000c6886e6: __ZTVN12AppleNVMeEAN9MetaClassE
+String @ fffffe000c688706: __ZTVN14AppleNVMeEANUC9MetaClassE
+String @ fffffe000c689f12: __ZN12IOUserClient18clientHasPrivilegeEPvPKc
+String @ fffffe000c689fbf: __ZN12IOUserClient21copyClientEntitlementEP4taskPKc
+String @ fffffe000c68ddd0: __ZN24AppleMobileFileIntegrity16copyEntitlementsEP4proc
+
+========================================
+SECTION 5: Security Check Functions
+========================================
+
+Security function: AppleNVMeFWNamespaceUC::clientClose @ fffffe000a5bdad8
+Security function: AppleNVMeUpdateUC::clientClose @ fffffe000a5cd18c
+Security function: AppleNVMeEANUC::clientClose @ fffffe000a5d2714
+Security function: AppleNVMeSMARTUserClient::clientClose @ fffffe000a5d32ec
+Security function: AppleNVMeNamespaceUC::clientClose @ fffffe000a5d741c
+Security function: <EXTERNAL>::IOUserClient::clientDied @ fffffe000c695370
+Security function: <EXTERNAL>::IOUserClient::getService @ fffffe000c695380
+Security function: <EXTERNAL>::IOUserClient::initWithTask @ fffffe000c695388
+Security function: <EXTERNAL>::IOUserClient::connectClient @ fffffe000c695390
+Security function: <EXTERNAL>::IOUserClient::clientHasPrivilege @ fffffe000c695398
+Security function: <EXTERNAL>::IOUserClient::clientHasPrivilege @ fffffe000c695398
+Security function: <EXTERNAL>::IOUserClient::clientMemoryForType @ fffffe000c6953a0
+Security function: <EXTERNAL>::IOUserClient::exportObjectToClient @ fffffe000c6953a8
+Security function: <EXTERNAL>::IOUserClient::copyClientEntitlement @ fffffe000c6953b0
+Security function: <EXTERNAL>::IOUserClient::copyClientEntitlement @ fffffe000c6953b0
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient0 @ fffffe000c6953b8
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient1 @ fffffe000c6953c0
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient2 @ fffffe000c6953c8
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient3 @ fffffe000c6953d0
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient4 @ fffffe000c6953d8
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient5 @ fffffe000c6953e0
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient6 @ fffffe000c6953e8
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient7 @ fffffe000c6953f0
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient8 @ fffffe000c6953f8
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient9 @ fffffe000c695400
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient10 @ fffffe000c695408
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient11 @ fffffe000c695410
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient12 @ fffffe000c695418
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient13 @ fffffe000c695420
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient14 @ fffffe000c695428
+Security function: <EXTERNAL>::IOUserClient::_RESERVEDIOUserClient15 @ fffffe000c695430
+Security function: <EXTERNAL>::IOUserClient::getExternalTrapForIndex @ fffffe000c695438
+Security function: <EXTERNAL>::IOUserClient::getNotificationSemaphore @ fffffe000c695440
+Security function: <EXTERNAL>::IOUserClient::getTargetAndTrapForIndex @ fffffe000c695448
+Security function: <EXTERNAL>::IOUserClient::registerNotificationPort @ fffffe000c695450
+Security function: <EXTERNAL>::IOUserClient::registerNotificationPort @ fffffe000c695458
+Security function: <EXTERNAL>::IOUserClient::getExternalMethodForIndex @ fffffe000c695460
+Security function: <EXTERNAL>::IOUserClient::getTargetAndMethodForIndex @ fffffe000c695468
+Security function: <EXTERNAL>::IOUserClient::getExternalAsyncMethodForIndex @ fffffe000c695470
+Security function: <EXTERNAL>::IOUserClient::getAsyncTargetAndMethodForIndex @ fffffe000c695478
+Security function: <EXTERNAL>::IOUserClient::init @ fffffe000c695480
+Security function: <EXTERNAL>::IOUserClient::init @ fffffe000c695488
+Security function: <EXTERNAL>::IOUserClient::Dispatch @ fffffe000c695490
+Security function: <EXTERNAL>::IOUserClient::IOUserClient @ fffffe000c695498
+Security function: <EXTERNAL>::IOUserClient::~IOUserClient @ fffffe000c6954a0
+
+========================================
+SECTION 6: Key AppleNVMeEAN Provider Functions
+========================================
+
+--- AppleNVMeEAN::keyIsAllowed @ fffffe000a5d09a0 ---
+
+/* AppleNVMeEAN::keyIsAllowed(unsigned int) */
+
+bool __thiscall AppleNVMeEAN::keyIsAllowed(AppleNVMeEAN *this,uint param_1)
+
+{
+  bool bVar1;
+  bool bVar2;
+  long lVar3;
+  
+  if (((byte)this[0xd0] & 1) != 0) {
+    return true;
+  }
+  lVar3 = 0;
+  do {
+    bVar1 = param_1 == *(uint *)((long)&allowListKeys + lVar3);
+    if (bVar1) {
+      return bVar1;
+    }
+    bVar2 = lVar3 != 0x210;
+    lVar3 = lVar3 + 0xc;
+  } while (bVar2);
+  return bVar1;
+}
+
+
+
+--- AppleNVMeEAN::addImage @ fffffe000a5d0a78 ---
+
+/* WARNING: Removing unreachable block (ram,0xfffffe000a5d0b6c) */
+/* AppleNVMeEAN::addImage(unsigned int, IOMemoryDescriptor*, unsigned int, unsigned int) */
+
+undefined8 __thiscall
+AppleNVMeEAN::addImage
+          (AppleNVMeEAN *this,uint param_1,IOMemoryDescriptor *param_2,uint param_3,uint param_4)
+
+{
+  int iVar1;
+  uint *puVar2;
+  undefined4 uVar3;
+  long *plVar4;
+  undefined8 uVar5;
+  IOMemoryDescriptor *pIVar6;
+  uint uVar7;
+  long lVar8;
+  long lVar9;
+  ulong uVar10;
+  undefined1 auVar11 [16];
+  
+  lVar8 = *(long *)(this + 200);
+  if (*(uint *)(lVar8 + 0xc) < *(int *)(lVar8 + 0x10) + param_3) {
+    uVar5 = 0xe00002be;
+    addImage((uint)this,(IOMemoryDescriptor *)(ulong)param_1,(uint)param_2,param_3);
+  }
+  else if (*(int *)(lVar8 + 8) - 0x96U < 0xffffff69) {
+    uVar5 = 0xe00002be;
+    addImage((uint)this,(IOMemoryDescriptor *)(ulong)param_1,(uint)param_2,param_3);
+  }
+  else {
+    pIVar6 = param_2;
+    uVar7 = param_3;
+    auVar11 = (**(code **)(*(long *)param_2 + 0x228))(param_2,0x1000);
+    plVar4 = auVar11._0_8_;
+    if (plVar4 == (long *)0x0) {
+      addImage(0,auVar11._8_8_,(uint)pIVar6,uVar7);
+      uVar5 = 0xe00002bc;
+    }
+    else {
+      iVar1 = param_4 + 1;
+      if (param_4 == 0xffffffff) {
+        iVar1 = -1;
+      }
+      lVar8 = *(long *)(this + 200);
+      uVar7 = *(uint *)(lVar8 + 8);
+      lVar9 = (ulong)uVar7 * 0x18;
+      puVar2 = (uint *)(lVar8 + 0x1ec + (long)(int)lVar9);
+      if (lVar9 - (int)lVar9 != 0) {
+        puVar2 = (uint *)(lVar8 + 0x1ec + lVar9 & 0xffffffffffffU | 0x2bad000000000000);
+      }
+      *puVar2 = param_1;
+      lVar9 = lVar8 + (ulong)uVar7 * 0x18;
+      *(uint *)(lVar9 + 500) = param_3;
+      *(undefined4 *)(lVar9 + 0x1f0) = *(undefined4 *)(lVar8 + 0x10);
+      *(int *)(lVar9 + 0x1f8) = iVar1;
+      uVar5 = (**(code **)(*plVar4 + 0x138))(*plVar4 + 0x138);
+      uVar10 = (ulong)param_3;
+      uVar3 = func_0xfffffe000b601e74(0,uVar5,uVar10);
+      lVar8 = *(long *)(this + 200) + (ulong)*(uint *)(*(long *)(this + 200) + 8) * 0x18;
+      *(undefined4 *)(lVar8 + 0x1fc) = uVar3;
+      auVar11 = AppleNVMeNamespaceDevice::writeBlocks
+                          ((AppleNVMeNamespaceDevice *)this,(ulong)*(uint *)(lVar8 + 0x1f0),param_2,
+                           uVar10);
+      uVar5 = auVar11._0_8_;
+      if (auVar11._0_4_ == 0) {
+        lVar8 = *(long *)(this + 200);
+        *(int *)(lVar8 + 8) = *(int *)(lVar8 + 8) + 1;
+        *(uint *)(lVar8 + 0x10) = *(int *)(lVar8 + 0x10) + param_3;
+      }
+      else {
+        addImage(auVar11._0_4_,auVar11._8_8_,(uint)param_2,(uint)uVar10);
+      }
+      (**(code **)(*plVar4 + 0x28))(plVar4);
+    }
+  }
+  return uVar5;
+}
+
+
+
+--- AppleNVMeEAN::updateImage @ fffffe000a5d0c50 ---
+
+/* AppleNVMeEAN::updateImage(unsigned int, unsigned int, IOMemoryDescriptor*, unsigned int) */
+
+undefined8 __thiscall
+AppleNVMeEAN::updateImage
+          (AppleNVMeEAN *this,uint param_1,uint param_2,IOMemoryDescriptor *param_3,uint param_4)
+
+{
+  ulong uVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  long *plVar4;
+  undefined8 uVar5;
+  IOMemoryDescriptor *pIVar6;
+  IOMemoryDescriptor *pIVar7;
+  uint uVar8;
+  IOMemoryDescriptor *pIVar9;
+  ulong uVar10;
+  long lVar11;
+  long lVar12;
+  undefined1 auVar13 [12];
+  
+  pIVar6 = (IOMemoryDescriptor *)(ulong)param_2;
+  pIVar7 = pIVar6;
+  pIVar9 = param_3;
+  auVar13 = (**(code **)(*(long *)param_3 + 0x228))(param_3,0x1000);
+  plVar4 = auVar13._0_8_;
+  uVar8 = (uint)pIVar9;
+  if (plVar4 == (long *)0x0) {
+    uVar5 = 0xe00002bc;
+    updateImage(0,auVar13._8_4_,pIVar7,uVar8);
+  }
+  else {
+    lVar11 = *(long *)(this + 200);
+    lVar12 = (long)pIVar6 * 0x18;
+    uVar1 = lVar11 + 0x1ec + (long)(int)lVar12;
+    if (lVar12 - (int)lVar12 != 0) {
+      uVar1 = lVar11 + 0x1ec + lVar12 & 0xffffffffffffU | 0x2bad000000000000;
+    }
+    uVar2 = param_4 - *(uint *)(uVar1 + 8);
+    if (uVar2 == 0) {
+      if (*(int *)(uVar1 + 0xc) != -1) {
+        *(int *)(uVar1 + 0xc) = *(int *)(uVar1 + 0xc) + 1;
+      }
+      uVar5 = (**(code **)(*plVar4 + 0x138))(plVar4);
+      uVar3 = func_0xfffffe000b601e74(0,uVar5,param_4);
+      lVar11 = *(long *)(this + 200);
+      lVar12 = (long)pIVar6 * 0x18;
+      *(undefined4 *)(lVar11 + (long)pIVar6 * 0x18 + 0x1fc) = uVar3;
+      lVar11 = lVar11 + 0x1ec;
+      uVar1 = lVar11 + (int)lVar12;
+      if (lVar12 - (int)lVar12 != 0) {
+        uVar1 = lVar11 + lVar12 & 0xffffffffffffU | 0x2bad000000000000;
+      }
+      uVar10 = (ulong)*(uint *)(uVar1 + 8);
+      auVar13 = AppleNVMeNamespaceDevice::writeBlocks
+                          ((AppleNVMeNamespaceDevice *)this,(ulong)*(uint *)(uVar1 + 4),param_3,
+                           uVar10);
+      uVar5 = auVar13._0_8_;
+      if (auVar13._0_4_ != 0) {
+        updateImage(auVar13._0_4_,auVar13._8_4_,param_3,(uint)uVar10);
+      }
+    }
+    else if ((param_4 < *(uint *)(uVar1 + 8) || uVar2 == 0) ||
+            ((ulong)*(uint *)(lVar11 + 0x10) + (ulong)uVar2 <= (ulong)*(uint *)(lVar11 + 0xc))) {
+      uVar2 = *(uint *)(lVar11 + (long)pIVar6 * 0x18 + 0x1f8);
+      auVar13 = eraseImage(this,param_2);
+      uVar5 = auVar13._0_8_;
+      if (auVar13._0_4_ == 0) {
+        auVar13 = addImage(this,param_1,param_3,param_4,uVar2);
+        uVar5 = auVar13._0_8_;
+        if (auVar13._0_4_ != 0) {
+          updateImage(auVar13._0_4_,auVar13._8_4_,param_3,param_4);
+        }
+      }
+      else {
+        updateImage(auVar13._0_4_,auVar13._8_4_,pIVar7,uVar8);
+      }
+    }
+    else {
+      updateImage(auVar13._0_4_,auVar13._8_4_,pIVar7,uVar8);
+      uVar5 = 0xe00002be;
+    }
+    (**(code **)(*plVar4 + 0x28))(plVar4);
+  }
+  return uVar5;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a5d0f84 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) */
+
+undefined8 __thiscall
+AppleNVMeEAN::eanRead(AppleNVMeEAN *this,uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  bool bVar1;
+  uint uVar2;
+  int iVar3;
+  long *plVar4;
+  IOMemoryDescriptor *extraout_x1;
+  IOMemoryDescriptor *extraout_x1_00;
+  uint uVar5;
+  IOMemoryDescriptor *pIVar6;
+  long lVar7;
+  ulong uVar8;
+  uint *puVar9;
+  undefined8 uVar10;
+  undefined1 auVar11 [16];
+  
+  pIVar6 = param_2;
+  uVar2 = func_0xfffffe000b417230(*(undefined8 *)(this + 0xa0));
+  uVar5 = (uint)pIVar6;
+  if (((byte)this[0xb8] & 1) == 0) {
+    eanRead(uVar2,extraout_x1,uVar5);
+    uVar10 = 0xe00002bc;
+  }
+  else if (param_2 == (IOMemoryDescriptor *)0x0) {
+    uVar10 = 0xe00002c2;
+    eanRead(uVar2,extraout_x1,uVar5);
+  }
+  else {
+    auVar11 = (**(code **)(*(long *)param_2 + 0x1e8))(param_2);
+    pIVar6 = auVar11._8_8_;
+    uVar2 = auVar11._0_4_;
+    if ((auVar11._0_8_ & 1) == 0) {
+      uVar10 = 0xe00002c2;
+      eanRead(uVar2,pIVar6,uVar5);
+    }
+    else if (param_3 == 0) {
+      uVar10 = 0xe00002c2;
+      eanRead(uVar2,pIVar6,uVar5);
+    }
+    else if ((param_3 & 0xfff) == 0) {
+      if (((byte)this[0xd0] & 1) == 0) {
+        lVar7 = 0;
+        do {
+          puVar9 = (uint *)((long)&allowListKeys + lVar7);
+          if (param_1 == *puVar9) break;
+          bVar1 = lVar7 != 0x210;
+          lVar7 = lVar7 + 0xc;
+        } while (bVar1);
+        if (param_1 != *puVar9) {
+          uVar10 = 0xe00002c2;
+          eanRead(param_1,pIVar6,uVar5);
+          goto LAB_fffffe000a5d114c;
+        }
+      }
+      auVar11 = readHeader(this);
+      pIVar6 = auVar11._8_8_;
+      uVar10 = auVar11._0_8_;
+      if (auVar11._0_4_ == 0) {
+        uVar2 = *(uint *)(*(long *)(this + 200) + 8);
+        uVar8 = (ulong)uVar2;
+        if (uVar2 != 0) {
+          puVar9 = (uint *)(*(long *)(this + 200) + 500);
+          lVar7 = 0x1fc;
+          do {
+            if (puVar9[-2] == param_1) {
+              if (param_3 == *puVar9) {
+                pIVar6 = param_2;
+                auVar11 = AppleNVMeNamespaceDevice::readBlocks
+                                    ((AppleNVMeNamespaceDevice *)this,(ulong)puVar9[-1],param_2,
+                                     (ulong)param_3);
+                uVar10 = auVar11._0_8_;
+                uVar2 = (uint)pIVar6;
+                if (auVar11._0_4_ == 0) {
+                  auVar11 = (**(code **)(*(long *)param_2 + 0x228))(param_2,0x1000);
+                  plVar4 = auVar11._0_8_;
+                  if (plVar4 == (long *)0x0) {
+                    eanRead(0,auVar11._8_8_,uVar2);
+                    uVar10 = 0;
+                  }
+                  else {
+                    uVar10 = (**(code **)(*plVar4 + 0x138))();
+                    uVar2 = *(uint *)(*(long *)(this + 200) + lVar7 + -8);
+                    iVar3 = func_0xfffffe000b601e74(0,uVar10);
+                    uVar10 = 0;
+                    if (iVar3 != *(int *)(*(long *)(this + 200) + lVar7)) {
+                      eanRead(param_1,extraout_x1_00,uVar2);
+                      uVar10 = 0xe00002bc;
+                    }
+                    (**(code **)(*plVar4 + 0x28))(plVar4);
+                  }
+                }
+                else {
+                  eanRead(auVar11._0_4_,auVar11._8_8_,uVar2);
+                }
+              }
+              else {
+                uVar10 = 0xe00002c2;
+                eanRead(0,pIVar6,uVar5);
+              }
+              goto LAB_fffffe000a5d114c;
+            }
+            puVar9 = puVar9 + 6;
+            lVar7 = lVar7 + 0x18;
+            uVar8 = uVar8 - 1;
+          } while (uVar8 != 0);
+        }
+        uVar10 = 0xe00002c2;
+        eanRead(0,pIVar6,uVar5);
+      }
+      else {
+        eanRead(auVar11._0_4_,pIVar6,uVar5);
+      }
+    }
+    else {
+      uVar10 = 0xe00002c2;
+      eanRead(uVar2,pIVar6,uVar5);
+    }
+  }
+LAB_fffffe000a5d114c:
+  func_0xfffffe000b41862c(*(undefined8 *)(this + 0xa0));
+  return uVar10;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a5d133c ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) */
+
+undefined8 __thiscall AppleNVMeEAN::eraseImage(AppleNVMeEAN *this,uint param_1)
+
+{
+  undefined4 *puVar1;
+  undefined8 *puVar2;
+  bool bVar3;
+  uint uVar4;
+  int iVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  AppleNVMeEAN *this_00;
+  uint extraout_w1;
+  long lVar9;
+  ulong uVar10;
+  uint *puVar11;
+  long lVar12;
+  uint *puVar13;
+  long lVar14;
+  ulong uVar15;
+  int iVar16;
+  undefined4 *puVar17;
+  uint uVar18;
+  IOMemoryDescriptor *pIVar19;
+  uint uVar20;
+  uint uVar21;
+  undefined1 auVar22 [12];
+  
+  uVar7 = readHeader(this);
+  if ((uint)uVar7 != 0) {
+    eraseImage((uint)uVar7);
+    return uVar7;
+  }
+  lVar8 = func_0xfffffe000bb86a70(0x1000);
+  if (lVar8 == 0) {
+    eraseImage(0);
+    return 0;
+  }
+  uVar4 = func_0xfffffe000b380bf0(lVar8,*(undefined8 *)(this + 200),0x1000);
+  lVar9 = *(long *)(this + 200);
+  iVar5 = *(int *)(lVar9 + (ulong)param_1 * 0x18 + 500);
+  uVar6 = param_1 + 1;
+  puVar11 = (uint *)(lVar9 + 8);
+  if (uVar6 == *puVar11) {
+    pIVar19 = (IOMemoryDescriptor *)0x0;
+    uVar21 = uVar6;
+LAB_fffffe000a5d158c:
+    uVar6 = *(int *)(lVar9 + 0x10) - iVar5;
+    *(uint *)(lVar9 + 0x10) = uVar6;
+    uVar21 = uVar21 - 1;
+    *puVar11 = uVar21;
+    lVar14 = (ulong)uVar21 * 0x18;
+    puVar2 = (undefined8 *)(lVar9 + 0x1ec + (long)(int)lVar14);
+    if (lVar14 - (int)lVar14 != 0) {
+      puVar2 = (undefined8 *)(lVar9 + 0x1ec + lVar14 & 0xffffffffffffU | 0x2bad000000000000);
+    }
+    *puVar2 = 0;
+    puVar2[1] = 0;
+    *(undefined4 *)(lVar9 + (ulong)uVar21 * 0x18 + 0x1fc) = 0;
+    if ((uVar6 & 0xfff) == 0) {
+      if ((*(uint *)(lVar9 + 0xc) & 0xfff) == 0) {
+        uVar7 = AppleNVMeNamespaceDevice::unmapBlocks
+                          ((AppleNVMeNamespaceDevice *)this,(ulong)uVar6,
+                           (ulong)(*(uint *)(lVar9 + 0xc) - uVar6));
+        if ((uint)uVar7 == 0) {
+          uVar7 = writeHeader(this);
+          if ((uint)uVar7 == 0) {
+            iVar5 = verifyImages((uchar *)this,(uint)lVar8,param_1,uVar6);
+            if (iVar5 != 0) {
+              auVar22 = eraseImage((uint)this);
+              uVar4 = auVar22._8_4_;
+              this_00 = auVar22._0_8_;
+              uVar6 = func_0xfffffe000b417230(*(undefined8 *)(this_00 + 0xa0));
+              if (((byte)this_00[0xb8] & 1) == 0) {
+                eanSwap(uVar6,extraout_w1);
+                uVar7 = 0xe00002bc;
+              }
+              else if (uVar4 == param_1) {
+                uVar7 = 0xe00002c2;
+                eanSwap(uVar6,extraout_w1);
+              }
+              else {
+                if (((byte)this_00[0xd0] & 1) == 0) {
+                  lVar8 = 0;
+                  do {
+                    puVar11 = (uint *)((long)&allowListKeys + lVar8);
+                    if (uVar4 == *puVar11) break;
+                    bVar3 = lVar8 != 0x210;
+                    lVar8 = lVar8 + 0xc;
+                  } while (bVar3);
+                  if (uVar4 != *puVar11) {
+                    uVar7 = 0xe00002c2;
+                    eanSwap(uVar4,extraout_w1);
+                    goto LAB_fffffe000a5d1848;
+                  }
+                  lVar8 = 0;
+                  do {
+                    puVar11 = (uint *)((long)&allowListKeys + lVar8);
+                    if (param_1 == *puVar11) break;
+                    bVar3 = lVar8 != 0x210;
+                    lVar8 = lVar8 + 0xc;
+                  } while (bVar3);
+                  if (param_1 != *puVar11) {
+                    uVar7 = 0xe00002c2;
+                    eanSwap(param_1,extraout_w1);
+                    goto LAB_fffffe000a5d1848;
+                  }
+                }
+                auVar22 = readHeader(this_00);
+                uVar6 = auVar22._8_4_;
+                uVar7 = auVar22._0_8_;
+                if (auVar22._0_4_ == 0) {
+                  uVar21 = *(uint *)(*(long *)(this_00 + 200) + 8);
+                  uVar10 = (ulong)uVar21;
+                  if (uVar21 != 0) {
+                    puVar11 = (uint *)(*(long *)(this_00 + 200) + 0x1ec);
+                    puVar13 = puVar11;
+                    uVar15 = uVar10;
+                    do {
+                      if (*puVar13 == uVar4) goto LAB_fffffe000a5d1814;
+                      puVar13 = puVar13 + 6;
+                      uVar15 = uVar15 - 1;
+                    } while (uVar15 != 0);
+                  }
+                  uVar7 = 0xe00002c2;
+                  eanSwap(0,uVar6);
+                }
+                else {
+                  eanSwap(auVar22._0_4_,uVar6);
+                }
+              }
+LAB_fffffe000a5d1848:
+              func_0xfffffe000b41862c(*(undefined8 *)(this_00 + 0xa0));
+              return uVar7;
+            }
+            uVar7 = 0;
+          }
+          else {
+            eraseImage((uint)uVar7);
+          }
+        }
+        else {
+          eraseImage((uint)uVar7);
+        }
+      }
+      else {
+        uVar7 = 0xe00002c2;
+        eraseImage(uVar4);
+      }
+    }
+    else {
+      uVar7 = 0xe00002c2;
+      eraseImage(uVar4);
+    }
+    if (pIVar19 == (IOMemoryDescriptor *)0x0) goto LAB_fffffe000a5d1668;
+LAB_fffffe000a5d162c:
+    (**(code **)(*(long *)pIVar19 + 0x220))(pIVar19,0);
+  }
+  else {
+    pIVar19 = (IOMemoryDescriptor *)func_0xfffffe000bbf23a4(0x100000,3,0);
+    if (pIVar19 == (IOMemoryDescriptor *)0x0) {
+      eraseImage(0);
+      uVar7 = 0;
+      goto LAB_fffffe000a5d1668;
+    }
+    uVar7 = (**(code **)(*(long *)pIVar19 + 0x218))(pIVar19,0);
+    if ((uint)uVar7 == 0) {
+      uVar7 = (**(code **)(*(long *)pIVar19 + 0x308))(pIVar19);
+      uVar7 = func_0xfffffe000b380da0(uVar7,0x100000);
+      lVar9 = *(long *)(this + 200);
+      uVar21 = *(uint *)(lVar9 + 8);
+      if (uVar6 < uVar21) {
+        uVar4 = 0;
+        lVar12 = (ulong)param_1 * 0x18;
+        lVar14 = (ulong)uVar6 * 0x18 + 500;
+        iVar16 = ~param_1 + uVar21;
+        do {
+          uVar4 = *(int *)(lVar9 + lVar14) + uVar4;
+          lVar14 = lVar14 + 0x18;
+          iVar16 = iVar16 + -1;
+        } while (iVar16 != 0);
+        if (uVar4 != 0) {
+          lVar9 = lVar9 + 0x1ec;
+          lVar14 = (ulong)uVar6 * 0x18;
+          uVar10 = lVar9 + (int)lVar14;
+          if (lVar14 - (int)lVar14 != 0) {
+            uVar10 = lVar9 + lVar14 & 0xffffffffffffU | 0x2bad000000000000;
+          }
+          uVar21 = *(uint *)(uVar10 + 4);
+          uVar10 = lVar9 + (int)lVar12;
+          if (lVar12 - (int)lVar12 != 0) {
+            uVar10 = lVar9 + lVar12 & 0xffffffffffffU | 0x2bad000000000000;
+          }
+          uVar18 = *(uint *)(uVar10 + 4);
+          do {
+            uVar20 = uVar4;
+            if (0xfffff < uVar4) {
+              uVar20 = 0x100000;
+            }
+            uVar7 = AppleNVMeNamespaceDevice::readBlocks
+                              ((AppleNVMeNamespaceDevice *)this,(ulong)uVar21,pIVar19,(ulong)uVar20)
+            ;
+            if ((uint)uVar7 != 0) {
+              eraseImage((uint)uVar7);
+              goto LAB_fffffe000a5d162c;
+            }
+            uVar7 = AppleNVMeNamespaceDevice::writeBlocks
+                              ((AppleNVMeNamespaceDevice *)this,(ulong)uVar18,pIVar19,(ulong)uVar20)
+            ;
+            if ((uint)uVar7 != 0) {
+              eraseImage((uint)uVar7);
+              goto LAB_fffffe000a5d162c;
+            }
+            uVar18 = uVar18 + uVar20;
+            uVar21 = uVar21 + uVar20;
+            bVar3 = 0xfffff < uVar4;
+            uVar4 = uVar4 - 0x100000;
+          } while (bVar3 && uVar4 != 0);
+          lVar9 = *(long *)(this + 200);
+          uVar21 = *(uint *)(lVar9 + 8);
+        }
+      }
+      uVar4 = (uint)uVar7;
+      puVar11 = (uint *)(lVar9 + 8);
+      if (uVar6 < uVar21) {
+        puVar17 = (undefined4 *)(lVar9 + (ulong)uVar6 * 0x18 + 0x1fc);
+        uVar6 = param_1;
+        do {
+          lVar14 = (ulong)uVar6 * 0x18;
+          puVar1 = (undefined4 *)(lVar9 + 0x1ec + (long)(int)lVar14);
+          if (lVar14 - (int)lVar14 != 0) {
+            puVar1 = (undefined4 *)(lVar9 + 0x1ec + lVar14 & 0xffffffffffffU | 0x2bad000000000000);
+          }
+          *puVar1 = puVar17[-4];
+          uVar4 = puVar17[-2];
+          puVar17[-3] = uVar4 + puVar1[1];
+          *(undefined8 *)(puVar1 + 2) = *(undefined8 *)(puVar17 + -2);
+          puVar1[4] = *puVar17;
+          uVar6 = uVar6 + 1;
+          puVar17 = puVar17 + 6;
+        } while (uVar21 - 1 != uVar6);
+      }
+      goto LAB_fffffe000a5d158c;
+    }
+    eraseImage((uint)uVar7);
+  }
+  (**(code **)(*(long *)pIVar19 + 0x28))(pIVar19);
+LAB_fffffe000a5d1668:
+  func_0xfffffe000bb86cb0(lVar8,0x1000);
+  return uVar7;
+  while( true ) {
+    puVar11 = puVar11 + 6;
+    uVar10 = uVar10 - 1;
+    if (uVar10 == 0) break;
+LAB_fffffe000a5d1814:
+    if (*puVar11 == param_1) {
+      *puVar13 = param_1;
+      *puVar11 = uVar4;
+      auVar22 = writeHeader(this_00);
+      uVar7 = auVar22._0_8_;
+      if (auVar22._0_4_ == 0) {
+        auVar22 = AppleEmbeddedNVMeController::IssueFlush
+                            (*(AppleEmbeddedNVMeController **)(this_00 + 0xa8),
+                             *(uint *)(this_00 + 0x88));
+        uVar7 = auVar22._0_8_;
+        if (auVar22._0_4_ != 0) {
+          eanSwap(auVar22._0_4_,auVar22._8_4_);
+        }
+      }
+      else {
+        eanSwap(auVar22._0_4_,auVar22._8_4_);
+      }
+      goto LAB_fffffe000a5d1848;
+    }
+  }
+  uVar7 = 0xe00002c2;
+  eanSwap(0,uVar6);
+  goto LAB_fffffe000a5d1848;
+}
+
+
+
+--- AppleNVMeEAN::keyOnAllowList @ fffffe000a5d1b58 ---
+
+/* AppleNVMeEAN::keyOnAllowList(unsigned int) */
+
+bool __thiscall AppleNVMeEAN::keyOnAllowList(AppleNVMeEAN *this,uint param_1)
+
+{
+  uint *puVar1;
+  bool bVar2;
+  long lVar3;
+  
+  lVar3 = 0;
+  do {
+    puVar1 = (uint *)((long)&allowListKeys + lVar3);
+    if (param_1 == *puVar1) break;
+    bVar2 = lVar3 != 0x210;
+    lVar3 = lVar3 + 0xc;
+  } while (bVar2);
+  return param_1 == *puVar1;
+}
+
+
+
+--- AppleNVMeEAN::newUserClient @ fffffe000a5d1eb4 ---
+
+/* AppleNVMeEAN::newUserClient(task*, void*, unsigned int, OSDictionary*, IOUserClient**) */
+
+undefined8 __thiscall
+AppleNVMeEAN::newUserClient
+          (AppleNVMeEAN *this,task *param_1,void *param_2,uint param_3,OSDictionary *param_4,
+          IOUserClient **param_5)
+
+{
+  task *ptVar1;
+  ulong uVar2;
+  uint uVar3;
+  uint uVar4;
+  OSDictionary *pOVar5;
+  OSDictionary *pOVar6;
+  OSDictionary *pOVar7;
+  undefined1 auVar8 [16];
+  
+  uVar4 = (uint)param_2;
+  pOVar5 = (OSDictionary *)(ulong)param_3;
+  pOVar6 = pOVar5;
+  pOVar7 = param_4;
+  uVar3 = uVar4;
+  auVar8 = func_0xfffffe000bbb3454();
+  if (auVar8._0_4_ == 0) {
+    auVar8 = (**(code **)(*AppleNVMeEANUC::metaClass + 0xa8))();
+    ptVar1 = auVar8._0_8_;
+    if (ptVar1 == (task *)0x0) {
+      newUserClient((task *)0x0,auVar8._8_8_,uVar3,pOVar6,(IOUserClient **)pOVar7);
+    }
+    else {
+      auVar8 = (**(code **)(*(long *)ptVar1 + 0x910))(ptVar1,param_1);
+      if (((ulong)auVar8._0_8_ & 1) == 0) {
+        newUserClient(auVar8._0_8_,auVar8._8_8_,uVar4,pOVar5,(IOUserClient **)param_4);
+      }
+      else {
+        auVar8 = (**(code **)(*(long *)ptVar1 + 0x6a0))(ptVar1,this);
+        if (((ulong)auVar8._0_8_ & 1) == 0) {
+          newUserClient(auVar8._0_8_,auVar8._8_8_,uVar4,pOVar5,(IOUserClient **)param_4);
+        }
+        else {
+          uVar2 = (**(code **)(*(long *)ptVar1 + 0x5f0))(ptVar1,this);
+          if ((uVar2 & 1) != 0) {
+            *param_5 = (IOUserClient *)ptVar1;
+            return 0;
+          }
+          newUserClient(ptVar1,(void *)((ulong)ptVar1 & 0xffffffffffff | 0xcda1000000000000),
+                        (uint)this,pOVar5,(IOUserClient **)param_4);
+        }
+      }
+      (**(code **)(*(long *)ptVar1 + 0x28))(ptVar1);
+    }
+  }
+  else {
+    newUserClient(auVar8._0_8_,auVar8._8_8_,uVar3,pOVar6,(IOUserClient **)pOVar7);
+  }
+  return 0xe00002be;
+}
+
+
+
+--- AppleNVMeEAN::eanGetSize @ fffffe000a600fcc ---
+
+/* AppleNVMeEAN::eanGetSize(unsigned int) */
+
+undefined4 __thiscall AppleNVMeEAN::eanGetSize(AppleNVMeEAN *this,uint param_1)
+
+{
+  uint *puVar1;
+  uint uVar2;
+  bool bVar3;
+  int iVar4;
+  long lVar5;
+  ulong uVar6;
+  undefined4 *puVar7;
+  undefined4 uVar8;
+  
+  func_0xfffffe000b417230(*(undefined8 *)(this + 0xa0));
+  if (((byte)this[0xb8] & 1) == 0) {
+    ::_OUTLINED_FUNCTION_4();
+  }
+  else {
+    if (((byte)this[0xd0] & 1) == 0) {
+      lVar5 = 0;
+      do {
+        puVar1 = (uint *)((long)&allowListKeys + lVar5);
+        if (param_1 == *puVar1) break;
+        bVar3 = lVar5 != 0x210;
+        lVar5 = lVar5 + 0xc;
+      } while (bVar3);
+      if (param_1 != *puVar1) {
+        _OUTLINED_FUNCTION_0();
+        _IONVMeDebugAssert();
+        func_0xfffffe000bb86ffc
+                  (
+                  "%s::%d:Key = %c%c%c%c ( 0x%x ) is not on the allow list. To access EAN with key file a radar\n"
+                  );
+        goto LAB_fffffe000a601068;
+      }
+    }
+    iVar4 = readHeader(this);
+    if (iVar4 == 0) {
+      uVar2 = *(uint *)(*(long *)(this + 200) + 8);
+      uVar6 = (ulong)uVar2;
+      if (uVar2 != 0) {
+        puVar7 = (undefined4 *)(*(long *)(this + 200) + 500);
+        do {
+          if (puVar7[-2] == param_1) {
+            uVar8 = *puVar7;
+            goto LAB_fffffe000a601074;
+          }
+          puVar7 = puVar7 + 6;
+          uVar6 = uVar6 - 1;
+        } while (uVar6 != 0);
+      }
+      goto LAB_fffffe000a601068;
+    }
+    ::_OUTLINED_FUNCTION_2();
+  }
+  _IONVMeDebugAssert();
+LAB_fffffe000a601068:
+  uVar8 = 0;
+LAB_fffffe000a601074:
+  func_0xfffffe000b41862c(*(undefined8 *)(this + 0xa0));
+  return uVar8;
+}
+
+
+
+--- AppleNVMeEAN::addImage @ fffffe000a601688 ---
+
+/* AppleNVMeEAN::addImage(unsigned int, IOMemoryDescriptor*, unsigned int, unsigned int) [clone
+   .cold.1] */
+
+void AppleNVMeEAN::addImage(uint param_1,IOMemoryDescriptor *param_2,uint param_3,uint param_4)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1,param_2,param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::addImage @ fffffe000a6016a4 ---
+
+/* AppleNVMeEAN::addImage(unsigned int, IOMemoryDescriptor*, unsigned int, unsigned int) [clone
+   .cold.2] */
+
+void AppleNVMeEAN::addImage(uint param_1,IOMemoryDescriptor *param_2,uint param_3,uint param_4)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != bufferMap )",param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::addImage @ fffffe000a6016d4 ---
+
+/* AppleNVMeEAN::addImage(unsigned int, IOMemoryDescriptor*, unsigned int, unsigned int) [clone
+   .cold.3] */
+
+void AppleNVMeEAN::addImage(uint param_1,IOMemoryDescriptor *param_2,uint param_3,uint param_4)
+
+{
+  _OUTLINED_FUNCTION_8
+            ("AppleNVMe","( ( fHeader->imageCount + 1 ) <= EAN_MAX_IMAGE_COUNT )",param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::addImage @ fffffe000a601704 ---
+
+/* AppleNVMeEAN::addImage(unsigned int, IOMemoryDescriptor*, unsigned int, unsigned int) [clone
+   .cold.4] */
+
+void AppleNVMeEAN::addImage(uint param_1,IOMemoryDescriptor *param_2,uint param_3,uint param_4)
+
+{
+  _OUTLINED_FUNCTION_8
+            ("AppleNVMe","( ( fHeader->totalBytesWritten + inImageSize ) <= fHeader->totalSize )",
+             param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::updateImage @ fffffe000a601734 ---
+
+/* AppleNVMeEAN::updateImage(unsigned int, unsigned int, IOMemoryDescriptor*, unsigned int) [clone
+   .cold.1] */
+
+void AppleNVMeEAN::updateImage(uint param_1,uint param_2,IOMemoryDescriptor *param_3,uint param_4)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1,param_2,param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::updateImage @ fffffe000a601750 ---
+
+/* AppleNVMeEAN::updateImage(unsigned int, unsigned int, IOMemoryDescriptor*, unsigned int) [clone
+   .cold.2] */
+
+void AppleNVMeEAN::updateImage(uint param_1,uint param_2,IOMemoryDescriptor *param_3,uint param_4)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1,param_2,param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::updateImage @ fffffe000a60176c ---
+
+/* AppleNVMeEAN::updateImage(unsigned int, unsigned int, IOMemoryDescriptor*, unsigned int) [clone
+   .cold.3] */
+
+void AppleNVMeEAN::updateImage(uint param_1,uint param_2,IOMemoryDescriptor *param_3,uint param_4)
+
+{
+  _OUTLINED_FUNCTION_8
+            ("AppleNVMe",
+             "( ( fHeader->totalBytesWritten + ( size_t ) ( inImageSize - fHeader->image[inImageIndex].imageSize ) ) <= fHeader->totalSize )"
+             ,param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::updateImage @ fffffe000a60179c ---
+
+/* AppleNVMeEAN::updateImage(unsigned int, unsigned int, IOMemoryDescriptor*, unsigned int) [clone
+   .cold.4] */
+
+void AppleNVMeEAN::updateImage(uint param_1,uint param_2,IOMemoryDescriptor *param_3,uint param_4)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1,param_2,param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::updateImage @ fffffe000a6017b8 ---
+
+/* AppleNVMeEAN::updateImage(unsigned int, unsigned int, IOMemoryDescriptor*, unsigned int) [clone
+   .cold.5] */
+
+void AppleNVMeEAN::updateImage(uint param_1,uint param_2,IOMemoryDescriptor *param_3,uint param_4)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != bufferMap )",param_3,param_4);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a6018c4 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.1] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  ::_OUTLINED_FUNCTION_4(param_1,param_2,param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a6018e0 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.2] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( ( inImageSize % NVME_PAGE_SIZE ) == 0 )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601910 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.3] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_0(param_1,param_2,param_3);
+  _IONVMeDebugAssert();
+  ::_OUTLINED_FUNCTION_1();
+  _OUTLINED_FUNCTION_7();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601960 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.4] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1,param_2,param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a60197c ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.5] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_8
+            ("AppleNVMe","( inImageSize == fHeader->image[imageIndex].imageSize )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a6019ac ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.6] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1,param_2,param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a6019c8 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.7] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _IONVMeDebugAssert("AppleNVMe","( imageCRC32 == fHeader->image[imageIndex].checksum )","Exit",0,
+                     "/AppleInternal/Library/BuildRoots/4~CLdcugAiVtdqFEQllxAz2WmE_nBrdyszTIiml-o/Library/Caches/com.apple.xbs/TemporaryDirectory.38cPqq/Sources/IONVMeFamily/Embedded/AppleNVMeEAN.cpp"
+                     ,0x21c,0);
+  ::_OUTLINED_FUNCTION_1();
+  func_0xfffffe000bb86ffc("%s::%d:Image checksum failed for Key = %c%c%c%c ( 0x%x )\n");
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601a44 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.8] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != bufferMap )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601a74 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.9] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_5(param_1,param_2,param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601a90 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.10] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != inImageSize )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601ac0 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.11] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_8
+            ("AppleNVMe","( ( inImage->getDirection ( ) & kIODirectionIn ) != 0 )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eanRead @ fffffe000a601af0 ---
+
+/* AppleNVMeEAN::eanRead(unsigned int, IOMemoryDescriptor*, unsigned int) [clone .cold.12] */
+
+void AppleNVMeEAN::eanRead(uint param_1,IOMemoryDescriptor *param_2,uint param_3)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != inImage )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601be0 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.1] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  ::_OUTLINED_FUNCTION_2(param_1);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601bfc ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.2] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_12(param_1);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601c18 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.3] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_6(param_1);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601c34 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.4] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_6(param_1);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601c50 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.5] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != buffer )");
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601c80 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.6] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_14("AppleNVMe","( ( unmapOffset % NVME_PAGE_SIZE ) == 0 )","CompleteBuffer");
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601cb8 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.7] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_14("AppleNVMe","( ( unmapSize % NVME_PAGE_SIZE ) == 0 )","CompleteBuffer");
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601cf0 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.8] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_6(param_1);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601d0c ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.9] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_6(param_1);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601d28 ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.10] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  SetPreventPolledIO((AppleNVMeEAN *)(ulong)param_1,true);
+  func_0xfffffe000bcf8114("nvme: \"EAN verifyImages() failed during eraseImage()\\n\" @%s:%d");
+  return;
+}
+
+
+
+--- AppleNVMeEAN::eraseImage @ fffffe000a601d5c ---
+
+/* AppleNVMeEAN::eraseImage(unsigned int) [clone .cold.11] */
+
+void AppleNVMeEAN::eraseImage(uint param_1)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != verifyHeader )");
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::newUserClient @ fffffe000a602118 ---
+
+/* AppleNVMeEAN::newUserClient(task*, void*, unsigned int, OSDictionary*, IOUserClient**) [clone
+   .cold.1] */
+
+void AppleNVMeEAN::newUserClient
+               (task *param_1,void *param_2,uint param_3,OSDictionary *param_4,
+               IOUserClient **param_5)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1 = _OUTLINED_FUNCTION_8();
+  _OUTLINED_FUNCTION_14(auVar1._0_8_,auVar1._8_8_,"ReleaseUserClient");
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::newUserClient @ fffffe000a602150 ---
+
+/* AppleNVMeEAN::newUserClient(task*, void*, unsigned int, OSDictionary*, IOUserClient**) [clone
+   .cold.2] */
+
+void AppleNVMeEAN::newUserClient
+               (task *param_1,void *param_2,uint param_3,OSDictionary *param_4,
+               IOUserClient **param_5)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1 = _OUTLINED_FUNCTION_8();
+  _OUTLINED_FUNCTION_14(auVar1._0_8_,auVar1._8_8_,"ReleaseUserClient");
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::newUserClient @ fffffe000a602188 ---
+
+/* WARNING: Removing unreachable block (ram,0xfffffe000a6021e0) */
+/* AppleNVMeEAN::newUserClient(task*, void*, unsigned int, OSDictionary*, IOUserClient**) [clone
+   .cold.3] */
+
+void AppleNVMeEAN::newUserClient
+               (task *param_1,void *param_2,uint param_3,OSDictionary *param_4,
+               IOUserClient **param_5)
+
+{
+  code *pcVar1;
+  ulong unaff_x30;
+  undefined1 auVar2 [16];
+  
+  auVar2 = _OUTLINED_FUNCTION_8();
+  _OUTLINED_FUNCTION_14(auVar2._0_8_,auVar2._8_8_,"DetachUserClient");
+  _IONVMeDebugAssert();
+  if (((unaff_x30 ^ unaff_x30 << 1) >> 0x3e & 1) == 0) {
+                    /* WARNING: Could not recover jumptable at 0xfffffe000a602218. Too many branches
+                        */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(*(long *)param_1 + 0x6a8))(param_1,param_3,*(long *)param_1 + 0x6a8);
+    return;
+  }
+                    /* WARNING: Does not return */
+  pcVar1 = (code *)SoftwareBreakpoint(0xc471,0xfffffe000a602210);
+  (*pcVar1)();
+}
+
+
+
+--- AppleNVMeEAN::newUserClient @ fffffe000a60221c ---
+
+/* AppleNVMeEAN::newUserClient(task*, void*, unsigned int, OSDictionary*, IOUserClient**) [clone
+   .cold.4] */
+
+void AppleNVMeEAN::newUserClient
+               (task *param_1,void *param_2,uint param_3,OSDictionary *param_4,
+               IOUserClient **param_5)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","( 0 != client )",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+--- AppleNVMeEAN::newUserClient @ fffffe000a60224c ---
+
+/* AppleNVMeEAN::newUserClient(task*, void*, unsigned int, OSDictionary*, IOUserClient**) [clone
+   .cold.5] */
+
+void AppleNVMeEAN::newUserClient
+               (task *param_1,void *param_2,uint param_3,OSDictionary *param_4,
+               IOUserClient **param_5)
+
+{
+  _OUTLINED_FUNCTION_8("AppleNVMe","isInactive ( ) == false",param_3);
+  ::_OUTLINED_FUNCTION_3();
+  return;
+}
+
+
+
+
+========================================
+SECTION 7: initWithTask (Connection-time checks)
+========================================
+
+*** initWithTask - where connection-time entitlement checks typically happen ***
+
+/* AppleNVMeEANUC::initWithTask(task*, void*, unsigned int, OSDictionary*) */
+
+task * AppleNVMeEANUC::initWithTask(task *param_1,void *param_2,uint param_3,OSDictionary *param_4)
+
+{
+  int iVar1;
+  task *ptVar2;
+  undefined8 uVar3;
+  long *plVar4;
+  uint uVar5;
+  OSDictionary *pOVar6;
+  undefined1 auVar7 [16];
+  
+  pOVar6 = param_4;
+  uVar5 = param_3;
+  auVar7 = (**(code **)(PTR_DAT_fffffe00083bea88 + 0x920))();
+  ptVar2 = auVar7._0_8_;
+  if (((ulong)ptVar2 & 1) == 0) {
+    initWithTask(ptVar2,auVar7._8_8_,uVar5,pOVar6);
+  }
+  else {
+    uVar3 = func_0xfffffe000b450d44();
+    plVar4 = (long *)func_0xfffffe000bc33a5c(uVar3,"com.apple.AppleNVMeEAN.allow");
+    if (plVar4 != (long *)0x0) {
+      if (plVar4 == (long *)**(long **)PTR_DAT_fffffe00083beb08) {
+        param_1[0xed] = (task)0x1;
+      }
+      else {
+        func_0xfffffe000bb86ffc("%s::%d:NVMe EAN entitlement value bad\n");
+      }
+      (**(code **)(*plVar4 + 0x28))(plVar4);
+    }
+    iVar1 = func_0xfffffe000bc332a4(param_3,"root");
+    param_1[0xee] = (task)(iVar1 == 0);
+    *(void **)(param_1 + 0xe0) = param_2;
+    *(int *)(param_1 + 0xe8) = (int)param_4;
+  }
+  return ptVar2;
+}
+
+
+*** initWithTask - where connection-time entitlement checks typically happen ***
+
+/* AppleNVMeEANUC::initWithTask(task*, void*, unsigned int, OSDictionary*) [clone .cold.1] */
+
+void AppleNVMeEANUC::initWithTask(task *param_1,void *param_2,uint param_3,OSDictionary *param_4)
+
+{
+  ::_OUTLINED_FUNCTION_3("AppleNVMe","result",param_3);
+  ::_OUTLINED_FUNCTION_2();
+  return;
+}
+
+
+
+========================================
+SECTION 8: start() function
+========================================
+
+
+========================================
+SECTION 9: externalMethod Raw Analysis
+========================================
+
+externalMethod entry: fffffe000a5d2854
+  fffffe000a5d2854: pacibsp
+  fffffe000a5d2858: stp x24,x23,[sp, #-0x40]!
+  fffffe000a5d285c: stp x22,x21,[sp, #0x10]
+  fffffe000a5d2860: stp x20,x19,[sp, #0x20]
+  fffffe000a5d2864: stp x29,x30,[sp, #0x30]
+  fffffe000a5d2868: add x29,sp,#0x30
+  fffffe000a5d286c: mov x21,x2
+  fffffe000a5d2870: mov x20,x0
+  fffffe000a5d2874: ldr w9,[x0, #0xe8]
+  fffffe000a5d2878: mov w8,#0x4e52
+  fffffe000a5d287c: movk w8,#0x4541, LSL #16
+  fffffe000a5d2880: cmp w9,w8
+  fffffe000a5d2884: b.ne 0xfffffe000a5d2894
+  fffffe000a5d2888: ldrb w8,[x20, #0xee]
+  fffffe000a5d288c: eor w10,w8,#0x1
+  fffffe000a5d2890: b 0xfffffe000a5d2898
+  fffffe000a5d2894: mov w10,#0x0
+  fffffe000a5d2898: cmp w1,#0xa
+  fffffe000a5d289c: b.cs 0xfffffe000a5d2c58
+  fffffe000a5d28a0: ldr x8,[x20, #0xd8]
+  fffffe000a5d28a4: cbz x8,0xfffffe000a5d2c68
+  fffffe000a5d28a8: mov w19,#0x2c2
+  fffffe000a5d28ac: movk w19,#0xe000, LSL #16
+  fffffe000a5d28b0: cbz x21,0xfffffe000a5d2c78
+  fffffe000a5d28b4: ldrb w11,[x20, #0xec]
+  fffffe000a5d28b8: tbnz w11,#0x0,0xfffffe000a5d2c80
+  fffffe000a5d28bc: ldrb w11,[x20, #0xed]
+  fffffe000a5d28c0: tbz w11,#0x0,0xfffffe000a5d2c8c
+  fffffe000a5d28c4: cmp w1,#0x9
+  fffffe000a5d28c8: b.hi 0xfffffe000a5d2d3c
+  fffffe000a5d28cc: mov w16,w1
+  fffffe000a5d28d0: cmp x16,#0x9
+  fffffe000a5d28d4: csneg x16,x16,xzr,ls
+  fffffe000a5d28d8: adrp x17,-0x1fff5a2e000
+  fffffe000a5d28dc: add x17,x17,#0xd40
+  fffffe000a5d28e0: ldrsw x16,[x17, x16, LSL #0x2]
+  fffffe000a5d28e4: adr x17,-0x1fff5a2d71c
+  fffffe000a5d28e8: add x16,x17,x16
+  fffffe000a5d28ec: br x16
+  fffffe000a5d2c14: mov x0,x19
+  fffffe000a5d2c18: ldp x29,x30,[sp, #0x30]
+  fffffe000a5d2c1c: ldp x20,x19,[sp, #0x20]
+  fffffe000a5d2c20: ldp x22,x21,[sp, #0x10]
+  fffffe000a5d2c24: ldp x24,x23,[sp], #0x40
+  fffffe000a5d2c28: retab
+  fffffe000a5d2c58: mov w19,#0x2c2
+  fffffe000a5d2c5c: movk w19,#0xe000, LSL #16
+  fffffe000a5d2c60: bl 0xfffffe000a602830
+  fffffe000a5d2c64: b 0xfffffe000a5d2c14
+  fffffe000a5d2c68: mov w19,#0x2c2
+  fffffe000a5d2c6c: movk w19,#0xe000, LSL #16
+  fffffe000a5d2c70: bl 0xfffffe000a602800
+  fffffe000a5d2c74: b 0xfffffe000a5d2c14
+  fffffe000a5d2c78: bl 0xfffffe000a6027d0
+  fffffe000a5d2c7c: b 0xfffffe000a5d2c14
+  fffffe000a5d2c80: bl 0xfffffe000a6023cc
+  fffffe000a5d2c84: add w19,w19,#0x15
+  fffffe000a5d2c88: b 0xfffffe000a5d2c14
+  fffffe000a5d2c8c: add w19,w19,#0x20
+  fffffe000a5d2c90: b 0xfffffe000a5d2c14
+  fffffe000a5d2d3c: brk #0x1
+externalMethod entry: fffffe000a6023cc
+  fffffe000a6023cc: bti c
+  fffffe000a6023d0: adrp x0,-0x1fff86aa000
+  fffffe000a6023d4: add x0,x0,#0x3a7
+  fffffe000a6023d8: adrp x1,-0x1fff86a8000
+  fffffe000a6023dc: add x1,x1,#0x807
+  fffffe000a6023e0: pacibsp
+  fffffe000a6023e4: mov x5,x30
+  fffffe000a6023e8: bl 0xfffffe000a5d2eb0
+  fffffe000a6023ec: mov x30,x5
+  fffffe000a6023f0: autibsp
+  fffffe000a6023f4: mov w5,#0xec
+  fffffe000a6023f8: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6023fc
+  fffffe000a6023fc: pacibsp
+  fffffe000a602400: mov x5,x30
+  fffffe000a602404: bl 0xfffffe000a5d2e60
+  fffffe000a602408: mov x30,x5
+  fffffe000a60240c: autibsp
+  fffffe000a602410: mov w5,#0x1a9
+  fffffe000a602414: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602418
+  fffffe000a602418: bti c
+  fffffe000a60241c: adrp x0,-0x1fff86aa000
+  fffffe000a602420: add x0,x0,#0x3a7
+  fffffe000a602424: adrp x1,-0x1fff86a0000
+  fffffe000a602428: add x1,x1,#0xfd
+  fffffe000a60242c: pacibsp
+  fffffe000a602430: mov x5,x30
+  fffffe000a602434: bl 0xfffffe000a5d2eb0
+  fffffe000a602438: mov x30,x5
+  fffffe000a60243c: autibsp
+  fffffe000a602440: mov w5,#0x193
+  fffffe000a602444: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602448
+  fffffe000a602448: pacibsp
+  fffffe000a60244c: mov x5,x30
+  fffffe000a602450: bl 0xfffffe000a5d2e60
+  fffffe000a602454: mov x30,x5
+  fffffe000a602458: autibsp
+  fffffe000a60245c: mov w5,#0x1a0
+  fffffe000a602460: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602464
+  fffffe000a602464: bti c
+  fffffe000a602468: adrp x0,-0x1fff86aa000
+  fffffe000a60246c: add x0,x0,#0x3a7
+  fffffe000a602470: adrp x1,-0x1fff86a0000
+  fffffe000a602474: add x1,x1,#0x119
+  fffffe000a602478: pacibsp
+  fffffe000a60247c: mov x5,x30
+  fffffe000a602480: bl 0xfffffe000a5d2eb0
+  fffffe000a602484: mov x30,x5
+  fffffe000a602488: autibsp
+  fffffe000a60248c: mov w5,#0x19d
+  fffffe000a602490: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602494
+  fffffe000a602494: bti c
+  fffffe000a602498: adrp x0,-0x1fff86aa000
+  fffffe000a60249c: add x0,x0,#0x3a7
+  fffffe000a6024a0: adrp x1,-0x1fff86a0000
+  fffffe000a6024a4: add x1,x1,#0xaf
+  fffffe000a6024a8: pacibsp
+  fffffe000a6024ac: mov x5,x30
+  fffffe000a6024b0: bl 0xfffffe000a5d2eb0
+  fffffe000a6024b4: mov x30,x5
+  fffffe000a6024b8: autibsp
+  fffffe000a6024bc: mov w5,#0x19a
+  fffffe000a6024c0: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6024c4
+  fffffe000a6024c4: pacibsp
+  fffffe000a6024c8: mov x5,x30
+  fffffe000a6024cc: bl 0xfffffe000a5d2e60
+  fffffe000a6024d0: mov x30,x5
+  fffffe000a6024d4: autibsp
+  fffffe000a6024d8: mov w5,#0x17b
+  fffffe000a6024dc: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6024e0
+  fffffe000a6024e0: bti c
+  fffffe000a6024e4: adrp x0,-0x1fff86aa000
+  fffffe000a6024e8: add x0,x0,#0x3a7
+  fffffe000a6024ec: adrp x1,-0x1fff86a0000
+  fffffe000a6024f0: add x1,x1,#0xc4
+  fffffe000a6024f4: pacibsp
+  fffffe000a6024f8: mov x5,x30
+  fffffe000a6024fc: bl 0xfffffe000a5d2eb0
+  fffffe000a602500: mov x30,x5
+  fffffe000a602504: autibsp
+  fffffe000a602508: mov w5,#0x175
+  fffffe000a60250c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602510
+  fffffe000a602510: bti c
+  fffffe000a602514: adrp x0,-0x1fff86aa000
+  fffffe000a602518: add x0,x0,#0x3a7
+  fffffe000a60251c: adrp x1,-0x1fff86a0000
+  fffffe000a602520: add x1,x1,#0x40
+  fffffe000a602524: pacibsp
+  fffffe000a602528: mov x5,x30
+  fffffe000a60252c: bl 0xfffffe000a5d2eb0
+  fffffe000a602530: mov x30,x5
+  fffffe000a602534: autibsp
+  fffffe000a602538: mov w5,#0x170
+  fffffe000a60253c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602540
+  fffffe000a602540: pacibsp
+  fffffe000a602544: mov x5,x30
+  fffffe000a602548: bl 0xfffffe000a5d2e88
+  fffffe000a60254c: mov x30,x5
+  fffffe000a602550: autibsp
+  fffffe000a602554: mov w5,#0x165
+  fffffe000a602558: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a60255c
+  fffffe000a60255c: pacibsp
+  fffffe000a602560: mov x5,x30
+  fffffe000a602564: bl 0xfffffe000a5d2e60
+  fffffe000a602568: mov x30,x5
+  fffffe000a60256c: autibsp
+  fffffe000a602570: mov w5,#0x15d
+  fffffe000a602574: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602578
+  fffffe000a602578: bti c
+  fffffe000a60257c: adrp x0,-0x1fff86aa000
+  fffffe000a602580: add x0,x0,#0x3a7
+  fffffe000a602584: adrp x1,-0x1fff86a0000
+  fffffe000a602588: add x1,x1,#0x40
+  fffffe000a60258c: pacibsp
+  fffffe000a602590: mov x5,x30
+  fffffe000a602594: bl 0xfffffe000a5d2eb0
+  fffffe000a602598: mov x30,x5
+  fffffe000a60259c: autibsp
+  fffffe000a6025a0: mov w5,#0x158
+  fffffe000a6025a4: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6025a8
+  fffffe000a6025a8: pacibsp
+  fffffe000a6025ac: mov x5,x30
+  fffffe000a6025b0: bl 0xfffffe000a5d2e88
+  fffffe000a6025b4: mov x30,x5
+  fffffe000a6025b8: autibsp
+  fffffe000a6025bc: mov w5,#0x14e
+  fffffe000a6025c0: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6025c4
+  fffffe000a6025c4: bti c
+  fffffe000a6025c8: adrp x0,-0x1fff86aa000
+  fffffe000a6025cc: add x0,x0,#0x3a7
+  fffffe000a6025d0: adrp x1,-0x1fff86a0000
+  fffffe000a6025d4: add x1,x1,#0x24
+  fffffe000a6025d8: pacibsp
+  fffffe000a6025dc: mov x5,x30
+  fffffe000a6025e0: bl 0xfffffe000a5d2eb0
+  fffffe000a6025e4: mov x30,x5
+  fffffe000a6025e8: autibsp
+  fffffe000a6025ec: mov w5,#0x139
+  fffffe000a6025f0: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6025f4
+  fffffe000a6025f4: bti c
+  fffffe000a6025f8: adrp x0,-0x1fff86aa000
+  fffffe000a6025fc: add x0,x0,#0x3a7
+  fffffe000a602600: adrp x1,-0x1fff86a0000
+  fffffe000a602604: add x1,x1,#0x8b
+  fffffe000a602608: pacibsp
+  fffffe000a60260c: mov x5,x30
+  fffffe000a602610: bl 0xfffffe000a5d2eb0
+  fffffe000a602614: mov x30,x5
+  fffffe000a602618: autibsp
+  fffffe000a60261c: mov w5,#0x140
+  fffffe000a602620: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602624
+  fffffe000a602624: pacibsp
+  fffffe000a602628: mov x5,x30
+  fffffe000a60262c: bl 0xfffffe000a5d2e60
+  fffffe000a602630: mov x30,x5
+  fffffe000a602634: autibsp
+  fffffe000a602638: mov w5,#0x146
+  fffffe000a60263c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602640
+  fffffe000a602640: bti c
+  fffffe000a602644: adrp x0,-0x1fff86aa000
+  fffffe000a602648: add x0,x0,#0x3a7
+  fffffe000a60264c: adrp x1,-0x1fff86a0000
+  fffffe000a602650: add x1,x1,#0xaf
+  fffffe000a602654: pacibsp
+  fffffe000a602658: mov x5,x30
+  fffffe000a60265c: bl 0xfffffe000a5d2eb0
+  fffffe000a602660: mov x30,x5
+  fffffe000a602664: autibsp
+  fffffe000a602668: mov w5,#0x143
+  fffffe000a60266c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602670
+  fffffe000a602670: bti c
+  fffffe000a602674: adrp x0,-0x1fff86aa000
+  fffffe000a602678: add x0,x0,#0x3a7
+  fffffe000a60267c: adrp x1,-0x1fff86a0000
+  fffffe000a602680: add x1,x1,#0x24
+  fffffe000a602684: pacibsp
+  fffffe000a602688: mov x5,x30
+  fffffe000a60268c: bl 0xfffffe000a5d2eb0
+  fffffe000a602690: mov x30,x5
+  fffffe000a602694: autibsp
+  fffffe000a602698: mov w5,#0x10a
+  fffffe000a60269c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6026a0
+  fffffe000a6026a0: bti c
+  fffffe000a6026a4: adrp x0,-0x1fff86aa000
+  fffffe000a6026a8: add x0,x0,#0x3a7
+  fffffe000a6026ac: adrp x1,-0x1fff86a0000
+  fffffe000a6026b0: add x1,x1,#0x8b
+  fffffe000a6026b4: pacibsp
+  fffffe000a6026b8: mov x5,x30
+  fffffe000a6026bc: bl 0xfffffe000a5d2eb0
+  fffffe000a6026c0: mov x30,x5
+  fffffe000a6026c4: autibsp
+  fffffe000a6026c8: mov w5,#0x11b
+  fffffe000a6026cc: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6026d0
+  fffffe000a6026d0: pacibsp
+  fffffe000a6026d4: mov x5,x30
+  fffffe000a6026d8: bl 0xfffffe000a5d2e60
+  fffffe000a6026dc: mov x30,x5
+  fffffe000a6026e0: autibsp
+  fffffe000a6026e4: mov w5,#0x121
+  fffffe000a6026e8: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6026ec
+  fffffe000a6026ec: bti c
+  fffffe000a6026f0: adrp x0,-0x1fff86aa000
+  fffffe000a6026f4: add x0,x0,#0x3a7
+  fffffe000a6026f8: adrp x1,-0x1fff86a0000
+  fffffe000a6026fc: add x1,x1,#0xaf
+  fffffe000a602700: pacibsp
+  fffffe000a602704: mov x5,x30
+  fffffe000a602708: bl 0xfffffe000a5d2eb0
+  fffffe000a60270c: mov x30,x5
+  fffffe000a602710: autibsp
+  fffffe000a602714: mov w5,#0x11e
+  fffffe000a602718: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a60271c
+  fffffe000a60271c: bti c
+  fffffe000a602720: adrp x0,-0x1fff86aa000
+  fffffe000a602724: add x0,x0,#0x3a7
+  fffffe000a602728: adrp x1,-0x1fff86a0000
+  fffffe000a60272c: add x1,x1,#0x78
+  fffffe000a602730: pacibsp
+  fffffe000a602734: mov x5,x30
+  fffffe000a602738: bl 0xfffffe000a5d2eb0
+  fffffe000a60273c: mov x30,x5
+  fffffe000a602740: autibsp
+  fffffe000a602744: mov w5,#0x11a
+  fffffe000a602748: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a60274c
+  fffffe000a60274c: bti c
+  fffffe000a602750: adrp x0,-0x1fff86aa000
+  fffffe000a602754: add x0,x0,#0x3a7
+  fffffe000a602758: adrp x1,-0x1fff86a0000
+  fffffe000a60275c: add x1,x1,#0x40
+  fffffe000a602760: pacibsp
+  fffffe000a602764: mov x5,x30
+  fffffe000a602768: bl 0xfffffe000a5d2eb0
+  fffffe000a60276c: mov x30,x5
+  fffffe000a602770: autibsp
+  fffffe000a602774: mov w5,#0x116
+  fffffe000a602778: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a60277c
+  fffffe000a60277c: pacibsp
+  fffffe000a602780: mov x5,x30
+  fffffe000a602784: bl 0xfffffe000a5d2e88
+  fffffe000a602788: mov x30,x5
+  fffffe000a60278c: autibsp
+  fffffe000a602790: mov w5,#0x109
+  fffffe000a602794: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602798
+  fffffe000a602798: pacibsp
+  fffffe000a60279c: mov x5,x30
+  fffffe000a6027a0: bl 0xfffffe000a5d2e60
+  fffffe000a6027a4: mov x30,x5
+  fffffe000a6027a8: autibsp
+  fffffe000a6027ac: mov w5,#0x101
+  fffffe000a6027b0: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6027b4
+  fffffe000a6027b4: pacibsp
+  fffffe000a6027b8: mov x5,x30
+  fffffe000a6027bc: bl 0xfffffe000a5d2e88
+  fffffe000a6027c0: mov x30,x5
+  fffffe000a6027c4: autibsp
+  fffffe000a6027c8: mov w5,#0xfe
+  fffffe000a6027cc: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a6027d0
+  fffffe000a6027d0: bti c
+  fffffe000a6027d4: adrp x0,-0x1fff86aa000
+  fffffe000a6027d8: add x0,x0,#0x3a7
+  fffffe000a6027dc: adrp x1,-0x1fff86a6000
+  fffffe000a6027e0: add x1,x1,#0x3e3
+  fffffe000a6027e4: pacibsp
+  fffffe000a6027e8: mov x5,x30
+  fffffe000a6027ec: bl 0xfffffe000a5d2eb0
+  fffffe000a6027f0: mov x30,x5
+  fffffe000a6027f4: autibsp
+  fffffe000a6027f8: mov w5,#0xeb
+  fffffe000a6027fc: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602800
+  fffffe000a602800: bti c
+  fffffe000a602804: adrp x0,-0x1fff86aa000
+  fffffe000a602808: add x0,x0,#0x3a7
+  fffffe000a60280c: adrp x1,-0x1fff86a6000
+  fffffe000a602810: add x1,x1,#0x3d0
+  fffffe000a602814: pacibsp
+  fffffe000a602818: mov x5,x30
+  fffffe000a60281c: bl 0xfffffe000a5d2eb0
+  fffffe000a602820: mov x30,x5
+  fffffe000a602824: autibsp
+  fffffe000a602828: mov w5,#0xea
+  fffffe000a60282c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602830
+  fffffe000a602830: bti c
+  fffffe000a602834: adrp x0,-0x1fff86aa000
+  fffffe000a602838: add x0,x0,#0x3a7
+  fffffe000a60283c: adrp x1,-0x1fff86a1000
+  fffffe000a602840: add x1,x1,#0xfdf
+  fffffe000a602844: pacibsp
+  fffffe000a602848: mov x5,x30
+  fffffe000a60284c: bl 0xfffffe000a5d2eb0
+  fffffe000a602850: mov x30,x5
+  fffffe000a602854: autibsp
+  fffffe000a602858: mov w5,#0xe9
+  fffffe000a60285c: b 0xfffffe000a5b54f4
+externalMethod entry: fffffe000a602860
+  fffffe000a602860: pacibsp
+  fffffe000a602864: stp x20,x19,[sp, #-0x20]!
+  fffffe000a602868: stp x29,x30,[sp, #0x10]
+  fffffe000a60286c: add x29,sp,#0x10
+  fffffe000a602870: bl 0xfffffe000a5d2ec8
+  fffffe000a602874: bl 0xfffffe000a600fcc
+  fffffe000a602878: mov w8,w0
+  fffffe000a60287c: ldr x9,[x19, #0x48]
+  fffffe000a602880: str x8,[x9]
+  fffffe000a602884: ldp x29,x30,[sp, #0x10]
+  fffffe000a602888: ldp x20,x19,[sp], #0x20
+  fffffe000a60288c: retab
+externalMethod entry: fffffe000a602890
+  fffffe000a602890: pacibsp
+  fffffe000a602894: stp x20,x19,[sp, #-0x20]!
+  fffffe000a602898: stp x29,x30,[sp, #0x10]
+  fffffe000a60289c: add x29,sp,#0x10
+  fffffe000a6028a0: bl 0xfffffe000a5d2ec8
+  fffffe000a6028a4: bl 0xfffffe000a5d18e0
+  fffffe000a6028a8: mov w8,w0
+  fffffe000a6028ac: ldr x9,[x19, #0x48]
+  fffffe000a6028b0: str x8,[x9]
+  fffffe000a6028b4: ldp x29,x30,[sp, #0x10]
+  fffffe000a6028b8: ldp x20,x19,[sp], #0x20
+  fffffe000a6028bc: retab

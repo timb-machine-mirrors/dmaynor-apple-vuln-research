@@ -1,0 +1,118 @@
+AppleNVMeEANUC Entitlement/Privilege Analysis
+==============================================
+Date: 2026-04-22
+Source: Ghidra RE of IONVMeFamily kext from arm64e boot KC
+
+SUMMARY
+-------
+Selectors 2-5 DO have an entitlement gate, but it is checked ONCE at
+connection time (initWithTask), NOT per-selector-call. The entitlement
+is: com.apple.AppleNVMeEAN.allow
+
+If IOServiceOpen succeeds for an unentitled client, the entitlement flag
+at offset 0xed is 0 (not set). externalMethod checks this flag at the
+top of dispatch and returns 0xe00002e2 (kIOReturnNotPermitted) if unset.
+
+DETAILED FLOW
+-------------
+
+1. initWithTask (fffffe000a5d25e8):
+   - Calls IOUserClient::copyClientEntitlement(task, "com.apple.AppleNVMeEAN.allow")
+     at func_0xfffffe000bc33a5c
+   - If entitlement exists AND equals kOSBooleanTrue:
+       sets this[0xed] = 1  (fEntitledClient flag)
+   - If entitlement exists but is wrong type:
+       logs "NVMe EAN entitlement value bad", flag stays 0
+   - If entitlement absent:
+       flag stays 0 (no error, connection still succeeds)
+   - Also calls IOUserClient::clientHasPrivilege(param_3, "root")
+     at func_0xfffffe000bc332a4
+   - If clientHasPrivilege returns 0 (success):
+       sets this[0xee] = 1  (fRootClient flag)
+   - Stores the connection type at offset 0xe8
+
+   CRITICAL: initWithTask does NOT fail if entitlement is missing.
+   The connection is allowed to proceed. The check is advisory/flag-setting.
+
+2. externalMethod (fffffe000a5d2854):
+   - Reads iVar5 = this[0xe8] (connection type stored by initWithTask)
+   - If iVar5 == 0x45414e52 ("EANR" = restore mode):
+       bVar15 = this[0xee] ^ 1 (inverted root flag -- non-root = 1)
+   - Else: bVar15 = 0
+
+   - Validates selector < 10 (kAppleNVMeEANMethodCount)
+   - Checks this[0xd8] != NULL (provider reference)
+   - Checks param_3 != NULL (arguments structure)
+   - Checks this[0xec] bit 0 == 0 (not terminated)
+   - *** Checks this[0xed] bit 0 != 0 (ENTITLEMENT FLAG) ***
+     If 0: returns 0xe00002e2 immediately (kIOReturnNotPermitted)
+   - Then dispatches via switch on selector 0-9
+
+   Assembly at fffffe000a5d28bc-28c4:
+     ldrb w11,[x20, #0xed]       ; load entitlement flag
+     tbz  w11,#0x0,0xa5d2c8c     ; if bit 0 is zero, branch to exit
+     ...at 0xa5d2c8c:
+     add  w19,w19,#0x20           ; w19 was 0xe00002c2, becomes 0xe00002e2
+     b    return                   ; returns kIOReturnNotPermitted
+
+3. Selector dispatch (AFTER entitlement gate):
+   - 0: isEanFormatted -- unconditional
+   - 1: eanFormat -- gated by bVar15 (root check in EANR mode)
+   - 2: eanWrite -- gated by bVar15 (root check in EANR mode)
+   - 3: eanGetSize -- unconditional (no additional gate)
+   - 4: eanRead -- unconditional (no root check!)
+   - 5: eanErase -- gated by bVar15 (root check in EANR mode)
+   - 6: eanSwap -- gated by bVar15 (root check in EANR mode)
+   - 7: eanGetUpdateCount -- unconditional
+   - 8: eanGetHeader -- unconditional
+   - 9: eanClean -- unconditional
+
+4. Additional checks per selector:
+   - Selectors 2, 5, 6: In EANR mode, also check isImageDataRecoverable()
+     before allowing write/erase/swap (returns 0xe00002cf if recoverable)
+   - Selector 2 (write): Validates scalarInputCount == 3, size alignment
+   - Selector 4 (read): Validates scalarInputCount == 3, size alignment
+   - No per-selector entitlement re-checks
+
+ENTITLEMENT: com.apple.AppleNVMeEAN.allow
+------------------------------------------
+- Checked via copyClientEntitlement in initWithTask
+- Must be kOSBooleanTrue
+- Result stored at object offset 0xed
+- Enforced in externalMethod before ANY selector dispatch
+- Without this entitlement, ALL selectors return 0xe00002e2
+
+ROOT PRIVILEGE CHECK
+--------------------
+- clientHasPrivilege("root") called in initWithTask
+- Result stored at object offset 0xee (fRootClient)
+- Only relevant in EANR (restore) mode (connection type 0x45414e52)
+- In EANR mode, non-root is blocked from: format(1), write(2), erase(5), swap(6)
+- In normal mode, root check is irrelevant (bVar15 always 0)
+
+CONCLUSION
+----------
+The entitlement com.apple.AppleNVMeEAN.allow IS enforced at the dispatch
+level. An unprivileged client that opens the service will get through
+IOServiceOpen (the connection succeeds) but EVERY externalMethod call
+will fail with 0xe00002e2 (kIOReturnNotPermitted).
+
+However, this is a SOFT gate:
+- The entitlement check happens in initWithTask, which DOES NOT FAIL
+- The flag is stored in userland-inaccessible kernel memory (object field)
+- There is no AMFI/sandbox-level enforcement at IOServiceOpen time
+- The only enforcement is the flag check in externalMethod
+
+ATTACK SURFACE ASSESSMENT:
+- If com.apple.AppleNVMeEAN.allow can be obtained (entitled binary, or
+  entitlement injection), all selectors are accessible
+- Selector 4 (read) is the least restricted -- no root check even in EANR mode
+- The entitlement is NOT in the public entitlement database -- likely
+  private/Apple-internal
+- No additional MAC/sandbox checks observed in the dispatch path
+
+Function addresses (for reference):
+  initWithTask:   fffffe000a5d25e8
+  externalMethod: fffffe000a5d2854
+  newUserClient:  fffffe000a5d1eb4
+  clientClose:    fffffe000a5d2714
