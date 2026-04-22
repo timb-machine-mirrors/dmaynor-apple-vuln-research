@@ -1,0 +1,626 @@
+@(#)PROGRAM:AppleMobileFileIntegrity  PROJECT:AppleMobileFileIntegrity-1
+/Library/Preferences/com.apple.security.coderequirements.plist
+v8@?0
+com.apple.MobileFileIntegrity.requirementQueue
+(anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.12] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.2] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.7] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.4] exists)
+(anchor apple) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9] exists) or (anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9.1] exists) or ((anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.12] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.2] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.7] exists) or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.4] exists))
+anchor apple and identifier "com.apple.dyld_sim"
+anchor apple
+anchor trusted and info[SecTaskAccess] = allowed
+anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9.1] exists
+anchor apple or (anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.9] exists)
+Entitlements
+AllowUnsafeDynamicLinking
+sliceOffset
+cpuType
+cpuSubType
+flags
+com.apple.application-identifier
+beta-reports-active
+security.mac.amfi.qa_root_certs_allowed
+CPInstalledProvisioningProfilesApplicationIdentifierKey
+CPInstalledProvisioningProfilesBundlePathKey
+CPInstalledProvisioningProfilesEntitlementsKey
+CPInstalledProvisioningProfilesCertChainKey
+CPInstalledProvisioningProfilesCodeInfoIdentifierKey
+CPInstalledProvisioningProfilesCDHashKey
+unsatisfiedEntitlements
+Error
+An unknown error has occured
+Request is not a dictionary
+Device has a passcode set
+%2.2x
+AppleMobileFileIntegrityError
+com.apple.security.application-groups
+com.apple.security.app-protection
+com.apple.security.app-sandbox
+com.apple.developer.
+keychain-access-groups
+com.apple.private.dark-wake-
+com.apple.private.aps-connection-initiate
+com.apple.private.icloud-account-access
+com.apple.private.cloudkit.masquerade
+com.apple.private.mailservice.delivery
+com.apple.tcc.delegated-services
+com.apple.private.signing-identifier
+com.apple.security.
+com.apple.developer.hardened-process
+com.apple.developer.hardened-process.
+com.apple.developer.system-extension
+com.apple.developer.endpoint-security
+com.apple.developer.networking.networkextension
+com.apple.developer.driverkit
+com.apple.developer.system-extension.
+com.apple.developer.endpoint-security.
+com.apple.developer.networking.networkextension.
+com.apple.developer.driverkit.
+com.apple.uikitsystemapp.nonui-client
+com.apple.private.security.clear-library-validation
+com.apple.private.codesignkit.signer-source-host
+com.apple.rootless.
+com.apple.private.security.
+com.apple.system-task-ports
+com.apple.hid.manager.user-access-keyboard
+com.apple.hid.manager.user-access-privileged
+com.apple.private.host-exception-port-override
+com.apple.security.cs.disable-library-validation
+com.apple.private.cs.automator-plugins
+com.apple.security.cs.allow-unsigned-executable-memory
+com.apple.security.cs.disable-executable-page-protection
+com.apple.security.cs.allow-relative-library-loads
+com.apple.security.cs.allow-dyld-environment-variables
+com.apple.security.cs.allow-jit
+get-task-allow
+task_for_pid-allow
+com.apple.system-task-ports.control
+com.apple.system-task-ports.token.control
+com.apple.private.cs.debugger
+com.apple.private.tcc.allow
+com.apple.private.tcc.manager
+An internal error has occured
+Profile matching service is unavailable
+Caller requested validation of an unknown platform
+Caller requested validation with an invalid option
+Caller provided an option that is not supported for the requested platform
+Caller provided invalid parameters
+Profile requested is not currently staged
+LocalAuthentication call failed
+The best matching profile has expired
+The best matching profile is not valid for this device
+The best matching profile is not validly signed
+No matching profile found
+The best matching profile does not provision the certificates used to sign this file
+The best matching profile does not match the entitlements of this file
+The signature on the file is invalid
+The file is unsigned
+The entitlements in this file are malformed
+The file is adhoc signed or signed by an unknown certificate chain
+The file is adhoc signed but contains restricted entitlements
+Unable to retrieve code path information
+Unable to retrieve signing identifier
+Unable to retrieve certificate chain
+Unable to retrieve executable path
+Unable to create code directory hash
+This file does not meet dyld_sim policy for this platform
+An unknown error was encountered
+amfid.validation.metrics
+com.apple.sha1.code_directory.usage
+filename
+signing_identifier
+cdhash
+team_identifier
+bundle_identifier
+version
+is_apple
+signing_timestamp
+executable_format
+has_restricted_entitlements
+@"NSDictionary"8@?0
+/private/var/tmp/show_dev_mode
+B16@?0r^{MISMatchedProfile=^{__CFString}^{__CFString}BBBBB@}8
+com.apple.MobileFileIntegrity.framework
+default
+AMFI
+security.mac.amfi.developer_mode_status
+security.mac.amfi.developer_mode_resolved
+No Constraint provided
+Constraint too large
+apple-internal
+developer-mode
+info-plist-hash
+in-tc-with-constraint-category
+is-init-proc
+is-main-binary
+is-sip-protected
+is-kernel-proc
+on-authorized-authapfs-volume
+on-system-volume
+sip-enabled
+entitlements
+signing-identifier
+team-identifier
+team-identifier-for-current-process
+launch-type
+platform-identifier
+platform-identifier-for-current-process
+validation-category
+os-environment
+platform
+code-signing-flags
+$lte
+$gte
+$flag-check
+$optional
+$and
+$and-array
+$or-array
+Success
+Unknown Key
+Unexpected Type
+Unexpected type for key
+Unexpected key
+Unexpected type for array
+Sub dictionary violated a precondition set by the parent dictionary
+Too many elements in array
+Too many keys for dictionary
+Internal error
+Key not supported for the specified category
+Constraint category is disallowed for specified LWCR category
+Dictionary does not specify any constraints
+Constraint is too deeply nested
+Flag value is invalid for this fact/category combination
+Unknown Category for validation
+vers
+comp
+ccat
+reqs
+B24@?0r*8^v16
+$query
+Array
+B16@?0^v8
+Query Array
+Query Tuple
+AMFIProfileRequiresReboot
+AMFIProfileScheduleTrust
+AMFIProfileGetScheduledProfile
+TeamName
+AMFIProfileCommitProfile
+AMFIProfileSetTeamIDTrustWithOptions
+AMFIProfileRemoveTeamIDTrust
+AMFISupervisedModeSetState
+AMFIDemoModeSetState
+AMFIMDMModeEnroll
+AMFIMDMModeRemove
+_getTeamIDAuxiliarySignature
+_createAuxiliarySignature
+Error: %s, Context: 
+ -> %@
+LWCRVerificationError
+v32@?0@8@16^B24
+security-mode-change-enable
+AppleMobileFileIntegrity
+IODeviceTree:/chosen
+IODeviceTree:/options
+B24@?0Q8^v16
+ -> 
+com.apple.amfi.nsxpc
+-[AMFIConnection initiateDataMigration]_block_invoke
+v16@?0@"NSError"8
+-[AMFIConnection initiateDeveloperModeDaemons]_block_invoke
+-[AMFIConnection getSEPStateWithError:]_block_invoke
+v65@?0{?=III{?=C{?=I[32C]}}}8@"NSError"57
+-[AMFIConnection signTeamID:withSignType:withLAContext:withError:]_block_invoke
+v24@?0@"NSData"8@"NSError"16
+-[AMFIConnection stageProfileForUuid:]_block_invoke
+-[AMFIConnection getStagedProfileWithError:]_block_invoke
+v24@?0@"NSString"8@"NSError"16
+-[AMFIConnection commitProfileForUuid:]_block_invoke
+-[AMFIConnection setTrustForTeamID:withSignature:withSignType:]_block_invoke
+-[AMFIConnection removeTrustforTeamID:]_block_invoke
+-[AMFIConnection setSupervisedState:]_block_invoke
+-[AMFIConnection setDemoState:]_block_invoke
+-[AMFIConnection setManagedState:]_block_invoke
+-[AMFIConnection removeManagedState]_block_invoke
+Failed to generate the 'developer' requirement (error = %d)
+Failed to generate the 'basic' requirement (error = %d)
+Failed to generate the 'dyld sim' requirement (error = %d)
+Failed to generate the 'apple' requirement (error = %d)
+Failed to generate the 'legacy Debugger' requirement (error = %d)
+Failed to generate the 'QA Mac App store' requirement (error = %d)
+Failed to generate the 'restricted' requirement (error = %d)
+Error cannot evaluate unknown platform (%d) for: %@
+Unexpected option(s) in dictionary: %@ for: %@
+Failed to create validator for: %@
+Allowing unsigned code: %@
+Unknown signer with team identifier disallowed, sdkVersion: %lx
+Unknown signer with team identifier and old/missing sdkVersion: %lx
+Allowing code signed with unknown signer without restricted entitlements: %@
+Invalid slice offset (%@) for: %@
+Invalid cpu type (%@) for: %@
+Invalid cpu sub type (%@) for: %@
+Invalid flags (%@) for: %@
+Invalid options combination cpuType: (%@) cpuSubType: (%@) sliceOffset: (%@) for: %@
+kSecCodeInfoUnique is not an NSData object: %@
+kSecCodeInfoMainExecutable is not a NSURL: %@
+Unsigned code: %s
+kSecCodeInfoIdentifier is not a NSString: %@
+No certificate chain found
+Certificate chain is not an array
+Failed to create der cert chain, this should not happen
+Failure getting cert from cert chain
+Failure getting cert data for certificate
+Failure bundle path
+kSecCodeInfoEntitlementsDict is not an NSDictionary object: %@
+Encountered an entitlement key that isn't a string: %@
+Application identifier is not a string: %@
+No Configuration profile bridge, not checking against provisioning profile(s)
+Failure getting signing identifier
+Failure getting cert chain
+Failure getting executable path
+Failed to create cdhash for path
+Failure validating against provisioning profiles: %@
+Soft-restriction provisioning profile validation failure: %@
+MAS QA Requirement not created
+Allowed by amfi_get_out_of_my_way: %s
+Code failed basic validity check (error: %d): %@
+Error validating dyld_sim against requirement: %@
+Dyld sim requirement not created
+Restricted requirement not created
+Requested evaluation with restricted entitlements, but no restricted entitlements found
+Requested evaluation with only soft restricted entitlements, but no soft restricted entitlements found
+Restricted entitlements allowed by QA Mac App Store signing
+Requirements for restricted entitlements failed to validate, error %d, requirements: '%@'
+Restricted entitlements not validated, bailing out. Error: %@
+Adhoc signed app with restricted entitlements detected
+Basic requirement validation failed, error: %@
+Failed to create the basic requirement
+Reporting metrics for SHA1 signed software %@
+Not validated as platform binary against requirement: %@
+Not validated as developer signed against requirement: %@
+Not validated as legacy debugger against requirement: %@
+%s: Failure creating SecStaticCode, error %d
+Failed to check security.mac.amfi.qa_root_certs_allowed: %s
+Invalid call to configProfileValidate, null cdhash
+Config profiles result: %{public}@
+Unsatisfied entitlements key is not an NSArray: %@
+Missing libmis.dylib to perform validation.
+MIS Validation successful, but unexpected info? path: '%@', options: %@, info: %@, cdhash: %@
+Unable to extract signer type? path: '%@', info: '%@'
+%@ not valid: 0x%x: %@
+dyld_sim policy is not allowed on iOS: %@
+boot-args allow process with invalid signature: %@
+found local signing key as a system key
+unable to find local signing key on the system
+unable to add public key to AMFI
+the local signing private key is not available: %d
+successfully copied local signing private key
+unable to get local signing private key from AMFI: %d (%s)
+unable to create data for storing local signing private key: <unknown>
+unable to allocate a CFMutableDictionaryRef for the keyAttributes: <unknown>
+successfully copied local signing private key from AMFI
+SecKeyCreate error: <unknown>
+SecKeyCreate error: %ld (%s)
+SecKeyCreate error: %ld
+unable to extract public key from local signing private key
+unable to extract public key bytes from public key: %d
+unexpected public key length: %lu
+unable to add public key to AMFI: %d (%s)
+added local signing public key to AMFI
+Unexpected MISError (0x%x): %@
+Unexpected Profile Manager error (%ld): %@
+Dropping validation metrics because queue is full
+[%s] profile UUID must be provided
+[%s] must capture reboot requirement
+[%s] request for profile: %@
+[%s] platform unsupported
+%s: attempting to schedule profile: %@
+[%s] unable to check for reboot: %@ | %u
+[%s] no reboot requirement: %@
+[%s] unable to stage profile: %@
+[%s] must capture scheduled profile
+[%s] unable to acquire staged profile: %@
+[%s] missing profile: %@
+[%s] missing Team ID: %@
+[%s] missing Team Name: %@
+[%s] attempting to commit profile: %@
+[%s] attempting to remove staged profile
+[%s] unable to commit profile: %@
+[%s] team ID must be provided
+[%s] unknown trust type: %u
+[%s] attempting to set trust for team ID: %@ | %u
+[%s] unable to set trust for team ID: %@
+[%s] attempting to remove trust for team ID: %@
+[%s] unable to remove trust for team ID: %@
+[%s] auxiliary signature unsupported: %@
+[%s] unable to create aux-sig: %@ | %@ (not-fatal)
+[%s] xpc error: %@
+[%s] data migration error: %@
+[%s] developer mode daemons error: %@
+Th9fe8
+AMFIRequirementsManager
+AMFIPathValidator_macos
+AMFIPathValidator_ios
+AMFIError
+ValidationMetrics
+AMFIFMKLog
+LWCRTypeErrorContext
+AMFIProtocol
+AMFIConnection
+TB,R,N,V_isRunningInternalBuild
+T@"NSArray",R,N,V_unsatisfiedEntitlements
+_offset
+T@"NSDictionary",R,V_infoPlist
+checkCodeRequirementsPreference
+T@"NSNumber",R,N,V_sdkVersion
+computedCdHash:
+T@"NSString",R,N,V_signingIdentifier
+dealloc
+TB,R,N,V_allowUnsafeDynamicLinking
+initiateDataMigrationWithReply:
+TB,R,N,V_areEntitlementsValidated
+isValid
+TB,R,N,V_hasRestrictedEntitlements
+numberWithLong:
+TB,R,N,V_isDevelopment
+removeTrustforTeamID:withReply:
+TB,R,N,V_isValid
+.cxx_destruct
+_cdhash
+T@"NSData",R,N
+_teamIdentifier
+T@"NSError",R,N,V_error
+commitProfileForUuid:withReply:
+T@"NSString",R,N
+currentCalendar
+T@"NSString",R,N,V_teamIdentifier
+generic
+TB,R,N,V_allowsLegacyDebug
+isApple
+TB,R,N,V_hasOnlySoftRestrictedEntitlements
+numberWithBool:
+TB,R,N,V_isApple
+preferenceQueue
+TB,R,N,V_isSigned
+synthesizeError
+TB,R,N,V_shouldUnrestrict
+TI,R,N,V_signerType
+T^{__SecRequirement=},R,N
+T^{__SecRequirement=},R,N,V_appleRequirement
+T^{__SecRequirement=},R,N,V_basicRequirement
+T^{__SecRequirement=},R,N,V_developerRequirement
+T^{__SecRequirement=},R,N,V_dyldSimRequirement
+T^{__SecRequirement=},R,N,V_legacyDebuggerRequirement
+T^{__SecRequirement=},R,N,V_qaMacAppStoreRequirement
+UTF8String
+_allowUnsafeDynamicLinking
+_allowsLegacyDebug
+_appleRequirement
+_areEntitlementsValidated
+_basicRequirement
+_bootargs
+_code
+_developerRequirement
+_dyldSimRequirement
+_error
+_flags
+_hasOnlySoftRestrictedEntitlements
+_hasRestrictedEntitlements
+_infoDict
+_infoPlist
+_isApple
+_isDevelopment
+_isRunningInternalBuild
+_isSigned
+_isValid
+_legacyDebuggerRequirement
+_masQACertsAllowed
+_profileAuxSig
+_profileData
+_profileID
+_qaMacAppStoreRequirement
+_queue
+_restrictedRequirement
+_sdkVersion
+_shouldUnrestrict
+_signerType
+_signingIdentifier
+_unsatisfiedEntitlements
+_url
+_validated
+absoluteString
+addObject:
+allowUnsafeDynamicLinking
+allowsLegacyDebug
+appendFormat:
+appendString:
+appleRequirement
+areEntitlementsValidated
+arrayWithCapacity:
+auxiliarySignatureWithTeamID:
+basicRequirement
+boolValue
+bytes
+cStringUsingEncoding:
+cdhashAsData
+certChain
+checkCodeRequirementsPreferenceUnsynchronized
+code
+codePath
+commitProfileForUuid:
+compare:
+component:fromDate:
+connection
+count
+countByEnumeratingWithState:objects:count:
+defaultManager
+derCertChain
+description
+developerRequirement
+dictionaryWithContentsOfFile:
+dictionaryWithObjects:forKeys:count:
+dispatchMetrics:
+domain
+dyldSimRequirement
+enumerateKeysAndObjectsUsingBlock:
+error
+errorWithDomain:code:userInfo:
+fileExistsAtPath:
+fileSystemRepresentation
+getBytes:length:
+getSEPStateWithError:
+getSEPStateWithReply:
+getStagedProfileWithError:
+getStagedProfileWithReply:
+hasOnlySoftRestrictedEntitlements
+hasRestrictedEntitlements
+infoPlist
+init
+initWithAMFIErrorCode:withURL:
+initWithCode:withFlags:hasRestrictedEntitlements:hasOnlySoftRestrictedEntitlements:
+initWithData:encoding:
+initWithDomain:code:userInfo:
+initWithMISError:withURL:
+initWithMachServiceName:options:
+initWithProfileManagerError:withURL:
+initWithURL:
+initWithURL:withCpuType:withCpuSubType:
+initWithURL:withCpuType:withCpuSubType:withFlags:
+initWithURL:withCpuType:withCpuSubType:withFlags:hasRestrictedEntitlements:hasOnlySoftRestrictedEntitlements:
+initWithURL:withFileOffset:
+initWithURL:withFileOffset:withFlags:
+initWithURL:withFileOffset:withFlags:hasRestrictedEntitlements:hasOnlySoftRestrictedEntitlements:
+initWithURL:withFileOffsetAsNumber:withFlags:
+initWithURL:withFlags:
+initiateDataMigration
+initiateDeveloperModeDaemons
+initiateDeveloperModeDaemonsWithReply:
+intValue
+interfaceWithProtocol:
+invalidate
+isDevelopment
+isEqualToString:
+isRunningInternalBuild
+isSigned
+isSignerType
+keyContext
+lastPathComponent
+legacyDebuggerRequirement
+length
+longLongValue
+longValue
+macAppStoreQASigned
+mainExecutable
+newConnection
+null
+numberWithInt:
+numberWithUnsignedLongLong:
+objectForKey:
+objectForKeyedSubscript:
+path
+popKey
+profileAuxSig
+profileData
+profileID
+pushKey:
+qaMacAppStoreRequirement
+removeLastObject
+removeManagedState
+removeManagedStateWithReply:
+removeTrustforTeamID:
+resetRestrictedRequirement
+restrictedRequirement
+resume
+sdkVersion
+sendMetrics
+sendSHA1CodeDirectoryMetricWithFilename:withSigningID:withCDHash:withTeamID:withBundleID:withVersion:withIsApple:withSigningYear:withExecutableFormat:withHasRestrictedEntitlements:
+setDemoState:
+setDemoState:withReply:
+setError:
+setManagedState:
+setManagedState:withReply:
+setObject:forKey:
+setObject:forKeyedSubscript:
+setRemoteObjectInterface:
+setSupervisedState:
+setSupervisedState:withReply:
+setTrustForTeamID:withSignature:withSignType:
+setTrustForTeamID:withSignature:withSignType:withReply:
+sharedManager
+shouldUnrestrict
+signTeamID:withSignType:withLAContext:withError:
+signTeamID:withSignType:withLAContext:withReply:
+signerType
+signingIdentifier
+splitEntitlementsIntoUnrestricted:andSoftRestricted:andRestricted:andApplicationIdentifier:
+stageProfileForUuid:
+stageProfileForUuid:withReply:
+stringWithFormat:
+stringWithString:
+stringWithUTF8String:
+synchronousRemoteObjectProxyWithErrorHandler:
+teamIDSupportsAuxiliarySignature:
+teamIDWithProfileUUID:
+teamIdentifier
+unsatisfiedEntitlements
+unsignedLongLongValue
+userInfo
+validateUsingMacOSProvisioningProfile
+validateUsingMacOSProvisioningProfileWithRestrictedEntitlements:andSoftRestrictedEntitlements:andApplicationIdentifier:
+validateWithError:
+@16@0:8
+v16@0:8
+^{__SecRequirement=}16@0:8
+B16@0:8
+@"NSObject<OS_dispatch_queue>"
+^{__SecRequirement=}
+@24@0:8@16
+@28@0:8@16i24
+@32@0:8@16Q24
+@36@0:8@16Q24i32
+@44@0:8@16Q24i32B36B40
+@32@0:8@16i24i28
+@36@0:8@16i24i28i32
+@44@0:8@16i24i28i32B36B40
+@36@0:8^{__SecCode=}16i24B28B32
+B24@0:8[20C]16
+B48@0:8^@16^@24^@32^@40
+i40@0:8@16@24@32
+i16@0:8
+B24@0:8^@16
+I16@0:8
+^{__SecCode=}
+@"NSDictionary"
+@"NSArray"
+@"NSError"
+@"NSNumber"
+@"NSString"
+@36@0:8@16@24i32
+@"NSURL"
+@"NSData"
+@32@0:8q16@24
+@28@0:8i16@20
+@32@0:8@16@24
+v24@0:8@?16
+v88@0:8@16@24@32@40@48@56B64@68@76B84
+v24@0:8@16
+v20@0:8I16
+@"NSMutableArray"
+v44@0:8@16I24@28@?36
+v32@0:8@16@?24
+v44@0:8@16@24I32@?36
+v28@0:8I16@?20
+v24@0:8@?<v@?@"NSError">16
+v24@0:8@?<v@?{?=III{?=C{?=I[32C]}}}@"NSError">16
+v44@0:8@"NSString"16I24@"LAContext"28@?<v@?@"NSData"@"NSError">36
+v32@0:8@"NSString"16@?<v@?@"NSError">24
+v24@0:8@?<v@?@"NSString"@"NSError">16
+v44@0:8@"NSString"16@"NSData"24I32@?<v@?@"NSError">36
+v28@0:8I16@?<v@?@"NSError">20
+v32@0:8@"LAContext"16@?<v@?@"NSError">24
+{?=III{?=C{?=I[32C]}}}24@0:8^@16
+@44@0:8@16I24@28^@36
+@24@0:8^@16
+@36@0:8@16@24I32
+@20@0:8I16
+@"NSXPCConnection"
+tGDz
