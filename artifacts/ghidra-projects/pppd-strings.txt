@@ -1,0 +1,382 @@
+auth
+Require authentication from peer
+noauth
+Don't require peer to authenticate
+require-pap
+Require PAP authentication from peer
++pap
+require-chap
+Require CHAP authentication from peer
++chap
+require-mschap
+Require MS-CHAP authentication from peer
++mschap
+require-mschap-v2
+Require MS-CHAPv2 authentication from peer
++mschap-v2
+require-chapms
++chapms
+require-chapms-v2
++chapms-v2
+refuse-pap
+Don't agree to auth to peer with PAP
+-pap
+Don't allow PAP authentication with peer
+refuse-chap
+Don't agree to auth to peer with CHAP
+-chap
+Don't allow CHAP authentication with peer
+refuse-chap-md5
+-chap-md5
+refuse-mschap
+Don't agree to auth to peer with MS-CHAP
+-mschap
+Don't allow MS-CHAP authentication with peer
+refuse-mschap-v2
+Don't agree to auth to peer with MS-CHAPv2
+-mschap-v2
+Don't allow MS-CHAPv2 authentication with peer
+refuse-chapms
+-chapms
+refuse-chapms-v2
+-chapms-v2
+require-eap
+Require EAP authentication from peer
+refuse-eap
+Don't agree to authenticate to peer with EAP
+Set local name for authentication
+Get PAP user and password from file
+Set name for auth with peer
+password
+Password for authenticating us to the peer
+keychainpassword
+Get password from keychain
+userkeychainpassword
+Get password from userkeychain
+Token card type for authentication instead of name/password
+Must use hostname for authentication
+Set remote name for authentication
+login
+Use system password database for PAP
+papcrypt
+PAP passwords are encrypted
+Allow group members to use privileged options
+Set IP address(es) which can be used without authentication
+Set remote telephone number for authentication
+/etc/ppp/auth-down
+peer refused to authenticate: terminating link
+peer refused to authenticate
+No secret found for PAP login
+Authentication failed
+Authorization failed
+auth_peer_success: unknown protocol %x
+Failed to authenticate ourselves to peer
+User cancelled authentication
+auth_withpeer_success: unknown protocol %x
+By default the remote system is required to authenticate itself
+The remote system (%s) is required to authenticate itself
+The remote system is required to authenticate itself
+but I couldn't find any suitable secret (password) for it to use to do so.
+(None of the available passwords would let it use an IP address.)
+calling number %q is not authorized
+/etc/ppp/pap-secrets
+Can't open PAP password file %s: %m
+no PAP secret found for %s
+@login
+Login incorrect
+%d LOGIN FAILURES ON %s, %s
+login failed
+Login ok
+Unable to obtain CHAP password for %s on %s from plugin
+/etc/ppp/chap-secrets
+Can't open chap secret file %s: %m
+Can't open srp secret file %s: %m
++ua file name
+unable to open user login data file %s
+unable to read user login data file %s
+peer from calling number %q authorized
+/etc/ppp/auth-up
+user %s logged in
+invalid address length %v in auth. address list
+unknown host %s in auth. address list
+cannot stat secret file %s: %m
+Warning - secret file %s has world and/or group access
+can't open indirect secret file %s
+no secret in indirect secret file %s
+authorized addresses
+password not found in the %s keychain
+failed to get password from %s keychain (error %d)
+password too long in %s keychain (error %d)
+invalid parameter '%s' for bsdcomp option
+bsdcomp option values must be 0 or %d .. %d
+invalid parameter '%s' for deflate option
+deflate option values must be 0 or %d .. %d
+deflate option value of %d changed to %d to avoid zlib bug
+MPPE required, but auth done in both directions.
+MPPE required, but MS-CHAP[v2] auth not performed.
+MPPE required, but keys are not available.  Possible plugin problem?
+Disabling 40-bit MPPE; MS-CHAP LM not supported
+Peer request for LANMAN auth not supported
+Out of memory in chapms_handle_failure
+E=646 Restricted logon hours
+E=648 Password expired
+E=691 Authentication failure
+E=709 Error changing password
+Unknown MS-CHAP authentication failure: %.*v
+MS-CHAP authentication failed: %v
+MS-CHAPv2 Success packet is badly formed.
+MS-CHAPv2 mutual authentication failed.
+Rcvd non-conforming MSCHAPv2 Success packet, len=%d
+%s: timeout sending Config-Requests
+Received bad configure-ack: %P
+Received bad configure-nak/rej: %P
+%s: Maximum Config-Requests exceeded
+Set ip script parameter
+ipcp-max-configure
+disable defaultroute option
+disable proxyarp option
+A script to run when IP is UP
+A script to run when IP is DOWN
+invalid address parameter '%s' for ms-dns option
+invalid address parameter '%s' for ms-wins option
+ipcp: returning Configure-%s
+Peer is not authorized to use remote address %I
+Unauthorized remote IP address
+Interface configuration failed
+Don't request/allow any LCP options
+lcp-max-configure
+Set maximum number of LCP configure-request transmissions
+Set limit on number of LCP configure-naks
+Unexpected Conf-Nak for EAP
+No auth is possible
+lcp_reqci: rcvd AUTHTYPE PAP, rejecting...
+lcp_reqci: rcvd AUTHTYPE CHAP, rejecting...
+lcp_reqci: rcvd AUTHTYPE EAP, rejecting...
+lcp_reqci: rcvd unknown option %d
+auth 
+chap
+/etc/ppp/options
+/etc/ppp/postoptions
+Critical shortage of file descriptors: dup failed: %m
+PPPLOGNAME
+unable to delete pid file %s: %m
+  script %s, pid %d
+[OPTIONS]
+Couldn't detach (fork failed: %m)
+Password Authentication Protocol
+Shiva Password Authentication Protocol
+Challenge Handshake Authentication Protocol
+Proprietary Authentication Protocol
+Failed to setup pipe with device script: %m
+could not exec /bin/sh: %m
+Can't execute %s: %m
+Script %s started (pid %d)
+Failed to create pid file %s: %m
+Script %s finished (pid %d), status = 0x%x
+file
+Take options from a file
+Take options from a privileged file
+Turn off persist option
+Show brief listing of options
+logfile
+Append log messages to this file
+logfd
+Send log messages to this file descriptor
+nolog
+Don't send log messages to any file
+nologfd
+Don't send log messages to any file descriptor
+Set logical name for link
+Maximum time (in ms) to wait after connect script finishes
+Print out option values after parsing all options
+Stop after parsing, printing, and checking options
+plugin
+plugin2
+Load a plug-in module into pppd (plugin is required)
+unrecognized option '%s'
+too few parameters for option %s
+Warning: can't open options file %s: %m
+Can't open options file %s: %m
+In file %s: unrecognized option '%s'
+In file %s: too few parameters for option '%s'
+init file name
+tty init file name
+/etc/ppp/options.
+secrets file
+In secrets file: unrecognized option '%s'
+In secrets file: too few parameters for option '%s'
+option list entry
+pppd options in effect:
+warning: word in file %s too long (%.20s...)
+In controller file descriptor: unrecognized option '%s'
+In controller file descriptor: too few parameters for option '%s'
+ option
+option argument
+option other source
+Usage: %s [ options ], where options are:
+auth
+Require authentication from peer
+        connect <p>     Invoke shell command <p> to set up the serial line
+file <f>
+Take options from file <f>
+See pppd(8) for more options.
+invalid numeric parameter '%s' for %s option
+call option value may not contain .. or start with /
+call file name
+Warning: Creating directory for log file = %s
+Can't open log file %s: %m
+Couldn't load plugin %s
+Can't duplicate control file descripor: %m
+Can't open control file descripor: %m
+Can't duplicate status file descripor: %m
+Server ID that spawned this service.
+com.apple.SystemConfiguration.PPPController-priv
+cannot get private system options from controller
+cannot authenticate private system options from controller
+cannot get private user options from controller
+cannot authenticate private user options from controller
+the steps detailed in the README.MacOSX file.
+/System/Library/SystemConfiguration/PPPController.bundle/Contents/PlugIns/
+EAPType
+EAPName
+SessionLegacyServiceConfiguration
+SessionLegacyUserConfiguration
+AuthPeerName
+TDB file
+Lock serial device with UUCP-style lock file
+Script to welcome client
+Script to run on pseudo-tty master side
+Record characters sent/received to file
+Maximum data rate in bytes/sec (with pty, notty or record option)
+connect script is required for demand-dialling
+%s option precludes specifying device name
+pty option is incompatible with notty option
+socket option is incompatible with pty and notty
+Couldn't create pipes for record option: %m
+Initializer script failed
+Connect script failed
+Terminal script failed
+Welcome script failed
+disconnect script failed
+%s: unknown host in socket option
+Can't fork process for character shunt: %m
+internal error: file descriptor too large (%d, %d, %d)
+Couldn't create record file %s: %m
+Error writing record file: %m
+hide-password
+Don't output passwords to log
+show-password
+Show password string in debug log messages
+pap-restart
+Set retransmit timeout for PAP
+pap-max-authreq
+Set max number of transmissions for auth-reqs
+pap-timeout
+Set time limit for peer PAP authentication
+No response to PAP authenticate-requests
+PAP authentication failed due to protocol-reject
+PAP authentication of peer failed (protocol-reject)
+pap_input: rcvd short header.
+pap_input: rcvd illegal length.
+pap_input: rcvd short packet.
+pap_rauth: rcvd short packet.
+PAP peer authentication succeeded for %q
+PAP peer authentication failed for %q
+pap_rauthack: ignoring missing msg-length.
+pap_rauthack: rcvd short packet.
+PAP authentication succeeded
+pap_rauthnak: ignoring missing msg-length.
+pap_rauthnak: rcvd short packet.
+PAP authentication failed
+ password=
+AuthReq
+AuthAck
+AuthNak
+Can't create lock file %s: %m
+Can't open existing lock file %s: %m
+Can't read pid from lock file %s
+Couldn't reopen lock file %s: %m
+%s: %d secs TIMEOUT waiting for interface to be reconfigured. previous setting (name: %s, address: %s).
+%s: detected disabled IPv4 Config
+No EAP secret found for authenticating us to %s
+No EAP secret found for authenticating %s
+eap-restart
+Set timeout for EAP
+eap-max-challenge
+eap-interval
+eapplugin
+Load an eap plug-in module into pppd
+Couldn't allocate memory for EAP plugin
+Couldn't load EAP plugin %s
+EAP plugin %s has no Init() Dispose() or Process() function
+EAP plugin %s is trying to use an already loaded EAP type %d
+Peer failed to respond to EAP challenge
+EAP error while processing packet for %s (request type %d, error %d)
+EAP plugin tries to send a packet with with incorrect data
+EAP peer authentication succeeded for %s
+EAP peer authentication failed for remote host %s
+EAP plugin %s (type %d) does not have %s attribute
+Unknown EAP code (%d) received.
+EAP received an unexpected request for type %d
+EAP refuse to authenticate using type %d
+EAP send NAK requesting type %d
+Couldn't allocate memory for EAP Plugin data
+EAP cannot initialize plugin for %s (request type %d)
+EAP authentication failed
+EAP failed to create pipe for User Interface...
+EAP failed to create thread for client User Interface...
+EAP error while requesting user input for %s (request type %d)
+No EAP server protocol available
+Server and client disagree on EAP type
+ipv6cp-max-configure
+acscp-max-configure
+acscp unable allocate plugin structures
+error initializing acsp plugin type
+ACSP plugin for option # %d trying to send packet of invalid length
+ACSP plugin for option # %d attempted to invoke UI - not supported
+ACSP plugin for option # %d attempted timeout action with invalid time value
+ACSP plugin for option # %d trying to perform invalid action
+ACSP plugin: while reading prefs - route address, mask, and type counts not equal
+ACSP plugin: invalid route type specified
+ACSP plugin: no memory
+ACSP plugin: invalid ip address or mask specified
+ACSP plugin: search domain count not equal to search domain server count
+ACSP plugin: invalid ip address specified for DNS server
+ACSP plugin: unexpected notification received
+ACSP plugin: received first packet with no start flag
+ACSP plugin: no acknowlegement from peer
+ACSP plugin: received unexpected timeout
+ACSP plugin: error notificationr received
+ACSP plugin: error removing private net route. (%s/%s).
+ACSP plugin: error removing public net route. (%s/%s -> %s).
+ACSP plugin: received packet with invalid len
+ACSP plugin: error installing private net route. (%s/%s).
+ACSP plugin: error installing public net route. (%s/%s -> %s).
+ACSP plugin: error adding domain name - could not create CFNumber
+ACSP plugin: error adding domain name
+ACSP plugin: error adding domain name - could not create CFString
+DHCP packet received with incorrect message option
+failed to configure dhcp option 'subnet mask' = %d.%d.%d.%d, our %x, his %x
+ignoring dhcp option 'subnet mask' = %d.%d.%d.%d, current addr %x, current mask %x
+ignoring dhcp option 'domain name', option already processed.
+ACSP plugin: no memory to allocate DHCP routes context
+ <boot file name "%s">
+ <option %d zero len!>
+ <option %d>
+CHAP: peer authentication already started!
+CHAP digest 0x%x requested but not available
+CHAP: authentication with peer already started!
+CHAP
+No CHAP secret found for authenticating us to %q
+CHAP peer authentication failed for %q
+CHAP peer authentication succeeded for %q
+No CHAP secret found for authenticating %q
+CHAP authentication succeeded
+CHAP authentication failed
+CHAP: cannot allocate memory to save packet
+chap failed to create pipe for User Interface...
+chap failed to create thread for client User Interface...
+chap-restart
+Set timeout for CHAP
+chap-max-challenge
+chap-interval
