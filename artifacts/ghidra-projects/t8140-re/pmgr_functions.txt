@@ -1,0 +1,1340 @@
+# AppleT8140PMGR Function List
+# Address | Name | Size | Signature
+#
+# --- Symbol Table Dump ---
+# SYM: EXTERNAL:00000001 | _IOLog | Label
+# SYM: EXTERNAL:00000002 | _IOSimpleLockAlloc | Label
+# SYM: EXTERNAL:00000003 | _IOSimpleLockLock | Label
+# SYM: EXTERNAL:00000004 | _IOSimpleLockUnlock | Label
+# SYM: EXTERNAL:00000005 | _OSObject_typed_operator_delete | Label
+# SYM: EXTERNAL:00000006 | _OSObject_typed_operator_new | Label
+# SYM: EXTERNAL:00000007 | _PE_i_can_has_debugger | Label
+# SYM: EXTERNAL:00000008 | addChannel | Function
+# SYM: EXTERNAL:00000009 | _RESERVEDOSMetaClass0 | Function
+# SYM: EXTERNAL:0000000a | _RESERVEDOSMetaClass1 | Function
+# SYM: EXTERNAL:0000000b | _RESERVEDOSMetaClass2 | Function
+# SYM: EXTERNAL:0000000c | _RESERVEDOSMetaClass3 | Function
+# SYM: EXTERNAL:0000000d | _RESERVEDOSMetaClass4 | Function
+# SYM: EXTERNAL:0000000e | _RESERVEDOSMetaClass5 | Function
+# SYM: EXTERNAL:0000000f | _RESERVEDOSMetaClass6 | Function
+# SYM: EXTERNAL:00000010 | _RESERVEDOSMetaClass7 | Function
+# SYM: EXTERNAL:00000011 | OSMetaClass | Function
+# SYM: EXTERNAL:00000012 | ~OSMetaClass | Function
+# SYM: EXTERNAL:00000013 | detachAbove | Function
+# SYM: EXTERNAL:00000014 | setLocation | Function
+# SYM: EXTERNAL:00000015 | setLocation | Function
+# SYM: EXTERNAL:00000016 | setProperty | Function
+# SYM: EXTERNAL:00000017 | setProperty | Function
+# SYM: EXTERNAL:00000018 | setProperty | Function
+# SYM: EXTERNAL:00000019 | setProperty | Function
+# SYM: EXTERNAL:0000001a | setProperty | Function
+# SYM: EXTERNAL:0000001b | setProperty | Function
+# SYM: EXTERNAL:0000001c | setProperty | Function
+# SYM: EXTERNAL:0000001d | attachToChild | Function
+# SYM: EXTERNAL:0000001e | childFromPath | Function
+# SYM: EXTERNAL:0000001f | attachToParent | Function
+# SYM: EXTERNAL:00000020 | removeProperty | Function
+# SYM: EXTERNAL:00000021 | removeProperty | Function
+# SYM: EXTERNAL:00000022 | removeProperty | Function
+# SYM: EXTERNAL:00000023 | detachFromChild | Function
+# SYM: EXTERNAL:00000024 | detachFromParent | Function
+# SYM: EXTERNAL:00000025 | setPropertyTable | Function
+# SYM: EXTERNAL:00000026 | runPropertyAction | Function
+# SYM: EXTERNAL:00000027 | _RESERVEDIORegistryEntry0 | Function
+# SYM: EXTERNAL:00000028 | _RESERVEDIORegistryEntry1 | Function
+# SYM: EXTERNAL:00000029 | _RESERVEDIORegistryEntry2 | Function
+# SYM: EXTERNAL:0000002a | _RESERVEDIORegistryEntry3 | Function
+# SYM: EXTERNAL:0000002b | _RESERVEDIORegistryEntry4 | Function
+# SYM: EXTERNAL:0000002c | _RESERVEDIORegistryEntry5 | Function
+# SYM: EXTERNAL:0000002d | _RESERVEDIORegistryEntry6 | Function
+# SYM: EXTERNAL:0000002e | _RESERVEDIORegistryEntry7 | Function
+# SYM: EXTERNAL:0000002f | _RESERVEDIORegistryEntry8 | Function
+# SYM: EXTERNAL:00000030 | _RESERVEDIORegistryEntry9 | Function
+# SYM: EXTERNAL:00000031 | _RESERVEDIORegistryEntry10 | Function
+# SYM: EXTERNAL:00000032 | _RESERVEDIORegistryEntry11 | Function
+# SYM: EXTERNAL:00000033 | _RESERVEDIORegistryEntry12 | Function
+# SYM: EXTERNAL:00000034 | _RESERVEDIORegistryEntry13 | Function
+# SYM: EXTERNAL:00000035 | _RESERVEDIORegistryEntry14 | Function
+# SYM: EXTERNAL:00000036 | _RESERVEDIORegistryEntry15 | Function
+# SYM: EXTERNAL:00000037 | _RESERVEDIORegistryEntry16 | Function
+# SYM: EXTERNAL:00000038 | _RESERVEDIORegistryEntry17 | Function
+# SYM: EXTERNAL:00000039 | _RESERVEDIORegistryEntry18 | Function
+# SYM: EXTERNAL:0000003a | _RESERVEDIORegistryEntry19 | Function
+# SYM: EXTERNAL:0000003b | _RESERVEDIORegistryEntry20 | Function
+# SYM: EXTERNAL:0000003c | _RESERVEDIORegistryEntry21 | Function
+# SYM: EXTERNAL:0000003d | _RESERVEDIORegistryEntry22 | Function
+# SYM: EXTERNAL:0000003e | _RESERVEDIORegistryEntry23 | Function
+# SYM: EXTERNAL:0000003f | _RESERVEDIORegistryEntry24 | Function
+# SYM: EXTERNAL:00000040 | _RESERVEDIORegistryEntry25 | Function
+# SYM: EXTERNAL:00000041 | _RESERVEDIORegistryEntry26 | Function
+# SYM: EXTERNAL:00000042 | _RESERVEDIORegistryEntry27 | Function
+# SYM: EXTERNAL:00000043 | _RESERVEDIORegistryEntry28 | Function
+# SYM: EXTERNAL:00000044 | _RESERVEDIORegistryEntry29 | Function
+# SYM: EXTERNAL:00000045 | _RESERVEDIORegistryEntry30 | Function
+# SYM: EXTERNAL:00000046 | _RESERVEDIORegistryEntry31 | Function
+# SYM: EXTERNAL:00000047 | setName | Function
+# SYM: EXTERNAL:00000048 | setName | Function
+# SYM: EXTERNAL:00000049 | fromPath | Function
+# SYM: EXTERNAL:0000004a | detachAll | Function
+# SYM: EXTERNAL:0000004b | safeMetaCast | Function
+# SYM: EXTERNAL:0000004c | _RESERVEDOSMetaClassBase0 | Function
+# SYM: EXTERNAL:0000004d | _RESERVEDOSMetaClassBase1 | Function
+# SYM: EXTERNAL:0000004e | _RESERVEDOSMetaClassBase2 | Function
+# SYM: EXTERNAL:0000004f | _RESERVEDOSMetaClassBase3 | Function
+# SYM: EXTERNAL:00000050 | _RESERVEDOSMetaClassBase4 | Function
+# SYM: EXTERNAL:00000051 | _RESERVEDOSMetaClassBase5 | Function
+# SYM: EXTERNAL:00000052 | _RESERVEDOSMetaClassBase6 | Function
+# SYM: EXTERNAL:00000053 | _RESERVEDOSMetaClassBase7 | Function
+# SYM: EXTERNAL:00000054 | Dispatch | Function
+# SYM: EXTERNAL:00000055 | withProvider | Function
+# SYM: EXTERNAL:00000056 | setValue | Function
+# SYM: EXTERNAL:00000057 | withPhysicalAddress | Function
+# SYM: EXTERNAL:00000058 | enableCPUCore | Function
+# SYM: EXTERNAL:00000059 | metaClass | Label
+# SYM: EXTERNAL:0000005a | writeReg32 | Function
+# SYM: EXTERNAL:0000005b | pmcWriteLTR | Function
+# SYM: EXTERNAL:0000005c | getBWRMemory | Function
+# SYM: EXTERNAL:0000005d | getBoostMemory | Function
+# SYM: EXTERNAL:0000005e | readPMCMailbox | Function
+# SYM: EXTERNAL:0000005f | setPerfStateAgent | Function
+# SYM: EXTERNAL:00000060 | quiesceStaticVoterInterface | Function
+# SYM: EXTERNAL:00000061 | init | Function
+# SYM: EXTERNAL:00000062 | readReg32 | Function
+# SYM: EXTERNAL:00000063 | waitReg32 | Function
+# SYM: EXTERNAL:00000064 | _RESERVEDOSObject0 | Function
+# SYM: EXTERNAL:00000065 | _RESERVEDOSObject1 | Function
+# SYM: EXTERNAL:00000066 | _RESERVEDOSObject2 | Function
+# SYM: EXTERNAL:00000067 | _RESERVEDOSObject3 | Function
+# SYM: EXTERNAL:00000068 | _RESERVEDOSObject4 | Function
+# SYM: EXTERNAL:00000069 | _RESERVEDOSObject5 | Function
+# SYM: EXTERNAL:0000006a | _RESERVEDOSObject6 | Function
+# SYM: EXTERNAL:0000006b | _RESERVEDOSObject7 | Function
+# SYM: EXTERNAL:0000006c | _RESERVEDOSObject8 | Function
+# SYM: EXTERNAL:0000006d | _RESERVEDOSObject9 | Function
+# SYM: EXTERNAL:0000006e | _RESERVEDOSObject10 | Function
+# SYM: EXTERNAL:0000006f | _RESERVEDOSObject11 | Function
+# SYM: EXTERNAL:00000070 | _RESERVEDOSObject12 | Function
+# SYM: EXTERNAL:00000071 | _RESERVEDOSObject13 | Function
+# SYM: EXTERNAL:00000072 | _RESERVEDOSObject14 | Function
+# SYM: EXTERNAL:00000073 | _RESERVEDOSObject15 | Function
+# SYM: EXTERNAL:00000074 | init | Function
+# SYM: EXTERNAL:00000075 | dumpRegs32 | Function
+# SYM: EXTERNAL:00000076 | enableFANE | Function
+# SYM: EXTERNAL:00000077 | gMetaClass | Label
+# SYM: EXTERNAL:00000078 | getBootArg | Function
+# SYM: EXTERNAL:00000079 | getChipRev | Function
+# SYM: EXTERNAL:0000007a | initRegMap | Function
+# SYM: EXTERNAL:0000007b | quiesceANE | Function
+# SYM: EXTERNAL:0000007c | quiesceGFX | Function
+# SYM: EXTERNAL:0000007d | restoreANE | Function
+# SYM: EXTERNAL:0000007e | restoreGFX | Function
+# SYM: EXTERNAL:0000007f | writeReg64 | Function
+# SYM: EXTERNAL:00000080 | checkEnergy | Function
+# SYM: EXTERNAL:00000081 | exitCPUIdle | Function
+# SYM: EXTERNAL:00000082 | hasDockFIFO | Function
+# SYM: EXTERNAL:00000083 | initCPUIdle | Function
+# SYM: EXTERNAL:00000084 | _cpuIdleInit | Function
+# SYM: EXTERNAL:00000085 | _resetDevice | Function
+# SYM: EXTERNAL:00000086 | cpuIdleTimer | Function
+# SYM: EXTERNAL:00000087 | enterCPUIdle | Function
+# SYM: EXTERNAL:00000088 | getReMapSize | Function
+# SYM: EXTERNAL:00000089 | initDockFIFO | Function
+# SYM: EXTERNAL:0000008a | initRegGroup | Function
+# SYM: EXTERNAL:0000008b | roscDataRead | Function
+# SYM: EXTERNAL:0000008c | updateReport | Function
+# SYM: EXTERNAL:0000008d | validFeature | Function
+# SYM: EXTERNAL:0000008e | _dashBoardOps | Function
+# SYM: EXTERNAL:0000008f | _enableDevice | Function
+# SYM: EXTERNAL:00000090 | enableCPUCore | Function
+# SYM: EXTERNAL:00000091 | enableCluster | Function
+# SYM: EXTERNAL:00000092 | getCurrentCPU | Function
+# SYM: EXTERNAL:00000093 | getDTProperty | Function
+# SYM: EXTERNAL:00000094 | initFixedFreq | Function
+# SYM: EXTERNAL:00000095 | lateRestoreHW | Function
+# SYM: EXTERNAL:00000096 | printDockFIFO | Function
+# SYM: EXTERNAL:00000097 | setPLLOffMode | Function
+# SYM: EXTERNAL:00000098 | setProperties | Function
+# SYM: EXTERNAL:00000099 | updateCPUIdle | Function
+# SYM: EXTERNAL:0000009a | _getEventCount | Function
+# SYM: EXTERNAL:0000009b | _setPLLOffMode | Function
+# SYM: EXTERNAL:0000009c | _setPMPCeiling | Function
+# SYM: EXTERNAL:0000009d | _writeDockFIFO | Function
+# SYM: EXTERNAL:0000009e | checkCpuEnergy | Function
+# SYM: EXTERNAL:0000009f | disableCPUCore | Function
+# SYM: EXTERNAL:000000a0 | enableCPUCores | Function
+# SYM: EXTERNAL:000000a1 | lateRestoreACC | Function
+# SYM: EXTERNAL:000000a2 | readPMGRAONReg | Function
+# SYM: EXTERNAL:000000a3 | roscDataUpdate | Function
+# SYM: EXTERNAL:000000a4 | _sendPMPCommand | Function
+# SYM: EXTERNAL:000000a5 | configMiscCores | Function
+# SYM: EXTERNAL:000000a6 | configureReport | Function
+# SYM: EXTERNAL:000000a7 | getDeviceHandle | Function
+# SYM: EXTERNAL:000000a8 | getFeatureValue | Function
+# SYM: EXTERNAL:000000a9 | getPerfDomainID | Function
+# SYM: EXTERNAL:000000aa | waitForActualPS | Function
+# SYM: EXTERNAL:000000ab | writePMGRAONReg | Function
+# SYM: EXTERNAL:000000ac | _getBWRReqMemory | Function
+# SYM: EXTERNAL:000000ad | _getDeviceStatus | Function
+# SYM: EXTERNAL:000000ae | _getPTDRangeInfo | Function
+# SYM: EXTERNAL:000000af | enableCPUCluster | Function
+# SYM: EXTERNAL:000000b0 | enableCPUComplex | Function
+# SYM: EXTERNAL:000000b1 | enableTouchClock | Function
+# SYM: EXTERNAL:000000b2 | readPMGRSOCPsReg | Function
+# SYM: EXTERNAL:000000b3 | waitPMGRSOCPsReg | Function
+# SYM: EXTERNAL:000000b4 | _getEnergyCounter | Function
+# SYM: EXTERNAL:000000b5 | _setSOCSleepState | Function
+# SYM: EXTERNAL:000000b6 | _writeBridgeReg32 | Function
+# SYM: EXTERNAL:000000b7 | disableCPUCluster | Function
+# SYM: EXTERNAL:000000b8 | enableEnergyNodes | Function
+# SYM: EXTERNAL:000000b9 | getPerfCycleCount | Function
+# SYM: EXTERNAL:000000ba | getPerfStateCount | Function
+# SYM: EXTERNAL:000000bb | readPMGRSOCTvmReg | Function
+# SYM: EXTERNAL:000000bc | writePMGRSOCPsReg | Function
+# SYM: EXTERNAL:000000bd | _getClockReqMemory | Function
+# SYM: EXTERNAL:000000be | _getDeviceDVFSInfo | Function
+# SYM: EXTERNAL:000000bf | _getDeviceIdleTime | Function
+# SYM: EXTERNAL:000000c0 | _setPDMClockBypass | Function
+# SYM: EXTERNAL:000000c1 | _wasDeviceDisabled | Function
+# SYM: EXTERNAL:000000c2 | joinSOCPerfCounter | Function
+# SYM: EXTERNAL:000000c3 | perfStateToVoltage | Function
+# SYM: EXTERNAL:000000c4 | pmHibernationState | Function
+# SYM: EXTERNAL:000000c5 | prepareSEPForSleep | Function
+# SYM: EXTERNAL:000000c6 | readPMGRAONFuseReg | Function
+# SYM: EXTERNAL:000000c7 | readPMGRSOCClltReg | Function
+# SYM: EXTERNAL:000000c8 | readPMGRSOCMiscReg | Function
+# SYM: EXTERNAL:000000c9 | setL2CFlushTimeout | Function
+# SYM: EXTERNAL:000000ca | writePMGRSOCTvmReg | Function
+# SYM: EXTERNAL:000000cb | _getCIOClusterIndex | Function
+# SYM: EXTERNAL:000000cc | _getEventActiveTime | Function
+# SYM: EXTERNAL:000000cd | _pmPerformanceBoost | Function
+# SYM: EXTERNAL:000000ce | _setDeviceDVFSState | Function
+# SYM: EXTERNAL:000000cf | getAnalyticsManager | Function
+# SYM: EXTERNAL:000000d0 | getEnergyNodeHandle | Function
+# SYM: EXTERNAL:000000d1 | getPerfDomainHandle | Function
+# SYM: EXTERNAL:000000d2 | readPMGRSOCGpce0Reg | Function
+# SYM: EXTERNAL:000000d3 | setATCDpClockSource | Function
+# SYM: EXTERNAL:000000d4 | setDeviceConstraint | Function
+# SYM: EXTERNAL:000000d5 | splitSOCPerfCounter | Function
+# SYM: EXTERNAL:000000d6 | waitPMGRSOCGpce0Reg | Function
+# SYM: EXTERNAL:000000d7 | writePMGRSOCClltReg | Function
+# SYM: EXTERNAL:000000d8 | writePMGRSOCMiscReg | Function
+# SYM: EXTERNAL:000000d9 | _enableIdleHandshake | Function
+# SYM: EXTERNAL:000000da | _getPerformanceLimit | Function
+# SYM: EXTERNAL:000000db | callPlatformFunction | Function
+# SYM: EXTERNAL:000000dc | freeTimeSeriesBuffer | Function
+# SYM: EXTERNAL:000000dd | getClusterPowerState | Function
+# SYM: EXTERNAL:000000de | getPhysicalClusterID | Function
+# SYM: EXTERNAL:000000df | readPMGRClkGenAONReg | Function
+# SYM: EXTERNAL:000000e0 | readPMGRClkGenSOCReg | Function
+# SYM: EXTERNAL:000000e1 | readPMGRSOCVolmanReg | Function
+# SYM: EXTERNAL:000000e2 | setWakeTimeFromSleep | Function
+# SYM: EXTERNAL:000000e3 | waitPMGRClkGenSOCReg | Function
+# SYM: EXTERNAL:000000e4 | writePMGRSOCGpce0Reg | Function
+# SYM: EXTERNAL:000000e5 | _getEnergyNodeCounter | Function
+# SYM: EXTERNAL:000000e6 | _handleCPUPerfRequest | Function
+# SYM: EXTERNAL:000000e7 | _returnPerfDomainInfo | Function
+# SYM: EXTERNAL:000000e8 | getCurrentCoreComplex | Function
+# SYM: EXTERNAL:000000e9 | getCurrentDriverState | Function
+# SYM: EXTERNAL:000000ea | powerStateDidChangeTo | Function
+# SYM: EXTERNAL:000000eb | readPMGRSOCPwrGateReg | Function
+# SYM: EXTERNAL:000000ec | stopTimeSeriesCapture | Function
+# SYM: EXTERNAL:000000ed | updateCPUIdleReporter | Function
+# SYM: EXTERNAL:000000ee | updateHibDeviceStatus | Function
+# SYM: EXTERNAL:000000ef | validateDevicePSLevel | Function
+# SYM: EXTERNAL:000000f0 | writePMGRClkGenAONReg | Function
+# SYM: EXTERNAL:000000f1 | writePMGRClkGenSOCReg | Function
+# SYM: EXTERNAL:000000f2 | _getMaxValidPerfStates | Function
+# SYM: EXTERNAL:000000f3 | _waitForPMPReadyAction | Function
+# SYM: EXTERNAL:000000f4 | configBatteryReporting | Function
+# SYM: EXTERNAL:000000f5 | enableBatteryReporting | Function
+# SYM: EXTERNAL:000000f6 | enableSingingCapWidget | Function
+# SYM: EXTERNAL:000000f7 | powerStateWillChangeTo | Function
+# SYM: EXTERNAL:000000f8 | startTimeSeriesCapture | Function
+# SYM: EXTERNAL:000000f9 | writePMGRSOCPwrGateReg | Function
+# SYM: EXTERNAL:000000fa | _getDeviceIdleExitCount | Function
+# SYM: EXTERNAL:000000fb | _handlePerfStateRequest | Function
+# SYM: EXTERNAL:000000fc | _returnCPUPerfStateInfo | Function
+# SYM: EXTERNAL:000000fd | frequencyMHzToPerfState | Function
+# SYM: EXTERNAL:000000fe | getEnergyNodeProperties | Function
+# SYM: EXTERNAL:000000ff | translateCPUPerfToState | Function
+# SYM: EXTERNAL:00000100 | translateCPUStateToPerf | Function
+# SYM: EXTERNAL:00000101 | _getPMPExtSWGenSetRegBit | Function
+# SYM: EXTERNAL:00000102 | allocateTimeSeriesBuffer | Function
+# SYM: EXTERNAL:00000103 | enableCPUFixedFreqRelock | Function
+# SYM: EXTERNAL:00000104 | pmPerformanceBoostChange | Function
+# SYM: EXTERNAL:00000105 | waitPMGRSOCClusterCtlReg | Function
+# SYM: EXTERNAL:00000106 | submitVoteCriticalLltMode | Function
+# SYM: EXTERNAL:00000107 | writePMGRSOCClusterCtlReg | Function
+# SYM: EXTERNAL:00000108 | _handleCPUPerfStateRequest | Function
+# SYM: EXTERNAL:00000109 | clearClusterInterruptStatus | Function
+# SYM: EXTERNAL:0000010a | _enableDeviceAutoClockGating | Function
+# SYM: EXTERNAL:0000010b | _enableDeviceAutoPowerGating | Function
+# SYM: EXTERNAL:0000010c | notifyPMPInitialDeviceStatus | Function
+# SYM: EXTERNAL:0000010d | writePMGRAONPwrStateTransReg | Function
+# SYM: EXTERNAL:0000010e | setPerfDomainCurrentPerfState | Function
+# SYM: EXTERNAL:0000010f | getPerfDomainInfoForCPUClusterID | Function
+# SYM: EXTERNAL:00000110 | getTunedDVMRWeightTypeFromTables | Function
+# SYM: EXTERNAL:00000111 | _enableDeviceAutoClockGatingGated | Function
+# SYM: EXTERNAL:00000112 | _enableDeviceAutoPowerGatingGated | Function
+# SYM: EXTERNAL:00000113 | _updateDevicePerfDomainRequirements | Function
+# SYM: EXTERNAL:00000114 | _enableNubDeviceStatusChangeNotifications | Function
+# SYM: EXTERNAL:00000115 | stop | Function
+# SYM: EXTERNAL:00000116 | probe | Function
+# SYM: EXTERNAL:00000117 | start | Function
+# SYM: EXTERNAL:00000118 | initAON | Function
+# SYM: EXTERNAL:00000119 | initPMP | Function
+# SYM: EXTERNAL:0000011a | panicHW | Function
+# SYM: EXTERNAL:0000011b | _cpuIdle | Function
+# SYM: EXTERNAL:0000011c | getRegMap | Function
+# SYM: EXTERNAL:0000011d | readReg32 | Function
+# SYM: EXTERNAL:0000011e | readReg64 | Function
+# SYM: EXTERNAL:0000011f | waitReg32 | Function
+# SYM: EXTERNAL:00000120 | ApplePMGR | Function
+# SYM: EXTERNAL:00000121 | ~ApplePMGR | Function
+# SYM: EXTERNAL:00000122 | adjustBusy | Function
+# SYM: EXTERNAL:00000123 | handleOpen | Function
+# SYM: EXTERNAL:00000124 | joinPMtree | Function
+# SYM: EXTERNAL:00000125 | handleClose | Function
+# SYM: EXTERNAL:00000126 | didTerminate | Function
+# SYM: EXTERNAL:00000127 | getBusyState | Function
+# SYM: EXTERNAL:00000128 | getResources | Function
+# SYM: EXTERNAL:00000129 | requestProbe | Function
+# SYM: EXTERNAL:0000012a | tellChangeUp | Function
+# SYM: EXTERNAL:0000012b | addPowerChild | Function
+# SYM: EXTERNAL:0000012c | askChangeDown | Function
+# SYM: EXTERNAL:0000012d | matchLocation | Function
+# SYM: EXTERNAL:0000012e | messageClient | Function
+# SYM: EXTERNAL:0000012f | newUserClient | Function
+# SYM: EXTERNAL:00000130 | newUserClient | Function
+# SYM: EXTERNAL:00000131 | setPowerState | Function
+# SYM: EXTERNAL:00000132 | willTerminate | Function
+# SYM: EXTERNAL:00000133 | activityTickle | Function
+# SYM: EXTERNAL:00000134 | applyToClients | Function
+# SYM: EXTERNAL:00000135 | causeInterrupt | Function
+# SYM: EXTERNAL:00000136 | messageClients | Function
+# SYM: EXTERNAL:00000137 | tellChangeDown | Function
+# SYM: EXTERNAL:00000138 | compareProperty | Function
+# SYM: EXTERNAL:00000139 | compareProperty | Function
+# SYM: EXTERNAL:0000013a | enableInterrupt | Function
+# SYM: EXTERNAL:0000013b | errnoFromReturn | Function
+# SYM: EXTERNAL:0000013c | getDeviceMemory | Function
+# SYM: EXTERNAL:0000013d | nextIdleTimeout | Function
+# SYM: EXTERNAL:0000013e | powerChangeDone | Function
+# SYM: EXTERNAL:0000013f | registerService | Function
+# SYM: EXTERNAL:00000140 | setDeviceMemory | Function
+# SYM: EXTERNAL:00000141 | terminateClient | Function
+# SYM: EXTERNAL:00000142 | allowPowerChange | Function
+# SYM: EXTERNAL:00000143 | applyToProviders | Function
+# SYM: EXTERNAL:00000144 | disableInterrupt | Function
+# SYM: EXTERNAL:00000145 | getInterruptType | Function
+# SYM: EXTERNAL:00000146 | registerInterest | Function
+# SYM: EXTERNAL:00000147 | removePowerChild | Function
+# SYM: EXTERNAL:00000148 | requestTerminate | Function
+# SYM: EXTERNAL:00000149 | stringFromReturn | Function
+# SYM: EXTERNAL:0000014a | tellNoChangeDown | Function
+# SYM: EXTERNAL:0000014b | addNeededResource | Function
+# SYM: EXTERNAL:0000014c | applyToInterested | Function
+# SYM: EXTERNAL:0000014d | cancelPowerChange | Function
+# SYM: EXTERNAL:0000014e | compareProperties | Function
+# SYM: EXTERNAL:0000014f | getAggressiveness | Function
+# SYM: EXTERNAL:00000150 | registerInterrupt | Function
+# SYM: EXTERNAL:00000151 | setAggressiveness | Function
+# SYM: EXTERNAL:00000152 | lockForArbitration | Function
+# SYM: EXTERNAL:00000153 | matchPropertyTable | Function
+# SYM: EXTERNAL:00000154 | matchPropertyTable | Function
+# SYM: EXTERNAL:00000155 | setIdleTimerPeriod | Function
+# SYM: EXTERNAL:00000156 | systemWillShutdown | Function
+# SYM: EXTERNAL:00000157 | _RESERVEDIOService0 | Function
+# SYM: EXTERNAL:00000158 | _RESERVEDIOService1 | Function
+# SYM: EXTERNAL:00000159 | _RESERVEDIOService2 | Function
+# SYM: EXTERNAL:0000015a | _RESERVEDIOService3 | Function
+# SYM: EXTERNAL:0000015b | _RESERVEDIOService4 | Function
+# SYM: EXTERNAL:0000015c | _RESERVEDIOService5 | Function
+# SYM: EXTERNAL:0000015d | _RESERVEDIOService6 | Function
+# SYM: EXTERNAL:0000015e | _RESERVEDIOService7 | Function
+# SYM: EXTERNAL:0000015f | _RESERVEDIOService8 | Function
+# SYM: EXTERNAL:00000160 | _RESERVEDIOService9 | Function
+# SYM: EXTERNAL:00000161 | registerPowerDriver | Function
+# SYM: EXTERNAL:00000162 | unregisterInterrupt | Function
+# SYM: EXTERNAL:00000163 | _RESERVEDIOService10 | Function
+# SYM: EXTERNAL:00000164 | _RESERVEDIOService11 | Function
+# SYM: EXTERNAL:00000165 | _RESERVEDIOService12 | Function
+# SYM: EXTERNAL:00000166 | _RESERVEDIOService13 | Function
+# SYM: EXTERNAL:00000167 | _RESERVEDIOService14 | Function
+# SYM: EXTERNAL:00000168 | _RESERVEDIOService15 | Function
+# SYM: EXTERNAL:00000169 | _RESERVEDIOService16 | Function
+# SYM: EXTERNAL:0000016a | _RESERVEDIOService17 | Function
+# SYM: EXTERNAL:0000016b | _RESERVEDIOService18 | Function
+# SYM: EXTERNAL:0000016c | _RESERVEDIOService19 | Function
+# SYM: EXTERNAL:0000016d | _RESERVEDIOService20 | Function
+# SYM: EXTERNAL:0000016e | _RESERVEDIOService21 | Function
+# SYM: EXTERNAL:0000016f | _RESERVEDIOService22 | Function
+# SYM: EXTERNAL:00000170 | _RESERVEDIOService23 | Function
+# SYM: EXTERNAL:00000171 | _RESERVEDIOService24 | Function
+# SYM: EXTERNAL:00000172 | _RESERVEDIOService25 | Function
+# SYM: EXTERNAL:00000173 | _RESERVEDIOService26 | Function
+# SYM: EXTERNAL:00000174 | _RESERVEDIOService27 | Function
+# SYM: EXTERNAL:00000175 | _RESERVEDIOService28 | Function
+# SYM: EXTERNAL:00000176 | _RESERVEDIOService29 | Function
+# SYM: EXTERNAL:00000177 | _RESERVEDIOService30 | Function
+# SYM: EXTERNAL:00000178 | _RESERVEDIOService31 | Function
+# SYM: EXTERNAL:00000179 | _RESERVEDIOService32 | Function
+# SYM: EXTERNAL:0000017a | _RESERVEDIOService33 | Function
+# SYM: EXTERNAL:0000017b | _RESERVEDIOService34 | Function
+# SYM: EXTERNAL:0000017c | _RESERVEDIOService35 | Function
+# SYM: EXTERNAL:0000017d | _RESERVEDIOService36 | Function
+# SYM: EXTERNAL:0000017e | _RESERVEDIOService37 | Function
+# SYM: EXTERNAL:0000017f | _RESERVEDIOService38 | Function
+# SYM: EXTERNAL:00000180 | _RESERVEDIOService39 | Function
+# SYM: EXTERNAL:00000181 | _RESERVEDIOService40 | Function
+# SYM: EXTERNAL:00000182 | _RESERVEDIOService41 | Function
+# SYM: EXTERNAL:00000183 | _RESERVEDIOService42 | Function
+# SYM: EXTERNAL:00000184 | _RESERVEDIOService43 | Function
+# SYM: EXTERNAL:00000185 | _RESERVEDIOService44 | Function
+# SYM: EXTERNAL:00000186 | _RESERVEDIOService45 | Function
+# SYM: EXTERNAL:00000187 | _RESERVEDIOService46 | Function
+# SYM: EXTERNAL:00000188 | _RESERVEDIOService47 | Function
+# SYM: EXTERNAL:00000189 | callPlatformFunction | Function
+# SYM: EXTERNAL:0000018a | getDeviceMemoryCount | Function
+# SYM: EXTERNAL:0000018b | unlockForArbitration | Function
+# SYM: EXTERNAL:0000018c | copyClientWithCategory | Function
+# SYM: EXTERNAL:0000018d | acknowledgeNotification | Function
+# SYM: EXTERNAL:0000018e | requestPowerDomainState | Function
+# SYM: EXTERNAL:0000018f | getDeviceMemoryWithIndex | Function
+# SYM: EXTERNAL:00000190 | mapDeviceMemoryWithIndex | Function
+# SYM: EXTERNAL:00000191 | powerStateForDomainState | Function
+# SYM: EXTERNAL:00000192 | maxCapabilityForDomainState | Function
+# SYM: EXTERNAL:00000193 | initialPowerStateForDomainState | Function
+# SYM: EXTERNAL:00000194 | free | Function
+# SYM: EXTERNAL:00000195 | init | Function
+# SYM: EXTERNAL:00000196 | init | Function
+# SYM: EXTERNAL:00000197 | open | Function
+# SYM: EXTERNAL:00000198 | close | Function
+# SYM: EXTERNAL:00000199 | PMinit | Function
+# SYM: EXTERNAL:0000019a | PMstop | Function
+# SYM: EXTERNAL:0000019b | attach | Function
+# SYM: EXTERNAL:0000019c | detach | Function
+# SYM: EXTERNAL:0000019d | message | Function
+# SYM: EXTERNAL:0000019e | Dispatch | Function
+# SYM: EXTERNAL:0000019f | finalize | Function
+# SYM: EXTERNAL:000001a0 | terminate | Function
+# SYM: EXTERNAL:000001a1 | getMetaClass | Function
+# SYM: EXTERNAL:000001a2 | taggedRetain | Function
+# SYM: EXTERNAL:000001a3 | taggedRelease | Function
+# SYM: EXTERNAL:000001a4 | taggedRelease | Function
+# SYM: EXTERNAL:000001a5 | getRetainCount | Function
+# SYM: EXTERNAL:000001a6 | instanceConstructed | Function
+# SYM: EXTERNAL:000001a7 | retain | Function
+# SYM: EXTERNAL:000001a8 | release | Function
+# SYM: EXTERNAL:000001a9 | release | Function
+# SYM: EXTERNAL:000001aa | serialize | Function
+# SYM: EXTERNAL:000001ab | compareName | Function
+# SYM: EXTERNAL:000001ac | getLocation | Function
+# SYM: EXTERNAL:000001ad | getProperty | Function
+# SYM: EXTERNAL:000001ae | getProperty | Function
+# SYM: EXTERNAL:000001af | getProperty | Function
+# SYM: EXTERNAL:000001b0 | getProperty | Function
+# SYM: EXTERNAL:000001b1 | getProperty | Function
+# SYM: EXTERNAL:000001b2 | getProperty | Function
+# SYM: EXTERNAL:000001b3 | compareNames | Function
+# SYM: EXTERNAL:000001b4 | copyLocation | Function
+# SYM: EXTERNAL:000001b5 | copyProperty | Function
+# SYM: EXTERNAL:000001b6 | copyProperty | Function
+# SYM: EXTERNAL:000001b7 | copyProperty | Function
+# SYM: EXTERNAL:000001b8 | copyProperty | Function
+# SYM: EXTERNAL:000001b9 | copyProperty | Function
+# SYM: EXTERNAL:000001ba | copyProperty | Function
+# SYM: EXTERNAL:000001bb | getChildEntry | Function
+# SYM: EXTERNAL:000001bc | applyToParents | Function
+# SYM: EXTERNAL:000001bd | copyChildEntry | Function
+# SYM: EXTERNAL:000001be | getParentEntry | Function
+# SYM: EXTERNAL:000001bf | applyToChildren | Function
+# SYM: EXTERNAL:000001c0 | copyParentEntry | Function
+# SYM: EXTERNAL:000001c1 | getChildIterator | Function
+# SYM: EXTERNAL:000001c2 | getPathComponent | Function
+# SYM: EXTERNAL:000001c3 | getParentIterator | Function
+# SYM: EXTERNAL:000001c4 | dictionaryWithProperties | Function
+# SYM: EXTERNAL:000001c5 | getName | Function
+# SYM: EXTERNAL:000001c6 | getPath | Function
+# SYM: EXTERNAL:000001c7 | inPlane | Function
+# SYM: EXTERNAL:000001c8 | isChild | Function
+# SYM: EXTERNAL:000001c9 | copyName | Function
+# SYM: EXTERNAL:000001ca | getDepth | Function
+# SYM: EXTERNAL:000001cb | isParent | Function
+# SYM: EXTERNAL:000001cc | isEqualTo | Function
+# SYM: EXTERNAL:000001cd | taggedRetain | Function
+# SYM: EXTERNAL:000001ce | taggedRelease | Function
+# SYM: EXTERNAL:000001cf | taggedRelease | Function
+# SYM: EXTERNAL:000001d0 | getRetainCount | Function
+# SYM: EXTERNAL:000001d1 | retain | Function
+# SYM: EXTERNAL:000001d2 | release | Function
+# SYM: EXTERNAL:000001d3 | release | Function
+# SYM: EXTERNAL:000001d4 | serialize | Function
+# SYM: EXTERNAL:000001d5 | getProvider | Function
+# SYM: EXTERNAL:000001d6 | getWorkLoop | Function
+# SYM: EXTERNAL:000001d7 | handleIsOpen | Function
+# SYM: EXTERNAL:000001d8 | getClientIterator | Function
+# SYM: EXTERNAL:000001d9 | getProviderIterator | Function
+# SYM: EXTERNAL:000001da | serializeProperties | Function
+# SYM: EXTERNAL:000001db | getOpenClientIterator | Function
+# SYM: EXTERNAL:000001dc | getOpenProviderIterator | Function
+# SYM: EXTERNAL:000001dd | isOpen | Function
+# SYM: EXTERNAL:000001de | getState | Function
+# SYM: EXTERNAL:000001df | getClient | Function
+# SYM: EXTERNAL:000001e0 | vtable | Label
+# SYM: EXTERNAL:000001e1 | vtable | Label
+# SYM: EXTERNAL:000001e2 | _kprintf | Function
+# SYM: EXTERNAL:000001e3 | _ml_get_interrupts_enabled | Label
+# SYM: EXTERNAL:000001e4 | _ml_get_topology_info | Label
+# SYM: EXTERNAL:000001e5 | _ml_set_interrupts_enabled | Label
+# SYM: EXTERNAL:000001e6 | _nanoseconds_to_absolutetime | Label
+# SYM: EXTERNAL:000001e7 | _panic | Function
+# SYM: EXTERNAL:000001e8 | _strcmp | Function
+# SYM: EXTERNAL:000001e9 | EXT_FUN_fffffe000bb11458 | Function
+# SYM: EXTERNAL:000001ea | EXT_FUN_fffffe0009436cf4 | Function
+# SYM: fffeff00 | _objc_msgSend_rtp | Label
+# SYM: 10000000dc6060 | DAT_10000000dc6060 | Label
+# SYM: 10000001058ec0 | DAT_10000001058ec0 | Label
+# SYM: 10000001059798 | DAT_10000001059798 | Label
+# SYM: 100000010597a0 | DAT_100000010597a0 | Label
+# SYM: 10000001059b80 | DAT_10000001059b80 | Label
+# SYM: 10000001059bb8 | DAT_10000001059bb8 | Label
+# SYM: 10000001059bc0 | DAT_10000001059bc0 | Label
+# SYM: 10000001059c70 | DAT_10000001059c70 | Label
+# SYM: 10000001059f28 | DAT_10000001059f28 | Label
+# Total symbols: 3336
+#
+# --- Functions ---
+fffffe000982ab50 | MetaClass | 76 bytes | undefined MetaClass(MetaClass * this)
+fffffe000982ab9c | ~MetaClass | 8 bytes | undefined ~MetaClass(MetaClass * this)
+fffffe000982aba4 | AppleT8140PMGR | 116 bytes | undefined AppleT8140PMGR(AppleT8140PMGR * this, OSMetaClass * param_1)
+fffffe000982ac18 | AppleT8140PMGR | 116 bytes | undefined AppleT8140PMGR(AppleT8140PMGR * this, OSMetaClass * param_1)
+fffffe000982ac8c | ~AppleT8140PMGR | 8 bytes | undefined ~AppleT8140PMGR(AppleT8140PMGR * this)
+fffffe000982ac94 | ~AppleT8140PMGR | 8 bytes | undefined ~AppleT8140PMGR(AppleT8140PMGR * this)
+fffffe000982ac9c | ~AppleT8140PMGR | 72 bytes | undefined ~AppleT8140PMGR(AppleT8140PMGR * this)
+fffffe000982ace4 | operator.delete | 24 bytes | void operator.delete(void * param_1, ulong param_2)
+fffffe000982acfc | getMetaClass | 16 bytes | undefined getMetaClass(void)
+fffffe000982ad0c | MetaClass | 76 bytes | undefined MetaClass(MetaClass * this)
+fffffe000982ad58 | alloc | 4 bytes | undefined alloc(void)
+fffffe000982ad5c | FUN_fffffe000982ad5c | 52 bytes | undefined FUN_fffffe000982ad5c(void)
+fffffe000982ad90 | operator.new | 20 bytes | void * operator.new(AppleT8140PMGR * this, ulong param_1)
+fffffe000982ada4 | AppleT8140PMGR | 8 bytes | undefined AppleT8140PMGR(AppleT8140PMGR * this)
+fffffe000982adac | AppleT8140PMGR | 152 bytes | undefined AppleT8140PMGR(AppleT8140PMGR * this)
+fffffe000982ae44 | getPMCObject | 16 bytes | undefined getPMCObject(void)
+fffffe000982ae54 | initRegMaps | 1096 bytes | undefined initRegMaps(void)
+fffffe000982b29c | initRegGroups | 244 bytes | undefined initRegGroups(void)
+fffffe000982b390 | isFeatureSupportOverride | 16 bytes | undefined isFeatureSupportOverride(AppleT8140PMGR * this, Feature param_1)
+fffffe000982b3a0 | initDriver | 1368 bytes | undefined initDriver(AppleT8140PMGR * this, IOService * param_1)
+fffffe000982b8f8 | _initTunables | 640 bytes | undefined _initTunables(AppleT8140PMGR * this)
+fffffe000982bb78 | _initAxi2afWorkaround | 360 bytes | undefined _initAxi2afWorkaround(AppleT8140PMGR * this)
+fffffe000982bce0 | quiesceACC | 128 bytes | undefined quiesceACC(uint param_1)
+fffffe000982bd60 | quiesceHW | 468 bytes | undefined quiesceHW(AppleT8140PMGR * this)
+fffffe000982bf34 | _quiesceAxi2afWorkaround | 224 bytes | undefined _quiesceAxi2afWorkaround(AppleT8140PMGR * this)
+fffffe000982c014 | quiesceClockConfig | 348 bytes | undefined quiesceClockConfig(AppleT8140PMGR * this)
+fffffe000982c170 | configCPUComplexPowerState | 244 bytes | undefined configCPUComplexPowerState(AppleT8140PMGR * this, uint param_1, bool param_2)
+fffffe000982c264 | restoreACC | 164 bytes | undefined restoreACC(uint param_1, bool param_2)
+fffffe000982c308 | restoreHW | 964 bytes | undefined restoreHW(AppleT8140PMGR * this, bool param_1)
+fffffe000982c6cc | _earlyWakeHacks | 232 bytes | undefined _earlyWakeHacks(AppleT8140PMGR * this)
+fffffe000982c7b4 | _restoreAxi2afWorkaround | 180 bytes | undefined _restoreAxi2afWorkaround(AppleT8140PMGR * this)
+fffffe000982c868 | updateHibDeviceStatus | 56 bytes | undefined updateHibDeviceStatus(void)
+fffffe000982c8a0 | _lateWakeHacks | 172 bytes | undefined _lateWakeHacks(AppleT8140PMGR * this)
+fffffe000982c94c | haltRestartHW | 8 bytes | undefined haltRestartHW(void)
+fffffe000982c954 | applyBridgeTunables | 8 bytes | undefined applyBridgeTunables(uchar param_1, uint param_2)
+fffffe000982c95c | getPerfStateVoltage | 96 bytes | undefined getPerfStateVoltage(AppleT8140PMGR * this, uint param_1, uint param_2, bool param_3)
+fffffe000982c9bc | reportPMGRAONFuseReg | 260 bytes | undefined reportPMGRAONFuseReg(AppleT8140PMGR * this, IOSimpleReporter * param_1, FuseRegTypeToReport param_2)
+fffffe000982cac0 | getVoltageRailIDS | 4 bytes | undefined getVoltageRailIDS(AppleT8140PMGR * this, uchar param_1)
+fffffe000982cac4 | FUN_fffffe000982cac4 | 112 bytes | undefined FUN_fffffe000982cac4(void)
+fffffe000982cb34 | isDeviceStateSafeToExternal | 92 bytes | undefined isDeviceStateSafeToExternal(AppleT8140PMGR * this, char * param_1)
+fffffe000982cb90 | getFANEIndex | 224 bytes | undefined getFANEIndex(AppleT8140PMGR * this, uint param_1, uchar param_2, uchar param_3)
+fffffe000982cc70 | getTunedDVMRWeightType | 172 bytes | undefined getTunedDVMRWeightType(uint param_1, uchar param_2)
+fffffe000982cd1c | getDVMRWeightTableReg | 4 bytes | undefined getDVMRWeightTableReg(AppleT8140PMGR * this, uint param_1, DVMRWeightTable * param_2, uchar param_3)
+fffffe000982cd20 | FUN_fffffe000982cd20 | 136 bytes | undefined FUN_fffffe000982cd20(void)
+fffffe000982cda8 | getDVMRWeightsMax | 12 bytes | undefined getDVMRWeightsMax(void)
+fffffe000982cdb4 | getDVMRMaxWeight | 252 bytes | undefined getDVMRMaxWeight(uint param_1, uchar param_2)
+fffffe000982ceb0 | getAPWakeupSourcesValidMasks | 16 bytes | undefined getAPWakeupSourcesValidMasks(void)
+fffffe000982cec0 | setAPWakeupSources | 440 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe000982d078 | _writeNubFrGlobalReg | 160 bytes | undefined _writeNubFrGlobalReg(AppleT8140PMGR * this, uint param_1, uint param_2)
+fffffe000982d118 | getAPWakeupSources | 160 bytes | undefined getAPWakeupSources(AppleT8140PMGR * this, uint * param_1)
+fffffe000982d1b8 | _readNubFrGlobalReg | 152 bytes | undefined _readNubFrGlobalReg(AppleT8140PMGR * this, uint param_1)
+fffffe000982d250 | _setDCSPerfState | 304 bytes | undefined _setDCSPerfState(AppleT8140PMGR * this, uint param_1)
+fffffe000982d380 | _sleepHacks | 536 bytes | undefined _sleepHacks(AppleT8140PMGR * this)
+fffffe000982d598 | startS2RTimer | 108 bytes | undefined startS2RTimer(AppleT8140PMGR * this)
+fffffe000982d604 | enableVoltageChanges | 76 bytes | undefined enableVoltageChanges(bool param_1)
+fffffe000982d650 | enableAPSC | 404 bytes | undefined enableAPSC(uchar param_1, bool param_2)
+fffffe000982d7e4 | enableTVM | 484 bytes | undefined enableTVM(uchar param_1, bool param_2, bool param_3, uint param_4)
+fffffe000982d9c8 | enableThrottler | 848 bytes | undefined enableThrottler(AppleT8140PMGR * this, Throttler param_1, bool param_2)
+fffffe000982dd18 | enableACG | 8 bytes | undefined enableACG(bool param_1)
+fffffe000982dd20 | enableSingingCapWidget | 188 bytes | undefined enableSingingCapWidget(uchar param_1, bool param_2)
+fffffe000982dddc | setCLLTEventLevel | 144 bytes | undefined setCLLTEventLevel(CLLTEvent param_1, uint param_2)
+fffffe000982de6c | setCLLTAgentConfig | 40 bytes | undefined setCLLTAgentConfig(CLLTAgent param_1, uint param_2)
+fffffe000982de94 | _setFrcCpmOn | 200 bytes | undefined _setFrcCpmOn(AppleT8140PMGR * this, uint param_1, bool param_2)
+fffffe000982df5c | setPerfState | 1648 bytes | undefined setPerfState(AppleT8140PMGR * this, uchar param_1, uchar param_2, bool param_3, uint param_4)
+fffffe000982e5cc | _waitAPSCPending | 252 bytes | undefined _waitAPSCPending(AppleT8140PMGR * this, uchar param_1)
+fffffe000982e6c8 | _waitAPSCPending | 104 bytes | undefined _waitAPSCPending(uint param_1, uint param_2)
+fffffe000982e730 | perfStateChangePending | 4 bytes | undefined perfStateChangePending(uchar param_1, uint param_2)
+fffffe000982e734 | FUN_fffffe000982e734 | 212 bytes | undefined FUN_fffffe000982e734(void)
+fffffe000982e808 | getPerfStateTableIndex | 56 bytes | undefined getPerfStateTableIndex(uchar param_1, uchar param_2)
+fffffe000982e840 | FUN_fffffe000982e840 | 12 bytes | undefined FUN_fffffe000982e840(void)
+fffffe000982e84c | getCPUPerfCounter | 4 bytes | undefined getCPUPerfCounter(AppleT8140PMGR * this, uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe000982e850 | FUN_fffffe000982e850 | 500 bytes | undefined FUN_fffffe000982e850(void)
+fffffe000982ea44 | setCPUPerfCounter | 4 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe000982ea48 | FUN_fffffe000982ea48 | 504 bytes | undefined FUN_fffffe000982ea48(void)
+fffffe000982ec40 | energyAccumulatorToNanojoules | 40 bytes | undefined energyAccumulatorToNanojoules(AppleT8140PMGR * this, ulonglong param_1)
+fffffe000982ec68 | enableCPUEnergyAccumulators | 224 bytes | undefined enableCPUEnergyAccumulators(AppleT8140PMGR * this, uint param_1, bool param_2)
+fffffe000982ed48 | setCPUCoreEnergyAccumulator | 4 bytes | undefined setCPUCoreEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe000982ed4c | FUN_fffffe000982ed4c | 244 bytes | undefined FUN_fffffe000982ed4c(void)
+fffffe000982ee40 | getCPUCoreEnergyAccumulator | 4 bytes | undefined getCPUCoreEnergyAccumulator(AppleT8140PMGR * this, uint param_1)
+fffffe000982ee44 | FUN_fffffe000982ee44 | 240 bytes | undefined FUN_fffffe000982ee44(void)
+fffffe000982ef34 | getCurrentCPUCoreEnergyAccumulator | 12 bytes | undefined getCurrentCPUCoreEnergyAccumulator(void)
+fffffe000982ef40 | getCurrentCPUCoreSramEnergyAccumulator | 12 bytes | undefined getCurrentCPUCoreSramEnergyAccumulator(void)
+fffffe000982ef4c | getCPMEnergyAccumulator | 76 bytes | undefined getCPMEnergyAccumulator(uint param_1)
+fffffe000982ef98 | FUN_fffffe000982ef98 | 12 bytes | undefined FUN_fffffe000982ef98(void)
+fffffe000982efa4 | setCPMEnergyAccumulator | 92 bytes | undefined setCPMEnergyAccumulator(AppleT8140PMGR * this, uint param_1, ulonglong param_2)
+fffffe000982f000 | FUN_fffffe000982f000 | 12 bytes | undefined FUN_fffffe000982f000(void)
+fffffe000982f00c | getCPUCoreSramEnergyAccumulator | 4 bytes | undefined getCPUCoreSramEnergyAccumulator(uint param_1)
+fffffe000982f010 | FUN_fffffe000982f010 | 240 bytes | undefined FUN_fffffe000982f010(void)
+fffffe000982f100 | setCPUCoreSramEnergyAccumulator | 4 bytes | undefined setCPUCoreSramEnergyAccumulator(AppleT8140PMGR * this, uint param_1, ulonglong param_2)
+fffffe000982f104 | FUN_fffffe000982f104 | 244 bytes | undefined FUN_fffffe000982f104(void)
+fffffe000982f1f8 | getCPMSramEnergyAccumulator | 76 bytes | undefined getCPMSramEnergyAccumulator(uint param_1)
+fffffe000982f244 | FUN_fffffe000982f244 | 12 bytes | undefined FUN_fffffe000982f244(void)
+fffffe000982f250 | setCPMSramEnergyAccumulator | 92 bytes | undefined setCPMSramEnergyAccumulator(AppleT8140PMGR * this, uint param_1, ulonglong param_2)
+fffffe000982f2ac | FUN_fffffe000982f2ac | 12 bytes | undefined FUN_fffffe000982f2ac(void)
+fffffe000982f2b8 | cpuComplexIdleEnter | 260 bytes | undefined cpuComplexIdleEnter(AppleT8140PMGR * this)
+fffffe000982f3bc | cpuComplexIdleExit | 160 bytes | undefined cpuComplexIdleExit(AppleT8140PMGR * this)
+fffffe000982f45c | enableCPMPowerDomainGating | 208 bytes | undefined enableCPMPowerDomainGating(AppleT8140PMGR * this, bool param_1)
+fffffe000982f52c | getPerfDomainIDToComplex | 40 bytes | undefined getPerfDomainIDToComplex(uchar param_1)
+fffffe000982f554 | FUN_fffffe000982f554 | 12 bytes | undefined FUN_fffffe000982f554(void)
+fffffe000982f560 | getPerfDomainIDToVoltageRail | 48 bytes | undefined getPerfDomainIDToVoltageRail(uchar param_1)
+fffffe000982f590 | FUN_fffffe000982f590 | 12 bytes | undefined FUN_fffffe000982f590(void)
+fffffe000982f59c | getVoltageRailToComplex | 32 bytes | undefined getVoltageRailToComplex(uchar param_1)
+fffffe000982f5bc | FUN_fffffe000982f5bc | 12 bytes | undefined FUN_fffffe000982f5bc(void)
+fffffe000982f5c8 | getComplexToVoltageRail | 32 bytes | undefined getComplexToVoltageRail(uint param_1)
+fffffe000982f5e8 | FUN_fffffe000982f5e8 | 12 bytes | undefined FUN_fffffe000982f5e8(void)
+fffffe000982f5f4 | _getAccMapping | 440 bytes | undefined _getAccMapping(AppleT8140PMGR * this, accMapping * param_1, uint param_2, uint param_3)
+fffffe000982f7ac | _applyAxi2afWorkaround | 328 bytes | undefined _applyAxi2afWorkaround(AppleT8140PMGR * this, uint param_1, uint param_2, bool param_3, bool param_4)
+fffffe000982f8f4 | _getAxi2AfWorkaroundPsRegIndex | 68 bytes | undefined _getAxi2AfWorkaroundPsRegIndex(AppleT8140PMGR * this, RegMap param_1, uint param_2)
+fffffe000982f938 | readACCReg | 164 bytes | undefined readACCReg(uint param_1, uint param_2, uint param_3)
+fffffe000982f9dc | readACCReg32 | 220 bytes | undefined readACCReg32(uint param_1, uint param_2, uint param_3)
+fffffe000982fab8 | writeACCReg | 180 bytes | undefined writeACCReg(AppleT8140PMGR * this, uint param_1, uint param_2, ulonglong param_3, uint param_4)
+fffffe000982fb6c | writeACCReg32 | 236 bytes | undefined writeACCReg32(AppleT8140PMGR * this, uint param_1, uint param_2, uint param_3, uint param_4)
+fffffe000982fc58 | writeReg32 | 848 bytes | undefined writeReg32(AppleT8140PMGR * this, RegMap param_1, uint param_2, uint param_3, uint param_4)
+fffffe000982ffa8 | _checkPwrGateRetentionWorkaround | 256 bytes | undefined _checkPwrGateRetentionWorkaround(AppleT8140PMGR * this, RegMap param_1, uint param_2, uint param_3)
+fffffe00098300a8 | _setPwrGateRetentionWorkaround | 192 bytes | undefined _setPwrGateRetentionWorkaround(AppleT8140PMGR * this, RegMap param_1, uint param_2, bool param_3)
+fffffe0009830168 | isPsReg | 44 bytes | undefined isPsReg(RegMap param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009830194 | restoreClockConfig | 8 bytes | undefined restoreClockConfig(void)
+fffffe000983019c | enableSlpDdrForS2R | 76 bytes | undefined enableSlpDdrForS2R(AppleT8140PMGR * this, bool param_1)
+fffffe00098301e8 | enableFrScaling | 180 bytes | undefined enableFrScaling(AppleT8140PMGR * this, bool param_1)
+fffffe000983029c | enableLltLimit | 92 bytes | undefined enableLltLimit(bool param_1, uint param_2)
+fffffe00098302f8 | quiescePMCPerfState | 52 bytes | undefined quiescePMCPerfState(void)
+fffffe000983032c | quiescePerfState | 576 bytes | undefined quiescePerfState(AppleT8140PMGR * this)
+fffffe000983056c | panicOnDvcDoneErr | 132 bytes | undefined panicOnDvcDoneErr(AppleT8140PMGR * this)
+fffffe00098305f0 | enableMtpClockSlowdown | 100 bytes | undefined enableMtpClockSlowdown(bool param_1)
+fffffe0009830654 | setTouchClockSource | 96 bytes | undefined setTouchClockSource(AppleT8140PMGR * this, uint param_1)
+fffffe00098306b4 | restoreSOCDPE | 472 bytes | undefined restoreSOCDPE(AppleT8140PMGR * this)
+fffffe000983088c | restoreANEDPE | 8 bytes | undefined restoreANEDPE(uint param_1, uint param_2)
+fffffe0009830894 | mapCPUPerfCounters | 8 bytes | undefined mapCPUPerfCounters(uint param_1, uint param_2, uint param_3)
+fffffe000983089c | getPMGRAONSecuritySetOnly | 20 bytes | undefined getPMGRAONSecuritySetOnly(void)
+fffffe00098308b0 | setPMGRAONSecuritySetOnly | 24 bytes | undefined setPMGRAONSecuritySetOnly(uint param_1)
+fffffe00098308c8 | handleInterruptWithID | 68 bytes | undefined handleInterruptWithID(uchar param_1, char * param_2)
+fffffe000983090c | getACCRailSharedWithANE | 20 bytes | undefined getACCRailSharedWithANE(AppleT8140PMGR * this, uchar param_1)
+fffffe0009830920 | ~MetaClass | 8 bytes | undefined ~MetaClass(MetaClass * this)
+fffffe0009830928 | _enablePSDService | 8 bytes | undefined _enablePSDService(ulong param_1, ulong param_2, ulong param_3, ulong param_4, char * param_5)
+fffffe0009830930 | _assertPSDReset | 8 bytes | undefined _assertPSDReset(ulong param_1, ulong param_2)
+fffffe0009830938 | _getServiceState | 8 bytes | undefined _getServiceState(ulong param_1, ulong param_2, ulong param_3)
+fffffe0009830940 | enableMarconi | 8 bytes | undefined enableMarconi(bool param_1)
+fffffe0009830948 | enableCioReconfig | 8 bytes | undefined enableCioReconfig(uint param_1, bool param_2)
+fffffe0009830950 | configUSBClock | 8 bytes | undefined configUSBClock(uint param_1)
+fffffe0009830958 | getISPRefClockFrequency | 12 bytes | undefined getISPRefClockFrequency(uint param_1, uint param_2, uint param_3)
+fffffe0009830964 | _isClpcNub | 20 bytes | undefined _isClpcNub(ApplePMGR * this)
+fffffe0009830978 | _pmpV1 | 20 bytes | undefined _pmpV1(ApplePMGR * this)
+fffffe000983098c | _pmpV2 | 20 bytes | undefined _pmpV2(ApplePMGR * this)
+fffffe00098309a0 | getNumDies | 20 bytes | undefined getNumDies(ApplePMGR * this)
+fffffe00098309b4 | getPMPVersion | 12 bytes | undefined getPMPVersion(ApplePMGR * this)
+fffffe00098309c0 | getDieCount | 20 bytes | undefined getDieCount(ApplePMGR * this)
+fffffe00098309d4 | getPTD | 12 bytes | undefined getPTD(ApplePMGR * this)
+fffffe00098309e0 | getProfileFlags | 12 bytes | undefined getProfileFlags(ApplePMGR * this)
+fffffe00098309ec | isDebugAllowed | 16 bytes | undefined isDebugAllowed(ApplePMGR * this)
+fffffe00098309fc | canPublish | 28 bytes | undefined canPublish(ApplePMGR * this)
+fffffe0009830a18 | inBringupMode | 16 bytes | undefined inBringupMode(ApplePMGR * this)
+fffffe0009830a28 | enableAfnc1PowerGate | 8 bytes | undefined enableAfnc1PowerGate(bool param_1, uint param_2)
+fffffe0009830a30 | enableVddCio | 8 bytes | undefined enableVddCio(bool param_1, uint param_2)
+fffffe0009830a38 | resetAtcPs | 8 bytes | undefined resetAtcPs(uint param_1, bool param_2)
+fffffe0009830a40 | getDieFromATCNum | 12 bytes | undefined getDieFromATCNum(uint param_1)
+fffffe0009830a4c | enableGpuSyncWin | 8 bytes | undefined enableGpuSyncWin(uint param_1)
+fffffe0009830a54 | sendSMCUpdate | 8 bytes | undefined sendSMCUpdate(OSDictionary * param_1)
+fffffe0009830a5c | _isMultiPMP | 24 bytes | undefined _isMultiPMP(ApplePMGR * this)
+fffffe0009830a74 | _getPMPSocDieOffset | 20 bytes | undefined _getPMPSocDieOffset(ApplePMGR * this)
+fffffe0009830a88 | _ptdExists | 20 bytes | undefined _ptdExists(ApplePMGR * this)
+fffffe0009830a9c | isTraceEnabled | 24 bytes | undefined isTraceEnabled(ApplePMGR * this)
+fffffe0009830ab4 | panicHWDiagsDone | 8 bytes | undefined panicHWDiagsDone(void)
+fffffe0009830abc | setPDMClockBypass | 8 bytes | undefined setPDMClockBypass(uint param_1)
+fffffe0009830ac4 | getCPUVoltageRailIDS | 12 bytes | undefined getCPUVoltageRailIDS(uint param_1)
+fffffe0009830ad0 | enablePowerDomainGating | 8 bytes | undefined enablePowerDomainGating(bool param_1)
+fffffe0009830ad8 | enableAPSC | 8 bytes | undefined enableAPSC(bool param_1, uint param_2, uint param_3)
+fffffe0009830ae0 | enableDVMR | 8 bytes | undefined enableDVMR(uint param_1, bool param_2)
+fffffe0009830ae8 | enableThrottler | 8 bytes | undefined enableThrottler(Throttler param_1, bool param_2, uint param_3, uint param_4)
+fffffe0009830af0 | enableL2CACCSleep | 8 bytes | undefined enableL2CACCSleep(bool param_1)
+fffffe0009830af8 | enableL2CWPD | 8 bytes | undefined enableL2CWPD(bool param_1)
+fffffe0009830b00 | enableL2CRetention | 8 bytes | undefined enableL2CRetention(bool param_1)
+fffffe0009830b08 | enablePeriodicCalibration | 8 bytes | undefined enablePeriodicCalibration(bool param_1)
+fffffe0009830b10 | enableDroopSlowdown | 8 bytes | undefined enableDroopSlowdown(bool param_1)
+fffffe0009830b18 | enableCPUFastPLLRelock | 8 bytes | undefined enableCPUFastPLLRelock(uchar param_1, bool param_2)
+fffffe0009830b20 | isFeatureACC | 12 bytes | undefined isFeatureACC(Feature param_1)
+fffffe0009830b2c | setCLLTFloor | 8 bytes | undefined setCLLTFloor(uint param_1)
+fffffe0009830b34 | setSOCSleepState | 8 bytes | undefined setSOCSleepState(uchar param_1)
+fffffe0009830b3c | getCPUIdlePerfStateTableIndex | 12 bytes | undefined getCPUIdlePerfStateTableIndex(void)
+fffffe0009830b48 | setPStateInfo | 8 bytes | undefined setPStateInfo(uchar param_1, uchar param_2)
+fffffe0009830b50 | getPerfStatePower | 12 bytes | undefined getPerfStatePower(uchar param_1, uint param_2, uint param_3, ulonglong * param_4)
+fffffe0009830b5c | boostPerfState | 8 bytes | undefined boostPerfState(void)
+fffffe0009830b64 | checkPerfDomainIsHotOn | 12 bytes | undefined checkPerfDomainIsHotOn(void)
+fffffe0009830b70 | enableCPUPerfCounters | 8 bytes | undefined enableCPUPerfCounters(uint param_1, bool param_2)
+fffffe0009830b78 | getLegacySOCHOTActiveTime | 12 bytes | undefined getLegacySOCHOTActiveTime(void)
+fffffe0009830b84 | getLegacySOCHOTEventCount | 12 bytes | undefined getLegacySOCHOTEventCount(void)
+fffffe0009830b90 | configAccDpeTel0PerfCounter | 8 bytes | undefined configAccDpeTel0PerfCounter(uint param_1, uint param_2, uint param_3)
+fffffe0009830b98 | saveCpuEnergyDebug | 8 bytes | undefined saveCpuEnergyDebug(void)
+fffffe0009830ba0 | getCPUCoreDynamicEnergy | 12 bytes | undefined getCPUCoreDynamicEnergy(ulonglong param_1, ulonglong param_2, float param_3, ulonglong param_4)
+fffffe0009830bac | getCPUCoreStaticEnergy | 12 bytes | undefined getCPUCoreStaticEnergy(float param_1, float param_2, ulonglong param_3)
+fffffe0009830bb8 | getSWEventCount | 12 bytes | undefined getSWEventCount(uchar param_1)
+fffffe0009830bc4 | cpuCoreIdleEnter | 8 bytes | undefined cpuCoreIdleEnter(void)
+fffffe0009830bcc | cpuCoreIdleExit | 8 bytes | undefined cpuCoreIdleExit(void)
+fffffe0009830bd4 | getDieStride | 12 bytes | undefined getDieStride(void)
+fffffe0009830be0 | getDieOffset | 12 bytes | undefined getDieOffset(uint param_1)
+fffffe0009830bec | roscDataInit | 12 bytes | undefined roscDataInit(uchar param_1, RoscData * param_2, uint * param_3)
+fffffe0009830bf8 | roscDataUpdateFromExternal | 12 bytes | undefined roscDataUpdateFromExternal(uchar param_1, uint * param_2, uint param_3, uint param_4)
+fffffe0009830c04 | storeCioCluterStatus | 8 bytes | undefined storeCioCluterStatus(uint param_1)
+fffffe0009830c0c | syncVddCioState | 8 bytes | undefined syncVddCioState(void)
+fffffe0009830c14 | isUsbAonDevice | 12 bytes | undefined isUsbAonDevice(RegMap param_1, uint param_2, uint param_3)
+fffffe0009830c20 | eventOverwrite | 8 bytes | undefined eventOverwrite(EventData * param_1)
+fffffe0009830c28 | clockOverwrite | 8 bytes | undefined clockOverwrite(ClockData * param_1)
+fffffe0009830c30 | powerOverwrite | 8 bytes | undefined powerOverwrite(PowerDomainData * param_1)
+fffffe0009830c38 | getATCDpClockCfgOffset | 12 bytes | undefined getATCDpClockCfgOffset(uint param_1, uint param_2)
+fffffe0009830c44 | writePwrGateRetentionV2Reg32 | 52 bytes | undefined writePwrGateRetentionV2Reg32(RegMap param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009830c78 | getCPUEventTypeToComplex | 12 bytes | undefined getCPUEventTypeToComplex(uint param_1)
+fffffe0009830c84 | getMapShiftFromACCReg | 12 bytes | undefined getMapShiftFromACCReg(uint param_1)
+fffffe0009830c90 | getACCPerfRegCount | 12 bytes | undefined getACCPerfRegCount(uint param_1)
+fffffe0009830c9c | gpuIsPresent | 12 bytes | undefined gpuIsPresent(void)
+fffffe0009830ca8 | _getS2RLoCount | 12 bytes | undefined _getS2RLoCount(void)
+fffffe0009830cb4 | _configureDPEWithoutPMP | 8 bytes | undefined _configureDPEWithoutPMP(RegMap param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009830cbc | _cleanupDPEWithoutPMP | 8 bytes | undefined _cleanupDPEWithoutPMP(RegMap param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009830cc4 | _GLOBAL__sub_I_AppleT8140PMGR.cpp | 4 bytes | undefined _GLOBAL__sub_I_AppleT8140PMGR.cpp(void)
+fffffe0009830cc8 | FUN_fffffe0009830cc8 | 236 bytes | undefined FUN_fffffe0009830cc8(void)
+fffffe0009830db4 | __GLOBAL__D_a | 16 bytes | undefined __GLOBAL__D_a(void)
+fffffe0009830dc4 | _OUTLINED_FUNCTION_0 | 40 bytes | undefined _OUTLINED_FUNCTION_0(void)
+fffffe0009830dec | _OUTLINED_FUNCTION_0 | 32 bytes | undefined _OUTLINED_FUNCTION_0(void)
+fffffe0009830e0c | _OUTLINED_FUNCTION_2 | 32 bytes | undefined _OUTLINED_FUNCTION_2(void)
+fffffe0009830e2c | _OUTLINED_FUNCTION_3 | 24 bytes | undefined _OUTLINED_FUNCTION_3(void)
+fffffe0009830e44 | _OUTLINED_FUNCTION_4 | 24 bytes | undefined _OUTLINED_FUNCTION_4(void)
+fffffe0009830e5c | _OUTLINED_FUNCTION_5 | 24 bytes | undefined _OUTLINED_FUNCTION_5(void)
+fffffe0009830e74 | _OUTLINED_FUNCTION_6 | 32 bytes | undefined _OUTLINED_FUNCTION_6(void)
+fffffe0009830e94 | _OUTLINED_FUNCTION_7 | 24 bytes | undefined _OUTLINED_FUNCTION_7(void)
+fffffe0009830eac | _OUTLINED_FUNCTION_8 | 24 bytes | undefined _OUTLINED_FUNCTION_8(void)
+fffffe0009830ec4 | _OUTLINED_FUNCTION_9 | 24 bytes | undefined _OUTLINED_FUNCTION_9(void)
+fffffe0009830edc | _OUTLINED_FUNCTION_10 | 24 bytes | undefined _OUTLINED_FUNCTION_10(void)
+fffffe0009830ef4 | _OUTLINED_FUNCTION_11 | 24 bytes | undefined _OUTLINED_FUNCTION_11(void)
+fffffe0009830f0c | _OUTLINED_FUNCTION_12 | 24 bytes | undefined _OUTLINED_FUNCTION_12(void)
+fffffe0009830f24 | _OUTLINED_FUNCTION_13 | 24 bytes | undefined _OUTLINED_FUNCTION_13(void)
+fffffe0009830f3c | restorePMC | 28 bytes | undefined restorePMC(uint param_1)
+fffffe0009830f58 | readPMCRegister | 28 bytes | undefined readPMCRegister(uint param_1, uint param_2)
+fffffe0009830f74 | writePMCRegister | 28 bytes | undefined writePMCRegister(uint param_1, uint param_2, uint param_3)
+fffffe0009830f90 | readClusterReg | 56 bytes | undefined readClusterReg(uint param_1)
+fffffe0009830fc8 | writeClusterReg | 208 bytes | undefined writeClusterReg(AppleT8140PMC * this, uint param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009831098 | waitPMCRegister | 28 bytes | undefined waitPMCRegister(uint param_1, uint param_2, uint param_3, uint param_4, uint param_5)
+fffffe00098310b4 | _writeDVFMCfgReg | 64 bytes | undefined _writeDVFMCfgReg(uint param_1, uint param_2, uint param_3)
+fffffe00098310f4 | writeEnableRegister | 148 bytes | undefined writeEnableRegister(AppleT8140PMC * this, InterfaceType param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009831188 | readEnableRegister | 148 bytes | undefined readEnableRegister(AppleT8140PMC * this, InterfaceType param_1, uint param_2, uint param_3)
+fffffe000983121c | getBWRMemoryOffset | 16 bytes | undefined getBWRMemoryOffset(AppleT8140PMC * this, uint param_1)
+fffffe000983122c | getBoostMemoryOffset | 16 bytes | undefined getBoostMemoryOffset(AppleT8140PMC * this, uint param_1)
+fffffe000983123c | writePerfStateCtlFloor | 48 bytes | undefined writePerfStateCtlFloor(AppleT8140PMC * this, uint param_1, uint param_2, uint param_3)
+fffffe000983126c | readPerfStateCtlFloor | 48 bytes | undefined readPerfStateCtlFloor(AppleT8140PMC * this, uint param_1, uint param_2)
+fffffe000983129c | waitPerfStateCtlPending | 84 bytes | undefined waitPerfStateCtlPending(AppleT8140PMC * this, uint param_1, uint param_2, uint param_3, uint param_4)
+fffffe00098312f0 | readDVMRReg | 56 bytes | undefined readDVMRReg(uint param_1, uint param_2)
+fffffe0009831328 | writeDVMRReg | 300 bytes | undefined writeDVMRReg(AppleT8140PMC * this, uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe0009831454 | getPmpDvfsHandle | 44 bytes | undefined getPmpDvfsHandle(AppleT8140PMC * this, DVFS_DOMAIN param_1)
+fffffe0009831480 | enableRMBS | 252 bytes | undefined enableRMBS(bool param_1, bool param_2, uint param_3)
+fffffe000983157c | writeRMBS | 56 bytes | undefined writeRMBS(uint param_1, uint param_2)
+fffffe00098315b4 | readPMCStateReg | 76 bytes | undefined readPMCStateReg(AppleT8140PMC * this, InterfaceType param_1, uint param_2, uint param_3)
+fffffe0009831600 | FUN_fffffe0009831600 | 12 bytes | undefined FUN_fffffe0009831600(void)
+fffffe000983160c | quiesce | 336 bytes | undefined quiesce(AppleT8140PMC * this)
+fffffe000983175c | isFeatureSupportOverride | 16 bytes | undefined isFeatureSupportOverride(AppleT8140PMC * this, FeaturePMC param_1)
+fffffe000983176c | pmcFwPanic | 656 bytes | undefined pmcFwPanic(AppleT8140PMC * this, uchar param_1, char * param_2)
+fffffe00098319fc | stateChange | 172 bytes | undefined stateChange(bool param_1, uint param_2, uint param_3, bool param_4)
+fffffe0009831aa8 | handleInterrupt | 8 bytes | undefined handleInterrupt(uint param_1, PMCRail param_2)
+fffffe0009831ab0 | getRMBSInitVal | 12 bytes | undefined getRMBSInitVal(void)
+fffffe0009831abc | writeDCSAvoidPerfState | 8 bytes | undefined writeDCSAvoidPerfState(uint param_1, uint param_2)
+fffffe0009831ac4 | __start | 36 bytes | undefined __start(void)
+fffffe0009831ae8 | _OSKextGetCurrentIdentifier | 20 bytes | undefined _OSKextGetCurrentIdentifier(void)
+fffffe0009831afc | _OSKextGetCurrentVersionString | 20 bytes | undefined _OSKextGetCurrentVersionString(void)
+fffffe0009831b10 | _OSKextGetCurrentLoadTag | 20 bytes | undefined _OSKextGetCurrentLoadTag(void)
+fffffe0009831b24 | __stop | 36 bytes | undefined __stop(void)
+fffffe0009831b48 | enableDVMR | 56 bytes | undefined enableDVMR(uchar param_1, bool param_2)
+fffffe0009831b80 | configISPRefClock | 40 bytes | undefined configISPRefClock(uint param_1, uint param_2, uint param_3)
+fffffe0009831ba8 | configVideoClock | 40 bytes | undefined configVideoClock(uint param_1, uint param_2, uint param_3)
+fffffe0009831bd0 | initDriver | 52 bytes | undefined initDriver(IOService * param_1)
+fffffe0009831c04 | initDriver | 52 bytes | undefined initDriver(IOService * param_1)
+fffffe0009831c38 | initDriver | 52 bytes | undefined initDriver(IOService * param_1)
+fffffe0009831c6c | _initTunables | 44 bytes | undefined _initTunables(void)
+fffffe0009831c98 | _initTunables | 52 bytes | undefined _initTunables(void)
+fffffe0009831ccc | _initTunables | 52 bytes | undefined _initTunables(void)
+fffffe0009831d00 | _initTunables | 52 bytes | undefined _initTunables(void)
+fffffe0009831d34 | _initAxi2afWorkaround | 52 bytes | undefined _initAxi2afWorkaround(void)
+fffffe0009831d68 | _initAxi2afWorkaround | 52 bytes | undefined _initAxi2afWorkaround(void)
+fffffe0009831d9c | _initAxi2afWorkaround | 52 bytes | undefined _initAxi2afWorkaround(void)
+fffffe0009831dd0 | _initAxi2afWorkaround | 52 bytes | undefined _initAxi2afWorkaround(void)
+fffffe0009831e04 | configCPUComplexPowerState | 44 bytes | undefined configCPUComplexPowerState(uint param_1, bool param_2)
+fffffe0009831e30 | getPerfStateVoltage | 44 bytes | undefined getPerfStateVoltage(uint param_1, uint param_2, bool param_3)
+fffffe0009831e5c | getVoltageRailIDS | 44 bytes | undefined getVoltageRailIDS(uchar param_1)
+fffffe0009831e88 | getFANEIndex | 52 bytes | undefined getFANEIndex(uint param_1, uchar param_2, uchar param_3)
+fffffe0009831ebc | getFANEIndex | 44 bytes | undefined getFANEIndex(uint param_1, uchar param_2, uchar param_3)
+fffffe0009831ee8 | getTunedDVMRWeightType | 44 bytes | undefined getTunedDVMRWeightType(uint param_1, uchar param_2)
+fffffe0009831f14 | getTunedDVMRWeightType | 52 bytes | undefined getTunedDVMRWeightType(uint param_1, uchar param_2)
+fffffe0009831f48 | getDVMRWeightTableReg | 44 bytes | undefined getDVMRWeightTableReg(uint param_1, DVMRWeightTable * param_2, uchar param_3)
+fffffe0009831f74 | getDVMRWeightTableReg | 52 bytes | undefined getDVMRWeightTableReg(uint param_1, DVMRWeightTable * param_2, uchar param_3)
+fffffe0009831fa8 | getDVMRWeightTableReg | 52 bytes | undefined getDVMRWeightTableReg(uint param_1, DVMRWeightTable * param_2, uchar param_3)
+fffffe0009831fdc | getDVMRWeightTableReg | 52 bytes | undefined getDVMRWeightTableReg(uint param_1, DVMRWeightTable * param_2, uchar param_3)
+fffffe0009832010 | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe000983203c | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe0009832068 | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe0009832094 | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe00098320c0 | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe00098320ec | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe0009832118 | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe0009832144 | setAPWakeupSources | 44 bytes | undefined setAPWakeupSources(uint * param_1)
+fffffe0009832170 | _writeNubFrGlobalReg | 52 bytes | undefined _writeNubFrGlobalReg(uint param_1, uint param_2)
+fffffe00098321a4 | _readNubFrGlobalReg | 52 bytes | undefined _readNubFrGlobalReg(uint param_1)
+fffffe00098321d8 | enableAPSC | 52 bytes | undefined enableAPSC(uchar param_1, bool param_2)
+fffffe000983220c | enableTVM | 64 bytes | undefined enableTVM(uchar param_1, bool param_2, bool param_3, uint param_4)
+fffffe000983224c | enableSingingCapWidget | 52 bytes | undefined enableSingingCapWidget(uchar param_1, bool param_2)
+fffffe0009832280 | enableSingingCapWidget | 52 bytes | undefined enableSingingCapWidget(uchar param_1, bool param_2)
+fffffe00098322b4 | enableSingingCapWidget | 52 bytes | undefined enableSingingCapWidget(uchar param_1, bool param_2)
+fffffe00098322e8 | setPerfState | 52 bytes | undefined setPerfState(uchar param_1, uchar param_2, bool param_3, uint param_4)
+fffffe000983231c | setPerfState | 52 bytes | undefined setPerfState(uchar param_1, uchar param_2, bool param_3, uint param_4)
+fffffe0009832350 | setPerfState | 44 bytes | undefined setPerfState(uchar param_1, uchar param_2, bool param_3, uint param_4)
+fffffe000983237c | _waitAPSCPending | 44 bytes | undefined _waitAPSCPending(uchar param_1)
+fffffe00098323a8 | perfStateChangePending | 44 bytes | undefined perfStateChangePending(uchar param_1, uint param_2)
+fffffe00098323d4 | getPerfStateTableIndex | 44 bytes | undefined getPerfStateTableIndex(uchar param_1, uchar param_2)
+fffffe0009832400 | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe000983242c | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe0009832458 | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe0009832484 | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe00098324b0 | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe00098324dc | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe0009832508 | getCPUPerfCounter | 44 bytes | undefined getCPUPerfCounter(uint param_1, uint param_2, bool param_3, uint param_4)
+fffffe0009832534 | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe0009832560 | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe000983258c | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe00098325b8 | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe00098325e4 | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe0009832610 | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe000983263c | setCPUPerfCounter | 44 bytes | undefined setCPUPerfCounter(uint param_1, uint param_2, bool param_3, ulonglong param_4, uint param_5)
+fffffe0009832668 | enableCPUEnergyAccumulators | 44 bytes | undefined enableCPUEnergyAccumulators(uint param_1, bool param_2)
+fffffe0009832694 | setCPUCoreEnergyAccumulator | 44 bytes | undefined setCPUCoreEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe00098326c0 | setCPUCoreEnergyAccumulator | 44 bytes | undefined setCPUCoreEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe00098326ec | setCPUCoreEnergyAccumulator | 44 bytes | undefined setCPUCoreEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe0009832718 | setCPUCoreEnergyAccumulator | 44 bytes | undefined setCPUCoreEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe0009832744 | getCPUCoreEnergyAccumulator | 44 bytes | undefined getCPUCoreEnergyAccumulator(uint param_1)
+fffffe0009832770 | getCPUCoreEnergyAccumulator | 44 bytes | undefined getCPUCoreEnergyAccumulator(uint param_1)
+fffffe000983279c | getCPUCoreEnergyAccumulator | 44 bytes | undefined getCPUCoreEnergyAccumulator(uint param_1)
+fffffe00098327c8 | getCPUCoreEnergyAccumulator | 44 bytes | undefined getCPUCoreEnergyAccumulator(uint param_1)
+fffffe00098327f4 | getCPMEnergyAccumulator | 44 bytes | undefined getCPMEnergyAccumulator(uint param_1)
+fffffe0009832820 | setCPMEnergyAccumulator | 44 bytes | undefined setCPMEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe000983284c | getCPUCoreSramEnergyAccumulator | 44 bytes | undefined getCPUCoreSramEnergyAccumulator(uint param_1)
+fffffe0009832878 | getCPUCoreSramEnergyAccumulator | 44 bytes | undefined getCPUCoreSramEnergyAccumulator(uint param_1)
+fffffe00098328a4 | getCPUCoreSramEnergyAccumulator | 44 bytes | undefined getCPUCoreSramEnergyAccumulator(uint param_1)
+fffffe00098328d0 | getCPUCoreSramEnergyAccumulator | 44 bytes | undefined getCPUCoreSramEnergyAccumulator(uint param_1)
+fffffe00098328fc | setCPUCoreSramEnergyAccumulator | 44 bytes | undefined setCPUCoreSramEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe0009832928 | setCPUCoreSramEnergyAccumulator | 44 bytes | undefined setCPUCoreSramEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe0009832954 | setCPUCoreSramEnergyAccumulator | 44 bytes | undefined setCPUCoreSramEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe0009832980 | setCPUCoreSramEnergyAccumulator | 44 bytes | undefined setCPUCoreSramEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe00098329ac | getCPMSramEnergyAccumulator | 44 bytes | undefined getCPMSramEnergyAccumulator(uint param_1)
+fffffe00098329d8 | setCPMSramEnergyAccumulator | 44 bytes | undefined setCPMSramEnergyAccumulator(uint param_1, ulonglong param_2)
+fffffe0009832a04 | getPerfDomainIDToComplex | 44 bytes | undefined getPerfDomainIDToComplex(uchar param_1)
+fffffe0009832a30 | getPerfDomainIDToVoltageRail | 44 bytes | undefined getPerfDomainIDToVoltageRail(uchar param_1)
+fffffe0009832a5c | getVoltageRailToComplex | 44 bytes | undefined getVoltageRailToComplex(uchar param_1)
+fffffe0009832a88 | getComplexToVoltageRail | 44 bytes | undefined getComplexToVoltageRail(uint param_1)
+fffffe0009832ab4 | _applyAxi2afWorkaround | 52 bytes | undefined _applyAxi2afWorkaround(uint param_1, uint param_2, bool param_3, bool param_4)
+fffffe0009832ae8 | readACCReg | 44 bytes | undefined readACCReg(uint param_1, uint param_2, uint param_3)
+fffffe0009832b14 | readACCReg32 | 44 bytes | undefined readACCReg32(uint param_1, uint param_2, uint param_3)
+fffffe0009832b40 | writeACCReg | 44 bytes | undefined writeACCReg(uint param_1, uint param_2, ulonglong param_3, uint param_4)
+fffffe0009832b6c | writeACCReg32 | 44 bytes | undefined writeACCReg32(uint param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009832b98 | _checkPwrGateRetentionWorkaround | 52 bytes | undefined _checkPwrGateRetentionWorkaround(RegMap param_1, uint param_2, uint param_3)
+fffffe0009832bcc | _setPwrGateRetentionWorkaround | 52 bytes | undefined _setPwrGateRetentionWorkaround(RegMap param_1, uint param_2, bool param_3)
+fffffe0009832c00 | setTouchClockSource | 52 bytes | undefined setTouchClockSource(uint param_1)
+fffffe0009832c34 | writeEnableRegister | 52 bytes | undefined writeEnableRegister(InterfaceType param_1, uint param_2, uint param_3, uint param_4)
+fffffe0009832c68 | readEnableRegister | 52 bytes | undefined readEnableRegister(InterfaceType param_1, uint param_2, uint param_3)
+fffffe0009832c9c | readPMCStateReg | 52 bytes | undefined readPMCStateReg(InterfaceType param_1, uint param_2, uint param_3)
+fffffe0009832cd0 | pmcFwPanic | 52 bytes | undefined pmcFwPanic(uchar param_1, char * param_2)
+fffffe000c655038 | addChannel | 1 bytes | undefined addChannel(ulonglong param_1, char * param_2)
+fffffe000c655040 | _RESERVEDOSMetaClass0 | 1 bytes | undefined _RESERVEDOSMetaClass0(void)
+fffffe000c655048 | _RESERVEDOSMetaClass1 | 1 bytes | undefined _RESERVEDOSMetaClass1(void)
+fffffe000c655050 | _RESERVEDOSMetaClass2 | 1 bytes | undefined _RESERVEDOSMetaClass2(void)
+fffffe000c655058 | _RESERVEDOSMetaClass3 | 1 bytes | undefined _RESERVEDOSMetaClass3(void)
+fffffe000c655060 | _RESERVEDOSMetaClass4 | 1 bytes | undefined _RESERVEDOSMetaClass4(void)
+fffffe000c655068 | _RESERVEDOSMetaClass5 | 1 bytes | undefined _RESERVEDOSMetaClass5(void)
+fffffe000c655070 | _RESERVEDOSMetaClass6 | 1 bytes | undefined _RESERVEDOSMetaClass6(void)
+fffffe000c655078 | _RESERVEDOSMetaClass7 | 1 bytes | undefined _RESERVEDOSMetaClass7(void)
+fffffe000c655080 | OSMetaClass | 1 bytes | undefined OSMetaClass(OSMetaClass * this, char * param_1, OSMetaClass * param_2, uint param_3)
+fffffe000c655088 | ~OSMetaClass | 1 bytes | undefined ~OSMetaClass(OSMetaClass * this)
+fffffe000c655090 | detachAbove | 1 bytes | undefined detachAbove(IORegistryPlane * param_1)
+fffffe000c655098 | setLocation | 1 bytes | undefined setLocation(OSSymbol * param_1, IORegistryPlane * param_2)
+fffffe000c6550a0 | setLocation | 1 bytes | undefined setLocation(char * param_1, IORegistryPlane * param_2)
+fffffe000c6550a8 | setProperty | 1 bytes | undefined setProperty(OSString * param_1, OSObject * param_2)
+fffffe000c6550b0 | setProperty | 1 bytes | undefined setProperty(OSSymbol * param_1, OSObject * param_2)
+fffffe000c6550b8 | setProperty | 1 bytes | undefined setProperty(char * param_1, OSObject * param_2)
+fffffe000c6550c0 | setProperty | 1 bytes | undefined setProperty(char * param_1, void * param_2, uint param_3)
+fffffe000c6550c8 | setProperty | 1 bytes | undefined setProperty(char * param_1, char * param_2)
+fffffe000c6550d0 | setProperty | 1 bytes | undefined setProperty(char * param_1, bool param_2)
+fffffe000c6550d8 | setProperty | 1 bytes | undefined setProperty(char * param_1, ulonglong param_2, uint param_3)
+fffffe000c6550e0 | attachToChild | 1 bytes | undefined attachToChild(IORegistryEntry * param_1, IORegistryPlane * param_2)
+fffffe000c6550e8 | childFromPath | 1 bytes | undefined childFromPath(char * param_1, IORegistryPlane * param_2, char * param_3, int * param_4)
+fffffe000c6550f0 | attachToParent | 1 bytes | undefined attachToParent(IORegistryEntry * param_1, IORegistryPlane * param_2)
+fffffe000c6550f8 | removeProperty | 1 bytes | undefined removeProperty(OSString * param_1)
+fffffe000c655100 | removeProperty | 1 bytes | undefined removeProperty(OSSymbol * param_1)
+fffffe000c655108 | removeProperty | 1 bytes | undefined removeProperty(char * param_1)
+fffffe000c655110 | detachFromChild | 1 bytes | undefined detachFromChild(IORegistryEntry * param_1, IORegistryPlane * param_2)
+fffffe000c655118 | detachFromParent | 1 bytes | undefined detachFromParent(IORegistryEntry * param_1, IORegistryPlane * param_2)
+fffffe000c655120 | setPropertyTable | 1 bytes | undefined setPropertyTable(OSDictionary * param_1)
+fffffe000c655128 | runPropertyAction | 1 bytes | undefined runPropertyAction(_func_int_OSObject_ptr_void_ptr_void_ptr_void_ptr_void_ptr * param_1, OSObject * param_2, void * param_3, void * param_4, void * param_5, void * param_6)
+fffffe000c655130 | _RESERVEDIORegistryEntry0 | 1 bytes | undefined _RESERVEDIORegistryEntry0(void)
+fffffe000c655138 | _RESERVEDIORegistryEntry1 | 1 bytes | undefined _RESERVEDIORegistryEntry1(void)
+fffffe000c655140 | _RESERVEDIORegistryEntry2 | 1 bytes | undefined _RESERVEDIORegistryEntry2(void)
+fffffe000c655148 | _RESERVEDIORegistryEntry3 | 1 bytes | undefined _RESERVEDIORegistryEntry3(void)
+fffffe000c655150 | _RESERVEDIORegistryEntry4 | 1 bytes | undefined _RESERVEDIORegistryEntry4(void)
+fffffe000c655158 | _RESERVEDIORegistryEntry5 | 1 bytes | undefined _RESERVEDIORegistryEntry5(void)
+fffffe000c655160 | _RESERVEDIORegistryEntry6 | 1 bytes | undefined _RESERVEDIORegistryEntry6(void)
+fffffe000c655168 | _RESERVEDIORegistryEntry7 | 1 bytes | undefined _RESERVEDIORegistryEntry7(void)
+fffffe000c655170 | _RESERVEDIORegistryEntry8 | 1 bytes | undefined _RESERVEDIORegistryEntry8(void)
+fffffe000c655178 | _RESERVEDIORegistryEntry9 | 1 bytes | undefined _RESERVEDIORegistryEntry9(void)
+fffffe000c655180 | _RESERVEDIORegistryEntry10 | 1 bytes | undefined _RESERVEDIORegistryEntry10(void)
+fffffe000c655188 | _RESERVEDIORegistryEntry11 | 1 bytes | undefined _RESERVEDIORegistryEntry11(void)
+fffffe000c655190 | _RESERVEDIORegistryEntry12 | 1 bytes | undefined _RESERVEDIORegistryEntry12(void)
+fffffe000c655198 | _RESERVEDIORegistryEntry13 | 1 bytes | undefined _RESERVEDIORegistryEntry13(void)
+fffffe000c6551a0 | _RESERVEDIORegistryEntry14 | 1 bytes | undefined _RESERVEDIORegistryEntry14(void)
+fffffe000c6551a8 | _RESERVEDIORegistryEntry15 | 1 bytes | undefined _RESERVEDIORegistryEntry15(void)
+fffffe000c6551b0 | _RESERVEDIORegistryEntry16 | 1 bytes | undefined _RESERVEDIORegistryEntry16(void)
+fffffe000c6551b8 | _RESERVEDIORegistryEntry17 | 1 bytes | undefined _RESERVEDIORegistryEntry17(void)
+fffffe000c6551c0 | _RESERVEDIORegistryEntry18 | 1 bytes | undefined _RESERVEDIORegistryEntry18(void)
+fffffe000c6551c8 | _RESERVEDIORegistryEntry19 | 1 bytes | undefined _RESERVEDIORegistryEntry19(void)
+fffffe000c6551d0 | _RESERVEDIORegistryEntry20 | 1 bytes | undefined _RESERVEDIORegistryEntry20(void)
+fffffe000c6551d8 | _RESERVEDIORegistryEntry21 | 1 bytes | undefined _RESERVEDIORegistryEntry21(void)
+fffffe000c6551e0 | _RESERVEDIORegistryEntry22 | 1 bytes | undefined _RESERVEDIORegistryEntry22(void)
+fffffe000c6551e8 | _RESERVEDIORegistryEntry23 | 1 bytes | undefined _RESERVEDIORegistryEntry23(void)
+fffffe000c6551f0 | _RESERVEDIORegistryEntry24 | 1 bytes | undefined _RESERVEDIORegistryEntry24(void)
+fffffe000c6551f8 | _RESERVEDIORegistryEntry25 | 1 bytes | undefined _RESERVEDIORegistryEntry25(void)
+fffffe000c655200 | _RESERVEDIORegistryEntry26 | 1 bytes | undefined _RESERVEDIORegistryEntry26(void)
+fffffe000c655208 | _RESERVEDIORegistryEntry27 | 1 bytes | undefined _RESERVEDIORegistryEntry27(void)
+fffffe000c655210 | _RESERVEDIORegistryEntry28 | 1 bytes | undefined _RESERVEDIORegistryEntry28(void)
+fffffe000c655218 | _RESERVEDIORegistryEntry29 | 1 bytes | undefined _RESERVEDIORegistryEntry29(void)
+fffffe000c655220 | _RESERVEDIORegistryEntry30 | 1 bytes | undefined _RESERVEDIORegistryEntry30(void)
+fffffe000c655228 | _RESERVEDIORegistryEntry31 | 1 bytes | undefined _RESERVEDIORegistryEntry31(void)
+fffffe000c655230 | setName | 1 bytes | undefined setName(OSSymbol * param_1, IORegistryPlane * param_2)
+fffffe000c655238 | setName | 1 bytes | undefined setName(char * param_1, IORegistryPlane * param_2)
+fffffe000c655240 | fromPath | 1 bytes | undefined fromPath(char * param_1, IORegistryPlane * param_2, char * param_3, int * param_4, IORegistryEntry * param_5)
+fffffe000c655248 | detachAll | 1 bytes | undefined detachAll(IORegistryPlane * param_1)
+fffffe000c655250 | safeMetaCast | 1 bytes | undefined safeMetaCast(OSMetaClassBase * param_1, OSMetaClass * param_2)
+fffffe000c655258 | _RESERVEDOSMetaClassBase0 | 1 bytes | undefined _RESERVEDOSMetaClassBase0(void)
+fffffe000c655260 | _RESERVEDOSMetaClassBase1 | 1 bytes | undefined _RESERVEDOSMetaClassBase1(void)
+fffffe000c655268 | _RESERVEDOSMetaClassBase2 | 1 bytes | undefined _RESERVEDOSMetaClassBase2(void)
+fffffe000c655270 | _RESERVEDOSMetaClassBase3 | 1 bytes | undefined _RESERVEDOSMetaClassBase3(void)
+fffffe000c655278 | _RESERVEDOSMetaClassBase4 | 1 bytes | undefined _RESERVEDOSMetaClassBase4(void)
+fffffe000c655280 | _RESERVEDOSMetaClassBase5 | 1 bytes | undefined _RESERVEDOSMetaClassBase5(void)
+fffffe000c655288 | _RESERVEDOSMetaClassBase6 | 1 bytes | undefined _RESERVEDOSMetaClassBase6(void)
+fffffe000c655290 | _RESERVEDOSMetaClassBase7 | 1 bytes | undefined _RESERVEDOSMetaClassBase7(void)
+fffffe000c655298 | Dispatch | 1 bytes | undefined Dispatch(IORPC param_1)
+fffffe000c6552a0 | withProvider | 1 bytes | undefined withProvider(IORegistryEntry * param_1, char * param_2)
+fffffe000c6552a8 | setValue | 1 bytes | undefined setValue(ulonglong param_1, longlong param_2)
+fffffe000c6552b0 | withPhysicalAddress | 1 bytes | undefined withPhysicalAddress(ulonglong param_1, ulonglong param_2, uint param_3)
+fffffe000c6552b8 | enableCPUCore | 1 bytes | undefined enableCPUCore(uint param_1, ulonglong param_2)
+fffffe000c6552c8 | writeReg32 | 1 bytes | undefined writeReg32(uint param_1, uint param_2, uint param_3)
+fffffe000c6552d0 | pmcWriteLTR | 1 bytes | undefined pmcWriteLTR(uint param_1)
+fffffe000c6552d8 | getBWRMemory | 1 bytes | undefined getBWRMemory(uint param_1, ulonglong * param_2)
+fffffe000c6552e0 | getBoostMemory | 1 bytes | undefined getBoostMemory(ushort param_1, ulonglong * param_2)
+fffffe000c6552e8 | readPMCMailbox | 1 bytes | undefined readPMCMailbox(uint param_1, uint param_2)
+fffffe000c6552f0 | setPerfStateAgent | 1 bytes | undefined setPerfStateAgent(uint param_1, uint param_2, uint param_3, bool param_4, uint param_5)
+fffffe000c6552f8 | quiesceStaticVoterInterface | 1 bytes | undefined quiesceStaticVoterInterface(uint param_1)
+fffffe000c655300 | init | 1 bytes | undefined init(ApplePMGR * param_1)
+fffffe000c655308 | readReg32 | 1 bytes | undefined readReg32(uint param_1, uint param_2)
+fffffe000c655310 | waitReg32 | 1 bytes | undefined waitReg32(uint param_1, uint param_2, uint param_3, uint param_4, uint param_5)
+fffffe000c655318 | _RESERVEDOSObject0 | 1 bytes | undefined _RESERVEDOSObject0(void)
+fffffe000c655320 | _RESERVEDOSObject1 | 1 bytes | undefined _RESERVEDOSObject1(void)
+fffffe000c655328 | _RESERVEDOSObject2 | 1 bytes | undefined _RESERVEDOSObject2(void)
+fffffe000c655330 | _RESERVEDOSObject3 | 1 bytes | undefined _RESERVEDOSObject3(void)
+fffffe000c655338 | _RESERVEDOSObject4 | 1 bytes | undefined _RESERVEDOSObject4(void)
+fffffe000c655340 | _RESERVEDOSObject5 | 1 bytes | undefined _RESERVEDOSObject5(void)
+fffffe000c655348 | _RESERVEDOSObject6 | 1 bytes | undefined _RESERVEDOSObject6(void)
+fffffe000c655350 | _RESERVEDOSObject7 | 1 bytes | undefined _RESERVEDOSObject7(void)
+fffffe000c655358 | _RESERVEDOSObject8 | 1 bytes | undefined _RESERVEDOSObject8(void)
+fffffe000c655360 | _RESERVEDOSObject9 | 1 bytes | undefined _RESERVEDOSObject9(void)
+fffffe000c655368 | _RESERVEDOSObject10 | 1 bytes | undefined _RESERVEDOSObject10(void)
+fffffe000c655370 | _RESERVEDOSObject11 | 1 bytes | undefined _RESERVEDOSObject11(void)
+fffffe000c655378 | _RESERVEDOSObject12 | 1 bytes | undefined _RESERVEDOSObject12(void)
+fffffe000c655380 | _RESERVEDOSObject13 | 1 bytes | undefined _RESERVEDOSObject13(void)
+fffffe000c655388 | _RESERVEDOSObject14 | 1 bytes | undefined _RESERVEDOSObject14(void)
+fffffe000c655390 | _RESERVEDOSObject15 | 1 bytes | undefined _RESERVEDOSObject15(void)
+fffffe000c655398 | init | 1 bytes | undefined init(void)
+fffffe000c6553a0 | dumpRegs32 | 1 bytes | undefined dumpRegs32(RegMap param_1, uint param_2, uint param_3, uint param_4, ulonglong param_5, Regs32 * param_6)
+fffffe000c6553a8 | enableFANE | 1 bytes | undefined enableFANE(bool param_1)
+fffffe000c6553b8 | getBootArg | 1 bytes | undefined getBootArg(char * param_1, uint * param_2)
+fffffe000c6553c0 | getChipRev | 1 bytes | undefined getChipRev(uint * param_1, uint * param_2)
+fffffe000c6553c8 | initRegMap | 1 bytes | undefined initRegMap(RegMap param_1, uint param_2, uint param_3, bool param_4)
+fffffe000c6553d0 | quiesceANE | 1 bytes | undefined quiesceANE(uint param_1, uint param_2)
+fffffe000c6553d8 | quiesceGFX | 1 bytes | undefined quiesceGFX(void)
+fffffe000c6553e0 | restoreANE | 1 bytes | undefined restoreANE(uint param_1, uint param_2)
+fffffe000c6553e8 | restoreGFX | 1 bytes | undefined restoreGFX(void)
+fffffe000c6553f0 | writeReg64 | 1 bytes | undefined writeReg64(RegMap param_1, uint param_2, ulonglong param_3, uint param_4)
+fffffe000c6553f8 | checkEnergy | 1 bytes | undefined checkEnergy(EnergyNode * param_1, ulonglong param_2)
+fffffe000c655400 | exitCPUIdle | 1 bytes | undefined exitCPUIdle(ulonglong * param_1)
+fffffe000c655408 | hasDockFIFO | 1 bytes | undefined hasDockFIFO(void * param_1)
+fffffe000c655410 | initCPUIdle | 1 bytes | undefined initCPUIdle(ml_processor_info * param_1)
+fffffe000c655418 | _cpuIdleInit | 1 bytes | undefined _cpuIdleInit(ml_processor_info * param_1)
+fffffe000c655420 | _resetDevice | 1 bytes | undefined _resetDevice(ulong param_1, ulong param_2)
+fffffe000c655428 | cpuIdleTimer | 1 bytes | undefined cpuIdleTimer(uint param_1, uint param_2, ulonglong * param_3)
+fffffe000c655430 | enterCPUIdle | 1 bytes | undefined enterCPUIdle(ulonglong * param_1)
+fffffe000c655438 | getReMapSize | 1 bytes | undefined getReMapSize(RegMap param_1)
+fffffe000c655440 | initDockFIFO | 1 bytes | undefined initDockFIFO(void)
+fffffe000c655448 | initRegGroup | 1 bytes | undefined initRegGroup(RegGroup param_1, RegMap param_2, uint param_3)
+fffffe000c655450 | roscDataRead | 1 bytes | undefined roscDataRead(uchar param_1, RoscTypeID param_2, RoscReadPhase param_3, uint param_4)
+fffffe000c655458 | updateReport | 1 bytes | undefined updateReport(IOReportChannelList * param_1, uint param_2, void * param_3, void * param_4)
+fffffe000c655460 | validFeature | 1 bytes | undefined validFeature(Feature param_1)
+fffffe000c655468 | _dashBoardOps | 1 bytes | undefined _dashBoardOps(ulong param_1, ulong * param_2, ulong param_3)
+fffffe000c655470 | _enableDevice | 1 bytes | undefined _enableDevice(ulong param_1, ulong param_2, ulong param_3, ulong param_4)
+fffffe000c655478 | enableCPUCore | 1 bytes | undefined enableCPUCore(uint param_1)
+fffffe000c655480 | enableCluster | 1 bytes | undefined enableCluster(uchar param_1, bool param_2, bool param_3, uint param_4, bool param_5)
+fffffe000c655488 | getCurrentCPU | 1 bytes | undefined getCurrentCPU(void)
+fffffe000c655490 | getDTProperty | 1 bytes | undefined getDTProperty(char * param_1, uint * param_2)
+fffffe000c655498 | initFixedFreq | 1 bytes | undefined initFixedFreq(void)
+fffffe000c6554a0 | lateRestoreHW | 1 bytes | undefined lateRestoreHW(void)
+fffffe000c6554a8 | printDockFIFO | 1 bytes | undefined printDockFIFO(char * param_1, ...)
+fffffe000c6554b0 | setPLLOffMode | 1 bytes | undefined setPLLOffMode(RegMap param_1, uint param_2, uint param_3, uint param_4)
+fffffe000c6554b8 | setProperties | 1 bytes | undefined setProperties(OSObject * param_1)
+fffffe000c6554c0 | updateCPUIdle | 1 bytes | undefined updateCPUIdle(ulonglong * param_1)
+fffffe000c6554c8 | _getEventCount | 1 bytes | undefined _getEventCount(uint param_1, uint param_2)
+fffffe000c6554d0 | _setPLLOffMode | 1 bytes | undefined _setPLLOffMode(ulong param_1, ulong param_2, ulong param_3)
+fffffe000c6554d8 | _setPMPCeiling | 1 bytes | undefined _setPMPCeiling(bool param_1, ushort param_2, uchar param_3, uchar param_4, uchar param_5)
+fffffe000c6554e0 | _writeDockFIFO | 1 bytes | undefined _writeDockFIFO(void * param_1, void * param_2, ulong param_3)
+fffffe000c6554e8 | checkCpuEnergy | 1 bytes | undefined checkCpuEnergy(uint param_1, ulonglong param_2)
+fffffe000c6554f0 | disableCPUCore | 1 bytes | undefined disableCPUCore(uint param_1)
+fffffe000c6554f8 | enableCPUCores | 1 bytes | undefined enableCPUCores(ulonglong param_1, bool param_2)
+fffffe000c655500 | lateRestoreACC | 1 bytes | undefined lateRestoreACC(uint param_1)
+fffffe000c655508 | readPMGRAONReg | 1 bytes | undefined readPMGRAONReg(uint param_1, uint param_2)
+fffffe000c655510 | roscDataUpdate | 1 bytes | undefined roscDataUpdate(uchar param_1, RoscData * param_2, bool param_3, uint param_4)
+fffffe000c655518 | _sendPMPCommand | 1 bytes | undefined _sendPMPCommand(ulong param_1, ulong * param_2, uint param_3)
+fffffe000c655520 | configMiscCores | 1 bytes | undefined configMiscCores(ulonglong param_1, bool param_2)
+fffffe000c655528 | configureReport | 1 bytes | undefined configureReport(IOReportChannelList * param_1, uint param_2, void * param_3, void * param_4)
+fffffe000c655530 | getDeviceHandle | 1 bytes | undefined getDeviceHandle(ulong * param_1)
+fffffe000c655538 | getFeatureValue | 1 bytes | undefined getFeatureValue(Feature param_1)
+fffffe000c655540 | getPerfDomainID | 1 bytes | undefined getPerfDomainID(char * param_1, uint param_2)
+fffffe000c655548 | waitForActualPS | 1 bytes | undefined waitForActualPS(uint param_1, uint param_2, uint param_3, int * param_4)
+fffffe000c655550 | writePMGRAONReg | 1 bytes | undefined writePMGRAONReg(uint param_1, uint param_2, uint param_3)
+fffffe000c655558 | _getBWRReqMemory | 1 bytes | undefined _getBWRReqMemory(uint param_1, void * param_2)
+fffffe000c655560 | _getDeviceStatus | 1 bytes | undefined _getDeviceStatus(ushort param_1, uint param_2)
+fffffe000c655568 | _getPTDRangeInfo | 1 bytes | undefined _getPTDRangeInfo(uint param_1, PTDRangeInfo * param_2, uint * param_3)
+fffffe000c655570 | enableCPUCluster | 1 bytes | undefined enableCPUCluster(uint param_1)
+fffffe000c655578 | enableCPUComplex | 1 bytes | undefined enableCPUComplex(uint param_1, bool param_2)
+fffffe000c655580 | enableTouchClock | 1 bytes | undefined enableTouchClock(bool param_1, uint param_2, uint param_3)
+fffffe000c655588 | readPMGRSOCPsReg | 1 bytes | undefined readPMGRSOCPsReg(uint param_1, uint param_2)
+fffffe000c655590 | waitPMGRSOCPsReg | 1 bytes | undefined waitPMGRSOCPsReg(uint param_1, uint param_2, uint param_3, uint param_4, uint param_5)
+fffffe000c655598 | _getEnergyCounter | 1 bytes | undefined _getEnergyCounter(uint param_1, uint param_2)
+fffffe000c6555a0 | _setSOCSleepState | 1 bytes | undefined _setSOCSleepState(ulong param_1)
+fffffe000c6555a8 | _writeBridgeReg32 | 1 bytes | undefined _writeBridgeReg32(uchar param_1, uint param_2, uint param_3, uint param_4)
+fffffe000c6555b0 | disableCPUCluster | 1 bytes | undefined disableCPUCluster(uint param_1)
+fffffe000c6555b8 | enableEnergyNodes | 1 bytes | undefined enableEnergyNodes(bool param_1, ulong * param_2)
+fffffe000c6555c0 | getPerfCycleCount | 1 bytes | undefined getPerfCycleCount(uint param_1, uint param_2, uint param_3)
+fffffe000c6555c8 | getPerfStateCount | 1 bytes | undefined getPerfStateCount(ulong * param_1)
+fffffe000c6555d0 | readPMGRSOCTvmReg | 1 bytes | undefined readPMGRSOCTvmReg(uint param_1, uint param_2)
+fffffe000c6555d8 | writePMGRSOCPsReg | 1 bytes | undefined writePMGRSOCPsReg(uint param_1, uint param_2, uint param_3)
+fffffe000c6555e0 | _getClockReqMemory | 1 bytes | undefined _getClockReqMemory(uint param_1, void * param_2)
+fffffe000c6555e8 | _getDeviceDVFSInfo | 1 bytes | undefined _getDeviceDVFSInfo(uint param_1, DeviceDVFSInfo * param_2)
+fffffe000c6555f0 | _getDeviceIdleTime | 1 bytes | undefined _getDeviceIdleTime(uint param_1, uint param_2)
+fffffe000c6555f8 | _setPDMClockBypass | 1 bytes | undefined _setPDMClockBypass(ulong param_1)
+fffffe000c655600 | _wasDeviceDisabled | 1 bytes | undefined _wasDeviceDisabled(ulong param_1, ulong * param_2)
+fffffe000c655608 | joinSOCPerfCounter | 1 bytes | undefined joinSOCPerfCounter(uint param_1, uint param_2, uint param_3)
+fffffe000c655610 | perfStateToVoltage | 1 bytes | undefined perfStateToVoltage(uchar param_1, uchar param_2, bool param_3, uint param_4)
+fffffe000c655618 | pmHibernationState | 1 bytes | undefined pmHibernationState(void)
+fffffe000c655620 | prepareSEPForSleep | 1 bytes | undefined prepareSEPForSleep(uint param_1, bool param_2)
+fffffe000c655628 | readPMGRAONFuseReg | 1 bytes | undefined readPMGRAONFuseReg(uint param_1, uint param_2)
+fffffe000c655630 | readPMGRSOCClltReg | 1 bytes | undefined readPMGRSOCClltReg(uint param_1, uint param_2)
+fffffe000c655638 | readPMGRSOCMiscReg | 1 bytes | undefined readPMGRSOCMiscReg(uint param_1, uint param_2)
+fffffe000c655640 | setL2CFlushTimeout | 1 bytes | undefined setL2CFlushTimeout(uint param_1)
+fffffe000c655648 | writePMGRSOCTvmReg | 1 bytes | undefined writePMGRSOCTvmReg(uint param_1, uint param_2, uint param_3)
+fffffe000c655650 | _getCIOClusterIndex | 1 bytes | undefined _getCIOClusterIndex(uint param_1)
+fffffe000c655658 | _getEventActiveTime | 1 bytes | undefined _getEventActiveTime(uint param_1, uint param_2)
+fffffe000c655660 | _pmPerformanceBoost | 1 bytes | undefined _pmPerformanceBoost(uint param_1)
+fffffe000c655668 | _setDeviceDVFSState | 1 bytes | undefined _setDeviceDVFSState(uint param_1, DeviceDVFSState * param_2)
+fffffe000c655670 | getAnalyticsManager | 1 bytes | undefined getAnalyticsManager(ca_pmgr_type_t param_1, ca_ps_state_t param_2, uint param_3)
+fffffe000c655678 | getEnergyNodeHandle | 1 bytes | undefined getEnergyNodeHandle(char * param_1, char * param_2, char * param_3, uint param_4)
+fffffe000c655680 | getPerfDomainHandle | 1 bytes | undefined getPerfDomainHandle(ulong * param_1)
+fffffe000c655688 | readPMGRSOCGpce0Reg | 1 bytes | undefined readPMGRSOCGpce0Reg(uint param_1, uint param_2)
+fffffe000c655690 | setATCDpClockSource | 1 bytes | undefined setATCDpClockSource(uint param_1, uint param_2, uint param_3, uint param_4)
+fffffe000c655698 | setDeviceConstraint | 1 bytes | undefined setDeviceConstraint(ulong * param_1, uint param_2)
+fffffe000c6556a0 | splitSOCPerfCounter | 1 bytes | undefined splitSOCPerfCounter(uint param_1, ulonglong param_2, uint * param_3, uint * param_4)
+fffffe000c6556a8 | waitPMGRSOCGpce0Reg | 1 bytes | undefined waitPMGRSOCGpce0Reg(uint param_1, uint param_2, uint param_3, uint param_4, uint param_5)
+fffffe000c6556b0 | writePMGRSOCClltReg | 1 bytes | undefined writePMGRSOCClltReg(uint param_1, uint param_2, uint param_3)
+fffffe000c6556b8 | writePMGRSOCMiscReg | 1 bytes | undefined writePMGRSOCMiscReg(uint param_1, uint param_2, uint param_3)
+fffffe000c6556c0 | _enableIdleHandshake | 1 bytes | undefined _enableIdleHandshake(ulong param_1, ulong param_2)
+fffffe000c6556c8 | _getPerformanceLimit | 1 bytes | undefined _getPerformanceLimit(uint param_1)
+fffffe000c6556d0 | callPlatformFunction | 1 bytes | undefined callPlatformFunction(OSSymbol * param_1, bool param_2, void * param_3, void * param_4, void * param_5, void * param_6)
+fffffe000c6556d8 | freeTimeSeriesBuffer | 1 bytes | undefined freeTimeSeriesBuffer(ulong * param_1)
+fffffe000c6556e0 | getClusterPowerState | 1 bytes | undefined getClusterPowerState(uchar param_1, uint param_2)
+fffffe000c6556e8 | getPhysicalClusterID | 1 bytes | undefined getPhysicalClusterID(uchar param_1)
+fffffe000c6556f0 | readPMGRClkGenAONReg | 1 bytes | undefined readPMGRClkGenAONReg(uint param_1)
+fffffe000c6556f8 | readPMGRClkGenSOCReg | 1 bytes | undefined readPMGRClkGenSOCReg(uint param_1, uint param_2)
+fffffe000c655700 | readPMGRSOCVolmanReg | 1 bytes | undefined readPMGRSOCVolmanReg(uint param_1, uint param_2)
+fffffe000c655708 | setWakeTimeFromSleep | 1 bytes | undefined setWakeTimeFromSleep(void)
+fffffe000c655710 | waitPMGRClkGenSOCReg | 1 bytes | undefined waitPMGRClkGenSOCReg(uint param_1, uint param_2, uint param_3, uint param_4, uint param_5)
+fffffe000c655718 | writePMGRSOCGpce0Reg | 1 bytes | undefined writePMGRSOCGpce0Reg(uint param_1, uint param_2, uint param_3)
+fffffe000c655720 | _getEnergyNodeCounter | 1 bytes | undefined _getEnergyNodeCounter(uchar param_1, bool param_2, uint param_3)
+fffffe000c655728 | _handleCPUPerfRequest | 1 bytes | undefined _handleCPUPerfRequest(uint param_1, uint param_2, bool param_3, uint param_4, PerfLimitingReason param_5)
+fffffe000c655730 | _returnPerfDomainInfo | 1 bytes | undefined _returnPerfDomainInfo(uchar param_1, uint param_2)
+fffffe000c655738 | getCurrentCoreComplex | 1 bytes | undefined getCurrentCoreComplex(uint * param_1, uint * param_2)
+fffffe000c655740 | getCurrentDriverState | 1 bytes | undefined getCurrentDriverState(void)
+fffffe000c655748 | powerStateDidChangeTo | 1 bytes | undefined powerStateDidChangeTo(ulong param_1, ulong param_2, IOService * param_3)
+fffffe000c655750 | readPMGRSOCPwrGateReg | 1 bytes | undefined readPMGRSOCPwrGateReg(uint param_1, uint param_2)
+fffffe000c655758 | stopTimeSeriesCapture | 1 bytes | undefined stopTimeSeriesCapture(ulong * param_1)
+fffffe000c655760 | updateCPUIdleReporter | 1 bytes | undefined updateCPUIdleReporter(uint param_1, uint param_2, bool param_3, ulonglong param_4)
+fffffe000c655768 | updateHibDeviceStatus | 1 bytes | undefined updateHibDeviceStatus(void)
+fffffe000c655770 | validateDevicePSLevel | 1 bytes | undefined validateDevicePSLevel(uint param_1, uint param_2, RegMap param_3, uint param_4)
+fffffe000c655778 | writePMGRClkGenAONReg | 1 bytes | undefined writePMGRClkGenAONReg(uint param_1, uint param_2)
+fffffe000c655780 | writePMGRClkGenSOCReg | 1 bytes | undefined writePMGRClkGenSOCReg(uint param_1, uint param_2, uint param_3)
+fffffe000c655788 | _getMaxValidPerfStates | 1 bytes | undefined _getMaxValidPerfStates(ulong param_1, ulong param_2)
+fffffe000c655790 | _waitForPMPReadyAction | 1 bytes | undefined _waitForPMPReadyAction(ulong param_1)
+fffffe000c655798 | configBatteryReporting | 1 bytes | undefined configBatteryReporting(ulong * param_1)
+fffffe000c6557a0 | enableBatteryReporting | 1 bytes | undefined enableBatteryReporting(bool param_1)
+fffffe000c6557a8 | enableSingingCapWidget | 1 bytes | undefined enableSingingCapWidget(bool param_1)
+fffffe000c6557b0 | powerStateWillChangeTo | 1 bytes | undefined powerStateWillChangeTo(ulong param_1, ulong param_2, IOService * param_3)
+fffffe000c6557b8 | startTimeSeriesCapture | 1 bytes | undefined startTimeSeriesCapture(ulong * param_1)
+fffffe000c6557c0 | writePMGRSOCPwrGateReg | 1 bytes | undefined writePMGRSOCPwrGateReg(uint param_1, uint param_2, uint param_3)
+fffffe000c6557c8 | _getDeviceIdleExitCount | 1 bytes | undefined _getDeviceIdleExitCount(uint param_1, uint param_2)
+fffffe000c6557d0 | _handlePerfStateRequest | 1 bytes | undefined _handlePerfStateRequest(uint param_1, uchar param_2, uint param_3)
+fffffe000c6557d8 | _returnCPUPerfStateInfo | 1 bytes | undefined _returnCPUPerfStateInfo(uint param_1, uint param_2, uint * param_3, uint * param_4, double * param_5)
+fffffe000c6557e0 | frequencyMHzToPerfState | 1 bytes | undefined frequencyMHzToPerfState(uchar param_1, uint param_2, uint param_3)
+fffffe000c6557e8 | getEnergyNodeProperties | 1 bytes | undefined getEnergyNodeProperties(uint param_1, uint param_2, uint param_3)
+fffffe000c6557f0 | translateCPUPerfToState | 1 bytes | undefined translateCPUPerfToState(uchar param_1, uint param_2, uint param_3)
+fffffe000c6557f8 | translateCPUStateToPerf | 1 bytes | undefined translateCPUStateToPerf(uchar param_1, uchar param_2, uint param_3)
+fffffe000c655800 | _getPMPExtSWGenSetRegBit | 1 bytes | undefined _getPMPExtSWGenSetRegBit(uint param_1)
+fffffe000c655808 | allocateTimeSeriesBuffer | 1 bytes | undefined allocateTimeSeriesBuffer(ulong * param_1)
+fffffe000c655810 | enableCPUFixedFreqRelock | 1 bytes | undefined enableCPUFixedFreqRelock(uchar param_1, bool param_2)
+fffffe000c655818 | pmPerformanceBoostChange | 1 bytes | undefined pmPerformanceBoostChange(OSSymbol * param_1, SOCPerfBoostData param_2, PerfBoostState param_3)
+fffffe000c655820 | waitPMGRSOCClusterCtlReg | 1 bytes | undefined waitPMGRSOCClusterCtlReg(uint param_1, uint param_2, uint param_3, uint param_4, uint param_5)
+fffffe000c655828 | submitVoteCriticalLltMode | 1 bytes | undefined submitVoteCriticalLltMode(bool param_1, uint param_2, uint param_3)
+fffffe000c655830 | writePMGRSOCClusterCtlReg | 1 bytes | undefined writePMGRSOCClusterCtlReg(uint param_1, uint param_2, uint param_3)
+fffffe000c655838 | _handleCPUPerfStateRequest | 1 bytes | undefined _handleCPUPerfStateRequest(uint param_1, uint param_2, bool param_3)
+fffffe000c655840 | clearClusterInterruptStatus | 1 bytes | undefined clearClusterInterruptStatus(uchar param_1, uint param_2)
+fffffe000c655848 | _enableDeviceAutoClockGating | 1 bytes | undefined _enableDeviceAutoClockGating(ulong param_1, ulong param_2, ulong param_3)
+fffffe000c655850 | _enableDeviceAutoPowerGating | 1 bytes | undefined _enableDeviceAutoPowerGating(ulong param_1, ulong param_2)
+fffffe000c655858 | notifyPMPInitialDeviceStatus | 1 bytes | undefined notifyPMPInitialDeviceStatus(void)
+fffffe000c655860 | writePMGRAONPwrStateTransReg | 1 bytes | undefined writePMGRAONPwrStateTransReg(uint param_1, uint param_2, uint param_3)
+fffffe000c655868 | setPerfDomainCurrentPerfState | 1 bytes | undefined setPerfDomainCurrentPerfState(uchar param_1, uchar param_2, uint param_3)
+fffffe000c655870 | getPerfDomainInfoForCPUClusterID | 1 bytes | undefined getPerfDomainInfoForCPUClusterID(uint param_1)
+fffffe000c655878 | getTunedDVMRWeightTypeFromTables | 1 bytes | undefined getTunedDVMRWeightTypeFromTables(uint param_1, uchar param_2, DVMRWeightTable * param_3, uchar param_4)
+fffffe000c655880 | _enableDeviceAutoClockGatingGated | 1 bytes | undefined _enableDeviceAutoClockGatingGated(ulong param_1, ulong param_2, ulong param_3)
+fffffe000c655888 | _enableDeviceAutoPowerGatingGated | 1 bytes | undefined _enableDeviceAutoPowerGatingGated(ulong param_1, ulong param_2)
+fffffe000c655890 | _updateDevicePerfDomainRequirements | 1 bytes | undefined _updateDevicePerfDomainRequirements(ulong param_1, ulong param_2, ulong param_3)
+fffffe000c655898 | _enableNubDeviceStatusChangeNotifications | 1 bytes | undefined _enableNubDeviceStatusChangeNotifications(ApplePMGRNub * param_1)
+fffffe000c6558a0 | stop | 1 bytes | undefined stop(IOService * param_1)
+fffffe000c6558a8 | probe | 1 bytes | undefined probe(IOService * param_1, int * param_2)
+fffffe000c6558b0 | start | 1 bytes | undefined start(IOService * param_1)
+fffffe000c6558b8 | initAON | 1 bytes | undefined initAON(void)
+fffffe000c6558c0 | initPMP | 1 bytes | undefined initPMP(void)
+fffffe000c6558c8 | panicHW | 1 bytes | undefined panicHW(void)
+fffffe000c6558d0 | _cpuIdle | 1 bytes | undefined _cpuIdle(uint param_1, uint param_2, bool param_3, ulonglong * param_4)
+fffffe000c6558d8 | getRegMap | 1 bytes | undefined getRegMap(RegMap param_1, uint param_2)
+fffffe000c6558e0 | readReg32 | 1 bytes | undefined readReg32(RegMap param_1, uint param_2, uint param_3)
+fffffe000c6558e8 | readReg64 | 1 bytes | undefined readReg64(RegMap param_1, uint param_2, uint param_3)
+fffffe000c6558f0 | waitReg32 | 1 bytes | undefined waitReg32(RegMap param_1, uint param_2, uint param_3, uint param_4, uint param_5, uint param_6)
+fffffe000c6558f8 | ApplePMGR | 1 bytes | undefined ApplePMGR(ApplePMGR * this, OSMetaClass * param_1)
+fffffe000c655900 | ~ApplePMGR | 1 bytes | undefined ~ApplePMGR(ApplePMGR * this)
+fffffe000c655908 | adjustBusy | 1 bytes | undefined adjustBusy(int param_1)
+fffffe000c655910 | handleOpen | 1 bytes | undefined handleOpen(IOService * param_1, uint param_2, void * param_3)
+fffffe000c655918 | joinPMtree | 1 bytes | undefined joinPMtree(IOService * param_1)
+fffffe000c655920 | handleClose | 1 bytes | undefined handleClose(IOService * param_1, uint param_2)
+fffffe000c655928 | didTerminate | 1 bytes | undefined didTerminate(IOService * param_1, uint param_2, bool * param_3)
+fffffe000c655930 | getBusyState | 1 bytes | undefined getBusyState(void)
+fffffe000c655938 | getResources | 1 bytes | undefined getResources(void)
+fffffe000c655940 | requestProbe | 1 bytes | undefined requestProbe(uint param_1)
+fffffe000c655948 | tellChangeUp | 1 bytes | undefined tellChangeUp(ulong param_1)
+fffffe000c655950 | addPowerChild | 1 bytes | undefined addPowerChild(IOService * param_1)
+fffffe000c655958 | askChangeDown | 1 bytes | undefined askChangeDown(ulong param_1)
+fffffe000c655960 | matchLocation | 1 bytes | undefined matchLocation(IOService * param_1)
+fffffe000c655968 | messageClient | 1 bytes | undefined messageClient(uint param_1, OSObject * param_2, void * param_3, ulong param_4)
+fffffe000c655970 | newUserClient | 1 bytes | undefined newUserClient(task * param_1, void * param_2, uint param_3, OSDictionary * param_4, IOUserClient * * param_5)
+fffffe000c655978 | newUserClient | 1 bytes | undefined newUserClient(task * param_1, void * param_2, uint param_3, IOUserClient * * param_4)
+fffffe000c655980 | setPowerState | 1 bytes | undefined setPowerState(ulong param_1, IOService * param_2)
+fffffe000c655988 | willTerminate | 1 bytes | undefined willTerminate(IOService * param_1, uint param_2)
+fffffe000c655990 | activityTickle | 1 bytes | undefined activityTickle(ulong param_1, ulong param_2)
+fffffe000c655998 | applyToClients | 1 bytes | undefined applyToClients(_func_void_IOService_ptr_void_ptr * param_1, void * param_2)
+fffffe000c6559a0 | causeInterrupt | 1 bytes | undefined causeInterrupt(int param_1)
+fffffe000c6559a8 | messageClients | 1 bytes | undefined messageClients(uint param_1, void * param_2, ulong param_3)
+fffffe000c6559b0 | tellChangeDown | 1 bytes | undefined tellChangeDown(ulong param_1)
+fffffe000c6559b8 | compareProperty | 1 bytes | undefined compareProperty(OSDictionary * param_1, OSString * param_2)
+fffffe000c6559c0 | compareProperty | 1 bytes | undefined compareProperty(OSDictionary * param_1, char * param_2)
+fffffe000c6559c8 | enableInterrupt | 1 bytes | undefined enableInterrupt(int param_1)
+fffffe000c6559d0 | errnoFromReturn | 1 bytes | undefined errnoFromReturn(int param_1)
+fffffe000c6559d8 | getDeviceMemory | 1 bytes | undefined getDeviceMemory(void)
+fffffe000c6559e0 | nextIdleTimeout | 1 bytes | undefined nextIdleTimeout(ulonglong param_1, ulonglong param_2, uint param_3)
+fffffe000c6559e8 | powerChangeDone | 1 bytes | undefined powerChangeDone(ulong param_1)
+fffffe000c6559f0 | registerService | 1 bytes | undefined registerService(uint param_1)
+fffffe000c6559f8 | setDeviceMemory | 1 bytes | undefined setDeviceMemory(OSArray * param_1)
+fffffe000c655a00 | terminateClient | 1 bytes | undefined terminateClient(IOService * param_1, uint param_2)
+fffffe000c655a08 | allowPowerChange | 1 bytes | undefined allowPowerChange(ulong param_1)
+fffffe000c655a10 | applyToProviders | 1 bytes | undefined applyToProviders(_func_void_IOService_ptr_void_ptr * param_1, void * param_2)
+fffffe000c655a18 | disableInterrupt | 1 bytes | undefined disableInterrupt(int param_1)
+fffffe000c655a20 | getInterruptType | 1 bytes | undefined getInterruptType(int param_1, int * param_2)
+fffffe000c655a28 | registerInterest | 1 bytes | undefined registerInterest(OSSymbol * param_1, _func_int_void_ptr_void_ptr_uint_IOService_ptr_void_ptr_ulong * param_2, void * param_3, void * param_4)
+fffffe000c655a30 | removePowerChild | 1 bytes | undefined removePowerChild(IOPowerConnection * param_1)
+fffffe000c655a38 | requestTerminate | 1 bytes | undefined requestTerminate(IOService * param_1, uint param_2)
+fffffe000c655a40 | stringFromReturn | 1 bytes | undefined stringFromReturn(int param_1)
+fffffe000c655a48 | tellNoChangeDown | 1 bytes | undefined tellNoChangeDown(ulong param_1)
+fffffe000c655a50 | addNeededResource | 1 bytes | undefined addNeededResource(char * param_1)
+fffffe000c655a58 | applyToInterested | 1 bytes | undefined applyToInterested(OSSymbol * param_1, _func_void_OSObject_ptr_void_ptr * param_2, void * param_3)
+fffffe000c655a60 | cancelPowerChange | 1 bytes | undefined cancelPowerChange(ulong param_1)
+fffffe000c655a68 | compareProperties | 1 bytes | undefined compareProperties(OSDictionary * param_1, OSCollection * param_2)
+fffffe000c655a70 | getAggressiveness | 1 bytes | undefined getAggressiveness(ulong param_1, ulong * param_2)
+fffffe000c655a78 | registerInterrupt | 1 bytes | undefined registerInterrupt(int param_1, OSObject * param_2, _func_void_OSObject_ptr_void_ptr_IOService_ptr_int * param_3, void * param_4)
+fffffe000c655a80 | setAggressiveness | 1 bytes | undefined setAggressiveness(ulong param_1, ulong param_2)
+fffffe000c655a88 | lockForArbitration | 1 bytes | undefined lockForArbitration(bool param_1)
+fffffe000c655a90 | matchPropertyTable | 1 bytes | undefined matchPropertyTable(OSDictionary * param_1)
+fffffe000c655a98 | matchPropertyTable | 1 bytes | undefined matchPropertyTable(OSDictionary * param_1, int * param_2)
+fffffe000c655aa0 | setIdleTimerPeriod | 1 bytes | undefined setIdleTimerPeriod(ulong param_1)
+fffffe000c655aa8 | systemWillShutdown | 1 bytes | undefined systemWillShutdown(uint param_1)
+fffffe000c655ab0 | _RESERVEDIOService0 | 1 bytes | undefined _RESERVEDIOService0(void)
+fffffe000c655ab8 | _RESERVEDIOService1 | 1 bytes | undefined _RESERVEDIOService1(void)
+fffffe000c655ac0 | _RESERVEDIOService2 | 1 bytes | undefined _RESERVEDIOService2(void)
+fffffe000c655ac8 | _RESERVEDIOService3 | 1 bytes | undefined _RESERVEDIOService3(void)
+fffffe000c655ad0 | _RESERVEDIOService4 | 1 bytes | undefined _RESERVEDIOService4(void)
+fffffe000c655ad8 | _RESERVEDIOService5 | 1 bytes | undefined _RESERVEDIOService5(void)
+fffffe000c655ae0 | _RESERVEDIOService6 | 1 bytes | undefined _RESERVEDIOService6(void)
+fffffe000c655ae8 | _RESERVEDIOService7 | 1 bytes | undefined _RESERVEDIOService7(void)
+fffffe000c655af0 | _RESERVEDIOService8 | 1 bytes | undefined _RESERVEDIOService8(void)
+fffffe000c655af8 | _RESERVEDIOService9 | 1 bytes | undefined _RESERVEDIOService9(void)
+fffffe000c655b00 | registerPowerDriver | 1 bytes | undefined registerPowerDriver(IOService * param_1, IOPMPowerState * param_2, ulong param_3)
+fffffe000c655b08 | unregisterInterrupt | 1 bytes | undefined unregisterInterrupt(int param_1)
+fffffe000c655b10 | _RESERVEDIOService10 | 1 bytes | undefined _RESERVEDIOService10(void)
+fffffe000c655b18 | _RESERVEDIOService11 | 1 bytes | undefined _RESERVEDIOService11(void)
+fffffe000c655b20 | _RESERVEDIOService12 | 1 bytes | undefined _RESERVEDIOService12(void)
+fffffe000c655b28 | _RESERVEDIOService13 | 1 bytes | undefined _RESERVEDIOService13(void)
+fffffe000c655b30 | _RESERVEDIOService14 | 1 bytes | undefined _RESERVEDIOService14(void)
+fffffe000c655b38 | _RESERVEDIOService15 | 1 bytes | undefined _RESERVEDIOService15(void)
+fffffe000c655b40 | _RESERVEDIOService16 | 1 bytes | undefined _RESERVEDIOService16(void)
+fffffe000c655b48 | _RESERVEDIOService17 | 1 bytes | undefined _RESERVEDIOService17(void)
+fffffe000c655b50 | _RESERVEDIOService18 | 1 bytes | undefined _RESERVEDIOService18(void)
+fffffe000c655b58 | _RESERVEDIOService19 | 1 bytes | undefined _RESERVEDIOService19(void)
+fffffe000c655b60 | _RESERVEDIOService20 | 1 bytes | undefined _RESERVEDIOService20(void)
+fffffe000c655b68 | _RESERVEDIOService21 | 1 bytes | undefined _RESERVEDIOService21(void)
+fffffe000c655b70 | _RESERVEDIOService22 | 1 bytes | undefined _RESERVEDIOService22(void)
+fffffe000c655b78 | _RESERVEDIOService23 | 1 bytes | undefined _RESERVEDIOService23(void)
+fffffe000c655b80 | _RESERVEDIOService24 | 1 bytes | undefined _RESERVEDIOService24(void)
+fffffe000c655b88 | _RESERVEDIOService25 | 1 bytes | undefined _RESERVEDIOService25(void)
+fffffe000c655b90 | _RESERVEDIOService26 | 1 bytes | undefined _RESERVEDIOService26(void)
+fffffe000c655b98 | _RESERVEDIOService27 | 1 bytes | undefined _RESERVEDIOService27(void)
+fffffe000c655ba0 | _RESERVEDIOService28 | 1 bytes | undefined _RESERVEDIOService28(void)
+fffffe000c655ba8 | _RESERVEDIOService29 | 1 bytes | undefined _RESERVEDIOService29(void)
+fffffe000c655bb0 | _RESERVEDIOService30 | 1 bytes | undefined _RESERVEDIOService30(void)
+fffffe000c655bb8 | _RESERVEDIOService31 | 1 bytes | undefined _RESERVEDIOService31(void)
+fffffe000c655bc0 | _RESERVEDIOService32 | 1 bytes | undefined _RESERVEDIOService32(void)
+fffffe000c655bc8 | _RESERVEDIOService33 | 1 bytes | undefined _RESERVEDIOService33(void)
+fffffe000c655bd0 | _RESERVEDIOService34 | 1 bytes | undefined _RESERVEDIOService34(void)
+fffffe000c655bd8 | _RESERVEDIOService35 | 1 bytes | undefined _RESERVEDIOService35(void)
+fffffe000c655be0 | _RESERVEDIOService36 | 1 bytes | undefined _RESERVEDIOService36(void)
+fffffe000c655be8 | _RESERVEDIOService37 | 1 bytes | undefined _RESERVEDIOService37(void)
+fffffe000c655bf0 | _RESERVEDIOService38 | 1 bytes | undefined _RESERVEDIOService38(void)
+fffffe000c655bf8 | _RESERVEDIOService39 | 1 bytes | undefined _RESERVEDIOService39(void)
+fffffe000c655c00 | _RESERVEDIOService40 | 1 bytes | undefined _RESERVEDIOService40(void)
+fffffe000c655c08 | _RESERVEDIOService41 | 1 bytes | undefined _RESERVEDIOService41(void)
+fffffe000c655c10 | _RESERVEDIOService42 | 1 bytes | undefined _RESERVEDIOService42(void)
+fffffe000c655c18 | _RESERVEDIOService43 | 1 bytes | undefined _RESERVEDIOService43(void)
+fffffe000c655c20 | _RESERVEDIOService44 | 1 bytes | undefined _RESERVEDIOService44(void)
+fffffe000c655c28 | _RESERVEDIOService45 | 1 bytes | undefined _RESERVEDIOService45(void)
+fffffe000c655c30 | _RESERVEDIOService46 | 1 bytes | undefined _RESERVEDIOService46(void)
+fffffe000c655c38 | _RESERVEDIOService47 | 1 bytes | undefined _RESERVEDIOService47(void)
+fffffe000c655c40 | callPlatformFunction | 1 bytes | undefined callPlatformFunction(char * param_1, bool param_2, void * param_3, void * param_4, void * param_5, void * param_6)
+fffffe000c655c48 | getDeviceMemoryCount | 1 bytes | undefined getDeviceMemoryCount(void)
+fffffe000c655c50 | unlockForArbitration | 1 bytes | undefined unlockForArbitration(void)
+fffffe000c655c58 | copyClientWithCategory | 1 bytes | undefined copyClientWithCategory(OSSymbol * param_1)
+fffffe000c655c60 | acknowledgeNotification | 1 bytes | undefined acknowledgeNotification(void * param_1, uint param_2)
+fffffe000c655c68 | requestPowerDomainState | 1 bytes | undefined requestPowerDomainState(ulong param_1, IOPowerConnection * param_2, ulong param_3)
+fffffe000c655c70 | getDeviceMemoryWithIndex | 1 bytes | undefined getDeviceMemoryWithIndex(uint param_1)
+fffffe000c655c78 | mapDeviceMemoryWithIndex | 1 bytes | undefined mapDeviceMemoryWithIndex(uint param_1, uint param_2)
+fffffe000c655c80 | powerStateForDomainState | 1 bytes | undefined powerStateForDomainState(ulong param_1)
+fffffe000c655c88 | maxCapabilityForDomainState | 1 bytes | undefined maxCapabilityForDomainState(ulong param_1)
+fffffe000c655c90 | initialPowerStateForDomainState | 1 bytes | undefined initialPowerStateForDomainState(ulong param_1)
+fffffe000c655c98 | free | 1 bytes | undefined free(void)
+fffffe000c655ca0 | init | 1 bytes | undefined init(OSDictionary * param_1)
+fffffe000c655ca8 | init | 1 bytes | undefined init(IORegistryEntry * param_1, IORegistryPlane * param_2)
+fffffe000c655cb0 | open | 1 bytes | undefined open(IOService * param_1, uint param_2, void * param_3)
+fffffe000c655cb8 | close | 1 bytes | undefined close(IOService * param_1, uint param_2)
+fffffe000c655cc0 | PMinit | 1 bytes | undefined PMinit(void)
+fffffe000c655cc8 | PMstop | 1 bytes | undefined PMstop(void)
+fffffe000c655cd0 | attach | 1 bytes | undefined attach(IOService * param_1)
+fffffe000c655cd8 | detach | 1 bytes | undefined detach(IOService * param_1)
+fffffe000c655ce0 | message | 1 bytes | undefined message(uint param_1, IOService * param_2, void * param_3)
+fffffe000c655ce8 | Dispatch | 1 bytes | undefined Dispatch(IORPC param_1)
+fffffe000c655cf0 | finalize | 1 bytes | undefined finalize(uint param_1)
+fffffe000c655cf8 | terminate | 1 bytes | undefined terminate(uint param_1)
+fffffe000c655d00 | getMetaClass | 1 bytes | undefined getMetaClass(void)
+fffffe000c655d08 | taggedRetain | 1 bytes | undefined taggedRetain(void * param_1)
+fffffe000c655d10 | taggedRelease | 1 bytes | undefined taggedRelease(void * param_1)
+fffffe000c655d18 | taggedRelease | 1 bytes | undefined taggedRelease(void * param_1, int param_2)
+fffffe000c655d20 | getRetainCount | 1 bytes | undefined getRetainCount(void)
+fffffe000c655d28 | instanceConstructed | 1 bytes | undefined instanceConstructed(void)
+fffffe000c655d30 | retain | 1 bytes | undefined retain(void)
+fffffe000c655d38 | release | 1 bytes | undefined release(int param_1)
+fffffe000c655d40 | release | 1 bytes | undefined release(void)
+fffffe000c655d48 | serialize | 1 bytes | undefined serialize(OSSerialize * param_1)
+fffffe000c655d50 | compareName | 1 bytes | undefined compareName(OSString * param_1, OSString * * param_2)
+fffffe000c655d58 | getLocation | 1 bytes | undefined getLocation(IORegistryPlane * param_1)
+fffffe000c655d60 | getProperty | 1 bytes | undefined getProperty(OSString * param_1)
+fffffe000c655d68 | getProperty | 1 bytes | undefined getProperty(OSString * param_1, IORegistryPlane * param_2, uint param_3)
+fffffe000c655d70 | getProperty | 1 bytes | undefined getProperty(OSSymbol * param_1)
+fffffe000c655d78 | getProperty | 1 bytes | undefined getProperty(OSSymbol * param_1, IORegistryPlane * param_2, uint param_3)
+fffffe000c655d80 | getProperty | 1 bytes | undefined getProperty(char * param_1)
+fffffe000c655d88 | getProperty | 1 bytes | undefined getProperty(char * param_1, IORegistryPlane * param_2, uint param_3)
+fffffe000c655d90 | compareNames | 1 bytes | undefined compareNames(OSObject * param_1, OSString * * param_2)
+fffffe000c655d98 | copyLocation | 1 bytes | undefined copyLocation(IORegistryPlane * param_1)
+fffffe000c655da0 | copyProperty | 1 bytes | undefined copyProperty(OSString * param_1)
+fffffe000c655da8 | copyProperty | 1 bytes | undefined copyProperty(OSString * param_1, IORegistryPlane * param_2, uint param_3)
+fffffe000c655db0 | copyProperty | 1 bytes | undefined copyProperty(OSSymbol * param_1)
+fffffe000c655db8 | copyProperty | 1 bytes | undefined copyProperty(OSSymbol * param_1, IORegistryPlane * param_2, uint param_3)
+fffffe000c655dc0 | copyProperty | 1 bytes | undefined copyProperty(char * param_1)
+fffffe000c655dc8 | copyProperty | 1 bytes | undefined copyProperty(char * param_1, IORegistryPlane * param_2, uint param_3)
+fffffe000c655dd0 | getChildEntry | 1 bytes | undefined getChildEntry(IORegistryPlane * param_1)
+fffffe000c655dd8 | applyToParents | 1 bytes | undefined applyToParents(_func_void_IORegistryEntry_ptr_void_ptr * param_1, void * param_2, IORegistryPlane * param_3)
+fffffe000c655de0 | copyChildEntry | 1 bytes | undefined copyChildEntry(IORegistryPlane * param_1)
+fffffe000c655de8 | getParentEntry | 1 bytes | undefined getParentEntry(IORegistryPlane * param_1)
+fffffe000c655df0 | applyToChildren | 1 bytes | undefined applyToChildren(_func_void_IORegistryEntry_ptr_void_ptr * param_1, void * param_2, IORegistryPlane * param_3)
+fffffe000c655df8 | copyParentEntry | 1 bytes | undefined copyParentEntry(IORegistryPlane * param_1)
+fffffe000c655e00 | getChildIterator | 1 bytes | undefined getChildIterator(IORegistryPlane * param_1)
+fffffe000c655e08 | getPathComponent | 1 bytes | undefined getPathComponent(char * param_1, int * param_2, IORegistryPlane * param_3)
+fffffe000c655e10 | getParentIterator | 1 bytes | undefined getParentIterator(IORegistryPlane * param_1)
+fffffe000c655e18 | dictionaryWithProperties | 1 bytes | undefined dictionaryWithProperties(void)
+fffffe000c655e20 | getName | 1 bytes | undefined getName(IORegistryPlane * param_1)
+fffffe000c655e28 | getPath | 1 bytes | undefined getPath(char * param_1, int * param_2, IORegistryPlane * param_3)
+fffffe000c655e30 | inPlane | 1 bytes | undefined inPlane(IORegistryPlane * param_1)
+fffffe000c655e38 | isChild | 1 bytes | undefined isChild(IORegistryEntry * param_1, IORegistryPlane * param_2, bool param_3)
+fffffe000c655e40 | copyName | 1 bytes | undefined copyName(IORegistryPlane * param_1)
+fffffe000c655e48 | getDepth | 1 bytes | undefined getDepth(IORegistryPlane * param_1)
+fffffe000c655e50 | isParent | 1 bytes | undefined isParent(IORegistryEntry * param_1, IORegistryPlane * param_2, bool param_3)
+fffffe000c655e58 | isEqualTo | 1 bytes | undefined isEqualTo(OSMetaClassBase * param_1)
+fffffe000c655e60 | taggedRetain | 1 bytes | undefined taggedRetain(void * param_1)
+fffffe000c655e68 | taggedRelease | 1 bytes | undefined taggedRelease(void * param_1)
+fffffe000c655e70 | taggedRelease | 1 bytes | undefined taggedRelease(void * param_1, int param_2)
+fffffe000c655e78 | getRetainCount | 1 bytes | undefined getRetainCount(void)
+fffffe000c655e80 | retain | 1 bytes | undefined retain(void)
+fffffe000c655e88 | release | 1 bytes | undefined release(int param_1)
+fffffe000c655e90 | release | 1 bytes | undefined release(void)
+fffffe000c655e98 | serialize | 1 bytes | undefined serialize(OSSerialize * param_1)
+fffffe000c655ea0 | getProvider | 1 bytes | undefined getProvider(void)
+fffffe000c655ea8 | getWorkLoop | 1 bytes | undefined getWorkLoop(void)
+fffffe000c655eb0 | handleIsOpen | 1 bytes | undefined handleIsOpen(IOService * param_1)
+fffffe000c655eb8 | getClientIterator | 1 bytes | undefined getClientIterator(void)
+fffffe000c655ec0 | getProviderIterator | 1 bytes | undefined getProviderIterator(void)
+fffffe000c655ec8 | serializeProperties | 1 bytes | undefined serializeProperties(OSSerialize * param_1)
+fffffe000c655ed0 | getOpenClientIterator | 1 bytes | undefined getOpenClientIterator(void)
+fffffe000c655ed8 | getOpenProviderIterator | 1 bytes | undefined getOpenProviderIterator(void)
+fffffe000c655ee0 | isOpen | 1 bytes | undefined isOpen(IOService * param_1)
+fffffe000c655ee8 | getState | 1 bytes | undefined getState(void)
+fffffe000c655ef0 | getClient | 1 bytes | undefined getClient(void)
+fffffe000c655f30 | _panic | 1 bytes | void _panic(char * param_1, ...)
+#
+# Total functions: 829
+# Decompilation failures: 0
+# Hack-related functions: 45
