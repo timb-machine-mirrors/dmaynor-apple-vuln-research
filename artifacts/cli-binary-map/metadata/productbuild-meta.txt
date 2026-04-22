@@ -1,0 +1,212 @@
+=== Linked Libraries ===
+/usr/bin/productbuild:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/PackageKit (compatibility version 1.0.0, current version 434.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:productbuild  PROJECT:pkgbuild-864.100.2
+Usage: productbuild [--product <requirements-plist>] {--component <component-path> <install-path>} <product-output-path>
+Build product with a self-contained bundle, e.g. for the Mac App Store
+Usage: productbuild {--content <content-path>} <product-output-path>
+Build product with in-app content
+Usage: productbuild [--product <requirements-plist>] {--root <root-path> <install-path>} <product-output-path>
+Build product with an xcodebuild destination root
+Usage: productbuild [options] --distribution <dist-path> [--package-path <search-path>] <product-output-path>
+Build product with a distribution and the packages it references
+Usage: productbuild --synthesize [--product <requirements-plist>] {--package <pkg-path>} <distribution-output-path>
+Synthesize and write a distribution from component packages
+See productbuild(1) for details.
+productbuild
+v16@?0@"NSString"8
+productbuild: %s
+default
+legacy
+auto
+none
+productbuild: error: unsupported --timestamp value "%s".
+productbuild version %g
+productbuild: error: --distribution cannot be used with --package, --component, --content or --root; use --package-path to locate packages referenced by the given distribution.
+productbuild: error: --distribution cannot be used with --large-payload.
+              The existing payload format used by the packages referenced in the distribution will be used.
+productbuild: error: One of --distribution, --package, --component, --content or --root is required to specify the product contents.
+productbuild: error: --synthesize cannot be used with --distribution.
+productbuild: error: --synthesize cannot be used with --large-payload.
+              The existing payload format used by the provided package(s) will be used.
+productbuild: error: directory "%s" does not exist for writing "%s".
+productbuild: error: output path "%s" is a directory; specify a path to the archive to be written.
+productbuild: error: net-enabled products cannot be signed: omit --sign when using --net.
+distsrc
+productbuild: error: net-enabled products cannot be built with distsrc archives.
+productbuild: error: --synthesize cannot be used with --component-compression.
+productbuild: error: --component-compression argument must be one of "auto", "none", "legacy", or "default".
+in-app
+Wrote synthesized distribution to %@
+Wrote product to %@
+productbuild: error: %s
+distribution
+package-path
+resources
+snet
+identifier
+version
+product
+synthesize
+package
+component
+content
+root
+scripts
+plugins
+symbolication-path
+source-control-info
+extra-signatures-path
+sign
+keychain
+cert
+timestamp
+signature-size
+quiet
+tool-version
+component-compression
+large-payload
+Specified distribution "%@" not found.
+Could not read "%@".
+No URL for pkg-ref "%@".
+warning: No package found for distribution URL "%@"
+Cannot copy package "%@" into product.
+Symbolication
+SourceControlInfo
+ExtraSignatures
+Could not sign product at "%@".
+Cannot write product to "%@".
+Supported OS versions:
+before
+None
+ [Min: %@, Before: %@]
+[WARNING]: Specifying [allow-external-scripts='true'] is deprecated.
+           Having this in your distribution will break the installability
+           of this product in an upcoming release of macOS.
+           Apple reserves the right to reject notarization of any product with this option.
+Bundle-style package "%@" is not supported.
+Calculating checksum for %@...
+Copying package %@...
+warning: package %@ could not be loaded
+warning: using pkg-ref identifier %@ which differs from package identifier %@ for legacy mode
+warning: package %@ has identifier "%@" but distribution pkg-ref has packageIdentifier="%@"
+Using timestamp authority for signature
+Signing product with identity "%@" from keychain %@
+Failed to sign product with identity "%@"
+Could not find intermediate certificate for "%@".
+Could not find intermediate certificate for "%@" in keychain at "%@".
+Adding certificate "%@"
+Could not add certificate "%@".
+ProductBuilderErrorDomain
+Specified package path "%@" does not exist.
+install-location
+home
+Unexpected value for key %@
+never
+false
+arm64
+true
+lproj
+Localizable.strings
+Can't write resources to "%@".
+children
+packageReferences
+Specified package path "%@" can't be found.
+Package at "%@" is not valid.
+"%@" is a product archive, not a component package.
+warning: multiple packages with identifier "%@"
+warning: Product icon file not found at path "%@"
+warning: Ignoring invalid minimum OS version "%@"
+path
+search
+Incomplete required bundle specification for identifier "%@" and path "%@".
+DistributionBuilderErrorDomain
+ProductMetadataErrorDomain
+The component at "%@" does not exist or is not a directory.
+The component at "%@" is not a bundle.
+The bundle at "%@" has bundle identifier "%@", which is not unique for this product.
+icns
+tiff
+jpeg
+InfoPlist
+strings
+versionLocs
+RequiredBundlesDescription
+RequiredGraphicsHardwareDescription
+RequiredHardwarePropertiesDescription
+Cannot add bundles under nil root path
+LSMinimumSystemVersion
+LSMinimumSystemVersionByArchitecture
+B24@?0@8@"NSDictionary"16
+arch
+bundle
+all-bundles
+gl-renderer
+Invalid predicate string for key %@
+cl-device
+metal-device
+single-graphics-device
+sysctl-requirements
+LSItemContentTypes
+Editor
+Viewer
+Package component contains a package-ref with no Payload.
+Specified root path "%@" does not exist.
+Component path "%@" does not exist.
+Adding component at %@
+No package identifier specified and not exactly one component to derive it from.
+Package authorization value "%@" is not valid.
+The requested minimum system version [%@] for the package is being changed to [%@] to support large payloads.
+A minimum system version of macOS %@ is being set on the package in order to support large payloads.
+B32@?0@"NSString"8^I16^I24
+Creating update package from previous root at %@
+Could not sign package at "%@".
+Cannot write package to "%@".
+Cannot write package to archive
+Specified PackageInfo template "%@" does not exist.
+Could not load PackageInfo template at "%@".
+Specified prior package "%@" does not exist.
+Could not load prior package at "%@".
+Set package identifier to %@ from prior package
+Set package version to %@ by incrementing prior package version
+Set install location to %@ from prior package
+Volumes
+Inferred install-location of %@
+Script "%@" has a custom timeout (%llu); which is greater than the %llu second max. Timeout will be clamped.
+Adding "%@" script with %llu second custom timeout.
+Path "%@" is not a valid bundle component (using destination path "%@")
+LooseComponent
+Adding top-level %@ script
+Signing package with identity "%@" from keychain %@
+Failed to sign package with identity "%@".
+Component property list dictionary is missing %@ key:
+Component property list is not an array of dictionaries.
+v32@?0@"PKBundleComponent"8@"PKBundleComponent"16^B24
+wdgt
+PackageBuilderErrorDomain
+RootRelativeBundlePath
+ChildBundles
+BundleIsRelocatable
+BundleIsVersionChecked
+BundleHasStrictIdentifier
+BundleOverwriteAction
+upgrade
+update
+BundlePreInstallScriptPath
+BundlePostInstallScriptPath
+BundleInstallScriptTimeout
+No product definition plist found at "%@".
+Product definition plist "%@" is not valid.
+Enforcing a mandated minimum OS version of (%@) because large payloads is turned on.
+q24@?0@"NSString"8@"NSString"16
+Can't not add component at "%@" (%@).
+Can't write temporary package to "%@" (%@).
+
+=== Entitlements ===

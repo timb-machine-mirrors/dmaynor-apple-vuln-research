@@ -1,0 +1,241 @@
+=== Linked Libraries ===
+/usr/bin/malloc_history:
+	/usr/lib/libxcselect.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication (compatibility version 1.0.0, current version 64575.51.1)
+	/System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication (compatibility version 1.0.0, current version 64575.69.1)
+	/System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging (compatibility version 1.0.0, current version 0.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:malloc_history  PROJECT:SamplingTools-64575.37.1
+Displays/aggregates allocation histories in a process
+<pid | partial-process-name> [options] <mode> [<address> ... | <classes-pattern>]
+'mode' should be one of -callTree, -allBySize, -allByCount, -allEvents, or one or more addresses.
+The <classes-pattern> for -callTree can be followed by a malloc size specification
+of the form [size] or [lowerBound-upperBound], such as 'malloc[1024]' or 'CFData[16k-]'.
+allBySize
+[mode]
+allByCount
+allEvents
+fullStacks
+print backtraces with one line per frame
+callTree
+debug
+uniquingTableStats
+print debug information about the stack uniquing table
+highWaterMark
+show information about allocations and VM regions that were live at the peak memory usage of a target process; requires full mode of MallocStackLogging, in either a live process or a memgraph recorded with -fullStackHistory
+machineReadableOutput
+showContent
+(-allEvents, -callTree only)
+readonlyContent
+noContent
+invert
+(-callTree only)
+ignoreThreads
+collapseRecursion
+chargeSystemLibraries
+consolidateAllBySymbol
+consolidateSystemFramesBySymbol
+virtual
+(-callTree only) -- show virtual size of VM regions rather than dirty+swapped-purgableVolatile
+forkCorpse
+generate a corpse fork from process and run malloc_history on it
+forkCorpseRetryTime
+when creating a process corpse under system pressure, retry for the specified number of seconds
+v24@?0@"NSString"8^@16
+getCorpseFromParent
+quiet
+suppress the process description header and footer
+forceAnalysisEvenIfFullStackLogsFailedToSave
+showTiming
+initialization
+bad address %@ specified
+no process id or name specified
+specify only one mode (-callTree, -allBySize, -allByCount, -allEvents, or one or more addresses)
+specify only one content level (-showContent, -readonlyContent, -noContent
+cannot use -showContent or -readonlyContent with -highWaterMark, since the malloc heap has probably changed since high water mark
+<classes-pattern> is only supported by -callTree
+do not pass specific addresses or <classes-pattern> with -allEvents
+only call tree / all events mode support -showContent or -readonlyContent
+cannot use call tree options when not passing -callTree
+no mode, address, or <classes-pattern> specified
+%s[%d]: [fatal] unable to read input graph: %s
+Analyzing anyway since -force argument was passed.
+Use -force argument to run analysis anyway.
+The target process has no stack logs.  Run it with the MallocStackLogging environment variable set to get stack logs.
+int main(int, char **)
+malloc_history_main.m
+Expected to get VMUGraphStackLogReader from memgraph
+Can't show high water mark because memgraph is from target process that ran with lite mode of MallocStackLogging.
+Can't show high water mark because memgraph was not saved with -fullStackHistory argument.
+malloc_history
+finding high water mark
+expected no addresses to be passed with -allEvents
+generate analysis task
+%s[%d]: [fatal] Failed to create analysis task: %s
+create symbolicator for task
+malloc_history was unable to acquire a symbolicator for the target process.
+Can't show high water mark when target process is run in lite mode of malloc stack logging.
+create process description
+%s[%d]: [fatal] %s
+%s[%d]: [fatal] unable to introspect malloc zones to get allocation information
+Process %d is not debuggable. Due to security restrictions, malloc_history can only show contents of readonly memory of restricted processes.
+int main(int, char **)_block_invoke
+v16@?0@"VMUTask"8
+Can't report high water mark because full stack history is not available, only allocation backtraces of live allocations.
+Can't report high water mark because no stack log information is available.
+High water mark of allocated heap + VM memory: %*s  at malloc stack log record index %*s
+     Current total allocated heap + VM memory: %*s  at malloc stack log record index %*s
+  Cumulative total allocated heap + VM memory: %*s
+            Total heap + VM memory operations: %*s  allocations: %*s  deallocations: %*s
+High water mark of allocated heap memory
+High water mark at malloc stack log record index
+Current total allocated heap memory
+Current total at malloc stack log record index
+Cumulative total allocated heap memory
+Total heap memory operations (count)
+Total heap memory allocations (count)
+Total heap memory deallocations (count)
+VM Regions
+v52@?0I8{?=Qb60b4@}12@"VMUVMRegion"36^B44
+%d blocks in zone %s
+%ld stack frames
+ -- NO STACK !!!
+ -- SHORT STACK
+%d total blocks
+MallocStackLoggingLiteZone
+MallocStackLoggingLiteZone_Wrapper
+Nodes in Uniquing Table: %llu
+yyyy-MM-dd HH:mm:ss.SSS Z
+Launch Time:
+Date/Time:
+printCallTree
+step 1 -- build map table with live malloc block addresses as keys
+step 2 -- enumerate stack log records to record unique backtrace IDs for objects of interest
+step 2 -- enumerate stack log records to record unique backtrace IDs for objects that were live at high water mark
+HighWaterMarkException
+void printCallTree(__strong id<VMUCommonGraphInterface>, CSSymbolicatorRef, HighWaterMarkInfo *, VMUCallTreeOptions, VMUObjectContentLevel, BOOL, BOOL, NSHashTable *__strong, __strong id<VMUStackLogReader>, NSTimeInterval)
+Unexpected exception
+%qu objects in liveObjectToUniqueBacktraceMap
+step 3 -- from liveObjectToUniqueBacktraceMap, create uniqueBacktraceToObjectsMap
+%qu unique stacks in uniqueBacktraceToObjectsMap
+step 4 -- build call tree by iterating the uniqueBacktraceToObjectsMap
+CONTENT:  
+step 5 -- print call tree
+VM region sizes shown as %s.
+virtual size
+dirty + swapped/compressed - purgableVolatile
+Stack backtrace%s for allocation%s
+Stack backtraces for allocations that match pattern '%s'
+Stack logging was enabled for %.1f seconds, which is %.1f%% of the process's total lifetime of %.1f seconds.
+Malloc blocks with no stack: %6u   total size: %s
+   VM regions with no stack: %6u   total size: %s
+" PLUS %lu MORE LINES
+malloc<%llu>
+NSString *generateContentAndTypeLabel(__strong id<VMUCommonGraphInterface>, uint32_t, BOOL)
+expected to get vmRegionTypeString for VM region
+error acquiring stack with identifier: %llu (frame count %u)
+void printAllBySizeOrCount(HighWaterMarkInfo *, BOOL, NSHashTable *__strong, __strong id<VMUStackLogReader>)_block_invoke
+unexpected stack logging event type
+void printAllBySizeOrCount(HighWaterMarkInfo *, BOOL, NSHashTable *__strong, __strong id<VMUStackLogReader>)
+%d call%s for %qd bytes: 
+%s 0x%qx-0x%qx [size=%qu]: %s 
+ALLOC
+VM_ALLOC
+FREE
+VM_DEALLOC
+%s  0x%qx-0x%qx [size=%qu]: 
+void printAddressHistory(__strong id<VMUCommonGraphInterface>, HighWaterMarkInfo *, mach_vm_address_t, __strong id<VMUStackLogReader>, VMUObjectContentLevel, BOOL)_block_invoke
+void printAddressHistory(__strong id<VMUCommonGraphInterface>, HighWaterMarkInfo *, mach_vm_address_t, __strong id<VMUStackLogReader>, VMUObjectContentLevel, BOOL)
+no stack logs found for 0x%qx
+not lite zone
+Stack logging was dynamically enabled in target process after it was launched so no backtraces are available for earlier allocations.
+Call graph:
+Total number in stack -- this line is here to get the correct format for importing with the Sampler instrument in Instruments.app
+malloc_history Report Version:  2.0
+.memgraph
+%s[%d]: [fatal] unable to suspend target process: %s
+%s[%d]: task_stop_peeking failed. (%s)
+%s[%d]: mach port for process %d not valid
+%s[%d]: [fatal] mach port for process %d not valid
+Command args:    %@
+core file
+corpse
+live task
+Target process:  %@ [%u] (%@)
+Parent process:  %@ [%u]
+xctest
+sharedCode.m should have been built with -DSAMPLING_TOOLS_TESTS for use with xctest
+Target process of memgraph:  %@ [%u]
+%s[%d]: [fatal] failed to open core file: %s
+%s[%d]: [fatal] error acquiring target task port from parent.
+%s[%d]: %s cannot find any existing process %s a name like '%s'%s.
+you have access to which has
+with
+; try running with `sudo`
+%s[%d]: cannot examine itself.
+__check_mach_ports_lookup
+: terminated; resuming target task
+: interrupted; resuming target task
+task from parent for pid %u
+%s[%d]: [fatal] Failed to get DYLD info for task from parent for pid %u with error %s (%d). Assuming it's a minimal corpse which can't be analyzed, which we sometimes see for processes which use a lot of memory.
+for unknown reasons
+for unknown reasons, even though it appears to exist
+because it no longer appears to be running
+because the process does not exist
+because you do not have appropriate privileges to examine it
+%s[%d]: %s cannot examine process %d (%s) %s%s.
+%s[%d]: %s cannot examine process %d (with name like '%s') %s.
+%s[%d]: %s cannot examine process %d %s.
+SIMULATOR_ROOT
+BOOL _respawnToolIfNecessaryWithExitStatus(VMUTask * _Nullable __strong, VMURespawnToolOptions, int *, uint64_t)
+Only one of kVMURespawnForAllProcesses and kVMURespawnForAllNonNativeProcesses can be set
+DYLD_ROOT_PATH
+%s[%d]: [fatal] Failed to get platform of target
+%s[%d]: [fatal] Failed to create symbolicator for target
+SIMULATOR_UDID
+DT_NO_RESPAWN
+DT_FORCE_RESPAWN
+%s[%d]: [fatal] respawning is disabled (because DYLD_ROOT_PATH or DT_NO_RESPAWN is set), but analysis process does not match architecture of target process %d.
+%s[%d]: respawning is disabled (because DYLD_ROOT_PATH or DT_NO_RESPAWN is set), but the analysis process does not match the SDK variant of the target process %d.
+Analysis of malloc zones may fail.
+DT_NO_RESPAWN_TO_DT
+DYLD_FRAMEWORK_PATH
+DYLD_SHARED_REGION
+avoid
+TOOL_RESPAWN_REASON
+DYLD_FORCE_PLATFORM
+arm64
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.kernel.extended-virtual-addressing
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dt.instruments.dtservicehub.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iosurfaceinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.AppDataContainers
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.datavault.metadata
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOSurfaceRootUserClient
+	[Key] com.apple.system-task-ports.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.read.safe
+	[Value]
+		[Bool] true

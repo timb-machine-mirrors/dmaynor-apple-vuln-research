@@ -1,0 +1,221 @@
+=== Linked Libraries ===
+/usr/bin/dddiagnose:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftSystem.dylib (compatibility version 1.0.0, current version 75.0.0)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:dddiagnose  PROJECT:DarwinDirectory-122
+dddiagnose
+NotificationProviding
+NotificationProvider
+FilesystemProviding
+FilesystemProvider
+OSVariantProviding
+OSVariantProvider
+SysctlProviding
+SysctlProvider
+DataDecodable
+DataEncodable
+NamedDataEncodable
+files
+ShowFiles
+RecordType
+CodingKeys
+MapData
+ShowStore
+DDDiagnose
+RecordStoreDomain
+Options
+CodingKeys
+SideEffectable
+SideEffects
+ProviderSideEffects
+RecordManagerSideEffecting
+RecordManager
+CodingKeys
+Configuration
+UserRecord
+GroupRecord
+UserRecordFile
+GroupRecordFile
+CodingKeys
+UserStoreRecord
+GroupStoreRecord
+RecordStore
+CodingKeys
+ArgumentParserDependency
+CompletionShell
+ErrorMessageGenerator
+NameSpecification
+Element
+Representation
+Flag
+FlagInversion
+FlagExclusivity
+Representation
+MessageInfo
+ParsedWrapper
+Value
+DecodableParsedWrapper
+Parsed
+ValidationError
+ExitCode
+CleanExit
+Representation
+OptionGroup
+Tree
+InitializationError
+CommandConfiguration
+CommandInfo
+ArgumentInfo
+HelpInfo
+DumpHelpInfoGenerator
+CodingKeys
+ArgumentHelp
+DiscussionSection
+HelpGenerator
+Section
+Usage
+Element
+Header
+Argument
+ArgumentArrayParsingStrategy
+ArgumentSet
+ArgumentHelpOptionProvider
+ArgumentDefinition
+ParsingStrategy
+Update
+Help
+Kind
+Options
+CommandError
+AutodetectedGenerateCompletions
+GenerateCompletions
+HelpRequested
+CodingKeys
+Name
+ParsableArguments
+ArgumentSetProvider
+StandardError
+_WrappedParsableCommand
+CodingKeys
+ParsedArgument
+InputIndex
+Element
+Index
+SplitArguments
+Value
+SubIndex
+ArgumentDecoder
+ParsedArgumentsContainer
+ArrayWrapperProtocol
+DecodedArguments
+SingleValueDecoder
+ArrayWrapper
+UnkeyedContainer
+SingleValueContainer
+Error
+ExpressibleByArgument
+Option
+SingleValueParsingStrategy
+ArrayParsingStrategy
+ParsableCommand
+InputOrigin
+Element
+ParsedValues
+Element
+InputKey
+help
+HelpCommand
+CodingKeys
+ParserError
+InternalParseError
+CompletionKind
+Kind
+XPCCoderDependency
+XPCCodingKey
+SimpleXPCDecoder
+_XPCDecoder
+_XPCKeyedDecodingContainer
+_XPCUnkeyedDecodingContainer
+XPC could not deserialize record store data
+com.apple.DarwinDirectory
+Failed to load configuration file from 
+Configuration from 
+Anonymize UUIDs: 
+Mutable System Groups: 
+Default Groups for Local Users: 
+Default Groups for All Users: 
+Path prefix to the destination directory of the record store
+ record files from 
+Ver  UUID                                  UID  Name                  Full Name                  Home Directory             Shell
+No user files in 
+        Primary Group: 
+        Group Memberships: 
+        Aliases: 
+Ver  UUID                                  GID  Name                  Full Name
+No group files in 
+         Nested Groups: 
+Record type, "user" or "group".
+Show the user or group files.
+user
+group
+Failed to read record store 
+Record Store for 
+Idx  UUID                                  GID  Name                  Members
+Idx  UUID                                   ID  Name
+Idx  UUID                                  UID  GID  Name                  Home Directory        Shell
+Diagnostic tool for Darwin Directory, used for sysdiagnose
+---------- Configuration ----------
+---------- Files ----------
+---------- Record Stores ----------
+Record domain, "system" (immutable) or "local" (mutable).
+system
+local
+anonymizeUUIDs
+mutableSystemGroups
+defaultGroupMembershipsForLocalUsers
+defaultGroupMembershipsForAllUsers
+recordStore.data
+/System/Library/DarwinDirectory
+/private/var/db/DarwinDirectory
+configuration.plist
+version
+name
+UUID
+fullName
+homeDirectory
+primaryGroupUUID
+shell
+memberships
+aliases
+nestedGroups
+ddrsKeyUserRecordList
+ddrsKeyGroupRecordList
+ddrsKeyBootUUID
+ddrsKeyUserIDMap
+ddrsKeyUserNameMap
+ddrsKeyUserUUIDMap
+ddrsKeyGroupIDMap
+ddrsKeyGroupNameMap
+ddrsKeyGroupUUIDMap
+primaryGroupID
+isMutable
+memberNames
+ArgumentParserDependency/CompletionsGenerator.swift
+Invalid CompletionShell: 
+
+=== Entitlements ===

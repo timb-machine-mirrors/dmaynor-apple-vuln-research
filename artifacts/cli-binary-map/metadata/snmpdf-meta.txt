@@ -1,0 +1,41 @@
+=== Linked Libraries ===
+/usr/bin/snmpdf:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Usage: snmpdf [-Cu] 
+snmpdf options:
+Use UCD-SNMP dskTable to do the calculations.
+[Normally the HOST-RESOURCES-MIB is consulted first.]
+couldn't find mib node %s, giving up
+trace
+snmpdf.c
+created: 
+snmpdf
+snmpdf: Error in packet: %s
+snmpdf: extra argument: %s
+Description
+size (kB)
+Used
+Available
+Used%
+HOST-RESOURCES-MIB:hrStorageIndex
+HOST-RESOURCES-MIB:hrStorageDescr
+HOST-RESOURCES-MIB:hrStorageAllocationUnits
+HOST-RESOURCES-MIB:hrStorageSize
+HOST-RESOURCES-MIB:hrStorageUsed
+UCD-SNMP-MIB:dskIndex
+UCD-SNMP-MIB:dskPath
+UCD-SNMP-MIB:dskTotal
+UCD-SNMP-MIB:dskUsed
+Failed to locate any partitions.
+Unknown flag passed to -C: %c
+
+=== Entitlements ===

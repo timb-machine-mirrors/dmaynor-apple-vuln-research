@@ -1,0 +1,215 @@
+=== Linked Libraries ===
+/usr/bin/gcore:
+	/usr/lib/libutil.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:gcore  PROJECT:system_cmds-1042.100.6.0.1
+fffffH
+corpse
+mach_timebase_info
+task_info
+vm.get_owned_vmobjects
+prepare_task_crashinfo_note
+notes.c
+returnedBuflen >= sizeof(buf->entries)
+(returnedBuflen - sizeof(buf->entries)) >= buf->entries * sizeof(vm_object_query_data_t)
+vm.self_region_footprint
+{"threads":[{"thread_id":%lld}
+,{"thread_id":%lld}
+prepare_process_metadata_note
+nwritten < bufsize
+get_aout_mach_header_block_invoke
+aoutmh.filetype != 0
+prepare_all_image_infos_note_block_invoke
+aoutmh.filetype == MH_EXECUTE
+__PAGEZERO
+__TEXT
+destroy_all_image_infos_note_data
+STAILQ_EMPTY(&aiind->image_entries)
+aiind->imgcount == 0
+populate_task_crash_info_for_corpse
+data_size == sizeof(boolean_t)
+data_size == sizeof(tcip->pid)
+data_size == sizeof(tcip->ppid)
+data_size == sizeof(tcip->uid)
+data_size == sizeof(tcip->gid)
+data_size == sizeof(struct timeval64)
+data_size == sizeof(tcip->responsible_pid)
+data_size == sizeof(tcip->proc_persona_id)
+data_size == sizeof(tcip->userstack)
+data_size == sizeof(tcip->proc_flags)
+data_size == sizeof(tcip->argslen)
+data_size == sizeof(tcip->proc_argc)
+data_size == sizeof(tcip->dirty_flags)
+data_size == sizeof(tcip->proc_csflags)
+data_size == 2 * sizeof(*exc_data)
+data_size == sizeof(tcip->crashed_threadid)
+data_size == sizeof(tcip->crashinfo_exception_type)
+kcdata_iter_array_elem_size(iter) == sizeof(uint64_t)
+data_size == roundup(bufsize, 16)
+kcdata_iter_array_elem_count(iter) == COALITION_NUM_TYPES
+data_size == sizeof(tcip->memory_limit)
+data_size == sizeof(tcip->memory_limit_increase)
+data_size == sizeof(tcip->memorystatus_effective_priority)
+data_size == sizeof(struct proc_workqueueinfo)
+data_size >= sizeof(struct rusage_info_v3)
+data_size == sizeof(tcip->ledger_internal)
+data_size == sizeof(tcip->ledger_internal_compressed)
+data_size == sizeof(tcip->ledger_iokit_mapped)
+data_size == sizeof(tcip->ledger_alternate_accounting)
+data_size == sizeof(tcip->ledger_alternate_compressed)
+data_size == sizeof(tcip->ledger_purgable_nonvolatile)
+data_size == sizeof(tcip->ledger_purgable_nonvolatile_compressed)
+data_size == sizeof(tcip->ledger_page_table)
+data_size == sizeof(tcip->ledger_phys_footprint)
+data_size == sizeof(tcip->ledger_phys_footprint_lifetime_max)
+data_size == sizeof(tcip->ledger_network_nonvolatile)
+data_size == sizeof(tcip->ledger_network_nonvolatile_compressed)
+data_size == sizeof(tcip->ledger_wired_mem)
+data_size == sizeof(tcip->ledger_tagged_footprint)
+data_size == sizeof(tcip->ledger_tagged_footprint_compressed)
+data_size == sizeof(tcip->ledger_media_footprint)
+data_size == sizeof(tcip->ledger_media_footprint_compressed)
+data_size == sizeof(tcip->ledger_graphics_footprint)
+data_size == sizeof(tcip->ledger_graphics_footprint_compressed)
+data_size == sizeof(tcip->ledger_neural_footprint)
+data_size == sizeof(tcip->ledger_neural_footprint_compressed)
+populate_task_crash_info_for_live_task
+(pid_t)bsdInfo.pbi_pid == pid
+fetched_uptrs_count == uptrs_count
+internal
+internal_compressed
+iokit_mapped
+alternate_accounting
+alternate_compressed
+purgable_nonvolatile
+purgable_nonvolatile_compressed
+page_table
+phys_footprint
+phys_footprint_lifetime_max
+network_nonvolatile
+network_nonvolatile_compressed
+wired_mem
+tagged_footprint
+tagged_footprint_compressed
+media_footprint
+media_footprint_compressed
+graphics_footprint
+graphics_footprint_compressed
+neural_footprint
+neural_footprint_compressed
+mach_vm_read() at 0x%llx for image %s
+cannot retrieve threads
+mach header %lu
+thread #%u threadsize %lu
+vanilla #%lu hdr %lu mem %llu
+sparse #%lu hdr %lu mem %llu zfod %llu
+Writing %lu segments
+validate_core_header
+vanilla.c
+NATIVE_MH_MAGIC == mh->magic
+MH_CORE == mh->filetype
+%s: core file: mh %p ncmds %u sizeofcmds %u
+lc %p cmd %3u size %3u 
+%8s: mem %llx-%llx file %lld-%lld %s/%s nsect %u flags %x
+SEGMENT
+THREAD
+  flavor %u count %u
+%8s: data at %lld for %llu, owner '%s'
+NOTE
+stack-only 
+modified-memory 
+Wrote %sB to %score file 
+(%lu entries
+, %sB data
+, %sB zfod
+Core file size %lu+%lld limit %lld
+coredump_pwrite
+NULL != nb->region_infos_note_data
+NULL != nb->task_crashinfo_note_data
+Region list built
+Optimizing dump content
+Optimization(s) done
+%016llx-%016llx 
+: failed: %s (0x%x)
+ => fatal
+sm=cow
+sm=prv
+sm=nul
+sm=ali
+sm=shm
+sm=zer
+sm=lpg
+mapped file
+commpage
+shared memory
+VM_allocate
+MALLOC
+Stack
+Owned unmapped
+MALLOC_SMALL
+MALLOC_LARGE
+MALLOC_HUGE
+SBRK
+MALLOC_REALLOC
+MALLOC_TINY
+Performance tool data
+MALLOC_NANO
+MALLOC_MEDIUM
+MALLOC_PROB_GUARD
+Mach message
+IOKit
+Guard
+shared pmap
+dylib
+ObjC dispatching code
+unshared pmap
+AppKit
+Foundation
+CoreGraphics
+CoreServices
+Java
+CoreData
+CoreData Object IDs
+ATS (font support)
+CoreAnimation
+CG image
+WebKit Malloc
+CG raster data
+CG shared images
+CG framebuffers
+CG backingstores
+dyld private memory
+dyld malloc memory
+SQlite page cache
+WebAssembly memory
+JS JIT generated code
+JS VM register file
+OpenGL GLSL
+OpenCL
+CoreImage
+WebCore purgable data
+Image IO
+CoreProfile
+Assets Library
+OS Alloc Once
+Dispatch continuations
+Accelerate framework
+CoreUI image data
+CoreUI image file
+Activity Tracing
+RawCamera
+Process Corpse Info
+Apple System Log
+Swift runtime
+Swift metadata
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.amfi.version-restriction
+	[Value]
+		[Int] 1
+	[Key] com.apple.security.cs.debugger.read.root
+	[Value]
+		[Bool] true

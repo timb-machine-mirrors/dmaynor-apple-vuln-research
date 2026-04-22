@@ -1,0 +1,146 @@
+=== Linked Libraries ===
+/usr/bin/dsexport:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+
+=== Readable Strings (filtered) ===
+usage: dsexport [--N] [-r record_list] [-e exclude_attributes]
+                [-a address -u username [-p password]]
+                output_file node_path record_type
+dsAttrTypeStandard:AppleMetaNodeLocation
+dsAttrTypeStandard:AppleMetaRecordName
+dsAttrTypeStandard:RecordType
+dsAttrTypeNative:objectClass
+%@@%@'s password: 
+unable to read password
+dsRecTypeStandard:
+dsRecTypeNative:
+dsRecTypeStandard:%@
+dsRecTypeNative:%@
+Using record type '%@'.
+Could not open temporary file.
+Could not create output file.
+Could not open output file.
+base64:
+Exported %lu records.
+Query returned %lu results before failing; try narrowing your search criteria.
+Skipping binary data attribute `%@` in record `%@`. 
+Bad value in record %@ - %@ - %@
+Querying...
+TMPDIR
+%s/dsexport.XXXXXXXX
+/tmp/
+Unable to create temporary file %s
+ExportController
+ODQueryDelegate
+NSObject
+PrivateMethods
+allKeys
+T@"NSString",?,R,C
+base64EncodedStringWithOptions:
+initWithFormat:
+_attributesForHeader
+release
+arrayWithArray:
+T@"NSString",R,C
+containsObject:
+UTF8String
+isProxy
+_attributesToBeExcluded
+_binaryAttributes
+_filePath
+_nodePath
+_queryStatus
+_recordCount
+_recordType
+_recordsToExport
+_remoteNetAddress
+_returnAttributes
+_tmpFileHandle
+_userName
+_userPass
+addObject:
+addObjectsFromArray:
+appendString:
+array
+autorelease
+class
+closeFile
+componentsJoinedByString:
+componentsSeparatedByString:
+conformsToProtocol:
+copy
+count
+countByEnumeratingWithState:objects:count:
+createFileAtPath:contents:attributes:
+currentRunLoop
+data
+dataUsingEncoding:
+debugDescription
+defaultManager
+defaultSession
+description
+dictionaryWithObjectsAndKeys:
+distantFuture
+export
+exportRecordsFromNode:
+fileExistsAtPath:
+fileHandleForWritingAtPath:
+hasPrefix:
+hash
+initWithArray:
+initWithFileDescriptor:
+initWithFormat:arguments:
+initWithObjects:
+initWithUTF8String:
+isEqual:
+isKindOfClass:
+isMemberOfClass:
+length
+localizedDescription
+localizedFailureReason
+nodeWithSession:name:error:
+objectForKey:
+parseArguments:count:
+performSelector:
+performSelector:withObject:
+performSelector:withObject:withObject:
+query:foundResults:error:
+queryWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:
+readDataToEndOfFile
+recordDetailsForAttributes:error:
+recordName
+removeFromRunLoop:forMode:
+removeItemAtPath:error:
+removeObjectsInArray:
+replaceOccurrencesOfString:withString:options:range:
+respondsToSelector:
+retain
+retainCount
+runMode:beforeDate:
+scheduleInRunLoop:forMode:
+seekToFileOffset:
+self
+sessionWithOptions:error:
+setDelegate:
+stringByAppendingString:
+stringWithFormat:
+stringWithString:
+stringWithUTF8String:
+superclass
+supportedRecordTypesAndReturnError:
+writeData:
+zone
+^{_NSZone=}16@0:8
+B24@0:8@"Protocol"16
+@"NSString"16@0:8
+v40@0:8@"ODQuery"16@"NSArray"24@"NSError"32
+@"NSString"
+@"NSMutableArray"
+@"NSFileHandle"
+@"NSMutableSet"
+
+=== Entitlements ===

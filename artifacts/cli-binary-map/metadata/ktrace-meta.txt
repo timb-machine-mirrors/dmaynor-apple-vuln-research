@@ -1,0 +1,253 @@
+=== Linked Libraries ===
+/usr/bin/ktrace:
+	/System/Library/PrivateFrameworks/ktrace.framework/Versions/A/ktrace (compatibility version 1.0.0, current version 683.100.8)
+	/System/Library/PrivateFrameworks/kperfdata.framework/Versions/A/kperfdata (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport (compatibility version 1.0.0, current version 1861.100.19)
+	/System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/usr/lib/libutil.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC (compatibility version 1.0.0, current version 3102.100.102)
+	/usr/lib/libRosetta.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:ktrace  PROJECT:libktrace-683.100.8
+.A(Ctrl-C to stop)
+cannot set passive I/O policy
+UTF-8
+artrace
+compress
+config
+disable
+decode
+dump
+dump-uuids
+enable
+emit
+eos-ping
+help
+init
+info
+machine
+plans
+providers
+record
+reset
+could not reset tracing
+remove
+setopt
+symbolicate
+stacks
+trace
+unknown command `%s'
+kstack
+ustack
+meminfo
+thinfo
+thscheduling
+thsnapshot
+thdispatch
+tksnapshot
+sysmem
+thinstrscycles
+tkinfo
+pmccpu
+pmcconfig
+exstack
+could not create tracing session
+remote
+type
+kperf
+continuous
+stackshot-flags
+notify-tracing-started
+disable-coprocessors
+end-on-event
+could not connect to remote%s%s
+ named 
+cannot set type twice
+v16@?0^{trace_point=QQQQQQII{timeval=qi}**i}8
+timeout values less than 2 seconds are unsupported
+unrecognized option
+could not create implicit output file
+ringbuffer with a timeout is not yet implemented
+for %gs
+cannot create timeout string
+timeout string would be too large
+full
+could not attach remote tracing client
+could not parse event exclusion filter
+could not set event inclusion filter
+could not create kdebug filter for kperf
+too many timers specified
+kperf kdebug filter sampling is not compatible with 'syscall-sampling' or 'fault-sampling' groups (use -d to disable them)
+could not set kperf kdebug filter with description `%s'
+could not set kperf action for kdebug events
+could not set samplers for kperf kdebug action
+v16@?0^{ktrace_session=}8
+until `ktrace dump -E'
+Running %s, trace type 
+(custom), 
+sampling every %.3fms 
+only tracing process 
+in ringbuffer mode
+to output file %s
+could not enable sampling
+unified tracing in ringbuffer mode is not supported
+could not start trace session
+warning: notification returned %u
+unknown trace type `%s'
+profile
+lite
+morelite
+none
+graphics
+syscall-sampling
+fault-sampling
+log-content
+could not set samplers for kperf timer action
+could not set kperf timer period to %llu ns
+could not get kperf timer period
+could only set timer period to %.2fms
+could not set kperf timer action
+kern.precise_user_kernel_time
+failed to set precise user kernel time
+failed to set wait time threshold
+failed to set CPU time threshold
+could not set samplers for lazy kperf action
+could not set wait action
+could not set CPU action
+unknown group named `%s'
+systemcallSamples
+vmfaultSamples
+cswitch-sampling
+vm-debug
+osSignposts
+unrecognized graphics on device, graphics unavailable
+could not get root service to query graphics
+IMGSGXGLContext
+IOService
+could not query ioreg for graphics
+AGXAccelerator
+could not add Mach syscalls to kdebug filter
+could not add BSD syscalls to kdebug filter
+could not add faults to kdebug filter
+could not add cswitch to kdebug filter
+vm.vm_debug_events
+failed to enable vm_debug_events
+no trigger section in sample description
+invalid sampler name %s
+no samplers specified in sample description
+cannot set samplers on action %d
+cannot set action for timer
+cannot set period for timer
+only one kdebug filter is supported
+unknown trigger `%s'
+Run `ktrace dump -E' to stop the ringbuffer and save a file
+Post-processing file.
+Trace stopping...
+usage:
+%s info
+%s trace [-ACnNrsStu] [--remotetime] [-T <timeout>] [-f <filter-desc>] [-b <buffer-size-mb>] [-R <raw file> | -E]  [-C <code file> [...]] [-x <process name|pid> [...] | -p <process name|pid> [...]] [-F] [--json | --csv | --ndjson | --json-64] [-c <command> [...]]
+%s dump [-E] [-l <compression-level>] [-T <timeout>] [-f <filter-desc>] [-b <buffer-size-mb>] [-p <pid-or-process-name>] [--stackshot-flags <extra-flags>] [--include-log-content] [--notify-tracing-started <name>][<path>] [-c <command> [...]]
+%s init -b <buffer-size-mb> | -n <n-events>
+%s setopt [-x <pid-or-process-name> | -p <pid-or-process-name>] [-w] [-f <filter-desc>]
+%s <enable|disable|remove|reset>
+%s decode <debugid> [<debugid> ...]
+%s emit <debugid> [<arg1> [<arg2> [<arg3> [<arg4>]]]]
+%s symbolicate <path>
+%s stacks [-R <raw file> | -E]  [-C <code file> [...]] [-x <process name|pid> [...] | -p <process name|pid> [...]] [-F]
+%s <machine|config>
+%s compress [-l fast|balanced|small] <path>
+fast: fast speed, small compression ratio
+balanced: balanced speed and compression ratio
+small: slow speed, high compression ratio (default)
+%s artrace [-nr] [-t <time>] [-i <interval>] [-o <filename>] [-b <buffer-size-mb>] [-f <filter-desc>] [-F <filter-desc>] [-p <pid-or-process-name>] [--remote[=<remote-device>]] [--type=full|profile|lite|morelite|none] [--stackshot-flags <extra-flags>] [--kperf <sample-desc>] [--notify-tracing-started <name>] [-c <command> [...]]
+-R <raw file> : read events from the trace file at path <raw file>
+-E : use the existing trace session, instead of setting up a new one
+-C <code file> : provide codes files that name the events
+-x <process name|pid> : ignore the events from processes specified
+-p <process name|pid> : show only events from processes specified
+-F : print the filter description used to configure ktrace
+ktrace must be run as root when tracing the current system
+ktrace cannot trace the system under Rosetta translation
+ktrace.state
+could not get ktrace state from the kernel
+ktrace.owning_pid
+could not get pid of process that configured ktrace
+cannot access trace system: in use by %s[%d]
+cannot parse `%s' as a number
+cannot parse number `%s' with suffix `%s'
+cannot parse `%s' as number
+cannot parse `%s' as time suffix
+cannot parse `%s' as event
+debug ID `%llx' is too large
+failed to get walltime from file, cannot append log content
+Adding %g seconds of os_log data
+failed to append local log content
+Trace completed.
+Checking for lost events.
+could not create trace session
+B16@?0^{ktrace_lost_event=}8
+failed to convert timestamp to ns
+failed to get status of trace file at %s
+File is %.2f MB.
+Recorded %llu events over %g seconds (%.0f events/sec)
+Found %llu instance%s of lost events.
+The file will not be readable by analysis tools.
+Current buffer size is %zu MB.  Try using a larger buffer (-b).
+Symbolicating trace file.
+failed to read from trace file
+failed to parse resulting trace file
+trace%03u.ktrace
+no more room for files in current directory
+pid provided %llu is too large
+provided pid %llu is not running
+%s[%llu]
+Trace stopping...
+run_command
+cli_utils.m
+argv != NULL
+could not initialize spawn attributes
+could not setup to start process suspended
+could not start process
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.kernel.extended-virtual-addressing
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.AppleProcessorTrace.Trace
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biome.client-identifier
+	[Value]
+		[String] com.apple.libktrace.trace
+	[Key] com.apple.private.biome.read-only
+	[Value]
+		[Array]
+			[String] App.InFocus
+	[Key] com.apple.private.kernel.get-kernel-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.kernel.get-kext-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.logging.admin
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.stackshot
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.swiftuitracingsupport.record
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] AppleProcessorTraceUserClient

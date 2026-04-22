@@ -1,0 +1,210 @@
+=== Linked Libraries ===
+/usr/bin/dig:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Ebda
+XTCC
+XTCD
+ !"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+LRes
+DSND4DBR
+DSND8DBR
+!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstu
+RUSS
+DSNDBDCE
+ABCDEFGHIJKLMNOPQRSTUVWXYZ234567=abcdefghijklmnopqrstuvwxyz234567
+0123456789ABCDEFGHIJKLMNOPQRSTUV=0123456789abcdefghijklmnopqrstuv
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=
+wUa5
+orJ6N
+C.VKo-i
+ !"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+CmeMxcmApMEMlpmA
+vRQ>
+8STs
+LwH'
+LwH'
+G0123456789abcdefghijklmnoprstuvwxyz
+KSATtstAMKSTgmtA
+RMITrmtAMMITgmtAxcpAcpaA
+stnE
+stnE
+oiOItcsAgmOIgmsA 
+;; Query time: %ld usec
+;; Query time: %ld msec
+;; SERVER: %s(%s)
+;; WHEN: %s
+;; XFR size: %u records (messages %u, bytes %llu)
+;; MSG SIZE  rcvd: %u
+;; WARNING -- Some TSIG could not be validated
+;; WARNING -- TSIG key was not used.
+;; Received %llu bytes from %s(%s) in %ld us
+;; Received %llu bytes from %s(%s) in %ld ms
+dns_master_stylecreate
+printmessage(%s %s %s)
+headers
+noheaders
+comments
+nocomments
+short_form
+long_form
+isc_buffer_allocate
+;; ->>HEADER<<- opcode: %s, status: %s, id: %u
+;; flags:
+; MBZ: 0x4
+; QUERY: %u, ANSWER: %u, AUTHORITY: %u, ADDITIONAL: %u
+;; WARNING: EDNS query returned status %s - retry with '%s+noedns'
++nodnssec 
+;; WARNING: Message has %u extra byte%s at end
+dns_message_pseudosectiontotext
+dns_message_sectiontotext
+short_answer
+batch line %s
+batch argv %d: %s
+main()
+isc_app_start
+isc_app_onrun
+QUERY
+IQUERY
+STATUS
+RESERVED3
+NOTIFY
+UPDATE
+RESERVED6
+RESERVED7
+RESERVED8
+RESERVED9
+RESERVED10
+RESERVED11
+RESERVED12
+RESERVED13
+RESERVED14
+RESERVED15
+NOERROR
+FORMERR
+SERVFAIL
+NXDOMAIN
+NOTIMP
+REFUSED
+YXDOMAIN
+YXRRSET
+NXRRSET
+NOTAUTH
+NOTZONE
+BADVERS
+say_message
+dns_rdata_totext
+ from server 
+parse_args()
+making new lookup
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/dig/dig.c
+batchfp == ((void*)0)
+HOME
+%s/.digrc
+config line %s
+.digrc argv %d: %s
+main parsing %s
+couldn't get address for '%s': %s: skipping lookup
+(lookup_list).tail == (lookup)
+(lookup_list).head == (lookup)
+(lookup_list).head != (lookup)
+(lookup_list).tail != (lookup)
+ixfr=
+;; Warning, ixfr requires a serial number
+;; Warning, extra type option
+serial number
+Couldn't parse serial number
+;; Warning, extra class option
+looking up %s
+couldn't open specified batch file
+;; Invalid option %s
+aaonly
+aaflag
+additional
+adflag
+answer
+authority
+besteffort
+bufsize
+buffer size
+Couldn't parse buffer size
+cdflag
+class
+crypto
+defname
+dnssec
+domain
+edns
+Couldn't parse edns
+ednsflags
+Couldn't parse ednsflags
+ednsnegotiation
+ednsopt
+ednsopt no code point specified
+expire
+fail
+identify
+idnout
+;; IDN support not enabled
+ignore
+keepopen
+multiline
+ndots
+Couldn't parse ndots
+nsid
+nssearch
+onesoa
+opcode
+Couldn't parse opcode
+question
+rdflag
+recurse
+retry
+retries
+Couldn't parse retries
+rrcomments
+search
+short
+showsearch
+split
+;; Warning, split must be a multiple of 4; adjusting to %d
+Couldn't parse split
+stats
+subnet
+Couldn't parse client
+timeout
+Couldn't parse timeout
+trace
+tries
+Couldn't parse tries
+ttlid
+Invalid option: +%s
+Use "dig -h" (or "dig -h | more") for complete list of options
+Usage:  dig [@global-server] [domain] [q-type] [q-class] {q-opt}
+            {global-d-opt} host [@local-server] {local-d-opt}
+            [ host [@local-server] {local-d-opt} [...]]
+can't find IPv4 networking
+can't find IPv6 networking
+debug
+port number
+Couldn't parse port number
+invalid address %s
+;; Warning, ignoring invalid class %s
+;; Warning, ignoring invalid type %s
+Invalid IP address %s
+Invalid option: -%s
+46dhimnuv
+46bcdfhikmnptvyx
+Where:  domain
+  is in the Domain Name System
+        q-class  is one of (in,hs,ch,...) [default: in]
+        q-type   is one of (a,any,mx,ns,soa,hinfo,axfr,txt,...) [default:a]
+                 (Use ixfr=version for type ixfr)
+        q-opt    is one of:
+                 -4                  (use IPv4 query transport only)
+
+=== Entitlements ===

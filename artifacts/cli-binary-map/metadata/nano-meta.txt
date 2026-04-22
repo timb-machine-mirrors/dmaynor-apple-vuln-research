@@ -1,0 +1,211 @@
+=== Linked Libraries ===
+/usr/bin/nano:
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+XXXXXX
+transparent
+black
+green
+yellow
+blue
+magenta
+cyan
+white
+color%3.3d
+color008
+colordgr
+colormgr
+color009
+color010
+color011
+color012
+color013
+color014
+color015
+colorlgr
+norm_padded
+none_padded
+EndInverse
+xxxxxxxxxxx
+Unknown error #%d
+FirstLine
+LastLine
+No Replace
+Optns Menu
+LineNumber
+Start of Para
+End of Para
+FullJustify
+Orig Menu
+Exact
+Bgn Line
+End Line
+BackSearch
+Search
+Help for Searching
+Search to Line Number : 
+Search to Line Number Cancelled
+Line number must be greater than zero
+Line number must contain only digits
+Search Cancelled
+"%s" not found
+cancelled but wrapped
+Wrapped
+Replacement %s
+Search Wrapped
+Repl All
+Replace%s "
+ every
+" with
+Repl One
+Replacement Cancelled
+Replace "
+" with "
+Replace All cancelled after %s changes
+No more matches for "%s"
+No more matches
+Replace
+No Exact
+Srch Fwd
+Srch Back
+Anywhere
+ backward
+ at start of line
+ at end of line
+ exactly for
+ (to replace)
+No Line Number
+Help for Search Command
+        Enter the words or characters you would like to search
+~        for, then press ~R~e~t~u~r~n.  The search then takes place.
+        When the characters or words that you entered 
+        are found, the buffer will be redisplayed with the cursor 
+        at the beginning of the selected text.
+        The most recent string for which a search was made is
+        displayed in the "Search" prompt between the square
+        brackets.  This string is the default search prompt.
+~        Hitting only ~R~e~t~u~r~n or at the prompt will cause the
+        search to be made with the default value.
+        The text search is not case sensitive, and will examine the
+        entire message.
+        Should the search fail, a message will be displayed.
+End of Search Help.
+unknown
+Problem allocating space for home dir
+File not found: "%s"
+File name too long: "%s"
+Error getting file info: "%s"
+Not a directory: "%s"
+Can't malloc space for file names
+Can't open "%s": %s
+Can't malloc enough space for file names
+File "%s" not found
+End of file "%s" reached
+File name "%s" too long
+File "%s" is a directory
+Write permission denied: %s
+Read permission denied: %s
+Permission denied: %s
+Execute permission denied: %s
+File I/O error: %s
+HOME
+pico.
+Unable to construct temp file name
+Can't Copy: %s
+Can't copy: %s is a directory
+Identical files.  File not copied
+Copy Failed: %s
+Can't allocate space for copy buffer!
+Can't Read Copy: %s
+Can't Write Copy: %s
+Cannot open file for writing: %s
+Error preparing to close file: %s
+Error closing file: %s
+Error writing to %s: %s
+Use "exit" to return to Pi%s
+SHELL
+/bin/csh
+Use "fg" to return to Pi%s
+UTF-8
+ISO-8859-1
+utf8_snprintf
+utf8.c
+Bad call to setup_for_input_output
+US-ASCII
+Display character set "%s" is ignored when using system translation
+Keyboard character set "%s" is ignored when using system translation
+utf-8
+ISO-2022-JP
+Character set "%s" is unsupported%s, using US-ASCII
+ (except for posting)
+ANSI_X3.4-1968
+ASCII
+POSIX
+UTF8
+EUCJP
+EUC-JP
+EUCKP
+EUC-KP
+SJIS
+SHIFT-JIS
+us-ascii
+Possible Starting Arguments for Pico editor:
+Argument
+Meaning
+Complete - allow file name completion
+Cut - let ^K cut from cursor position to end of line
+ShowDot - show dot files in file browser
+Goto - allow 'Goto' command in file browser
+Show - show cursor in file browser
+Mouse - turn on mouse support
+NoKeyhelp - suppress keyhelp
+PreserveStartStop - preserve "start"(^Q) and "stop"(^S) characters
+TermdefWins - termcap or terminfo takes precedence over defaults
+ -Q <quotestr> 
+Set quote string (eg. "> ") esp. for composing email
+Rebind - let delete key delete current character
+Keys - force use of function keys
+Replace - allow search and replace
+Help - give this list of options
+ -r[#cols] 
+Fill - set fill column to #cols columns, default=72
+Mail - notify about new mail every #s seconds, default=180
+ -s <speller> 
+Speller - specify alternative speller
+Shutdown - enable special shutdown mode
+ -o <dir>
+Operation - specify the operating directory
+Suspend - allow use of ^Z suspension
+NoWrap - turn off word wrap
+ -W <wordseps> 
+Set word separators other than whitespace
+ -dcs <display_character_set> 
+default uses LANG or LC_CTYPE from environment
+ -kcs <keyboard_character_set> 
+defaults to display_character_set
+ -syscs
+use system-supplied translation routines
+ -color_code  
+display number codes for different colors
+ -ncolors number 
+number of colors for screen (8, 16, or 256)
+ -ntfc number 
+number of color of foreground text
+ -ntbc number 
+number of color of the background
+ -rtfc number 
+number of color of reverse text
+ -rtbc number 
+number of color of reverse background
+ -tbfc number 
+number of color of foreground (text) of the title bar
+ -tbbc number 
+number of color of background of the title bar
+ -klfc number 
+
+=== Entitlements ===

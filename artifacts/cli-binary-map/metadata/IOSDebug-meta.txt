@@ -1,0 +1,216 @@
+=== Linked Libraries ===
+/usr/bin/IOSDebug:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+TemporalTopFirst     
+TemporalBottomFirst  
+SpatialFirstLineEarly
+SpatialFirstLineLate 
+Unknown              
+Identity       
+ITU_R_709_2    
+Unknown        
+ITU_R_601_4    
+SMPTE_240M_1995
+DCI_P3         
+ITU_R_2020     
+ITU_R_2100_ICtCp
+IPT            
+Unknown (%3d)  
+ITU_R_709_2
+Unknown    
+EBU_3213   
+SMPTE_C    
+ITU_R_2020 
+JEDEC_P22  
+DCI_P3     
+Unknown (%d)
+ITU_R_709_2     
+Unknown         
+SMPTE_240M_1995 
+ITU_R_2020_10Bit
+ITU_R_2020_12Bit
+SMPTE_ST_2084_PQ
+SMPTE_ST_428_1  
+ITU_R_2100_HLG  
+sRGB            
+Linear          
+aYCC            
+Unknown (%3d)   
+Left      
+Center    
+TopLeft   
+Top       
+BottomLeft
+Bottom    
+Unknown   
+Unknown
+Descriptor address
+Pool Id
+Components
+Length
+Options
+%llu 
+    IOMMD addr: 0x%llx options: 0x%lx poolID: %u total length: %9lu components: %s
+AllocSize
+PixelFormat
+Width
+Height
+Name
+ProtectionOptions
+BasicInfo
+Layout
+UseCount
+UseCount1
+Copyback
+Inhibit 
+WrtThru 
+WrtComb 
+CBInner 
+RealTime
+<multiple names>
+sid: %08x
+ memID: %016llx
+ traceID: %016llx
+ rc: %3d dims: %4lld x %4lld fmt: %08x (%c%c%c%c) size: %012llx %-7s res: %7s dirty: %7s wired: %c cache: %s purge: %-15s use: %s global: %c name: %s region: %s region range: %08llx...%08llx
+ rc: %3d dims: %4lld x %4lld fmt: %08x (%c%c%c%c) size: %012llx %-7s res: %7s dirty: %7s wired: %c cache: %s purge: %-15s use: %s global: %c name: <%s>
+  detachReasonCode: 0x%llx
+  prot: 0x%llx
+  parent sid: %08x
+ColorAndSpatialKeys
+clean aperture: size: %4.4g,%-4.4g offset: %4.4g,%-4.4g  pixel aspect: %4.4g,%-4.4g
+yCbCrMatrix: %s   colorPrimaries: %s   transferFunction: %s   gammaLevel: %-4.4g
+fieldCount: %d fieldDetail: %s chroma location: top=%s  bottom=%s  subsampling: %s
+masteringDisplayColorVolume: g %1.5f,%1.5f  b %1.5f,%1.5f  r %1.5f,%1.5f  w %1.5f,%1.5f  lum max %1.4f min %1.4f
+contentLightLevelInfo: MaxCLL %d  MaxFALL %d
+edrFactor: %d/%d
+premultipliedAlpha: %d (%s)
+unset
+straight alpha
+premultiplied alpha
+unknown enum value
+IOSurfaceMemoryPoolInfo
+q24@?0@"SurfaceGroup"8@"SurfaceGroup"16
+ (prot: 0x%llx)
+ %4d of %4lld x %4lld fmt: %s size: %7s name: %-40.40s totalSize: %7s%s%s
+ (child)
+IOSurfaceRoot
+Failed to find matching service %s
+Failed to open service connection
+Service method call failed kr = %08x
+Failed to unserialize data from kernel: %@
+Failed to unserialize data from kernel.
+Memory descriptors %s for pool id %d
+Buckets
+Bucket buffer size
+Descriptors
+    Bucket size: %7lu, %4u descriptors, total size: %llu
+Total: %lu
+Memory Pools
+InUse
+OutOfUse
+out of use
+in use
+-help
+-descriptions
+-kernel
+-properties
+-colorkeys
+-traceIDs
+-memIDs
+-pid
+missing expected argument after -pid
+-process
+missing expected argument after -process
+note: -process cannot disambiguate names beyond the first 16 characters
+-format
+missing expected argument after -format
+-size
+missing expected arguments after -size
+-pools
+-groups
+-group
+-ignorenames
+-nonames
+-nochildren
+-nochild
+-sortby
+-sort
+missing expected argument after -sortby
+size
+name
+pixelformat
+format
+width
+height
+prot
+protection
+protectionoptions
+options
+unrecognized -sortby option %s -- options are: size, name, pixelformat, width, height, protectionoptions
+unknown argument %s
+descs: %@
+Memory Regions
+Size
+Allocated
+Region: %-20s Size: %10d Used: %10d (%3d%%) Free: %10d Largest Free: %10d
+Free
+LargestFree
+Kernel Surfaces
+Total Size: %s Total Resident: %s Total Dirty: %s Total Wired: %s Total Volatile: %s Total Purged: %s
+User Clients
+Client Surfaces
+User Client %s (pid %d) Surfaces
+Unpurgeable
+NonVolatile
+Volatile
+Empty
+Volatile(Empty)
+Memory Pools
+-help               display this help message
+-kernel             show only kernel surfaces
+-pid <pid>          show only surfaces known to process with pid <pid>
+-process <name>     show only surfaces known to process with name <name>
+-properties         show surface creation properties
+-colorkeys          show bulk color and spatial keys
+-traceIDs           show global trace IDs
+-memIDs             show memory descriptor IDs
+-format <fmt>       show only surfaces with pixel format <fmt>
+-size <w> <h>       show only surfaces with dimensions <w> x <h>
+-pools              show memory pools
+-groups             group surfaces to summarize
+-ignorenames        ignore names when grouping
+-nochildren         do not show child surfaces
+-sortby <what>      sort surfaces by size, name, pixelformat, width, height
+                    (can be used multiple times to list sort categories in major through minor order)
+multiple options of the same type operate as a logical or
+The -global, -process and -pid options work together as a logical or
+SurfaceGroup
+characteristics
+addObject:
+UTF8String
+numberWithLong:
+arrayWithCapacity:
+bytes
+cStringUsingEncoding:
+compare:
+count
+countByEnumeratingWithState:objects:count:
+description
+dictionaryWithObjects:forKeys:count:
+insertObject:atIndex:
+intValue
+integerValue
+isEqual:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.iosurfaceinfo
+	[Value]
+		[Bool] true

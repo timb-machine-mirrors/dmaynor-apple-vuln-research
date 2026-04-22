@@ -1,0 +1,245 @@
+=== Linked Libraries ===
+/usr/bin/mpsgraphtool:
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+	/System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL (compatibility version 3520.4.0, current version 3520.4.1)
+	/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
+	/System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders (compatibility version 1.0.0, current version 129.4.6)
+	/System/Library/Frameworks/Metal.framework/Versions/A/Metal (compatibility version 1.0.0, current version 372.16.0)
+	/System/Library/Frameworks/MetalPerformanceShadersGraph.framework/Versions/A/MetalPerformanceShadersGraph (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:mpsgraphtool  PROJECT:MPSGraph-1
+NSt3__120__shared_ptr_pointerIPN3MIL10MILContextENS_14default_deleteIS2_EENS_9allocatorIS2_EEEE
+NSt3__114default_deleteIN3MIL10MILContextEEE
+/Library/Frameworks/ATFMTL.framework/Versions/A/ATFMTL
+/Library/Frameworks/ATF.framework/Versions/A/ATF
+ATFMTLTestStart
+ATFTestStartVersion
+ATFTestStart %s
+ATFMTLTestFinish
+ATFTestFinish
+ATFMTLAnyErrors
+ATFAnyErrors
+ATFLogInfo
+ATFLogError
+ATFExit
+ATFReportLeaks
+ATFSubTestStart
+Start Subtest: %s
+ATFSubTestFinish
+ATFLogPerformanceNumber
+ATFStartCaptureScope
+ATFEndCaptureScope
+ATFGetTestResultsDirectory
+ATFGetEnvironmentVariable
+ATFTestFinish,
+ATFMTLCollectCompilePerformanceStatistics
+ATFMTLSetCompileLogMode
+ATFMTLSetCompileLogType
+ATF not present. Skipping leak detection.
+End Subtest
+Failed to load input file: 
+Output folder: 
+ not found
+ is not a directory
+mpsgraph.json
+failed to delete file at path: 
+error: 
+/input
+.bin
+failed to create json file: 
+output
+capture complete.
+capture failed.
+mpsgraphtool version 
+usage: mpsgraphtool [mode] [options]
+mode:
+capture: run MPSGraph capture mode
+  options:
+  -mlir: mlir file containing the graph description
+  -o: output folder
+  -writeBuffers: write input and output buffers (for testing)
+  -print: print the outputs to stdout
+  -graphName: name of the graph in the json file
+  -rowBytesAlignment: alignment in bytes of the rows in the inputs/output  buffers (defaults to 1 which is a packed buffer)
+performanceTest: run MPSGraph and obtain performance data
+  -mps-mlir: mlir file containing the graph description in mps dialect
+  -mps-mlirbc: mlir bytecode file containing the graph description in mps dialect
+  -coreml-mlir: mlir file containing the graph description in coreml dialect
+  -coreml-mlirbc: mlir bytecode file containing the graph description in coreml dialect
+  -coreml-to-mps-file: optional path to MLIR-MPS file if input is in MLIR-COREML dialect
+  -mil: mil file containing the graph description in mil format
+  -coremlpackage: coremlpackage file containing the graph description in coremlpackage format (must be created with latest coremltools which use mil under the hood)
+  -mpsgraphpackage: mpsgraphpackage file containing the graph description in mpsgraph format
+  -f: folder path (optional). If specified, mpsgraphtool will look for
+      input files with pattern path/{inputName}_{inputIndex}.{extension}.
+      inputName and extension are specified with -i, -e respectively. 
+      inputIndex is computed at runtime according to the number of inputs 
+      of the network. For example:
+      mpsgraphtool -mps-mlir file.mlir -f /tmp -i foo -e bar 
+      will look for /tmp/foo_0.bar, /tmp/foo_1.bar, ..., /tmp/foo_{n}.bar, 
+      with {n} equal to the number of inputs of the model described in file.mlir. 
+  -i: input filename (optional, default: input)
+  -r: reference filename (optional, default: output)
+  -mpsOutputName: mpsgraph output filename (optional, default: output)
+  -e: file extension (optional, default: pb)
+  -n: number of iterations (optional, default = 0, detected automatically)
+  -outerIterations: same as -n number of outer iterations (optional, default = 0, detected automatically)
+  -innerIterations: number of inner iterations (optional, default = 0, detected automatically)
+  -legacyTiming: use old timing without benchmarkloop
+  -legacyConcurrentBuffers: with legacy timing, number of concurrent command buffers used for encoding. Use -1 to encode all iterations at once (default = 2)
+  -useCounters: use GPU counters
+  -once: ignore all specified iterations and force to be run once only
+  -printEvery: print log every X iterations (optional, works only with legacyTiming for now)
+  -ane: run performance test on ANE
+  -gpu: run performance test on GPU
+  -run-f32-to-f16-pass: force conversion from fp32 to fp16 for all tensors (loss of precision expected)
+  -saveInputs: save inputs (write inputs in folderPath following pattern path/{inputName}_{inputIndex}.{extension}) 
+  -saveOutputs: save outputs (write outputs in folderPath following pattern path/{outputName}_{outputIndex}.{extension}) 
+  -dynamicDimension: value used to transform inputs with dynamic dimensions to static types
+                     example: input `tensor<1x?x3xf32> becomes tensor<1x`dynamicDimension`x3xf32>
+                     (optional, default = 1)
+  -smartDynamicDimension: If set, -dynamicDimension is ignored, and input shapes for dynamic types are infered to try and ensure the model can execute with valid shapes.
+  -checkResult: check result with reference data. If specified, mpsgraphtool 
+                will look for reference data files with pattern 
+                {folderPath}/{referenceName}_{inputIndex}.{extension}. folderPath,
+                referenceName and extension are specified with -f (required), -r, -e.
+                For example:
+                mpsgraphtool -mps-mlir file.mlir -f /tmp -r foo -e bar
+                will look for /tmp/foo_0.bar, /tmp/foo_1.bar, ..., /tmp/foo_{n}.bar, 
+                with {n} equal to the number of outputs of the model described in file.mlir. 
+  -jsonDataFile: path to JSON file containing the reference input / output data for the MIL model
+  -PSNR: PSNRThreshold for -checkResult (optional, default: 40)
+  -ULPS: nativeULPSThreshold for -checkResult (optional, default: 1.0)
+  -absoluteError: absoluteErrorThreshold for -checkResult (optional, default: 0.001)
+  -emitViewerSPI: Asteria json)
+  -emitViewerSPIDir: Asteria json directory to dump JSON to (optional directory, default dir: /tmp/)
+  -emitObjC: objC autogen)
+  -emitObjCDir: objC autogen directory to dump objC to (optional directory, default dir: /tmp/)
+  -inputAlignment: input rowBytes alignment. Defaults to 64 if -ane is also set, otherwise defaults to 1.
+  -useOnnxModelTypes: input rowBytes alignment, default: 0)
+  -serialize: serialize to a .mpsgraphpackage
+  -inputsShapes: ';' separated list of shapes for dynamic inputs
+                  eg: `-inputsShapes (1,2,3);(4,5)`
+  -refOutputsShapes: ';' separated list of expected shapes for outputs.
+                      returns an error if doesn't match mpsgraph outputs shapes.
+  -verifyPackageRoundtrip: do a roundtrip to MPSGraphPackage before the run.
+  -milEntryFunctionName: Name of the entry function for MIL modules with multiple functions, default: main
+convert: convert input to .mpsgraphpackage
+  -path: folder path for output package (optional, default: /tmp)
+  -packageName: .mpsgraphpackage output filename (optional, default: output)
+  -deploymentPlatform: selected platform for deployment (macOS, iOS, tvOS, visionOS). Defaults to the current platform
+  -minimumDeploymentTarget: selected minimum target for deployment. Must be formatted as 
+                            string of type X.X.X, for example 14.0.0. Defaults to the current sdk
+  -checkImportPackage: try to load the provided mpsgraphpackage and verify ability to correctly upgrade it
+  -ane: segment to ANE
+  -onnxInputShapes: Custom shape information for ONNX model imports.
+                    Its format is 'input_id:dimxdimxdim,input_id:dimxdimxdim'
+                    E.g. An input model has two dynamic inputs
+                      - (arg0: tensor<?x?x?xf32>, arg1: tensor<?x5xf32>)
+                    To convert the model with static dimensions, use:
+                      - inputShapes = '0:3x4x5,1:10x5'
+                    The model will be converted with the following static inputs:
+                      - (arg0: tensor<3x4x5xf32>, arg1: tensor<10x5xf32>)
+  -specialize: specify what specializations should be applied using the following flags.
+               E.g -specialize -device h14g,76 -functionName main -inputShapes "(1,2,2,2);(1,2,2,2)" -device h14g,76 -functionName main -inputShapes "(1,2,2,3);(1,2,2,3)"
+    -device: comma seperated tuple of the architecture and the number of GPU cores to specialize for.
+             E.g. -device h14d,76
+    -functionName: (optional) name of the function in the module which should be used as the entry point.
+                   Needs to be specified when a module has multiple functions, otherwise it is determined automatically.
+    -inputShapes: (optional) ';' separated list of shapes to be applied for the entry point
+                  If not provided, the shapes for the entry function will be unchanged (entry function is determined using functionName)
+                  E.g. `-inputShapes (1,2,3);(4,5)`
+  -specializeForDevice: Run mlir passes to specialize the MPSGraph for the current device
+com.apple.Metal
+Wed Dec 31 16:00:00 1969
+Error: %d. ATFTestStart didn't start properly
+ATFMTL_TEST_MODE
+ATFMTL_TEST_MODE EV is set to %s
+presilicon
+capture
+performanceTest
+convert
+--version
+mpsGraph
+-mlir
+error: expected file path after -mlir
+error: expected folder path after -outputFolder
+-graphName
+error: expected graph name after -graphName
+-rowBytesAlignment
+error: expected a value after -rowBytesAlignment
+-writeBuffers
+-print
+error: unknown parameter: 
+no input file was provided
+no output folder was provided
+-mps-mlir
+error: expected file path after -mps-mlir
+-mps-mlirbc
+-coreml-mlir
+coreml
+error: expected file path after -coreml-mlir
+-coreml-to-mps-file
+error: expected output file path after -coreml-to-mps-file
+-coreml-mlirbc
+-onnx-mlir
+Warning: ONNX format is deprecated and no longer supported
+-onnx
+-mil
+error: cannot specify both -mlir and -mil files
+error: expected file path after -mil
+-coremlpackage
+error: cannot specify more than one source file
+error: expected file path after -coremlpackage
+-mpsgraphpackage
+error: expected inputFile after -folderPath
+error: expected file name after -inputName
+error: expected file name after -referenceName
+-mpsOutputName
+error: expected file name after -mpsOutputFilename
+error: expected file extension after -extension
+-outerIterations
+error: expected iteration number after -numberOfIterations
+-innerIterations
+error: expected iteration number after -innerIterations
+-printEvery
+error: expected iteration number after -printEvery
+-PSNR
+error: expected number after -PSNR
+-ULPS
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.aned.private.adapterWeight.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.aned.private.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.networking.ethernet.user-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.kernel.override-cpumon
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.no-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOSurfaceRootUserClient
+			[String] AGXDeviceUserClient
+			[String] IOGPUDeviceUserClient
+			[String] IOReportUserClient
+			[String] IOMobileFramebufferUserClient
+			[String] AGXDevice
+			[String] AGXSharedUserClient
+			[String] AGXCommandQueue
+			[String] H11ANEInDirectPathClient

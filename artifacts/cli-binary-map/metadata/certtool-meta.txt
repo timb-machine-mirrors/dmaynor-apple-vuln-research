@@ -1,0 +1,210 @@
+=== Linked Libraries ===
+/usr/bin/certtool:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:certtool  PROJECT:security_certtool-55121
+14AbortException
+N8Security10CssmClient10AclFactoryE
+CommonError
+N8Security9UnixErrorE
+N8Security11CommonErrorE
+N8Security10MacOSErrorE
+N8Security16ModuleNexusErrorE
+N8Security9AllocatorE
+16DefaultAllocator
+18SensitiveAllocator
+N8Security15CssmManagedDataE
+N8Security13CssmOwnedDataE
+N8Security12CssmAutoDataE
+ptrc
+ussi
+utrc
+unrc
+iruc
+ptrc
+ussi
+utrc
+unrc
+iruc
+mnrc
+rcld
+...System identity already exists for domain %s. Done.
+/Library/Keychains/System.keychain
+HOME
+Library/Keychains
+***Error retreiving default keychain
+SecKeychainCopyDefault
+***Error retreiving default keychain path
+SecKeychainGetPath
+***Error creating keychain
+SecKeychainCreate
+***Path: %s
+***Error opening keychain. Aborting
+SecKeychainOpen
+***Error getting keychain handle
+SecKeychainGetDLDBHandle
+***Error getting keychain CSP handle
+SecKeychainGetCSPHandle
+testCert
+Enter key and certificate label: 
+Error generating keys; aborting
+generateKeyPair
+Cannot sign with this private key. Aborting
+getSigAlg
+CERTIFICATE REQUEST
+CERTIFICATE
+***Error writing CSR to %s
+Wrote %u bytes of CSR to %s
+***Error creating certificate
+SecCertificateCreateFromData
+***Error adding certificate to keychain
+SecCertificateAddToKeychain
+Cannot register Identity
+SecIdentityCreateWithCertificate
+SecIdentitySetSystemIdentity
+..identity registered for domain %s.
+   Create a keypair and cert: %s c [options]
+   Create a CSR:              %s r outFileName [options]
+   Verify a CSR:              %s V infileName [options]
+   Create a system Identity:  %s C domainName [options]
+   Import a certificate:      %s i inFileName [options]
+   Display a certificate:     %s d inFileName [options]
+   Display certs in keychain: %s y [options]
+Error reading %s; aborting.
+***%s: Bad PEM formatting. Aborting.
+***Error reading CSR from file %s. Aborting.
+***Error verifying CSR
+Verify CSR
+/System/Library/Keychains/X509Anchors
+                         WARNING
+The keychain you are accessing, X509Anchors, is no longer
+used by Mac OS X as the system root certificate store.
+Please read the security man page for information on the 
+add-trusted-cert command. New system root certificates should
+be added to the Admin Trust Settings domain and to the 
+System keychain in /Library/Keychains.
+/System/Library/Keychains/X509Certificates
+The keychain you are accessing, X509Certificates, is no longer
+used by Mac OS X as the system intermediate certificate
+store. New system intermediate certificates should be added
+to the System keychain in /Library/Keychains.
+Error: %d [0x%x]
+***Error reading certificate from file %s. Aborting.
+***Error obtaining public key from cert. Aborting
+CSSM_CL_CertGetKeyInfo
+***Error importing private key. Aborting
+importPrivateKey
+Imported RSA key
+Imported DSA key
+Imported Diffie-Hellman key
+Imported ECDSA key
+***Error reading private key from file %s. Aborting.
+***Error finding size of key
+CSSM_QueryKeySizeInBits
+***Error creating context
+CSSM_CSP_CreateSymmetricContext
+***Error updating context attributes
+CSSM_UnwrapKey
+Label
+***setPubKeyHash: can't find private key
+CSSM_DL_DataGetFirst
+***Error calculating public key hash. Aborting.
+CSSM_CSP_CreatePassThroughContext
+CSSM_CSP_PassThrough(PUBKEYHASH)
+***Error 
+CSSM_GetAPIMemoryFunctions(DLHandle)
+***Error setting public key hash. Aborting.
+CSSM_DL_DataModify(PUBKEYHASH)
+***Error while stopping query
+CSSM_DL_DataAbortQuery
+***Error while freeing record
+CSSM_DL_FreeUniqueRecord
+***Error reading CRL from file %s. Aborting.
+file://%s
+***Error adding CRL to keychain. Aborting
+cuAddCrlToDb
+...%u certificates found
+***Error creating key pair
+SecAccessCreateFromOwnerAndACL
+SecKeyCreatePair
+***Error extracting public key
+SecKeyGetCSSMKey
+***Error extracting private key
+SecKeychainItemCopyAttributesAndData
+SecKeychainItemModifyAttributesAndData
+...%u bit key pair generated.
+***Error setting public key hash. Continuing at peril.
+setPubKeyHash
+com.apple.kerberos.kdc
+someChallenge
+Enter challenge string: 
+System Identity
+localhost
+Apple Inc. - DEBUG ONLY
+California
+***Error submitting credential request
+CSSM_TP_SubmitCredRequest
+***Error retreiving credential request
+CSSM_TP_RetrieveCredResult
+***passphrase specification only allowed on keychain create. Aborting.
+...Generating key pair...
+...creating certificate...
+...creating CSR...
+***Error PEM-encoding output. Aborting.
+..cert stored in Keychain.
+***INTERNAL ERROR; aborting.
+Error connecting to TP. Aborting.
+Error connecting to CL. Aborting.
+usage:
+Options:
+   k=keychainName
+   c (create the keychain)
+   p=passphrase (specify passphrase at keychain creation)
+   o=outFileName (create cert command only)
+   v (verbose)
+   d (infile/outfile in DER format; default is PEM)
+   r=privateKeyFileName (optional; for Import Certificate only)
+   f=[18fo] (private key format = PKCS1/PKCS8/FIPS186; default is PKCS1
+     (openssl) for RSA, openssl for DSA, PKCS8 for Diffie-Hellman,
+     OpenSSL for ECDSA
+   x=[asSm] (Extended Key Usage: a=Any; s=SSL Client; S=SSL Server; m=SMIME)
+   a (create key with default ACL)
+   u (create key with ACL limiting access to current UID)
+   P (Don't create system identity if one already exists for specified domain)
+   h(elp)
+...CSR verified successfully.
+...certificate successfully imported.
+...CRL successfully imported.
+***Could not allocate memory for uri. Aborting.
+***CSSM_TP_RetrieveCredResult returned NULL result set.
+***ECDSA Private key must be in PKCS8 or OpenSSLformat.
+***Diffie-Hellman Private key must be in PKCS8 format.
+***DSA Private key must be in openssl, FIPS186, or PKCS8 format
+***RSA Private key must be in PKCS1 or PKCS8 format
+***Error attaching to CSP. Aborting.
+Is this OK (y/anything)? 
+Select key algorithm by letter: 
+Valid key sizes for %s are %s; default is %u
+Enter key size in bits or CR for default: 
+You have selected algorithm %s, key size %u bits.
+OK (y/anything)? 
+***%u is not a legal key size for algorithm %s.
+***Signing key has unknown algorithm (%u).
+Select signature algorithm by letter: 
+You have selected algorithm %s.
+Enter cert/key usage (s=signing, b=signing AND encrypting, d(derive AND sign): 
+Enter cert/key usage (s=signing, e=encrypting, b=both, d=(derive AND sign): 
+Common Name      
+www.apple.com
+Country          
+Organization     
+Apple, Inc.
+Organization Unit
+Apple Software Engineering
+State/Province   
+
+=== Entitlements ===

@@ -1,0 +1,249 @@
+=== Linked Libraries ===
+/usr/bin/bputil:
+	/System/Library/PrivateFrameworks/Bootability.framework/Versions/A/Bootability (compatibility version 1.0.0, current version 82.0.0)
+	/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication (compatibility version 1.0.0, current version 2005.100.186)
+	/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libbootpolicy.dylib (compatibility version 1.0.0, current version 289.100.5)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:bputil  PROJECT:BootPolicy-289.100.5
+/tmp/bputil.
+TEST UCRT ATTESTATION ROOT CA1
+Apple Inc.1
+California0
+TEST UCRT ATTESTATION ROOT CA1
+Apple Inc.1
+California0v0
+manx1
+BNCH
+ECID
+lpnh
+ronh
+rpnh
+snon
+snuf
+srvn
+.img4 test secp384r1 Root Certificate Authority1
+Apple, Inc.1
+California0
+.img4 test secp384r1 Root Certificate Authority1
+Apple, Inc.1
+California0v0
+Basic Attestation User Root CA1
+Apple Inc.1
+California0
+Basic Attestation User Root CA1
+Apple Inc.1
+California0v0
+SOI2
+com.apple.BootPolicy
+Application
+/AppleInternal/Library/BuildRoots/4~CKciugD0i-tcbmiO5IlVvKcf0Dg6F8T905uPN3Q/Library/Caches/com.apple.xbs/TemporaryDirectory.vh9dcd/Sources/BootPolicy_executables/shared/image4.c
+invalid property location
+p != ((void*)0)
+com.apple.bputil
+AppleAPFSVolume
+IOServiceGetMatchingServices failed: %u
+VolGroupUUID
+Role
+Data
+BSD Name
+FileVault currently enabled on %s (macOS installation %s).
+Pick a macOS installation (1..%lu): 
+IOService
+/usr/sbin/diskutil
+failed to create mount point for preboot volume (%s)
+mount
+readOnly
+-mountPoint
+failed to mount volume (%s): %s
+unmount
+force
+failed to get FileVault status of %s: %s
+Preboot
+/dev/
+v24@?0^{statfs=IiQQQQQ{fsid=[2i]}IIII[16c][1024c][1024c]I[7I]}8^B16
+getfsstat
+malloc
+authenticate_recovery_user_for_volume_group
+helpers.m
+bputil_variant_is_recovery()
+Password       : 
+Please enter password for user %@: 
+Authorized user: 
+guid
+GeneratedUID
+password
+failed to serialize credential: %s
+failed to set credential: %s
+failed to identify preboot volume for group %s
+%@/var/db/AdminUserRecoveryInfo.plist
+failed to parse list of admin users: %s
+no admin users authorized for recovery
+v16@?0@"NSURL"8
+Unknown user - try again!
+authenticate_local_user
+!bputil_variant_is_recovery()
+This computer has several macOS installations:
+%02hhX%02hhX%02hhX%02hhX-%02hhX%02hhX-%02hhX%02hhX-%02hhX%02hhX-%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX
+Failed to convert input dictionary to JSON
+bputil_version
+OS Type                                       : %s (overriden)
+OS Type                                       : %s
+os_type_overriden
+os_type
+OS Pairing Status                             : %s
+Paired
+Not Paired
+os_paired_to_current
+Local Policy Nonce Hash                 (lpnh): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+os_lpnh
+Remote Policy Nonce Hash                (rpnh): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+Recovery OS Policy Nonce Hash           (ronh): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+os_ronh
+Pairing Integrity                             : %s
+Valid
+Invalid
+properly_paired
+Signature Type                                : %s
+Other
+baa_certified
+Unique Chip ID                          (ECID): 0x%llX
+ECID
+Board ID                                (BORD): 0x%llX
+BORD
+Chip ID                                 (CHIP): 0x%llX
+CHIP
+Certificate Epoch                       (CEPO): 0x%llX
+CEPO
+Security Domain                         (SDOM): 0x%llX
+SDOM
+Production Status                       (CPRO): %u
+CRPO
+Security Mode                           (CSEC): %u
+CSEC
+Local Boot                              (lobo): %u
+lobo
+OS Version                              (love): %u.%u.%u.%u.%u,%u
+love
+Volume Group UUID                       (vuid): %02X%02X%02X%02X-%02X%02X-%02X%02X-%02X%02X-%02X%02X%02X%02X%02X%02X
+vuid
+KEK Group UUID                          (kuid): %02X%02X%02X%02X-%02X%02X-%02X%02X-%02X%02X-%02X%02X%02X%02X%02X%02X
+kuid
+lpnh
+rpnh
+Next Stage Image4 Hash                  (nsih): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+nsih
+Cryptex1 Image4 Hash                    (spih): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+spih
+spih_exists
+Cryptex1 Generation                     (stng): %llu
+stng
+stng_exists
+User Authorized Kext List Hash          (auxp): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+auxp
+auxp_exists
+Auxiliary Kernel Cache Image4 Hash      (auxi): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+auxi
+auxi_exists
+Kext Receipt Hash                       (auxr): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+auxr
+auxr_exists
+CustomKC or fuOS Image4 Hash            (coih): %02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X
+coih
+coih_exists
+security_mode
+reduced
+permissive
+full
+smb0
+smb1
+smb2
+smb3
+smb4
+smb5
+SIP Status:                  Customized (sip0): %llx
+sip0
+sip0_exists
+sip1
+sip2
+sip3
+bputil v%s - a tool to modify boot policies
+bputil <optional arguments> ...
+Optional arguments:
+    -u, --username <username>
+        Used to specify the username for a user with access to the signing key to authenticate the change
+        If this is specified, the below password option is required too
+        If this is not specified, an interactive prompt will request the username
+    -p, --password <password>
+        Used to specify the password for a user with access to the signing key to authenticate the change
+        If this is specified, the above username option is required too
+        If this is not specified, an interactive prompt will request the password
+    -v, --vuid <AABBCCDD-EEFF-0011-2233-445566778899>
+        Set the Volume Group UUID value
+        If no option is specified, and there are multiple OS installations detected, an interactive prompt will request the UUID
+        Volume Group UUID for a given OS can be found with 'diskutil apfs listVolumeGroups'
+    -l, --debug-logging
+        Enables verbose logging to assist in debugging any issues associated with changing the policy
+    -d, --display-policy
+        Display the local policy. If the system has multiple bootable volumes, an interactive prompt will ask you to specify a volume
+    -e, --display-all-policies
+        Display local policies for all OS installations
+    -j, --json
+        Switch display mode to JSON. Can only be combined with --display-policy and --display-all-policies
+    -r, --remove <AABBCCDD-EEFF-0011-2233-445566778899>
+        Remove macOS and paired recoveryOS local policies for a given Volume Group UUID
+    -z, --cleanup
+        Remove macOS and paired recoveryOS local policies for all Volume Group UUIDs of volumes not currently present on the system
+        Warning: this will also remove local policies for bootable volumes on external drives that are not currently connected to the system
+    -f, --full-security
+        Changes security mode to Full Security. This option is mutually exclusive with all options below which cause security downgrades
+    -g, --reduced-security
+        Changes security mode to Reduced Security
+        Passing this option will explicitly recreate the local policy, only the options specified via this tool will exist in the output local policy
+    -n, --permissive-security
+        Changes security mode to Permissive Security
+        Passing this option will explicitly recreate the local policy, only the options specified via this tool will exist in the output local policy
+    -m, --enable-mdm
+        Enables user-allowed MDM management of software updates & kernel extensions
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.keystore.filevault
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.CoreAuthentication.SPI
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.IASInstallerAuthAgent
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.bootability
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.system-nvram-allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.bootpolicy
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.Preboot
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.Recovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.iSCPreboot
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.iSCRecovery
+	[Value]
+		[Bool] true

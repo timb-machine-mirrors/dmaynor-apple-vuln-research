@@ -1,0 +1,224 @@
+=== Linked Libraries ===
+/usr/bin/dist_package_tool:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/PrivateFrameworks/EDPSecurity.framework/Versions/A/EDPSecurity (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0, weak)
+
+=== Readable Strings (filtered) ===
+Security
+KeyType
+DigestAlgorithm
+MSErrorTrustDomain
+Must provide a command, see help for more information.
+A utility for working with alternative distribution packages.
+Invalid digest algorithm: 
+Error generating XML output for measurement.
+Measures a file and creates a binary plist of hash data that can be included in an alternative distribution package signature
+By default, prints out the measurement data as a base64 encoded version for easy handling in a shell environment.
+The file to measure.
+Convert output to XML.
+Used to specify the exact set of digest algorithms to include in the file measurement. Accepted values: sha256, sha512
+sha256-truncated
+Unexpected signature error: 
+Signature CMS was invalid due to underlying error: 
+Signature was valid, but contained invalid resource data and is unusable.
+Provided URL was not a package.
+Unexpected error validating package.
+Package contained added files.
+Package contained missing files.
+Package contained modified files.
+Modified file: 
+All resources are presents and valid.
+All present resources are valid.
+Package has a valid signature.
+Validating package: 
+Validate the signature of an alternative distribution package
+The package root to validate.
+Allow missing files.
+Allow any identity on the signer.
+Using identity: 
+Sign an alternative distribution package
+Signs an alternative distribution package with the provided identity, optionally adding additional measurements into the signature from the provided plist.
+The local identity to use to sign.
+The package root to sign.
+The path to a JSON file containing additional measurements to sign into the package. The file must contain an array of dictionaries, each with two keys: path, encodedMeasurement
+The signing time to use, in POSIX timestamp (seconds since 1970)
+encodedMeasurement
+Package location: 
+Is signature identity trusted? 
+Package contents: 
+Best digest algorithm: 
+Certificate chain:
+<missing common name>
+Package contains files:
+Displays information about a signed alternative distribution package
+The package root to display information about.
+Invalid digest string: 
+Invalid digest length (
+) for algorithm (
+Turns a simple file hash into an encoded file measurement object for inclusion in an alternative distribution package signature
+Prints out the measurement data as a base64 encoded version for easy handling in a shell environment.
+The digest algorithm type provided. Accepted values: sha256, sha512
+The digest algorithm type provided.
+Missing required subcommand.
+Invalid option: -
+Invalid option: 
+' does not take any value, but '
+' was specified.
+Internal error. Invalid state while parsing command-line arguments.
+Internal error. Parsing command-line arguments hit unimplemented code path.
+Can't generate completion scripts for '
+Please use --generate-completion-script=<shell> with one of:
+Can't autodetect a supported shell.
+Please use --generate-completion-script=<shell> with one of:
+Unknown option '
+'. Did you mean '
+Missing value for '
+ unexpected arguments: '
+Unexpected argument '
+Value to be set with 
+ had already been set with 
+ArgumentParser/UsageGenerator.swift
+Fatal error
+preferredName cannot be nil for named arguments
+Missing one of: '
+Missing expected argument '
+No value set for non-argument var 
+. Replace with a static variable, or let constant.
+' is invalid for '
+' is invalid for '<
+. Please provide one of the following:
+. Please provide one of 
+ <subcommand>' for detailed help.
+ArgumentParser/HelpGenerator.swift
+ArgumentParser/OptionGroup.swift
+Can't read a value from a parsable
+argument definition.
+This error indicates that a property declared with an `@Argument`,
+`@Option`, `@Flag`, or `@OptionGroup` property wrapper was neither
+initialized to a value nor decoded from command-line arguments.
+To get a valid value, either call one of the static parsing methods
+(`parse`, `parseAsRoot`, or `main`) or define an initializer that
+initializes _every_ property of your parsable type.
+OptionGroup(*definition*)
+long
+short
+longWithSingleDash
+positional
+option
+flag
+serializationVersion
+defaultSubcommand
+ArgumentParser/Flag.swift
+Flag(*definition*)
+offset element 
+    opts="$opts 
+    if [[ $COMP_CWORD == "
+" ]]; then
+        COMPREPLY=( $(compgen -W "$opts" -- "$cur") )
+        return
+    case ${COMP_WORDS[
+    return
+    COMPREPLY=( $(compgen -W "$opts" -- "$cur") )
+cur="${COMP_WORDS[COMP_CWORD]}"
+prev="${COMP_WORDS[COMP_CWORD-1]}"
+COMPREPLY=()
+COMPREPLY=( $(compgen -W "$("${COMP_WORDS[0]}" 
+ "${COMP_WORDS[@]}")" -- "$cur") )
+COMPREPLY=( $(compgen -W "
+COMPREPLY=( $(compgen -d -- "$cur") )
+COMPREPLY=( $(compgen -f -- "$cur") )
+$("${COMP_WORDS[0]}" ---completion 
+ "${COMP_WORDS[@]}")
+' for more information.
+Unspecified version
+SHELL
+ArgumentParser/CompletionsGenerator.swift
+Invalid CompletionShell: 
+ArgumentParser/Argument.swift
+Argument(*definition*)
+--experimental-dump-help
+ArgumentParser/ArgumentDecoder.swift
+ArgumentParser/NameSpecification.swift
+' has not characters to form short option name.
+experimental-dump-help
+ArgumentParser/Option.swift
+ArgumentParser/CommandParser.swift
+Unexpected error: 
+The ParsableCommand "
+" can't have itself as its own subcommand.
+generateCompletionScript
+-r -f -a '(command 
+ -- --custom (commandline -opc)[1..-1])'
+-r -f -a '(__fish_complete_directories)'
+-r -f -a '(for i in 
+    set -l currentCommands (
+ (commandline -opc))
+    set -l expectedCommands (string split "
+" $argv[1])
+    set -l subcommands (string split "
+" $argv[2])
+    if [ (count $currentCommands) -ge (count $expectedCommands) ]
+        for i in (seq (count $expectedCommands))
+            if [ $currentCommands[$i] != $expectedCommands[$i] ]
+                return 1
+            end
+        end
+        if [ (count $currentCommands) -eq (count $expectedCommands) ]
+            return 0
+        end
+        if [ (count $subcommands) -gt 1 ]
+            for i in (seq (count $subcommands))
+                if [ $currentCommands[(math (count $expectedCommands) + 1)] = $subcommands[$i] ]
+                    return 1
+                end
+            end
+        end
+        return 0
+    end
+    return 1
+# A function which filters options which starts with "-" from $argv.
+function 
+    set -l results
+    for i in (seq (count $argv))
+        switch (echo $argv[$i] | string sub -l 1)
+            case '-'
+            case '*'
+                echo $argv[$i]
+        end
+    end
+Show subcommand help information.
+Option(*definition*)
+local context state state_descr line
+_commandname=$words[1]
+typeset -A opt_args
+_custom_completion() {
+    local completions=("${(@f)$($*)}")
+    _describe '' completions
+'(-): :->command'
+case $state in
+    (command)
+        local subcommands
+        subcommands=(
+        _describe "subcommand" subcommands
+    (arg)
+        case ${words[1]} in
+        esac
+esac
+
+=== Entitlements ===

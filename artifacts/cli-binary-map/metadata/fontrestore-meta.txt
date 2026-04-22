@@ -1,0 +1,90 @@
+=== Linked Libraries ===
+/usr/bin/fontrestore:
+	/System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+
+=== Readable Strings (filtered) ===
+fontmover
+FontMover could not load sandbox: %s
+default
+These fonts are not part of the default system install. They%s been removed to 'Fonts (Removed)':
+ would have
+These default system install fonts were not found and could not be restored:
+You should reinstall the OS to restore these fonts.
+The installed fonts are awesome. No problems found.
+Could not restore fonts: %s
+usage:
+fontrestore
+  fontmover -d
+FONTMOVER_RUNASTOOL
+com.apple.fontmover
+com.apple.XType.fontmover
+authorization
+files2
+FontMover unarchiving error: %@
+urls
+destination
+v32@?0@"NSSecurityScopedURLWrapper"8Q16^B24
+desturls
+failedFiles
+errors
+files
+options
+/Library/
+Access denied!
+copied '%s' to '%s'
+unable to copy '%s' to '%s' (%d -- %s)
+AllowInternalDevFeatures
+Fonts
+Fonts (Removed)
+ unable to create '%s' (%d -- %s)
+MM-dd-yyyy HH_mm_ss z
+com.apple.XType
+CoreText
+string %s (length %d : %lu) could not be converted to CFString!
+ERROR: XType got corrupted data. (%s)
+cftype
+cfindex
+data
+ERROR: XType::TCFFlattenContext::FlattenCFString failed.
+cfstr
+cfnum
+cfbool
+cfdata
+cfcharset
+cfarray
+cfset
+cfdict
+*** ResurrectCFDictionary got unexpected data.
+cfurl
+cfuuid
+*** don't know how to flatten type %lu (object %@)
+XType encounters an unexpected type. (%d, %d)
+*** don't know how to resurrect type %d
+UTF8String
+count
+decodeArrayOfObjectsOfClass:forKey:
+dictionary
+enumerateObjectsUsingBlock:
+finishDecoding
+initForReadingFromData:error:
+initWithFormat:arguments:
+numberWithUnsignedInteger:
+setObject:forKey:
+startAccessingSecurityScopedResource
+stopAccessingSecurityScopedResource
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceSystemPolicyAllFiles

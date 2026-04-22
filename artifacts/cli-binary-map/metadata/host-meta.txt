@@ -1,0 +1,210 @@
+=== Linked Libraries ===
+/usr/bin/host:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+has address
+name server
+is an alias for
+has well known services
+domain name pointer
+host information
+mail is handled by
+descriptive text
+x25 address
+ISDN address
+has signature
+has key
+has IPv6 address
+location
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/dig/host.c
+isc_time_now((&now)) == 0
+Received %u bytes from %s in %d ms
+Trying "%s"
+Name: %s
+Address: %s
+Nameserver %s:
+%s not found: %d(%s)
+Host %s not found: %d(%s)
+;; ->>HEADER<<- opcode: %s, status: %s, id: %u
+;; flags: 
+%saa
+%stc
+%srd
+%sra
+%sad
+%scd
+; QUERY: %u, ANSWER: %u, AUTHORITY: %u, ADDITIONAL: %u
+;; EDNS: version: %u, udp=%u
+QUESTION
+ANSWER
+AUTHORITY
+ADDITIONAL
+PSEUDOSECTION TSIG
+%s has no %s record
+main()
+isc_app_start
+isc_app_onrun
+NOERROR
+FORMERR
+SERVFAIL
+NXDOMAIN
+NOTIMP
+REFUSED
+YXDOMAIN
+YXRRSET
+NXRRSET
+NOTAUTH
+NOTZONE
+RESERVED11
+RESERVED12
+RESERVED13
+RESERVED14
+RESERVED15
+BADVERS
+dns_rdataset_first
+dns_rdata_tostruct
+QUERY
+IQUERY
+STATUS
+RESERVED3
+NOTIFY
+UPDATE
+RESERVED6
+RESERVED7
+RESERVED8
+RESERVED9
+RESERVED10
+;; %s SECTION:
+has %s record
+isc_buffer_allocate
+dns_rdata_totext
+Nameserver %s:
+ on server %s
+trace
+record
+usage
+46ac:dilnm:rst:vVwCDN:R:TW:
+host 9.10.6
+Usage: host [-aCdilrTvVw] [-c class] [-N ndots] [-t type] [-W time]
+            [-R number] [-m flag] hostname [server]
+       -a is equivalent to -v -t ANY
+       -c specifies query class for non-IN data
+       -C compares SOA records on authoritative nameservers
+       -d is equivalent to -v
+       -i IP6.INT reverse lookups
+       -l lists all hosts in a domain, using AXFR
+       -m set memory debugging flag (trace|record|usage)
+       -N changes the number of dots allowed before root lookup is done
+       -r disables recursive processing
+       -R specifies number of retries for UDP packets
+       -s a SERVFAIL response should stop query
+       -t specifies the query type
+       -T enables TCP/IP mode
+       -v enables verbose output
+       -V print version number and exit
+       -w specifies to wait forever for a reply
+       -W specifies how long to wait for a reply
+       -4 use IPv4 query transport only
+       -6 use IPv6 query transport only
+ixfr=
+invalid type: %s
+invalid class: %s
+showing all SOAs
+setting NDOTS to %s
+can't find IPv4 networking
+can't find IPv6 networking
+server is %s
+Using domain server:
+Aliases: 
+;; PSEUDOSECTIONS: TSIG
+.in-addr.arpa.
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/dig/dighost.c
+isc_time_now((&t)) == 0
+servname != ((void*)0)
+make_server(%s)
+memory allocation failure in %s:%d
+flush_server_list()
+(server_list).tail == (ps)
+(server_list).head == (ps)
+(server_list).head != (ps)
+(server_list).tail != (ps)
+couldn't get address for '%s': %s
+memory allocation failure
+clone_server_list()
+make_empty_lookup()
+!free_now
+clone_lookup()
+out of memory
+requeue_lookup()
+too many lookups
+before insertion, init@%p -> %p, new@%p -> %p
+after insertion, init -> %p, new = %p, new -> %p
+sap != ((void*)0) && *sap == ((void*)0)
+invalid prefix '%s'
+invalid prefix length in '%s': %s
+invalid address '%s'
+hmac != ((void*)0)
+unknown key type '%.*s'
+hmac-md5
+hmac-md5-
+digest-bits [0..128]
+hmac-sha1
+hmac-sha1-
+digest-bits [0..160]
+hmac-sha224
+hmac-sha224-
+digest-bits [0..224]
+hmac-sha256
+hmac-sha256-
+digest-bits [0..256]
+hmac-sha384
+hmac-sha384-
+digest-bits [0..384]
+hmac-sha512
+hmac-sha512-
+digest-bits [0..512]
+;; Warning, ignoring invalid TSIG algorithm %s
+setup_system()
+lwres_context_create failed
+/etc/resolv.conf
+parse of %s failed
+ndots is %d.
+add_nameserver failed
+unable to generate cookie secret
+setup_libs()
+can't find either v4 or v6 networking
+isc_mem_create
+isc_log_create
+default_debug
+isc_log_usechannel
+isc_taskmgr_create
+isc_task_create
+isc_timermgr_create
+isc_socketmgr_create
+isc_entropy_create
+dst_lib_init
+isc_mempool_create
+COMMPOOL
+isc_mutex_init
+NSID
+EXPIRE
+COOKIE
+KEEPALIVE
+PADDING
+CHAIN
+DEVICEID
+too many ednsopts
+ednsopt
+bad edns code point: %s
+isc_hex_decodestring
+destroy
+freeing server %p belonging to %p
+(lookup->my_server_list).tail == ((dig_server_t *)ptr)
+(lookup->my_server_list).head == ((dig_server_t *)ptr)
+(lookup->my_server_list).head != ((dig_server_t *)ptr)
+
+=== Entitlements ===

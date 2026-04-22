@@ -1,0 +1,221 @@
+=== Linked Libraries ===
+/usr/bin/avbdiagnose:
+	/System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/AudioServerApplication.framework/Versions/A/AudioServerApplication (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/AudioVideoBridging.framework/Versions/A/AudioVideoBridging (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+--no-enumeration
+--no-coreaudio
+--no-acmp-state
+--stream-info
+--stream-counters
+--no-info-tree
+--no-timesync
+--no-finder-reveal
+Unknown argument "%s"
+/tmp/avbdiagnose-%@
+%@/info.dump
+avbdiagnose %s
+Captured at %s [%s]
+IOResources
+IOAVB
+IOAVBNub
+IOAVBNub
+    EntityID: 0x%016llx
+Discovered Entities
+IOAVB17221EntityDiscovery
+v16@?0@"IOKObject"8
+BSD Name
+IOAVB17221Entity
+Audio Driver State
+Default Input
+Default Output
+AppleAVBAudio
+com.apple.audio.AppleAVBAudio
+AppleTimeSyncAudioClock
+com.apple.audio.AppleTimeSyncAudioClock
+ERROR: There are no Ethernet based interfaces on the machine.
+%d errors and %d warnings found but they were not considered to be bugs.
+/bin/cp
+/var/log/system.log
+%@/system.log
+Apple/com.apple.avbdeviced.connections
+Apple/com.apple.avbdeviced.devices
+Apple/com.apple.avbdeviced.virtual
+Apple/com.apple.avbdeviced.entityIDs
+Apple/com.apple.avbdeviced.persistentinfo
+/usr/sbin/ioreg
+-bil
+%@/ioreg
+/usr/bin/tar
+/tmp
+-cvjf
+avbdiagnose-%@
+/bin/rm
+Output saved to: %s.bz2
+/usr/bin/open
+avbdiagnose
+usage:
+%s [--no-enumeration] [--no-coreaudio] [--acmp-state] [--stream-info] [--stream-counters] [--no-info-tree] [--no-timesync]
+    Entity 0x%016llx:
+        WARNING: Entity has no stream sources.
+        WARNING: Entity has no stream sinks.
+UTF-8
+        Failed to create data from XML for 0x%016llx
+%@-0x%016llx
+%@/%@.aemxml
+        Wrote %s
+        Failed to enumerate entity 0x%016llx
+        ACMP RX State for Listener Unique ID %hu:
+            Stream ID:            0x%016llx
+            Controller Entity ID: 0x%016llx
+            Talker Entity ID:     0x%016llx
+            Listener Entity ID:   0x%016llx
+            Talker Unique ID:     %hu
+            Listener Unique ID:   %hu
+            Stream Dest MAC:      %s
+            Connection Count:     %hu
+            Flags:                0x%04hx
+            VLAN ID:              %hu
+            ACMP Message Status: 
+AVB17221ACMPStatusSuccess
+AVB17221ACMPStatusListenerUnknownID
+AVB17221ACMPStatusTalkerUnknownID
+AVB17221ACMPStatusTalkerDestMACFail
+AVB17221ACMPStatusTalkerNoStreamIndex
+AVB17221ACMPStatusTalkerNoBandwidth
+AVB17221ACMPStatusTalkerExclusive
+AVB17221ACMPStatusListenerTalkerTimeout
+AVB17221ACMPStatusListenerExclusive
+AVB17221ACMPStatusStateUnavailable
+AVB17221ACMPStatusNotConnected
+AVB17221ACMPStatusNoSuchConnection
+AVB17221ACMPStatusUnableToSendMessage
+AVB17221ACMPStatusTalkerMisbehaving
+AVB17221ACMPStatusListenerMisbehaving
+AVB17221ACMPStatusSRPFace
+AVB17221ACMPStatusControllerNotAuthorized
+AVB17221ACMPStatusIncompatibleRequest
+AVB17221ACMPReturnNotSupported
+AVB17221ACMPStatusListenerCanOnlyListenOnce
+AVB17221ACMPStatusListenerInvalidConnection
+            Error sending ACMP Command 0x%08x
+v24@?0@"NSError"8@"AVB17221ACMPMessage"16
+        ACMP TX State for Talker Unique ID %hu:
+            ACMP TX Connection at index %hu:
+                Listener Entity ID:   0x%016llx
+                Listener Unique ID:   %hu
+                ACMP Message Status: 
+                Error sending ACMP Command 0x%08x
+        AECP Stream Info for Input Stream %hu:
+            Flags:
+                Class B: %s
+                Fast Connect Mode: %s
+                Saved State: %s
+                Streaming Wait: %s
+                Supports Encrypted PDU: %s
+                Encrypted PDU: %s
+                Talker Failed: %s
+                Using SRP: %s
+                Registering SRP: %s
+                Connected: %s
+                Stream Format Valid: %s
+                Stream ID Valid: %s
+                Stream VLAN ID Valid: %s
+                Stream Destination MAC Valid: %s
+                MSRP Accumulated Latency Valid: %s
+                MSRP Failure Info Valid: %s
+                Source Port Valid: %s
+                Destination Port Valid: %s
+                Source IP Address Valid: %s
+                Destination IP Address Valid: %s
+            Stream Format:            0x%016llx
+            Stream ID:                0x%016llx
+            Stream VLAN ID:           0x%04hx
+            Stream Dest MAC:          %s
+            MSRP Accumulated Latency: %u
+            MSRP Failure Code:        0x%02hhx
+            MSRP Failure Bridge ID:   0x%016llx
+            Source Port: %hu
+            Destination Port: %u
+            Source IP Address: %s
+            MSRP Accumulated Latency: %s
+            AECP Message Status: 
+AVB17221AECPStatusSuccess
+AVB17221AECPStatusNotImplemented
+AVB17221AECPStatusNoSuchDescriptor
+AVB17221AECPStatusEntityLocked
+AVB17221AECPStatusEntityAcquired
+AVB17221AECPStatusNotAuthorized
+AVB17221AECPStatusInsufficientPrivileges
+AVB17221AECPStatusBadArguments
+AVB17221AECPStatusNoResources
+AVB17221AECPStatusInProgress
+AVB17221AECPStatusEntityMisbehaving
+AVB17221AECPStatusNotSupported
+UNKNOWN 0x%02hhx
+            Error sending AECP Command 0x%08x
+v24@?0@"NSError"8@"AVB17221AECPMessage"16
+        AECP Stream Info for Output Stream %hu:
+        AECP Counters for Input Stream %hu:
+            Media Locked:             0x%08x (%s)
+valid
+invalid
+            Media Unlocked:           0x%08x (%s)
+            Stream Interrupted:       0x%08x (%s)
+            Sequence Number Mismatch: 0x%08x (%s)
+            Media Reset:              0x%08x (%s)
+            Timestamp Uncertain:      0x%08x (%s)
+            Timestamp Valid:          0x%08x (%s)
+            Timestamp Not Valid:      0x%08x (%s)
+            Unsupported Format:       0x%08x (%s)
+            Late Timestamp:           0x%08x (%s)
+            Early Timestamp:          0x%08x (%s)
+            Frames RX:                0x%08x (%s)
+            Frames TX:                0x%08x (%s)
+            Reserved 0:               0x%08x (%s)
+            Reserved 1:               0x%08x (%s)
+            Reserved 2:               0x%08x (%s)
+            Reserved 3:               0x%08x (%s)
+            Reserved 4:               0x%08x (%s)
+            Reserved 5:               0x%08x (%s)
+            Reserved 6:               0x%08x (%s)
+            Reserved 7:               0x%08x (%s)
+            Reserved 8:               0x%08x (%s)
+            Reserved 9:               0x%08x (%s)
+            Reserved 10:              0x%08x (%s)
+            Entity Specific 8:        0x%08x (%s)
+            Entity Specific 7:        0x%08x (%s)
+            Entity Specific 6:        0x%08x (%s)
+            Entity Specific 5:        0x%08x (%s)
+            Entity Specific 4:        0x%08x (%s)
+            Entity Specific 3:        0x%08x (%s)
+            Entity Specific 2:        0x%08x (%s)
+            Entity Specific 1:        0x%08x (%s)
+/usr/bin/uname
+file://localhost%@/Contents/Info.plist
+OSBundleUUID
+%s: %s (%s) [Loaded UUID %s]
+%s: KEXT is missing from expected location
+file://localhost%@/Resources/Info.plist
+Installed Versions
+/System/Library/Extensions/IONetworkingFamily.kext/Contents/PlugIns/AppleEthernetAquantiaAqtion.kext
+/System/Library/Extensions/IONetworkingFamily.kext/Contents/PlugIns/AppleBCM5701Ethernet.kext
+/System/Library/Extensions/IOTimeSyncFamily.kext
+/System/Library/Extensions/IOTimeSyncFamily.kext/Contents/PlugIns/IOgPTPPlugin.kext
+/System/Library/PrivateFrameworks/TimeSync.framework
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.kernel.get-kext-info
+	[Value]
+		[Bool] true

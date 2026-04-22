@@ -1,0 +1,228 @@
+=== Linked Libraries ===
+/usr/bin/sfltool:
+	/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement (compatibility version 1.0.0, current version 104.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation (compatibility version 1.0.0, current version 55293.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libarchive.2.dylib (compatibility version 9.0.0, current version 9.2.0)
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+	/usr/lib/libTLE.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+Could not get property %@ with error: %@
+Value for property %@ is of class %@
+Failed to get path for ~/Library, will falback to /tmp.
+Failed to create SFL store directory with error: %{public}@
+Failed to create bookmark for URL %@ with error %@
+SFLAdditions
+ClearCommand
+Option
+Command
+CommandProtocol
+NSObject
+Logging_Lists
+DumpCommand
+ServiceDefaults
+SFLBookmarkAdditions
+DumpBTMCommand
+ListInfoCommand
+Archiver
+Logger
+ResetCommand
+ResetBTMCommand
+ArchiveCommand
+CSInfoCommand
+T@"NSDictionary",&,V_properties
+__sfl_isInTrash
+T@"NSArray",R,V_additionalArguments
+allKeys
+T@"NSBundle",R
+bundleForClass:
+T@"NSDictionary",&,V_listsByIdentifier
+containsObject:
+T@"NSDictionary",R,V_listConfiguration
+dealloc
+T@"NSMutableDictionary",R
+frameworkBundle
+T@"NSString",?,R,C
+listIdentifiers
+T@"NSString",R,V_command
+options
+T@"NSURL",R
+T@,&,V_argumentValue
+setUpdateTimer:
+stringByAppendingPathComponent:
+TB,R,GisStoreReadWrite
+.cxx_destruct
+__sfl__isVolume
+T@"NSArray",&,V_requestedListIdentifiers
+_screen
+T@"NSArray",R,V_liveListIdentifiers
+arrayWithArray:
+T@"NSDictionary",&,V_items
+command
+T@"NSDictionary",R
+databaseVersion
+T@"NSDictionary",R,V_options
+flagSet
+T@"NSObject<OS_dispatch_source>",&,V_updateTimer
+isProxy
+T@"NSString",R,C
+numberWithBool:
+T@"NSString",R,V_storePath
+release
+T@"ServiceDefaults",R
+setHasArgument:
+TB,GhasScreen,V_screen
+setWithObjects:
+TB,R,GisAggressiveEvictionsEnabled
+stringByAppendingPathExtension:
+TB,R,V_clearStore
+TB,V_flagSet
+Tc,V_flag
+Td,R,V_maxSaveDelay
+Td,R,V_saveDelayTimerInterval
+Ti,V_hasArgument
+T{os_unfair_lock_s=I},V_internalLock
+URLForDirectory:inDomain:appropriateForURL:create:error:
+URLWithString:
+UTF8String
+UUIDString
+_SFL_setObjectOrNil:forKey:
+_SFL_setTimeInterval:forKey:
+__sfl__displayName
+__sfl__isBootVolume
+__sfl__isBrowsableVolume
+__sfl__isCDVolume
+__sfl__isDVDVolume
+__sfl__isEjectableVolume
+__sfl__isHFSStandard
+__sfl__isIPodVolume
+__sfl__isInternalVolume
+__sfl__isLocalVolume
+__sfl__isRemovableVolume
+__sfl__isVolumeMounted
+__sfl__volumeURL
+__sfl_bookmarkDataWithURL:
+__sfl_bookmarkDataWithURLString:
+__sfl_isDirectoryBookmark
+__sfl_isFileBookmark
+__sfl_matchBookmark:allowWeakMatch:
+__sfl_matchBookmark:requiredMatchResult:
+__sfl_resolveBookmark
+__sfl_resolveBookmarkWithOptions:relativeToURL:
+__sfl_resourcePropertiesForKeys:
+__sfl_resourcePropertyForKey:
+__sfl_securityScope
+__sfl_setSecurityScope:
+__sfl_urlWithoutResolving
+_additionalArguments
+_argumentValue
+_clearStore
+_command
+_flag
+_flagSet
+_hasArgument
+_internalLock
+_items
+_listConfiguration
+_listsByIdentifier
+_liveListIdentifiers
+_maxSaveDelay
+_objectForPrivilegedKey:
+_options
+_properties
+_requestedListIdentifiers
+_saveDelayTimerInterval
+_storePath
+_updateTimer
+absoluteString
+absoluteURL
+addAdditionalArguments:
+addListObservers
+addObject:
+addObjectsFromArray:
+additionalArguments
+aggressiveEvictionsEnabled
+allObjects
+appendFormat:
+appendString:
+archiveWithSourceURL:destinationURL:
+argumentValue
+array
+arrayByAddingObjectsFromArray:
+arrayWithObjects:count:
+authorization
+autorelease
+beginScreen
+bookmark
+bookmarkDataWithOptions:includingResourceValuesForKeys:relativeToURL:error:
+boolValue
+bundleWithIdentifier:
+bytes
+cStringUsingEncoding:
+class
+clearList:authorization:reply:
+clearScreen
+clearStore
+code
+commandName
+commandNameAliases
+commandWithArgv:argc:
+commands
+componentsJoinedByString:
+conformsToProtocol:
+copy
+count
+countByEnumeratingWithState:objects:count:
+createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+dataWithContentsOfURL:options:error:
+dataWithPropertyList:format:options:error:
+debugDescription
+defaultCStringEncoding
+defaultLogger
+defaultManager
+description
+dictionary
+dictionaryRepresentation
+dictionaryWithDictionary:
+dictionaryWithObjects:forKeys:count:
+domain
+doubleValue
+dumpDatabaseWithAuthorization:error:
+endScreen
+enumerateKeysAndObjectsUsingBlock:
+eraseDatabaseWithAuthorization:error:
+exportStoreToPath:authorization:reply:
+externalRepresentation
+fileExistsAtPath:
+fileSystemRepresentation
+fileURLWithPath:
+filteredArrayUsingPredicate:
+firstObject
+flag
+getListWithIdentifier:reply:
+getRelationship:ofDirectoryAtURL:toItemAtURL:error:
+getResourceValue:forKey:error:
+handleChangedFileListChanged:
+hasArgument
+hasScreen
+hash
+identifier
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.coreservices.canaccessanysharedfilelist
+	[Value]
+		[String] read-only
+	[Key] com.apple.private.coreservices.canmanagebackgroundtasks
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.sharedfilelist.export
+	[Value]
+		[Bool] true

@@ -1,0 +1,215 @@
+=== Linked Libraries ===
+/usr/bin/ppdc:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)
+	/usr/lib/libcups.2.dylib (compatibility version 2.0.0, current version 2.14.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+
+=== Readable Strings (filtered) ===
+ppdc: Adding include directory "%s".
+ppdc: Loading messages from "%s".
+ppdc: Unable to load localization file "%s" - %s
+ppdc: Writing PPD files to directory "%s".
+ppdc: Loading messages for locale "%s".
+ppdc: Unable to find localization for "%s" - %s
+-crlf
+ppdc: Loading driver information file "%s".
+ppdc: Unable to create output directory %s: %s
+ppdc: Unable to create output pipes: %s
+cupstestppd
+ppdc: Unable to execute cupstestppd: %s
+.PPD
+ppdc: Warning - overlapping filename "%s".
+ppdc: Unable to create PPD file "%s" - %s.
+ppdc: Writing %s.
+Usage: ppdc [options] filename.drv [ ... filenameN.drv ]
+Options:
+  -D name=value           Set named variable to value.
+  -I include-dir          Add include directory to search path.
+  -c catalog.po           Load the specified message catalog.
+  -d output-dir           Specify the output directory.
+  -l lang[,lang,...]      Specify the output language(s) (locale).
+  -m                      Use the ModelName value as the filename.
+  -t                      Test PPDs instead of generating them.
+  -v                      Be verbose.
+  -z                      Compress PPD files using GNU zip.
+  --cr                    End lines with CR (Mac OS 9).
+  --crlf                  End lines with CR + LF (Windows).
+  --lf                    End lines with LF (UNIX/Linux/macOS).
+ppdcArray
+ppdcAttr
+/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/PrintCore.framework/Versions/A/Resources/%s.lproj/cups.strings
+English
+Dutch
+French
+German
+Italian
+Japanese
+Spanish
+TRANSLATE %s
+.strings
+ppdc: Expected quoted string on line %d of %s.
+msgid
+msgstr
+ppdc: Need a msgid line before any translation strings on line %d of %s.
+ppdc: Unexpected text on line %d of %s.
+ppdc: Unknown message catalog format for "%s".
+msgid "
+msgstr "
+ppdcCatalog
+ppdcChoice
+ppdcConstraint
+*PPD-Adobe: "4.3"%s
+*%%%%%%%% PPD file for %s with CUPS.%s
+*%%%%%%%% Created by the CUPS PPD Compiler CUPS v2.3.4.%s
+*FormatVersion: "4.3"%s
+*FileVersion: "%s"%s
+LanguageVersion
+*LanguageVersion: %s%s
+LanguageEncoding
+*LanguageEncoding: %s%s
+ISOLatin1
+*PCFileName: "%s"%s
+Product
+*Product: "%s"%s
+*Product: "(%s)"%s
+*Manufacturer: "%s"%s
+ModelName
+*ModelName: "%s"%s
+*ModelName: "%s %s"%s
+ShortNickName
+*ShortNickName: "%s"%s
+*ShortNickName: "%s %s"%s
+NickName
+*NickName: "%s"%s
+*NickName: "%s %s, %s"%s
+*NickName: "%s, %s"%s
+PSVersion
+*PSVersion: "%s"%s
+*PSVersion: "(3010.000) 0"%s
+LanguageLevel
+*LanguageLevel: "%s"%s
+*LanguageLevel: "3"%s
+*ColorDevice: %s%s
+True
+False
+DefaultColorSpace
+*DefaultColorSpace: %s%s
+Gray
+FileSystem
+*FileSystem: %s%s
+*FileSystem: False%s
+*Throughput: "%d"%s
+LandscapeOrientation
+*LandscapeOrientation: %s%s
+*LandscapeOrientation: Plus90%s
+TTRasterizer
+*TTRasterizer: %s%s
+*TTRasterizer: Type42%s
+*%% Driver-defined attributes...%s
+cupsVersion
+?ImageableArea
+?PageRegion
+?PageSize
+?PaperDimension
+Custom
+ParamCustom
+1284Modes
+InkName
+PageStackOrder
+Protocols
+ReferencePunch
+Default
+*End%s
+*cupsVersion: %s%s
+*cupsVersion: %d.%d%s
+*cupsModelNumber: %d%s
+*cupsManualCopies: %s%s
+*cupsFilter: "%s %d %s"%s
+*cupsFilter: "application/vnd.cups-raster 50 rastertolabel"%s
+*cupsFilter: "application/vnd.cups-raster 50 rastertoepson"%s
+*cupsFilter: "application/vnd.cups-command 50 commandtoescpx"%s
+*cupsFilter: "application/vnd.cups-raster 50 rastertoescpx"%s
+*cupsFilter: "application/vnd.cups-raster 50 rastertohp"%s
+*cupsFilter: "application/vnd.cups-command 50 commandtopclx"%s
+*cupsFilter: "application/vnd.cups-raster 50 rastertopclx"%s
+*cupsColorProfile %s/%s: "%s %s %s %s %s %s %s %s %s %s %s"%s
+*cupsLanguages: "en
+ppdc: No message catalog provided for locale %s.
+*Custom
+*NonUIConstraints: 
+*UIConstraints: 
+*OpenUI *PageSize/Media Size: PickOne%s
+*OrderDependency: 10 AnySetup *PageSize%s
+*DefaultPageSize: %s%s
+Letter
+*PageSize %s/%s: "%s"%s
+*PageSize %s/%s: "<</PageSize[%.0f %.0f]/ImagingBBox null>>setpagedevice"%s
+*?PageSize: "%s"%s
+*CloseUI: *PageSize%s
+*OpenUI *PageRegion/Media Size: PickOne%s
+*OrderDependency: 10 AnySetup *PageRegion%s
+*DefaultPageRegion: %s%s
+*PageRegion %s/%s: "%s"%s
+*PageRegion %s/%s: "<</PageSize[%.0f %.0f]/ImagingBBox null>>setpagedevice"%s
+*?PageRegion: "%s"%s
+*CloseUI: *PageRegion%s
+*DefaultImageableArea: %s%s
+*ImageableArea %s/%s: "%s %s %s %s"%s
+*?ImageableArea: "%s"%s
+*DefaultPaperDimension: %s%s
+*PaperDimension %s/%s: "%s %s"%s
+*?PaperDimension: "%s"%s
+*MaxMediaWidth: "%s"%s
+*MaxMediaHeight: "%s"%s
+*HWMargins: %s %s %s %s%s
+*CustomPageSize True: "%s"%s
+*CustomPageSize True: "pop pop pop <</PageSize[5 -2 roll]/ImagingBBox null>>setpagedevice"%s
+ParamCustomPageSize
+Width
+*ParamCustomPageSize Width: %s%s
+*ParamCustomPageSize Width: 1 points %s %s%s
+Height
+*ParamCustomPageSize Height: %s%s
+*ParamCustomPageSize Height: 2 points %s %s%s
+WidthOffset
+*ParamCustomPageSize WidthOffset: %s%s
+*ParamCustomPageSize WidthOffset: 3 points 0 0%s
+HeightOffset
+*ParamCustomPageSize HeightOffset: %s%s
+*ParamCustomPageSize HeightOffset: 4 points 0 0%s
+Orientation
+*ParamCustomPageSize Orientation: %s%s
+*ParamCustomPageSize Orientation: 5 int 0 0%s
+General
+*OpenGroup: %s/%s%s
+*JCLOpenUI *%s/%s: 
+*OpenUI *%s/%s: 
+Boolean%s
+PickOne%s
+PickMany%s
+*OrderDependency: %s 
+AnySetup
+DocumentSetup
+ExitServer
+JCLSetup
+PageSetup
+Prolog
+*Default%s: %s%s
+*JCLCloseUI: *%s%s
+*CloseUI: *%s%s
+Custom%s
+*%s True: "%s"%s
+ParamCustom%s
+*CloseGroup: %s%s
+*%s.Translation Manufacturer/%s: ""%s
+*%s.Translation ModelName/%s: ""%s
+*%s.Translation ModelName/%s %s: ""%s
+*%s.Translation ShortNickName/%s: ""%s
+
+=== Entitlements ===

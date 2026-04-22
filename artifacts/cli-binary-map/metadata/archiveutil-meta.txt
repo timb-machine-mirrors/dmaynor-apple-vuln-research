@@ -1,0 +1,106 @@
+=== Linked Libraries ===
+/usr/bin/archiveutil:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Versions/A/DesktopServicesPriv (compatibility version 1.0.0, current version 1827.4.6)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 877.4.9)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswift_DarwinFoundation3.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0, weak)
+
+=== Readable Strings (filtered) ===
+realpath failed for URL: %@ errno: %d
+A command line interface for Archive Utility
+Extract an Xcode AEA (Apple Encrypted Archive) file
+Unable to resolve path to 
+File does not exist at path 
+Path is not a regular file: 
+Unable to resolve directory: 
+Cannot write to directory: 
+Path is not an Apple Encrypted Archive: 
+Extracting from: 
+unarchiveItem(at:to:options:acceptedFormats:passphrases:)
+Unexpected nil return path
+Extraction completed to: 
+Received interrupt signal, cancelling extraction...
+Path to the AEA file to extract
+archiveutil
+ArchiveUtil
+ExtractXcodeAEA
+CodingKeys
+URLResourceKey
+NNSURLResourceKey
+Foundation
+_pXpG
+ySSG
+yypG
+ScCy
+So25OS_dispatch_source_signal_p
+So10NSProgressCSgXw
+So10NSProgressCSgXwz_Xx
+So8NSStringC
+$sSY
+$ss21_ObjectiveCBridgeableP
+_archivePath
+_rawValue
+archivePath
+RawValue
+_ObjectiveCType
+v24@?0@"NSURL"8@"NSError"16
+^{_NSZone=}16@0:8
+B24@0:8@"Protocol"16
+@"NSString"16@0:8
+OS_dispatch_source_signal
+OS_dispatch_source
+NSObject
+isProxy
+T@"NSString",?,R,C
+release
+T@"NSString",R,C
+_URLByInsertingResolveFlags:
+_URLByRemovingResolveFlags
+_resolveFlags
+autorelease
+cancel
+class
+conformsToProtocol:
+currentDirectoryPath
+debugDescription
+defaultManager
+description
+fileExistsAtPath:
+fileSystemRepresentation
+fileURLWithPath:
+hash
+init
+isEqual:
+isKindOfClass:
+isMemberOfClass:
+isWritableFileAtPath:
+performSelector:
+performSelector:withObject:
+performSelector:withObject:withObject:
+respondsToSelector:
+retain
+retainCount
+self
+stringWithUTF8String:
+superclass
+unarchiveItemAtURL:toURL:options:acceptedFormats:passphrases:completionHandler:
+zone
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.ArchiveService.XPC
+	[Value]
+		[Bool] true

@@ -1,0 +1,242 @@
+=== Linked Libraries ===
+/usr/bin/IOMFB_FDR_Loader:
+	/usr/lib/libMobileGestalt.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libFDR.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libFDRDecode.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+CUPS
+can't read property '%s'
+com.apple.iokit.matching
+IOMFB_FDR_Loader: handling event %s
+Failed to connect to IOMFB: 0x%x
+Failed to get IOMFB service
+IOMFBLaunchFDRUserCal
+Cannot use -n in normal mode, please switch to auto mode
+UserCal: powering down
+com.apple.iomfb_fdr_loader
+Num Sources %d Curr[ %d ] ->Source 0x%x keys 0x%x subkey %s
+<none>
+ADCLLoadAll
+missing input file
+missing input file name
+Parser data validation failed
+UserCal: powering up 
+error: 
+warning: 
+basic_string
+vector
+info: 
+could not create custom file list
+--launchd_boot
+--pdc_ffr_low
+pdc bin must be positive.
+--pdc_ffr_high
+--latleak_bin
+lateral leakage bin must be positive.
+--prox_bin_pbds
+--prox_bin_pbdd
+usage: %s [-n] [-C] (-F | -i <infile> | --fs | --launchd_boot )
+usage: %s [-n] [-C] (-F | --fs | --launchd_boot )
+-n: do not attempt mode change
+-C: do not ignore CDFD sections
+-F: get data from FDR
+-i: parse unsigned FDR file
+--fs: read data from /System/Library/Display
+--launchd_boot: default boot action for this device
+--latleak_bin: set bin (float) for lateral leakage interpolation
+-v: enable additional parsing information
+hw.targettype
+Could not determine device type
+Device %s unknown
+Parser SetBlock failed with 0x%x
+NormalModeEnable
+NormalModeActive
+could not switch out of normal mode
+/System/Library/Display/%s/%d-*
+No files matched '%s'
+%s matched no files
+color-accuracy-index
+Could not determine target type
+Don't support SDCl key from the file system
+Processing %s
+Could not open input file '%s'
+%s: input data not well-formed.
+read_blocks
+%s: Region data data not well-formed.
+fetching signed bundle from FDR
+CFDictionaryCreateMutable failed
+CopyAllowUnsealed
+ADCL
+AMFDRCreateInstanceString failed
+AlsH
+OWi11Urd09rDmPVy1z5dOQ
+Failed to get panel_id
+UCLOC2TKe3vRkId34ubKWw
+Failed to get als_id
+Failed to create acss_id
+SDCl
+DisplayDriverICChipID
+Failed to get DIC id
+AlHW
+AMFDRCreateInstanceString for DIC id failed
+ALCl
+Bad DisplayKey type - ADCL and SDCl supported
+AMFDRDataCopy returned a null CFDataRef
+AMFDRSealingMapCopyLocalDict returned a null CFDictionaryRef
+Failed to create cf_subkey
+subCC get returned a null CFDataRef
+FDR bundle is empty
+FDR bundle is not trusted
+fdr_open failed
+AppleNVMeEAN
+Couldn't find AppleNVMeEAN object
+IOServiceOpen on AppleNVMeEAN failed, ans = 0x%x 
+Get EANSize failed ret 0x%x 
+Get EANSize  0x%llx 
+malloc failed:
+Read EAN failed ret 0x%x 
+IOMFB: ADCL version is  %x
+IOMFB: md5 data size is  %llx
+IOMFB: Checking MD5 
+%s: MD5 mismatch --> needed %X, got %X at index %d
+ean_open
+IOMFB: MD5 checksum passed 
+EAN read failed: 0x%X
+%s: Bad SPUC data version %d
+read_spuc
+Unexpected EOF on input
+%s: bad file size (%d) for data to upload
+upload_stream
+%s: bad return stat %X
+%s: Upload of SPUC file successful
+read_cdfd
+Duplicate coeffs for CDFD
+Wrong block size for CDFD coeffs
+Duplicate degamma for CDFD
+wrong degamma table size found.
+Invalid theta table size
+Invalid threshold table size
+Unexpected version [%d] for LCOD block
+PDC table not well formed.
+Inconsistent table versions
+out of memory.
+Duplicate PDC table found in input.
+Illegal channel code
+Too many index values for CLUT tables
+useless PDC table
+overdrive entries != 0 not supported
+inconsistent PDC config
+DCLUT[%d, %d, %d, %d, %d] is all zeros
+PMLUT[%d, %d, %d, %d, %d] is all zeros
+illegal frame count
+inconsistent PDC data
+FFR_raw_index
+Duplicate PDC table (bin=%d temp=%d bright=%d chan=%X) found in input.
+out of memory
+invalid size for BINT
+invalid point count for BINT
+Malformed BINT brightness sequence
+Malformed BINT weight sequence
+Multiple DNIT blocks found.
+invalid size for DNIT
+invalid point count for DNIT
+Malformed DNIT brightness sequence
+Out of memory
+Invalid size (%d) for 3EDG
+Unexpected version [%d] for 3EDG block
+Duplicate 3EDG index value (%d)
+Bad size for 3LUT
+Mixed 3LUT block versions. They must all match.
+useless 3LUT table
+3LUT data version not constant
+Duplicate 3LUT table (bin=%d temp=%d bright=%d chan=%X) found in input.
+Bad size for 3SLO
+Bad version (%X) for SLO
+Multiple 3SLO blocks found
+Values in 3SLO must be strictly increasing
+first 3SLO value must be zero
+Final 3SLO value must be one
+Invalid size (%d) for CLUT
+Duplicate CLUT index value (%d)
+No parser
+Could not allocate memory for %s data
+Could not configure %s block
+CDFD config data incomplete.
+Missing PDC LUTs
+Missing bin
+PDC table missing at least 1 channel
+channel missing for bin %d, temp %d, bright %d (mask=%d)
+invalid table index for bin %d, temp %d, bright %d, channel %d
+3D CLUT is missing DNIT
+LatLeak table space has 0 dimension
+Invalid BINT
+BINT range doesn't match brightness values
+Duplicate BINT ranges
+Missing CLUT entry
+unexpected CLUT entry
+Missing CLUT entry [%d, %d, %d], thresh=%d, bright=%d
+Missing channels from CLUT entry
+Missing 3SLO block
+skipping CDFD config, not sending to driver
+SetCDFDTableConfig failed: %X
+SetCDFDTableConfig succeeded
+skipping CDFD tables
+Set CDFD Theta failed: %X
+Set CDFD Theta succeeded
+Set CDFD Thresholds failed: %X
+Set CDFD Thresholds succeeded
+SetPDCTableConfig failed: %X
+SetPDCTableConfig succeeded
+SetPDCLUTs failed: %X
+PDC bin interpolation, bin = %g
+Bin tables do not correlate.
+lerped DCLUT[%d, %d, %d] is all zeros
+lerped PMLUT[%d, %d, %d] is all zeros
+SetPDCLUTs succeeded
+LLC Bin = %g, data version = %d
+SetLatLeakConfig failed: %X
+interp threshold not in brightness table
+output buffer overflow
+llc-red
+llc-green
+llc-blue
+IOService
+missing entry
+No support curve interpolation
+setting back to normal mode
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.AppleNVMeEAN.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.fdr-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.sik.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.IOAESAccelerator.fdr-key-handle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iomfb.set-block
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iomfb.set-block-client-profile
+	[Value]
+		[String] iomfb_fdr_loader
+	[Key] com.apple.private.xpc.launchd.ios-system-session
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[String] IOMobileFramebufferUserClient
+	[Key] platform-application
+	[Value]
+		[Bool] true

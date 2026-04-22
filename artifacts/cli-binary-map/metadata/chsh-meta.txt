@@ -1,0 +1,82 @@
+=== Linked Libraries ===
+/usr/bin/chsh:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:chpass  PROJECT:system_cmds-1042.100.6.0.1
+fffffH
+unknown user: uid %lu
+unknown user: %s
+chsh
+Changing shell for %@.
+chfn
+Changing finger information for %@.
+chpass
+Changing account information for %@.
+shell
+shell is restricted
+-a is not supported for Open Directory.
+TMPDIR
+/var/tmp/
+%s/%s.XXXXXX
+usage: chpass%s %s [user]
+[-l location] [-u authname] [-s shell]
+re-edit the password file? 
+fgetln()
+# Changing user information for %@.
+# Use "passwd" to change the password.
+# Open Directory%s%@
+# No fields are available to change
+corrupted temporary file
+%s: unrecognized field on line %d
+%s: you may not change the %s field
+%s: line %d corrupted
+%s: invalid character in "%s" field '%s'
+empty login field
+login names may not begin with a hyphen
+'.' is dangerous in a login name
+upper-case letters are dangerous in a login name
+empty uid field
+illegal uid
+empty gid field
+unknown group %s
+illegal gid
+empty home directory field
+%s: non-standard shell
+WARNING: shell '%s' does not exist
+WARNING: can't stat shell '%s'
+WARNING: shell '%s' is not a regular file
+WARNING: shell '%s' is not executable
+invalid UUID
+full name
+office location
+office phone
+home phone
+picture
+password
+change
+expire
+class
+odGetUser
+open_directory.c
+attrs
+/Local/
+%s: no changes made
+Password for %@: 
+Login
+Password
+Uid [#]
+Gid [# or name]
+Generated uid
+Home directory
+Shell
+Full Name
+Office Location
+Office Phone
+Home Phone
+EDITOR
+/usr/bin/vi
+
+=== Entitlements ===

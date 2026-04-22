@@ -1,0 +1,229 @@
+=== Linked Libraries ===
+/usr/bin/bioutil:
+	/System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/PrivateFrameworks/BiometricKit.framework/Versions/A/BiometricKit (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+%s {-r | -w [-f { 0 | 1 }] [-u { 0 | 1 }] [-a { 0 | 1 }] [-o <seconds>] | [--<X>timeout <seconds>]} | [-c] | [-p] | [-d <uid>] [-s] 
+AssertMacros: %s, %s file: %s, line: %d, value: %lld
+devices.count > 0
+/AppleInternal/Library/BuildRoots/4~CJ8ZugBWOJDUmwK86hRTlFUfaCiEgZ1tOWxvPFg/Library/Caches/com.apple.xbs/TemporaryDirectory.rVQGEk/Sources/BiometricKit/bioutil/bioutil.m
+bkDev->dev
+Touch ID
+Biometric Device
+Enter user's (%d) password: 
+Cound not read password.
+DeviceHandle
+Incorrect password.
+Permission denied.
+biometric timeout
+match timeout
+passcode input timeout
+read
+write
+system
+count
+purge
+function
+unlock
+applepay
+timeout
+btimeout
+mtimeout
+ptimeout
+delete
+rwscpf:u:a:o:d:
+Invalid timeout argument for %s.
+Invalid timeout argument %lu for %s. Min 1, max: %lu
+Invalid parameter '%c'.
+adjust system biometrics configuration
+get biometric templates count for all users
+remove biometric templates of all users
+delete biometric templates of a specific user
+Only an admin can %s. Please rerun the command as a superuser.
+err == 0 
+settings
+System %s configuration:
+Biometrics functionality
+Biometrics for unlock
+Biometric timeout (in seconds)
+Match timeout (in seconds)
+Passcode input timeout (in seconds)
+Failed to obtain %s system configuration.
+User %s configuration:
+Biometrics for ApplePay
+Effective biometrics for unlock
+Effective biometrics for ApplePay
+Failed to obtain %s user configuration.
+allowTouchID
+com.apple.touchidpolicy
+%s availability is managed via a configuration profile. You have to uninstall the profile first.
+allowTouchIDForUnlock
+Unlock with %s is managed via a configuration profile. You have to uninstall the profile first.
+touchIDTimeout
+biometricTimeout
+matchTimeout
+passcodeInputTimeout
+User %ld:
+%lu biometric template(s)
+You are about to irreversibly delete all %s biometric templates. Do you want to proceed (Y/N)? 
+your
+%s biometric templates of user %lu.
+Successfully deleted
+Error deleting
+No biometric templates for user %lu.
+You are about to irreversibly delete all biometric templates of user %lu. Do you want to proceed (Y/N)? 
+Error occured, err = 0x%x.
+Usage:
+Options:
+    -r, --read                      Read current biometrics settings
+    -w, --write                     Write new biometrics settings
+    -s, --system                    Flag to read/write systemwide biometrics settings or perform systemwide operations
+    -f, --function                  Enable (1) or disable (0) biometrics functionality in general (system settings only)
+    -u, --unlock $value             Enable (1) or disable (0) biometrics for unlock
+    -a, --applepay $value           Enable (1) or disable (0) biometrics for ApplePay (user settings only)
+    -c, --count                     Print number of enrolled biometric templates of the current user or of all users (-s, administrator only)
+    -p, --purge                     Delete all enrolled biometric templates of the current user or of all users (-s, administrator only)
+    -d, --delete $uid               Delete all enrolled biometric templates of the given user (administrator only)
+    -o, --timeout $value            Set biometric timeout (in seconds, system settings only, deprecated)
+    --btimeout $value               Set biometric timeout (in seconds, system settings only)
+    --mtimeout $value               Set match timeout (in seconds, system settings only)
+    --ptimeout $value               Set passcode input timeout (in seconds, system settings only)
+Unknown biometric device. Using generic name: "Biometric Device"
+You must provide a user ID to delete their biometric templates.
+Invalid user ID.
+You must provide a valid timeout value.
+Failed to parse timeout arguments.
+You must provide a value (1 or 0) to enable/disable biometrics for ApplePay.
+Only 1 (enabled) or 0 (disabled) are valid settings for biometrics for ApplePay.
+You must provide a value (1 or 0) to enable/disable biometrics for unlock.
+Only 1 (enabled) or 0 (disabled) are valid settings for unlock with biometrics.
+You must provide a value (1 or 0) to enable/disable biometrics.
+Only 1 (enabled) or 0 (disabled) are valid settings for biometrics availability.
+Cannot read and write at the same time.
+You cannot read/write biometrics configuration and perform biometric operations (--count, --purge, --delete) at the same time.
+You must select whether to read or write biometrics configuration or perform a biometric operation (--count, --purge, --delete).
+Invalid options for reading specified (reads always all user/system biometrics configuration).
+Enabling/disabling general biometrics functionality is available only for system configuration.
+Enabling/disabling biometrics for ApplePay is available only for user configuration.
+Setting biometric timeout is available only for system configuration.
+Deleting a user's biometric templates is not a system operation, remove --system.
+Only one biometric operation at a time is permitted.
+Passcode input timeout is managed via a configuration profile. You have to uninstall the profile first.
+Match timeout is managed via a configuration profile. You have to uninstall the profile first.
+Biometric timeout is managed via a configuration profile. You have to uninstall the profile first.
+There are no biometric templates in the system.
+Unable to perform user authentication.
+Operation performed successfully.
+Unable to perform the operation. Make sure that the configuration you want to set is valid.
+%s: %s: mem: type=%s ptr=%p size=%u (total=%u raw=%u data=%u types=%u) %s:%d (%s).
+acm_mem_alloc_info
+NULL
+acm_mem_free_info
+<data>
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/LibSerialization.c
+DeserializeVerifyPolicy
+DeserializeVerifyAclConstraint
+DeserializeProcessAcl
+array of ACMCredentialRef
+DeserializeCredentialList
+DeallocCredentialList
+%s: %s: called.
+LibSer_ACMDeserializeEnvironmentVariableType
+%s: %s: returning, err = %ld.
+LibSer_ACMDeserializeSEPControlCode
+getLengthOfParameters
+serializeParameters
+deserializeParameters
+array of ACMParameter
+getRequirementDataSizeForVersion
+LibSerialization.c
+requirement
+false
+crypto_generateKeyFromSharedInfo
+crypto_generateKey
+crypto_encryptText
+crypto_decryptText
+crypto_deriveKeyAndEncryptData
+crypto_deriveKeyAndDecryptData
+crypto_generateRandomSaltLazily
+cchkdf
+crypto_generateKeyFromSharedInfo_version1
+%s: %s: CoreCrypto - %s() failed, ccErr: %d.
+checkCCError
+%s: %s: CoreCrypto - %s() succeeded, ccErr: %d.
+crypto_generateKeyFromSharedInfo_version2
+platform_rng
+generateRandom
+ccrng
+ccgcm_init
+ccgcm_set_iv
+ccgcm_update
+ccgcm_finalize
+crypto_encryptText_version1
+crypto_encryptText_version2
+cc_cmp_safe
+crypto_decryptText_version1
+crypto_decryptText_version2
+LibCall_ACMKernelControl_Block
+LibCall_ACMSEPControl_Block
+LibCall_ACMGlobalContextCredentialGetProperty_Block
+LibCall_ACMContextVerifyPolicyWithPreflight_Block
+LibCall_ACMContextVerifyPolicyEx_Block
+%s: %s: returning.
+LibCall_ACMGlobalContextVerifyPolicy_Block
+LibCall_ACMGetEnvironmentVariable_Block
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/LibCallBlock.c
+LibCall_ACMTRMLoadState_Block
+LibCall_ACMContextUnloadToImage_Block
+LibCall_ACMGetAclAuthMethod_Block
+verifyAclConstraintForOperationCommandInternal
+Util_hexDumpToStrHelper
+CommonUtil.c
+src || !srcLen
+dst || !dstCapacity
+Util_WriteToBuffer
+Util_ReadFromBuffer
+/AppleInternal/Library/BuildRoots/4~CJ8MugAnK6BfhEQ30xvMyXRunsayfm_REVO5tpM/Library/Caches/com.apple.xbs/TemporaryDirectory.lU4mI1/Sources/AppleCredentialManager_ClientLibs/common/CommonUtil.c
+Util_SafeDeallocParameters
+Util_DeallocCredential
+ACMCredential - ACMCredentialDataPassphraseExtractable
+ACMCredential - ACMCredentialDataPassphraseEntered
+ACMCredential - ACMCredentialDataBiometryMatched
+ACMCredential - ACMCredentialDataPasscodeValidated
+ACMCredential - ACMCredentialDataPasscodeValidated2
+ACMCredential - ACMCredentialDataUserOutputDisplayed
+ACMCredential - ACMCredentialDataContinuityUnlock
+ACMCredential - ACMCredentialDataKextDenyList
+ACMCredential - ACMCredentialDataSecureIntent
+ACMCredential - ACMCredentialDataBiometryMatchAttempted
+ACMCredential - ACMCredentialDataAP
+ACMCredential - ACMCredentialDataSignature
+ACMCredential
+Util_AllocCredential
+Util_AllocRequirement
+ACMRequirement
+ACMRequirement - ACMRequirementDataPushButton
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.keystore.device
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.device.verify
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biometrickit.allow-config
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.biometrickit.allow-id-mgmt
+	[Value]
+		[Bool] true

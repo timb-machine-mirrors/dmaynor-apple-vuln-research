@@ -1,0 +1,105 @@
+=== Linked Libraries ===
+/usr/bin/codecctl:
+	/System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libMobileGestalt.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+vector
+basic_string
+Unable to open output file %s
+Unexpected register width (%d).  Supported widths are 1, 2, and 4
+Unexpected register width (%d).  Supported widths are 1 and 4
+%8Xh: bitmask = 0x%0*x, val = 0x%0*x (patched count: %d)
+R%0*d: bitmask = %0*d, val = %0*d (patched count: %d)
+usage: %s [-d | -x] [-p] [-u] [-H val] [-c width] [-f file] [codec|index|default] [sequence...]
+Use decimal register numbers
+Use hex register numbers
+Force headphone detect: true/false
+Ping codec (set exit status based on success)
+Match codec on HAL UID rather than name
+Set the column width (default is to expand to fit screen
+Dump output to file
+Dump all codec settings then quit
+Sequence options:
+<reg> <value> <sleep_ms> 
+Write register
+dump                     
+Read all registers
+read <reg>               
+Read single register
+read <reg>,<count>       
+Read register range
+write <reg> <value>      
+Write single register
+mask <reg> <mask> <value>
+Mask and write single register
+patch <reg> <mask> <value>
+This command can patch a register bitmask value similar to above
+'mask' command format, but only by patching that bitmask value in driver.
+When the underlying driver write a bitmask value during the runtime,
+the (address matched) bitmask patch will be applied. This can be used
+as driver tunable for some parameters, control logic register should
+not be patched.
+patch reset
+Remove all register bitmask patch, it will rest the underlying driver to its default behavior.
+patch list
+List all patched register bitmask list, it also show how many times underlying
+driver actually write the patched bitmask.
+Specify no sequence for interactive mode
+default
+Empty output file name
+h?xdH:upc:f:a
+true
+false
+dump
+write
+read
+mask
+patch
+reset
+list
+There is no device at index %d
+Choose a device:
+Unable to find register address %x
+Failed to dump registers for %s
+Unable to write to the register address %x
+Unable to patch the register
+Ping success
+Ping failure
+ping error
+Unable to force headphone detect (%s)
+enable
+disable
+Unhandled Standalone operation %d
+Critical error!!! No device has been selected!!!
+new value? 
+Failed to write register to %x
+NAME : [
+NAME
+IONameMatch
+CodecUID
+IOService
+AppleEmbeddedAudio
+AppleAudioHardwareInterface
+IOPropertyMatch
+CodecRegisterStartIndex
+CodecExtendedRegisterStartIndex
+CodecRegisterAddressIncrement
+CodecRegisterData
+CodecRegisterPatch
+CodecExtendedRegisterData
+Error encountered while reading register data for register address %x
+%s : Unable to SetProperty %s ret=%#x
+%s : Unable to GetProperty %s
+Ping
+HPDetect
+Could not construct
+25AppleEmbeddedAudioService
+
+=== Entitlements ===

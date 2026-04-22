@@ -1,0 +1,212 @@
+=== Linked Libraries ===
+/usr/bin/pkgbuild:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/PackageKit (compatibility version 1.0.0, current version 434.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:pkgbuild  PROJECT:pkgbuild-864.100.2
+Usage: pkgbuild [options] --root <root-path> [--component-plist <plist-path>] <package-output-path>
+Build a package from an xcodebuild destination root
+Usage: pkgbuild --analyze --root <root-path> <plist-output-path>
+Create template component plist from an xcodebuild destination root
+Usage: pkgbuild [options] {--component <component-path>} <package-output-path>
+Build a package from one or more previously-built bundles
+See pkgbuild(1) for details.
+pkgbuild
+v16@?0@"NSString"8
+pkgbuild: %s
+legacy
+latest
+Unknown argument to --compression.
+The version specified to --min-os-version is invalid.
+The version specified to --min-os-version has more than 3-tuples.
+v32@?0@"NSString"8Q16^B24
+none
+pkgbuild: error: unsupported --timestamp value "%s".
+pkgbuild version %g
+pkgbuild: error: --root and --component cannot be used together.
+pkgbuild: error: One of --root or --component is required to specify package contents.
+pkgbuild: error: --root must be specified in --analyze mode.
+pkgbuild: error: --component-plist can be used only when a --root is specified.
+pkgbuild: error: directory "%s" does not exist for writing "%s".
+pkgbuild: error: output path "%s" is a directory; specify a path to the package to be written.
+recommended
+preserve
+preserve-other
+pkgbuild: error: value "%s" invalid for --ownership (use recommended, preserve or preserve-other).
+In order to use [--large-payload], you must specify [--min-os-version] where the version is 12.0 or later.
+In order to use [--compression], you must specify [--min-os-version] so that pkgbuild knows what compression format to pick.
+pkgbuild: error: No previous component plist found at "%s".
+pkgbuild: error: Previous component plist "%s" is not valid.
+Inferring bundle components from contents of %@
+Writing new component property list to %@
+pkgbuild: error: cannot write component property list to "%s".
+/\.svn$
+/CVS$
+/\.git$
+/\.DS_Store$
+Reading components from %@
+Cannot read component property list at "%@".
+Wrote package to %@
+pkgbuild: error: %s
+root
+component
+scripts
+nopayload
+install-location
+identifier
+version
+auth
+component-plist
+info
+large-payload
+compression
+min-os-version
+prior
+updatefrom
+filter
+ownership
+preserve-xattr
+sign
+keychain
+cert
+timestamp
+signature-size
+analyze
+quiet
+tool-version
+Specified root path "%@" does not exist.
+Component path "%@" does not exist.
+Adding component at %@
+No package identifier specified and not exactly one component to derive it from.
+Package authorization value "%@" is not valid.
+The requested minimum system version [%@] for the package is being changed to [%@] to support large payloads.
+A minimum system version of macOS %@ is being set on the package in order to support large payloads.
+B32@?0@"NSString"8^I16^I24
+Creating update package from previous root at %@
+Could not sign package at "%@".
+Cannot write package to "%@".
+Cannot write package to archive
+Specified PackageInfo template "%@" does not exist.
+Could not load PackageInfo template at "%@".
+Specified prior package "%@" does not exist.
+Could not load prior package at "%@".
+Set package identifier to %@ from prior package
+Set package version to %@ by incrementing prior package version
+Set install location to %@ from prior package
+Volumes
+Inferred install-location of %@
+Script "%@" has a custom timeout (%llu); which is greater than the %llu second max. Timeout will be clamped.
+Adding "%@" script with %llu second custom timeout.
+Path "%@" is not a valid bundle component (using destination path "%@")
+LooseComponent
+Adding top-level %@ script
+Using timestamp authority for signature
+Signing package with identity "%@" from keychain %@
+Failed to sign package with identity "%@".
+Could not find intermediate certificate for "%@".
+Could not find intermediate certificate for "%@" in keychain at "%@".
+Adding certificate "%@"
+Could not add certificate "%@".
+Component property list dictionary is missing %@ key:
+Component property list is not an array of dictionaries.
+v32@?0@"PKBundleComponent"8@"PKBundleComponent"16^B24
+wdgt
+PackageBuilderErrorDomain
+RootRelativeBundlePath
+ChildBundles
+BundleIsRelocatable
+BundleIsVersionChecked
+BundleHasStrictIdentifier
+BundleOverwriteAction
+upgrade
+update
+BundlePreInstallScriptPath
+BundlePostInstallScriptPath
+BundleInstallScriptTimeout
+ProductMetadataErrorDomain
+The component at "%@" does not exist or is not a directory.
+The component at "%@" is not a bundle.
+The bundle at "%@" has bundle identifier "%@", which is not unique for this product.
+path
+icns
+tiff
+jpeg
+InfoPlist
+strings
+versionLocs
+RequiredBundlesDescription
+RequiredGraphicsHardwareDescription
+RequiredHardwarePropertiesDescription
+Cannot add bundles under nil root path
+LSMinimumSystemVersion
+LSMinimumSystemVersionByArchitecture
+B24@?0@8@"NSDictionary"16
+arm64
+arch
+bundle
+all-bundles
+gl-renderer
+Invalid predicate string for key %@
+cl-device
+metal-device
+single-graphics-device
+sysctl-requirements
+Unexpected value for key %@
+LSItemContentTypes
+Editor
+Viewer
+Package component contains a package-ref with no Payload.
+BaseBuilderException
+%s must be overridden by subclass
++[BaseBuilder errorDomain]
+InstallCmds
+/System/Library/CoreServices/SystemVersion.plist
+ProductBuildVersion
+T@"NSArray",&,V_maskExpressions
+T@"NSArray",&,V_intermediateCertificates
+T@"NSString",C,V_packageVersion
+T@"NSOrderedSet",&,N,V_minimumOSVersions
+T@"NSPredicate",&,V_requiredGLPredicate
+_minimumRAMInGB
+T@"NSPredicate",&,V_requiredMetalPredicate
+_projectVersion
+T@"NSString",C,V_baselineRootForUpdatePackage
+addNewMandatedMinimumOSVersion:
+T@"NSString",C,V_installLocation
+arrayWithArray:
+T@"NSString",C,V_minimumSystemVersion
+containsObject:
+T@"NSString",C,V_primaryBundleIdentifier
+displayNameForBundleIdentifier:
+T@"NSString",C,V_scriptsPath
+maskExpressions
+T@"NSString",C,V_templatePackageInfoPath
+packageWithURL:
+T@"NSString",R,N,V_mandatedMinimumOSVersion
+requiredBundles
+TB,V_allowsLatestCompression
+setContentType:
+TB,V_largeSegmentedPayload
+setPayloadRoot:
+TB,V_requireSingleGraphicsDevice
+setRequireSingleGraphicsDevice:
+Td,V_projectVersion
+setScriptsPath:
+Ti,V_ownershipType
+stringByAppendingPathComponent:
+Ti,V_useTSA
+stringByResolvingSymlinksInPath
+_addPackageComponentsUnderChoice:expandedPath:error:
+T@"NSArray",&,N,V_supportedArchitectures
+T@"NSArray",&,V_requiredBundles
+T@"NSError",&,V_error
+TB,V_preserveExtendedAttributes
+T@"NSPredicate",&,V_requiredCLPredicate
+_hasRequiredGraphicsDescription
+
+=== Entitlements ===

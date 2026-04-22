@@ -1,0 +1,240 @@
+=== Linked Libraries ===
+/usr/bin/heap:
+	/usr/lib/libxcselect.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication (compatibility version 1.0.0, current version 64575.51.1)
+	/System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication (compatibility version 1.0.0, current version 64575.69.1)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:heap  PROJECT:SamplingTools-64575.37.1
+analyzeMemgraph
+T@"VMUClassPatternMatcher",&,N,V_layoutPatternMatcher
+containsObject:
+T@"VMUHeapAndVMAggregatorOptions",&,N,V_heapAndVMOptions
+guessNonObjects
+TB,N,V_humanReadable
+TB,N,V_quietMode
+stringByResolvingSymlinksInPath
+TB,N,V_showInternalFragmentation
+valueForEnvVar:
+.cxx_destruct
+arrayWithArray:
+T@"VMUDebugTimer",&,N,V_debugTimer
+containsString:
+TB,N,V_applyDiffFrom
+is64Bit
+TB,N,V_onlyShowAddresses
+realizedClasses
+TB,N,V_showBinarySummary
+sumObjectFields
+TB,N,V_showPaths
+TB,N,V_showShortenedOutput
+TI,N,V_objectContentLevel
+TI,N,V_sortOrder
+TQ,N,V_forkCorpseRetryTime
+TQ,N,V_maximumEntriesToShow
+UTF8String
+_applyDiffFrom
+_classDisplayName:
+_debugTimer
+_forkCorpseRetryTime
+_graph
+_heapAndVMAnalyzer
+_heapAndVMOptions
+_heapGlobals
+_humanReadable
+_layoutPatternMatcher
+_maximumEntriesToShow
+_objectContentLevel
+_onlyShowAddresses
+_quietMode
+_showBinarySummary
+_showInternalFragmentation
+_showPaths
+_showShortenedOutput
+_sortOrder
+_verifyFieldWidthForShortenedOutput:
+absoluteURL
+addAllNodesFromTaskWithError:
+addObject:
+allObjects
+allZonesAggregate
+allocatedSize
+analyticsEvent
+appendFormat:
+appendString:
+applyDiffFrom
+arguments
+attributesOfItemAtPath:error:
+binaryName
+binaryPath
+blockCount
+bundleWithIdentifier:
+callStackSymbols
+classFilterPatternMatcher
+className
+classesPattern
+classesPatternMatcher
+compare:
+componentsJoinedByString:
+componentsSeparatedByString:
+containsRange:
+count
+countByEnumeratingWithState:objects:count:
+createAnalysisTaskWithOptions:timeLimitInSeconds:outTargetIsAncestor:forkCorpseRetryTime:error:
+createDirectoryAtPath:withIntermediateDirectories:attributes:error:
+createMapForMinusGraph:
+createSymbolicatorWithFlags:andNotification:
+currentHandler
+dataWithContentsOfFile:options:error:
+debugTimer
+decimalDigitCharacterSet
+defaultManager
+description
+detachFromTask
+dictionaryWithObjects:forKeys:count:
+directedGraphWithData:error:
+displayName
+endEvent:
+enumerateAllocationSizesWithBlock:
+enumerateBinaryCountDataSortedBy:withBlock:
+enumerateHeapAndVMSortedBy:withBlock:
+enumerateInfosWithBlock:
+executablePath
+fileExistsAtPath:isDirectory:
+fileSize
+fileURLWithPath:
+forkCorpseRetryTime
+fullIvarDescription
+getPlatform:
+handleFailureInFunction:file:lineNumber:description:
+hasSuffix:
+heapAndVMOptions
+heapZoneAggregates
+humanReadable
+infoType
+init
+initWithCorePath:originalBinaryPaths:error:
+initWithGraph:options:
+initWithPattern:forArgument:error:
+initWithPid:
+initWithTask:
+initWithVMUTask:options:
+instanceSize
+intValue
+intersectsRange:
+invertedSet
+isCore
+isDebuggable
+isDerivedFromStackBacktrace
+isEqualToString:
+isExclave
+isExecutableFileAtPath:
+isRestricted
+isSimulator
+isTranslated
+ivarGapForClassHierarchy
+labelForNode:
+lastPathComponent
+layoutPatternMatcher
+length
+localizedDescription
+logHandle
+matchesNodeDetails:orNodeDescription:
+maximumEntriesToShow
+memoryCache
+mergeRange:
+name
+nodeDetails:
+numberOfMatchesInString:options:range:
+numberWithInt:
+numberWithUnsignedInt:
+objectAtIndexedSubscript:
+objectContentLevel
+objectForInfoDictionaryKey:
+onlyShowAddresses
+parentPid
+parentProcessPath
+parseArguments:withBlock:
+path
+populateInfoFromGraph:
+populateInfoFromTask:
+printAllocationSizeCounts
+printClassInfo:count:totalBytes:
+printClassTypeCounts
+printClassesInZone:
+printHeap
+printPatternMatchedNode:info:zoneName:
+printRuntimeMetadataInfo
+printSizeToCount:
+printSortedClassPatternMatcherForZoneIndex:zoneName:allowNonObjects:blockCount:
+printZone:zoneIndex:
+processDescription
+processDescriptionString
+processInfo
+processName
+processSnapshotGraphWithOptions:
+quietMode
+rangeOfCharacterFromSet:
+reason
+registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:
+registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:
+regularExpressionWithPattern:options:error:
+removeObject:
+renormalizedGraph
+resetCachedMatches
+send
+separateByZone
+setApplyDiffFrom:
+setClassFilterPatternMatcher:
+setClassesPattern:
+setClassesPatternMatcher:
+setDebugTimer:
+setDiscussion:
+setForkCorpseRetryTime:
+setGuessNonObjects:
+setHeapAndVMOptions:
+setHumanReadable:
+setLayoutPatternMatcher:
+setMatchingKindOfClass:
+setMaximumEntriesToShow:
+setObject:atIndexedSubscript:
+setObjectContentLevel:
+setOnlyShowAddresses:
+setQuietMode:
+setRecordRuntimeMetadataChunkInfo:
+setScope:
+setSeparateByZone:
+setShowBinarySummary:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.kernel.extended-virtual-addressing
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dt.instruments.dtservicehub.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iosurfaceinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.AppDataContainers
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.datavault.metadata
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOSurfaceRootUserClient
+	[Key] com.apple.system-task-ports.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.read.safe
+	[Value]
+		[Bool] true

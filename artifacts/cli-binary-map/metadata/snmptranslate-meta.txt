@@ -1,0 +1,62 @@
+=== Linked Libraries ===
+/usr/bin/snmptranslate:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: snmptranslate [OPTIONS] OID [OID]...
+  Version:  %s
+  Web:      http://www.net-snmp.org/
+  Email:    net-snmp-coders@lists.sourceforge.net
+OPTIONS:
+display this help message
+display package version number
+  -m MIB[:...]
+load given list of MIBs (ALL loads everything)
+  -M DIR[:...]
+look in given list of directories for MIBs
+  -D[TOKEN[,...]]
+turn on debugging output for the specified TOKENs
+   (ALL gives extremely verbose debugging output)
+  -w WIDTH
+set width of tree and detail output
+  -T TRANSOPTS
+Set various options controlling report produced:
+  B:  print all matching objects for a regex search
+  d:  print full details of the given OID
+  p:  print tree format symbol table
+  a:  print ASCII format symbol table
+  l:  enable labeled OID report
+  o:  enable OID report
+  s:  enable dotted symbolic report
+  z:  enable MIB child OID report
+  t:  enable alternate format symbolic suffix report
+  -P MIBOPTS
+Toggle various defaults controlling mib parsing:
+  -O OUTOPTS
+Toggle various defaults controlling output display:
+  -I INOPTS
+Toggle various defaults controlling input parsing:
+  -L LOGOPTS
+Toggle various defaults controlling logging:
+Vhm:M:w:D:P:T:O:I:L:
+MIBS
+MIBDIRS
+NET-SNMP version: %s
+Invalid width specification: %s
+Unknown parser option to -P: %c.
+Unknown OID option to -O: %c.
+Unknown OID option to -I: %c.
+Invalid -T<lostpad> character: %c
+invalid option: -%c
+snmpapp
+Unknown object identifier: %s
+Unable to find a matching object identifier for "%s"
+
+=== Entitlements ===

@@ -1,0 +1,231 @@
+=== Linked Libraries ===
+/usr/bin/security:
+	/System/Library/PrivateFrameworks/PlatformSSOCore.framework/Versions/A/PlatformSSOCore (compatibility version 1.0.0, current version 483.100.73, weak)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation (compatibility version 1.0.0, current version 55293.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 5812.101.2)
+	/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication (compatibility version 1.0.0, current version 2005.100.186)
+	/System/Library/PrivateFrameworks/StorageKit.framework/Versions/A/StorageKit (compatibility version 1.0.0, current version 1037.101.1)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Hell
+@rtrc
+epyt
+trop
+lctp
+pyta
+@(#)PROGRAM:security  PROJECT:Security-61901.101.4
+N8Security10DictionaryE
+N8Security17MutableDictionaryE
+CommonError
+N8Security9UnixErrorE
+N8Security11CommonErrorE
+N8Security16ModuleNexusErrorE
+N8Security9AllocatorE
+16DefaultAllocator
+18SensitiveAllocator
+N8Security10CssmClient2DbE
+N8Security10CssmClient6ObjectE
+N8Security10CssmClient7DbMakerE
+N8Security10CssmClient13DbCursorMakerE
+N8Security10CssmClient19DbUniqueRecordMakerE
+N8Security10CssmClient6DLImplE
+N8Security10CssmClient6DbImplE
+N8Security10CssmClient12DbCursorImplE
+N8Security13CssmAutoQueryE
+N8Security9CssmQueryE
+N8Security10PodWrapperINS_9CssmQueryE10cssm_queryEE
+10cssm_query
+N8Security12ArrayBuilderINS_22CssmSelectionPredicateEEE
+N8Security10CssmClient14DbDbCursorImplE
+N8Security10CssmClient18DbUniqueRecordImplE
+N8Security9MDSClient9DirectoryE
+9mds_funcs
+N8Security10CssmClient10ObjectImplE
+N8Security10CssmClient8CssmImplE
+N8Security10CssmClient10ModuleImplE
+N8Security10CssmClient7HasGuidE
+N8Security10CssmClient14AttachmentImplE
+N8Security10CssmClient9AclBearerE
+N8Security8RefCountE
+N8Security10CssmClient8DLAccessE
+N8Security9CssmErrorE
+N8Security15CssmManagedDataE
+N8Security13CssmOwnedDataE
+N8Security12CssmAutoDataE
+CSSM_Init
+CSSM_ModuleLoad()
+CSSM_ModuleAttach()
+CSSM_ModuleLoad(AppleCL)
+CSSM_ModuleAttach(AppleCL)
+CSSM_ModuleLoad(AppleTP)
+CSSM_ModuleAttach(AppleTP)
+CSSM_DeleteContext
+CSSM_CSP_CreateKeyGenContext
+CSSM_GenerateKeyPair
+CSSM_UpdateContextAttributes
+FileVaultMaster.keychain
+You must supply a non-empty password
+The keychain file %s already exists
+Could not create keychain file %s: %s
+localhost
+FileVault Recovery Key
+Generating a %d bit key pair; this may take several minutes
+Error in createPair: %s
+FileVault Master Password Key
+CSSM_TP_SubmitCredRequest: %s
+CSSM_TP_RetrieveCredResult: %s
+CSSM_TP_RetrieveCredResult: returned NULL result set
+setPubKeyHash: Error setting public key hash. Continuing at peril: %s
+Label
+CSSM_DL_DataGetFirst: setPubKeyHash: can't find private key: %s
+setPubKeyHash: Error converting public key to raw format: %s
+CSSM_CSP_CreatePassThroughContext: Error calculating public key hash. Aborting: %s
+CSSM_CSP_PassThrough(PUBKEYHASH): Error calculating public key hash. Aborting: %s
+CSSM_GetAPIMemoryFunctions(DLHandle): Error: %s
+CSSM_DL_DataModify(PUBKEYHASH): Error setting public key hash. Aborting: %s
+CSSM_DL_DataAbortQuery: Error while stopping query: %s
+CSSM_DL_FreeUniqueRecord: Error while freeing record: %s
+CSSM_CSP_CreateSymmetricContext: refKeyToRaw context err: %s
+CSSM_WrapKey: refKeyToRaw wrap err: %s
+***Error connecting to raw CSP; aborting.
+Unexpected error on MDS_Install
+MDS_Install
+CDEGH:N:OPSTY:Z:c:de:h:i:k:no:p:r:su:vt:
+option -G only supported with option -S
+option -n only supported with option -D
+SHA1
+SHA256
+SHA384
+SHA512
+option -H requires one of MD2,MD4,MD5,SHA1,SHA256,SHA384,SHA512
+option -N only supported with option -S
+option -P only supported with option -S
+option -T only supported with option -S
+option -Y only supported with option -S
+option -c only supported with option -D
+unable to open "%s" for reading: %s
+option -h only supported with option -D
+option -h cannot have a negative value
+unable to open "%s" for writing: %s
+option -p must have a value
+option -r must have a value
+option -Z must have a value
+received commands
+Got default certdb
+problem decoding env msg
+problem decoding
+problem signing
+you must specify an envelope file with -e
+failed to create file %s: %s
+problem decrypting env msg
+problem encrypting
+problem enveloping
+problem with certs-only
+failed to create arenapool
+cmsg [%p]
+arena [%p]
+password [%s]
+password [NULL]
+cannot create encoder context
+input len [%ld]
+failed to add data to encoder
+failed to encode data
+encoding passed
+wrote to file
+failed to create to decoder
+failed to add data to decoder
+failed to decode message
+SMIME: 
+level=%d.%d; 
+type=signedData; 
+problem finding signedData component
+problem computing message digest
+problem setting message digests
+cert import failed
+nsigners=%d; 
+verify certs-only failed
+message has no digests
+signer%d.id="%s"; 
+signer%d.status=%s; 
+type=envelopedData; 
+type=encryptedData; 
+type=data; 
+CERT_PolicyForCertUsage %u: unknown certUsage
+could not retrieve enveloped data: messsage has: %d levels
+Input to signed_data:
+certUsage [%d]
+certdb [%p]
+certdb [NULL]
+nickname [%s]
+nickname [NULL]
+subject Key ID [%s]
+could not find signing identity for subject key ID: "%s"
+Found identity for subject key ID %s
+could not find signing identity for name: "%s"
+Found identity for %s
+no signing identity was specified
+cannot create CMS message
+cannot create CMS signedData object
+message has no content info
+cannot attach CMS signedData object
+signed data has no content info
+cannot attach CMS data object
+cannot create CMS signerInfo object
+Created CMS message, added signed data w/ signerinfo
+cannot add cert chain
+imported certificate
+cannot add signingTime attribute
+cannot add SMIMECaps attribute
+cannot add default SMIMEEncKeyPrefs attribute
+cannot add default MS SMIMEEncKeyPrefs attribute
+can find encryption cert for "%s"
+cannot add SMIMEEncKeyPrefs attribute
+cannot add MS SMIMEEncKeyPrefs attribute
+cannot add encryption certificate
+NONE
+cannot add CMS signerInfo object
+created signed-data message
+failed to find identity with subject key ID: "%s": %s
+failed to find certificate with subject key ID: "%s": %s
+create search for identity with email: "%s": %s
+error finding next matching identity
+create search for certificate with email: "%s": %s
+error finding next matching certificate
+cannot create CMS encryptedData object
+cannot attach CMS encryptedData object
+encrypted data has no content info
+failed to encrypt data
+please name at least one recipient
+failed to alloc certs array: %s
+cannot find common bulk algorithm
+cannot create CMS envelopedData object
+cannot attach CMS envelopedData object
+enveloped data has no content info
+cannot create CMS recipientInfo object
+cannot add CMS recipientInfo object
+failed to find certificate with email: "%s": %s
+please indicate the nickname of a certificate to sign with
+cannot create certs only CMS signedData object
+cannot add cert chain for "%s": %s
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.authorization.smartcard.override
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.keybag.create
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.CoreAuthentication.SPI
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.platformsso.security
+	[Value]
+		[Bool] true

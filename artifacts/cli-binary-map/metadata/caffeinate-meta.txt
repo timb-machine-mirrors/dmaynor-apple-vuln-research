@@ -1,0 +1,28 @@
+=== Linked Libraries ===
+/usr/bin/caffeinate:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+PreventUserIdleSystemSleep
+PreventUserIdleDisplaySleep
+PreventSystemSleep
+UserIsActive
+PreventDiskIdle
+mdhisut:w:
+caffeinate asserting on behalf of '%s' (pid %d)
+caffeinate asserting on behalf of Process ID %d for %ld secs
+caffeinate asserting on behalf of Process ID %d
+caffeinate asserting for %ld secs
+caffeinate asserting forever
+Failed to create assertion name %s
+caffeinate command-line tool
+TimeoutActionRelease
+Failed to create %s assertion
+AssertionOnBehalfOfPID
+usage: caffeinate [-disu] [-t timeout] [-w Process ID] [command arguments...]
+THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+/System/Library/CoreServices/powerd.bundle
+
+=== Entitlements ===

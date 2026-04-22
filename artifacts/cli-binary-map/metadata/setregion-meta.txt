@@ -1,0 +1,36 @@
+=== Linked Libraries ===
+/usr/bin/setregion:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+error: %s.
+Error getting the IOMaster port
+IODeviceTree:/options
+Error getting a reference to /options
+Error CFString for key %s
+Error (-1) creating CFString for key %s
+Error (-1) creating CFTypeRef for value %ld
+true
+com.apple.dvdplayback.setregion_service
+false
+system.device.dvd.setregion.change
+system.device.dvd.setregion.initial
+mach_msg_server(mp): %s
+Region-Code
+RPC-Changes
+Region-Changes
+RPC-Code
+mach_port_allocate(): %s
+mach_port_insert_right(): %s
+bootstrap_register(): %s
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceSystemPolicyRemovableVolumes

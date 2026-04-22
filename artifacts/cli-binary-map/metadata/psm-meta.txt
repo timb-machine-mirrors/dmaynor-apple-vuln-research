@@ -1,0 +1,218 @@
+=== Linked Libraries ===
+/usr/bin/psm:
+	/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore (compatibility version 0.0.0, current version 0.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+meb10minf
+meb20m60m
+meb60m24h
+meb24h48h
+meb48h72h
+meb72hinf
+acmh
+salt
+iter
+aonm
+ckon
+cbio
+pcma
+pkofn
+dacl
+ocwe
+odel
+osgn
+oskc
+orwk
+oece
+oecd
+oect
+ogss
+oska
+oskc2
+oskgp
+osko
+osks
+srkt
+spka
+skcs
+skos
+grko
+skni
+rskt
+rsct
+sikp
+uikp
+gidp
+gidap
+sfao
+sgpe
+srcd
+puts
+puers
+pwers
+sesu
+seuu
+sasp
+saep
+sbdp
+sbiv
+pdps
+pdpi
+pdpt
+sert
+uuuid
+ecdhi
+ecdhs
+prsn
+guuid
+pmks
+pcmks
+tsi2
+tecdhs
+ssst
+pcclao
+pcdkm
+pcum
+pcub
+pcuc
+pcdbm
+pcsbm
+pcpv5bd
+pcco
+pcrnf
+pchkpke
+refc
+wkukk
+pcmkm
+oiko
+avpe
+ocww
+pcdb
+pcdc
+uuid
+guid
+psrps
+pinfo
+sinfo
+sklkgp
+vuid
+ssukp
+cmpg
+psst
+seed
+pkcv
+skck
+meb0m2m
+meb2m4m
+meb4m6m
+meb6m8m
+meb8m10m
+meb0m20m
+ephdm
+persona_uuid
+volume_uuid
+options
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s overflow%s
+circular_queue_init
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s %sdump %s (len = %zd)%s%s
+dump_bytes_internal
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s %s%s%s[%04zu,%04zu): %s%s%s%s
+/System/Volumes/Data
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s statfs error: %s
+aks_fv_apfs_get_default_disk
+apfs
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s skipping: not apfs%s
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s APFSVolumeRemoveUnlockRecord: %s%s
+fv_apfs_remove_blob
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s APFSVolumeSetUnlockRecord: %s%s
+fv_apfs_set_blob
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s no apfs fwk%s
+aks_fv_apfs_get_blob_by_uuid
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s APFSVolumeListUUIDsOfUnlockRecords failed%s
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s string fail%s
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s APFSVolumeGetUnlockRecord: %s
+%s:%spid:%d,%s:%s%s%s%s%s%u:%s no kek%s
+fv_apfs_get_blobs
+/dev/
+disk
+rdisk
+EBC6C064-0000-11AA-AA11-00306543ECAC
+personal recovery key
+64C0C6EB-0000-11AA-AA11-00306543ECAC
+icloud recovery key
+C064EBC6-0000-11AA-AA11-00306543ECAC
+institutional recovery key
+icloud user
+2FA31400-BAFF-4DE7-AE2A-C3AA6E1FD340
+institutional user
+mdm boostrap token
+BF6F8EF2-33A3-408A-A6D3-37EAFC077B07
+installer bootstrap user
+/keybags
+root
+wheel
+/logs
+/logs/AppleSupport
+/logs/BurnIn
+/log
+/log/com.apple.xpc.launchd
+/MobileSoftwareUpdate
+/tmp
+/Keychains
+_securityd
+/preferences
+/run
+daemon
+/db/com.apple.xpc.launchd
+/wireless
+_wireless
+/Managed Preferences
+/networkd
+_networkd
+/root
+/root/Library
+/root/Library/Logs
+/root/Library/Preferences
+/root/Library/Lockdown
+/root/Library/Caches
+/containers
+/MobileAsset
+/MobileDevice/ProvisioningProfiles
+/Managed Preferences/mobile
+mobile
+/backup
+/installd
+/iomfb_bics_daemon
+/.fseventsd
+/protected/trustd
+/.overprovisioning_file
+/root/Library/MobileContainerManager
+/.exclave
+/mobile
+/.ssh
+/Applications
+/Containers
+/Library
+/Library/CoreDuet
+/Library/Logs
+/Library/Logs/CoreDuet
+/Library/Logs/AppleSupport
+/Library/Passes
+/Library/Preferences
+/Library/MobileInstallation
+/Library/Voicemail
+/Library/VoiceServices
+/Library/CallHistoryDB
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.apfs.wvek
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.filevault
+	[Value]
+		[Bool] true

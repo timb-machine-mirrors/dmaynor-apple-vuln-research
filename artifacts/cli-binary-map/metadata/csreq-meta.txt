@@ -1,0 +1,73 @@
+=== Linked Libraries ===
+/usr/bin/csreq:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:csreq  PROJECT:codesign-83.100.6
+fffff
+T@N10ErrorCheck5ErrorE
+4Fail
+CommonError
+N8Security9UnixErrorE
+N8Security11CommonErrorE
+N8Security10MacOSErrorE
+N8Security7CFErrorE
+b:ctr:v
+valid
+/* no requirements in set */
+binary
+check
+requirements
+text
+type
+verbose
+Usage: csreq [-v] -r requirement           # check
+       csreq [-v] -r requirement -t        # text output
+       csreq [-v] -r requirement -b output # binary output
+requirement
+internal
+group
+auto
+%s: invalid type
+invalid requirement specification
+: not a recognized requirement file
+unknown exception
+In subcomponent: %s
+In architecture: %s
+Requirement syntax error(s):
+file added
+file modified
+file missing
+file with invalid attached data
+basic_string
+vector
+security_exception
+UNIX error exception: %d
+MacOS error: %d
+CoreFoundation error
+unixio
+CFError
+open(%s,0x%x,0x%x) = %d
+close(%d) error %d
+close(%d) err: %d
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleDevelopmentRegion</key>
+<string>English</string>
+<key>CFBundleIdentifier</key>
+<string>com.apple.security.csreq</string>
+<key>CFBundleInfoDictionaryVersion</key>
+<string>6.0</string>
+<key>CFBundleName</key>
+<string>codesign</string>
+<key>CFBundleVersion</key>
+<string>1.0</string>
+</dict>
+</plist>
+
+=== Entitlements ===

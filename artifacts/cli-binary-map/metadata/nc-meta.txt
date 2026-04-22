@@ -1,0 +1,221 @@
+=== Linked Libraries ===
+/usr/bin/nc:
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 5812.100.255)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:nc  PROJECT:netcat-56
+apple-resvd-0
+apple-resvd-1
+apple-recv-anyif
+apple-awdl-unres
+apple-boundif
+apple-no-cellular
+apple-resvd-2
+apple-resvd-3
+apple-resvd-4
+apple-no-expensive
+apple-no-flowadv
+apple-tcp-timeout
+apple-tcp-keepalive
+apple-resvd-5
+apple-resvd-6
+apple-tcp-keepintvl
+apple-tcp-keepcnt
+apple-tclass
+apple-resvd-7
+apple-resvd-8
+apple-tcp-adp-rtimo
+apple-intcoproc-allow
+apple-initcoproc-allow
+apple-tcp-adp-wtimo
+apple-resvd-9
+apple-setsockopt-later
+apple-no-connectx
+apple-resvd-10
+apple-delegate-pid
+apple-delegate-uuid
+apple-resvd-11
+apple-resvd-12
+apple-tos
+apple-tos-cmsg
+apple-resvd-14
+apple-resvd-15
+apple-resvd-16
+apple-resvd-17
+apple-resvd-18
+apple-resvd-19
+apple-resvd-20
+apple-resvd-21
+apple-ext-bk-idle
+apple-nowakefromsleep
+apple-ecn
+apple-kao
+apple-sockev
+apple-notify-ack
+apple-netsvctype
+apple-no-reuseport
+apple-tcp-maxseg
+46AacDCb:dEhi:jFG:H:I:J:K:L:klnN:Oop:rSs:T:tUuvw:X:x:z
+connect
+unsupported proxy protocol
+bad interface name
+interval cannot be negative
+invalid traffic class
+invalid tcp connection timeout
+invalid tcp keep idle interval
+invalid tcp keep interval
+invalid tcp keep count
+invalid tcp adaptive read timeout value
+invalid tcp adaptive write timeout value
+invalid TOS value: `%s'
+timeout cannot be negative
+timeout too large
+strdup() failed
+cannot use -apple-delegate-pid and --apple-delegate-uuid
+invalid pid value
+invalid uuid value
+default
+enable
+disable
+invalid ECN mode value
+invalid network service type %s
+invalid kao value
+invalid value for nowakefromsleep
+cannot use -u and -U
+missing hostname and port
+missing port with option -l
+must use -O for source routing
+cannot use -s and -l
+cannot use -p and -l
+cannot use -z and -l
+must use -l with -k
+no proxy support for UDP mode
+no proxy support for listen
+no proxy support for unix sockets
+no proxy support for IPv6
+no proxy support for local source address
+recvfrom
+Connection to %s port %s [%s/%s] succeeded!
+getaddrinfo: %s
+bind failed: %s
+setsockopt (source route)
+bad source route option: %s
+connect to %s port %s (%s) failed
+error = %d %d 
+socket(%d,%d,%d) failed
+connectx to %s port %s (%s) failed
+listen
+pthread_create failed: %d
+Polling Error
+[TOS: %d]
+setsockopt TCP_NOTIFY_ACKNOWLEDGEMENT failed
+pthread_join failed: %d
+Write Error!
+Cannot use -l with multiple ports!
+port range not valid
+SO_DEBUG
+SO_RECV_ANYIF
+SO_AWDL_UNRESTRICTED
+SO_INTCOPROC_ALLOW
+{IP,IPV6}_BOUND_IF
+SO_RESTRICTIONS: SO_RESTRICT_DENY_CELLULAR
+SO_RESTRICTIONS: SO_RESTRICT_DENY_EXPENSIVE
+SO_NET_SERVICE_TYPE netsvctype_optarg %s netsvctype %d
+SO_TRAFFIC_CLASS
+SO_KEEPALIVE
+TCP_KEEPALIVE
+TCP_KEEPINTVL
+TCP_KEEPCNT
+SO_DELEGATED
+SO_DELEGATED_UUID
+SO_EXTENDED_BK_IDLE
+SO_NOWAKEFROMSLEEP
+TCP_ECN_MODE
+set IP ToS
+set IPV6_RECVTCLASS
+set IP_RECVTOS
+set TCP_MAXSEG
+Command Summary:
+-4                            Use IPv4
+-6                            Use IPv6
+-c                            Send CRLF as line-ending
+-D                            Enable the debug socket option
+-d                            Detach from stdin
+-h                            This help text
+-i secs                       Delay interval for lines sent, ports scanned
+-k                            Keep inbound sockets open for multiple connects
+-l                            Listen mode, for inbound connects
+-n                            Suppress name/port resolutions
+-p port                       Specify local port for remote connects (cannot use with -l)
+-r                            Randomize remote ports
+-s addr                       Local source address
+-t                            Answer TELNET negotiation
+-U                            Use UNIX domain socket
+-u                            UDP mode
+-v                            Verbose
+-w secs                       Timeout for connects and final net reads
+-X proto                      Proxy protocol: "4", "5" (SOCKS) or "connect"
+-x addr[:port]                Specify proxy address and port
+-z                            Zero-I/O mode [used for scanning]
+%s%s%s%s%s%s%s%s%sPort numbers can be individual or ranges: lo-hi [inclusive]
+-A                            Set SO_RECV_ANYIF on socket
+--apple-recv-anyif
+-a                            Set SO_AWDL_UNRESTRICTED on socket
+--apple-awdl-unres
+-b ifbound                    Bind socket to interface
+--apple-boundif ifbound
+-C                            Don't use cellular connection
+--apple-no-cellular
+-E                            Don't use expensive interfaces
+--apple-no-expensive
+-F                            Do not use flow advisory (flow adv enabled by default)
+--apple-no-flowadv
+-G conntimo                   Connection timeout in seconds
+--apple-tcp-timeout conntimo
+-H keepidle                   Initial idle timeout in seconds
+--apple-tcp-keepalive keepidle
+-I keepintvl                  Interval for repeating idle timeouts in seconds
+--apple-tcp-keepintvl keepintvl
+-J keepcnt                    Number of times to repeat idle timeout
+--apple-tcp-keepcnt keepcnt
+-K tclass                     Specify traffic class
+--apple-tclass tclass
+-L num_probes                 Number of probes to send before generating a read timeout event
+--tcp-adp-rtimo num_probes
+-m                            Set SO_INTCOPROC_ALLOW on socket
+--apple-intcoproc-allow
+-N num_probes                 Number of probes to send before generating a write timeout event
+--apple-tcp-adp-wtimo num_probes
+-o                            Issue socket options after connect/bind
+--setsockopt-later
+-O                            Use old-style connect instead of connectx
+--apple-no-connectx
+--apple-delegate-pid pid      Set socket as delegate using pid
+--apple-delegate-uuid uuid    Set socket as delegate using uuid
+--apple-ecn mode              Set the ECN mode
+--apple-ext-bk-idle           Extended background idle time
+--apple-kao                   Set keep alive offload
+--apple-netsvctype            Set the network service type
+--apple-nowakefromsleep n     No wake from sleep (when n >= 2 generate KEV_SOCKET_CLOSED)
+--apple-notify-ack            Receive events when data gets acknowledged
+--apple-sockev                Receive and print socket events
+--apple-tos tos               Set the IP_TOS or IPV6_TCLASS option
+--apple-tos-cmsg              Set the IP_TOS or IPV6_TCLASS option via cmsg
+--apple-no-reuseport          Do not use the SO_REUSPORT socket option
+--apple-tcp-maxseg mss        Set the TCP_MAXSEG option
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.networking.tcp_ka_offload
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.intcoproc.restricted.development
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.server
+	[Value]
+		[Bool] true

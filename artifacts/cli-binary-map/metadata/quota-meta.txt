@@ -1,0 +1,45 @@
+=== Linked Libraries ===
+/usr/bin/quota:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+.quota
+user
+group
+undefined
+ugvq
+quota: getgroups
+Usage: quota [-guqv]
+quota [-qv] -u username ...
+quota [-qv] -g groupname ...
+(no account)
+quota: %s (uid %ld): permission denied
+quota: %s: unknown user
+quota: %s (uid %d): permission denied
+(no entry)
+quota: %s (gid %ld): permission denied
+quota: %s: unknown group
+quota: %s (gid %d): permission denied
+File limit reached on
+In file grace period on
+Over file quota on
+Block limit reached on
+In block grace period on
+Over block quota on
+none
+Disk quotas for %s %s (%cid %ld): %s
+Filesystem
+1K blocks
+quota
+limit
+grace
+files
+%ddays
+quota: no mounted filesystems
+quota: out of memory
+quota: read error
+quota: invalid quota file header
+quota: read error at index %d
+.quota.ops
+
+=== Entitlements ===

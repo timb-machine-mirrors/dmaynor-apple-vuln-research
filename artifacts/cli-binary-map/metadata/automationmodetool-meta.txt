@@ -1,0 +1,92 @@
+=== Linked Libraries ===
+/usr/bin/automationmodetool:
+	/System/Library/PrivateFrameworks/AutomationMode.framework/Versions/A/AutomationMode (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+
+=== Readable Strings (filtered) ===
+Enter the password for user '%@': 
+username
+password
+system.privilege.admin
+Authentication failed, incorrect password or not an administrator.
+Enabling automation mode... 
+v16@?0@"NSError"8
+succeeded!
+failed: %s
+Disabling automation mode... 
+finished.
+enable-automationmode-without-authentication
+Setting up machine to allow Automation Mode without requiring user authentication... 
+succeeded.
+disable-automationmode-without-authentication
+Removing configuration that allows Automation Mode without requiring user authentication... 
+Automation Mode is %s.
+ENABLED
+disabled
+This device %s user authentication to enable Automation Mode.
+requires
+DOES NOT REQUIRE
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>BuildMachineOSBuild</key>
+<string>23A344017</string>
+<key>CFBundleDevelopmentRegion</key>
+<string>en</string>
+<key>CFBundleExecutable</key>
+<string>automationmodetool</string>
+<key>CFBundleIdentifier</key>
+<string>com.apple.dt.automationmodetool</string>
+<key>CFBundleInfoDictionaryVersion</key>
+<string>6.0</string>
+<key>CFBundleName</key>
+<string>automationmodetool</string>
+<key>CFBundleShortVersionString</key>
+<string>1.0</string>
+<key>CFBundleSupportedPlatforms</key>
+<array>
+<string>MacOSX</string>
+</array>
+<key>DTCompiler</key>
+<string>com.apple.compilers.llvm.clang.1_0</string>
+<key>DTPlatformBuild</key>
+<string>25E223</string>
+<key>DTPlatformName</key>
+<string>macosx</string>
+<key>DTPlatformVersion</key>
+<string>26.4</string>
+<key>DTSDKBuild</key>
+<string>25E223</string>
+<key>DTSDKName</key>
+<string>macosx26.4.internal</string>
+<key>DTXcode</key>
+<string>2630</string>
+<key>DTXcodeBuild</key>
+<string>17E6107</string>
+<key>LSMinimumSystemVersion</key>
+<string>26.4</string>
+</dict>
+</plist>
+UTF8String
+arguments
+boolValue
+cStringUsingEncoding:
+count
+currentRunLoop
+isEqualToString:
+length
+localizedDescription
+objectAtIndexedSubscript:
+processInfo
+stringWithFormat:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.dt.automationmode.privileged-writer-client
+	[Value]
+		[Bool] true

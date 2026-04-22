@@ -1,0 +1,253 @@
+=== Linked Libraries ===
+/usr/bin/csrutil:
+	/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/Bootability.framework/Versions/A/Bootability (compatibility version 1.0.0, current version 82.0.0, weak)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport (compatibility version 1.0.0, current version 15140.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/DiskManagement.framework/Versions/A/DiskManagement (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication (compatibility version 1.0.0, current version 2005.100.186)
+	/usr/lib/libbootpolicy.dylib (compatibility version 1.0.0, current version 289.100.5)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/usr/lib/libDiagnosticMessagesClient.dylib (compatibility version 1.0.0, current version 113.0.0)
+
+=== Readable Strings (filtered) ===
+    allow-research-guests
+        status
+            Show the current allow research guests setting.
+        disable
+            Disallow research guests. Only available in Recovery OS.
+        enable
+            Allow research guests. Only available in Recovery OS.
+status
+disable
+enable
+invalid subcommand %s
+    authenticated-root
+        status
+            Show the current authenticated root setting.
+        disable
+            Allow booting from non-sealed system snapshots. Only available in Recovery OS.
+        enable
+            Only allow booting from sealed system snapshots. Only available in Recovery OS.
+guid
+password
+failed to serialize credential: %s
+failed to set credential: %s (additional failure: %s)
+CSROSInstallErrorDomain
+IOService
+AdminUserRecoveryInfo.plist
+failed to parse list of admin users: %s
+no admin users authorized for recovery
+v16@?0@"NSURL"8
+RealName
+GeneratedUID
+v32@?0@"NSString"8@"NSObject"16^B24
+CSRUTIL_VERBOSE
+__BY_LOG_TO_STDERR
+failed to mount %@
+unable to start DiskArbitration session
+failed to find APFS volume: %s
+%s is not an APFS volume
+VolumeCryptoACMContext
+Remount
+error unlocking APFS Volume: %s (%d)
+Data
+VolGroupUUID
+Role
+Preboot
+BSD Name
+failed to get FileVault status of %s: %s
+AppleAPFSVolume
+System
+kern.bootuuid
+sysctlbyname("kern.bootuuid") failed
+failed to parse uuid "%s"
+/usr/sbin/diskutil
+/tmp/%s.XXXXXXXX
+failed to create mount path for volume (%s)
+failed to create mount point for volume (%s)
+mount
+readOnly
+-mountPoint
+failed to run diskutil to mount %s: %s
+failed to mount volume (%s)
+unmount
+force
+failed to run diskutil to unmount %s: %s
+/dev/
+v24@?0^{statfs=IiQQQQQ{fsid=[2i]}IIII[16c][1024c][1024c]I[7I]}8^B16
+getfsstat
+malloc
+Password: 
+failed to read password
+error %d (0x%08x) creating ACM Context for passphrase
+error %d (0x%08x) creating ACM Credential for passphrase
+error %d (0x%08x) setting ACM Credential for passphrase
+error %d (0x%08x) adding ACM Credential for passphrase
+failed to get serialized ACM Credential for passphrase
+CSRSecurityConfigErrorDomain
+BootPolicyErrorDomain
+-[CSRSecurityConfig setFirmwareSecurityLevel:]
+CSRSecurityConfig.m
+[self isCompatibleWithFirmwareSecurityLevel:level]
+failed to allocate CSRSecurityConfig object
+ARV enforcement setting
+CTRR enforcement setting
+boot-arg filter setting
+reduced security setting
+permissive security setting
+3rd-party kext setting
+failed to externalize context
+failed to convert LocalAuthentication context
+failed to generate a new boot policy nonce
+failed to commit system integrity configuration to boot policy
+failed to retrieve system integrity configuration
+IODeviceTree:/chosen/asmb
+lp-sip2
+lp-sip3
+lp-smb0
+lp-smb1
+lp-smb2
+failed to check local policy status
+local boot policy does not exist for volume with group UUID: %@
+failed to read system integrity configuration from boot policy
+failed to read %@ from boot policy
+failed to set system integrity configuration in boot policy
+failed to set %@ in boot policy
+kext
+Kext Signing
+Filesystem Protections
+debug
+Debugging Restrictions
+dtrace
+DTrace Restrictions
+nvram
+NVRAM Protections
+basesystem
+BaseSystem Verification
+--no-internal
+--with
+--with requires an argument.
+invalid option %s.
+Requesting an unsupported configuration. This is likely to break in the future and leave your machine in an unknown state.
+--without
+--without requires an argument.
+usage: %s <command>
+Modify the System Integrity Protection configuration.
+Available commands:
+    clear
+        Clear the existing configuration.
+    disable
+        Disable the protection of the OS installation. Only available in Recovery OS.
+    enable
+        Enable the protection of the OS installation. Only available in Recovery OS.
+    status
+        In Recovery OS, displays the configuration for each OS installation.
+        In macOS, displays the configuration of the running OS.
+com.apple.csrutil
+clear
+report
+verify-factory-sip
+authenticated-root
+allow-research-guest
+allow-research-guests
+invalid command %s
+Reporting not supported in Recovery OS.
+com.apple.security.csr-config
+failed to create reporting domain.
+failed to get report signature
+failed to create report message.
+com.apple.message.signature
+This tool needs to be run as root.
+Failed to authenticate.
+failed to clear system integrity configuration: %s
+authorize_security_level_change
+bootpolicy.m
+newLevel == CSRFirmwareSecurityLevelPermissivePermissive
+Allow booting unsigned operating systems and any kernel extensions for OS "%s"?
+aborted
+Raise security level to full boot security for OS "%s"?
+Raise security level to require any Apple boot signature for OS "%s"?
+System Integrity Protection is off.
+*24@?0@"CSROSInstall"8@"CSRSecurityConfig"16
+System Integrity Protection is on.
+failed to retrieve system integrity configuration for running system: %s
+Enabled (Apple Internal)
+Enabled
+Disabled (Apple Internal)
+Disabled
+Custom Configuration
+this command is not implemented in recovery.
+failed to identify booted system
+failed to get system integrity configuration: %s
+v24@?0@"CSROSInstall"8@"CSRSecurityConfig"16
+Authenticated Root status: %s
+enabled
+disabled
+Authenticated Root already enabled.
+Successfully enabled authenticated root requirement.
+Authenticated Root already disabled.
+Failed to disable the authenticated root requirement. FileVault must be disabled.
+Successfully disabled authenticated root requirement.
+Allow Research Guests status: %s
+Allow Research Guests already enabled.
+Successfully enabled Allow Research Guests.
+Allow Research Guests already disabled.
+Successfully disabled Allow Research Guests.
+authenticate_recovery_user_for_install
+csr_variant_is_recovery()
+Enter password for user %@: 
+Authorized user: 
+B24@?0@"CSRRecoveryUser"8^B16
+Password       : 
+Unknown user - try again!
+authenticate_local_user
+!csr_variant_is_recovery()
+failed to set credential: %s
+This tool needs to be executed from Recovery OS.
+The OS environment does not allow changing security configuration options.
+Ensure that the system was booted into Recovery OS via the standard user action.
+Failed to retrieve security configuration for "%s": %s
+The current recovery system is not paired with the requested volume "%s".
+Ensure that the booted recovery system matches the main system that is being modified.
+Failed to update security configuration for "%s": %s
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.CoreAuthentication.SPI
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.IASInstallerAuthAgent
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.bootability
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.nvram-csr
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.system-nvram-allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.bootpolicy
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.Preboot
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.Recovery
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.iSCPreboot
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.volume.iSCRecovery
+	[Value]
+		[Bool] true

@@ -1,0 +1,69 @@
+=== Linked Libraries ===
+/usr/bin/passwd:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libpam.2.dylib (compatibility version 3.0.0, current version 3.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:passwd  PROJECT:system_cmds-1042.100.6.0.1
+fffffH
+passwd
+Changing password for %s.
+Old password:
+Sorry
+New password:
+Password must be at least %d characters long.
+Retype new password:
+file
+opendirectory
+%s: Unknown info system '%s'.
+you don't have a login name
+abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./
+usage: %s [-i infosystem] -l location]] [-u authname] [name]
+  infosystem:
+    file
+    NIS
+    OpenDirectory
+    PAM
+  location (for infosystem):
+    file           location is path to file (default is %s)
+/etc/master.passwd
+    NIS            location is NIS domain name
+    OpenDirectory  location is directory node name
+    PAM            location is not used
+Password unchanged.
+Mismatch; try again, EOF to quit.
+Password must contain both upper and lower case characters.
+Password must contain non-alphabetic characters.
+################################### WARNING ###################################
+# This tool does not update the login keychain password.                      #
+# To update it, run `security set-keychain-password` as the user in question, #
+# or as root providing a path to such user's login keychain.                  #
+user %s not found in %s
+%s.XXXXXX
+can't get domain
+passwd.byname
+can't get master for passwd file
+%s is not running yppasswd daemon
+yppasswd daemon is not running on privileged port
+user %s not found
+you may only change your own password
+could not contact yppasswdd on %s
+couldn't change passwd
+%s: Unknown user name '%s'.
+;SecureToken;
+/Local/
+Password for %s:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.keystore.console
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.opendirectoryd.identity
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.clear-library-validation
+	[Value]
+		[Bool] true

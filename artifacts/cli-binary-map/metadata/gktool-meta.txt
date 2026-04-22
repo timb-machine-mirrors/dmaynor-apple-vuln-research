@@ -1,0 +1,57 @@
+=== Linked Libraries ===
+/usr/bin/gktool:
+	/System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 377.100.15)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:gktool  PROJECT:syspolicyd-726.100.65
+gktool
+Scan
+CodingKeys
+yypG
+_pXpG
+ySSG
+Cannot find file at path 
+Must provide a command, see help for more information
+Utility for assessing Gatekeeper Policy on applications.
+The application bundle to scan.
+Scan failed, unexpected error: 
+Scan completed, error: Unknown
+Scan completed, system error: 
+Scan completed, but had an unexpected Gatekeeper error: 
+Scan completed, but failed because the software contains malicious content.
+Scan completed, but failed because the software has been altered.
+Scan completed, but failed because the software is not signed by a distributor that meets the system Gatekeeper requirements.
+Scan completed, and would be allowed but requires approval by user or administrator before it can be used.
+Scan completed, and would be allowed but the user still needs to approve it on first launch.
+Scan completed and software is allowed by system policy.
+Performs a Gatekeeper scan of the specified path.
+This is useful for pre-warming the cache so users do not see the 'Verifying...' dialog on first launch of an application.
+_bundlePath
+bundlePath
+allowed
+defaultManager
+code
+gkError
+domain
+fileExistsAtPath:
+init
+localizedDescription
+performGatekeeperScan:withScanOptions:withProgressHandler:error:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.security.syspolicy.package-installation
+	[Value]
+		[Bool] true

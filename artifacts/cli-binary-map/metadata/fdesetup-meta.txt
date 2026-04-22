@@ -1,0 +1,277 @@
+=== Linked Libraries ===
+/usr/bin/fdesetup:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.50.118)
+	/System/Library/PrivateFrameworks/SetupAssistantFramework.framework/Versions/A/SetupAssistantFramework (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData (compatibility version 1.0.0, current version 1526.0.0)
+	/System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/SystemAdministration.framework/Versions/A/SystemAdministration (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/Versions/A/ConfigurationProfiles (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libCoreStorage.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libcsfde.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation (compatibility version 1.0.0, current version 55293.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/DiskManagement.framework/Versions/A/DiskManagement (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/EFILogin.framework/Versions/A/EFILogin (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.3)
+	/usr/lib/libodfde.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1965.4.3)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+
+=== Readable Strings (filtered) ===
+JanFebMarAprMayJunJulAugSepOctNovDec}
+csed
+MCX_ConfigCoreData.dataFromConfigPropertyList returned %ld "%s"
+MCX_ConfigCoreData.dataFromConfigPropertyList raised exception "%s" because "%s"
+MCX_ConfigCoreData.dataFromConfigPropertyList input propertyList is not NSDictionary or NSArray
+MCX_ConfigCoreData.dataToConfigPropertyList data is nil
+MCX_ConfigCoreData.dataToConfigPropertyList propertyListWithData err = %s
+MCX_ConfigCoreData.managedObjectModel no object model found in bundle
+MCX_ConfigCoreData.managedObjectModel could not local bundle in class
+MCX_ConfigCoreData.managedObjectModel unable to locate main bundle
+MCX_ConfigCoreData.managedObjectModel no object models found
+MCX_ConfigCoreData.managedObjectContext init
+Configuration profile NSManagedObjectContext failed
+Configuration profile managedObjectModel failed.
+Configuration profile persistent store coordinator failed.
+Configuration profile existing persistent store cannot be opened.  This might be resolved by logging out or restarting your computer.
+MCX_ConfigCoreData.managedObjectContext sourceMetadata returned %ld: %s
+MCX_ConfigCoreData.managedObjectContext persistent store returned %ld: %s
+MCX_ConfigCoreData.managedObjectContext persistent store could not be created: %s
+MCX_ConfigCoreData.privateManagedObjectContext already set up
+MCX_ConfigCoreData.privateManagedObjectContext ERROR config main context not created
+MCX_ConfigCoreData.privateManagedObjectContext ERROR prov main context not created
+Configuration profile private NSManagedObjectContext failed
+MCX_ConfigCoreData.profilesForPredicate loadPayloads = %s sortKey = %s
+MCX_ConfigCoreData.cp_profilesForPredicate executeFetchRequest returned objects = %ld
+MCX_ConfigCoreData.cp_profilesForPredicate executeFetchRequest payloads could not be read in: %s
+MCX_ConfigCoreData.cp_profilesForPredicate entity returned NULL
+Configuration profiles unable to obtain managed context
+MCX_ConfigCoreData.cp_profilesForPredicate returns %lu objects
+MCX_ConfigCoreData.cp_profilesForUser user and computer profiles- count = %lu
+MCX_ConfigCoreData.cp_profilesForUser computer profile flag incorrectly set
+MCX_ConfigCoreData.removePersistentStore error %ld (%s)
+MCX_ConfigCoreData.removePersistentStore success = %s
+@@@@@ MCX_ConfigCoreData.removePersistentStore CP_ProvisioningProfilesAreInstalledHintFlagFileLocation REMOVE_FF status = %d
+MCX_ConfigCoreData.removePersistentStore unknown store type
+MCX_ConfigCoreData.persistentStoreExists doesn't exist
+MCX_ConfigCoreData.saveProfiles
+MCX_ConfigCoreData.saveProfiles couldn't return private managedObjectContext
+MCX_ConfigCoreData.saveProfiles save child context (%p)
+MCX_ConfigCoreData. saveProfiles child persistent store could not be saved: %s (%ld) (uid %d)
+MCX_ConfigCoreData.saveProfiles unknown profile type
+MCX_ConfigCoreData.saveProfiles can't find parent context
+MCX_ConfigCoreData.saveProfiles save parent context (%p)
+MCX_ConfigCoreData.saveProfiles FAIL parent persistent store could not be saved: %s (%ld) (uid %d)
+MCX_ConfigCoreData.saveProfiles RETRY failure wait...
+MCX_ConfigCoreData.saveProfiles RETRY failure (try = %d; max = %d)
+MCX_ConfigCoreData.saveProfiles RETRY FAIL parent persistent store could not be saved: %s (%ld) (uid %d)
+MCX_ConfigCoreData.saveProfiles RETRY parent persistent store userInfo: 
+MCX_ConfigCoreData.saveProfiles RETRY SUCCEED appear to succeed on %d try: %s (%ld) (uid %d)
+MCX_ConfigCoreData.saveProfiles SUCCEED appear to succeed on initial try: %s (%ld) (uid %d)
+MCX_ConfigCoreData.saveProfiles moc undefined
+MCX_ConfigCoreData.allProfilesAsArray
+MCX_ConfigCoreData.allProfilesAsArray count = %lu
+MCX_ConfigCoreData.profilesForAttribute attribute is missing
+MCX_ConfigCoreData.profilesForAttribute value is missing
+MCX_ConfigCoreData.profilesForAttribute %@ LIKE %@
+MCX_ConfigCoreData.profilesForAttribute profiles could not be read in: %s (%ld)
+Configuration profiles unable to obtain entity
+Configuration profiles unable to obtain context
+MCX_ConfigCoreData.profilesForAttribute context was NULL
+MCX_ConfigCoreData.profilesFromIdentifierAsCPProfile profileIdentifier = %s
+MCX_ConfigCoreData.profilesFromIdentifier can't find guid from user record
+MCX_ConfigCoreData.profilesFromIdentifier profileIdentifier = %s
+MCX_ConfigCoreData.profilesFromIdentifier profile ID scan = %s check %s
+MCX_ConfigCoreData.profilesFromIdentifier return zero profiles.
+MCX_ConfigCoreData.profilesFromIdentifier return %ld profiles.
+MCX_ConfigCoreData.profileFromIdentifierAsDictionary profileIdentifier = %s
+MCX_ConfigCoreData.profileFromIdentifierAsDictionary count of profiles is %lu
+MCX_ConfigCoreData.profileFromIdentifierAsDictionary More than 1 profile was found for the configuration profile identifier '%s'.  Only 1 will be removed
+MCX_ConfigCoreData.deleteExistingCPProfiles count = %lu
+MCX_ConfigCoreData.deleteExistingCPProfiles count of profiles is %lu
+MCX_ConfigCoreData.deleteExistingCPProfiles deleting profiles with shortname:'%s' and profile uuid:'%s'
+MCX_ConfigCoreData.deleteExistingCPProfiles deleting
+MCX_ConfigCoreData.deleteExistingCPProfiles unable to get private context
+MCX_ConfigCoreData.profilesForUserAsCPProfile COMPUTER profiles
+MCX_ConfigCoreData.profilesForUserAsCPProfile USER and COMPUTER profiles; guid = %s
+MCX_ConfigCoreData.profilesForUserAsCPProfile USER profiles; guid = %s
+MCX_ConfigCoreData.profilesForUserAsCPProfile return zero profiles.
+MCX_ConfigCoreData.profilesForUserAsCPProfile found some profiles. (n=%ld)
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile ALL configuration profiles
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile USERS configuration profiles 
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile ALL provisioning profiles
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile USERS provisioning profiles
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile return zero configuration profiles.
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile return zero provisioning profiles.
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile found some configuration profiles (n=%ld).
+MCX_ConfigCoreData.profilesForAllUsersAsCPProfile found some provisioning profiles (n=%ld).
+MCX_ConfigCoreData.insertPayload for user = %s, identifier = %s
+MCX_ConfigCoreData.insertPayload profile nil
+Configuration profiles unable to obtain context to insert profile
+MCX_ConfigCoreData.insertPayload new profile can't be created
+MCX_ConfigCoreData.insertPayload userName = %s
+MCX_ConfigCoreData.insertPayload payloadProfileGUID = %s
+MCX_ConfigCoreData.insertPayload payloadProfilename = %s
+MCX_ConfigCoreData.insertPayload payloadProfileUUID = %s
+MCX_ConfigCoreData.insertPayload payloadProfileidentifier = %s
+MCX_ConfigCoreData.insertPayload profileType = %s
+MCX_ConfigCoreData.insertPayload profileinstalldate = %s
+MCX_ConfigCoreData.insertPayload configPayloadsArray count = %lu
+MCX_ConfigCoreData.insertPayload        payloadDomain = %s
+MCX_ConfigCoreData.insertProfile        payloadUUID = %s
+MCX_ConfigCoreData.insertPayload new payload can't be created
+MCX_ConfigCoreData.createNewProfileDictionaryFromCoreDataProfile shortname was nil
+MCX_ConfigCoreData.createNewProfileDictionaryFromCoreDataProfile identifier = '%s'
+MCX_ConfigCoreData.createNewProfileDictionaryFromCoreDataProfile no payload
+MCX_ConfigCoreData.setUserDictionary setting userDict for user %s doesn't appear to be valid
+MCX_ConfigCoreData.setUserDictionary found profiles count = %lu
+MCX_ConfigCoreData.setUserDictionary found more than 1 matching profile for the user %s
+MCX_ConfigCoreData.userDictionaryForProfile profiles count = %lu
+MCX_ConfigCoreData.userDictionaryForProfile found more than 1 matching profile for the user %s
+MCX_ConfigCoreData.userDictionaryForProfile no userDict info was found
+fdesetup:enableFDEFileVault cs
+fdesetup: EnableFDEFileVault CSFDERequestInstitutionalRecoveryUserEntry failed
+fdesetup: EnableFDEFileVault CSFDERequestInstitutionalRecoveryUserEntry Success
+fdesetup: EnableFDEFileVault CSFDERequestInstitutionalRecoveryUserEntry keychain state = %s
+fdesetup: EnableFDEFileVault moveItemAtPath to = %s
+fdesetup: EnableFDEFileVault moveItemAtPath = %ld (%s)
+EnableFDEFileVault moving keychain to temp folder %s failed
+fdesetup: EnableFDEFileVault CSFDERequestPersonalRecoveryUserEntry result = %s
+fdesetup: EnableFDEFileVault adding user: %s
+Unable to add user '%s' to FileVault
+Unable to add user '%s' to FileVault because the user could not be authenticated
+Unable to add user '%s' to FileVault because the user could not be found
+Unable to add primary user '%s' to FileVault
+fdesetup:changePersonalRecoveryKey escrow to external; error: %ld
+fdesetup: EnableFDEFileVault moveItemAtPath restore = %ld (%s)
+fdesetup: EnableFDEFileVault primary user pwd handle was not set up
+fdesetup: EnableFDEFileVault encryptSuitableDisk dmError = %d
+fdesetup: EnableFDEFileVault encryptSuitableDisk _fdestatus = %d
+fdesetup: EnableFDEFileVault returning status = %d
+fdesetup:disableFDEFileVault cs
+fdesetup:disableFDEFileVault cs no vars set up
+fdesetup:disableFDEFileVault cs revertPasswordRef was not set up.
+fdesetup:disableFDEFileVault cs decryptSuitableDisk dmError = %d
+fdesetup:disableFDEFileVault cs decryptSuitableDisk _fdestatus = %d
+fdesetup:disableFDEFileVault cs isReverting = %d
+Auth restart will not automatically reboot.
+fdesetup:removeInstitutionalRecoveryKey CSFDECookRecipeIntoContext cook success = %s
+fdesetup:changeRecoveryKey cs escrow returned: %ld
+fdesetup: CSFDECookRecipeIntoContext cook success = %s
+fdesetup: FDE Info output path = %s
+fdesetup: Recovery info written to = '%s'; success = %s
+fdesetup: CSFDEActivateRecoveryAgentAsNeeded called
+fdesetup: CSFDEActivateRecoveryAgentAsNeeded returned = %s
+fdesetup: user is recovery user; userType = $%x
+fdesetup: FileVault status isUpdating = %d; isReverting = %d, progress = %s
+fdesetup:addFDEUsers cs
+fdesetup:addFDEUsers no password was supplied
+fdesetup:addFDEUsers unlockedRecoveryKey success = %s
+fdesetup:addFDEUsers unlocked FV user success = %s
+fdesetup:addFDEUsers adding user: %s
+fdesetup:addFDEUsers CSFDEAddOSUserEntry success = %s
+fdesetup:addFDEUsers adding user %s; success = %s.
+fdesetup:addFDEUsers user: %s already appears to exist in FileVault.
+fdesetup:addFDEUsers Unable to add user '%s' to existing FileVault because the user could not be authenticated.
+fdesetup:addFDEUsers Unable to add user '%s' to existing FileVault because the user could not be found in OD.
+fdesetup:addFDEUsers no users found in configuration dict
+fdesetup:addFDEUsers unable to authenticate to FileVault system
+fdesetup:addFDEUsers no authorized user passed in.
+fdesetup:removeFDEUser cs
+fdesetup:removeFDEUser cs volume context was NULL
+fdesetup:removeFDEUser cs volume commit = %s (tryagain = %d)
+fdesetup:removeFDEUser cs unable to remove user entry %s
+fdesetup:removeFDEUser cs success = %s
+fdesetup:validatePersonalRecoveryKey upper case key works
+fdesetup: CopyEncryptionContext found = %s
+fdesetup: CopyEncryptionContext did not find context information for non boot location
+fdesetup: FindLVFPropertiesByUUID matched LVF = %s
+fdesetup: FindLVFPropertiesByUUID locked LVF comparison failed: %s = %s
+fdesetup: FindLVFPropertiesByUUID did not match LVF.  Trying LVs
+fdesetup: FindLVFPropertiesByUUID matched LV = %s
+fdesetup: FindLVFPropertiesByUUID locked LV comparison failed: %s = %s
+fdesetup: FindLVFPropertiesByUUID found = %s
+fdesetup: AddUserToRecipe
+fdesetup: AddUserToRecipe shortname = %s, guid = %s
+fdesetup: Unable to locate login graphics for user
+fdesetup:=== AddUserToRecipe CSFDERequestOSUserEntry added = %s
+fdesetup: HasRecoveryUsers
+fdesetup: HasRecoveryUsers _ectx
+fdesetup: HasRecoveryUsers hasPersonal
+fdesetup: HasRecoveryUsers checking unlocked volume props = 
+fdesetup: HasRecoveryUsers hasInstitutional
+fdesetup: HasRecoveryUsers checking UUID volume
+fdesetup: HasRecoveryUsers check institutional. [FV users count]  = %ld
+fdesetup: HasRecoveryUsers checking userType = %x
+HasRecoveryUsers no lvf props found
+fdesetup: GetInstitutionalUserHash institutional hex out  = '%s'
+fdesetup: GetCSFDEFileVaultUsers returned = 
+fdesetup: ChangePersonalRecoveryUser
+fdesetup: ChangePersonalRecoveryUser CSFDERequestUserRemovalByType failed
+fdesetup: ChangePersonalRecoveryUser CSFDERequestPersonalRecoveryUserEntry success = %s
+fdesetup: ChangePersonalRecoveryUser call to CSFDERequestPersonalRecoveryUserEntry failed
+fdesetup: ChangeInstitutionalRecoveryUser
+fdesetup: ChangeInstitutionalRecoveryUser request removal failed
+fdesetup: ChangeInstitutionalRecoveryUser request removal succeeded
+fdesetup: ChangeInstitutionalRecoveryUser CSFDERequestInstitutionalRecoveryUserEntry failed
+fdesetup: ChangeInstitutionalRecoveryUser CSFDERequestInstitutionalRecoveryUserEntry keychain state = %s
+fdesetup: RemovePersonalRecoveryUser
+fdesetup: RemovePersonalRecoveryUser CSFDERequestUserRemovalByType failed
+fdesetup: RemoveInstitutionalRecoveryUser
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.keystore.filevault
+	[Value]
+		[Bool] true
+	[Key] com.apple.keystore.stash.access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applecredentialmanager.contextdataextendedmaxage.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.configurationprofiles.bootstraptoken.readonly
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.configurationprofiles.readwrite
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.efilogin-helper
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.managedclient.configurationprofiles
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.opendirectoryd.BootstrapToken
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.opendirectoryd.auth-hint
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.opendirectoryd.securetoken
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.ConfigurationProfilesPrivate
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.securityd.stash
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.tcc.allow
+	[Value]
+		[Array]
+			[String] kTCCServiceAppleEvents
+	[Key] com.apple.rootless.storage.ConfigurationProfilesPrivate
+	[Value]
+		[Bool] true

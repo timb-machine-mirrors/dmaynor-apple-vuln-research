@@ -1,0 +1,215 @@
+=== Linked Libraries ===
+/usr/bin/mcxquery:
+	/usr/lib/libMobileGestalt.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox (compatibility version 1.0.0, current version 1000.0.0)
+	/System/Library/PrivateFrameworks/ManagedClient.framework/Versions/A/ManagedClient (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+Unrecognized parameter: %@
+Unable to resolve path: %@
+Error writing data to '%@'. %@ (%ld:%@)
+Missing file path value for '%@' parameter
+Path value for '%@' parameter must specify a file, not a directory
+Path value for '%@' parameter specifies an existing directory (%@)
+mcx_
+User
+user
+Group
+group
+Computer
+computer
+Computer List
+computerlist
+Computer Group
+computergroup
+/AppleInternal/Library/BuildRoots/4~CJ8qugCR1kTNVXhRdfQhfhsVjjyncIJM43OKk74/Library/Caches/com.apple.xbs/TemporaryDirectory.QPIE4x/Sources/MCXTools/mcx_common/clUtil.mm
+com.apple.ManagedClient
+com.apple.mcxtools
+The -raw option requires a newer version of ManagedClient.framework
+-user
+-group
+-computer
+-computerOnly
+-useCache
+-raw
+-forApple
+-format
+space
+Unrecognized argument for '-format' parameter
+-debug
+-help
+-version
+-getpref
+Unable to parse argument for %@ parameter
+Error in argument for %@ parameter
+mcxquery_KeepTempFolder
+/AppleInternal/Library/BuildRoots/4~CJ8qugCR1kTNVXhRdfQhfhsVjjyncIJM43OKk74/Library/Caches/com.apple.xbs/TemporaryDirectory.QPIE4x/Sources/MCXTools/mcxquery/mcxquery.mm
+home
+Library/Preferences
+results.plist
+ManagedPrefs
+-user parameter must be specified when running as root
+Unable to convert uid (%u) to short name
+compositor_stdout.txt
+compositor_stderr.txt
+user records (user: %@)
+group records (group: %@  user: %@)
+computer records (computer: %@)
+guest
+userName
+wgName
+compName
+outputPath
+userHomePath
+managedPrefsPath
+stdOutPath
+stdErrPath
+useCache
+Parameter to MCX_Composite() = %@
+mcxdomain
+value
+source
+mcxquery
+Unknown C++ exception
+Obj-C exception: %@
+MCX_FindNodesForGroup
+/System/Library/PrivateFrameworks/ManagedClient.framework/ManagedClient
+mcxquery: Determines the effective managed preferences for a given set of
+          user, group and computer record(s).
+usage: mcxquery [options] [-user recName] [-group recName] [-computer recName]
+options:
+    -o <path>
+        Redirect output to the file path specified
+    -format <space | tab | xml>
+        'tab' or 'space' produce a columnar report.
+        'xml' produces a XML report.
+    -computerOnly
+        Do not provide current values for -user or -group parameters. Useful
+        to determine computer-only settings such as those that would be used
+        when the login window is displayed.
+    -useCache
+        Return the cached computer settings in the local node if they are available.
+    -raw
+        Dumps Directory Service data for records contributing to managed preferences.
+    -forApple
+        Convenience for specifying options when sending bug reports to Apple. Currently enables '-raw' and '-format xml'.
+    -version
+        Displays current version of ManagedClient.
+Examples:
+        mcxquery -user mcxtest -group mcxgroup1 -computer guest
+        mcxquery -o /tmp/report.txt -format space -user mcxtest
+        (see the man page for more examples and information)
+/System/Library/CoreServices/ManagedClient.app
+Missing domain
+Missing key name
+** Forced **
+Key: %@ not found in domain: %@
+Error finding %@: %@
+MCX_FindNodesForComputer
+mcxquery_TempFolderPath
+bad parameter
+compositor aborted
+inavlid dictionary
+no data found
+user not found
+group not found
+computer not found
+user not in group
+Error %@ running compositor for user: %@  group: %@  computer: %@
+CompositedData
+RawData
+*** WARNINGS ***
+/tmp/%@-%@
+state
+Unknown object type for sources: %@
+-string
+-data
+-int
+-integer
+-float
+-real
+-double
+-bool
+-boolean
+-date
+yyyy'-'MM'-'dd' 'HH':'mm':'ss z
+-array
+Cannot nest composite types (arrays and dictionaries)
+-dict
+Dictionary key not specified
+Dictionary keys must be strings
+Key '%@' lacks a corresponding value
+/AppleInternal/Library/BuildRoots/4~CJ8qugCR1kTNVXhRdfQhfhsVjjyncIJM43OKk74/Library/Caches/com.apple.xbs/TemporaryDirectory.QPIE4x/Sources/MCXTools/Common/CFUtil.cp
+ENABLED
+ENABLE
+TRUE
+Data is of unexpected type.  Wanted: %s  Got: %s
+/AppleInternal/Library/BuildRoots/4~CJ8qugCR1kTNVXhRdfQhfhsVjjyncIJM43OKk74/Library/Caches/com.apple.xbs/TemporaryDirectory.QPIE4x/Sources/MCXTools/Common/NSUtil.mm
+Object is wrong type.  Expected: %s  Got: %s
+<StringWithFormatArgs: NULL format string>
+Assertion Failed.  File: %s:%u
+Debug mode enabled
+EnableDebug
+BeepOnError
+/var/db/%@_%@
+/Library/Managed Preferences/%@.plist
+DebugAlert sync
+(and %ld more assertions)
+See system log for details
+Total assertions: %@
+Assertion failed in %@ [%d]
+com.apple.
+CFBundleVisibleComponentName
+creating
+updating
+*** ERROR *** (%d) %@ assertion notification
+Allocating OD node with name: %@
+Reading record from node: %@  type: %@  name: %@
+Getting attribute: %@ from record at node: %@  type: %@  name: %@
+%@ (%@) in node: %@
+===== Record data for: %@ =====
+** Error reading record: %@
+guid
+path
+RecordData
+GUIDMappings
+Record data for source: %@ ==> %@ (%@) was not found
+Users
+Groups
+Computers
+ComputerLists
+ComputerGroups
+Creating search node
+FindRecordByShortName: Unexpected type for recTypeOrList: %@
+FindRecordByShortName.recordWithRecordType - name: %@  recType: %@
+*** ERROR *** %s
+Unable to extract record name from record: %@
+Unable to extract node location from record: %@
+Unable to extract record type from record: %@
+Getting first %@ for record: %@
+mcxquery_ODErrorDesc
+'%@' during operation: %@
+mcxquery_ODFullPath
+RecordName
+RecordType
+AppleMetaNodeLocation
+RealName
+GeneratedUID
+MCXFlags
+MCXSettings
+HomeDirectory
+NFSHomeDirectory
+OriginalNFSHomeDirectory
+GroupMembership
+GroupMembers
+NestedGroups
+FindRecordByGUID.query (%@)
+FindRecordByGUID.results (%@)
+
+=== Entitlements ===

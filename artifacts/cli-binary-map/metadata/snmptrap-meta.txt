@@ -1,0 +1,40 @@
+=== Linked Libraries ===
+/usr/bin/snmptrap:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: %s 
+snmpinform
+snmptrap
+ TRAP-PARAMETERS
+  -C APPOPTS
+Set various application specific behaviour:
+  i:  send an INFORM instead of a TRAP
+  -v 1 TRAP-PARAMETERS:
+ enterprise-oid agent trap-type specific-type uptime [OID TYPE VALUE]...
+  -v 2 TRAP-PARAMETERS:
+ uptime trapoid [OID TYPE VALUE] ...
+POSIXLY_CORRECT=1
+Cannot send INFORM as SNMPv1 PDU
+Failed to create trap PDU
+No enterprise oid
+Missing agent parameter
+unknown host: %s
+Missing generic-trap parameter
+Missing specific-trap parameter
+Missing uptime parameter
+Failed to create notification PDU
+Missing up-time parameter
+Missing trap-oid parameter
+%s: Missing type/value for variable
+snmpapp
+Unknown flag passed to -C: %c
+
+=== Entitlements ===

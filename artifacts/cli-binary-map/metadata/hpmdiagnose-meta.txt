@@ -1,0 +1,218 @@
+=== Linked Libraries ===
+/usr/bin/hpmdiagnose:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+
+=== Readable Strings (filtered) ===
+fwversion
+uuid
+printstate
+sysdiagnose
+VUPS
+UUID%d=
+Warning: Unexpected 4-byte version register
+%X.%X.%X (Unknown Customer Version)
+%llX.%llX.%llX.%lld.%02lld
+ERROR: Unexpected length %lld
+mask
+match
+length
+ERROR: length %lld < %lu
+ERROR: length %lld > %lu, register may not be decoded correctly
+fields
+bit_length
+byte_offset
+name
+Error, illegal field %@
+Error, byte offset too large (%x)
+Error, byte_offset + byte_length too large (error in field "%@", offset=%d, byte_length=%d actual_length=%d)
+bit_shift
+show_only_when_nonzero
+values
+0x%08llX
+formatter
+unit
+signed
+unit_str
+formula
+Error: Missing register config (0x14) 
+Error: Missing register config (0x16) 
+Error: Missing register config (0x22) 
+Error: Missing register config (0x23) 
+Error: Missing register config (0x29) 
+Error: Missing register config (0x2a) 
+Error: Missing register config (0x2b) 
+Error: Missing register config (0x2c) 
+Error: Missing register config (0x2d) 
+Error: Missing register config (0x5e) 
+Error: Missing register config (0x68) 
+Error: Missing register config (0x6a) 
+Error: Missing register config (0x6e) 
+Error: Missing register config (0x73) 
+Error: Missing register config (0x74) 
+Error: Missing register config (0x7c) 
+Error: Missing register config (0x28) 
+Error: Missing register config (0x4b) 
+Error: Missing register config (0x34) 
+Error: Missing register config (0x5d) 
+DFUfSetDBF
+DFUfSetNVF
+DFUf entry sets No-VIN flag. (0x1)
+DFUf does not affect No-VIN flag. (0x0)
+ERROR: Unexpected length, may not be decoded properly.
+ERROR: length %lld < 64
+Reboot Ace (equivalent to 'Gaid' 4CC). (0x00)
+RESET_REQ. (0x01)
+DFU_REQ. (0x02)
+DBG_EN. (0x03)
+DFU Ace (0x04)
+Action. (0x01)
+SWD. (0x02)
+UART. (0x03)
+DigitalIO. (0x04)
+DCI-BSSB. (0x05)
+USB. (0x06)
+DCI-DbC. (0x07)
+DisplayPort. (0x09)
+AID. (0x0A)
+AnalogIO. (0x0B)
+2Wire-BSSB. (0x0C)
+2Wire-MADI. (0x0D)
+KIS (USB). (0x46)
+Ace AUX. (0x00)
+Ace USB_RP1. (0x01)
+Ace USB_RP2. (0x02)
+Ace USB_RP3. (0x03)
+USB3 Normal Mode. (0x04)
+Ace Internal SWD. (0x05)
+Ace DEBUG0/1 (Analog). (0x06)
+Ace DEBUG2/3 (Analog). (0x07)
+Ace DEBUG4/5 (Analog). (0x08)
+Ace DEBUG6/7 (Analog). (0x09)
+Ace Internal UART. (0x0A)
+Ace I2C1. (0x0B)
+Ace I2C2/SPMI. (0x0C)
+Debug MUX DCI. (0x12)
+Debug MUX SWD. (0x13)
+Debug MUX UART/DM2 USB. (0x14)
+Ace Debug Serial Output. (0x15)
+Ace DEBUG0-3 DCI. (0x16)
+Ace DEBUG4-7 DCI. (0x17)
+Ace DEBUG0/1 (Digital). (0x18)
+Ace DEBUG2/3 (Digital). (0x19)
+Ace DEBUG4/5 (Digital). (0x1A)
+Ace DEBUG6/7 (Digital). (0x1B)
+Ace DEBUG0/1 (Digital). (0x1C)
+Ace DEBUG2/3 (Digital). (0x1D)
+Ace DEBUG4/5 (Digital). (0x1E)
+Ace DEBUG6/7 (Digital). (0x1F)
+SMC. (0x01)
+PCH/MCP. (0x02)
+PDMicro1. (0x03)
+Mojo. (0x04)
+PMU. (0x05)
+SoC. (0x06)
+Baseband. (0x07)
+SSD. (0x08)
+PDMicro2. (0x09)
+HID. (0x0A)
+KIS. (0x0B)
+MCU. (0x0C)
+Tristar+KIS Magic. (0x0D)
+Fan_01. (0x0E)
+Fan_23. (0x0F)
+Camera. (0x10)
+LDCM. (0x11)
+Pairs. (0x01)
+Voltage. (0x02)
+Clock/MHz. (0x03)
+Clock/Multiplier. (0x04)
+Orientation. (0x05)
+Options/[Signal]. (0x80)
+Options/UART. (0x81)
+Terminator Record
+0x%X (byte 0x%X)
+DC Record #%u Header
+Record Invalid. (0x0)
+Ace Internal DC Record. (0x1)
+Action DC Record. (0x02)
+Signal DC Record. (0x03)
+  DCRecordType
+  DCRecordEnd
+0x%02X (byte 0x%02X)
+ERROR: The record overflows the register buffer. Stop decoding.
+DC Record #%u Internal DC Record
+  OfferRESET
+No PortMicro Action entry for reset shall be advertised. (0x0)
+PortMicro Action entry for reset shall be advertised. (0x1)
+  OfferAceDFU
+No PortMicro Action entry for DFU shall be advertised. (0x0)
+PortMicro DFU entry for reset shall be advertised. (0x1)
+  OfferI2C2SPMI
+No PortMicro I2C/SPMI entry for I2C2 and SPMI shall be advertised. (0x0)
+PortMicro I2C or SPMI entry for I2C2 or SPMI shall be advertised. (0x1)
+  OfferI2C1
+No PortMicro I2C entry for I2C1 shall be advertised. (0x0)
+PortMicro I2C entry for I2C1 shall be advertised. (0x1)
+  OfferDebugSerial
+No PortMicro UART entry shall be advertised. (0x0)
+PortMicro UART entry shall be advertised. (0x1)
+  OfferSWD
+No PortMicro SWD entry shall be advertised. (0x0)
+PortMicro SWD entry shall be advertised. (0x1)
+DC Record #%u Action DC Record
+  ActionTarget
+DC Record #%u Action EDC Record #%d
+  AceAction
+  ActionValue
+  ActionTag
+DC Record #%u Signal DC Record
+  SignalPairs_Single
+All specified pairs used. (0x0)
+Single pair used. (0x1)
+  SignalPairs_RX2
+Not used. (0x0)
+Used. (0x1)
+  SignalPairs_RX1
+  SignalPairs_TX2
+  SignalPairs_TX1
+  SignalPairs_SBU
+  SignalPairs_Mission
+  SignalPairs_Debug
+  InsertTagVoltageVDDIO
+Do not insert 0x02 0xVV (Voltage) tag. (0x0)
+Insert 0x02 0xVV (Voltage) tag after Pairs tag. (0x1)
+  FirstTagBeforePairs
+Do not place first EDC Record before Pairs tag. (0x0)
+Place first EDC Record before Pairs tag. (0x1)
+  InsertTagVoltage3.3V
+Do not insert 0x02 0x21 (Voltage: 3.3V) tag. (0x0)
+Insert 0x02 0x21 (Voltage: 3.3V) tag after Pairs tag. (0x1)
+  AceSignal
+  SignalTarget
+  Signal
+DC Record #%u Signal EDC Record #%d
+  SignalValue
+  SignalTag
+if( I2CDataMux != 01110b )
+  Initialization Record %d
+    SecondaryMUXInit%dSubaddr
+    SecondaryMUXInit%dData
+  SecondaryMUXInitEveryConnect
+Initialization only needs to be performed once. (0x0)
+Initialization must be performed every time the MUX is 'activated'. (0x1)
+  SecondaryMUXData16bit
+Data Records are 1 byte each. (0x0)
+Data Records are 2 bytes each. (0x1)
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.USBCEntitlement
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[String] AppleHPMUserClient

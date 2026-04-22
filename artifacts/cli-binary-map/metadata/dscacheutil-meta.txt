@@ -1,0 +1,136 @@
+=== Linked Libraries ===
+/usr/bin/dscacheutil:
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4423.1.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:dscacheutil  PROJECT:DSTools-187
+/Cache
+Entries
+Best Before
+Last Access
+Unable to get details from the cache node
+name: %s
+password: %s
+uid: %d
+gid: %d
+dir: %s
+shell: %s
+gecos: %s
+users: 
+aliases: 
+protocol: %s
+port: %d
+number: %d
+file: %s
+vfstype: %s
+options: %s
+type: %s
+frequency: %d
+pass: %d
+alias: 
+ip_address
+ipv6_address
+host
+name
+Invalid address provided
+query failed!
+user
+group
+service
+port
+number
+protocol
+mount
+Type
+Hits
+Reference Count
+Negative Entry
+Validation Information.Name
+Keys
+dsAttrTypeNative:LibinfoCacheDetails
+dsAttrTypeNative:LibinfoCacheOverview
+Bucket Info
+Counts By Type
+Default TTL
+Hash Slots
+Max Bucket Depth
+Policy Flags
+Cache Cap
+DirectoryService Cache Overview:
+Entry count by category:
+Bucket
+Depth
+Category
+Refs
+DS Node
+Host
+dsAttrTypeNative:Statistics
+Overall Statistics:
+subValues
+Total Calls
+Cache Misses
+Cache Hits
+Unable to open Search node to get search policy - %s
+Buckets Used
+Cache Size
+Settings:
+Unable to get cache configuration information
+dDq:a:hs:c:f:b:e:
+lookupd
+ntries
+uckets
+achedump
+onfiguration
+lushcache
+tatistics
+Bucket Use Information:
+    Bucket  Depth    Bucket  Depth    Bucket  Depth    Bucket  Depth
+Cache entries (ordered as stored in the cache):
+Statistics by procedure:
+             Procedure   Cache Hits   Cache Misses   External Calls
+DirectoryService Cache search policy:
+Usage: dscacheutil -h
+       dscacheutil -q category [-a key value]
+       dscacheutil -cachedump [-buckets] [-entries [category]]
+       dscacheutil -configuration
+       dscacheutil -flushcache
+       dscacheutil -statistics
+Viewing host entries requires administrator privileges.
+Lookupd no longer exists in this version of the OS. Only a limited number of
+legacy options are available.  Please use dscacheutil as the lookupd tool
+may go away in the future.
+allKeys
+UTF8String
+arrayWithObject:
+arrayWithObjects:
+boolValue
+caseInsensitiveCompare:
+count
+countByEnumeratingWithState:objects:count:
+dataUsingEncoding:
+defaultSession
+description
+descriptionWithCalendarFormat:timeZone:locale:
+drain
+intValue
+lastObject
+nodeDetailsForKeys:error:
+nodeWithSession:name:error:
+nodeWithSession:type:error:
+objectAtIndex:
+objectForKey:
+propertyListFromData:mutabilityOption:format:errorDescription:
+removeObjectForKey:
+removeObjectsForKeys:
+setObject:forKey:
+sortedArrayUsingSelector:
+stringValue
+stringWithUTF8String:
+subnodeNamesAndReturnError:
+valueForKeyPath:
+
+=== Entitlements ===

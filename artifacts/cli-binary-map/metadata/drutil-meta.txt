@@ -1,0 +1,216 @@
+=== Linked Libraries ===
+/usr/bin/drutil:
+	/System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.50.116)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+-drive
+-device
+ -drive requires an argument.
+-unit
+ -unit requires an argument.
+atip
+bulkerase
+burn
+cdtext
+dumpiso
+dumpudf
+eject
+erase
+filename
+getconfig
+help
+info
+list
+poll
+prepare
+speedinfo
+status
+discinfo
+subchannel
+trackinfo
+tray
+size
+version
+external
+DRDevicePhysicalInterconnectLocationKey
+DRDevicePhysicalInterconnectLocationExternal
+internal
+DRDevicePhysicalInterconnectLocationInternal
+firewire
+DRDevicePhysicalInterconnectKey
+FireWire
+atapi
+ATAPI
+scsi
+SCSI
+ Could not find a valid device.
+LocationDescription
+bottom
+Burn
+Erase
+Prepare
+Preparing...
+Preparing track %d ...
+Writing track %d ...
+Closing... (this might take a while)
+Verifying...
+Erasing...
+no error message available.
+%s failed: %s
+Burn completed.
+Erase completed.
+Prepare completed.
+Please select a device:
+Please insert media in %s %s.
+Please insert blank media in %s %s.
+Please insert erasable media in %s %s.
+Please insert blank or erasable media in %s %s.
+Please insert blank or appendable media in %s %s.
+unknown interface
+%@ %@ via %@
+No Media
+CD-ROM
+DVD-ROM
+DVD-RAM
+DVD-R
+DVD-R DL
+DVD-RW DL
+DVD-RW
+DVD+R
+DVD+R DL
+DVD+RW DL
+DVD+RW
+BD-ROM
+HD DVD-ROM
+HD DVD-RAM
+HD DVD-R
+HD DVD-R DL
+HD DVD-RW
+HD DVD-RW DL
+unknown media
+%@ %@ (%@) via %@, %@
+Media is not blank in %s %s.
+Media is not erasable in %s %s.
+Media is not blank or erasable in %s %s.
+Media is not blank or appendable in %s %s.
+Available devices:
+Aborted.
+Sorry, no eligible drives were found.
+Sorry, no CD/DVD drives were found.
+Aborted. (device disconnected)
+Writing...
+Closing...
+Finishing up...
+/dev/tty
+ done.
+Test complete.
+ Please specify only one device to use.
+ No device found.
+-test
+-notest
+-appendable
+-noappendable
+-erase
+-noerase
+-eject
+-mount
+-verify
+-noverify
+-hfsplus
+-nohfsplus
+-iso9660
+-noiso9660
+-joliet
+-nojoliet
+-udf
+-noudf
+-nofs
+-allfs
+-ratio
+-data
+-audio
+-pregap
+-speed
+-tao
+-sao
+ Invalid path or file specified.
+ Must specify a directory when burning an Audio CD.
+Burning Audio Disc: %s
+Burning Image to Disc: %s
+Burning Data Disc: %s
+ Must specify atleast one valid filesystem.
+Failed trackForAudioFile:%@
+Found: %@
+ Must specify a valid unmounted image path (dmg, iso, cue/bin, and toc).
+ Media does not have enough free space.
+The device is in use by another application.
+No audio CD present or media is busy in %s.
+_DRDeviceReadCDText failed!  err = $%08X, sense = %s
+No CD-Text information available on the disc in %s.
+Properties
+Tracks
+-xml
+Vendor
+Product
+                 dataLength: %d
+                   erasable: %u
+               sessionState: %u
+                 discStatus: %u
+                 firstTrack: %u
+               sessionCount: %u
+    firstTrack(lastSession): %u
+     lastTrack(lastSession): %u
+                      DID_V: %u
+                      DBC_V: %u
+                      URU_V: %u
+                      DAC_V: %u
+                       DBit: %u
+             BGFormatStatus: %u
+                   discType: %u
+                     discId: %u
+       lastSessionLeadInMSF: %u:%02u:%02u
+        lastStartLeadOutMSF: %u:%02u:%02u
+                discBarCode: %llu
+                discAppCode: %u
+              maxTrackCount: %u
+         assignedTrackCount: %u
+    maxAppendableTrackCount: %u
+       appendableTrackCount: %u
+              replacements: %u
+                mapEntries: %u
+                   updates: %u
+discinfodoc
+UTF-8
+<!ELEMENT discinfodoc (discInfofordevice*)>
+<!ELEMENT discInfofordevice (device,discinfolist)>
+discinfofordevice
+  Disc Info:
+  Track Resources:
+  POW Resources:
+  Please insert a disc to get disc info.
+  Media is busy.
+supported
+current
+-drlog
+ Media: %s
+  _DRDeviceGetConfiguration returned %u (%d 0x%08X)
+GetConfiguration returned %u bytes.
+Current Profile: %u
+    Raw Feature Descriptor:
+    Feature descriptor version: %d
+    Feature descriptor length: %d
+    Feature %s persistent
+is not
+    Feature %s current
+Feature %04Xh: Unknown feature
+
+=== Entitlements ===

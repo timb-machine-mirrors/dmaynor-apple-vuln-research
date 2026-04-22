@@ -1,0 +1,217 @@
+=== Linked Libraries ===
+/usr/bin/scp:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libEndpointSecuritySystem.dylib (compatibility version 1.0.0, current version 589.100.29, weak)
+	/usr/lib/libManagedConfigurationFiles.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/libbsm.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/usr/lib/libpam.2.dylib (compatibility version 3.0.0, current version 3.0.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:scp  PROJECT:OpenSSH-354.100.6
+- stalled -
+  --:-- ETA
+ ETA
+ KMGT
+%4lld%c%s
+%3lld.%1lld%cB
+/usr/bin/ssh
+Executing: program %s host %s, user %s, command %s
+(unspecified)
+/AppleInternal/Library/BuildRoots/4~CJ8XugDnvW8K7WvyiWio9QY2t1F03sbGC90ri4I/Library/Caches/com.apple.xbs/TemporaryDirectory.mxxqmr/Sources/OpenSSH/openssh/scp.c
+do_cmd
+socketpair: %s
+fork: %s
+dup2: %s
+Executing: 2nd program %s host %s, user %s, command %s
+dup2
+-oBatchMode=yes
+do_cmd2
+do_cmd2: waitpid: %s
+-oPermitLocalCommand=no
+-oClearAllForwardings=yes
+-oRemoteCommand=none
+-oRequestTTY=no
+-oControlMaster=no
+12346ABCTdfOpqRrstvD:F:J:M:P:S:c:i:l:o:X:
+main
+SSH protocol v.1 is no longer supported
+bad port "%s"
+-oBatchmode=yes
+buffer=
+Invalid buffer size "%s": %s
+nrequests=
+Invalid number of requests "%s": %s
+Invalid -X option
+-oForwardAgent=no
+unknown user %u
+stdio rpath wpath cpath fattr tty proc exec
+pledge
+scp%s%s%s%s
+%s: invalid uri
+%s: invalid target
+toremote
+Unable to open destination connection
+origin in %d out %d pid %ld
+Unable to open source connection
+destination in %d out %d pid %ld
+target port not supported with two remote hosts and the -R option
+stat local "%s": %s
+Unable to open sftp connection
+tolocal
+sftp connection failed
+source_sftp
+basename "%s": %s
+target directory "%s" does not exist
+copying local %s to remote %s
+failed to upload directory %s to %s
+failed to upload file %s to %s
+Negative file size
+%s: not a regular file
+C%04o %lld %s
+Sending file modes: %s
+Entering directory: %s
+%s/%s: name too long
+sink_sftp
+copying remote %s to local %s
+%s: too many glob matches
+Multiple files match pattern, but destination "%s" is not a directory
+creating destination "%s"
+local mkdir "%s": %s
+basename %s: %s
+Fetching %s to %s
+ambiguous target
+sink
+could not expand pattern
+unexpected <newline>
+lost connection
+Sink: %s
+mtime.sec not present
+mtime.sec not delimited
+mtime.usec not delimited
+atime.sec not present
+atime.sec not delimited
+atime.usec not delimited
+expected control record
+bad mode
+mode not delimited
+size not present
+size not delimited
+size out of range
+error: unexpected filename: %s
+incoming filename "%s" does not match any of %zu expected patterns
+expected pattern %zu: "%s"
+filename does not match request
+received directory without -r
+%s: truncate: %s
+%s: set mode: %s
+%s: close: %s
+%s: set times: %s
+protocol error: %s
+throughlocal_sftp
+%s: destination is not a directory
+copying remote %s to remote %s
+usage: scp [-346ABCOpqRrsTv] [-c cipher] [-D sftp_server_path] [-F ssh_config]
+           [-i identity_file] [-J destination] [-l limit] [-o ssh_option]
+           [-P port] [-S program] [-X sftp_option] source ... target
+scp: 
+%s: invalid user name
+fstat: %s
+lost connection
+sftp
+sftp-server
+do_local_cmd
+do_local_cmd: no arguments
+Executing:
+do_local_cmd: fork: %s
+do_local_cmd: waitpid: %s
+prepare_remote_path
+server expand-path extension is required for ~user paths in SFTP mode
+T%llu 0 %llu 0
+File mtime %lld atime %lld
+Sending file timestamps: %s
+brace_expand
+invalid brace pattern "%s"
+/AppleInternal/Library/BuildRoots/4~CJ8XugDnvW8K7WvyiWio9QY2t1F03sbGC90ri4I/Library/Caches/com.apple.xbs/TemporaryDirectory.mxxqmr/Sources/OpenSSH/openssh/sftp-client.c
+sftp_init
+sshbuf_new failed
+parse
+parse type
+Invalid packet back from SSH2_FXP_INIT (type %u)
+parse version
+Remote version: %u
+parse extension
+posix-rename@openssh.com
+statvfs@openssh.com
+fstatvfs@openssh.com
+hardlink@openssh.com
+fsync@openssh.com
+lsetstat@openssh.com
+limits@openssh.com
+expand-path@openssh.com
+copy-data
+users-groups-by-id@openssh.com
+Server supports extension "%s" revision %s
+Unrecognised server extension "%s"
+limits failed
+server upload/download buffer sizes %llu / %llu; using %u / %u
+server handle limit %llu; using %u
+sftp_get_limits
+Server does not support limits@openssh.com extension
+compose
+Sent message limits@openssh.com I:%u
+Received limits reply T:%u I:%u
+ID mismatch (%u != %u)
+expected SSH2_FXP_EXTENDED_REPLY(%u) packet, got %u
+parse limits
+sftp_close
+Sent message SSH2_FXP_CLOSE I:%u
+close remote: %s
+sftp_mkdir
+Sending SSH2_FXP_MKDIR "%s"
+remote mkdir "%s": %s
+sftp_stat
+Sending SSH2_FXP_STAT "%s"
+sftp_lstat
+Server version does not support lstat operation
+sftp_setstat
+Sending SSH2_FXP_SETSTAT "%s"
+remote setstat "%s": %s
+sftp_fsetstat
+Sending SSH2_FXP_FSETSTAT
+remote fsetstat: %s
+sftp_expand_path
+no server support, fallback to realpath
+sftp_fsync
+Sending SSH2_FXP_EXTENDED(fsync@openssh.com)
+Sent message fsync@openssh.com I:%u
+remote fsync: %s
+sftp_download
+download remote "%s" to local "%s"
+download %s: not a regular file
+remote
+open local "%s": %s
+"%s" has negative size
+Unable to resume download of "%s": local file is larger than remote
+Request range %llu -> %llu (%d/%d)
+Received reply T:%u I:%u R:%d
+Unexpected reply %u
+parse status
+parse data
+Received data %llu -> %llu
+Received more data than asked for %zu > %zu
+Short data block, re-requesting %llu -> %llu (%2d)
+Finish at %llu (%2d)
+Expected SSH2_FXP_DATA(%u) packet, got %u
+Transfer complete, but requests still in queue
+Unable to resume download of "%s": server reordered requests
+truncating at %llu
+local ftruncate "%s": %s
+read remote "%s" : %s
+
+=== Entitlements ===

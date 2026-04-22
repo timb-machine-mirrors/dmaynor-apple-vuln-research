@@ -135,10 +135,32 @@ for dir in /usr/bin /usr/sbin /bin /sbin /usr/libexec; do
             interesting=$((interesting + 1))
         fi
 
-        # Save help output for interesting binaries
-        if [ -n "$suid" ] || [ -n "$ent_summary" ]; then
-            mkdir -p "$OUT/help"
+        # Save detailed metadata for interesting binaries
+        if [ -n "$suid" ] || [ -n "$ent_summary" ] || [ -n "$fw_flags" ] || [ "$size" -gt 5242880 ]; then
+            mkdir -p "$OUT/help" "$OUT/metadata"
+
+            # Help output
             echo "$help_out" > "$OUT/help/${name}-help.txt" 2>/dev/null
+
+            # Full linked libraries
+            echo "=== Linked Libraries ===" > "$OUT/metadata/${name}-meta.txt"
+            otool -L "$bin" 2>/dev/null >> "$OUT/metadata/${name}-meta.txt"
+            echo "" >> "$OUT/metadata/${name}-meta.txt"
+
+            # Readable strings — filter out hex blobs and keep meaningful text
+            echo "=== Readable Strings (filtered) ===" >> "$OUT/metadata/${name}-meta.txt"
+            strings "$bin" 2>/dev/null | \
+                grep -vE '^[0-9a-fA-F]{8,}$' | \
+                grep -vE '^\s*$' | \
+                grep -E '[a-zA-Z]{3,}' | \
+                grep -vE '^[_A-Z][_A-Z0-9]{20,}$' | \
+                head -200 >> "$OUT/metadata/${name}-meta.txt"
+
+            echo "" >> "$OUT/metadata/${name}-meta.txt"
+
+            # Full entitlements
+            echo "=== Entitlements ===" >> "$OUT/metadata/${name}-meta.txt"
+            codesign -d --entitlements - "$bin" 2>&1 >> "$OUT/metadata/${name}-meta.txt"
         fi
 
     done

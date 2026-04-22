@@ -1,0 +1,74 @@
+=== Linked Libraries ===
+/usr/bin/encode_keychange:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+%s: out of memory!
+.snmp
+passphrase.ek
+The -t option is mandatory.
+sha1
+Unrecognized hash transform: "%s".
+Hash:
+usmHMACMD5AuthProtocol
+usmHMACSHA1AuthProtocol
+trace
+main
+encode_keychange.c
+encode_keychange
+engineIDLen: %lu
+Old passphrase must be greater than %d characters in length.
+New passphrase must be greater than %d characters in length.
+Old passphrase:
+New passphrase:
+EID (%lu): 
+old Ku (%lu) (from %s): 
+generating old Kul (%lu) (from Ku): 
+generating new Kul (%lu) (from Ku): 
+KeyChange string:
+Usage: %s [-fhPvV] -t (md5|sha1) [-O "<old_passphrase>"][-N "<new_passphrase>"][-E [0x]<engineID>]
+    -E [0x]<engineID>
+EngineID used for kul generation.
+Force passphrases to be read from stdin.
+Help.
+    -N "<new_passphrase>"
+Passphrase used to generate new Ku.
+    -O "<old_passphrase>"
+Passphrase used to generate old Ku.
+Turn off prompt indicators.
+    -t md5 | sha1
+HMAC hash transform type.
+Verbose.
+Visible.  Echo passphrases to terminal.
+a) Commandline options,
+b) The file "%s/%s",
+c) stdin  -or-  User input from the terminal.
+Only -t is mandatory.  The transform is used to convert P=>Ku, convert
+    Ku=>Kul, and to hash the old Kul with the random bits.
+    Passphrase will be taken from the first successful source as follows:
+HOME
+$HOME
+-f will require reading from the stdin/terminal, ignoring a) and b).
+    -P will prevent prompts for passphrases to stdout from being printed.
+    <engineID> is interpreted as a hex string when preceeded by "0x",
+    otherwise it is created to contain "text".  If nothing is given,
+    <engineID> is constructed from the first IP address for the local host.
+Cannot access directory "%s".
+Directory "%s" is accessible by group or world.
+Cannot access file "%s".
+File "%s" is accessible by group or world.
+Cannot open "%s".
+Passphrase file "%s" is empty...
+Only one line in file "%s"...
+Old passphrase: 
+New passphrase: 
+Aborted...
+
+=== Entitlements ===

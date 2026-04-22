@@ -1,0 +1,124 @@
+=== Linked Libraries ===
+/usr/bin/batch:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:at  PROJECT:system_cmds-1042.100.6.0.1
+fffffH
+q:f:t:rmvldbc
+bin/at
+Unix2003
+seteuid failed
+setegid failed
+atrm
+batch
+-d is deprecated; use -r instead
+you do not have permission to use this program
+setregid failed
+setreuid failed
+stdout
+Cannot get current time
+localtime
+out of range or illegal time specification: [[CC]YY]MMDDhhmm[.SS]
+out of memory
+invalid job number
+/usr/lib/cron/jobs/
+cannot change to /usr/lib/cron/jobs/
+cannot open /usr/lib/cron/jobs/
+cannot stat in /usr/lib/cron/jobs/
+(done)
+%s: not owner
+cannot open file
+internal error, process_jobs = %d
+/usr/lib/cron/jobs/.lockfile
+cannot open lockfile /usr/lib/cron/jobs/.lockfile
+cannot generate job number
+cannot access /usr/lib/cron/jobs/
+cannot create atjob file
+error in dup() of job file
+cannot give away file
+cannot reopen atjob file
+LOGNAME
+cannot open input file
+#!/bin/sh
+# atrun uid=%ld gid=%ld
+# mail %*s %d
+umask %lo
+OLDPWD
+export 
+ echo 'Execution directory inaccessible' >&2
+ exit 1
+%s; export OLDPWD
+unset OLDPWD
+output error
+input error
+job %ld at %s
+Job %ld will be executed using /bin/sh
+: file locking timed out
+/usr/lib/cron/jobs/.SEQ
+TERM
+TERMCAP
+DISPLAY
+virtual memory exhausted
+cannot get directory
+Date
+Owner
+Queue
+Job#
+usage: at [-q x] [-f file] [-m] time
+       at -c job [job ...]
+       at [-f file] -t [[CC]YY]MMDDhhmm[.SS]
+       at -r job [job ...]
+       at -l -q queuename
+       at -l [job ...]
+       atq [-q x] [-v]
+       atrm job [job ...]
+       batch [-f file] [-m]
+garbled time
+trying to travel back in time
+midnight
+noon
+teatime
+tomorrow
+today
+minute
+minutes
+hour
+hours
+days
+week
+weeks
+month
+months
+year
+years
+january
+february
+march
+april
+june
+july
+august
+september
+october
+november
+december
+sunday
+monday
+tuesday
+wednesday
+thursday
+friday
+saturday
+next
+pluralization is wrong
+incomplete time
+cannot access user database
+/usr/lib/cron/at.allow
+/usr/lib/cron/at.deny
+at.deny
+at.allow
+user name too long
+/usr/lib/cron/jobs/12345678901234
+
+=== Entitlements ===

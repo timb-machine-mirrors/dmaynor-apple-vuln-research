@@ -1,0 +1,250 @@
+=== Linked Libraries ===
+/usr/bin/profiles:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libMobileGestalt.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/MobileActivationMacOS.framework/Versions/A/MobileActivationMacOS (compatibility version 0.0.0, current version 0.0.0)
+	/System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication (compatibility version 1.0.0, current version 2005.100.186)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/DiskManagement.framework/Versions/A/DiskManagement (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/ConfigurationProfiles.framework/Versions/A/ConfigurationProfiles (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.3)
+	/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData (compatibility version 1.0.0, current version 1526.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+/Library/Managed Preferences/com.apple.MCXDebug.plist
+/Library/Preferences/com.apple.MCXDebug.plist
+com.apple.ManagedClient
+ManagedClient
+Feb 27 2026
+profiles: built %s %s
+profiles: running as euid: %d
+profiles flag enabled = %s
+Error: The profile type option was not recognized.
+Error: This command does not support the options you specified.
+Error: You must provide an action. Use 'profiles help' for help, or use the man page.
+profiles tool fallthrough check succeeded.
+profiles: outputPath = %s
+Command not allowed.
+Must be running as root
+Error: Must be either supervised in MDM or DEP enrolled to use this option.
+profiles: client must be supervised to use bootstrap token options
+showFetchTime
+Error fetching Device Enrollment configuration - Request too soon.
+Error fetching Device Enrollment configuration: (%ld) %s
+Device Enrollment configuration:
+Unable to write output to: %s
+There is no Device Enrollment configuration information in the cache.
+Error fetching Device Enrollment configuration - Request too soon.  Try again later.
+Error fetching Device Enrollment configuration: We can't determine if this machine is DEP enabled.  Try again later.
+Error fetching Device Enrollment configuration: Client is not DEP enabled.
+tool
+Caller
+Renewing 
+Error: %sDEP enrollment failed: %s (%s:%ld)
+profiles: using user name = %s
+profiles: Reading profile data from stdin
+Error: Incoming data needs to be in a plist format.  Error = %ld (%s).
+Error: stdin not supported for provisioning profile commands
+Error: stdin not supported for provisioning profile commands.
+profiles command = %d (100+ = configuration; 200+ = provisioning)
+profiles command: has configuration profiles installed?
+profiles command: install config profile
+profiles install returned %d (%s)
+profiles install for file:'%s' and user:'%s' returned %d (%s)
+root
+profiles command: remove config profile
+profiles remove for identifier:'%s' and user:'%s' returned %d (%s)
+profiles remove returned %d (%s)
+profiles remove for file:'%s' and user:'%s' returned %d (%s)
+certificate renewal for profile: '%s' returned %ld (%s)
+profiles command: sync local users config profiles
+profiles command: list user config profiles
+profiles command: get all user config profiles
+profiles command: list device config profiles
+profiles command: delete all config OR prov profiles
+Warning: This command is now only supported on internal builds (and you won't see this message on non-internal builds).
+Are you sure you want to delete all configuration profiles? [y/n]:
+Are you sure you want to delete all provisioning profiles? [y/n]:
+Are you sure you want to remove all configuration profiles for user '%s'? [y/n]:
+Are you sure you want to remove all device configuration profiles? [y/n]:
+Are you sure you want to remove all your configuration profiles? [y/n]:
+Are you sure you want to remove all provisioning profiles? [y/n]:
+profiles command: has provisioning profiles installed: %s
+profiles command: install prov profile
+profiles command: remove prov profile
+profiles command: validate prov profile
+profiles command: get prov profile list
+profiles command: set startup profiles is no longer supported by this tool
+profiles command: remove startup profiles is no longer supported by this tool
+profiles command: list startup profiles is no longer supported by this tool
+profiles command: validate DEP enrollment information
+profiles command: create bootstrap token
+profiles: CreateBT warning - missing param authentication information
+MCX.completeMCXLogin CheckFixupUCRTReissue returned %ld (%s).
+profiles: Create Bootstrap Token = '%s' (status = %ld)
+profiles: Unable to save Bootstrap Token (%ld)
+profiles: Error returned = %d
+profiles command: remove bootstrap token
+profiles: RemoveBT warning - missing param authentication information
+profiles: Unable to clear Bootstrap Token (%ld)
+profiles: Remove Bootstrap Token ERROR = %ld (%s)
+profiles: Bootstrap Token not found on client (%d)
+profiles command: validate bootstrap token
+profiles: ValidateBT warning - missing param authentication information
+profiles CheckFixupUCRTReissue returned %ld (%s).
+profiles validate CP_GetBootstrapToken returned %ld (%s).
+profiles: Bootstrap Token obtained from server: %s
+profiles calling validateMDMKeyForVolume
+profiles: verifyMDMKeyForVolume return status = %d
+success
+failure
+profiles: verifyMDMKeyForVolume %s
+profiles: Unable to verify token (err = %d).
+profiles command: Is bootstrap token suppored on server?
+profiles: Bootstrap Token supported on server: %s
+profiles: Bootstrap Token escrowed to server: %s
+profiles command: get bootstrap token
+profiles: GetBT warning - missing param authentication information
+profiles: Bootstrap Token = '%s'
+profiles: Get Bootstrap Token ERROR = %ld (%s)
+profiles command: set bootstrap token
+profiles: Set Bootstrap Token ERROR = %ld (%s)
+profiles command: cleanup profile files
+profiles: version: %.2f
+profiles: return status = %d
+profiles: main exit with err = %d
+profiles: returned error: %d
+profiles: main exit returned no error
+GroundhogEnabled
+profiles: gestalt check returns %s
+/System/Library/CoreServices/GroundhogTestStationBaseImage.plist
+hw.optional.x86_64
+profiles tool no longer supports installs.  Use System Settings Profiles to add configuration profiles.
+profiles requires a file path or identifier to run this command.  Use 'profiles help' for help.
+profiles requires a file path to run this command.  Use 'profiles help' for help.
+profiles requires a username to run this command unless you are root.  Use 'profiles help' for help.
+profiles: Set Bootstrap Token missing -identifier param
+profiles: Set Bootstrap Token success
+profiles: Bootstrap Token was not found
+profiles: Bootstrap Token obtained from server: <Unable To Verify>
+profiles: Bootstrap Token appears to be invalid.
+profiles: Bootstrap Token validated.
+profiles: Bootstrap Token deleted
+profiles: Bootstrap Token clearing on server...
+profiles: Bootstrap Token cleared
+profiles: Unable to authenticate user information.
+profiles: Bootstrap Token functionality is not supported on the server.
+profiles: Create Bootstrap Token created
+profiles: Bootstrap Token created
+profiles: Bootstrap Token escrowing to server...
+profiles: Bootstrap Token escrowed
+Startup configuration profiles are no longer supported by this tool.
+profiles: removing all profiles
+profiles: the user could not be found
+profiles: this command requires root privileges
+profiles: missing profile identifier
+profiles: the user name is not valid for this command
+profiles: no valid command provided
+Note: The above information was obtained from local cached information due to rate limit enforcement.
+Note: The above information was obtained from local cached information.
+profiles: requires one or more parameters to run.  Use 'profiles help' for instructions, or use the man page.
+<Unknown>
+True
+False
+CheckProfilesFetchRateLimit
+/var/db/ConfigurationProfiles/Settings/.profilesDEPTimerCheck
+CheckProfilesFetchRateLimit profilesTimeCheckDict initial dict = 
+CheckProfilesFetchRateLimit dateCount = %d
+CheckProfilesFetchRateLimit: checkTime = '%s'; timer expired = %s
+CheckProfilesFetchRateLimit: Fetch bad timer data
+CheckProfilesFetchRateLimit: Fetch operation happened too quickly - try again later
+CheckProfilesFetchRateLimit update timer array
+CheckProfilesFetchRateLimit profilesTimeCheckDict final array = 
+CheckProfilesFetchRateLimit: Unable to update timer file.
+CheckProfilesFetchRateLimit returning = %d
+mobileconfig
+configprofile
+validateFetchTime
+profiles:ValidateDEPEnrollment fetched DEP config = 
+CloudConfiguration_Info
+profiles:ValidateDEPEnrollment installed DEP config = 
+No DEP/MDM profile appears to be installed on this system.
+CloudConfigProfile
+A DEP/MDM profile appears to be installed on this system.
+No DEP/MDM profile appears to be configured on this system.
+Configuration URL
+IsMDMUnremovable
+DEP Unremoval flag appears to be different:     Existing:'%s'; Updated:'%s'
+IsMandatory
+DEP Mandatory flag appears to be different:     Existing:'%s'; Updated:'%s'
+Organization Name
+Organization Address
+Organization Dept
+Organization Email
+Organization Phone
+SkipSetup
+installed SkipArray = 
+configuration SkipArray = 
+DEP %s appears to be different
+WARNING: Some information in the DEP configuration may be different from what exists in the current enrollment.
+Information in the DEP configuration appears to match the current enrollment.
+profiles: Checking for DEP enrollment. Fetch happened too soon and was rate limited.
+Error validating Device Enrollment configuration: We can't determine if this machine is DEP enabled.  Try again later.
+Error validating Device Enrollment configuration: Client is not DEP enabled.
+profiles.WriteDictionaryAsXMLPlist for '%s'
+/dev/stdout
+profiles.WriteDictionaryAsXMLPlist write failed; err = %d
+profiles.WriteDictionaryAsXMLPlist no domain xml data
+profiles.WriteProfileInfoToFile to '%s'
+stdout
+stdout-xml
+profiles.WriteProfileInfoToFile resolved to '%s'
+.plist
+File '%s' already exists.
+Unable to write dictionary to output file '%s'; err = %d
+profiles.WriteProfileInfoToFile: err = %d
+com.apple.ManagedClient.xacct
+Removal of CP_ProfilesAreInstalledHintFlagFileLocation failed = %d
+Removal of CP_ProvisioningProfilesAreInstalledHintFlagFileLocation failed = %d
+Removal of CP_PasscodePoliciesAreInstalledHintFlagFileLocation failed = %d
+Removal of CP_StartupProfileChangeNeedsRestartHintFlagFileLocation failed = %d
+Removal of CP_CloudConfigHasActivationRecordHintFlagFileLocation failed = %d
+Removal of CP_CloudConfigNoActivationRecordHintFlagFileLocation failed = %d
+Removal of CP_CloudConfigRecordFoundCacheFileLocation failed = %d
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.ManagedClient.cloudconfigurationd-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.bluetooth.system
+	[Value]
+		[Bool] true
+	[Key] com.apple.managedconfiguration.teslad-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.mobileactivationd.spi
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.aps-connection-initiate
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.configurationprofiles.bootstraptoken.readwrite
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.configurationprofiles.readwrite
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.managedclient.mdmclient-needsauth-private
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.ConfigurationProfilesPrivate
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.storage.ConfigurationProfilesPrivate
+	[Value]
+		[Bool] true

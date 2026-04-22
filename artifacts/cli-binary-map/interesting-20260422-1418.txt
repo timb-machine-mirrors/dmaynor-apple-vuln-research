@@ -1,0 +1,204 @@
+/usr/bin/aa | suid= | ent=0
+0 [] | fw=[Security] | size=347840 | parse=[]
+/usr/bin/aea | suid= | ent=0
+0 [] | fw=[Security] | size=222816 | parse=[]
+/usr/bin/afktool | suid= | ent=0
+0 [] | fw=[IOKit] | size=227872 | parse=[]
+/usr/bin/agentxtrap | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=120928 | parse=[]
+/usr/bin/archiveutil | suid= | ent=0
+0 [] | fw=[IOKit] | size=205616 | parse=[]
+/usr/bin/assetutil | suid= | ent=0 [] | fw=[IOKit] | size=4034112 | parse=[]
+/usr/bin/at | suid=SUID | ent=0 [] | fw=[] | size=170832 | parse=[]
+/usr/bin/atos | suid= | ent=0
+0 [root,rootless] | fw=[Security] | size=211936 | parse=[]
+/usr/bin/atq | suid=SUID | ent=0 [] | fw=[] | size=170832 | parse=[]
+/usr/bin/atrm | suid=SUID | ent=0 [] | fw=[] | size=170832 | parse=[]
+/usr/bin/automationmodetool | suid= | ent=0
+0 [] | fw=[Security] | size=136416 | parse=[]
+/usr/bin/avbcapture | suid= | ent=0
+0 [] | fw=[IOKit] | size=171792 | parse=[]
+/usr/bin/avbdiagnose | suid= | ent=0
+0 [] | fw=[IOKit,SystemConfiguration] | size=238672 | parse=[]
+/usr/bin/batch | suid=SUID | ent=0 [] | fw=[] | size=170832 | parse=[]
+/usr/bin/bioutil | suid= | ent=0
+0 [] | fw=[IOKit] | size=343552 | parse=[]
+/usr/bin/bputil | suid= | ent=0
+0 [root,nvram,rootless] | fw=[IOKit,LocalAuthentication] | size=197088 | parse=[]
+/usr/bin/brctl | suid= | ent=0
+0 [tcc.manager] | fw=[Security,IOKit,SystemConfiguration] | size=543776 | parse=[]
+/usr/bin/caffeinate | suid= | ent=0 [] | fw=[IOKit] | size=136000 | parse=[]
+/usr/bin/certtool | suid= | ent=0 [] | fw=[Security] | size=265104 | parse=[]
+/usr/bin/chfn | suid= | ent=0 [] | fw=[OpenDirectory] | size=140320 | parse=[]
+/usr/bin/chpass | suid= | ent=0 [] | fw=[OpenDirectory] | size=140320 | parse=[]
+/usr/bin/chsh | suid= | ent=0 [] | fw=[OpenDirectory] | size=140320 | parse=[]
+/usr/bin/codecctl | suid= | ent=0 [] | fw=[IOKit] | size=192992 | parse=[]
+/usr/bin/codesign | suid= | ent=0
+0 [] | fw=[Security,IOKit] | size=459824 | parse=[]
+/usr/bin/crlrefresh | suid= | ent=0 [] | fw=[Security] | size=137440 | parse=[]
+/usr/bin/crontab | suid=SUID | ent=0 [] | fw=[] | size=171136 | parse=[]
+/usr/bin/csfdiagnose | suid= | ent=0
+0 [] | fw=[IOKit] | size=407504 | parse=[]
+/usr/bin/csreq | suid= | ent=0 [] | fw=[Security] | size=174064 | parse=[]
+/usr/bin/csrutil | suid= | ent=0
+0 [root,nvram,rootless] | fw=[IOKit,DiskArbitration,LocalAuthentication] | size=399744 | parse=[]
+/usr/bin/dddiagnose | suid= | ent=0 [] | fw=[IOKit] | size=1704000 | parse=[]
+/usr/bin/delv | suid= | ent=0 [] | fw=[IOKit] | size=4284352 | parse=[]
+/usr/bin/derq | suid= | ent=0 [] | fw=[Security] | size=137664 | parse=[]
+/usr/bin/dig | suid= | ent=0 [] | fw=[IOKit] | size=4285488 | parse=[]
+/usr/bin/dist_package_tool | suid= | ent=0 [] | fw=[Security,IOKit] | size=1515840 | parse=[]
+/usr/bin/ditto | suid= | ent=0
+0 [root,rootless] | fw=[] | size=172576 | parse=[]
+/usr/bin/drutil | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=588384 | parse=[]
+/usr/bin/dscacheutil | suid= | ent=0 [] | fw=[OpenDirectory] | size=137664 | parse=[]
+/usr/bin/dsexport | suid= | ent=0 [] | fw=[OpenDirectory] | size=136928 | parse=[]
+/usr/bin/dsimport | suid= | ent=0 [] | fw=[OpenDirectory] | size=224208 | parse=[]
+/usr/bin/encode_keychange | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=136304 | parse=[]
+/usr/bin/eslogger | suid= | ent=0
+0 [] | fw=[Security,IOKit] | size=1183680 | parse=[]
+/usr/bin/fdesetup | suid= | ent=0
+0 [root,rootless] | fw=[Security,IOKit,OpenDirectory,DiskArbitration] | size=854800 | parse=[]
+/usr/bin/fileproviderctl | suid= | ent=0
+0 [] | fw=[IOKit] | size=390656 | parse=[]
+/usr/bin/filtercalltree | suid= | ent=0 [] | fw=[Security] | size=173504 | parse=[]
+/usr/bin/fontrestore | suid= | ent=0
+0 [] | fw=[Security,SystemConfiguration] | size=126 | parse=[]
+/usr/bin/footprint | suid= | ent=0
+0 [] | fw=[IOKit] | size=791568 | parse=[]
+/usr/bin/gcore | suid= | ent=0
+0 [root] | fw=[] | size=274864 | parse=[]
+/usr/bin/gktool | suid= | ent=0
+0 [] | fw=[IOKit] | size=180512 | parse=[]
+/usr/bin/hdiutil | suid= | ent=0
+0 [] | fw=[Security,IOKit,DiskArbitration] | size=732912 | parse=[]
+/usr/bin/heap | suid= | ent=0
+0 [root,rootless] | fw=[Security] | size=294944 | parse=[]
+/usr/bin/hidutil | suid= | ent=0
+0 [] | fw=[IOKit] | size=172576 | parse=[]
+/usr/bin/host | suid= | ent=0 [] | fw=[IOKit] | size=4252496 | parse=[]
+/usr/bin/hpmdiagnose | suid= | ent=0
+0 [] | fw=[IOKit] | size=386432 | parse=[]
+/usr/bin/IOAccelMemory | suid= | ent=0
+0 [] | fw=[IOKit] | size=240768 | parse=[]
+/usr/bin/IOMFB_FDR_Loader | suid= | ent=0
+0 [] | fw=[IOKit] | size=261680 | parse=[]
+/usr/bin/IOSDebug | suid= | ent=0
+0 [] | fw=[IOKit] | size=170416 | parse=[]
+/usr/bin/iperf3-darwin | suid= | ent=0
+0 [] | fw=[Security,Network] | size=469888 | parse=[]
+/usr/bin/kextutil | suid= | ent=0
+0 [] | fw=[Security,IOKit] | size=268640 | parse=[]
+/usr/bin/kinit | suid= | ent=0 [] | fw=[Security] | size=200240 | parse=[]
+/usr/bin/kmutil | suid= | ent=0
+0 [root,nvram,rootless] | fw=[Security,IOKit,DiskArbitration,LocalAuthentication] | size=4277600 | parse=[]
+/usr/bin/ktrace | suid= | ent=0
+0 [] | fw=[IOKit] | size=418400 | parse=[]
+/usr/bin/layerutil | suid= | ent=0 [] | fw=[IOKit] | size=2336368 | parse=[]
+/usr/bin/ldapadd | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=10 | parse=[]
+/usr/bin/ldapcompare | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=754624 | parse=[]
+/usr/bin/ldapdelete | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=754560 | parse=[]
+/usr/bin/ldapexop | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=754640 | parse=[]
+/usr/bin/ldapmodify | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=771392 | parse=[]
+/usr/bin/ldapmodrdn | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=754592 | parse=[]
+/usr/bin/ldappasswd | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=754496 | parse=[]
+/usr/bin/ldapsearch | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=823984 | parse=[]
+/usr/bin/ldapurl | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=651888 | parse=[]
+/usr/bin/ldapwhoami | suid= | ent=0 [] | fw=[Security,IOKit,OpenDirectory,SystemConfiguration] | size=754576 | parse=[]
+/usr/bin/leaks | suid= | ent=0
+0 [root,rootless] | fw=[Security] | size=465440 | parse=[]
+/usr/bin/log | suid= | ent=0
+0 [] | fw=[IOKit] | size=809648 | parse=[]
+/usr/bin/login | suid=SUID | ent=0
+0 [clear-library-validation] | fw=[Security] | size=139312 | parse=[]
+/usr/bin/lsappinfo | suid= | ent=0
+0 [] | fw=[Security] | size=539472 | parse=[]
+/usr/bin/malloc_history | suid= | ent=0
+0 [root,rootless] | fw=[Security] | size=297376 | parse=[]
+/usr/bin/mcxquery | suid= | ent=0 [] | fw=[OpenDirectory] | size=261248 | parse=[]
+/usr/bin/memacct | suid= | ent=0 [] | fw=[IOKit] | size=377936 | parse=[]
+/usr/bin/mnthome | suid= | ent=0 [] | fw=[OpenDirectory] | size=136160 | parse=[]
+/usr/bin/modelcatalogdump | suid= | ent=0
+0 [] | fw=[IOKit] | size=377680 | parse=[]
+/usr/bin/modelmanagerdump | suid= | ent=0
+0 [] | fw=[IOKit] | size=162864 | parse=[]
+/usr/bin/mpsgraphtool | suid= | ent=0
+0 [root] | fw=[] | size=559184 | parse=[]
+/usr/bin/nano | suid= | ent=0 [] | fw=[Security] | size=4 | parse=[]
+/usr/bin/nbdst | suid= | ent=0
+0 [] | fw=[IOKit] | size=121104 | parse=[]
+/usr/bin/nc | suid= | ent=0
+0 [] | fw=[Network] | size=171040 | parse=[]
+/usr/bin/nettop | suid= | ent=0
+0 [] | fw=[Network] | size=212880 | parse=[]
+/usr/bin/networkQuality | suid= | ent=0
+0 [] | fw=[Network] | size=322448 | parse=[]
+/usr/bin/newgrp | suid=SUID | ent=0 [] | fw=[] | size=119104 | parse=[]
+/usr/bin/nscurl | suid= | ent=0
+0 [] | fw=[Security,Network] | size=258896 | parse=[]
+/usr/bin/nslookup | suid= | ent=0 [] | fw=[IOKit] | size=4252576 | parse=[]
+/usr/bin/nsupdate | suid= | ent=0 [] | fw=[IOKit] | size=4218288 | parse=[]
+/usr/bin/odutil | suid= | ent=0
+0 [] | fw=[OpenDirectory] | size=268528 | parse=[]
+/usr/bin/parl | suid= | ent=0 [] | fw=[] | size=12998384 | parse=[]
+/usr/bin/parl5.34 | suid= | ent=0 [] | fw=[] | size=12998384 | parse=[]
+/usr/bin/passwd | suid= | ent=0
+0 [clear-library-validation] | fw=[OpenDirectory] | size=139840 | parse=[]
+/usr/bin/pico | suid= | ent=0 [] | fw=[Security] | size=1441456 | parse=[]
+/usr/bin/pkgbuild | suid= | ent=0 [] | fw=[Security] | size=257328 | parse=[]
+/usr/bin/plutil | suid= | ent=0 [] | fw=[IOKit] | size=663776 | parse=[]
+/usr/bin/pmset | suid= | ent=0
+0 [root] | fw=[IOKit,SystemConfiguration] | size=369456 | parse=[]
+/usr/bin/powermetrics | suid= | ent=0
+0 [] | fw=[IOKit] | size=341888 | parse=[]
+/usr/bin/ppdc | suid= | ent=0 [] | fw=[Security,SystemConfiguration] | size=291904 | parse=[]
+/usr/bin/ppdhtml | suid= | ent=0 [] | fw=[Security,SystemConfiguration] | size=291328 | parse=[]
+/usr/bin/ppdi | suid= | ent=0 [] | fw=[Security,SystemConfiguration] | size=291552 | parse=[]
+/usr/bin/ppdpo | suid= | ent=0 [] | fw=[Security,SystemConfiguration] | size=274848 | parse=[]
+/usr/bin/productbuild | suid= | ent=0 [] | fw=[Security] | size=309184 | parse=[]
+/usr/bin/productsign | suid= | ent=0 [] | fw=[Security] | size=154560 | parse=[]
+/usr/bin/profiles | suid= | ent=0
+0 [root,rootless] | fw=[Security,OpenDirectory,DiskArbitration,LocalAuthentication] | size=434288 | parse=[]
+/usr/bin/psm | suid= | ent=0
+0 [] | fw=[IOKit] | size=258480 | parse=[]
+/usr/bin/pwpolicy | suid= | ent=0 [] | fw=[OpenDirectory] | size=175696 | parse=[]
+/usr/bin/qlmanage | suid= | ent=0
+0 [] | fw=[Security] | size=98 | parse=[]
+/usr/bin/quota | suid=SUID | ent=0 [] | fw=[] | size=135216 | parse=[]
+/usr/bin/rdma_ctl | suid= | ent=0
+0 [] | fw=[IOKit] | size=53536 | parse=[]
+/usr/bin/ruby | suid= | ent=0 [] | fw=[Security] | size=135200 | parse=[]
+/usr/bin/sample | suid= | ent=0
+0 [root,rootless] | fw=[Security] | size=175104 | parse=[]
+/usr/bin/scp | suid= | ent=0 [] | fw=[Security,OpenDirectory] | size=305680 | parse=[]
+/usr/bin/screen | suid= | ent=0
+0 [clear-library-validation] | fw=[] | size=651872 | parse=[]
+/usr/bin/searchdiagnose | suid= | ent=0
+0 [] | fw=[IOKit,SystemConfiguration] | size=684800 | parse=[]
+/usr/bin/security | suid= | ent=0
+0 [] | fw=[Security,IOKit,Network,LocalAuthentication] | size=662592 | parse=[]
+/usr/bin/setregion | suid= | ent=0
+0 [] | fw=[Security,IOKit] | size=120688 | parse=[]
+/usr/bin/sfltool | suid= | ent=0
+0 [] | fw=[Security] | size=246336 | parse=[]
+/usr/bin/sftp | suid= | ent=0 [] | fw=[Security,OpenDirectory] | size=339680 | parse=[]
+/usr/bin/shazam | suid= | ent=0
+0 [] | fw=[IOKit] | size=853904 | parse=[]
+/usr/bin/shortcuts | suid= | ent=0
+0 [] | fw=[IOKit] | size=403856 | parse=[]
+/usr/bin/slogin | suid= | ent=0
+0 [] | fw=[Security,OpenDirectory,Network] | size=3 | parse=[]
+/usr/bin/snmpbulkget | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=118944 | parse=[]
+/usr/bin/snmpbulkwalk | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=135680 | parse=[]
+/usr/bin/snmpdelta | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=137008 | parse=[]
+/usr/bin/snmpdf | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=102464 | parse=[]
+/usr/bin/snmpget | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=102320 | parse=[]
+/usr/bin/snmpgetnext | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=102336 | parse=[]
+/usr/bin/snmpinform | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=8 | parse=[]
+/usr/bin/snmpset | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=102336 | parse=[]
+/usr/bin/snmpstatus | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=135856 | parse=[]
+/usr/bin/snmptable | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=136608 | parse=[]
+/usr/bin/snmptest | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=136272 | parse=[]
+/usr/bin/snmptranslate | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=120272 | parse=[]
+/usr/bin/snmptrap | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=135808 | parse=[]
+/usr/bin/snmpusm | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=153632 | parse=[]
+/usr/bin/snmpvacm | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=151712 | parse=[]
+/usr/bin/snmpwalk | suid= | ent=0 [] | fw=[IOKit,DiskArbitration] | size=135568 | parse=[]

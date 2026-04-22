@@ -1,0 +1,219 @@
+=== Linked Libraries ===
+/usr/bin/ldapurl:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/HeimODAdmin.framework/Versions/A/HeimODAdmin (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/PasswordServer.framework/Versions/A/PasswordServer (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/AccountPolicy.framework/Versions/A/AccountPolicy (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libsasl2.2.dylib (compatibility version 3.0.0, current version 3.15.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+option -H incompatible with previous options
+URI already provided
+option -%c incompatible with -H
+scheme already provided
+host already provided
+port already provided
+unable to parse port "%s"
+base already provided
+attrs already provided
+unable to parse attrs list "%s"
+scope already provided
+unable to parse scope "%s"
+filter already provided
+usage: %s [options]
+ldapurl
+generates RFC 4516 LDAP URL with extensions
+URL options:
+  -a attrs   comma separated list of attributes
+  -b base    (RFC 4514 LDAP DN)
+  -E ext     (format: "ext=value"; multiple occurrences allowed)
+  -f filter  (RFC 4515 LDAP filter)
+  -h host    
+  -p port    (default: 389 for ldap, 636 for ldaps)
+  -s scope   (RFC 4511 searchScope and extensions)
+  -S scheme  (RFC 4516 LDAP URL scheme and extensions)
+unable to parse URI "%s"
+scheme: %s
+host: %s
+port: %d
+selector: %s
+scope: %s
+filter: %s
+extension: %s
+ldap
+ldaps
+unable to generate URI
+lutil_atoix
+utils.c
+s != NULL
+v != NULL
+lutil_atoux
+lutil_atolx
+lutil_atoulx
+lutil_atollx
+lutil_atoullx
+lutil_snprintf
+buf != NULL
+bufsize > 0
+fmt != NULL
+ldap_open(%s, %d)
+ldap_open: %s
+succeeded
+failed
+ldap_create
+tcp_
+udp_
+ipc_
+ldap_
+ldap_int_open_connection
+int_
+ldap_dup
+ldap_result
+result.c
+ld != NULL
+result != NULL
+ldap_result ld %p msgid %d
+ldap_msgtype
+lm != NULL
+ldap_msgid
+bind
+compare
+delete
+extended-result
+intermediate
+modify
+rename
+search-entry
+search-reference
+search-result
+unknown
+ldap_msgfree
+ldap_msgdelete
+ldap_msgdelete ld=%p msgid=%d
+wait4msg ld %p msgid %d (infinite timeout)
+wait4msg ld %p msgid %d (timeout %ld usec)
+wait4msg continue ld %p msgid %d all %d
+ldap_int_select returned -1: errno %d
+wait4msg ld %p %ld s %ld us to go
+ldap_chkResponseList ld %p msgid %d all %d
+ldap_chkResponseList msg abandoned, msgid %d
+ldap_chkResponseList returns ld %p NULL
+ldap_chkResponseList returns ld %p msgid %d, type 0x%02lu
+ldap_abandoned
+msgid >= 0
+ldap_mark_abandoned
+try_read1msg
+read1msg: ld %p msgid %d all %d
+LBER_VALID (ber)
+ber_get_next failed.
+abandoned/discarded ld %p msgid %d message type %s
+no request for response on ld %p msgid %d message type %s (tossing)
+read1msg: ld %p msgid %d message type %s
+read1msg:  search ref chased, mark request chasing refs, id = %d
+{eAA
+read1msg: referral decode error, mark request completed, ld %p msgid %d
+read1msg: referral %s chased, mark request completed, ld %p msgid %d
+read1msg:  V2 referral chased, mark request completed, id = %d
+read1msg: ld %p %d new referrals
+read1msg:  mark request completed, ld %p msgid %d
+request done: ld %p msgid %d
+res_errno: %d, res_error: <%s>, res_matched: <%s>
+!BER_BVISEMPTY( &resoid )
+adding response ld %p msgid %d type %ld:
+merged parent (id %d) error info:  
+result errno %d, error <%s>, matched <%s>
+{it{ess}}
+ldap_err2string
+Success
+Operations error
+Protocol error
+Time limit exceeded
+Size limit exceeded
+Compare False
+Compare True
+Authentication method not supported
+Strong(er) authentication required
+Referral
+Administrative limit exceeded
+Critical extension is unavailable
+Confidentiality required
+SASL bind in progress
+No such attribute
+Undefined attribute type
+Inappropriate matching
+Constraint violation
+Type or value exists
+Invalid syntax
+No such object
+Alias problem
+Invalid DN syntax
+Alias dereferencing problem
+Inappropriate authentication
+Invalid credentials
+Insufficient access
+Server is busy
+Server is unavailable
+Server is unwilling to perform
+Loop detected
+Naming violation
+Object class violation
+Operation not allowed on non-leaf
+Operation not allowed on RDN
+Already exists
+Cannot modify object class
+Operation affects multiple DSAs
+Virtual List View error
+Other (e.g., implementation specific) error
+Partial results and referral received
+Entry is a leaf
+Results too large
+Cancelled
+No Operation to Cancel
+Too Late to Cancel
+Cannot Cancel
+Assertion Failed
+Assertion Failed (X)
+Proxied Authorization Denied
+Proxy Authorization Failure (X)
+Content Sync Refresh Required
+Content Sync Refresh Required (X)
+No Operation (X)
+LCUP Resources Exhausted
+LCUP Security Violation
+LCUP Invalid Data
+LCUP Unsupported Scheme
+LCUP Reload Required
+Can't contact LDAP server
+Local error
+Encoding error
+Decoding error
+Timed out
+Unknown authentication method
+Bad search filter
+User cancelled operation
+Bad parameter to an ldap routine
+Out of memory
+Connect error
+Not Supported
+Control not found
+No results returned
+More results to return
+Client Loop
+Referral Limit Exceeded
+Unknown API error
+Unknown (extension) error
+Unknown (private extension) error
+Unknown error
+ldap_perror
+error.c
+LDAP_VALID( ld )
+
+=== Entitlements ===

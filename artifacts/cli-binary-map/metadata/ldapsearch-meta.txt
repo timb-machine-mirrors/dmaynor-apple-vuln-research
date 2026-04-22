@@ -1,0 +1,219 @@
+=== Linked Libraries ===
+/usr/bin/ldapsearch:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/HeimODAdmin.framework/Versions/A/HeimODAdmin (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/PasswordServer.framework/Versions/A/PasswordServer (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/AccountPolicy.framework/Versions/A/AccountPolicy (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libsasl2.2.dylib (compatibility version 3.0.0, current version 3.15.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+usage: %s [options] [filter [attributes...]]
+where:
+  filter
+RFC 4515 compliant LDAP search filter
+  attributes
+whitespace-separated list of attribute descriptions
+    which may include:
+      1.1   no attributes
+      *     all user attributes
+      +     all operational attributes
+Search options:
+  -a deref   one of never (default), always, search, or find
+  -A         retrieve attribute names only (no values)
+  -b basedn  base dn for search
+  -c         continuous operation mode (do not stop on errors)
+  -E [!]<ext>[=<extparam>] search extensions (! indicates criticality)
+             [!]domainScope              (domain scope)
+             !dontUseCopy                (Don't Use Copy)
+             [!]mv=<filter>              (RFC 3876 matched values filter)
+             [!]pr=<size>[/prompt|noprompt] (RFC 2696 paged results/prompt)
+             [!]sss=[-]<attr[:OID]>[/[-]<attr[:OID]>...]
+                                         (RFC 2891 server side sorting)
+             [!]subentries[=true|false]  (RFC 3672 subentries)
+             [!]sync=ro[/<cookie>]       (RFC 4533 LDAP Sync refreshOnly)
+                     rp[/<cookie>][/<slimit>] (refreshAndPersist)
+             [!]vlv=<before>/<after>(/<offset>/<count>|:<value>)
+                                         (ldapv3-vlv-09 virtual list views)
+             [!]deref=derefAttr:attr[,...][;derefAttr:attr[,...][;...]]
+             [!]<oid>[=:<b64value>] (generic control; no response handling)
+  -f file    read operations from `file'
+  -F prefix  URL prefix for files (default: %s)
+  -l limit   time limit (in seconds, or "none" or "max") for search
+  -L         print responses in LDIFv1 format
+  -LL        print responses in LDIF format without comments
+  -LLL       print responses in LDIF format without comments
+             and version
+  -M         enable Manage DSA IT control (-MM to make critical)
+  -P version protocol version (default: 3)
+  -s scope   one of base, one, sub or children (search scope)
+  -S attr    sort the results by attribute `attr'
+  -t         write binary values to files in temporary directory
+  -tt        write all values to files in temporary directory
+  -T path    write files to directory specified by path (default: %s)
+  -u         include User Friendly entry names in the output
+  -z limit   size limit (in entries, or "none" or "max") for search
+never
+search
+find
+always
+alias deref should be never, search, find, or always
+%s: -E incompatible with LDAPv%d
+ValuesReturnFilter previously specified
+missing filter in ValuesReturnFilter control
+PagedResultsControl previously specified
+PagedResultsControl incompatible with VLV
+prompt
+noprompt
+Invalid value for PagedResultsControl, %s/%s.
+Invalid value for PagedResultsControl, %s.
+Invalid value for PagedResultsControl.
+dontUseCopy
+dontUseCopy control previously specified
+dontUseCopy: no control value expected
+dontUseCopy: critical flag required
+domainScope
+domainScope control previously specified
+domainScope: no control value expected
+server side sorting control previously specified
+missing specification of sss control
+server side sorting control value "%s" invalid
+subentries
+subentries control previously specified
+true
+false
+subentries control value "%s" invalid
+sync
+sync control previously specified
+missing specification of sync control
+Unable to parse sync control value "%s"
+sync control value "%s" invalid
+virtual list view control previously specified
+missing specification of vlv control
+deref
+deref specs "%s" invalid
+malloc
+unable to parse %s control value
+Invalid search extension name: %s
+none
+Unable to parse time limit "%s"
+%s: invalid timelimit (%d) specified
+base
+subordinate
+children
+scope should be base, one, or sub
+Unable to parse size limit "%s"
+%s: invalid sizelimit (%d) specified
+ldapsearch
+TMPDIR
+TEMP
+/var/tmp/
+file:///%s/
+VLV control requires server side sort control
+(objectclass=*)
+Bad filter pattern "%s"
+Subentries control encoding error!
+ldap sync control encoding error!
+Bad ValuesReturnFilter: %s
+main
+ldapsearch.c
+ds != NULL
+filter%s: %s
+requesting: 
+ pattern
+All userApplication attributes
+version: %d
+# LDAPv%d
+# base <%s>%s with scope %s
+ (default)
+baseObject
+oneLevel
+subtree
+# filter%s: %s
+# requesting: 
+# with manageDSAit %scontrol
+critical 
+# with noop %scontrol
+# with subentries %scontrol: %s
+# with valuesReturnFilter %scontrol: %s
+# with pagedResults %scontrol: size=%d
+# with server side sorting %scontrol
+# with virtual list view %scontrol: %d/%d
+# with dereference %scontrol
+Press [size] Enter for the next {%d|size} entries.
+VLV control value "%s" invalid
+unable to make room for control; out of memory?
+Could not set LDAP_OPT_DEREF %d
+Bad filter pattern: "%s"
+filter: %s
+# filter: %s
+ldap_search_ext
+cancel_msgid = %d
+# numResponses: %d
+# numEntries: %d
+# numExtended: %d
+# numPartial: %d
+# numReferences: %d
+ldap_result
+ldap_results_async: ldap_pvt_thread_mutex_init failed
+ldap_results_async: ldap_pvt_thread_cond_init failed
+ldap_results_async_callback
+print_entry: %d
+ldap_get_entry_controls
+%s/ldapsearch-%s-XXXXXX
+ldap_parse_reference
+ldap_parse_extended_result
+extended
+data
+ldap_parse_result
+result: %d %s
+matchedDN
+Matched DN: %s
+text
+Additional information: %s
+Referral: %s
+ldap_parse_intermediate
+partial
+# extended LDIF
+Press [before/after(/offset/count|:value)] Enter for the next window.
+# search reference
+# extended result response
+# search result
+# extended partial response
+SyncInfo Received
+Cancelled 
+  -d level   set LDAP debugging level to `level'
+  -D binddn  bind DN
+  -e [!]<ext>[=<extparam>] general extensions (! indicates criticality)
+             [!]assert=<filter>     (RFC 4528; a RFC 4515 Filter string)
+             [!]authzid=<authzid>   (RFC 4370; "dn:<dn>" or "u:<user>")
+             [!]chaining[=<resolveBehavior>[/<continuationBehavior>]]
+                     one of "chainingPreferred", "chainingRequired",
+                     "referralsPreferred", "referralsRequired"
+             [!]manageDSAit         (RFC 3296)
+             [!]noop
+             ppolicy
+             [!]postread[=<attrs>]  (RFC 4527; comma-separated attr list)
+             [!]preread[=<attrs>]   (RFC 4527; comma-separated attr list)
+             [!]relax
+             [!]sessiontracking
+             abandon, cancel, ignore (SIGINT sends abandon/cancel,
+             or ignores response; if critical, doesn't wait for SIGINT.
+             not really controls)
+  -h host    LDAP server
+  -H URI     LDAP Uniform Resource Identifier(s)
+  -I         use SASL Interactive mode
+  -n         show what would be done but don't actually do it
+  -N         do not use reverse DNS to canonicalize SASL host name
+  -O props   SASL security properties
+  -o <opt>[=<optparam] general options
+             nettimeout=<timeout> (in seconds, or "none" or "max")
+
+=== Entitlements ===

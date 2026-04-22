@@ -1,0 +1,219 @@
+=== Linked Libraries ===
+/usr/bin/kextutil:
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/KernelManagement.framework/Versions/A/KernelManagement (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Memory allocation failure.
+LIBTRACE_DRIVERKIT
+HardResourceLimits
+Core
+SoftResourceLimits
+Call to isDextAllowed, stub returning true
+(unknown)
+No kernel extensions found.
+a:Ab:cd:DehiIk:lmnp:qr:s:tvxzZ
+Warning: multiple use of -%s (-%c); using last.
+kernel
+String/URL conversion failure.
+Warning: multiple use of -%s (-%c) or -%s (-%c); using last.
+interactive
+interactive-all
+Warning: multiple use of -%s (-%c); using last
+symbols
+Address format is <bundle-id@address>, with nonzero hexadecimal address.
+Warning: multiple addresses specified for %s; using last.
+Warning: multiple use of -%s; using last.
+arch
+Unknown architecture %s.
+kext
+Only one of -%s (-%c), -%s (-%c), or -%s (-%c) is allowed;
+-%s (-%c) and -%s (-%c) imply -%s (-%c).
+load-only
+match-only
+no-load
+address
+use-load-addresses
+Use interactive modes only when loading or matching.
+Don't use -%s (-%c) when loading, or with -%s (-%c).
+-%s (-%c) is allowed only when not loading or sending personalities.
+no-authentication
+Use -%s (-%c) only with -%s (-%c) or %s (-%c), and not with -%s (-%c).
+no-resolve-dependencies
+No kernel extensions specified; name kernel extension bundles
+    following options, or use -%s (-%c) and -%s (-%c).
+bundle-id
+You must be running as root to load kexts or send personalities into the kernel.
+Specified architecture %s does not match running kernel architecture %s.
+Notice: Using running kernel architecture %s to generate symbols.
+Notice: system is in safe boot mode; kernel may refuse loads.
+No kexts to search for bundle IDs; -%s (-%c) requires kexts or repository directories be named by path.
+/System/Library/Kernels/kernel
+.development
+Defaulting to kernel file '%s'
+Can't read kernel file '%s'
+Looking up extension with URL %s.
+Looking up extension with identifier %s.
+Can't find extension with identifier %s.
+Found %s for identifier %s.
+Failed to read load info for kexts - %s.
+%s could not be staged, failing.
+Excluded Kext Notification
+%s is in exclude list; omitting.
+ERROR: authentication checks failed for %s, will not load
+Authentication checks failed in dependencies for kext load request.
+Failed to reread load info after loading %s - %s.
+%s%s is not eligible for loading during safe boot.
+Notice: 
+Notice: %s has debug properties set.
+Kext failed to stage properly: %s:
+Skipping staging and system policy checks because not running as root, expect staging errors.
+Code Signing Failure: %s
+not code signed
+code signature is invalid
+Diagnostics for %s:
+%s appears to be loadable (%sincluding linkage for on-disk libraries).
+not 
+Load %s and its dependencies into the kernel
+Not loading %s.
+Failed to read response.
+Loading %s.
+%s successfully loaded (or already loaded).
+Failed to load %s - %s.
+Check library declarations for your kext with kextlibs(8).
+%s is a kernel component; no symbols to generate.
+%s is a an interface kext; no symbols to generate.
+%s is a user extension; no symbols to generate.
+%s does not contain code for %sarchitecture%s%s.
+this computer's 
+Can't resolve dependencies for %s.
+Enter the hexadecimal load addresses for these extensions
+(press Return to skip symbol generation for an extension):
+user canceled address input; exiting
+%s is the main extension; really skip
+input address %s is too large; try again
+no address found in input '%s'; try again
+invalid address %s
+input '%s' not a plain hexadecimal address; try again
+Can't get dependency list for %s.
+Internal error - empty load list.
+%s and its dependencies are now loaded, and started as listed below. You can now return to the debugger to set breakpoints before starting any kexts that need to be started.
+interface, not startable
+user extension, already started
+no executable, not startable
+already started
+not started
+Failed to read load info after starting - %s.
+Unloading kext %s after failing to start/send personalities.
+Failed to unload kext %s after failing to start/send personalities - %s.
+%s unloaded.
+%s is unexpectedly not loaded after loading!
+Start %s
+Not starting %s.
+Starting all kexts just loaded.
+Error: couldn't read response.
+%s failed to start - %s.
+%s started.
+IOKitPersonalities
+%s has no personalities to send.
+Send personalities for %s
+Not sending personalities for %s.
+Sending personalities for all kexts just loaded.
+Send personality %s
+Sending all personalities for %s.
+Sending personalities of %s to the IOCatalogue.
+Failed to send personalities for %s - %s.
+Personalities sent for %s.
+com.apple.KernelExtensionServer
+Can't contact kextd (continuing anyway) - %s.
+Can't allocate kext loading serialization mach port.
+Can't acquire kextload serialization lock; aborting.
+Kext loading serialization lock busy; sleeping (%d retries left).
+usage: %s [options] [--] [kext] ...
+use %s -%s for an explanation of each option
+help
+kext: a kext bundle to load or examine
+-%s <bundle_id> (-%c):
+        load/use the kext whose CFBundleIdentifier is <bundle_id>
+-%s <personality> (-%c):
+        send the named personality to the catalog
+personality
+-%s <kext> (-%c):
+        consider <kext> as a candidate dependency
+dependency
+-%s <directory> (-%c):
+        look in <directory> for kexts
+repository
+        don't use repository caches; scan repository folders
+no-caches
+        don't check for loaded kexts when resolving dependencies (deprecated)
+no-loaded-check
+        don't use system extension folders
+no-system-extensions
+        interactive mode
+        interactive mode for extension and all its dependencies
+        load & start only; don't start matching
+        start matching only, by sending personalities; don't load executable
+        neither load nor start matching
+-%s <directory> (-%c):
+        write symbol files into <directory>
+-%s <archname>:
+        use architecture <archnaem>
+-%s <kext_id@address> (-%c):
+        <kext_id> is loaded at address (for symbol generation)
+        get load addresses for kexts from what's loaded (for symbol generation)
+-%s <kernelFile> (-%c):
+        link against <kernelFile> (default is /System/Library/Kernels/kernel)
+        quiet mode: print no informational or error messages
+quiet
+-%s [ 0-6 | 0x<flags> ] (-%c):
+        verbose mode; print info about analysis & loading
+verbose
+        perform all diagnostic tests and print a report on each kext
+print-diagnostics
+        simulate safe boot mode for diagnostic tests
+safe-boot
+        don't authenticate kexts (for use during development)
+        don't check dependencies when diagnosing with
+-%s (-%c): print this message and exit
+--: end of options
+KernelExtensionManagement
+Error deleting old bundle while staging: %@
+Error copying bundle during staging: %d
+Error creating directory during staging: %@
+Error renaming bundle during staging: %@
+Error renaming bundle, result ended up in %@. Deleting.
+Bundle (%@) failed to validate, deleting: %@
+Basic validation of bundle failed (%d): %@
+Unable to create adhoc cdhashfor bundle: %@
+Failed to copy signing information (%d): %@
+/Library/StagedExtensions
+/private/var/db/KernelExtensionManagement/Staging
+Unable to stage kext (%s) to secure location.
+Unable to read extensions from URLs: %@
+Unable to create SecCode (%d): %@
+anchor apple or (anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[field.1.2.840.113635.100.6.1.18] and certificate leaf[subject.OU] = "6KR3T733EC")
+Error creating requirement: %d
+GPU Bundle failed validity check (%d): %@
+Could not create kext to validate: %@
+Kext with invalid signature (%d) allowed: %@
+Kext with invalid signature (%d) denied: %@
+tmp.XXXXXX
+Error opening staging root: %d
+Error making temporary directory: %d
+/private/var/db/KernelExtensionManagement
+Error creating new protected root: %d
+Error creating staging directory: %d
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.kernel.get-kext-info
+	[Value]
+		[Bool] true

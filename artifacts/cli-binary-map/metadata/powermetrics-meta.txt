@@ -1,0 +1,221 @@
+=== Linked Libraries ===
+/usr/bin/powermetrics:
+	/usr/lib/libIOReport.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/usr/lib/libpmsample.dylib (compatibility version 1.0.0, current version 2.0.0)
+	/usr/lib/libpmenergy.dylib (compatibility version 1.0.0, current version 2.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@Usage: %s [-i sample_interval] [-r order] [-t wakeup_cost]
+  Gather and display CPU usage statistics (divided into time spent in
+  user mode and supervisor mode), timer and interrupt wakeup frequency
+  (total and, for near-idle workloads, those that resulted in package
+  C-state exits), and on supported platforms, interrupt frequencies
+  (categorized by CPU number), package C-state statistics (an indication
+  of the time the core complex + integrated graphics, if any, were in
+  low-power idle states), CPU frequency distribution during the sample.
+  The tool may also display estimated power consumed by various SoC subsystems,
+  such as CPU, GPU, ANE (Apple Neural Engine). 
+  Note: Average power values reported by powermetrics are estimated and may be 
+  inaccurate - hence they should not be used for any comparison between devices,
+  but can be used to help optimize apps for energy efficiency.
+The following command-line options are supported:
+    -h | --help                  show this message
+    -A | --show-all              Enables all samplers and displays all the
+                                 available information for each sampler.
+    -a | --poweravg <N>          display poweravg every N samples (0=disabled) [default: 10]
+    -b | --buffer-size <size>    set output buffer size (0=none, 1=line)
+    -f | --format <format>       display data in specified format [default: text]
+    -i | --sample-rate <N>       sample every N ms (0=disabled) [default: 5000ms]
+    -n | --sample-count <N>      obtain N periodic samples (-1=infinite) [default: -1]
+    -o | --output-file <file>    output to file [default: stdout]
+    -r | --order <method>        order process list using specified method [default: composite]
+    -s | --samplers <samplers>   comma separated list of samplers and sampler groups
+    -t | --wakeup-cost <N>       assume package idle wakeups have a CPU time
+                                 cost of N us when using hybrid sort orders
+                                 using idle wakeups with time-based metrics
+    --show-initial-usage         print initial sample for entire uptime
+    --show-usage-summary         print final usage summary when exiting
+    --show-extra-power-info      unsupported power info (may change between releases)
+    --show-pstates               show pstate distribution (XCPM only)
+    --show-plimits               cpu limiting information
+    --show-cpu-qos               show per cpu QOS breakdowns
+    --show-cpu-scalability       show per cpu workload scalability
+    --show-hwp-capability        show per cpu-thread HWP estimated efficient and guarateed frequencies (instantaneous)
+    --show-process-coalition     group processes by coalitions and show per coalition information
+    --show-process-wait-times    show per-process sfi wait time info
+    --show-process-qos-tiers     show per-process QOS latency and throughput tiers
+    --show-process-io            show per-process io information
+    --show-process-gpu           show per-process gpu time
+    --show-process-netstats      show per-process network information
+    --show-process-qos           show QOS times aggregated by process
+    --show-process-amp           show per-process AMP information
+    --show-process-ipc           show per-process ipc, use with --show-process-amp to show cluster stats
+    --show-process-energy        show per-process energy impact number
+                                 This implicitly enables sampling of all the
+                                 above per-process statistics.
+    --show-process-samp-norm     show CPU time normailzed by the sample window.
+    --handle-invalid-values      powermetrics will output invalid=true rather
+                                 than abort when it sees invalid values.
+    --hide-cpu-duty-cycle        hide CPU duty cycle data
+    --unhide-info <samplers>     comma separated list of samplers to unhide (backwards compatibility)
+The following sort orders are supported by --order:
+    pid         process identifier
+    wakeups     total package idle wakeups         (alias: -W)
+    cputime     total CPU time used                (alias: -C)
+    composite   weighted hybrid of package idle
+                wakeups and CPU time used          (alias: -O)
+The following output formats are supported by --format:
+    text        human-readable text output
+    plist       machine-readable property list, NUL-separated
+This tool also implements special behavior upon receipt of certain signals
+to aid with the automated collection of data:
+    SIGINFO                 take an immediate sample
+    SIGIO                   flush any buffered output
+    SIGINT/SIGTERM/SIGHUP   stop sampling and exit
+ha:b:f:i:n:o:r:s:t:xAWCOU:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+</dict>
+</plist>
+Cluster
+?fffff
+Ahw.optional.sse4_2
+&apos;
+&quot;
+&amp;
+gpu_power
+gpu power and frequency info
+GPU Stats
+GPU Performance States
+GPU Boost Controller Performance States
+GPU Software Performance States
+Energy Model
+i16@?0^{__CFDictionary=}8
+BSTGPUPH
+GPU_SW
+GPU Energy
+voltage-states9
+**** GPU usage ****
+GPU HW active frequency: %0.0f MHz
+GPU HW active residency: %6.2f%% (
+<key>gpu</key>
+<dict>
+<key>freq_hz</key><real>%g</real>
+<key>idle_ns</key><integer>%llu</integer>
+<key>idle_ratio</key><real>%g</real>
+<key>dvfm_states</key>
+<array>
+%0.0f MHz: %s%%%s
+<dict>
+<key>freq</key><integer>%0.0f</integer>
+<key>used_ns</key><integer>%llu</integer>
+<key>used_ratio</key><real>%g</real>
+</dict>
+</array>
+GPU SW requested state: (
+<key>sw_requested_state</key>
+<array>
+<dict>
+<key>sw_req_state</key><string>%s</string>
+<key>used_ns</key><integer>%llu</integer>
+<key>used_ratio</key><real>%g</real>
+</dict>
+GPU SW state: (
+<key>sw_state</key>
+<array>
+<dict>
+<key>sw_state</key><string>%s</string>
+<key>used_ns</key><integer>%llu</integer>
+<key>used_ratio</key><real>%g</real>
+</dict>
+GPU idle residency: %6.2f%%
+GPU Power: %0.0f mW
+<key>gpu_energy</key><integer>%llu</integer>
+</dict>
+thermal
+thermal pressure notifications
+**** Thermal pressure ****
+Current pressure level: %s
+<key>thermal_pressure</key><string>%s</string>
+Nominal
+Moderate
+Heavy
+Sleeping
+Trapping
+Undefined
+int_sources
+interrupt sources information
+Interrupt Statistics (by index)
+IOReportCopyChannelsForDriver() failed
+No channels found!
+**** Interrupt Sources ****
+<key>interrupt_sources</key>
+<dict>
+display_interrupt_sources_stats_block_invoke
+interrupt_sources.c
+driver
+channel
+<key>%s %s</key>
+<integer>%llu</integer>
+<key>%s %s rate</key>
+<real>%g</real>
+SFI_CLASS_DARWIN_BG
+SFI_CLASS_APP_NAP
+SFI_CLASS_OPTED_OUT
+SFI_CLASS_UTILITY
+selective forced idle information
+**** Selective Forced Idle ****
+Selective Forced Idle window:     %lluus
+<key>sfi</key>
+<dict>
+<key>window_size_us</key><integer>%llu</integer>
+<key>sfi_classes</key>
+<dict>
+%33s off-time: %lluus (%.2f%%)
+<key>%s</key><integer>%llu</integer>
+</dict>
+</dict>
+Failed to get SFI window
+Failed to get SFI class: %s
+ane_power
+dedicated rail ane power and frequency info
+DIE_%u_
+ANE%u
+%sANE%u
+ANE%u_%u
+SoC Stats
+Performance States
+Cluster Power States
+voltage-states8
+IODeviceTree:/arm-io/ane%u
+ane-id
+init_ane
+ane_power.c
+ane->ane_id <= MAX_ANE_ID
+die-id
+die-ane-id
+**** ANE usage ****
+<key>ane</key>
+<array>
+ANE %u SW frequency: %0.0f MHz
+ANE %u SW active residency: %6.2f%% (
+<dict>
+<key>ane-id</key><integer>%u</integer>
+<key>die-id</key><integer>%u</integer>
+<key>die-ane-id</key><integer>%u</integer>
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.applegraphicsdevicecontrol
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.inspect
+	[Value]
+		[Bool] true

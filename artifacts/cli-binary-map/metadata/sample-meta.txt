@@ -1,0 +1,240 @@
+=== Linked Libraries ===
+/usr/bin/sample:
+	/usr/lib/libxcselect.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication (compatibility version 1.0.0, current version 64575.51.1)
+	/System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication (compatibility version 1.0.0, current version 64575.69.1)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:sample  PROJECT:SamplingTools-64575.37.1
+<pid | partial-process-name> [duration [samplingInterval]] [options...]
+       sample <memgraph>
+Specify the duration in seconds;  the default is %d seconds.
+Specify the samplingInterval in milliseconds;  the default is %d millisecond.
+options: [-wait] [-mayDie] [-fullPaths] [-e] [-file <filename>]
+wait
+wait until the process named (usually by partial name) exists, then start sampling
+mayDie
+reads symbol information right away
+fullPaths
+show full paths to source files if debug info is available
+open the output in TextEdit
+stdoutOnly
+bySymbol
+debugElidingRecursion
+nodsyms
+file
+filename
+specifies where results should be written
+v24@?0@"NSString"8^@16
+noSwiftAsync
+just collect regular backtraces, not Swift Async extended backtraces
+debug
+Memgraph cannot be passed with additional options or duration
+Invalid sampling interval (milliseconds): %@
+sampling all threads of all processes, once
+Waiting for '%s' to appear...  
+%s appeared.
+no process id or name or memgraph specified
+%s[%d]: [fatal] unable to read input graph: %s
+Sampling process %d once
+Sampling process %d for %d second%s with %d millisecond%s of run time between samples
+Sampling completed, processing symbols...
+v16@?0@"VMUTask"8
+ [Interrupted]
+Not currently sampling -- exiting immediately.
+sample all tasks
+sample
+  thread %2d: 
+Unmapped pages caused truncated backtrace; re-sampled %d frames
+notice
+ %#llx
+resampledUserFrames
+task_threads() for %d failed
+Unable to create VMUSampler for %d
+task_read_for_pid(%d) failed
+sampled %u threads in %u tasks
+This memgraph does not contain backtraces.
+.memgraph
+Command args:    %@
+core file
+corpse
+live task
+Target process:  %@ [%u] (%@)
+Parent process:  %@ [%u]
+xctest
+sharedCode.m should have been built with -DSAMPLING_TOOLS_TESTS for use with xctest
+Target process of memgraph:  %@ [%u]
+%s[%d]: [fatal] failed to open core file: %s
+%s[%d]: [fatal] error acquiring target task port from parent.
+%s[%d]: %s cannot find any existing process %s a name like '%s'%s.
+you have access to which has
+with
+; try running with `sudo`
+%s[%d]: cannot examine itself.
+__check_mach_ports_lookup
+run %@ with the given arguments, against:
+1) all processes
+2) or those with pid's >= minimumPid
+3) or those matching an entry in a comma-separated list of pids
+   and/or process names regexes, such as '*.d' to get most daemons
+allProcesses
+<minimumPid>|<targets>
+task from parent for pid %u
+%s[%d]: [fatal] Failed to get DYLD info for task from parent for pid %u with error %s (%d). Assuming it's a minimal corpse which can't be analyzed, which we sometimes see for processes which use a lot of memory.
+for unknown reasons
+for unknown reasons, even though it appears to exist
+because it no longer appears to be running
+because the process does not exist
+because you do not have appropriate privileges to examine it
+%s[%d]: %s cannot examine process %d (%s) %s%s.
+%s[%d]: %s cannot examine process %d (with name like '%s') %s.
+%s[%d]: %s cannot examine process %d %s.
+SIMULATOR_ROOT
+[fatal] unable to read input graph: %s
+examining %@ [%u]
+[fatal] failed to open core file: %s
+[fatal] error acquiring target task port from parent.
+[fatal] Failed to get DYLD info for task from parent for pid %u with error %s (%d). Assuming it's a minimal corpse which can't be analyzed, which we sometimes see for processes which use a lot of memory.
+ObjectLocalToThisFile
+arrayWithArray:
+addObject:
+containsString:
+appendFormat:
+stringByResolvingSymlinksInPath
+array
+UTF8String
+backtraceLength
+analyticsEvent
+arguments
+valueForEnvVar:
+arrayWithCapacity:
+arrayWithObjects:count:
+attributesOfItemAtPath:error:
+backtrace
+backtraces
+compare:
+componentsJoinedByString:
+count
+dataWithContentsOfFile:options:error:
+defaultManager
+description
+dictionary
+directedGraphWithData:error:
+executablePath
+fileExistsAtPath:isDirectory:
+fileSize
+hasSuffix:
+initWithCorePath:originalBinaryPaths:error:
+initWithPID:options:
+initWithPid:
+initWithTask:
+initWithTask:options:
+intValue
+isCore
+isExecutableFileAtPath:
+lastPathComponent
+length
+localizedDescription
+name
+numberWithInt:
+numberWithUnsignedLong:
+numberWithUnsignedLongLong:
+objectAtIndexedSubscript:
+outputString
+parentPid
+parentProcessPath
+parseArguments:withBlock:
+populateInfoFromGraph:
+preloadSymbols
+processDescription
+processInfo
+processName
+registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:
+registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:
+sampleBacktracesString
+sampleForDuration:interval:
+sampleThread:
+send
+setDiscussion:
+setObject:atIndexedSubscript:
+setObject:forKeyedSubscript:
+setSingleHyphenLongNames:
+setSymbolicator:
+setSyntaxDescription:
+startWithMessage:
+stop
+stopSampling
+string
+stringWithFormat:
+stringWithUTF8String:
+taskIsCorpse
+taskPort
+usage:
+writeOutput:append:
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>BuildMachineOSBuild</key>
+<string>23A344017</string>
+<key>CFBundleDevelopmentRegion</key>
+<string>English</string>
+<key>CFBundleIdentifier</key>
+<string>com.apple.dt.SamplingTools.sample</string>
+<key>CFBundleInfoDictionaryVersion</key>
+<string>6.0</string>
+<key>CFBundleName</key>
+<string>SamplingTools</string>
+<key>CFBundleSupportedPlatforms</key>
+<array>
+<string>MacOSX</string>
+</array>
+<key>CFBundleVersion</key>
+<string>1.0</string>
+<key>DTCompiler</key>
+<string>com.apple.compilers.llvm.clang.1_0</string>
+<key>DTPlatformBuild</key>
+<string>25E223</string>
+<key>DTPlatformName</key>
+<string>macosx</string>
+<key>DTPlatformVersion</key>
+<string>26.4</string>
+<key>DTSDKBuild</key>
+<string>25E223</string>
+<key>DTSDKName</key>
+<string>macosx26.4.internal</string>
+<key>DTXcode</key>
+<string>2630</string>
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.kernel.extended-virtual-addressing
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dt.instruments.dtservicehub.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iosurfaceinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.AppDataContainers
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.datavault.metadata
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOSurfaceRootUserClient
+	[Key] com.apple.system-task-ports.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.read.safe
+	[Value]
+		[Bool] true

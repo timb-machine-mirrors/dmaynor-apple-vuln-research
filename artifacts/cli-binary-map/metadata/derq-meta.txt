@@ -1,0 +1,69 @@
+=== Linked Libraries ===
+/usr/bin/derq:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/usr/lib/libCoreEntitlements.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+macho
+dumps entitlemenets from files
+<input>
+File from which to dump DER entitlements
+unexpected failure: No input file passed in.
+unexpected failure: Error creating SecStaticCode: %i
+[Key] 
+[Value]
+[Array]
+[String] 
+[Bool] %s
+true
+false
+[Int] %lld
+[Dict]
+query
+queries a DER / XML encoded file
+i:o:f:prx
+input
+format
+pretty
+PATH-TO-DER
+Path to the DER file to query, or '-' to use standard input (default)
+input format, DER is used by default
+Pretty print human readable representation to standard error
+Do not try to parse the input as an entitlements file
+output an XML plist instead of DER
+missing argument for option: %s
+unknown option: %s
+unexpected failure: Memory allocation failed
+couldn't read in data
+unexpected failure: Couldn't reserialize input
+csops
+queries the specified pid for DER entitlements
+output
+<PID>
+The process id from which to pluck the DER entitlements
+PATH-TO-OUTPUT
+Path to the output file, or '-' to use standard output (default)
+If the XML blob should be queried instead
+statements...
+A list of statements that make up the query. Executed left to right.
+unexpected failure: bogus optind: %d
+unexpected failure: bogus return from getopt_long: %c forget to update the argument switch?
+could not query the header info from csops
+could not query the blob from csops
+could not validate entitlements
+unexpected failure: couldn't construct the query context
+query isn't valid
+lowercaseString
+bytes
+dataWithBytesNoCopy:length:freeWhenDone:
+fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:
+isEqualToString:
+length
+stringWithUTF8String:
+
+=== Entitlements ===

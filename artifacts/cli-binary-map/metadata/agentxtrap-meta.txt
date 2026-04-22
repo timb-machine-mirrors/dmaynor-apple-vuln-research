@@ -1,0 +1,77 @@
+=== Linked Libraries ===
+/usr/bin/agentxtrap:
+	/usr/lib/libnetsnmpmibs.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libnetsnmpagent.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Connnecting
+Opening
+Notifying
+Closing
+Disconnecting
+Exit
+POSIXLY_CORRECT=1
+:Vhm:M:D:dP:L:U:c:x:
+MIBS
+MIBDIRS
+NET-SNMP version: %s
+Unknown parser option to -P: %c.
+Option -%c requires an operand
+Unrecognized option: -%c
+snmpapp
+Missing trap-oid parameter
+%s: Missing type/value for variable
+trace
+main
+agentxtrap.c
+process
+State transition: %s -> %s
+select error [%s]
+agentx
+Failed to connect to AgentX server
+Failed to create session
+No close method in %s, terminating
+No response method in %s, terminating
+No disconnect method in %s, terminating
+Unexpected disconnect in state %s
+Failed to open session
+Unexpected close with reason code %ld in state %s
+Failed to send notification
+AgentX error status of %ld
+USAGE: %s [OPTIONS] TRAP-PARAMETERS
+  Version:  %s
+  Web:      http://www.net-snmp.org/
+  Email:    net-snmp-coders@lists.sourceforge.net
+OPTIONS:
+display this help message
+display package version number
+  -m MIB[:...]
+load given list of MIBs (ALL loads everything)
+  -M DIR[:...]
+look in given list of directories for MIBs
+  -D[TOKEN[,...]]
+turn on debugging output for the specified TOKENs
+   (ALL gives extremely verbose debugging output)
+dump all traffic
+  -P MIBOPTS
+Toggle various defaults controlling mib parsing:
+  -L LOGOPTS
+Toggle various defaults controlling logging:
+  -c context
+  -U uptime
+  -x ADDRESS
+use ADDRESS as AgentX address
+TRAP-PARAMETERS:
+  trapoid [OID TYPE VALUE] ...
+change_state
+Ignore transition to %s
+
+=== Entitlements ===

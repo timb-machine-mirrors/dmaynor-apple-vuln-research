@@ -1,0 +1,222 @@
+=== Linked Libraries ===
+/usr/bin/hdiutil:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit (compatibility version 302.0.0, current version 938.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages (compatibility version 1.0.8, current version 683.100.3)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+/dev/%s
+/dev/disk
+error %1$#x
+error %1$d
+ErrnoErrors
+/System/Library/CoreServices/CoreTypes.bundle
+com.apple.DiscRecording
+/System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+DRCopyLocalizedStringForDiscRecordingError
+/System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+com.apple.DiskImagesFramework
+DYLD_FRAMEWORK_PATH
+DiskImages.framework/Versions/A/DiskImages
+DICopyStrError_real
+attach
+diskutil image attach
+Usage:
+%s [options] <image>
+hdiutil attach
+%s -help
+%s: attach disk image
+Usage:
+%s <image>
+Device options:
+    -readonly
+force read-only
+    -kernel
+attempt to attach the image in-kernel
+Mount options:
+    -mount required|optional|suppressed
+mount volumes?
+    -nomount
+same as -mount suppressed
+    -mountpoint <path>
+mount at <path> instead of inside /Volumes
+    -mountroot <path>
+mount volumes on <path>/<volname>
+    -mountrandom <path>
+mount volumes on <path>/<random>
+Processing options (defaults per framework preferences):
+    -[no]verify
+(do not) verify image checksums
+    -[no]autofsck
+(do not) perform automatic filesystem checks
+    -[no]autoopen
+(do not) open root of new mounts
+attach: missing <image>
+com_apple_hdid_debug
+com_apple_hdid_verbose
+agent
+-probe
+-probe1
+-probe2
+-readonly
+read-only
+attach: Only one of "-readonly" or "-readwrite" can be specified.
+-readwrite
+read-write
+-notremovable
+fixed-disk
+-noda
+use-disk-arbitration
+-timeout
+attach: missing "-timeout" argument
+attach: illegal "-timeout" argument "%s"
+unmount-timeout
+-icon
+attach: "-icon" already specified
+attach: missing "-icon" argument
+-system
+system-image
+-kernel
+force-inkernel
+attach: only one of "-kernel" or "-nokernel" can be specified
+-nokernel
+force-outkernel
+attach: Only one of "-kernel" or "-nokernel" can be specified.
+-trace
+trace
+-traceminimal
+trace-minimal
+-noverify
+skip-verify
+-verify
+skip-verify-locked
+skip-verify-remote
+-trackpid
+attach: missing "-trackpid" argument
+attach: WARNING: ignoring -trackpid option (obsolete)
+-ejecttracking
+hdiejectd-ignore-bs
+-noejecttracking
+-noautofsck
+auto-fsck
+-autofsck
+-noignorebadchecksums
+ignore-bad-checksums
+-ignorebadchecksums
+-unmap
+support-unmap
+-idme
+-noidme
+-idmetrash
+-noidmetrash
+-idmereveal
+-noidmereveal
+-forceidme
+attach: WARNING: ignoring IDME options (obsolete)
+-skipinusecheck
+skip-in-use-check
+-autoopen
+auto-open-ro-root
+auto-open-rw-root
+-noautoopen
+-autoopenro
+-noautoopenro
+-autoopenrw
+-noautoopenrw
+-nomount
+mount-required
+mount-attempted
+-owners
+attach: missing "-owners" argument
+enable-owners
+attach: unknown "-owners" argument
+-mount
+attach: missing "-mount" argument
+required
+optional
+suppressed
+attach: unknown "-mount" argument
+-mountpoint
+attach: missing "-mountpoint" argument
+mount-point
+attach: Only one of -mountpoint/-mountroot/-mountrandom can be specified
+attach: cannot convert "%s" to URL
+mount-type
+over
+-mountroot
+attach: missing "-mountroot" argument
+attach: Only one of -mountroot/-mountpoint/-mountrandom can be specified.
+-mountrandom
+attach: missing "-mountrandom" argument
+attach: Only one of -mountrandom/-mountpoint/-mountroot can be specified.
+randomized
+-nobrowse
+-private
+mount-nobrowse
+-section
+attach: "-section" can only be specified once
+attach: missing "-section" argument
+attach: illegal "-section" argument "%s"
+attach: illegal "-section" argument - start must be before end
+section-start
+section-length
+attach: missing "-f" argument
+classic
+-blocksize
+attach: missing "-blocksize" argument
+blocksize-multiple
+attach: invalid value for "-blocksize":  %s
+attach: unknown option "%s"
+attach: extra image argument "%s" - "%s" already specified
+attach: missing image argument
+verbose
+debug
+quiet
+IOBundleResourceFile
+IOMediaIcon
+main-url
+image-options
+drive-options
+shadow-url
+attach: DIHLDiskImageProbeURL() returned %s
+TRUE
+false
+"%s" was not recognized as a valid disk image by fast probe call.
+"%s" was not recognized as a valid disk image by probe call.
+"%s" was not recognized as a valid disk image by slow probe call.
+passphrase
+calling DIHLDiskImageAttach with 
+DIHLDiskImageAttach() returned %d
+this image format is not supported by hdiutil. Please use 'diskutil image attach'
+system-entities
+no system entities to display
+ -readonly
+ --readOnly
+ -nomount
+ --noMount
+ -mount
+ --mountPolicy
+ -mountpoint
+ --mountPoint
+ -nobrowse
+ --mountOptions nobrowse
+ -owners
+ --mountOptions owners
+dev-entry
+content-hint
+fs-entity
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.diskimages.kext.user-client-access
+	[Value]
+		[Bool] true

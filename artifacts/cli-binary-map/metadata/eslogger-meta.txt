@@ -1,0 +1,234 @@
+=== Linked Libraries ===
+/usr/bin/eslogger:
+	/System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libEndpointSecurity.dylib (compatibility version 1.0.0, current version 589.100.29)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftSystem.dylib (compatibility version 1.0.0, current version 75.0.0)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:eslogger  PROJECT:EndpointSecurity-589.100.29
+eslogger
+FileWriterEventHandler
+ESClient
+es_return_t
+es_new_client_result_t
+es_message_t
+es_thread_t
+es_events_t
+es_event_type_t
+__Unnamed_union_action
+es_action_type_t
+es_process_t
+timespec
+es_cs_validation_category_t
+timeval
+es_file_t
+es_string_token_t
+audit_token_t
+stat
+AuditToken
+CodingKeys
+ResultCodingKeys
+PipeCodingKeys
+DestinationCodingKeys
+NewPathCodingKeys
+AclCodingKeys
+DataCodingKeys
+ActionCodingKeys
+EventCodingKeys
+es_token_t
+es_event_tcc_modify_t
+es_gatekeeper_user_override_file_type_t
+es_event_gatekeeper_user_override_t
+es_signed_file_info_t
+es_event_xpc_connect_t
+es_event_od_delete_group_t
+es_event_od_delete_user_t
+es_event_od_create_group_t
+es_event_od_create_user_t
+es_event_od_attribute_set_t
+es_event_od_attribute_value_remove_t
+es_event_od_attribute_value_add_t
+es_event_od_enable_user_t
+es_event_od_disable_user_t
+es_event_od_modify_password_t
+es_event_od_group_set_t
+es_od_member_id_array_t
+es_event_od_group_remove_t
+es_event_od_group_add_t
+es_od_member_type_t
+es_od_member_id_t
+es_event_authorization_judgement_t
+es_authorization_result_t
+es_event_authorization_petition_t
+es_event_profile_remove_t
+es_event_profile_add_t
+es_event_sudo_t
+es_sudo_reject_info_t
+es_event_su_t
+es_event_btm_launch_item_remove_t
+es_event_btm_launch_item_add_t
+es_event_login_logout_t
+es_event_login_login_t
+es_event_openssh_logout_t
+es_event_openssh_login_t
+es_event_screensharing_detach_t
+es_event_screensharing_attach_t
+es_event_lw_session_unlock_t
+es_event_lw_session_lock_t
+es_event_lw_session_logout_t
+es_event_lw_session_login_t
+es_event_xp_malware_remediated_t
+es_event_xp_malware_detected_t
+es_event_authentication_od_t
+es_event_authentication_touchid_t
+es_event_authentication_token_t
+es_event_authentication_auto_unlock_t
+es_authentication_type_t
+es_event_authentication_t
+es_event_copyfile_t
+es_event_setregid_t
+es_event_setreuid_t
+es_event_setegid_t
+es_event_seteuid_t
+es_event_setgid_t
+es_event_setuid_t
+es_event_get_task_inspect_t
+es_event_get_task_read_t
+es_event_remount_t
+es_event_remote_thread_create_t
+es_event_trace_t
+es_event_get_task_name_t
+es_event_cs_invalidated_t
+es_event_proc_suspend_resume_t
+es_event_searchfs_t
+es_event_proc_check_t
+es_event_pty_close_t
+es_event_pty_grant_t
+es_event_setacl_t
+es_event_uipc_connect_t
+es_event_uipc_bind_t
+es_event_settime_t
+es_event_dup_t
+es_event_fsgetpath_t
+es_event_deleteextattr_t
+es_event_readdir_t
+es_event_listextattr_t
+es_event_getextattr_t
+es_event_fcntl_t
+es_event_clone_t
+es_event_utimes_t
+es_event_chroot_t
+es_event_access_t
+es_event_stat_t
+es_event_getattrlist_t
+es_event_chdir_t
+es_event_lookup_t
+es_event_truncate_t
+es_event_readlink_t
+es_event_file_provider_update_t
+es_event_file_provider_materialize_t
+es_event_write_t
+es_event_unlink_t
+es_event_signal_t
+es_event_setowner_t
+es_event_setmode_t
+es_event_setflags_t
+es_event_setextattr_t
+es_event_setattrlist_t
+es_event_rename_t
+es_event_iokit_open_t
+es_event_unmount_t
+es_event_mount_t
+es_event_mprotect_t
+es_event_mmap_t
+es_event_link_t
+es_event_kextunload_t
+es_event_kextload_t
+es_event_get_task_t
+es_event_exit_t
+es_event_exchangedata_t
+es_destination_type_t
+es_event_create_t
+es_event_close_t
+es_event_fork_t
+es_event_open_t
+es_event_exec_t
+es_profile_t
+es_btm_launch_item_t
+es_thread_state_t
+es_result_type_t
+es_result_t
+attrlist
+fsid
+statfs
+__Unnamed_union_result
+es_btm_item_type_t
+es_profile_source_t
+__Unnamed_union_destination
+__Unnamed_union_acl
+es_set_or_clear_t
+es_proc_check_type_t
+es_proc_suspend_resume_type_t
+es_mount_disposition_t
+es_get_task_type_t
+__Unnamed_union_data
+__Unnamed_union_uid
+es_touchid_mode_t
+es_auto_unlock_type_t
+es_openssh_login_result_type_t
+es_address_type_t
+__Unnamed_union_to_uid
+es_sudo_plugin_type_t
+__Unnamed_union_from_uid
+es_authorization_rule_class_t
+__Unnamed_union_member_value
+__Unnamed_union_member_array
+es_od_account_type_t
+es_od_record_type_t
+es_xpc_domain_type_t
+__Unnamed_union_file
+es_tcc_authorization_reason_t
+es_tcc_authorization_right_t
+es_tcc_event_type_t
+es_tcc_identity_type_t
+OSLogEventHandler
+JSONEventSerialiser
+NSFileHandle
+Specifiable
+EventHandler
+EventSerialiser
+eslogger
+OutputFormat
+CodingKeys
+tcc_authorization_right_t
+EventTypesParser
+ParseError
+LookupResult
+UnknownEventTypeError
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.endpoint-security.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.endpoint-security.embeddedclient
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] EndpointSecurityDriver
+			[String] EndpointSecurityExternalClient

@@ -1,0 +1,252 @@
+=== Linked Libraries ===
+/usr/bin/pmset:
+	/System/Library/PrivateFrameworks/LockdownMode.framework/Versions/A/LockdownMode (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight (compatibility version 64.0.0, current version 600.0.0)
+	/usr/lib/libIOReport.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/DisplayServices.framework/Versions/A/DisplayServices (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+SleepStarted
+SleepApps
+SleepPriority
+SleepWillChangeInterests
+SleepDrivers
+SleepDidChangeInterests
+SleepCapabilityClients
+SleepPlatformActions
+SleepCPUs
+SleepPlatformDriver
+SleepPlatform
+Hibernate
+WakePlatformDriver
+WakePlatformActions
+WakeCPUs
+WakeWillPowerOnClients
+WakeWillChangeInterests
+WakeDidChangeInterests
+WakeDrivers
+WakeCapabilityClients
+WakeApps
+WakeLoginWindow
+DarkWakeEntry
+DarkWakeExit
+IOPower:/IOPowerConnection/IOPMrootDomain
+IOPMPowerSource
+AppleSmartBattery
+Facility
+com.apple.iokit.power
+Battery disconnected
+Normal warm reset
+Power supply disconnected
+Power button pressed for > 4 sec
+Software initiated shutdown
+Normal shutdown by SOC
+Battery fully drained
+Thermal shutdown for overtemp
+BT-HID
+MEDIA
+THNDR
+DSPLY
+STORAGE
+MAGICWAKE
+NETWORK
+Display Sleep Timer
+displaysleep
+Disk Sleep Timer
+disksleep
+System Sleep Timer
+sleep
+Wake On LAN
+womp
+Wake On Modem Ring
+ring
+Wake On AC Change
+acwake
+Automatic Restart On Power Loss
+autorestart
+Wake On Clamshell Open
+lidwake
+ReduceBrightness
+lessbright
+Display Sleep Uses Dim
+halfdim
+Mobile Motion Module
+GPUSwitch
+gpuswitch
+Standby Enabled
+standby
+High Standby Delay
+standbydelayhigh
+Standby Delay
+standbydelaylow
+Standby Battery Threshold
+highstandbythreshold
+DarkWakeBackgroundTasks
+powernap
+TTYSPreventSleep
+ttyskeepawake
+Hibernate Mode
+hibernatemode
+Hibernate File
+hibernatefile
+AutoPowerOff Enabled
+autopoweroff
+TCPKeepAlivePref
+tcpkeepalive
+AutoPowerOff Delay
+autopoweroffdelay
+ProximityDarkWake
+proximitywake
+VAC-T
+vactdisabled
+LowPowerMode
+lowpowermode
+HighPowerMode
+highpowermode
+live
+custom
+sched
+adapter
+battlimit
+pslog
+accps
+accpslog
+trcolumns
+rawlog
+rawbatt
+therm
+thermlog
+assertions
+assertionslog
+sysload
+sysloadlog
+useractivitylog
+useractivity
+listen
+history
+historydetailed
+hidnull
+userclients
+uuid
+uuidlog
+getters
+searchforuuid
+powerstate
+powerstatelog
+stats
+systemstate
+sleepblockers
+everything
+%s: internal error!
+Sleep error 0x%08x; You must run this as root.
+Unable to sleep system: error 0x%08x
+'%s' must be run as root...
+'%s' failed to save energy preferences(error:0x%x)
+'%s' failed to set the value.
+UPSDefaultThresholds
+%s: This operation must be run as root
+%s: Error in scheduling operation
+pmset: Must be run as root to modify settings
+pmset: Error 0x%08x cancelling all scheduled events
+pmset: Error 0x%08x cancelling repeating events
+pmset: Error 0x%08x scheduling repeating events
+(Early)
+PMConnection: %s%s caps:0x%x
+PMConnection: API IOPMConnectionGetSystemCapabilities() = 0x%04x, and differs from PMConnectionHandler Arg = 0x%04x
+-> PM Connection acknowledgement error 0x%08x
+Failed to match an object with name %s in registry
+Failed to find channel reporting power state for the object %s
+i16@?0^{__CFDictionary=}8
+Driver ID
+Current State
+Max State
+Current State Description
+v16@?0^{__CFDictionary=}8
+missing
+Internal error: Failed to obtain power state information for driver %s
+CurrentState
+MaxState
+IsPowerOn
+IsDeviceUsable
+IsLowPower
+USEABLE
+LOW_POWER
+IOPower
+IOPowerConnection
+/Library/Logs/DiagnosticReports
+Sleep Wake Failure
+/Library/Logs/DiagnosticReports/%s
+Failed to connect to rootDomain. rc=0x%x
+Failed to trigger a sleep wake kernel log collection. rc=0x%x
+pmset: Failed to put the display to sleep, error %d
+SleepDisabled
+ SleepDisabled
+DestroyFVKeyOnStandby
+ DestroyFVKeyOnStandby
+ VACTDisabled
+AC Power
+Capabilities for %s:
+PrioritizeNetworkReachabilityOverSleep
+networkoversleep
+powermode
+ (Graphics dim captured)
+PreventUserIdleDisplaySleep
+NoDisplaySleepAssertion
+DisplayWake
+ (display sleep prevented by 
+NoIdleSleepAssertion
+PreventSystemSleep
+PreventUserIdleSystemSleep
+BackgroundTask
+InternalPreventSleep
+ApplePushServiceTask
+ (sleep prevented by 
+AssertionTrueType
+AssertType
+AssertLevel
+Process Name
+IOService:/IOResources/IODisplayWrangler
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.SkyLight.displaycontrol
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.applesmc.user-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.batterydata
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.batterydataprecise
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.gamingsessionservice
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.powerlogging
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.rootdomain-set-property
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iokit.soc-limit
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.power.notifications
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] ApplePPMUserClient
+			[String] RootDomainUserClient
+			[String] AppleSMCClient
+			[String] AppleSmartBatteryManagerUserClient
+			[String] IOReportUserClient

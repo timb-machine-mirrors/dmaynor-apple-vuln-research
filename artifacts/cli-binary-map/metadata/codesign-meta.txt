@@ -1,0 +1,237 @@
+=== Linked Libraries ===
+/usr/bin/codesign:
+	/System/Library/PrivateFrameworks/CodesignKit.framework/Versions/A/CodesignKit (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libTLE.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libCoreEntitlements.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 77.100.2, weak)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 372.16.0, weak)
+	/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)
+	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 877.4.9, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 377.100.15)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0, weak)
+	/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 23.0.0, weak)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:codesign  PROJECT:codesign-83.100.6
+fffff
+N10ErrorCheck5ErrorE
+4Fail
+codesign
+CSList
+RemoteIdentityInfo
+ExtensionUtils
+SecKeyAlgorithm
+CFString
+NCFStringRef
+CoreFoundation
+9OSBoolean
+8OSObject
+8OSString
+12OSDictionary
+7OSArray
+8OSSymbol
+6OSData
+8OSNumber
+CommonError
+N8Security9UnixErrorE
+N8Security11CommonErrorE
+N8Security10MacOSErrorE
+N8Security7CFErrorE
+a:dD:efhi:lo:P:r:R:s:v
+page size must be a power of two
+system
+Missing entitlements file path
+./codesign
+TeamIdentifier must be at least 1 and no more than %d alphanumeric characters
+none
+Only HTTP timestamp URLs are supported
+warning: --resource-rules has been deprecated in Mac OS X >= 10.10!
+Constraint category out of range 0-255: %d
+%s: no identity found
+Extension signing not available.
+Verifying a resource requires two paths, but only one found.
+architecture
+dump
+display
+detached
+edit
+force
+help
+hosting
+identifier
+list
+options
+pagesize
+requirements
+test-requirement
+sign
+verbose
+verify
+verify-resource
+constraint-category
+launch-constraint-self
+launch-constraint-parent
+launch-constraint-responsible
+library-constraint
+all-architectures
+bundle-version
+check-expiration
+check-notarization
+check-revocation
+enforce-constraint-validity
+validate-constraint
+codedirectory
+continue
+deep
+deep-verify
+detached-database
+digest-algorithm
+dryrun
+dump-cms
+edit-arch
+edit-cms
+entitlements
+expired
+extract-certificates
+designated-lwcr
+features
+file-list
+force-library-entitlements
+full-metal-jacket
+generate-pre-encrypt-hashes
+generate-entitlement-der
+ignore-resources
+keychain
+legacy-signing
+no-legacy-signing
+no-macho
+no-strict
+no-tsa-certs
+numeric-errors
+omit-adhoc-flag
+platform-identifier
+prefix
+preserve-afsc
+preserve-metadata
+procaction
+procinfo
+remove-signature
+remote-signing
+resource-rules
+strict
+revoked
+sdkroot
+seal-root
+signing-data
+signature-size
+signing-time
+skip-root-exception
+skip-validation
+team-identifier
+timestamp
+validate-pre-encrypt-hashes
+runtime-version
+strip-disallowed-xattrs
+single-threaded-signing
+hash-identities
+identity-preferences
+deep-signing
+Usage: codesign -s identity [-fv*] [-o flags] [-r reqs] [-i ident] path ... # sign
+       codesign -v [-v*] [-R=<req string>|-R <req file path>] path|[+]pid ... # verify
+       codesign -d [options] path ... # display contents
+       codesign -h pid ... # display hosting paths
+       codesign --validate-constraint path ... # check the supplied constraint plist
+http
+%s: unknown architecture name
+flags
+pre-encrypt-hashes
+runtime
+launch-constraints
+library-constraints
+RC_XBS
+RC_BUILDIT
+warning: default usage of --preserve-metadata implies "resource-rules" (deprecated in Mac OS X >= 10.10)!
+warning: usage of --preserve-metadata with option "resource-rules" (deprecated in Mac OS X >= 10.10)!
+invalid argument "%s"
+invalid strict option - %s
+symlinks
+sideband
+Invalid feature name
+%s: not supported in this version
+cannot use sideband signing data
+unable to load signing data from %s
+com.apple.signing-data
+cmssize
+error: signing with only SHA1 not allowed. Please remove `sha1` from the `--digest-algorithm` code signing flag.
+warning: signing with SHA1 will be deprecated soon. Please remove `sha` from the `--digest-algorithm=sha1` code signing flag.
+explicit signing time not allowed with timestamp service
+%s: cannot read resources
+SDKDIR
+The entitlements file is empty
+Could not create string from entitlements data
+Failed to convert entitlements to string form
+Failed to parse entitlements: %s
+Failed to parse entitlements
+Entitlements are not well formed. Continuing due to force flag.
+Entitlements are not well formed.
+%s: unrecognized blob type (accepting blindly)
+%s: invalid length in entitlement blob
+%s: cannot read entitlement data
+%s: not disturbing embedded signature
+%s: replacing existing signature
+%s: is already signed
+%s: ignoring invalid embedded signature
+%s: replacing invalid existing signature
+^{__CFData=}28@?0^{__CFData=}8I16^{__CFString=}20
+Local signing failure: %s
+Extension signing failure: %s
+%s: signed %s [%s]
+%s: timestamps differ by %g seconds - check your system clock
+%s: WARNING: local time diverges from timestamp by %g seconds - check your system clock
+%s: cannot read CMS
+%s: edited signature %s [%s]
+Failed to parse certificate chain for extension identity %s
+%s: ambiguous hash specification (%s or %s)
+%s: unknown hash specification
+invalid requirement specification
+: not a recognized requirement file
+(unknown keychain)
+%s: this identity cannot be used for signing code
+%s: invalid date/time
+%2hhx
+unknown exception
+In subcomponent: %s
+In architecture: %s
+Requirement syntax error(s):
+file added
+file modified
+file missing
+file with invalid attached data
+could not validate entitlements
+unexpected failure: couldn't construct the query context
+query isn't valid
+sha1
+sha256
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.codesignkit.signer-source-host
+	[Value]
+		[Bool] true

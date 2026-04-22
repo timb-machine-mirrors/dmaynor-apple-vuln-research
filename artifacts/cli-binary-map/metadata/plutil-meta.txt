@@ -1,0 +1,219 @@
+=== Linked Libraries ===
+/usr/bin/plutil:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 1.0.0, current version 0.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:plutil  PROJECT:Foundation-4424.1.402
+plutil
+PLUContextArguments
+LiteralFormat
+NSFileHandle
+PLUCommand
+PlutilEmissionFormat
+BetterSwiftType
+PlutilExpectType
+PLUContextError
+LintCommand
+HelpCommand
+ConvertCommand
+InsertCommand
+RemoveCommand
+ExtractCommand
+PrintCommand
+CreateCommand
+PropertyListFormat
+NNSPropertyListFormat
+_append
+T@"NSArray",&,V_initialArguments
+_format
+T@"NSFileHandle",&,V_errorFileHandle
+base64EncodedStringWithOptions:
+T@"NSString",&,V_format
+convert
+T@"NSString",&,V_type
+errorFileHandle
+TB,V_append
+initWithDouble:
+TQ,V_expect
+member:
+_command
+stringByAppendingPathExtension:
+_initByAdoptingBuffer:count:size:
+validateValue:forKeyPath:error:
+JSONObjectWithData:options:error:
+_expect
+T@"NSArray",&,V_remainingOptionArgs
+allKeys
+T@"NSFileHandle",&,V_outputFileHandle
+command
+T@"NSString",&,V_keyPath
+dealloc
+T@"NSString",&,V_unparsedValue
+execute
+TQ,V_command
+keyPath
+UTF8String
+numberWithBool:
+_errorFileHandle
+stringFromDate:
+_initialArguments
+_internalArray
+_internalDict
+_keyPath
+_outputFileHandle
+_remainingOptionArgs
+_type
+_unparsedValue
+addObject:
+append
+appendFormat:
+appendString:
+arguments
+bytes
+caseInsensitiveCompare:
+characterAtIndex:
+compare:options:range:locale:
+componentsSeparatedByString:
+contextWithArguments:outputFileHandle:errorFileHandle:
+controlCharacterSet
+copy
+count
+countByEnumeratingWithState:objects:count:
+create
+dataUsingEncoding:
+dataWithContentsOfFile:options:error:
+dataWithJSONObject:options:error:
+dataWithPropertyList:format:options:error:
+debugDescription
+description
+dictionary
+dictionaryWithObject:forKey:
+dictionaryWithObjects:forKeys:count:
+doubleValue
+enumerateKeysAndObjectsUsingBlock:
+enumerateObjectsUsingBlock:
+exceptionWithName:reason:userInfo:
+expect
+fileDescriptor
+fileHandleWithStandardError
+fileHandleWithStandardInput
+fileHandleWithStandardOutput
+firstObject
+formUnionWithCharacterSet:
+format
+getObjects:andKeys:count:
+hasPrefix:
+init
+initWithArguments:outputFileHandle:errorFileHandle:
+initWithBase64EncodedString:options:
+initWithBool:
+initWithCapacity:
+initWithDomain:code:userInfo:
+initWithInteger:
+initWithObjects:forKeys:count:
+initialArguments
+insertObject:atIndex:
+integerValue
+isEqual:
+isEqualToString:
+isValidJSONObject:
+keyEnumerator
+lastObject
+lastPathComponent
+length
+lint
+longLongValue
+mutableCopy
+numberWithDouble:
+numberWithInteger:
+objCType
+objectAtIndex:
+objectAtIndexedSubscript:
+objectForKey:
+objectForKeyedSubscript:
+outputFileHandle
+print
+processInfo
+processInitialArgs
+propertyList:isValidForFormat:
+propertyListWithData:options:format:error:
+rangeOfString:
+readDataToEndOfFile
+remainingOptionArgs
+removeLastObject
+removeObjectAtIndex:
+removeObjectForKey:
+replaceObjectAtIndex:withObject:
+setAppend:
+setCommand:
+setErrorFileHandle:
+setExpect:
+setFormat:
+setFormatOptions:
+setInitialArguments:
+setKeyPath:
+setObject:forKey:
+setOutputFileHandle:
+setRemainingOptionArgs:
+setTimeZone:
+setType:
+setUnparsedValue:
+setValue:forKeyPath:
+setValue:forKeyPath:atIndex:
+sortedArrayUsingFunction:context:
+string
+stringByDeletingPathExtension
+stringByReplacingOccurrencesOfString:withString:
+stringByTrimmingCharactersInSet:
+stringWithFormat:
+substringFromIndex:
+substringToIndex:
+symbolCharacterSet
+systemLocale
+timeIntervalSinceReferenceDate
+timeZoneWithAbbreviation:
+type
+unparsedValue
+unsignedLongLongValue
+userInfo
+valueForKey:
+valueForKeyPath:
+writeToFile:atomically:
+No files specified.
+-help
+-lint
+-convert
+Missing format specifier for command.
+-header
+-header is only valid for objc literal conversions.
+-insert
+-replace
+'Insert' and 'Replace' require a key path, a type, and a value.
+-dictionary
+-array
+'Insert' and 'Replace' require a key path, a type, and a value2.
+-append
+-remove
+'Remove' requires a key path.
+-extract
+'Extract' requires a key path and a plist format.
+-expect
+-expect type [%s] not valid.
+-type
+'Extract' requires a key path.
+-create
+-o is not used with -lint.
+
+=== Entitlements ===

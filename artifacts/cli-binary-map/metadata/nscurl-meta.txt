@@ -1,0 +1,238 @@
+=== Linked Libraries ===
+/usr/bin/nscurl:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork (compatibility version 1.0.0, current version 3860.255.112)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 5812.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:nscurl  PROJECT:CFNetwork-3860.500.112
+TLSv1.0
+TLSv1.1
+TLSv1.2
+TLSv1.3
+FCP_v2.1
+recommended
+none
+NSAllowsArbitraryLoads
+NSRequiresNIAPTLSPackageVersion
+NSExceptionDomains
+NSExceptionMinimumTLSVersion
+NSExceptionRequiresForwardSecrecy
+NSExceptionAllowsInsecureHTTPLoads
+NSExceptionRequiresNIAPTLSPackageVersion
+https
+FAIL
+PASS
+ATS Dictionary:
+Result : %s
+Error : %s
+Configuring ATS with user-defined exceptions
+ATS with user-defined values
+Default ATS Secure Connection
+ATS Default Connection
+Allowing Arbitrary Loads
+Allow All Loads
+Configuring NIAP TLS package version requirements 
+Configuring TLS exceptions for %s
+Configuring NIAP TLS package version exception for %s
+Configuring PFS exceptions for %s
+Disabling Perfect Forward Secrecy
+Configuring PFS exceptions and allowing insecure HTTP for %s
+Disabling Perfect Forward Secrecy and Allowing Insecure HTTP
+Configuring PFS exceptions and NIAP TLS package version exceptions for %s
+%@ with PFS disabled
+Configuring TLS exceptions with PFS disabled for %s
+Configuring TLS exceptions with PFS disabled and insecure HTTP allowed for %s
+%@ with PFS disabled and insecure HTTP allowed
+Configuring TLS exceptions and NIAP TLS package version exceptions for %s
+%@ with NIAP version %@
+Configuring TLS exceptions with PFS disabled and NIAP TLS package version exceptions for %s
+%@ with PFS disabled and NIAP version %@
+Configuring TLS exceptions with PFS disabled, NIAP TLS package version exceptions, and insecure HTTP allowed for %s
+%@ with PFS disabled, NIAP version %@, and insecure HTTP allowed
+Starting ATS Diagnostics
+Configuring ATS Info.plist keys and displaying the result of HTTPS loads to %s.
+A test will "PASS" if URLSession:task:didCompleteWithError: returns a nil error.%s
+Use '--verbose' to view the ATS dictionaries used and to display the error received in URLSession:task:didCompleteWithError:.
+ats_fingerprinting
+v16@?0@"NSObject<OS_nw_protocol_options>"8
+v20@?0i8@"NSObject<OS_nw_error>"12
+Starting ATS Fingerprinting
+Connection with TLS ciphersuite %04x failed
+Connection with TLS verison %04x failed
+ciphersuites
+versions
+tls_diagnostics
+Starting TLS Diagnostic
+Negotiated TLS version (codepoint): 0x%04x
+Negotiated TLS key exchange group (name): %s
+Negotiated TLS ciphersuite (codepoint): 0x%04x
+TLS failed with error: %d
+= true;
+= false;
+Fingerprinting is only supported for https schemes; '%s' is unsupported.
+Failed to create endpoint to %s:%d
+--help
+Display help message
+--background
+Use the background transfer API to execute the request
+--discretionary
+Marks the transfer as discretionary (only has an effect if --background is passed)
+--dump-header
+Write the response headers to the specified file (pass '-' for stdout)
+--output
+Write the response data to the specified file (pass '-' for stdout)
+--include
+Include response headers in output
+--location
+Instruct nscurl to follow redirects (this is the default behavior)
+--ignore-location
+Instruct nscurl to ignore redirects
+--header
+Specify an additional HTTP Header ("X-Header-Name: Value")
+--user-agent
+Specify the User-Agent string
+--user
+Specify a username and password <user:password>
+--download
+Download the resource using a download task
+-dir
+--download-directory
+Download the resource into the specified directory
+--upload
+Upload the specified file (with HTTP PUT request
+--streamed
+Use a streamed upload instead of a file upload, when --upload is passed
+--insecure
+Disable cert checking when using TLS
+--large-download
+Use 'large-download' properties
+--bg-traffic-class
+Use SO_TC_BK traffic class
+--max-time
+Timeout in seconds for the entire request
+--window-delay
+Conditional connection window delay for request
+--window-duration
+Conditional connection window duration for request
+--method
+Set the HTTP method for the request
+--get
+Send a GET request
+--head
+Send a HEAD request
+--post
+Send a POST request
+--put
+Send a PUT request
+--range
+Specify a byte range
+--no-expensive
+Disallow the use of expensive networks
+--no-constrained
+Disallow the use of constrained networks
+--start-timeout
+Sets a timeout on starting the request (expressed in seconds from now)
+--fast-connect-timeout
+Fail quickly if the server is unreachable
+--payload-transmission-timeout
+Sets a timeout on payload transmission post-connection-establishment
+--verbose
+Verbose output
+--ats-diagnostics
+Display ATS diagnostic information for URL
+--fingerprint
+Display fingerprint of URL TLS configuration
+--ats-tls-version
+Minimum TLS version used for ATS configuration. Allowed values: TLSv1.0, TLSv1.1, TLSv1.2, or TLSv1.3
+--ats-disable-pfs
+Do not require Perfect Forward Secrecy for ATS configuration
+--metrics
+Print Task-metrics at the end of the connection
+--effective-configuration
+Exercise effective configuration
+--effective-configuration-dump
+Write effective configuration to plist
+--effective-configuration-read
+Read effective configuration from plist
+--http3
+Enable HTTP/3
+--http3-prior-knowledge
+Enable HTTP/3 racing without service discovery
+--tls-diagnostics
+Display TLS diagnostic information for URL
+Usage: nscurl [options...] <URL>
+Options:
+ ARG 
+[ARG]
+User-Agent: %@
+HEAD
+POST
+DELETE
+TRACE
+OPTIONS
+CONNECT
+PATCH
+bytes=
+com.apple.nscurl.bg-session
+nscurl: Invalid URL specified
+nscurl: Multiple URLs specified
+nscurl: Invalid flag '%s'
+nscurl: Cannot parse argument '%s'
+nscurl: No URL specified
+Continue
+Switching Protocols
+Created
+Accepted
+Non-Authoritative Information
+No Content
+Reset Content
+Partial Content
+Multi-Status
+Multiple Choices
+Moved Permanently
+Found
+See Other
+Not Modified
+Use Proxy
+Temporary Redirect
+Permanent Redirect
+Bad Request
+Unauthorized
+Payment Required
+Forbidden
+Not Found
+Method Not Allowed
+Not Acceptable
+Proxy Authentication Required
+
+=== Entitlements ===
+[Dict]
+	[Key] application-identifier
+	[Value]
+		[String] com.apple.nscurl
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.nscurl
+	[Key] com.apple.developer.networking.multipath
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.networking.multipath_extended
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dark-wake-network-reachability
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nsurlsession.allow-discretionary-cellular
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nsurlsession.impersonate
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true

@@ -1,0 +1,229 @@
+=== Linked Libraries ===
+/usr/bin/slogin:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libEndpointSecuritySystem.dylib (compatibility version 1.0.0, current version 589.100.29, weak)
+	/usr/lib/libManagedConfigurationFiles.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/libbsm.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/usr/lib/libpam.2.dylib (compatibility version 3.0.0, current version 3.0.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 5812.100.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:ssh  PROJECT:OpenSSH-354.100.6
+OxychromaticBlowfishSwatDynamite
+ iciNWq
+Qjh/T
+AJsN
+pzKD)
+ilRdV
+qUN1
+Wcr"
+BFUa.X
+YnFpW
+HWyn
+SSHKRL
+aeiouybcdfghklmnprstvzx
+/AppleInternal/Library/BuildRoots/4~CJ8XugDnvW8K7WvyiWio9QY2t1F03sbGC90ri4I/Library/Caches/com.apple.xbs/TemporaryDirectory.mxxqmr/Sources/OpenSSH/openssh/clientloop.c
+client_x11_get_proto
+DISPLAY "%s" invalid; disabling X11 forwarding
+No xauth program.
+x11_get_proto: $DISPLAY is launchd, removing screennum
+DISPLAY
+localhost:
+unix:%s
+display name too long
+mkdtemp: %s
+%s/xauthfile
+xauthfile path too long
+%s -f %s generate %s %s untrusted 2>%s
+MIT-MAGIC-COOKIE-1
+/dev/null
+%s -f %s generate %s %s untrusted timeout %u 2>%s
+xauth command: %s
+%s %s%s list %s 2>/dev/null
+x11_get_proto: %s
+Warning: untrusted X11 forwarding setup failed: xauth key data not generated
+Warning: No xauth data; using fake authentication data for X11 forwarding.
+client_register_global_confirm
+last_gc->ref_count = %d
+client_loop
+Entering interactive session.
+pledge: id
+stdio rpath wpath cpath unix inet dns recvfd sendfd proc exec id tty
+pledge(): %s
+pledge: exec
+stdio rpath wpath cpath unix inet dns proc exec tty
+pledge: filesystem
+stdio rpath wpath cpath unix inet dns proc tty
+pledge: proc
+stdio cpath unix inet dns proc tty
+pledge: network
+stdio unix inet dns proc tty
+rekeying in progress
+need rekeying
+kex_start_rekex
+bsigset sigprocmask: %s
+osigset sigprocmask: %s
+cannot start rekeying
+session QoS is now %s
+interactive
+non-interactive
+%s: ssh_packet_write_poll
+ControlPersist timeout expired
+Connection to %s closed.
+disconnected by user
+send disconnect
+Killed by signal %d.
+Transferred: sent %llu, received %llu bytes, in %.1f seconds
+Bytes per second: sent %.1f, received %.1f
+Exit status %d
+client_request_tun_fwd
+Requesting tun unit %d in mode %d
+Tunnel device open failed.
+Tunnel forwarding using interface %s
+tun-connection
+tun@openssh.com
+%s: send reply
+client_session2_setup
+channel %d: unknown channel
+pty-req
+PTY allocation
+build pty-req
+send pty-req
+Sending environment.
+Ignored env %s
+Sending subsystem: %.*s
+subsystem
+Sending command: %.*s
+exec
+send command
+shell
+send shell
+[stopped mux]
+client_x11_display_valid
+Invalid character '%c' in DISPLAY
+client_status_confirm
+%s request accepted on channel %d
+%s request failed
+%s request failed on channel %d
+channel %d: mux request: %s
+sshbuf_put
+process_escapes
+sshbuf_putf
+%c%s escape not available to multiplexed sessions
+%c^Z [suspend ssh]
+break
+send packet
+Server does not support re-keying
+%c%c [Logging to syslog]
+%c%c [LogLevel %s]
+%c& [backgrounded]
+fork: %.100s
+sshbuf_put_u8
+commandline disabled
+Supported escape sequences:
+print_escape_help
+ %c%c   - send the escape character by typing it twice
+(Note that escapes are only recognized immediately after newline.)
+terminate session
+terminate connection (and any multiplexed sessions)
+send a BREAK to the remote system
+open a command line
+request rekey
+decrease/increase verbosity (LogLevel)
+suspend ssh
+list forwarded connections
+background ssh (when waiting for connections to terminate)
+this message
+ssh> 
+process_cmdline
+Commands:
+      -L[bind_address:]port:host:hostport    Request local forward
+      -R[bind_address:]port:host:hostport    Request remote forward
+      -D[bind_address:]port                  Request dynamic forward
+      -KL[bind_address:]port                 Cancel local forward
+      -KR[bind_address:]port                 Cancel remote forward
+      -KD[bind_address:]port                 Cancel dynamic forward
+      !args                                  Execute local command
+Invalid command.
+Bad forwarding close specification.
+Unknown port forwarding.
+Canceled forwarding.
+Bad remote forwarding specification.
+Bad local forwarding specification.
+Port forwarding failed.
+Forwarding port.
+client_repledge
+enter
+pledge: agent
+stdio unix proc tty
+pledge: fork
+stdio proc tty
+client_check_window_change
+changed
+client_wait_until_can_do_something
+bad npfd %u
+poll: %s
+no active channels
+rekeying started
+output buffer filling
+chaff time expired
+obfuscate_keystroke_timing
+stopping: %s (%llu chaff packets sent)
+starting: interval ~%dms
+PING!
+send_chaff
+set_control_persist_exit_time
+cancel scheduled exit
+schedule exit in %d seconds
+server_alive_check
+Timeout, server %s not responding.
+keepalive@openssh.com
+Connection to %s closed by remote host.
+Read from remote host %s: %s
+client_send_env
+channel %d: setting env %s = "%s"
+send setenv
+client_input_channel_open
+client_input_channel_open: ctype %s rchan %d win %d max %d
+forwarded-tcpip
+forwarded-streamlocal@openssh.com
+auth-agent@openssh.com
+proxied to downstream: %s
+confirm %s
+failure %s
+open failed
+%s: send failure
+client_request_forwarded_tcpip
+parse packet
+listen %s port %d, originator %s port %d
+invalid listen port
+invalid originator port
+alloc reply
+compose for muxclient
+client_request_forwarded_streamlocal
+request: %s
+forwarded-streamlocal
+client_request_x11
+Warning: ssh server tried X11 forwarding.
+Warning: this is probably a break-in attempt by a malicious server.
+Rejected X11 connection after ForwardX11Timeout expired
+client_request_x11: request from %s %u
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.amfi.version-restriction
+	[Value]
+		[Int] 1
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] com.apple.ssh.passphrases

@@ -1,0 +1,60 @@
+=== Linked Libraries ===
+/usr/bin/snmptable:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: snmptable 
+ TABLE-OID
+  -C APPOPTS
+Set various application specific behaviours:
+  b:       brief field names
+  B:       do not use GETBULK requests
+  c<NUM>:  print table in columns of <NUM> chars width
+  f<STR>:  print table delimitied with <STR>
+  h:       print only the column headers
+  H:       print no column headers
+  i:       print index values
+  l:       left justify output
+  r<NUM>:  for GETBULK: set max-repeaters to <NUM>
+           for GETNEXT: retrieve <NUM> entries at a time
+  w<NUM>:  print table in parts of <NUM> chars width
+Must have exactly one table name
+snmptable
+%s: No entries
+%s: WARNING: More columns on agent than in MIB
+SNMP table: %s
+index: %%s
+SNMP table %s, part %d
+index
+[TRUNCATED]
+Was that a table? %s
+ => ignored
+Unrecognized -O option: %d
+Name: %s Index: %s
+%s => taken
+End of table: %s
+[NIL]
+Error in packet.
+Reason: %s
+Failed object: 
+Timeout: No Response from %s
+%s => end of table
+The request for this object identifier failed: 
+Bad -Cw option: %s
+Bad -Cw option: no argument given
+Bad -Cc option: %s
+Bad -Cc option: no argument given
+Bad -Cf option: no argument given
+Bad -Cr option: %s
+Bad -Cr option: no argument given
+Bad option after -C: %c
+End of MIB
+
+=== Entitlements ===

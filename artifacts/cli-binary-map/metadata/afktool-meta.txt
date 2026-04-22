@@ -1,0 +1,185 @@
+=== Linked Libraries ===
+/usr/bin/afktool:
+	/System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce (compatibility version 0.0.0, current version 0.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Usage: afktool (--help | -v...)
+  afktool registry (--role=<role> [--name=<name>] | --matching=<matching>) [-x]  [--archive [--format=<fmt>] [--path=<dir>]] [--buffer=<size>]
+Options:
+  -r --role=<role>           IOP  role
+  -a --archive               Archive output
+  -x --hex                   Output numbers as hexidecimal. This option does not apply when creating an archive from ioreg.
+  --buffer=<value>           The size of the command buffer to use. By default this is 64KB.
+  -f --format=<fmt>          Archive or response output format (xml,bin)
+  -p --path=<dir>            Save output to files at this path instead of stdout (1 file per role)
+  -m --matching=<matching>   Service matching dictionary in json or xml format
+basic_string
+FILENAME
+ERROR! NSPropertyListSerialization:%@
+ERROR! Unexpected type:%@
+--hex
+--archive
+--format
+ERROR! Unknown plist format. Options are xml, bin
+--protocol
+stream
+dump
+auto
+ERROR! Unknown registry collection protocol.
+--path
+contentsOfDirectoryAtPath returned nil
+contentsOfDirectoryAtPath no files 
+--buffer
+ERROR! Failed to parse buffer size.
+--matching
+ERROR! '--matching' not allowed
+--role
+system-service
+AFKEndpointInterface
+role
+IOPropertyMatch
+--name
+ERROR! '--name' not allowed
+compartment
+ERROR! Registry dump for service:0x%llx error:%@
+reg-size-inc
+ERROR! Registry dump for service:0x%llx error:%@ buffer:%zu
+ERROR! no role:0x%llx
+0x%llx
+WARNING! No AppleFirmwareKit IOP matched.
+/%s.plist
+/dev/stdout
+Illegal cast to 
+; type is actually 
+empty
+bool
+long
+string
+string-list
+unknown
+afkregistry
+v52@?0@"AFKEndpointInterface"8^v16i24Q28^v36Q44
+v44@?0@"AFKEndpointInterface"8I16Q20r^v28Q36
+enqueueCommand:%x
+com.apple.afktool
+Did not receive registry dump AFK Endpoint Interface
+AFKReg Failed
+class
+AFKRootService
+children
+ERROR! Unserialize registry dump for service:0x%llx error:%@
+ERROR! Unable to write registry output, serialization error: %@
+properties
+name
+  <class 
+, id 0x%llx
+state
+, %sregistered, %sterminated, %sactive
+<unknown object>
+vector
+FIXME: IOUnserialize has detected a string that is not valid UTF-8, "%s".
+Matching returned error: %d
+%#llx
+%lld
+ERROR! Failed to parse property string [%@] JSON error: %@ Plist error: %@
+ERROR! Unable to unserialize object
+ERROR! Unable to convert to xml
+ERROR! Unable to convert to json
+IOPropertyExistsMatch
+md-allocator
+IOProviderClass
+AFKMemoryDescriptorManager
+%llu
+(blank)
+IONameMatch
+--reset
+afktool
+ERROR!enqueueCommand:%x
+ERROR!enqueueCommand: timeout
+ERROR! Saving codecoverage data to file:%@
+RC_ProjectBuildVersion
+RC_ProjectNameAndSourceVersion
+AppleFirmwareKit ToolvRC_ProjectBuildVersion Mar  5 2026 22:00:20
+registry
+0x%llx: AFKIOCFUnserializeWithSize failed
+JSONObjectWithData:options:error:
+UTF8String
+activate:
+addObject:
+appendBytes:length:
+bytes
+cancel
+close
+code
+contentsOfDirectoryAtPath:error:
+count
+countByEnumeratingWithState:objects:count:
+dataUsingEncoding:
+dataWithBytes:length:
+dataWithContentsOfFile:
+dataWithJSONObject:options:error:
+dataWithPropertyList:format:options:error:
+defaultManager
+description
+dictionaryWithObject:forKey:
+dictionaryWithObjects:forKeys:count:
+enqueueCommand:timestamp:inputBuffer:inputBufferSize:outputPayloadSize:context:options:
+enumerateKeysAndObjectsUsingBlock:
+enumerateObjectsUsingBlock:
+errorWithDomain:code:userInfo:
+firstMatchInString:options:range:
+initToFileAtPath:append:
+initWithCapacity:
+isEqual:
+isEqualToString:
+isValidJSONObject:
+length
+longLongValue
+mutableBytes
+nextObject
+objectAtIndexedSubscript:
+objectEnumerator
+objectForKeyedSubscript:
+open
+propertyListWithData:options:format:error:
+range
+regularExpressionWithPattern:options:error:
+replaceCharactersInRange:withString:
+scanHexLongLong:
+scannerWithString:
+setDispatchQueue:
+setLength:
+setObject:atIndexedSubscript:
+setObject:forKey:
+setObject:forKeyedSubscript:
+setReportHandler:
+setResponseHandler:
+stringByAppendingFormat:
+stringWithCString:encoding:
+stringWithFormat:
+stringWithUTF8String:
+substringToIndex:
+substringWithRange:
+unsignedIntValue
+withService:
+withService:properties:
+writePropertyList:toStream:format:options:error:
+writeToFile:options:error:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.afk.user
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] AFKMemoryDescriptorManagerUserClient
+			[String] AFKEndpointInterfaceUserClient

@@ -1,0 +1,253 @@
+=== Linked Libraries ===
+/usr/bin/csfdiagnose:
+	/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/Versions/A/CloudSubscriptionFeatures (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/Accounts.framework/Versions/A/Accounts (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 77.100.2, weak)
+	/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 11.0.0, weak)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 372.14.0, weak)
+	/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)
+	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 877.4.9, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0, weak)
+	/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 23.0.0, weak)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:csfdiagnose  PROJECT:CloudSubscriptionFeatures-1
+csfdiagnose
+AsyncParsableCommand
+csfdiagnose
+csfdiagnose
+GMDiagnostics
+CodingKeys
+SanitizedFeature
+SanitizedTicket
+AFMFollowUpDiagnostics
+ADMFollowUpDiagnostics
+Diagnostics
+RetailDemoDiagnostics
+OptInDiagnostics
+GMAssetBypassDiagnostics
+GMADMBypassDiagnostics
+GMBypassDiagnostics
+Configuration
+$s11csfdiagnose20AsyncParsableCommandP
+ySbG
+ySbG
+ScPSg
+ScA_pSg
+ytIeAgHr_
+SccySo9ACAccountCSg
+yypG
+Sccy
+SaySSG
+ySS_SSSgtG
+SS_SSSgt
+Sccy
+Sg_ABt
+ScCy
+ySSG
+_full
+includeAccountSensitive
+includeAllFeatureFlags
+_networking
+_sysd
+_json
+includeSensitive
+networking
+sysd
+json
+state
+enabled
+optedIn
+optedInBuddy
+optedOutBuddy
+isRetailDevice
+configuration
+deviceEligibility
+locale
+features
+tickets
+afmFollowUp
+admFollowUp
+bypass
+admBypass
+assetBypass
+optIn
+retailDemo
+featureRequestStarts
+lastFeatureRequest
+lastAFMAssetEvaluation
+lastADMAssetEvaluation
+coreTelemetry
+rsvp
+hasSentFollowUp
+sentDate
+hasEngagedWithFollowUp
+hasEngagedWithFollowUpDate
+status
+featureID
+canUse
+full
+v24@?0@"ACAccount"8@"NSError"16
+v24@?0@"_TtC25CloudSubscriptionFeatures12TicketStatus"8@"NSError"16
+========== CloudSubscriptionFeatures - GM Availability ==========
+--include-sensitive false
+--include-account-sensitive 
+<Not yet implemented, will eventually dump statuses from os_eligibility check. Includes whether the HW is capable, the selected device language and/or Siri language is eligible, and the selected device region is eligible>
+User locale is not set (unable to retrieve locale).
+Fetching feature from cache. Will not make a network request.
+No feature found/returned.
+No persistent domain found.
+Waitlist Ticket (Cache)
+Unable to get ticket with error: 
+Waitlist Ticket (Server)
+(Skipping ticket networking call. Please pass --networking to make network requests.)
+AvailabilityModel
+Fetching user's availability status, will not make a network request.
+(Command was run without --full so availability results assumed Asset checks were all positive)
+User does not have access:
+GM Toggle (GMOptIn)
+Device has GM toggled on? 
+Push notification registration
+<Not yet implemented, may eventually print the push notification token>
+<Not yet implemented, may eventually print the last registration date>
+<Not yet implemented, may eventually print the last unregistration date>
+Unable to get account with error: 
+Device retail status: 
+Device is not signed in.
+Account is signed in.
+Device is signed in to account with properties:
+User has limited access: limited
+User has full access: available
+Fetching user's availability status, may make network request if data is not cached.
+Unable to get waitlist ticket from server with error: 
+Fetched waitlist ticket status from server: 
+Device does not have a cached waitlist ticket object.
+Device has cached waitlist ticket object: 
+Feature cache persistent domain keys: 
+Does device have access to feature? 
+Fetching feature, may make network request.
+Unable to get feature with error: 
+User locale is set to 
+{"error": "Could not encode JSON diagnostics"}
+<Unable to fetch locale>
+<unknown> An unknown error occurred.
+<unableToFetchAvailability> An error occurred while fetching the device's velvet rope status.
+<notOptedIn> GM Toggle is set to "OFF". Device needs to set toggle to "ON" to access GM. Note: toggle will not appear if <accessNotGranted> is also present as the device has not been granted access by velvet rope.
+<shortOfStorage> ModelCatalog assets require more storage than is available.
+<assetIsNotReady> ModelCatalog assets are not ready.
+<accessNotGranted> Device has not been dequeued by velvet rope and needs to go through the waitlist.
+<regionIneligible> Selected region is ineligible for GM.
+<selectedLanguageIneligible> Selected language is ineligible for GM.
+<deviceNotCapable> Device not capable. Either HW is ineligible or misc os_eligibility check failed.
+Prints diagnostics of all device states related to GM.
+Pass to make all checks, including expensive ones. Defaults is false.
+Pass to allow network requests. Otherwise a cache miss may result in missing data in the report.
+includeAccountSensitive
+includeAllFeatureFlags
+deviceEligibility
+featureRequestStarts
+lastFeatureRequest
+lastAFMAssetEvaluation
+lastADMAssetEvaluation
+hasEngagedWithFollowUp
+hasEngagedWithFollowUpDate
+includeSensitive
+aa_primaryEmail
+aa_fullName
+aa_altDSID
+aa_personID
+aa_primaryAppleAccountWithCompletion:
+defaultStore
+description
+getTicketStatusForFeature:completionHandler:
+getTicketStatusFromCacheForFeature:completionHandler:
+hasEngagedWithCFUDate
+mainRunLoop
+
+=== Entitlements ===
+[Dict]
+	[Key] application-identifier
+	[Value]
+		[String] com.apple.csfctl
+	[Key] com.apple.accounts.appleaccount.fullaccess
+	[Value]
+		[Bool] true
+	[Key] com.apple.application-identifier
+	[Value]
+		[String] com.apple.csfctl
+	[Key] com.apple.generativeexperiences.availabilityService
+	[Value]
+		[Bool] true
+	[Key] com.apple.generativeexperiences.availabilityService.secureWriteCloudSubscriptionFeaturesAvailability
+	[Value]
+		[Bool] true
+	[Key] com.apple.generativeexperiences.availabilityService.waitlistStatus
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelcatalog.full-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.MobileGestalt.AllowedProtectedKeys
+	[Value]
+		[Array]
+			[String] re6Zb+zwFKJNlkQTUeT+/w
+	[Key] com.apple.private.accounts.allaccounts
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.bmk.allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.familycircle
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.ind.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.modelcatalog.catalog
+			[String] com.apple.ind.cloudfeatures
+			[String] com.apple.adid
+			[String] com.apple.passd.in-app-payment
+			[String] com.apple.xpc.amsaccountsd
+			[String] com.apple.corefollowup.agent
+			[String] com.apple.ind.xpc
+			[String] com.apple.mobile.keybagd.xpc
+			[String] com.apple.generativeexperiences.availabilityService
+	[Key] com.apple.security.exception.shared-preference.read-only
+	[Value]
+		[Array]
+			[String] com.apple.Security
+	[Key] com.apple.security.exception.shared-preference.read-write
+	[Value]
+		[Array]
+			[String] com.apple.icloud.gm
+			[String] kCFPreferencesAnyApplication
+			[String] com.apple.cloud.quota
+			[String] com.apple.mobileslideshow
+			[String] com.apple.CloudSubscriptionFeatures
+			[String] com.apple.CloudSubscriptionFeatures.cache
+			[String] com.apple.CloudSubscriptionFeatures.diagnostic
+			[String] com.apple.CloudSubscriptionFeatures.geoCache
+			[String] com.apple.CloudSubscriptionFeatures.ticket.cache
+			[String] com.apple.CloudSubscriptionFeatures.gm.bypass
+			[String] com.apple.CloudSubscriptionFeatures.followup.engagement
+			[String] com.apple.CloudSubscriptionFeatures.optIn
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true

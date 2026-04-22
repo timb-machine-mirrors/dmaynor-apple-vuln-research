@@ -1,0 +1,224 @@
+=== Linked Libraries ===
+/usr/bin/iperf3-darwin:
+	/usr/lib/libquic.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 5812.100.255)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+null
+false
+true
+lowdelay
+throughput
+reliability
+warning: %s
+iperf3
+iperf_on_new_stream: failed to set TCP MSS to %d, error %d
+test_start
+protocol: %s  num_streams: %d  blksize: %d  omit: %d  duration: %d  bytes: %d  blocks: %d  reverse: %d  tos: %d
+timestamp
+time: %s  timesecs: %d
+connecting_to
+host: %s  port: %d
+accepted_connection
+cookie
+tcp_mss
+tcp_mss_default
+target_bitrate
+      TCP MSS: %d
+      TCP MSS: %d (default)
+      Target Bitrate: %llu
+port
+format
+interval
+daemon
+one-off
+verbose
+json
+version
+server
+client
+bitrate
+bandwidth
+time
+bytes
+blockcount
+length
+parallel
+reverse
+bidir
+window
+bind
+cport
+set-mss
+no-delay
+version4
+version6
+dscp
+extra-data
+zerocopy
+omit
+file
+repeating-payload
+title
+pidfile
+logfile
+forceflush
+get-server-output
+udp-counters-64bit
+no-fq-socket-pacing
+fq-rate
+pacing-timer
+connect-timeout
+apple-quic
+apple-swift-quic
+apple-rpk
+apple-quic-verbose
+apple-quic-multiplex
+apple-tclass
+apple-rcvanyif
+apple-boundif
+apple-intcoproc
+apple-delegate
+apple-multiscope
+apple-multicastif
+apple-msgcnt
+apple-noflowadvisory
+apple-netsvctype
+apple-nwconnection
+apple-nwprotocol
+apple-multipathsvc
+apple-control-host
+apple-control-port
+apple-tls
+apple-receive-batch
+apple-one-queue
+apple-checksum
+apple-busytime
+apple-sleeptime
+apple-ignore-order
+apple-tempdir
+apple-proxy
+apple-l4s
+apple-nol4s
+apple-sleepatexit
+apple-test-interval-callback
+apple-nwcontext-isolate
+debug
+help
+p:f:i:D1VJvsc:ub:t:n:k:l:P:Rw:B:M:N46S:L:ZO:F:A:T:C:dI:hX:
+%s (cJSON %s)
+realpath(%s) - %s
+open(%s) - %s
+stat() - %s
+calloc() - %s
+L4S is only supported for QUIC and TCP 
+Report format (-f) flag ignored with JSON output (-J)
+Verbose output (-v) may interfere with JSON output (-J)
+Debug output (-d) may interfere with JSON output (-J)
+%s IESTREAMWRITE sp->snd() failed r: %d errno: %s 
+iperf_send
+socket: %d  local_host: %s  local_port: %d  remote_host: %s  remote_port: %d
+Apple QUIC
+Apple TLS
+%s/iperf3.XXXXXX
+TMPDIR
+TEMP
+/tmp
+mkstemp(%s) failed
+unlink(%s) failed
+CCDigestInit failed
+interrupt - %s by signal %d
+Another instance of iperf3 appears to be running
+start
+connected
+intervals
+extra_data
+server_output_json
+server_output_text
+BK_SYS
+iperf_apple_setsocketoptions - SO_NET_SERVICE_TYPE
+iperf_apple_setsocketoptions - SO_TRAFFIC_CLASS
+iperf_apple_setsocketoptions - SO_INTCOPROC_ALLOW
+iperf_apple_setsocketoptions - SO_RECV_ANYIF
+iperf_apple_setsocketoptions - SO_DELEGATED
+iperf_apple_setsocketoptions - IP_BOUND_IF
+iperf_apple_setsocketoptions - IPV6_BOUND_IF
+iperf_apple_setsocketoptions - IP_MULTICAST_IFINDEX
+iperf_apple_setsocketoptions - IPV6_MULTICAST_IF
+iperf_apple_setsocketoptions - IP_MULTICAST_IF
+iperf_apple_setsocketoptions - TCP_ENABLE_L4S
+::ffff:
+sctp
+server_affinity
+nodelay
+bidirectional
+fqrate
+pacing_timer
+burst
+flowlabel
+congestion
+congestion_used
+get_server_output
+udp_counters_64bit
+repeating_payload
+client_version
+send_parameters:
+get_parameters:
+cpu_util_total
+cpu_util_user
+cpu_util_system
+sender_has_retransmits
+streams
+retransmits
+jitter
+errors
+packets
+start_time
+end_time
+CCDigestFinal failed
+checksum
+%s: checksum: %s
+send_results
+send_results
+get_results
+CCDigestUpdate failed
+interval_len %f bytes_transferred %llu
+iperf_print_intermediate error: interval_results is NULL
+start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  retransmits: %d  omitted: %b sender: %b
+start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  omitted: %b sender: %b
+start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  packets: %d  omitted: %b sender: %b
+start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  jitter_ms: %f  lost_packets: %d  packets: %d  lost_percent: %f  omitted: %b sender: %b
+print_interval_results error: interval_results is NULL
+print_interval_results: sp->result->start_time %u.%06u != irp->interval_start_time %u.%06u
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  retransmits: %d  snd_cwnd:  %d  rtt:  %d  rttvar: %d  pmtu: %d  omitted: %b sender: %b
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  omitted: %b sender: %b
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  packets: %d  omitted: %b sender: %b
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  jitter_ms: %f  lost_packets: %d  packets: %d  lost_percent: %f  omitted: %b sender: %b
+sender
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  retransmits: %d  max_snd_cwnd:  %d  max_rtt:  %d  min_rtt:  %d  mean_rtt:  %d sender: %b
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f sender: %b
+socket: %d  start: %f  end: %f  seconds: %f  bytes: %d  bits_per_second: %f  jitter_ms: %f  lost_packets: %d  packets: %d  lost_percent: %f  out_of_order: %d sender: %b
+controlled
+resumed
+[%3d]%s last flow %s at %f sec, total flow control/resume %llu/%llu for %f sec
+diskfile
+sent: %d  received: %d  size: %d  percent_sent: %d  percent_received: %d  filename: %s
+receiver
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.network.intcoproc.restricted.development
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.socket-delegate
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.server
+	[Value]
+		[Bool] true

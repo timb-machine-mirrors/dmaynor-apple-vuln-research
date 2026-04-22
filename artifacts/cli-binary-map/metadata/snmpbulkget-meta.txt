@@ -1,0 +1,28 @@
+=== Linked Libraries ===
+/usr/bin/snmpbulkget:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: snmpbulkget 
+ OID [OID]...
+  -C APPOPTS
+Set various application specific behaviours:
+  n<NUM>:  set non-repeaters to <NUM>
+  r<NUM>:  set max-repeaters to <NUM>
+snmpbulkget: need more objects than <nonrep>
+snmpbulkget
+Error in packet.
+Reason: %s
+Failed object: 
+Timeout: No Response from %s
+Unknown flag passed to -C: %c
+End of MIB.
+
+=== Entitlements ===

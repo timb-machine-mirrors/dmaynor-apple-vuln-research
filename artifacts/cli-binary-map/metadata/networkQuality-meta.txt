@@ -1,0 +1,254 @@
+=== Linked Libraries ===
+/usr/bin/networkQuality:
+	/System/Library/PrivateFrameworks/NetworkQuality.framework/Versions/A/NetworkQuality (compatibility version 0.0.0, current version 0.0.0)
+	/System/Library/Frameworks/Network.framework/Versions/A/Network (compatibility version 1.0.0, current version 5812.100.255)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/PrivateFrameworks/Rapport.framework/Versions/A/Rapport (compatibility version 0.0.0, current version 0.0.0, weak)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:networkQuality  PROJECT:NetworkTester-194.100.10
+Medium
+High
+==== Verbose Results ====
+Capacity:
+   Uplink capacity: %@
+      Accuracy: %s
+      Uplink bytes transferred: %@
+      Uplink Flow count: %u
+   Downlink capacity: %@
+      Downlink bytes transferred: %@
+      Downlink Flow count: %u
+Latency:
+   Idle Latency:
+      %ld RPM (%@)
+         Transport: %ld RPM (%@)
+         Security: %ld RPM (%@)
+         HTTP: %ld RPM (%@)
+   Responsiveness: %s
+         HTTP loaded: %ld RPM (%@)
+   Uplink Responsiveness: %s
+   Downlink Responsiveness: %s
+proxy_state
+proxied
+Protocol info:
+    Connections Proxied: %0.f%%
+not_proxied
+    Connections Not Proxied: %0.f%%
+Protocols Used:
+ecn_values
+Transport-layer info:
+l4s_enablement
+Other Info:
+   Test Endpoint: %@
+   Client ASN: %@ (%@)
+   Interface: %@
+   Network Service Type (latency): %@
+   Network Service Type (load): %@
+   Start: %@
+   End: %@
+   Duration: %.2fs
+   Downlink Phase Length: %.2fs
+   Uplink Phase Length: %.2fs
+   OS Version: %@
+Errors:
+   Total Network Errors: %@
+      HTTP Errors: %@
+      Connection Timeouts: %@
+      DNS Errors: %@
+      Recovered: %@
+   Recent Errors (showing %lu of %lu):
+error
+timestamp
+categoryName
+recovered
+context
+ (recovered)
+Key: %@
+==== SUMMARY ====
+Uplink capacity: %@
+Downlink capacity: %@
+Responsiveness: %s (%@ | %ld RPM)
+Uplink Responsiveness: %s (%@ | %ld RPM)
+Downlink Responsiveness: %s (%@ | %ld RPM)
+Idle Latency: %@ | %ld RPM
+progress
+event_type
+downlink_capacity_mbps
+uplink_capacity_mbps
+downlink_responsiveness_rpm
+uplink_responsiveness_rpm
+downlink_bytes_transferred
+uplink_bytes_transferred
+downlink_flows
+uplink_flows
+idle_latency_ms
+interface_name
+is_cellular
+total_errors
+http_errors
+connection_errors
+dns_errors
+recovered_errors
+yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ
+category
+error_code
+error_domain
+error_description
+statusCode
+status_code
+error_list
+network_errors
+test_endpoint
+latency_measurement_service_type
+load_generating_service_type
+client_asn
+client_asn_name
+final
+Error serializing final JSON: %s
+Exception serializing final JSON: %s - %s
+com.apple.networkQuality
+%.3f bps
+%.3f Kbps
+%.3f Mbps
+%.3f Gbps
+Unknown
+%.3f seconds
+%.3f milliseconds
+HTTP/2
+HTTP/3
+http/1.1
+HTTP/1.1
+source,target,uplink_capacity,downlink_capacity,uplink_responsiveness,downlink_responsiveness,idle_latency,interface,duration,total_errors,http_errors,connection_errors,dns_errors,recovered_errors,error
+source,target,uplink_capacity,downlink_capacity,uplink_responsiveness,responsiveness,idle_latency,interface,duration,total_errors,http_errors,connection_errors,dns_errors,recovered_errors,error
+other
+responsiveness
+ul_bytes_transferred
+dl_bytes_transferred
+ul_throughput
+dl_throughput
+ul_flows
+dl_flows
+dl_responsiveness
+ul_responsiveness
+base_rtt
+start_date
+end_date
+dl_phase_start
+dl_phase_end
+dl_phase_duration
+ul_phase_start
+ul_phase_end
+ul_phase_duration
+os_version
+detail
+error_detail
+latency_traffic_class
+load_generatingy_traffic_class
+error_details
+could not serialize to JSON: %s
+Exception: %s    Reason: %s
+v24@?0@"NetworkQualityServersResult"8@"NSError"16
+Error: Could not find local measurement endpoints: %s
+Network Quality(%s) servers:
+_nq._tcp
+Configuration URL: %s
+v24@?0@"NSString"8@"NSError"16
+cannot start server: %s
+v24@?0@"NetworkQualityResult"8@"NSError"16
+Error: %s
+Error writing to %s: %s
+%s: Not running against self
+Invoking test on "%s" against target "%s"
+Invoking test on "%s" against "Internet"
+Invoking test on "self" against "%s"
+Interface: %s
+com.apple.networkquality.query
+v16@?0@"NSError"8
+Error: Null device name found for device %p
+Spawning %s
+Results for server: %s
+self
+Internet
+Network Errors (Total: %lu):
+  %s Errors: %lu (%.1f%%)
+  Recovered: %lu/%lu (%.1f%%)
+failed
+Using NetworkQuality XPC
+Invoking test on "self" against "Internet"
+waiting
+Recent Errors:
+epoch_timestamp,interval,downlink_capacity_mbps,downlink_rpm,downlink_latency_ms,downlink_transferred_MB,downlink_flows,uplink_capacity_mbps,uplink_rpm,uplink_latency_ms,uplink_transferred_MB,uplink_flows,total_errors,http_errors,connection_errors,dns_errors,recovered_errors
+epoch_timestamp,interval,error_category,error_code,error_domain,error_description,recovered,context,url
+Warning: Could not open error log file: %s
+Warning: Could not open CSV output file: %s
+[%s] Network Error: %s - %s%s
+true
+false
+Downlink: capacity %.3f Mbps, responsiveness %u RPM (%s, %u flow%s) - Uplink: capacity %.3f Mbps, responsiveness %u RPM (%s, %u flow%s)
+ - Errors: %lu
+Downlink: %.3f Mbps, %u RPM - Uplink: %.3f Mbps, %u RPM
+all-hosts
+bundle-identifier
+configuration-url
+connect-to
+continuous-run
+csv-error-log
+csv-output
+download-only
+echo-server-ip
+enable-server-access-log
+error-threshold
+flow-constraint
+force-options
+help
+insecure
+interface
+json
+json-output
+latency-measurement-network-service-type
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.CompanionLink
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.device-information.user-assigned-device-name
+	[Value]
+		[Bool] true
+	[Key] com.apple.developer.networking.multipath
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.activity
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.effective_bundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.locationd.status
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.interface-control
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.socket-delegate
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.network.statistics
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.networkQuality
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.nsurlsession.impersonate
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.CompanionLink
+	[Key] com.apple.wifi.manager-access
+	[Value]
+		[Bool] true

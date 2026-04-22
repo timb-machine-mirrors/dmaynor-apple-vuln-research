@@ -1,0 +1,222 @@
+=== Linked Libraries ===
+/usr/bin/avbcapture:
+	/System/Library/Frameworks/AudioVideoBridging.framework/Versions/A/AudioVideoBridging (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+_buffer
+T@"NSString",&,N,V_interfaceName
+_rxSize
+T@"NSString",R,C
+dealloc
+TQ,N,V_speed
+isProxy
+UTF8String
+release
+.cxx_destruct
+TI,N,V_ringSize
+T*,N,V_macAddress
+_length
+T@"NSString",?,R,C
+_txSize
+T@?,C,N,V_packetCaptureBlock
+getBytes:range:
+propertyForKey:
+__macAddress
+_address
+_baseAddress
+_bufferQueue
+_fileQueue
+_handlePaketAtOffset:ofLength:withTimestamp:
+_handlePaketAtOffset:ofLength:withTimestamp:transmitted:
+_head
+_interfaceID
+_interfaceName
+_macAddress
+_notificationPort
+_notificationQueue
+_outputStream
+_packetCaptureBlock
+_readOffset
+_ringBuffer
+_ringLength
+_ringSize
+_rxAddress
+_rxRingBuffer
+_size
+_speed
+_tail
+_timestampOffset
+_txAddress
+_txRingBuffer
+_writeOffset
+addAVBClientToInterfaceNamed:error:
+addInterfaceWithName:macAddress:andSpeed:
+addObject:
+addPacketData:withTimestamp:onInterface:
+addStreamCaptureOnInterfaceNamed:error:
+addTimeSyncCaptureOnInterfaceNamed:error:
+allValues
+appendBytes:length:
+appendPacketData:withTimestamp:onInterface:
+arguments
+array
+autorelease
+bytes
+callAsyncMethodWithSelector:wakePort:reference:referenceCount:scalarInputs:scalarInputCount:scalarOutputs:scalarOutputCount:error:
+callMethodWithSelector:scalarInputs:scalarInputCount:scalarOutputs:scalarOutputCount:error:
+class
+close
+code
+conformsToProtocol:
+count
+countByEnumeratingWithState:objects:count:
+data
+dataFromOffset:ofLength:
+dataUsingEncoding:
+dataWithBytes:length:
+debugDescription
+deregisterAsyncCallback
+description
+dictionary
+dictionaryWithObjects:forKeys:count:
+enumerateWithBlock:
+getBytes:length:
+hash
+init
+initOnDispatchQueue:
+initWithBaseAddress:andLength:
+initWithPath:
+initWithService:
+initWithService:andType:
+interfaceName
+isEqual:
+isEqualToString:
+isKindOfClass:
+isMemberOfClass:
+length
+macAddress
+machPort
+mapMemory64OfType:withOptions:atAddress:ofSize:error:
+matchingService:
+matchingServices:error:
+nextObject
+numberWithInt:
+numberWithUnsignedInt:
+objectEnumerator
+objectForKeyedSubscript:
+open
+outputStreamToFileAtPath:append:
+packetCaptureBlock
+parentEntryInPlane:error:
+performSelector:
+performSelector:withObject:
+performSelector:withObject:withObject:
+processIdentifier
+processInfo
+registerAsyncCallback
+replaceBytesInRange:withBytes:length:
+respondsToSelector:
+retain
+retainCount
+ringSize
+scanInt:
+scannerWithString:
+self
+sendPacketData:error:
+setInterfaceName:
+setMacAddress:
+setObject:forKeyedSubscript:
+setPacketCaptureBlock:
+setRingSize:
+setSpeed:
+sharedNub
+speed
+stream:handleEvent:
+stringByExpandingTildeInPath
+stringByStandardizingPath
+stringWithFormat:
+superclass
+unmapMemory64OfType:atAddress:error:
+unsignedIntValue
+unsignedLongLongValue
+write:maxLength:
+writeData:
+zone
+com.apple.avb.capture.timesync
+BSD Name
+IOMACAddress
+IOLinkSpeed
+Assert: %s (value 0x%lx %lu), %s file: %s, line: %d
+result == YES
+/AppleInternal/Library/BuildRoots/4~CJ8YugBIrYaW28yegNGk-D_RiaAUNoze05SUrBw/Library/Caches/com.apple.xbs/TemporaryDirectory.ssxzaM/Sources/IOAVBFamily_executables/avbcapture/ACTimeSyncCapture.m
+--interface
+--output
+Can only specify --output once
+--no-stream
+--ring
+--length
+--allow-tap
+--force-tap
+unknown argument "%s"
+Must specify an output path
+Must include at least one interface name
+IOProviderClass
+IOAVBTimeSyncCapture
+IOPropertyMatch
+InterfaceName
+Failed to connect to timesync capture on interface "%s"
+Failed to find timesync capture on interface "%s"
+Failed to add timesync capture on interface "%s" with error %s
+IOAVBStreamCapture
+Failed to connect to stream capture on interface "%s"
+Failed to find stream capture on interface "%s"
+Using tapping for "%s", performance may be affected
+Failed to add realtime receive on interface "%s" with error %s
+Failed to add stream capture on interface "%s" using tapping, performance may be affected
+IOAVBRealtimeReceiveQueue
+IOParentMatch
+QueueIndex
+Failed to connect to realtime receive queue on interface "%s"
+v16@?0@"IOKObject"8
+Failed to find realtime receive queue on interface "%s"
+Failed to add stream capture on interface "%s" with error %s
+v36@?0Q8@"NSData"16B24@"ACTimeSyncCapture"28
+v24@?0Q8@"NSData"16
+com.apple.avb.capture.stream
+/AppleInternal/Library/BuildRoots/4~CJ8YugBIrYaW28yegNGk-D_RiaAUNoze05SUrBw/Library/Caches/com.apple.xbs/TemporaryDirectory.ssxzaM/Sources/IOAVBFamily_executables/avbcapture/ACStreamCapture.m
+copy error!!!
+com.apple.avb.capture.file
+com.apple.avb.capture.buffer
+nil data
+bad pad
+ACTimeSyncCapture
+ACStreamCapture
+ACRingBuffer
+ACCaptureFile
+NSStreamDelegate
+NSObject
+@"IOKNotificationPort"
+@"NSObject<OS_dispatch_queue>"
+@"ACRingBuffer"
+@"NSString"
+^{_NSZone=}16@0:8
+B24@0:8@"Protocol"16
+@"NSString"16@0:8
+v32@0:8@"NSStream"16Q24
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.avb.capture
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOAVBNubUserClient
+			[String] IOAVBStreamCaptureUserClient
+			[String] IOAVBTimeSyncCaptureUserClient

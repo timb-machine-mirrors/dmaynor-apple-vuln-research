@@ -1,0 +1,61 @@
+=== Linked Libraries ===
+/usr/bin/snmptest:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: snmptest 
+snmptest
+What repeat count? 
+Received Get Request 
+Received Getnext Request 
+Received Get Response 
+Received Set Request 
+Received Trap Request 
+Received Bulk Request 
+Received Inform Request 
+Received SNMPv2 Trap Request 
+from %s
+requestid 0x%lX errstat 0x%lX errindex 0x%lX
+Error in packet.
+Reason: %s
+Failed object: 
+Timeout: No Response from %s
+Variable: 
+Type [i|u|s|x|d|n|o|t|a]: 
+bad type "%c", use "i", "u", "s", "x", "d", "n", "o", "t", or "a".
+Value: 
+from <UNKNOWN>
+Inform Acknowledged
+Now input the repeating variables
+No PDU to send.
+Resending last PDU.
+Quitting,  Goobye
+Unrecognised OID value
+Bad value (need pairs of hex digits)
+Bad value or no sub-identifier > 255
+malloc failure
+Internal error
+Turned quick printing on
+Turned quick printing off
+Quitting,  Goodbye
+Turned packet dump on
+Turned packet dump off
+Request type is SNMPv2 Trap Request
+Request type is Inform Request
+(Are you sending to the right port?)
+Request type is Bulk Request
+Enter a blank line to terminate the list of non-repeaters
+and to begin the repeating variables
+Request type is Set Request
+Request type is Getnext Request
+Request type is Get Request
+Bad command
+
+=== Entitlements ===

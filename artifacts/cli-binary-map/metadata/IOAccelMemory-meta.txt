@@ -1,0 +1,149 @@
+=== Linked Libraries ===
+/usr/bin/IOAccelMemory:
+	/System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+
+=== Readable Strings (filtered) ===
+com.apple.IOAccelMemory
+help
+one-line
+totals
+all-processes
+summary
+purge
+separate
+asp:i:
+Invalid argument, did you mean --pid?
+PreventUserIdleSystemSleep
+Pool
+Allocated
+Dirty
+Resident
+Wired
+Purge
+Non-Purge
+Orphaned
+Failed to collect input
+v24@?0@"NSMutableArray"8@"NSArray"16
+v24@?0@"NSArray"8@"NSArray"16
+IOPMAssertionRelease failed. <0x%8X>
+Failed to acquire power assertion: rc = 0x%X
+IOAccelMemory: prints memory allocations from the IOAcceleratorFamily framework (GPU memory)
+Synopsis:
+IOAccelMemory
+IOAccelMemory --pid target_process [--one-line]
+IOAccelMemory --totals
+IOAccelMemory --all-processes
+IOAccelMemory --summary
+IOAccelMemory --purge
+IOAccelMemory --separate
+There are four usage modes: no arguments, --pid, --totals, and --all-processes.
+With no arguments, IOAccelMemory operates in Summary mode, printing GPU memory used per-process, with one table per pool of memory (typically one for the system memory pool, and one additional table for each Video Memory pool in the system).  The columns are:
+Allocated: address space allocated
+Dirty: memory the kernel considers dirty.
+Resident: memory that is currently resident.
+Cache: how much memory is cached (effectively a second copy of another allocation, for peformance reasons)
+CacheDirty: how much cached memory has been modified, and may need to be copied back to its source when deallocated
+Wired: unpageable memory
+Purge: memory currently purgeable
+Non Purge: resident pages that are currently not purgeable
+Orphaned: Orphaned memory, not included in other categories
+When used with one or more -pX or --pid X argument (where X is the PID of the target process, IOAccelMemory prints list of each individual memory allocation used by that process (again grouped into table my memory pool).  PID can also be 0, to print allocations that are not explicitly owned by any normal user process.  The data printed in this table is:
+Allocated Size
+IOSurfaceID (see "IOSDebug" for more on these IOSurfaces.  Listed as "-" if this allocation isn't associated with an IOSurface
+State: May be one of Wired, Pageable, or Purgeable. (Except that Purgeable currently cannot be reported, see radars above)
+Description: Contains various other unstructured information: especially details on which OpenGL textures are responsible for this allocation being created.  OpenGL Textures and Buffers can be labeled with the function glLabelObjectEXT, and that string will be listed here
+The --one-line option will print all description strings on the same line as the sizes, which can make it easier to parse by tools, but more difficult to read
+The --totals usage mode is used to get memory pool resident memory totals for each device
+The --all-processes usage mode is equivalent to adding a --pid argument for each process that has any IOAccelMemory backing.
+Adding --summary will print the summary table that is normally generated when running without any arguments
+Adding --purge will purge all video memory and then exit. This cannot be used in conjunction with other arguments
+Adding --separate will print a separate system memory list for each accelerator as well as one for memory that is shared across multiple accelerators
+basic_string
+v20@?0B8^{MemoryCounts=QQQQQQQQQQQQ}12
+ Memory Pool
+Process
+Cache
+CacheDirty
+CacheNoPurge
+Non Purge
+v40@?0{basic_string<char, std::char_traits<char>, std::allocator<char>>={?=(__rep={__short=[23c]b7b1}{__long=*Qb63b1})}}8^{MemoryCounts=QQQQQQQQQQQQ}32
+  for 
+  for itself
+Total
+ - System 
+Shared Sysmem
+System
+memory_pool_string
+IOAccelMemoryInfoTool.mm
+[mem.devices count] == 1
+mem.memoryPool == IOAccelMemoryPoolUnknown
+Unknown
+Unknown Process.
+B24@?0@"IOAccelMemoryInfo"8@"IOAccelMemoryInfo"16
+v16@?0@"IOAccelMemoryInfo"8
+Resident:
+Dirty:
+Purgeable:
+Orphaned: 
+Size      Resident  Dirty     IOSurfaceID     State Description
+Purgeable
+Normal
+vector
+devices
+addObject:
+stringFromByteCount:countStyle:
+UTF8String
+member:
+allocatedSize
+anyObject
+blamedProcessesForProcess:
+cacheDirty
+cachedCopy
+collectAllocationTotalsWithOptions:queue:completionBlock:
+collectDataWithCompletionQueue:completionBlock:
+count
+countByEnumeratingWithState:objects:count:
+device_name
+dirtyLength
+dirtySize
+formattedDescriptions
+intValue
+length
+localizedDescription
+memoryPool
+name
+nonpurgeableSize
+numberWithInt:
+objectAtIndex:
+openglObjects
+orphaned
+orphanedSize
+pool
+processIDs
+purgeAllVidMem
+purgeable
+purgeableSize
+residentLength
+residentSize
+stringByAppendingString:
+stringWithFormat:
+surfaceID
+wired
+wiredSize
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.ioaccelmemoryinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOGPUMemoryInfoUserClient

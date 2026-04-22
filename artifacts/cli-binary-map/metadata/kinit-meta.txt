@@ -1,0 +1,187 @@
+=== Linked Libraries ===
+/usr/bin/kinit:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:kinit  PROJECT:Heimdal-710.100.4
+krb5_init_context failed to parse configuration file
+krb5_init_context failed: %d
+krb5_pk_enterprise_certs
+WELLKNOWN
+ANONYMOUS
+krb5_make_principal
+krb5_parse_name
+krb5_get_default_principal
+kinit
+renewable
+afslog
+creating cred cache
+KRB5CCNAME
+resolving credentials cache
+unparsable time: %s
+specifying both extra addresses and no addresses makes no sense
+krb5_unparse_name
+Placing tickets for '%s' in cache '%s:%s'
+permission denied: %s
+command not found: %s
+obtain afs tokens
+cache
+credentials cache
+cachename
+forwardable
+get forwardable tickets
+keytab
+keytab to use
+keytabname
+lifetime
+lifetime of tickets
+time
+proxiable
+get proxiable tickets
+renew
+renew TGT
+get renewable tickets
+renewable-life
+renewable lifetime of tickets
+server
+server to get ticket for
+principal
+start-time
+when ticket gets valid
+kdc-hostname
+redirect the request to specific KDC
+hostname
+use-keytab
+get key from keytab
+validate
+validate TGT
+enctypes
+encryption types to use
+fcache-version
+file cache version to create
+addresses
+request a ticket with no addresses
+request a ticket with addresses
+extra-addresses
+include these extra addresses
+anonymous
+request an anonymous ticket
+request-pac
+request a Windows PAC
+password-file
+read the password from a file
+canonicalize
+canonicalize client principal
+enterprise
+parse principal as a KRB5-NT-ENTERPRISE name
+pk-enterprise
+use enterprise name from certificate
+pk-user
+principal's public/private/certificate identifier
+x509-anchors
+directory with CA certificates
+directory
+pk-use-enckey
+Use RSA encrypted reply (instead of DH)
+change-default
+switch the default cache to the new credentials cache
+ok-as-delegate
+honor ok-as-delegate on tickets
+fast-armor-cache
+use this credential cache as FAST armor cache
+use-referrals
+only use referrals, no dns canalisation
+verbose
+verbose output
+home-directory
+don't touch home directory
+keychain
+save password in keychain if successful
+bundle-acl
+signing id allowed to use this credential
+windows
+get windows behavior
+version
+help
+Usage: 
+[principal [command]]
+krb5_cc_get_principal
+get_server
+krb5_get_kdc_cred
+krb5_cc_initialize
+krb5_cc_store_cred
+krbtgt
+STDIN
+Failed to open the password file %s
+Failed to read password from file %s
+krb5_get_init_creds_opt_alloc
+krb5_get_init_creds_opt_set_pkinit
+1 month
+out of memory
+unrecognized enctype: %s
+krb5_init_creds_init
+krb5_init_creds_set_service
+krb5_cc_resolve(FAST cache)
+krb5_init_creds_set_fast_ccache
+resolving keytab
+krb5_init_creds_set_keytab
+%s's password: 
+failed to read password
+krb5_init_creds_set_password
+Password incorrect
+Looks like a Kerberos 4 reply
+Password expired
+krb5_get_init_creds
+krb5_init_creds_get_creds
+XCTEMP
+krb5_cc_new_unique
+krb5_init_creds_store
+krb5_init_creds_store_config
+krb5_init_creds_warn_user
+The KCM cache type has been deprecated, use the API type instead.
+kHEIMAttrBundleIdentifierACL
+krb5_cc_move
+realm-config
+krb5_get_credentials
+no version information
+Copyright 1995-2011 Kungliga Tekniska H
+gskolan
+Send bug-reports to %s
+heimdal-bugs@h5l.org
+Heimdal 1.5.1apple1
+GETARGMANDOC
+.\" Things to fix:
+.\"   * correct section, and operating system
+.\"   * remove Op from mandatory flags
+.\"   * use better macros for arguments (like .Pa for files)
+.Dt %s SECTION
+.Os OPERATING_SYSTEM
+.Sh NAME
+.Nd in search of a description
+.Sh SYNOPSIS
+.Sh DESCRIPTION
+Supported options:
+.Bl -tag -width Ds
+.\".Sh ENVIRONMENT
+.\".Sh FILES
+.\".Sh EXAMPLES
+.\".Sh DIAGNOSTICS
+.\".Sh SEE ALSO
+.\".Sh STANDARDS
+.\".Sh HISTORY
+.\".Sh AUTHORS
+.\".Sh BUGS
+integer
+string
+strings
+float
+<undefined>
+true
+maybe
+COLUMNS
+LINES
+
+=== Entitlements ===

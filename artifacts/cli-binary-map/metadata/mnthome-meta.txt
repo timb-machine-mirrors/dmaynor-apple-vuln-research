@@ -1,0 +1,109 @@
+=== Linked Libraries ===
+/usr/bin/mnthome:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/NetFS.framework/Versions/A/NetFS (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+vdnp:m:sx:uihb
+Turning on debugging printing
+Do not force unmount
+Using supplied password
+Use supplied path as automount point instead of /Network/Servers
+Skipping preflight check
+Perform unmount home
+Show home mount info
+getcwd failed
+cwd <%s>
+preflighting '%s'.
+afpfs
+preflight mounting user id is correct.
+preflight mount was authenticated.
+preflight permissions bits are mapped from 'effective' permissions.
+The home dir is properly mounted, exiting.
+This is not a valid AFP volume ( fsctl or statfs returned %i errno = %d, %s)
+Unmounting of share point at %s failed (%i %s).
+Password:
+Mounting:  url:%s mountPath:%s
+Error: URL is null
+Error:  AFP login failed (%i).  Probably wrong password.
+Error:  Mount failed with error %d %s
+Will run shell %s
+Erorr: no shell for %s
+AFP mount information for %s
+The sharepoint (%s) was mounted with authentication by: %s
+The sharepoint (%s) was mounted by: %s
+AFP Server Name: %s
+Host DNS name: %s
+AFP Session UID = %d
+Server flags = 0x%0x
+Mount flags = 0x%0x
+Session Text Encoding = %i
+Reconnect attempts = %i reconnect interval = %i
+Server time offset = 0x%0x gmtOffset = 0x%0x 
+statfs f_mntfromname: %s
+statfs f_flags = 0x%0x
+Unknown UAM
+Guest
+Cleartext Password
+Randnum Exhange
+Variable length Cleartext Password
+Variable length Randnum Exchange
+2-Way Randnum Exchange
+DHX 2
+Kerberos
+Reconnect UAM
+UAM = (%d)  Third-Party UAM
+UAM = (%d)  %s
+Unknown AFP Version
+AFP 1.1
+AFP 2.0
+AFP 2.1
+AFP 2.2
+AFP 2.3
+AFP 3.0
+AFP 3.1
+higher than AFP 3.1
+AFP Version = (%d)  %s
+Error: Unable to create query for user: %ld
+Error: Unable to fetch query results: %ld
+Error: Unable to look up user: %s
+Error: User %s is ambiguous
+Error: %s NFSHomeDirectory attribute for user %s
+Empty
+Error: %s HomeDirectory attribute for user %s
+Full Path to homedir = %s
+<path>
+</path>
+Error:  <path>...</path> not found in home dir path
+path from home dir = <%s>
+Error:  <%s> not found in home dir path
+Final mountpath = %s
+Cleaning URL home path %s
+<url>
+</url>
+Error:  <url>...</url> not found in home dir path
+URL - %s
+mnthome version 1.25
+Sharepoint was mounted without authentication.
+Sharepoint is using synthetic permissions bits mapped from 'effective' permissions.
+This version of this AFP server has not been qualified for home directory use.
+This AFP Server does not suppport reconnnect.
+AFP mount details:
+usage:  mnthome [-v] [-d] [-m path] [-n] [-p password] [-s] [-i] [-x mount] [-b] 
+print version 
+print debugging info 
+        -p password
+use the supplied password 
+skip preflight check to see if home dir already mounted properly
+        -m path
+use path as automount point instead of /Network/Servers
+do not force the unmount 
+exec user's shell after mount of home
+attempt to unmount current home mount point 
+        -x mount 
+print AFP mount info for given mount point
+print AFP mount info for home mount point
+
+=== Entitlements ===

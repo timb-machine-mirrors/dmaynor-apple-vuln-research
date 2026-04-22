@@ -1,0 +1,216 @@
+=== Linked Libraries ===
+/usr/bin/odutil:
+	/System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport (compatibility version 1.0.0, current version 1861.100.19)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4423.1.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:odutil  PROJECT:odutilities-
+Active connections
+Open nodes
+Active requests (time in microseconds)
+Nodenames
+Active sessions
+Modules
+Use DNS replicas
+Use altServer replicas
+Denied SASL Methods
+Template Search Base Suffix
+LDAP Referrals
+Soft Search Timeout
+Server Mappings
+admin group list
+admin group list enabled
+allow multi-domain
+cache last user logon
+cache last user warning
+force home local
+forest
+generate authentication authority
+managed client template
+mount home as sharepoint
+mount style
+trust password change in days
+preferred domain controller
+preferred domain controller enabled
+trust domain
+use domain in username
+default user shell
+default user shell enabled
+use Windows UNC path
+reject MD5 servers
+sign secure channel
+seal secure channel
+require strong key
+require sign or seal
+restrict DDNS to interfaces
+option
+alert
+critical
+error
+default
+warning
+notice
+info
+debug
+module
+statistics
+configuration
+connections
+nodes
+requests
+nodenames
+sessions
+modules
+cache
+users
+reset_cache
+reset_statistics
+online
+reset_online
+show
+reset
+help
+version
+expected %d parameters for '%s'
+QUERY_STRING
+Content-type: text/html
+<pre>
+Empty key provided.
+DEFAULT
+Nodename '%s' not found
+failed with error - %s
+AppleODClient
+AppleODClientLDAP
+/System/Library/OpenDirectory/Templates/%@.plist
+/Library/OpenDirectory/Templates/%@.plist
+module '%s' is not present in configuration
+must be run as root
+Need a valid key and value
+no change
+ldap
+ActiveDirectory
+setting options for '%s' not supported
+unsupported option requested '%s'
+true
+false
+The new system-logging provides 2 types of log messages 'info' and 'debug' messages.
+com.apple.opendirectoryd
+Enabling this option will consume additional memory. Disable when no longer needed.
+introspect
+data
+error: %s
+unknown error
+v16@?0@"NSObject<OS_xpc_object>"8
+OD_DEBUG_MODE
+com.apple.system.opendirectoryd.api_debug
+com.apple.system.opendirectoryd.api
+opendirectoryd not available: %s
+opendirectoryd not available
+xpcqueue
+category
+B24@?0r*8@"NSObject<OS_xpc_object>"16
+B24@?0Q8@"NSObject<OS_xpc_object>"16
+com.apple.private.opendirectoryd.rpc_debug
+com.apple.private.opendirectoryd.rpc
+rpc_name
+payload
+result
+objects
+ColumnOrdering
+PID      
+%s -- total (%lu)
+Sort Order
+%lld
+unknown type
+Error fetching users: Failed to open node: %s
+Error fetching users: Failed to create query: %s
+Error fetching users: Failed to get query results: %s
+admin
+Error fetching admin group: Failed to open record: %s
+UUID
+Username
+Admin
+Auth Authorities
+Disabled
+PW Field
+Cred State
+(none)
+com.apple.odutil
+(private)
+;SecureToken;
+;OTI;
+;ShadowHash;
+;AppleID;
+;ApplePasswordServer;
+;Kerberosv5;
+;LocalCachedUser;
+;DisabledUser;
+;DisabledTags;
+SecureToken
+ShadowHash
+AppleID
+ApplePasswordServer
+Kerberosv5
+LocalCachedUser
+(other)
+Recordname
+GetSEPCredentialLockoutState
+Console
+Other
+(unknown)
+Local Users
+Usage: %s show [cache | nodes | requests | connections | sessions | nodenames | users | statistics | all]
+Usage: %s show configuration <nodename> [module <modulename>] [option <option>]
+Usage: %s set log [default | alert | critical | error | warning | notice | info | debug]
+Usage: %s set statistics [off | on]
+Usage: %s set configuration <nodename> [module <modulename>] option <option> <value>
+Usage: %s reset [cache | statistics]
+Statistics:
+ProxyAddress
+ProxyPort
+ProxyUsername
+ProxyPassword
+LocalPath
+query timeout
+connection setup timeout
+connection idle disconnect
+packet signing
+packet encryption
+man-in-the-middle
+QuerySkippedSubnode;Boolean
+QuerySkipLocalNode;Boolean
+dsRecTypeStandard:AttributeTypes
+dsRecTypeStandard:AFPServer
+dsRecTypeStandard:Aliases
+dsRecTypeStandard:Augments
+dsRecTypeStandard:Automount
+dsRecTypeStandard:AutomountMap
+dsRecTypeStandard:AutoServerSetup
+dsRecTypeStandard:Bootp
+dsRecTypeStandard:CertificateAuthorities
+dsRecTypeStandard:ComputerLists
+dsRecTypeStandard:ComputerGroups
+dsRecTypeStandard:Computers
+dsRecTypeStandard:Config
+dsRecTypeStandard:Ethernets
+dsRecTypeStandard:FileMakerServers
+dsRecTypeStandard:FTPServer
+dsRecTypeStandard:Groups
+dsRecTypeStandard:HostServices
+dsRecTypeStandard:Hosts
+dsRecTypeStandard:LDAPServer
+dsRecTypeStandard:Locations
+dsRecTypeStandard:Mounts
+dsRecTypeStandard:NFS
+dsRecTypeStandard:NetDomains
+dsRecTypeStandard:NetGroups
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.logging.admin
+	[Value]
+		[Bool] true

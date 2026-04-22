@@ -1,0 +1,231 @@
+=== Linked Libraries ===
+/usr/bin/qlmanage:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/PrivateFrameworks/QuickLookSupport.framework/Versions/A/QuickLookSupport (compatibility version 1.0.0, current version 0.0.0, weak)
+	/System/Library/Frameworks/QuickLookThumbnailing.framework/Versions/A/QuickLookThumbnailing (compatibility version 1.0.0, current version 0.0.0, weak)
+	/System/Library/Frameworks/QuickLook.framework/Versions/A/QuickLook (compatibility version 1.0.0, current version 0.0.0)
+	/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2685.50.116)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1965.4.2)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+
+=== Readable Strings (filtered) ===
+Desktop
+Desktop icon size: %.0fx%.0f - %ld items
+com.apple.finder
+DesktopViewSettings
+IconViewSettings
+iconSize
+DesktopViewOptions
+IconViewOptions
+IconSize
+Library/Preferences/%@.plist
+Can't find %@
+Server asked statistics (%@)
+Server asked for statistics
+Server
+Server.life
+Server.queue
+Server.mach
+Server.runloop
+qlmanage.log
+qlmanage: Can't understand %s
+qlmanage: %c does not allow other arguments
+showthreads
+performance
+perf
+useserver
+useservernosatellites
+waitforleaks
+waitfordtrace
+output
+servername
+contenttype
+generator
+usefilerefs
+forcewindowserver
+recursive
+nofixup
+icon
+mask
+size
+scalefactor
+saveincache
+usecache
+generateifnocache
+fastcachetest
+lowquality
+showrects
+badge
+invalidatequeue
+cancelqueue
+concurrentrequests
+generateallsizes
+comparewithleopard
+comparewithgeneric
+save-in-additions
+use-additions
+prefer-autopagination
+minimumDimension
+s:if:F:Gud:zxo:c:g:R
+true
+qlmanage: illegal option for %c -- %c
+qlmanage: %c requires at least one file argument
+ud:zxo:c:g:R
+qlmanage: %c requires two arguments (<cache folder> <home folder>)
+reset
+stats
+preview
+thumbnail
+help
+Help
+version
+Version
+list
+securedelete
+generatecachefile
+diag
+rmtphHvVSGlud:zxo:c:g:R
+qlmanage: illegal option -- %c
+Usage: qlmanage [OPTIONS] path...
+Display this help
+-r [name ...]
+Call reset on the server. Reset names:
+-m [name ...]
+Display statistics about quicklookd. Stats names:
+Compute previews of the documents
+Compute thumbnails of the documents
+--generateallsizes
+Generate thumbnails as icons in different sizes
+Use quicklookd (remote computation)
+Compute thumbnail in icon mode
+-s size
+Size for the thumbnail
+-f factor
+Scale factor for the thumbnail
+-F factor
+Scale factor for the thumbnail, draw downscaled and compare to 1x
+--lowquality
+Try to get a low quality thumbnail
+--showrects
+Show additional rects in thumbnail
+Display generation performance info (don't display thumbnails)
+-o dir
+Output result in dir (don't display thumbnails or previews)
+--nofixup
+Don't fix attachment references in the html output. Output raw html.
+-c contentType
+Force the content type used for the documents
+-g generator
+Force the generator to use
+--servername name
+Use a different quicklookd server
+Dump the list of all generators found by Quick Look
+Usage: qlmanage [OPTIONS] path...
+Display this help
+Force reloading Generators list
+-r cache
+Reset thumbnail disk cache
+-m [name ...]
+Display statistics about quicklookd. Stats names:
+* plugins
+Show the generators list
+* server
+Show quicklookd life information
+* memory
+Show quicklookd memory consumption
+* burst
+Show statistics about the last burst
+* threads
+Show concurrent accesses stats
+* other
+Show other information about quicklookd
+Compute previews of the documents
+Compute thumbnails of the documents
+Use quicklookd (remote computation)
+Compute thumbnail in icon mode
+-s size
+Size for the thumbnail
+-f factor
+Scale factor for the thumbnail
+-F factor
+Scale factor for the thumbnail, draw downscaled and compare to 1x
+Display generation performance info (don't display thumbnails)
+-o dir
+Output result in dir (don't display thumbnails or previews)
+-c contentType
+Force the content type used for the documents
+-g generator
+Force the generator to use
+suspect files from diagnostic:
+%@: invalid
+file:///.file/id=%lld.%lld
+%@: not found
+qlmanage: -g option requires -c option
+qlmanage: invalid argument %@
+[self.arguments count] == 2
+-[QLManage prepare]
+Should have two arguments here
+custom cache location no longer supported
+Cache at %@ already exists - no need to pre-generate it
+List of all generator IDs: %@
+No generator was found on this system
+qlmanage: can't use these options with a custom server
+qlmanage: call reset on %@
+qlmanage: resetting quicklookd
+server
+server with name '%@'
+Testing Quick Look %@ with %@ using %@:
+thumbnails
+URLs
+files
+Testing Quick Look %@ with %@:
+- force using content type UTI: %@
+- force using generator at path: %@
+qlmanage: secure delete
+Can't create file reference to %@
+Can't get content of %@: %@
+Can't access %@: %@
+waiting for dtrace, pid %d
+QuickLook framework
+/System/Library/Frameworks/QuickLook.framework
+CFBundleShortVersionString
+CFBundleVersion
+%@ can't be found at %@
+QuickLookUI framework
+/System/Library/Frameworks/Quartz.framework/Frameworks/QuickLookUI.framework
+quicklookd
+/System/Library/Frameworks/QuickLook.framework/Resources/quicklookd.app
+[args count] == 2
+-[QLManage run]
+realCachePath != nil
+Path to disk cache should not be nil
+Pre-generating cache file for user %i
+Home: %@
+Cache folder: %@
+No thumbnails found
+QLPreviewPanel
+Waiting for leaks analysis...
+Committing cache
+_commitcache
+[WARN] pre-generating cache takes too long. Will commit what we already have
+cache
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.amfi.version-restriction
+	[Value]
+		[Int] 1
+	[Key] com.apple.security.cs.disable-library-validation
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.get-task-allow
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.network.client
+	[Value]
+		[Bool] true

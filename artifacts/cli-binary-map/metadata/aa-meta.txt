@@ -1,0 +1,225 @@
+=== Linked Libraries ===
+/usr/bin/aa:
+	/usr/lib/libAppleArchive.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libParallelCompression.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Invalid decryption options
+Error creating entry filter
+Error creating input stream
+Error creating archive decoder
+Error creating output stream
+Error creating archive encoder
+Error creating archive stream
+Conversion failed
+  patch type: incremental
+  patch type: full replacement
+  encryption profile: %s
+Archive stream failed
+hkdf_sha256_hmac__none__ecdsa_p256
+hkdf_sha256_aesctr_hmac__symmetric__none
+hkdf_sha256_aesctr_hmac__symmetric__ecdsa_p256
+hkdf_sha256_aesctr_hmac__ecdhe_p256__none
+hkdf_sha256_aesctr_hmac__ecdhe_p256__ecdsa_p256
+hkdf_sha256_aesctr_hmac__scrypt__none
+none
+zlib
+lzma
+lzfse
+lzvn
+lzbitmap
+ERROR: 
+-o output_file is invalid for %s
+getcwd
+%s is not a directory
+creating input stream
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Common/Utils.c
+parseSize
+invalid size: %s
+hw.physicalcpu
+getDefaultNThreads
+sysctlbyname
+malloc
+opening file: %s
+getFilesystemBlockSize
+statfs failed: %s
+getFileDiskUsage
+stat failed: %s
+read
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/archive_op.c
+yaaCreateEntryProc
+computing DUZ field: %s
+File too large for ECC blob: %s
+-i input_file is invalid for %s
+archive_op
+invalid targetDir
+%s is not a directory
+creating includeDirs
+creating output stream
+ParallelArchiveWriterCreate
+metadata blob buffer is too small
+metadata entry header
+metadata entry data
+ParallelArchiveCreateFromDir
+finalizing output
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/convert_op.c
+convert_op
+ParallelArchiveConvert
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/extract_op.c
+extract_op
+ParallelArchiveExtract failed with error code 0x%08x
+Keep
+Skip
+ERROR %c %s
+Done %c %s
+Metadata entry begin, nFields=%zu
+Metadata entry blob, key=%s, size=%llu
+Metadata entry payload, size=%llu
+Metadata entry end
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/info_op.c
+info_op
+ParallelArchiveReadMetadata
+field payload is truncated
+Archive fields: 
+Archive has no metadata entry
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/list_op.c
+list_op
+ParallelArchiveRead
+%12lld entries in archive
+%12lld entries listed
+ UID=%u
+ GID=%u
+ MOD=0%04o
+ FLG=0x%08x
+ MTM=%llu.%09llu
+ DEV=0x%08x
+ INO=%llu
+ SIZ=%llu
+ CKS=%u
+ PAT=%s
+ LNK=%s
+ DAT=%llu
+ XAT=%llu
+ ACL=%llu
+ %s=%llu
+ %s[%llu]
+ %s=%llu.%09llu
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/aa_extract_op.c
+aa_extract_op
+Error creating archive extractor
+Extraction failed
+Invalid encrypted stream
+Error loading credentials
+Error opening file: %s
+Error creating decompression stream
+Error creating decoder stream
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/manifest_to_bom_op.c
+manifest_to_bom_op
+ParallelArchiveGenerateBOM
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Common/BlobBuffer.c
+BlobBufferStore
+BlobBufferIncreaseCapacity
+Error setting up AA fields
+resolving target dir
+resolving target entry
+Invalid resolved path: %s
+Error creating path list
+resolving target directory
+Invalid target directory: %s
+Error creating string table
+StringTableAppend failed
+Path too long: %s
+StringTableSort failed
+Error scanning directory: %s
+Scanning subdir %s
+Error scanning directory: %s/%s
+Error merging path list
+%12zu entries (%.2f s)
+Input selection
+%12zu total entries (%.2f s)
+Error creating manifest encoder streams
+Error creating conversion filter
+Error serializing YAF
+Errpr updating YAF
+Error encoding metadata
+Archive encoding failed
+Error getting archive identifier
+Failed to store password in Keychain
+Failed to store key in Keychain
+SIZ,SH2,IDX,IDZ
+Error creating key sets for manifest
+Error opening output manifest file: %s
+Error opening manifest encoder stream
+Error opening manifest converter stream
+Error cloning header
+Error inserting IDX
+Error inserting IDZ
+/AppleInternal/Library/BuildRoots/4~CKcfugDg7KrIDNrKWyxOhLI-V8tBeq3YIdBtP_U/Library/Caches/com.apple.xbs/TemporaryDirectory.Klfjpm/Sources/ParallelCompression_executables/Tools/aa/aa_common.c
+IPAStreamCreate
+creating sparse archive input stream
+creating input stream from file
+creating input stream from stdin
+creating magic stream
+OPAStreamCreate
+creating output encoder
+  archive identifier: %s
+Error looking up password in Keychain
+Error looking up key in Keychain
+Error preparing encryption context
+Archive range from manifest
+Failed to create byte range
+Invalid manifest: %s
+No IDX,IDZ for entry: %s
+Error updating range
+%12llu bytes selected
+%12.2f time (s)
+Failed to create file stream
+Failed to build archive range from manifest
+Failed to create decryption stream
+Failed to create decompression stream
+Failed to create range stream
+Failed to create magic stream
+append requires an output file
+Failed to create encryption context
+Failed to create encryption stream
+Failed to create compression stream
+Failed to seek to end of file
+Invalid output file magic for append
+Error creating path filter
+Error building path filter
+Prune: %s
+Descend: %s
+insertDB
+ERROR: building full path for include path: %s
+ERROR: parent directory of include path not found: %s
+includeDir: %s
+ERROR: inserting path in include dirs: %s
+Invalid encryption options (-recipient-priv or -sign-pub)
+Conflict in encryption mode selection
+Invalid encryption option for password mode (-sign-priv)
+-password-gen requires -password or -keychain
+Error generating password
+Error storing password to file: %s
+Password too long
+Error loading password from file: %s
+-key-gen requires -key or -keychain
+Error generating key
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.amfi.version-restriction
+	[Value]
+		[Int] 1
+	[Key] com.apple.security.cs.allow-dyld-environment-variables
+	[Value]
+		[Bool] false
+	[Key] com.apple.security.cs.disable-library-validation
+	[Value]
+		[Bool] false
+	[Key] keychain-access-groups
+	[Value]
+		[Array]
+			[String] com.apple.aea.cli

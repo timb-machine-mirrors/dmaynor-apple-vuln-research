@@ -1,0 +1,210 @@
+=== Linked Libraries ===
+/usr/bin/delv:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Ebda
+XTCC
+XTCD
+ !"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+LRes
+DSND4DBR
+DSND8DBR
+!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstu
+RUSS
+cSND
+DSNDBDCE
+ABCDEFGHIJKLMNOPQRSTUVWXYZ234567=abcdefghijklmnopqrstuvwxyz234567
+0123456789ABCDEFGHIJKLMNOPQRSTUV=0123456789abcdefghijklmnopqrstuv
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=
+wUa5
+orJ6N
+C.VKo-i
+ !"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+CmeMxcmApMEMlpmA
+vRQ>
+8STs
+LwH'
+LwH'
+G0123456789abcdefghijklmnoprstuvwxyz
+KSATtstAMKSTgmtA
+RMITrmtAMMITgmtAxcpAcpaA
+stnE
+stnE
+oiOItcsAgmOIgmsA 
+dns_lib_init failed: %d
+failed to create mctx
+Couldn't set up signal handler
+dns_client_create: %s
+resolution failed: %s
+print data failed
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/delv/delv.c
+46himv
+extra query type
+Transfer not supported
+extra query class
+ignoring non-IN query class
+out of memory
+;; Invalid option %s
+cdflag
+class
+comments
+crypto
+dnssec
+multiline
+root
+rrcomments
+rtrace
+short
+split
+split must be a multiple of 4; adjusting to %d
+Couldn't parse split
+trust
+vtrace
+Invalid option: +%s
+invalid %s '%s': %s
+Usage:  delv [@server] {q-opt} {d-opt} [domain] [q-type] [q-class]
+Where:  domain
+  is in the Domain Name System
+        q-class  is one of (in,hs,ch,...) [default: in]
+        q-type   is one of (a,any,mx,ns,soa,hinfo,axfr,txt,...) [default:a]
+        q-opt    is one of:
+                 -x dot-notation     (shortcut for reverse lookups)
+                 -d level            (set debugging level)
+                 -a anchor-file      (specify root and dlv trust anchors)
+                 -b address[#port]   (bind to source address/port)
+                 -p port             (specify port number)
+                 -q name             (specify query name)
+                 -t type             (specify query type)
+                 -c class            (option included for compatibility;
+                                      only IN is supported)
+                 -4                  (use IPv4 query transport only)
+                 -6                  (use IPv6 query transport only)
+                 -i                  (disable DNSSEC validation)
+                 -m                  (enable memory usage debugging)
+        d-opt    is of the form +keyword[=value], where keyword is:
+                 +[no]all            (Set or clear all display flags)
+                 +[no]class          (Control display of class)
+                 +[no]crypto         (Control display of cryptographic
+                                      fields in records)
+                 +[no]multiline      (Print records in an expanded format)
+                 +[no]comments       (Control display of comment lines)
+                 +[no]rrcomments     (Control display of per-record comments)
+                 +[no]short          (Short form answer)
+                 +[no]split=##       (Split hex/base64 fields into chunks)
+                 +[no]ttl            (Control display of ttls in records)
+                 +[no]trust          (Control display of trust level)
+                 +[no]rtrace         (Trace resolver fetches)
+                 +[no]mtrace         (Trace messages received)
+                 +[no]vtrace         (Trace validation process)
+                 +[no]dlv            (DNSSEC lookaside validation anchor)
+                 +[no]root           (DNSSEC validation trust anchor)
+                 +[no]dnssec         (Display DNSSEC records)
+        -h                           (print help and exit)
+        -v                           (print version and exit)
+IPv4 networking not available
+IPv6 networking not available
+delv 9.10.6
+port
+Couldn't parse port number
+Only one local address per family can be specified
+Invalid address %s
+ignoring invalid class
+debug level
+Couldn't parse debug level
+extra query name
+ignoring invalid type
+Invalid IP address %s
+Invalid option: -%s
+.in-addr.arpa.
+%s: warning: 
+stylep != ((void*)0) || *stylep == ((void*)0)
+Couldn't set up logging
+stderr
+Couldn't set up log channel 'stderr'
+Couldn't set log tag
+Couldn't attach to log channel 'stderr'
+resolver
+Couldn't set up log channel 'resolver'
+Couldn't attach to log channel 'resolver'
+validator
+Couldn't set up log channel 'validator'
+Couldn't attach to log channel 'validator'
+messages
+Couldn't set up log channel 'messages'
+Couldn't attach to log channel 'messagse'
+delv
+getaddrinfo failed: %s
+(servers).tail == (sa)
+(servers).head != (sa)
+(servers).tail != (sa)
+addserver: %s
+/etc/resolv.conf
+irs_resconf_load: %s
+(*nameservers).tail == (sa)
+(*nameservers).head == (sa)
+(*nameservers).head != (sa)
+(*nameservers).tail != (sa)
+dns_client_setservers: %s
+/private/etc/bind.keys
+dlv.isc.org
+Unable to read key file '%s'
+Unable to load keys from '%s'
+Unable to parse built-in keys
+bindkeys != ((void*)0)
+trusted-keys
+managed-keys
+No trusted keys were loaded
+setup_dnsseckeys: %s
+name
+adding trust anchor %s
+adding DLV trust anchor %s
+flags
+protocol
+algorithm
+no crypto support
+skipping trusted key '%s': %s
+failed to add trusted key '%s': %s
+fn != ((void*)0) && name != ((void*)0) && text != ((void*)0)
+failed to convert QNAME %s: %s
+WARN: empty rdataset %s
+negative response, 
+untrusted
+signed additional data, pending validation
+signed answer, pending validation
+unsigned additional data
+glue data
+unsigned answer
+answer not validated
+authority data
+authoritative
+fully validated
+ultimate trust
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/lib/dns/acache.c
+acachep != ((void*)0) && *acachep == ((void*)0)
+mctx != ((void*)0)
+taskmgr != ((void*)0)
+((pthread_mutex_lock(((&(&acache->refs)->lock))) == 0) ? 0 : 34) == 0
+(&acache->refs)->refs > 0
+((pthread_mutex_unlock(((&(&acache->refs)->lock))) == 0) ? 0 : 34) == 0
+(&acache->refs)->refs == 0
+((pthread_mutex_destroy(((&(&acache->refs)->lock))) == 0) ? 0 : 34) == 0
+isc_task_create() failed(): %s
+acachetask
+((pthread_mutex_destroy(((&acache->entrylocks[i]))) == 0) ? 0 : 34) == 0
+((pthread_mutex_destroy(((&acache->lock))) == 0) ? 0 : 34) == 0
+(__builtin_expect(!!((source) != ((void*)0)), 1) && __builtin_expect(!!(((const isc__magic_t *)(source))->magic == ((('A') << 24 | ('C') << 16 | ('H') << 8 | ('E')))), 1))
+targetp != ((void*)0) && *targetp == ((void*)0)
+((pthread_mutex_lock(((&(&source->refs)->lock))) == 0) ? 0 : 34) == 0
+(&source->refs)->refs > 0
+((pthread_mutex_unlock(((&(&source->refs)->lock))) == 0) ? 0 : 34) == 0
+acachep != ((void*)0) && (__builtin_expect(!!((*acachep) != ((void*)0)), 1) && __builtin_expect(!!(((const isc__magic_t *)(*acachep))->magic == ((('A') << 24 | ('C') << 16 | ('H') << 8 | ('E')))), 1))
+check_noentry(acache) == isc_boolean_true
+(__builtin_expect(!!((acache) != ((void*)0)), 1) && __builtin_expect(!!(((const isc__magic_t *)(acache))->magic == ((('A') << 24 | ('C') << 16 | ('H') << 8 | ('E')))), 1))
+((pthread_mutex_lock(((&acache->lock))) == 0) ? 0 : 34) == 0
+!acache->cevent_sent
+
+=== Entitlements ===

@@ -1,0 +1,58 @@
+=== Linked Libraries ===
+/usr/bin/nbdst:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+must be run as root.
+-recycle
+-preallocate
+missing -preallocate parameter.
+-preallocate already specified.
+unable to read -preallocate parameter in "%s".
+size units not recognized - use b, k, m, g, t, p, or e.
+unknown option "%s".
+dev node and shadow already specified.
+dev node and shadow must be specified.
+usage: %s <devnode> <shadowfile> <options>
+<devnode> is of form disk1, disk2s2, etc...
+options:
+    -recycle
+recycle shadow file if it already exists.
+    -preallocate < ?? | ??b | ??k | ??m | ??g | ??t | ??p | ??e >
+preallocate space for shadow file (implies -recycle)
+unable to start search for "%s". %08X/%d
+%s=0x%08lX (%ld) %s (File %s; Line %d)
+IOServiceGetMatchingServices_FAILED
+/AppleInternal/Library/BuildRoots/4~CJ8ZugBjvbo7Crtpr4_eLebRtF51G7YZbfxfi_k/Library/Caches/com.apple.xbs/TemporaryDirectory.Qp279A/Sources/DiskImages_executables/nbdst/nbdst.c
+unable to find IOMedia object for "%s".
+CannotFindIOMediaObject
+KDIDiskImageNub
+"%s" does not appear to be an in-kernel disk image.
+CannotFindKDIDiskImageNubObject
+unable to create shadow file properties dictionary.
+CFDictionaryCreateMutable_FAILED
+preallocating to %qd bytes failed (%d).
+unable to normalize shadow file option "%s".
+CFStringCreateNormalizedFromPathOrURLCString_FAILED
+unable to created data object from normalized shadow file parameter.
+CFStringCreateCFData_FAILED
+shadow-path
+shadow-recycle
+unable to convert shadow file properties dictionary to XML data.
+CFPropertyListCreateXMLData_FAILED
+unable to connect to "%s" kernel object. %08X/%d
+IOServiceOpen_FAILED
+attaching shadow file "%s" to "%s" failed. 0x%08X/%d
+AttachShadowFile_FAILED
+unable to close connection to "%s" kernel object.
+IOService
+IOKitObjectFindParentOfClass: cannot create parent iterator: error 0x%08X (%d)
+file
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.diskimages.kext.user-client-access
+	[Value]
+		[Bool] true

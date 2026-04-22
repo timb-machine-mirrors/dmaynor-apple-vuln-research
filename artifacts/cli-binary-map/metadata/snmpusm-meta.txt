@@ -1,0 +1,90 @@
+=== Linked Libraries ===
+/usr/bin/snmpusm:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Usage: snmpusm 
+ COMMAND
+snmpusm commands:
+  [options]               create     USER [CLONEFROM-USER]
+  [options]               delete     USER
+  [options]               activate   USER
+  [options]               deactivate USER
+  [options] [-Cw]         cloneFrom  USER CLONEFROM-USER
+  [options] [-Ca] [-Cx]   changekey  [USER]
+  [options] [-Ca] [-Cx]   passwd     OLD-PASSPHRASE NEW-PASSPHRASE [USER]
+  [options] (-Ca|-Cx) -Ck passwd     OLD-KEY-OR-PASS NEW-KEY-OR-PASS [USER]
+snmpusm options:
+-CE ENGINE-ID
+Set usmUserEngineID (e.g. 800000020109840301).
+-Cp STRING
+Set usmUserPublic value to STRING.
+Create the user with createAndWait.
+(it won't be active until you active it)
+Change the privacy key.
+Change the authentication key.
+Allows to use localized key (must start with 0x)
+instead of passphrase.
+incorrect diffie-helman lengths (%lu != %d)
+new %s key: 0x
+Please specify an operation to perform.
+snmpusm
+Failed to create request
+passwd
+New passphrase must be greater than %d characters in length.
+Old passphrase must be greater than %d characters in length.
+generating the old Kul from localized key failed
+generating the old Ku failed
+generating the old Kul failed
+generating the new Kul from localized key failed
+generating the new Ku failed
+generating the new Kul failed
+no encryption type specified, which I need in order to know to change the key
+encoding the keychange failed
+create
+You must specify the user name to create
+cloneFrom
+You must specify the user name to operate on
+You must specify the user name to clone from
+delete
+You must specify the user name to delete
+activate
+You must specify the user name to activate
+deactivate
+You must specify the user name to deactivate
+changekey
+Failed to create DH request
+Can't get diffie-helman exchange from the agent
+  (maybe it doesn't support the SNMP-USM-DH-OBJECTS-MIB MIB)
+auth
+priv
+Unknown command
+Error in packet.
+Reason: %s
+Failed object: 
+Timeout: No Response from %s
+snmpset
+Bad -Cp option: no argument given
+malloc failure processing -CE option.
+Bad usmUserEngineID value after -CE option.
+trace
+optProc
+snmpusm.c
+usmUserEngineID set to: 
+Bad -CE option: no argument given
+Unknown flag passed to -C: %c
+SNMPv3 Key(s) successfully changed.
+User successfully created.
+User successfully deleted.
+User successfully cloned.
+User successfully activated.
+User successfully deactivated.
+
+=== Entitlements ===

@@ -1,0 +1,798 @@
+Binary | Size | SUID | Entitlements | Frameworks | Flags
+--- | --- | --- | --- | --- | ---
+/usr/bin/aa | 347840 | none | 0
+0 | 5 | fw:Security
+/usr/bin/actool | 135488 | none | 0 | 2 | none
+/usr/bin/aea | 222816 | none | 0
+0 | 4 | fw:Security
+/usr/bin/afclip | 171280 | none | 0 | 5 | none
+/usr/bin/afconvert | 361824 | none | 0 | 8 | none
+/usr/bin/afhash | 136000 | none | 0 | 4 | none
+/usr/bin/afida | 220128 | none | 0 | 5 | none
+/usr/bin/afinfo | 226208 | none | 0 | 7 | none
+/usr/bin/afktool | 227872 | none | 0
+0 | 8 | fw:IOKit
+/usr/bin/afplay | 173728 | none | 0 | 7 | none
+/usr/bin/afscexpand | 564784 | none | 0 | 5 | none
+/usr/bin/agentxtrap | 120928 | none | 0 | 10 | fw:IOKit,DiskArbitration
+/usr/bin/agvtool | 135488 | none | 0 | 2 | none
+/usr/bin/alias | 120 | none | 0 | 0 | none
+/usr/bin/app-sso | 173488 | none | 0
+0 | 8 | none
+/usr/bin/applesingle | 169232 | none | 0 | 3 | none
+/usr/bin/apply | 102400 | none | 0 | 2 | none
+/usr/bin/apropos | 32136 | none | 0 | 0 | none
+/usr/bin/ar | 118928 | none | 0 | 2 | none
+/usr/bin/arch | 121216 | none | 0 | 2 | none
+/usr/bin/archiveutil | 205616 | none | 0
+0 | 17 | fw:IOKit
+/usr/bin/as | 118928 | none | 0 | 2 | none
+/usr/bin/asa | 118928 | none | 0 | 2 | none
+/usr/bin/AssetCacheLocatorUtil | 171888 | none | 0 | 6 | none
+/usr/bin/AssetCacheManagerUtil | 227664 | none | 0
+0 | 5 | none
+/usr/bin/AssetCacheTetheratorUtil | 172976 | none | 0
+0 | 5 | none
+/usr/bin/assetutil | 4034112 | none | 0 | 31 | fw:IOKit,large
+/usr/bin/at | 170832 | SUID | 0 | 1 | SUID
+/usr/bin/atos | 211936 | none | 0
+0 | 8 | DANGER:root,rootless,fw:Security
+/usr/bin/atq | 170832 | SUID | 0 | 1 | SUID
+/usr/bin/atrm | 170832 | SUID | 0 | 1 | SUID
+/usr/bin/atsutil | 138096 | none | 0 | 7 | none
+/usr/bin/automationmodetool | 136416 | none | 0
+0 | 6 | fw:Security
+/usr/bin/automator | 171440 | none | 0 | 8 | none
+/usr/bin/auval | 18 | none | 0
+0 | 7 | none
+/usr/bin/auvaltool | 400544 | none | 0
+0 | 7 | none
+/usr/bin/avbanalyse | 567072 | none | 0 | 7 | none
+/usr/bin/avbcapture | 171792 | none | 0
+0 | 6 | fw:IOKit
+/usr/bin/avbdiagnose | 238672 | none | 0
+0 | 11 | fw:IOKit,SystemConfiguration
+/usr/bin/avbutil | 420608 | none | 0 | 8 | none
+/usr/bin/avconvert | 227200 | none | 0 | 11 | none
+/usr/bin/avmediainfo | 247872 | none | 0 | 11 | none
+/usr/bin/avmetareadwrite | 137152 | none | 0 | 6 | none
+/usr/bin/awk | 302368 | none | 0 | 1 | none
+/usr/bin/b64decode | 136480 | none | 0 | 1 | none
+/usr/bin/b64encode | 136480 | none | 0 | 1 | none
+/usr/bin/banner | 134512 | none | 0 | 1 | none
+/usr/bin/base64 | 136480 | none | 0 | 1 | none
+/usr/bin/basename | 101568 | none | 0 | 1 | none
+/usr/bin/bashbug | 6574 | none | 0 | 0 | none
+/usr/bin/batch | 170832 | SUID | 0 | 1 | SUID
+/usr/bin/bc | 333792 | none | 0 | 2 | none
+/usr/bin/bg | 120 | none | 0 | 0 | none
+/usr/bin/binhex | 169664 | none | 0 | 3 | none
+/usr/bin/binhex.pl | 3850 | none | 0 | 0 | none
+/usr/bin/binhex5.34.pl | 3850 | none | 0 | 0 | none
+/usr/bin/bintrans | 136480 | none | 0 | 1 | none
+/usr/bin/bioutil | 343552 | none | 0
+0 | 7 | fw:IOKit
+/usr/bin/bison | 118928 | none | 0 | 2 | none
+/usr/bin/bitesize.d | 1958 | none | 0 | 0 | none
+/usr/bin/bm4 | 118928 | none | 0 | 2 | none
+/usr/bin/bputil | 197088 | none | 0
+0 | 9 | DANGER:root,nvram,rootless,fw:IOKit,LocalAuthentication
+/usr/bin/brctl | 543776 | none | 0
+0 | 33 | DANGER:tcc.manager,fw:Security,IOKit,SystemConfiguration
+/usr/bin/bsdtar | 275344 | none | 0 | 2 | none
+/usr/bin/bspatch | 134960 | none | 0 | 2 | none
+/usr/bin/bundle | 580 | none | 0 | 0 | none
+/usr/bin/bundler | 582 | none | 0 | 0 | none
+/usr/bin/bunzip2 | 169248 | none | 0 | 2 | none
+/usr/bin/bzcat | 169248 | none | 0 | 2 | none
+/usr/bin/bzcmp | 6 | none | 0 | 0 | none
+/usr/bin/bzdiff | 2121 | none | 0 | 0 | none
+/usr/bin/bzegrep | 153760 | none | 0 | 4 | none
+/usr/bin/bzfgrep | 153760 | none | 0 | 4 | none
+/usr/bin/bzgrep | 153760 | none | 0 | 4 | none
+/usr/bin/bzip2 | 169248 | none | 0 | 2 | none
+/usr/bin/bzip2recover | 101616 | none | 0 | 1 | none
+/usr/bin/bzless | 6 | none | 0 | 0 | none
+/usr/bin/bzmore | 1259 | none | 0 | 0 | none
+/usr/bin/c++ | 118928 | none | 0 | 2 | none
+/usr/bin/c++filt | 118928 | none | 0 | 2 | none
+/usr/bin/c89 | 118928 | none | 0 | 2 | none
+/usr/bin/c99 | 118928 | none | 0 | 2 | none
+/usr/bin/caffeinate | 136000 | none | 0 | 3 | fw:IOKit
+/usr/bin/cal | 135744 | none | 0 | 2 | none
+/usr/bin/calendar | 203648 | none | 0 | 1 | none
+/usr/bin/cancel | 118992 | none | 0 | 2 | none
+/usr/bin/cap_mkdb | 118096 | none | 0 | 1 | none
+/usr/bin/captoinfo | 3 | none | 0 | 2 | none
+/usr/bin/cc | 118928 | none | 0 | 2 | none
+/usr/bin/cd | 120 | none | 0 | 0 | none
+/usr/bin/certtool | 265104 | none | 0 | 4 | fw:Security
+/usr/bin/chflags | 101632 | none | 0 | 1 | none
+/usr/bin/chfn | 140320 | none | 0 | 3 | fw:OpenDirectory
+/usr/bin/chgrp | 118576 | none | 0 | 1 | none
+/usr/bin/chpass | 140320 | none | 0 | 3 | fw:OpenDirectory
+/usr/bin/chsh | 140320 | none | 0 | 3 | fw:OpenDirectory
+/usr/bin/cksum | 118208 | none | 0 | 1 | none
+/usr/bin/clang | 118928 | none | 0 | 2 | none
+/usr/bin/clang++ | 118928 | none | 0 | 2 | none
+/usr/bin/clangd | 118928 | none | 0 | 2 | none
+/usr/bin/clear | 100976 | none | 0 | 2 | none
+/usr/bin/cmp | 102304 | none | 0 | 2 | none
+/usr/bin/cmpdylib | 118928 | none | 0 | 2 | none
+/usr/bin/codecctl | 192992 | none | 0 | 8 | fw:IOKit
+/usr/bin/codesign | 459824 | none | 0
+0 | 27 | fw:Security,IOKit
+/usr/bin/codesign_allocate | 118928 | none | 0 | 2 | none
+/usr/bin/col | 101680 | none | 0 | 1 | none
+/usr/bin/colrm | 101392 | none | 0 | 1 | none
+/usr/bin/column | 135264 | none | 0 | 1 | none
+/usr/bin/comm | 101664 | none | 0 | 1 | none
+/usr/bin/command | 120 | none | 0 | 0 | none
+/usr/bin/compress | 135296 | none | 0 | 1 | none
+/usr/bin/compression_tool | 118976 | none | 0 | 3 | none
+/usr/bin/config_data | 7138 | none | 0 | 0 | none
+/usr/bin/config_data5.34 | 7138 | none | 0 | 0 | none
+/usr/bin/corelist | 15375 | none | 0 | 0 | none
+/usr/bin/corelist5.34 | 15375 | none | 0 | 0 | none
+/usr/bin/cpan | 8360 | none | 0 | 0 | none
+/usr/bin/cpan5.34 | 8360 | none | 0 | 0 | none
+/usr/bin/cpio | 200400 | none | 0 | 2 | none
+/usr/bin/cpp | 118928 | none | 0 | 2 | none
+/usr/bin/cpu_profiler.d | 1402 | none | 0 | 0 | none
+/usr/bin/cpuctl | 101472 | none | 0 | 1 | none
+/usr/bin/cpuwalk.d | 1540 | none | 0 | 0 | none
+/usr/bin/crc32 | 1043 | none | 0 | 0 | none
+/usr/bin/crc325.34 | 1043 | none | 0 | 0 | none
+/usr/bin/creatbyproc.d | 342 | none | 0 | 0 | none
+/usr/bin/crlrefresh | 137440 | none | 0 | 4 | fw:Security
+/usr/bin/crontab | 171136 | SUID | 0 | 1 | SUID
+/usr/bin/csfdiagnose | 407504 | none | 0
+0 | 23 | fw:IOKit
+/usr/bin/csplit | 119024 | none | 0 | 1 | none
+/usr/bin/csreq | 174064 | none | 0 | 4 | fw:Security
+/usr/bin/csrutil | 399744 | none | 0
+0 | 13 | DANGER:root,nvram,rootless,fw:IOKit,DiskArbitration,LocalAuthentication
+/usr/bin/ctags | 118928 | none | 0 | 2 | none
+/usr/bin/ctf_insert | 118928 | none | 0 | 2 | none
+/usr/bin/cu | 326352 | none | 0 | 1 | none
+/usr/bin/cups-config | 2527 | none | 0 | 0 | none
+/usr/bin/cupstestppd | 187072 | none | 0 | 2 | none
+/usr/bin/curl | 552624 | none | 0 | 3 | none
+/usr/bin/curl-config | 5483 | none | 0 | 0 | none
+/usr/bin/cut | 102480 | none | 0 | 1 | none
+/usr/bin/cvaffinity | 63 | none | 0 | 0 | none
+/usr/bin/cvcp | 63 | none | 0 | 0 | none
+/usr/bin/cvmkdir | 63 | none | 0 | 0 | none
+/usr/bin/cvmkfile | 63 | none | 0 | 0 | none
+/usr/bin/dappprof | 7163 | none | 0 | 0 | none
+/usr/bin/dapptrace | 7878 | none | 0 | 0 | none
+/usr/bin/db_archive | 2058896 | none | 0 | 1 | large
+/usr/bin/db_checkpoint | 2058960 | none | 0 | 1 | large
+/usr/bin/db_codegen | 2075232 | none | 0 | 1 | large
+/usr/bin/db_deadlock | 2058960 | none | 0 | 1 | large
+/usr/bin/db_dump | 2059024 | none | 0 | 1 | large
+/usr/bin/db_hotbackup | 2059120 | none | 0 | 1 | large
+/usr/bin/db_load | 2059424 | none | 0 | 1 | large
+/usr/bin/db_printlog | 2126144 | none | 0 | 1 | large
+/usr/bin/db_recover | 2059008 | none | 0 | 1 | large
+/usr/bin/db_stat | 2058896 | none | 0 | 1 | large
+/usr/bin/db_upgrade | 2058896 | none | 0 | 1 | large
+/usr/bin/db_verify | 2058912 | none | 0 | 1 | large
+/usr/bin/dbicadmin | 7186 | none | 0 | 0 | none
+/usr/bin/dbicadmin5.34 | 7186 | none | 0 | 0 | none
+/usr/bin/dbilogstrip | 1380 | none | 0 | 0 | none
+/usr/bin/dbilogstrip5.34 | 1380 | none | 0 | 0 | none
+/usr/bin/dbiprof | 6206 | none | 0 | 0 | none
+/usr/bin/dbiprof5.34 | 6206 | none | 0 | 0 | none
+/usr/bin/dbiproxy | 5394 | none | 0 | 0 | none
+/usr/bin/dbiproxy5.34 | 5394 | none | 0 | 0 | none
+/usr/bin/dc | 333792 | none | 0 | 2 | none
+/usr/bin/dddiagnose | 1704000 | none | 0 | 15 | fw:IOKit,large
+/usr/bin/debinhex.pl | 5792 | none | 0 | 0 | none
+/usr/bin/debinhex5.34.pl | 5792 | none | 0 | 0 | none
+/usr/bin/defaults | 179808 | none | 0
+0 | 4 | none
+/usr/bin/delv | 4284352 | none | 0 | 4 | fw:IOKit,large
+/usr/bin/demandoc | 558000 | none | 0 | 2 | none
+/usr/bin/DeRez | 118928 | none | 0 | 2 | none
+/usr/bin/derq | 137664 | none | 0 | 7 | fw:Security
+/usr/bin/desdp | 135488 | none | 0 | 2 | none
+/usr/bin/devicectl | 135744 | none | 0 | 2 | none
+/usr/bin/devmodectl | 162992 | none | 0 | 6 | none
+/usr/bin/diff | 237472 | none | 0 | 1 | none
+/usr/bin/diff3 | 135328 | none | 0 | 1 | none
+/usr/bin/diffstat | 169472 | none | 0 | 1 | none
+/usr/bin/dig | 4285488 | none | 0 | 4 | fw:IOKit,large
+/usr/bin/dirname | 101168 | none | 0 | 1 | none
+/usr/bin/dispqlen.d | 1290 | none | 0 | 0 | none
+/usr/bin/dist_package_tool | 1515840 | none | 0 | 18 | fw:Security,IOKit,large
+/usr/bin/ditto | 172576 | none | 0
+0 | 3 | DANGER:root,rootless
+/usr/bin/dmc | 136768 | none | 0
+0 | 2 | none
+/usr/bin/dns-sd | 207808 | none | 0
+0 | 1 | none
+/usr/bin/drutil | 588384 | none | 0 | 10 | fw:IOKit,DiskArbitration
+/usr/bin/dscacheutil | 137664 | none | 0 | 5 | fw:OpenDirectory
+/usr/bin/dscl | 424784 | none | 0 | 6 | none
+/usr/bin/dserr | 100944 | none | 0 | 3 | none
+/usr/bin/dsexport | 136928 | none | 0 | 5 | fw:OpenDirectory
+/usr/bin/dsimport | 224208 | none | 0 | 5 | fw:OpenDirectory
+/usr/bin/dsmemberutil | 102384 | none | 0 | 1 | none
+/usr/bin/dsymutil | 118928 | none | 0 | 2 | none
+/usr/bin/dtruss | 29908 | none | 0 | 0 | none
+/usr/bin/du | 135360 | none | 0 | 2 | none
+/usr/bin/dwarfdump | 118928 | none | 0 | 2 | none
+/usr/bin/dyld_info | 118928 | none | 0 | 2 | none
+/usr/bin/dyld_usage | 361728 | none | 0 | 3 | none
+/usr/bin/egrep | 153760 | none | 0 | 4 | none
+/usr/bin/enc2xs | 41752 | none | 0 | 0 | none
+/usr/bin/enc2xs5.34 | 41752 | none | 0 | 0 | none
+/usr/bin/encguess | 3078 | none | 0 | 0 | none
+/usr/bin/encguess5.34 | 3078 | none | 0 | 0 | none
+/usr/bin/encode_keychange | 136304 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/env | 102368 | none | 0 | 1 | none
+/usr/bin/erb | 5136 | none | 0 | 0 | none
+/usr/bin/errinfo | 4516 | none | 0 | 0 | none
+/usr/bin/eslogger | 1183680 | none | 0
+0 | 16 | fw:Security,IOKit,large
+/usr/bin/ex | 3 | none | 0 | 8 | none
+/usr/bin/execsnoop | 5115 | none | 0 | 0 | none
+/usr/bin/expand | 101616 | none | 0 | 1 | none
+/usr/bin/expect | 101840 | none | 0 | 3 | none
+/usr/bin/eyapp | 13006 | none | 0 | 0 | none
+/usr/bin/eyapp5.34 | 13006 | none | 0 | 0 | none
+/usr/bin/false | 84128 | none | 0 | 1 | none
+/usr/bin/fc | 120 | none | 0 | 0 | none
+/usr/bin/fddist | 2668 | none | 0 | 0 | none
+/usr/bin/fdesetup | 854800 | none | 0
+0 | 24 | DANGER:root,rootless,fw:Security,IOKit,OpenDirectory,DiskArbitration
+/usr/bin/fg | 120 | none | 0 | 0 | none
+/usr/bin/fgrep | 153760 | none | 0 | 4 | none
+/usr/bin/file | 534480 | none | 0 | 4 | none
+/usr/bin/filebyproc.d | 272 | none | 0 | 0 | none
+/usr/bin/fileproviderctl | 390656 | none | 0
+0 | 41 | fw:IOKit
+/usr/bin/filtercalltree | 173504 | none | 0 | 8 | fw:Security
+/usr/bin/find | 171280 | none | 0 | 1 | none
+/usr/bin/findrule | 3327 | none | 0 | 0 | none
+/usr/bin/findrule5.34 | 3327 | none | 0 | 0 | none
+/usr/bin/finger | 137312 | none | 0 | 1 | none
+/usr/bin/fixproc | 15523 | none | 0 | 0 | none
+/usr/bin/flex | 118928 | none | 0 | 2 | none
+/usr/bin/flex++ | 118928 | none | 0 | 2 | none
+/usr/bin/fmt | 134896 | none | 0 | 1 | none
+/usr/bin/fold | 101808 | none | 0 | 1 | none
+/usr/bin/fontrestore | 126 | none | 0
+0 | 10 | fw:Security,SystemConfiguration
+/usr/bin/footprint | 791568 | none | 0
+0 | 12 | fw:IOKit
+/usr/bin/fping | 169744 | none | 0 | 1 | none
+/usr/bin/fs_usage | 188608 | none | 0
+0 | 3 | none
+/usr/bin/funzip | 123712 | none | 0 | 1 | none
+/usr/bin/fuser | 2610 | none | 0 | 0 | none
+/usr/bin/g++ | 118928 | none | 0 | 2 | none
+/usr/bin/gatherheaderdoc | 118928 | none | 0 | 2 | none
+/usr/bin/gcc | 118928 | none | 0 | 2 | none
+/usr/bin/gcore | 274864 | none | 0
+0 | 2 | DANGER:root
+/usr/bin/gcov | 118928 | none | 0 | 2 | none
+/usr/bin/gem | 596 | none | 0 | 0 | none
+/usr/bin/gen_bridge_metadata | 79576 | none | 0 | 0 | none
+/usr/bin/gencat | 134992 | none | 0 | 1 | none
+/usr/bin/genstrings | 135488 | none | 0 | 2 | none
+/usr/bin/getconf | 118288 | none | 0 | 1 | none
+/usr/bin/GetFileInfo | 118928 | none | 0 | 2 | none
+/usr/bin/getopt | 100912 | none | 0 | 1 | none
+/usr/bin/getopts | 120 | none | 0 | 0 | none
+/usr/bin/git | 118928 | none | 0 | 2 | none
+/usr/bin/git-receive-pack | 118928 | none | 0 | 2 | none
+/usr/bin/git-shell | 118928 | none | 0 | 2 | none
+/usr/bin/git-upload-archive | 118928 | none | 0 | 2 | none
+/usr/bin/git-upload-pack | 118928 | none | 0 | 2 | none
+/usr/bin/gktool | 180512 | none | 0
+0 | 13 | fw:IOKit
+/usr/bin/gm4 | 118928 | none | 0 | 2 | none
+/usr/bin/gnumake | 118928 | none | 0 | 2 | none
+/usr/bin/gperf | 118928 | none | 0 | 2 | none
+/usr/bin/grep | 153760 | none | 0 | 4 | none
+/usr/bin/groups | 102176 | none | 0 | 1 | none
+/usr/bin/gunzip | 197504 | none | 0 | 4 | none
+/usr/bin/gzcat | 197504 | none | 0 | 4 | none
+/usr/bin/gzexe | 4022 | none | 0 | 0 | none
+/usr/bin/gzip | 171712 | none | 0 | 4 | none
+/usr/bin/h2ph | 29227 | none | 0 | 0 | none
+/usr/bin/h2ph5.34 | 29227 | none | 0 | 0 | none
+/usr/bin/h2xs | 60934 | none | 0 | 0 | none
+/usr/bin/h2xs5.34 | 60934 | none | 0 | 0 | none
+/usr/bin/hash | 120 | none | 0 | 0 | none
+/usr/bin/hdid | 100848 | none | 0 | 1 | none
+/usr/bin/hdiutil | 732912 | none | 0
+0 | 12 | fw:Security,IOKit,DiskArbitration
+/usr/bin/hdxml2manxml | 118928 | none | 0 | 2 | none
+/usr/bin/head | 101952 | none | 0 | 1 | none
+/usr/bin/headerdoc2html | 118928 | none | 0 | 2 | none
+/usr/bin/heap | 294944 | none | 0
+0 | 8 | DANGER:root,rootless,fw:Security
+/usr/bin/hexdump | 136144 | none | 0 | 1 | none
+/usr/bin/hidutil | 172576 | none | 0
+0 | 5 | fw:IOKit
+/usr/bin/hiutil | 290736 | none | 0 | 10 | none
+/usr/bin/host | 4252496 | none | 0 | 4 | fw:IOKit,large
+/usr/bin/hostinfo | 101536 | none | 0 | 1 | none
+/usr/bin/hotspot.d | 1939 | none | 0 | 0 | none
+/usr/bin/hpmdiagnose | 386432 | none | 0
+0 | 5 | fw:IOKit
+/usr/bin/htmltree | 1258 | none | 0 | 0 | none
+/usr/bin/htmltree5.34 | 1258 | none | 0 | 0 | none
+/usr/bin/ibtool | 135488 | none | 0 | 2 | none
+/usr/bin/ibv_devices | 52576 | none | 0
+0 | 2 | none
+/usr/bin/ibv_devinfo | 70208 | none | 0
+0 | 2 | none
+/usr/bin/ibv_uc_pingpong | 72352 | none | 0
+0 | 2 | none
+/usr/bin/iconutil | 136464 | none | 0 | 10 | none
+/usr/bin/iconv | 102256 | none | 0 | 2 | none
+/usr/bin/ictool | 135488 | none | 0 | 2 | none
+/usr/bin/id | 102176 | none | 0 | 1 | none
+/usr/bin/imptrace | 8545 | none | 0 | 0 | none
+/usr/bin/indent | 118928 | none | 0 | 2 | none
+/usr/bin/infocmp | 203616 | none | 0 | 2 | none
+/usr/bin/infotocap | 3 | none | 0 | 2 | none
+/usr/bin/install | 137744 | none | 0 | 2 | none
+/usr/bin/install_name_tool | 118928 | none | 0 | 2 | none
+/usr/bin/instmodsh | 4290 | none | 0 | 0 | none
+/usr/bin/instmodsh5.34 | 4290 | none | 0 | 0 | none
+/usr/bin/IOAccelMemory | 240768 | none | 0
+0 | 8 | fw:IOKit
+/usr/bin/iofile.d | 1976 | none | 0 | 0 | none
+/usr/bin/iofileb.d | 1573 | none | 0 | 0 | none
+/usr/bin/IOMFB_FDR_Loader | 261680 | none | 0
+0 | 8 | fw:IOKit
+/usr/bin/iopattern | 6604 | none | 0 | 0 | none
+/usr/bin/iopending | 5946 | none | 0 | 0 | none
+/usr/bin/IOSDebug | 170416 | none | 0
+0 | 6 | fw:IOKit
+/usr/bin/iosnoop | 12137 | none | 0 | 0 | none
+/usr/bin/iotop | 11884 | none | 0 | 0 | none
+/usr/bin/ip2cc | 2027 | none | 0 | 0 | none
+/usr/bin/ip2cc5.34 | 2027 | none | 0 | 0 | none
+/usr/bin/ipcount | 3637 | none | 0 | 0 | none
+/usr/bin/ipcount5.34 | 3637 | none | 0 | 0 | none
+/usr/bin/ipcrm | 101520 | none | 0 | 1 | none
+/usr/bin/ipcs | 118240 | none | 0 | 1 | none
+/usr/bin/iperf3-darwin | 469888 | none | 0
+0 | 5 | fw:Security,Network
+/usr/bin/ippeveprinter | 294064 | none | 0 | 3 | none
+/usr/bin/ippfind | 171104 | none | 0 | 2 | none
+/usr/bin/ipptool | 223936 | none | 0 | 2 | none
+/usr/bin/iptab | 897 | none | 0 | 0 | none
+/usr/bin/iptab5.34 | 897 | none | 0 | 0 | none
+/usr/bin/irb | 558 | none | 0 | 0 | none
+/usr/bin/jar | 135664 | none | 0 | 5 | none
+/usr/bin/jarsigner | 135664 | none | 0 | 5 | none
+/usr/bin/java | 135664 | none | 0 | 5 | none
+/usr/bin/javac | 135664 | none | 0 | 5 | none
+/usr/bin/javadoc | 135664 | none | 0 | 5 | none
+/usr/bin/javap | 135664 | none | 0 | 5 | none
+/usr/bin/javaws | 135664 | none | 0 | 5 | none
+/usr/bin/jcmd | 135664 | none | 0 | 5 | none
+/usr/bin/jconsole | 135664 | none | 0 | 5 | none
+/usr/bin/jcontrol | 135664 | none | 0 | 5 | none
+/usr/bin/jdb | 135664 | none | 0 | 5 | none
+/usr/bin/jdeps | 135664 | none | 0 | 5 | none
+/usr/bin/jhsdb | 135664 | none | 0 | 5 | none
+/usr/bin/jimage | 135664 | none | 0 | 5 | none
+/usr/bin/jinfo | 135664 | none | 0 | 5 | none
+/usr/bin/jjs | 135664 | none | 0 | 5 | none
+/usr/bin/jlink | 135664 | none | 0 | 5 | none
+/usr/bin/jmap | 135664 | none | 0 | 5 | none
+/usr/bin/jobs | 120 | none | 0 | 0 | none
+/usr/bin/join | 135168 | none | 0 | 1 | none
+/usr/bin/jot | 134752 | none | 0 | 1 | none
+/usr/bin/jpackage | 135664 | none | 0 | 5 | none
+/usr/bin/jps | 135664 | none | 0 | 5 | none
+/usr/bin/jq | 1492208 | none | 0 | 1 | large
+/usr/bin/jrunscript | 135664 | none | 0 | 5 | none
+/usr/bin/jshell | 135664 | none | 0 | 5 | none
+/usr/bin/json_pp | 4992 | none | 0 | 0 | none
+/usr/bin/json_pp5.34 | 4992 | none | 0 | 0 | none
+/usr/bin/json_xs | 7013 | none | 0 | 0 | none
+/usr/bin/json_xs5.34 | 7013 | none | 0 | 0 | none
+/usr/bin/jstack | 135664 | none | 0 | 5 | none
+/usr/bin/jstat | 135664 | none | 0 | 5 | none
+/usr/bin/jstatd | 135664 | none | 0 | 5 | none
+/usr/bin/kcc | 236656 | none | 0 | 4 | none
+/usr/bin/kdestroy | 157648 | none | 0 | 2 | none
+/usr/bin/kextutil | 268640 | none | 0
+0 | 9 | fw:Security,IOKit
+/usr/bin/keychain-access | 88 | none | 0 | 0 | none
+/usr/bin/keytool | 135664 | none | 0 | 5 | none
+/usr/bin/kgetcred | 158720 | none | 0 | 2 | none
+/usr/bin/kill.d | 1621 | none | 0 | 0 | none
+/usr/bin/killall | 119072 | none | 0 | 1 | none
+/usr/bin/kinit | 200240 | none | 0 | 4 | fw:Security
+/usr/bin/klist | 3 | none | 0 | 4 | none
+/usr/bin/kmutil | 4277600 | none | 0
+0 | 41 | DANGER:root,nvram,rootless,fw:Security,IOKit,DiskArbitration,LocalAuthentication,large
+/usr/bin/kpasswd | 158688 | none | 0 | 2 | none
+/usr/bin/krb5-config | 3253 | none | 0 | 0 | none
+/usr/bin/kswitch | 3 | none | 0 | 4 | none
+/usr/bin/ktrace | 418400 | none | 0
+0 | 11 | fw:IOKit
+/usr/bin/lam | 101504 | none | 0 | 1 | none
+/usr/bin/last | 119408 | none | 0 | 2 | none
+/usr/bin/lastcomm | 118384 | none | 0 | 1 | none
+/usr/bin/lastwords | 2297 | none | 0 | 0 | none
+/usr/bin/latency | 169248 | none | 0 | 3 | none
+/usr/bin/layerutil | 2336368 | none | 0 | 31 | fw:IOKit,large
+/usr/bin/ld | 118928 | none | 0 | 2 | none
+/usr/bin/ldapadd | 10 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapcompare | 754624 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapdelete | 754560 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapexop | 754640 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapmodify | 771392 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapmodrdn | 754592 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldappasswd | 754496 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapsearch | 823984 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapurl | 651888 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/ldapwhoami | 754576 | none | 0 | 13 | fw:Security,IOKit,OpenDirectory,SystemConfiguration
+/usr/bin/leaks | 465440 | none | 0
+0 | 11 | DANGER:root,rootless,fw:Security
+/usr/bin/leave | 101312 | none | 0 | 1 | none
+/usr/bin/less | 451152 | none | 0 | 2 | none
+/usr/bin/lessecho | 117920 | none | 0 | 1 | none
+/usr/bin/lesskey | 134784 | none | 0 | 1 | none
+/usr/bin/lex | 118928 | none | 0 | 2 | none
+/usr/bin/libnetcfg | 15778 | none | 0 | 0 | none
+/usr/bin/libnetcfg5.34 | 15778 | none | 0 | 0 | none
+/usr/bin/libtool | 118928 | none | 0 | 2 | none
+/usr/bin/lipo | 118928 | none | 0 | 2 | none
+/usr/bin/lldb | 118928 | none | 0 | 2 | none
+/usr/bin/llvm-g++ | 118928 | none | 0 | 2 | none
+/usr/bin/llvm-gcc | 118928 | none | 0 | 2 | none
+/usr/bin/loads.d | 1936 | none | 0 | 0 | none
+/usr/bin/locale | 173088 | none | 0 | 2 | none
+/usr/bin/localedef | 203456 | none | 0 | 1 | none
+/usr/bin/locate | 135152 | none | 0 | 1 | none
+/usr/bin/lockf | 118672 | none | 0 | 1 | none
+/usr/bin/lockstat | 188672 | none | 0 | 3 | none
+/usr/bin/log | 809648 | none | 0
+0 | 18 | fw:IOKit
+/usr/bin/logger | 118144 | none | 0 | 1 | none
+/usr/bin/login | 139312 | SUID | 0
+0 | 4 | SUID,DANGER:clear-library-validation,fw:Security
+/usr/bin/logname | 101088 | none | 0 | 1 | none
+/usr/bin/look | 118240 | none | 0 | 1 | none
+/usr/bin/lorder | 118928 | none | 0 | 2 | none
+/usr/bin/lp | 119440 | none | 0 | 2 | none
+/usr/bin/lpoptions | 119488 | none | 0 | 2 | none
+/usr/bin/lpq | 119280 | none | 0 | 2 | none
+/usr/bin/lpr | 119200 | none | 0 | 2 | none
+/usr/bin/lprm | 101632 | none | 0 | 2 | none
+/usr/bin/lpstat | 169408 | none | 0 | 2 | none
+/usr/bin/lsappinfo | 539472 | none | 0
+0 | 14 | fw:Security
+/usr/bin/lsbom | 136704 | none | 0 | 2 | none
+/usr/bin/lskq | 135360 | none | 0 | 1 | none
+/usr/bin/lsm | 172352 | none | 0 | 7 | none
+/usr/bin/lsmp | 169872 | none | 0
+0 | 2 | none
+/usr/bin/lsvfs | 117888 | none | 0 | 1 | none
+/usr/bin/lwp-download | 10292 | none | 0 | 0 | none
+/usr/bin/lwp-download5.34 | 10292 | none | 0 | 0 | none
+/usr/bin/lwp-dump | 2711 | none | 0 | 0 | none
+/usr/bin/lwp-dump5.34 | 2711 | none | 0 | 0 | none
+/usr/bin/lwp-mirror | 2413 | none | 0 | 0 | none
+/usr/bin/lwp-mirror5.34 | 2413 | none | 0 | 0 | none
+/usr/bin/lwp-request | 16200 | none | 0 | 0 | none
+/usr/bin/lwp-request5.34 | 16200 | none | 0 | 0 | none
+/usr/bin/m4 | 118928 | none | 0 | 2 | none
+/usr/bin/macbinary | 169984 | none | 0 | 3 | none
+/usr/bin/macerror | 637 | none | 0 | 0 | none
+/usr/bin/macerror5.34 | 637 | none | 0 | 0 | none
+/usr/bin/machine | 121216 | none | 0 | 2 | none
+/usr/bin/macoserror | 101248 | none | 0 | 2 | none
+/usr/bin/mail | 270976 | none | 0 | 1 | none
+/usr/bin/mailq | 16 | none | 0 | 9 | none
+/usr/bin/mailx | 270976 | none | 0 | 1 | none
+/usr/bin/make | 118928 | none | 0 | 2 | none
+/usr/bin/malloc_history | 297376 | none | 0
+0 | 9 | DANGER:root,rootless,fw:Security
+/usr/bin/man | 32136 | none | 0 | 0 | none
+/usr/bin/mandoc | 1075264 | none | 0 | 2 | large
+/usr/bin/mandoc_soelim | 6 | none | 0 | 1 | none
+/usr/bin/manpath | 32136 | none | 0 | 0 | none
+/usr/bin/mcxquery | 261248 | none | 0 | 9 | fw:OpenDirectory
+/usr/bin/mcxrefresh | 135120 | none | 0 | 6 | none
+/usr/bin/mddiagnose | 418800 | none | 0
+0 | 8 | none
+/usr/bin/mdfind | 137056 | none | 0 | 5 | none
+/usr/bin/mdimport | 718800 | none | 0 | 17 | none
+/usr/bin/mdls | 136368 | none | 0
+0 | 5 | none
+/usr/bin/mdutil | 316528 | none | 0
+0 | 7 | none
+/usr/bin/memacct | 377936 | none | 0 | 13 | fw:IOKit
+/usr/bin/memory_pressure | 135248 | none | 0 | 2 | none
+/usr/bin/mesg | 101120 | none | 0 | 1 | none
+/usr/bin/mg | 403680 | none | 0 | 3 | none
+/usr/bin/mib2c | 43763 | none | 0 | 0 | none
+/usr/bin/mib2c-update | 8780 | none | 0 | 0 | none
+/usr/bin/mig | 118928 | none | 0 | 2 | none
+/usr/bin/mkbom | 135648 | none | 0 | 2 | none
+/usr/bin/mkfifo | 101344 | none | 0 | 1 | none
+/usr/bin/mktemp | 101728 | none | 0 | 1 | none
+/usr/bin/mnthome | 136160 | none | 0 | 4 | fw:OpenDirectory
+/usr/bin/modelcatalogdump | 377680 | none | 0
+0 | 30 | fw:IOKit
+/usr/bin/modelmanagerdump | 162864 | none | 0
+0 | 20 | fw:IOKit
+/usr/bin/moose-outdated | 436 | none | 0 | 0 | none
+/usr/bin/moose-outdated5.34 | 436 | none | 0 | 0 | none
+/usr/bin/more | 451152 | none | 0 | 2 | none
+/usr/bin/mp2bug | 1186 | none | 0 | 0 | none
+/usr/bin/mpsgraphtool | 559184 | none | 0
+0 | 11 | DANGER:root
+/usr/bin/nano | 4 | none | 0 | 5 | fw:Security
+/usr/bin/nbdst | 121104 | none | 0
+0 | 3 | fw:IOKit
+/usr/bin/nc | 171040 | none | 0
+0 | 2 | fw:Network
+/usr/bin/ncal | 135744 | none | 0 | 2 | none
+/usr/bin/ncctl | 135248 | none | 0 | 2 | none
+/usr/bin/ncdestroy | 7 | none | 0 | 2 | none
+/usr/bin/ncinit | 7 | none | 0 | 2 | none
+/usr/bin/nclist | 7 | none | 0 | 2 | none
+/usr/bin/ncurses5.4-config | 6043 | none | 0 | 0 | none
+/usr/bin/net-server | 3422 | none | 0 | 0 | none
+/usr/bin/net-server5.34 | 3422 | none | 0 | 0 | none
+/usr/bin/net-snmp-cert | 78699 | none | 0 | 0 | none
+/usr/bin/net-snmp-config | 27314 | none | 0 | 0 | none
+/usr/bin/net-snmp-create-v3-user | 3653 | none | 0 | 0 | none
+/usr/bin/nettop | 212880 | none | 0
+0 | 4 | fw:Network
+/usr/bin/networkQuality | 322448 | none | 0
+0 | 7 | fw:Network
+/usr/bin/newaliases | 16 | none | 0 | 9 | none
+/usr/bin/newgrp | 119104 | SUID | 0 | 1 | SUID
+/usr/bin/newproc.d | 4376 | none | 0 | 0 | none
+/usr/bin/nfsstat | 204064 | none | 0
+0 | 4 | none
+/usr/bin/nice | 101424 | none | 0 | 1 | none
+/usr/bin/nl | 135168 | none | 0 | 1 | none
+/usr/bin/nm | 118928 | none | 0 | 2 | none
+/usr/bin/nmedit | 118928 | none | 0 | 2 | none
+/usr/bin/nohup | 101520 | none | 0 | 1 | none
+/usr/bin/notifyutil | 120688 | none | 0
+0 | 1 | none
+/usr/bin/nscurl | 258896 | none | 0
+0 | 7 | fw:Security,Network
+/usr/bin/nslookup | 4252576 | none | 0 | 5 | fw:IOKit,large
+/usr/bin/nsupdate | 4218288 | none | 0 | 5 | fw:IOKit,large
+/usr/bin/objdump | 118928 | none | 0 | 2 | none
+/usr/bin/ocspcheck | 126560 | none | 0 | 5 | none
+/usr/bin/od | 136128 | none | 0 | 1 | none
+/usr/bin/odutil | 268528 | none | 0
+0 | 6 | fw:OpenDirectory
+/usr/bin/open | 306752 | none | 0 | 8 | none
+/usr/bin/opendiff | 135488 | none | 0 | 2 | none
+/usr/bin/opensnoop | 8038 | none | 0 | 0 | none
+/usr/bin/openssl | 1134000 | none | 0 | 4 | large
+/usr/bin/orbd | 135664 | none | 0 | 5 | none
+/usr/bin/osacompile | 157488 | none | 0 | 5 | none
+/usr/bin/osadecompile | 102832 | none | 0 | 3 | none
+/usr/bin/osalang | 101504 | none | 0 | 3 | none
+/usr/bin/osascript | 175744 | none | 0
+0 | 11 | none
+/usr/bin/otool | 118928 | none | 0 | 2 | none
+/usr/bin/pack200 | 135664 | none | 0 | 5 | none
+/usr/bin/package-stash-conflicts | 1051 | none | 0 | 0 | none
+/usr/bin/package-stash-conflicts5.34 | 1051 | none | 0 | 0 | none
+/usr/bin/pagesize | 1744 | none | 0 | 0 | none
+/usr/bin/pagestuff | 118928 | none | 0 | 2 | none
+/usr/bin/par.pl | 29200 | none | 0 | 0 | none
+/usr/bin/par5.34.pl | 29200 | none | 0 | 0 | none
+/usr/bin/parl | 12998384 | none | 0 | 1 | large
+/usr/bin/parl5.34 | 12998384 | none | 0 | 1 | large
+/usr/bin/parldyn | 170720 | none | 0 | 2 | none
+/usr/bin/parldyn5.34 | 170720 | none | 0 | 2 | none
+/usr/bin/passwd | 139840 | none | 0
+0 | 4 | DANGER:clear-library-validation,fw:OpenDirectory
+/usr/bin/paste | 118112 | none | 0 | 1 | none
+/usr/bin/patch | 220608 | none | 0 | 1 | none
+/usr/bin/pathchk | 101424 | none | 0 | 1 | none
+/usr/bin/pathopens.d | 2378 | none | 0 | 0 | none
+/usr/bin/pbcopy | 135424 | none | 0 | 6 | none
+/usr/bin/pbpaste | 135424 | none | 0 | 6 | none
+/usr/bin/pcap-config | 1622 | none | 0 | 0 | none
+/usr/bin/pcsctest | 101808 | none | 0 | 2 | none
+/usr/bin/perl | 101840 | none | 0 | 2 | none
+/usr/bin/perl5.34 | 101840 | none | 0 | 2 | none
+/usr/bin/perlbug | 45179 | none | 0 | 0 | none
+/usr/bin/perlbug5.34 | 45179 | none | 0 | 0 | none
+/usr/bin/perldoc | 262 | none | 0 | 0 | none
+/usr/bin/perldoc5.34 | 262 | none | 0 | 0 | none
+/usr/bin/perlivp | 10816 | none | 0 | 0 | none
+/usr/bin/perlivp5.34 | 10816 | none | 0 | 0 | none
+/usr/bin/perlthanks | 45179 | none | 0 | 0 | none
+/usr/bin/perlthanks5.34 | 45179 | none | 0 | 0 | none
+/usr/bin/pgrep | 138224 | none | 0
+0 | 2 | none
+/usr/bin/pico | 1441456 | none | 0 | 5 | fw:Security,large
+/usr/bin/piconv | 8360 | none | 0 | 0 | none
+/usr/bin/piconv5.34 | 8360 | none | 0 | 0 | none
+/usr/bin/pidpersec.d | 1295 | none | 0 | 0 | none
+/usr/bin/pip3 | 118928 | none | 0 | 2 | none
+/usr/bin/pkgbuild | 257328 | none | 0 | 6 | fw:Security
+/usr/bin/pkill | 138224 | none | 0
+0 | 2 | none
+/usr/bin/pl | 137008 | none | 0 | 4 | none
+/usr/bin/pl2pm | 4536 | none | 0 | 0 | none
+/usr/bin/pl2pm5.34 | 4536 | none | 0 | 0 | none
+/usr/bin/plockstat | 136768 | none | 0 | 2 | none
+/usr/bin/pluginkit | 155088 | none | 0
+0 | 7 | none
+/usr/bin/plutil | 663776 | none | 0 | 13 | fw:IOKit
+/usr/bin/pmset | 369456 | none | 0
+0 | 10 | DANGER:root,fw:IOKit,SystemConfiguration
+/usr/bin/pod2html | 4137 | none | 0 | 0 | none
+/usr/bin/pod2html5.34 | 4137 | none | 0 | 0 | none
+/usr/bin/pod2man | 15034 | none | 0 | 0 | none
+/usr/bin/pod2man5.34 | 15034 | none | 0 | 0 | none
+/usr/bin/pod2readme | 4681 | none | 0 | 0 | none
+/usr/bin/pod2readme5.34 | 4681 | none | 0 | 0 | none
+/usr/bin/pod2text | 10803 | none | 0 | 0 | none
+/usr/bin/pod2text5.34 | 10803 | none | 0 | 0 | none
+/usr/bin/pod2usage | 4107 | none | 0 | 0 | none
+/usr/bin/pod2usage5.34 | 4107 | none | 0 | 0 | none
+/usr/bin/podchecker | 3658 | none | 0 | 0 | none
+/usr/bin/podchecker5.34 | 3658 | none | 0 | 0 | none
+/usr/bin/policytool | 135664 | none | 0 | 5 | none
+/usr/bin/power_report.sh | 951 | none | 0 | 0 | none
+/usr/bin/powermetrics | 341888 | none | 0
+0 | 8 | fw:IOKit
+/usr/bin/pp | 63 | none | 0 | 0 | none
+/usr/bin/pp5.34 | 63 | none | 0 | 0 | none
+/usr/bin/ppdc | 291904 | none | 0 | 9 | fw:Security,SystemConfiguration
+/usr/bin/ppdhtml | 291328 | none | 0 | 9 | fw:Security,SystemConfiguration
+/usr/bin/ppdi | 291552 | none | 0 | 9 | fw:Security,SystemConfiguration
+/usr/bin/ppdmerge | 119328 | none | 0 | 3 | none
+/usr/bin/ppdpo | 274848 | none | 0 | 9 | fw:Security,SystemConfiguration
+/usr/bin/pr | 135616 | none | 0 | 1 | none
+/usr/bin/priclass.d | 1839 | none | 0 | 0 | none
+/usr/bin/pridist.d | 1836 | none | 0 | 0 | none
+/usr/bin/printenv | 101088 | none | 0 | 1 | none
+/usr/bin/printf | 102000 | none | 0 | 1 | none
+/usr/bin/procsystime | 6348 | none | 0 | 0 | none
+/usr/bin/productbuild | 309184 | none | 0 | 6 | fw:Security
+/usr/bin/productsign | 154560 | none | 0 | 6 | fw:Security
+/usr/bin/profiles | 434288 | none | 0
+0 | 13 | DANGER:root,rootless,fw:Security,OpenDirectory,DiskArbitration,LocalAuthentication
+/usr/bin/prove | 13658 | none | 0 | 0 | none
+/usr/bin/prove5.34 | 13658 | none | 0 | 0 | none
+/usr/bin/psm | 258480 | none | 0
+0 | 5 | fw:IOKit
+/usr/bin/ptar | 3566 | none | 0 | 0 | none
+/usr/bin/ptar5.34 | 3566 | none | 0 | 0 | none
+/usr/bin/ptardiff | 2645 | none | 0 | 0 | none
+/usr/bin/ptardiff5.34 | 2645 | none | 0 | 0 | none
+/usr/bin/ptargrep | 4395 | none | 0 | 0 | none
+/usr/bin/ptargrep5.34 | 4395 | none | 0 | 0 | none
+/usr/bin/pwpolicy | 175696 | none | 0 | 4 | fw:OpenDirectory
+/usr/bin/python3 | 118928 | none | 0 | 2 | none
+/usr/bin/qlmanage | 98 | none | 0
+0 | 12 | fw:Security
+/usr/bin/quota | 135216 | SUID | 0 | 1 | SUID
+/usr/bin/rails | 549 | none | 0 | 0 | none
+/usr/bin/rake | 564 | none | 0 | 0 | none
+/usr/bin/ranlib | 118928 | none | 0 | 2 | none
+/usr/bin/rdma_ctl | 53536 | none | 0
+0 | 3 | fw:IOKit
+/usr/bin/rdoc | 564 | none | 0 | 0 | none
+/usr/bin/read | 120 | none | 0 | 0 | none
+/usr/bin/readlink | 118768 | none | 0 | 1 | none
+/usr/bin/renice | 101168 | none | 0 | 1 | none
+/usr/bin/reset | 4 | none | 0 | 2 | none
+/usr/bin/ResMerger | 118928 | none | 0 | 2 | none
+/usr/bin/resolveLinks | 118928 | none | 0 | 2 | none
+/usr/bin/rev | 101328 | none | 0 | 1 | none
+/usr/bin/Rez | 118928 | none | 0 | 2 | none
+/usr/bin/ri | 560 | none | 0 | 0 | none
+/usr/bin/rmic | 135664 | none | 0 | 5 | none
+/usr/bin/rmid | 135664 | none | 0 | 5 | none
+/usr/bin/rmiregistry | 135664 | none | 0 | 5 | none
+/usr/bin/rpcgen | 118928 | none | 0 | 2 | none
+/usr/bin/rs | 134448 | none | 0 | 1 | none
+/usr/bin/rsync | 918864 | none | 0 | 4 | none
+/usr/bin/ruby | 135200 | none | 0 | 5 | fw:Security
+/usr/bin/rview | 3 | none | 0 | 8 | none
+/usr/bin/rvim | 3 | none | 0 | 8 | none
+/usr/bin/rwbypid.d | 1657 | none | 0 | 0 | none
+/usr/bin/rwbytype.d | 2473 | none | 0 | 0 | none
+/usr/bin/rwsnoop | 5936 | none | 0 | 0 | none
+/usr/bin/safaridriver | 42 | none | 0
+0 | 4 | none
+/usr/bin/SafeEjectGPU | 136048 | none | 0
+0 | 5 | none
+/usr/bin/sample | 175104 | none | 0
+0 | 8 | DANGER:root,rootless,fw:Security
+/usr/bin/sampleproc | 2544 | none | 0 | 0 | none
+/usr/bin/sandbox-exec | 102560 | none | 0 | 2 | none
+/usr/bin/say | 197824 | none | 0 | 8 | none
+/usr/bin/sc_usage | 169568 | none | 0 | 3 | none
+/usr/bin/scandeps.pl | 6652 | none | 0 | 0 | none
+/usr/bin/scandeps5.34.pl | 6652 | none | 0 | 0 | none
+/usr/bin/scp | 305680 | none | 0 | 11 | fw:Security,OpenDirectory
+/usr/bin/screen | 651872 | none | 0
+0 | 2 | DANGER:clear-library-validation
+/usr/bin/script | 136128 | none | 0 | 1 | none
+/usr/bin/sdef | 135488 | none | 0 | 2 | none
+/usr/bin/sdiff | 136672 | none | 0 | 1 | none
+/usr/bin/sdp | 135488 | none | 0 | 2 | none
+/usr/bin/sdx | 32 | none | 0 | 0 | none
+/usr/bin/searchdiagnose | 684800 | none | 0
+0 | 42 | fw:IOKit,SystemConfiguration
+/usr/bin/security | 662592 | none | 0
+0 | 12 | fw:Security,IOKit,Network,LocalAuthentication
+/usr/bin/sed | 170336 | none | 0 | 1 | none
+/usr/bin/seeksize.d | 2041 | none | 0 | 0 | none
+/usr/bin/segedit | 118928 | none | 0 | 2 | none
+/usr/bin/seq | 134832 | none | 0 | 1 | none
+/usr/bin/serialver | 135664 | none | 0 | 5 | none
+/usr/bin/servertool | 135664 | none | 0 | 5 | none
+/usr/bin/SetFile | 118928 | none | 0 | 2 | none
+/usr/bin/setregion | 120688 | none | 0
+0 | 5 | fw:Security,IOKit
+/usr/bin/setuids.d | 1606 | none | 0 | 0 | none
+/usr/bin/sfltool | 246336 | none | 0
+0 | 12 | fw:Security
+/usr/bin/sftp | 339680 | none | 0 | 11 | fw:Security,OpenDirectory
+/usr/bin/shar | 2454 | none | 0 | 0 | none
+/usr/bin/shasum | 9979 | none | 0 | 0 | none
+/usr/bin/shasum5.34 | 9979 | none | 0 | 0 | none
+/usr/bin/shazam | 853904 | none | 0
+0 | 29 | fw:IOKit
+/usr/bin/shlock | 101888 | none | 0 | 1 | none
+/usr/bin/shortcuts | 403856 | none | 0
+0 | 38 | fw:IOKit
+/usr/bin/showmount | 136608 | none | 0 | 3 | none
+/usr/bin/sigdist.d | 1603 | none | 0 | 0 | none
+/usr/bin/sips | 505616 | none | 0 | 14 | none
+/usr/bin/size | 118928 | none | 0 | 2 | none
+/usr/bin/slogin | 3 | none | 0
+0 | 15 | fw:Security,OpenDirectory,Network
+/usr/bin/smbutil | 386784 | none | 0 | 8 | none
+/usr/bin/snfsdefrag | 63 | none | 0 | 0 | none
+/usr/bin/snmp-bridge-mib | 30680 | none | 0 | 0 | none
+/usr/bin/snmpbulkget | 118944 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpbulkwalk | 135680 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpconf | 26136 | none | 0 | 0 | none
+/usr/bin/snmpdelta | 137008 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpdf | 102464 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpget | 102320 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpgetnext | 102336 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpinform | 8 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpnetstat | 170832 | none | 0 | 3 | none
+/usr/bin/snmpset | 102336 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpstatus | 135856 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmptable | 136608 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmptest | 136272 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmptranslate | 120272 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmptrap | 135808 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpusm | 153632 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpvacm | 151712 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/snmpwalk | 135568 | none | 0 | 8 | fw:IOKit,DiskArbitration
+/usr/bin/sntp | 120032 | none | 0 | 1 | none
+/usr/bin/soelim | 103456 | none | 0 | 1 | none
+/usr/bin/sort | 206032 | none | 0 | 1 | none
+/usr/bin/sourcekit-lsp | 118928 | none | 0 | 2 | none
+/usr/bin/spfd | 9397 | none | 0 | 0 | none
+/usr/bin/spfd5.34 | 9397 | none | 0 | 0 | none
+/usr/bin/spfquery | 22992 | none | 0 | 0 | none
+/usr/bin/spfquery5.34 | 22992 | none | 0 | 0 | none
+/usr/bin/splain | 19414 | none | 0 | 0 | none
+/usr/bin/splain5.34 | 19414 | none | 0 | 0 | none
+/usr/bin/split | 134768 | none | 0 | 2 | none

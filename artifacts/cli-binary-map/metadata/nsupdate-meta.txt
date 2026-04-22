@@ -1,0 +1,211 @@
+=== Linked Libraries ===
+/usr/bin/nsupdate:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/usr/lib/libedit.3.dylib (compatibility version 2.0.0, current version 3.0.0)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+isc_mem_create
+isc_app_onrun
+dDML:y:ghlovk:p:Pr:R::t:Tu:V
+%s: invalid argument -%c
+usage: nsupdate [-dD] [-L level] [-l][-g | -o | -y keyname:secret | -k keyfile] [-v] [-V] [-P] [-T] [filename]
+TYPE
+nsupdate 9.10.6
+parse_args
+bad library debug value '%s'
+bad port number '%s'
+bad timeout '%s'
+bad udp timeout '%s'
+bad udp retries '%s'
+%s: unhandled option: %c
+%s: cannot specify both -k and -y
+%s: cannot specify -g with -k or -y
+could not open '%s': %s
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/nsupdate/nsupdate.c
+could not create entropy object
+keyboard
+could not initialize entropy source: %s
+out of memory
+setup_system()
+could not find either IPv4 or IPv6
+isc_log_create
+default_debug
+isc_log_usechannel
+lwres_context_create failed
+/etc/resolv.conf
+/private/var/run/named/session.key
+isc_hash_create
+dns_dispatchmgr_create
+dns_socketmgr_create
+dns_timermgr_create
+isc_taskmgr_create
+isc_task_create
+isc_task_onshutdown
+dst_lib_init
+dns_dispatch_getudp (v6)
+dns_dispatch_getudp (v4)
+dns_requestmgr_create
+can't read key from %s: %s
+task == global_task
+shutdown_program()
+Shutting down request manager
+Freeing TSIG key
+Freeing SIG(0) key
+Destroy DST lib
+Destroying request manager
+Freeing the dispatchers
+Shutting down dispatch manager
+(sources).tail == (source)
+(sources).head != (source)
+(sources).tail != (source)
+Creating key...
+key option must specify [hmac:]keyname:secret
+namefromtext
+dns_name_fromtext
+could not create key from %s: %s
+keycreate
+hmac != ((void*)0) && *hmac == ((void*)0)
+hmacstr != ((void*)0)
+unknown key type '%.*s'
+hmac-md5
+hmac-md5-
+digest-bits out of range [0..128]
+hmac-sha1
+hmac-sha1-
+digest-bits out of range [0..160]
+hmac-sha224
+hmac-sha224-
+digest-bits out of range [0..224]
+hmac-sha256
+hmac-sha256-
+digest-bits out of range [0..256]
+hmac-sha384
+hmac-sha384-
+digest-bits out of range [0..384]
+hmac-sha512
+hmac-sha512-
+digest-bits out of range [0..512]
+unknown key type '%s'
+secret
+algorithm
+key must have algorithm and secret
+could not read key from %.*s.{private,key}: %s
+.private
+.key
+reset_system()
+dns_message_create
+user_interaction()
+syntax error
+do_next_command()
+quit
+prereq
+nxdomain
+yxdomain
+nxrrset
+yxrrset
+update
+delete
+server
+local
+zone
+class
+send
+debug
+show
+Outgoing update query:
+answer
+Answer:
+realm
+gsstsig
+oldgsstsig
+help
+nsupdate 9.10.6:
+local address [port]      (set local resolver)
+server address [port]     (set master server for zone)
+send                      (send the update request)
+show                      (show the update request)
+answer                    (show the answer to the last request)
+quit                      (quit, any pending update is not sent
+help                      (display this message_
+key [hmac:]keyname secret (use TSIG to sign the request)
+gsstsig                   (use GSS_TSIG to sign the request)
+oldgsstsig                (use Microsoft's GSS_TSIG to sign the request)
+zone name                 (set the zone to be updated)
+class CLASS               (set the zone's DNS class, e.g. IN (default), CH)
+[prereq] nxdomain name    (require that this name does not exist)
+[prereq] yxdomain name    (require that this name exists)
+[prereq] nxrrset ....     (require that this RRset does not exist)
+[prereq] yxrrset ....     (require that this RRset exists)
+[update] add ....         (add the given record to the zone)
+[update] del[ete] ....    (remove the given record(s) from the zone)
+version
+incorrect section name: %s
+evaluate_prereq()
+could not read operation code
+incorrect operation code: %s
+make_prereq()
+could not read class or type
+class mismatch: %s
+could not read type
+invalid type: %s
+dns_message_gettemprdata
+dns_message_gettemprdatalist
+dns_message_gettemprdataset
+could not read owner name
+dns_message_gettempname
+isc_buffer_allocate
+isc_lex_create
+isc_lex_openbuffer
+invalid rdata format: %s
+evaluate_update()
+update_addordelete()
+could not read owner ttl
+ttl '%s': %s
+ttl '%s' is out of range (0 to %u)
+'%s' is not a valid type: %s
+'%s' is not a valid class or type: %s
+could not read rdata
+cannot reset server in localhost-only mode
+could not read server name
+port '%s' is not numeric
+port '%s' is out of range (1 to 65535)
+couldn't get address for '%s': %s
+invalid address %s
+could not read zone name
+could not parse zone name
+could not read class name
+could not parse class name: %s
+bad default class: %s
+could not ttl
+none
+show_message()
+could not allocate large enough buffer to display message
+could not convert message to text format.
+(name->list).tail == (rdataset)
+(name->list).head == (rdataset)
+(name->list).head != (rdataset)
+(name->list).tail != (rdataset)
+could not read key name
+could not parse key name
+could not read key secret
+could not create key from %s %s: %s
+realm is too long
+start_update()
+send_update()
+dns_message_setsig0key
+Sending update to %s
+dns_request_createvia3
+update_completed()
+event->ev_type == (((4) << 16) + 20)
+recvsoa
+Destroying request [%p]
+tsig verification successful
+; TSIG error with server: %s
+dns_request_getresponse
+dns_rcode_totext
+update failed: %.*s
+
+=== Entitlements ===

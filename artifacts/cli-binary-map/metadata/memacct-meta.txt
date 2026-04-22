@@ -1,0 +1,123 @@
+=== Linked Libraries ===
+/usr/bin/memacct:
+	/System/Library/PrivateFrameworks/MemoryAccounting.framework/Versions/A/MemoryAccounting (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_DarwinFoundation3.dylib (compatibility version 1.0.0, current version 377.100.15)
+
+=== Readable Strings (filtered) ===
+ALLOCATED
+PEAK
+HARD-LIMIT
+SOFT-LIMIT
+memacct
+MemAcct
+GlobalOptions
+CodingKeys
+Monitor
+column
+SummaryStatistics
+CodingKeys
+ySbG
+yypG
+_pXpG
+ySSSgG
+SSSg
+ySSG
+ySnySiGG
+Si6offset_
+7elementt
+ySSG
+$sSY
+_verbose
+_options
+_list
+_globalOptions
+_name
+_peak
+_allocated
+_hardLimit
+_softLimit
+_csv
+_resetPeak
+hardLimitInternal
+_interval
+_summary
+_file
+fileSummary
+options
+list
+verbose
+allocated
+peak
+hard_limit
+soft_limit
+name
+interval
+summary
+file
+globalOptions
+hardLimit
+resetPeak
+softLimit
+RawValue
+name
+allocationAverage
+allocationMean
+allocationPeak
+allocationSamples
+style
+RawValue
+No active subsystems found, exiting.
+An error occurred trying to fetch subsystem names.
+Monitor memory accounting of various subsystems.
+Enable verbose mode.
+List of names for all active memory accounting subsystems
+Please specify at least one statistic or the name of a subsystem.
+An error occurred trying to fetch the statistics for 
+Fetch memory usage statistics.
+Successfully set a hard limit for subsystem: 
+Successfully reset the peak value for subsystem: 
+Set memory usage limits.
+---- Monitoring Memory Usage for all subsystems every 
+----- Monitoring Memory Usage for 
+Failed to retrieve snapshot of memory usage for 
+Failed to retrieve snapshot of memory usage for all subsystems. Exiting
+Error saving summary stats to disk:
+----------------------- Summary -----------------------
+Monitor memory usage for a given subsystem in real time.
+Name of the subsystem whose usage is being monitored.
+Update stats at the provided interval in milliseconds, default is 1s (1000ms).
+Collect a summary of statistics gathered during the interval period.
+File path where the summary metrics will be saved, must be an absolute path.
+Invalid value for hard-limit, exiting.
+Example formats: "1GB", "128MB", "1024"
+Name of the subsystem whose value is being set.
+ Set the soft limit for the specified subsystem.
+ Example formats: "1GB", "128MB", "1024"
+Reset a subsystem's peak memory usage to 0.
+Name of the subsystem whose usage is being requested.
+Return peak values the for specified subsystem or for all subsystems if no subsystem is given.
+Return allocation values for the specified subsystem or for all subsystems if no subsystem is given.
+Return the memory hard-limit for the specified subsystem or for all subsystems if no subsystem is given.
+Return the memory soft-limit for the specified subsystem or for all subsystems if no subsystem is given.
+Export data in a CSV file.
+hardLimitInternal
+Average Allocated Memory: 
+Mean Allocated Memory: 
+name
+allocationAverage
+allocationMean
+allocationPeak
+allocationSamples
+
+=== Entitlements ===

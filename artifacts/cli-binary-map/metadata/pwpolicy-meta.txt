@@ -1,0 +1,153 @@
+=== Linked Libraries ===
+/usr/bin/pwpolicy:
+	/System/Library/PrivateFrameworks/ServerInformation.framework/Versions/A/ServerInformation (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:pwpolicy  PROJECT:DSTools-187
+-appleversion
+-getglobalpolicy
+-setglobalpolicy
+-getpolicy
+-setpolicy
+-setpolicyglobal
+-setpassword
+-disableuser
+-enableuser
+-getglobalhashtypes
+-setglobalhashtypes
+-gethashtypes
+-sethashtypes
+--get-effective-policy
+-getaccountpolicies
+-setaccountpolicies
+-clearaccountpolicies
+-authentication-allowed
+Missing arguments for option <%s>
+-u and -c are mutually exclusive and may only appear once.
+unknown option [%s]
+missing arguments for command
+Warning: applying command to user <%s>
+/Search
+B32@?0^{__ODNode=}8^{__ODRecord=}16^^{__CFError}24
+/Local/Default
+user <%s> not found
+unable to open node <%s>
+/LDAPv3/ldapi://%2Fvar%2Frun%2Fldapi
+no command recognized
+unable to convert policy dates
+root privileges or authenticator required
+no user provided
+Getting policy for %s
+unable to parse policy %s
+Setting policy for %s
+"-setpolicyglobal" is no longer supported.  Use "-u <user> -clearaccountpolicies" instead.
+Removing the user's policies will allow all global policies to be applied to the user.
+Setting password for %s
+Enter new password for %s:
+Verify new password:
+passwords do not match
+root privileges or successful authentication to node required
+username and authenticator required
+Enabling account for user <%s>
+group <%@> not found
+username required
+Disabling account for user <%s>
+getglobalhashtypes only valid for /Local/Default
+shadowhash
+dsAttrTypeNative:optional_hash_list
+SALTED-SHA512-PBKDF2
+RECOVERABLE
+setglobalhashtypes only valid for /Local/Default
+expected at least two arguments after command -- HASHTYPE [on|off]
+expected on or off after each hash type, not <%s>
+gethashtypes only valid for /Local/Default
+HASHLIST:<
+sethashtypes only valid for /Local/Default
+Setting hash types for user <%s>
+;ShadowHash;HASHLIST:<
+expected on/off after each hash type, not <%s>
+;ShadowHash;HASHLIST:<%@>
+ShadowHash AuthenticationAuthority not found for <%s>
+Policy allows user <%s> to authenticate
+User <%s> is not allowed to authenticate: %s
+User <%s> is not be allowed to authenticate until password is changed: %s
+Getting account policies for user <%s>
+setaccountpolicies
+missing required argument: policy file name
+Policy file <%s> not found
+Unable to open policy file <%s>: %s
+Failed to read policies from <%s>
+Unable to get policies from file <%s>
+Setting account policies for user <%s>
+Clearing account policies for user <%s>
+Usage: %s [-h]
+Usage: %s [-v] [-a authenticator] [-p password] [-u username | -c computername]
+                [-n nodename] command command-arg
+Usage: %s [-v] [-a authenticator] [-p password] [-u username | -c computername]
+                [-n nodename] command "policy1=value1 policy2=value2 ..."
+  -a       name of the authenticator
+  -c       name of the computer account to modify
+  -p       password (omit this option for a secure prompt)
+  -u       name of the user account to modify
+  -h       help
+  -n       directory-node to search, uses search node by default
+  -v       verbose
+getglobalpolicy
+Get global policies.  DEPRECATED.  Use getaccountpolicies with no user.
+setglobalpolicy
+Set global policies.  DEPRECATED.  Use setaccountpolicies with no user.
+getpolicy
+Get policies for a user.  DEPRECATED.  Use getaccountpolicies.
+get-effective-policy
+Gets the combination of global and user policies that apply to the user.  DEPRECATED.
+setpolicy
+Set policies for a user.  DEPRECATED.  Use setaccountpolicies
+setpassword
+Set a new password for a user
+enableuser
+Enable a user account that was disabled
+disableuser
+Disable a user account
+getglobalhashtypes
+Returns a list of password hashes stored on disk by default.
+setglobalhashtypes
+Edits the list of password hashes stored on disk by default.
+gethashtypes
+Returns a list of password hashes stored on disk for
+a user account.
+sethashtypes
+Edits the list of password hashes stored on disk for
+getaccountpolicies
+Gets the account policies for the user, or globally if no user.
+Sets the account policies for the user, or globally if no user.
+Required argument is a path to a file containing an XML plist of policies.
+authentication-allowed
+Evaluates policies to determine if the user is allowed to authenticate
+usage: [-v] [-a authenticator] [-p password] [-u username | -c computername] [-n nodename] command args
+/dev/tty
+You have no controlling tty.  Cannot read passphrase.
+Error
+Warning
+Password for authenticator %s:
+unable to authenticate as <%s>
+com.apple.access_disabled
+ApplePasswordServer
+ShadowHash
+Kerberosv5
+DisabledUser
+expirationDateGMT=
+hardExpireDateGMT=
+warnOfExpirationMinutes=
+warnOfDisableMinutes=
+projectedPasswordExpireDate=
+projectedAccountDisableDate=
+validAfter=
+Setting global account policies
+Getting global account policies
+Clearing global account policies
+%s, Apple Inc., Version %s (build %s)
+
+=== Entitlements ===

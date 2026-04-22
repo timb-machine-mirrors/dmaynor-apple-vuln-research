@@ -1,0 +1,42 @@
+=== Linked Libraries ===
+/usr/bin/crlrefresh:
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.101.4)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:crlrefresh  PROJECT:security_crlrefresh-55103
+CommonError
+N8Security9UnixErrorE
+N8Security11CommonErrorE
+N8Security16ModuleNexusErrorE
+N8Security9AllocatorE
+16DefaultAllocator
+18SensitiveAllocator
+ocspdCRLFetch
+ocspdCertFetch
+write
+Warning: keychain specification no longer used
+ocspdCRLRefresh
+Refresh    : %s r [options]
+Fetch CRL  : %s f URI [options]
+Fetch cert : %s F URI [options]
+   s=stale_period in DAYS; default=%d
+   o=expire_overlap in SECONDS; default=%d
+Usage
+Refresh options:
+   p (Purge all entries, ensuring refresh with fresh CRLs)
+   f (Full crypto CRL verification)
+Fetch options:
+   F=outFileName (default is stdout)
+   n (no write to cache after fetch)
+writeFile: short write
+security_exception
+UNIX error exception: %d
+SecError
+ocspdCertFetch is disabled and should no longer be called.
+ocspdCRLFetch is disabled and should no longer be called.
+ocspdCRLRefresh is disabled and should no longer be called.
+
+=== Entitlements ===

@@ -1,0 +1,211 @@
+=== Linked Libraries ===
+/usr/bin/nslookup:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/usr/lib/libedit.3.dylib (compatibility version 2.0.0, current version 3.0.0)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+dighost_shutdown()
+printmessage()
+Server:
+Address:
+** server can't find %s: %s
+returning with rcode == 0
+Non-authoritative answer:
+*** Can't find %s: No answer
+Authoritative answers can be found from:
+isc_app_start
+isc_app_onrun
+done, and starting to shut down
+detailsection()
+    QUESTIONS:
+    ANSWERS:
+    AUTHORITY RECORDS:
+    ADDITIONAL RECORDS:
+type = %s, 
+class = %s
+ttl = %u
+dns_rdata_tostruct
+origin = %s
+mail addr = %s
+serial = %u
+refresh = %u
+retry = %u
+expire = %u
+minimum = %u
+rdata_%d = 
+isc_buffer_allocate
+dns_rdata_totext
+rtype_0 = 
+internet address = 
+nameserver = 
+canonical name = 
+soa = 
+rtype_10 = 
+protocol = 
+name = 
+hinfo = 
+minfo = 
+mail exchanger = 
+text = 
+afsdb = 
+x25 address = 
+isdn address = 
+nsap = 
+nsap_ptr = 
+signature = 
+key = 
+gpos = 
+has AAAA address 
+loc = 
+next = 
+rtype_31 = 
+rtype_32 = 
+service = 
+rtype_34 = 
+naptr = 
+cert = 
+v6 address = 
+dname = 
+rtype_40 = 
+optional = 
+NOERROR
+FORMERR
+SERVFAIL
+NXDOMAIN
+NOTIMP
+REFUSED
+YXDOMAIN
+YXRRSET
+NXRRSET
+NOTAUTH
+NOTZONE
+RESERVED11
+RESERVED12
+RESERVED13
+RESERVED14
+RESERVED15
+BADVERS
+printsection()
+Name:
+Address: %.*s
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/dig/nslookup.c
+(q->recvlist).tail == (&q->recvbuf)
+(q->recvlist).head == (&q->recvbuf)
+(q->recvlist).head != (&q->recvbuf)
+(q->recvlist).tail != (&q->recvbuf)
+(q->lengthlist).tail == (&q->lengthbuf)
+(q->lengthlist).head == (&q->lengthbuf)
+(q->lengthlist).head != (&q->lengthbuf)
+(q->lengthlist).tail != (&q->lengthbuf)
+(l->q).tail == (qp)
+(l->q).head == (qp)
+(l->q).head != (qp)
+(l->q).tail != (qp)
+(l->my_server_list).tail == (sp)
+(l->my_server_list).head == (sp)
+(l->my_server_list).head != (sp)
+(l->my_server_list).tail != (sp)
+(lookup_list).tail == (lp)
+(lookup_list).head == (lp)
+(lookup_list).head != (lp)
+(lookup_list).tail != (lp)
+main parsing %s
+-ver
+nslookup 9.10.6
+class=
+type=
+querytype=
+query=
+domain=
+port=
+timeout=
+norec
+retry=
+ret=
+nodef
+novc
+nodeb
+nod2
+search
+nosearch
+fail
+nofail
+ndots=
+*** Invalid option: %s
+get_address
+Default server: %s
+Address: %s
+nodebug
+debug
+recurse
+norecurse
+  timeout = %d
+retry = %d
+port = %d
+ndots = %d
+  querytype = %-8s
+class = %s
+  srchlist = 
+unknown query class: %s
+unknown query type: %s
+port
+timeout
+tries
+ndots
+addlookup()
+looking up %s
+memory allocation failure
+server
+lserver
+exit
+help
+The '%s' command is not yet implemented.
+finger
+root
+view
+The '%s' command is not implemented.
+Set options:
+.in-addr.arpa.
+/AppleInternal/Library/BuildRoots/4~CJjCugDmVO4fszqCM9vDbZQ9Vkd4ypLUX_S-4eU/Library/Caches/com.apple.xbs/TemporaryDirectory.mtQLBA/Sources/bind9/bind9/bin/dig/dighost.c
+isc_time_now((&t)) == 0
+servname != ((void*)0)
+make_server(%s)
+memory allocation failure in %s:%d
+flush_server_list()
+(server_list).tail == (ps)
+(server_list).head == (ps)
+(server_list).head != (ps)
+(server_list).tail != (ps)
+couldn't get address for '%s': %s
+clone_server_list()
+make_empty_lookup()
+!free_now
+clone_lookup()
+out of memory
+requeue_lookup()
+too many lookups
+before insertion, init@%p -> %p, new@%p -> %p
+after insertion, init -> %p, new = %p, new -> %p
+sap != ((void*)0) && *sap == ((void*)0)
+invalid prefix '%s'
+invalid prefix length in '%s': %s
+invalid address '%s'
+hmac != ((void*)0)
+unknown key type '%.*s'
+hmac-md5
+hmac-md5-
+digest-bits [0..128]
+hmac-sha1
+hmac-sha1-
+digest-bits [0..160]
+hmac-sha224
+hmac-sha224-
+digest-bits [0..224]
+hmac-sha256
+hmac-sha256-
+digest-bits [0..256]
+
+=== Entitlements ===

@@ -1,0 +1,149 @@
+=== Linked Libraries ===
+/usr/bin/nettop:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+	/System/Library/PrivateFrameworks/NetworkStatistics.framework/Versions/A/NetworkStatistics (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+process
+AWDL
+WiFi
+Cell
+Pref
+Loop
+Wired
+CmpLnk
+Unknown
+BK_SYS
+cCdf:Fhj:J:k:Kl:L:nm:p:PQs:t:T:UvVx
+time
+wifi
+loopback
+wired
+undefined
+expensive
+awdl
+external
+v16@?0^{__NStatSource=}8
+NStatManagerCreate failed
+Can't open %s for tracing
+route
+%lld %s
+%lld
+%llu %s
+%llu
+Available commands:
+q                - Quit
+Up Arrow    | w  - Scroll Up
+Down Arrow  | s  - Scroll Down
+Right Arrow      - Scroll Right
+Left Arrow       - Scroll Left
+e                - Expand All
+c                - Collapse All
+d                - Toggle Delta Output
+r                - Redraw
+l                - Redraw in log mode and quit
+x                - Toggle Readable / Extended Numbers
+j                - Bring up the column selection
+p                - Bring up the process selection
+h                - Bring up this help menu
+Space: toggle    +/-/Left/Right: move column
+Space: toggle
+kern.skywalk.features
+enable_arch_column_if_skywalk_enabled
+nettop.c
+len == sizeof(features)
+arch
+%s [-n][-m <route | tcp | udp>][-t <interface-type>][-p <pid | process-name>][-c][-d][-x][-s <seconds>][-<l|L> samples][-P][-j <included-columns>][-k <excluded_columns>][-h]
+bytes_in
+bytes_out
+cc_algo
+cell_bytes_in
+cell_bytes_out
+closed_tcp
+closed_udp
+conn_att
+conn_est
+epid
+euuid
+interface
+packets_in
+packets_out
+rcvsize
+rcvused
+rtt_avg
+rtt_min
+rtt_var
+rx_dupe
+rx_ooo
+sndsize
+sndused
+state
+tc_class
+tc_mgt
+tx_cwin
+tx_win
+type
+unacked
+uuid
+vuuid
+wifi_bytes_in
+wifi_bytes_out
+wired_bytes_in
+wired_bytes_out
+Attempting to monitor too many process ids, limit is %d
+Attempting to monitor too many processes, limit is %d
+-m Set the mode
+  Without any parameters, nettop will monitor all tcp and udp sockets.
+    tcp - only tcp sockets will be monitored
+    udp - only udp sockets will be monitored
+    route - instead of sockets, the routing table will be monitored
+-n Disable address to name resolution
+-p Select a particular process for display.  The option may be repeated to select multiple processes
+-c Be gentle on the CPU - draw less often
+-d Delta mode
+-x Extended display of numbers instead of human readable suffixes such as MiB
+-P Display per-process summaries only, excluding connection details.
+-s <delay> Set the delay between updates to <delay> seconds.  The default value is 1 second.
+-t Set interface type
+  Without any parameters, nettop will monitor all interfaces. Multiple interface types can be defined, the effect is additive
+    wifi - only sockets bound to a wifi interface will be monitored
+    wired - only sockets bound to a wired interface will be monitored
+    awdl - only sockets bound to Apple Wireless Direct Link will be monitored
+    expensive - only sockets bound to interfaces marked as "expensive" will be monitored
+    loopback - only sockets bound to the loopback interface will be monitored
+    undefined - only sockets not bound to a particular interface will be monitored
+    external - a combination of all defined non-loopback interfaces
+-l <samples>   Use logging mode and display <samples> samples.  0 is treated as infinity.
+-L <samples>   Use logging mode, outputing in CSV format, and display <samples> samples.  0 is treated as infinity.
+-j <column name list>   Include columns named in the parameter list in the display.
+    column names are comma separated with no spaces, for example rtt_min,rtt_var,uuid 
+-J <column name list>   Include only the columns named in the parameter list in the display.
+    The ordering is currently as per nettop default, but may change in future revisions to match the order of the supplied column names.
+    For future compatibility it is recommended that any names supplied here are given an order that matches the output.
+-k <column name list>   Exclude columns named in the parameter list from the display.
+    column names are comma separated with no spaces, for example rcvsize,rtt_avg
+-h Display this help message
+While running, press the 'h' key to show the help menu.
+Warning: DNS lookups did not complete within timeout
+v16@?0^{__CFDictionary=}8
+Dead
+unknown
+   tcp?  ?<->?
+tcp4
+tcp6
+kernel
+launchd
+   udp? ?<->?
+quic
+default
+IPHostQueue
+IPHost
+idx-%d
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.network.statistics
+	[Value]
+		[Bool] true

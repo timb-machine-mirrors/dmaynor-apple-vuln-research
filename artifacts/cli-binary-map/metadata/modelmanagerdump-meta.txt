@@ -1,0 +1,146 @@
+=== Linked Libraries ===
+/usr/bin/modelmanagerdump:
+	/System/Library/PrivateFrameworks/ModelManagerServices.framework/Versions/A/ModelManagerServices (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 77.100.2, weak)
+	/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)
+	/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32, weak)
+	/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 372.14.0, weak)
+	/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)
+	/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)
+	/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)
+	/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 877.4.9, weak)
+	/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.100.15, weak)
+	/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)
+	/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)
+	/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0, weak)
+	/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 23.0.0, weak)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:modelmanagerdump  PROJECT:ModelManager-1
+modelmanagerdump
+DumpState
+modelmanagerdump
+yypG
+Error printing JSON
+Dump modelmanagerd state.
+A utility for ModelManager to dump its state.
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.modelcatalog.full-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.assertion
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.dumpState
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.forceAssetVersionSwitch
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.inference
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.inferenceMonitor
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.inferenceprovidermanager
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.loadBundle
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.query
+	[Value]
+		[Bool] true
+	[Key] com.apple.modelmanager.test
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.InstallCoordination.allowed
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.InstallCoordination.uninstall
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.eligibilityd.forceDomain
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.eligibilityd.resetDomain
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.launchservices.cansetapplicationstrusted
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.memorystatus
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.no-container
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.MobileAssetGenerativeModels
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.xpc.launchd.job-manager
+	[Value]
+		[String] com.apple.modelmanagerd
+	[Key] com.apple.runningboard.assertions.fuseboard
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.launchprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.process-state
+	[Value]
+		[Bool] true
+	[Key] com.apple.runningboard.terminateprocess
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] false
+	[Key] com.apple.security.exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.remoted.control
+			[String] com.apple.modelcatalog.catalog
+			[String] com.apple.internal.xctestinternalangel.sessions
+			[String] com.apple.eligibilityd
+	[Key] com.apple.security.exception.mach-register.global-name
+	[Value]
+		[String] com.apple.tests.callbackService
+	[Key] com.apple.security.exception.sysctl.read-write
+	[Value]
+		[Array]
+			[String] kern.memorystatus_vm_pressure_send
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOReportUserClient
+			[String] AGXDeviceUserClient
+	[Key] com.apple.security.temporary-exception.files.absolute-path.read-write
+	[Value]
+		[Array]
+			[String] /private/var/db/com.apple.modelcatalog/sideload/
+			[String] /AppleInternal/Tests/ModelManager/Utilities/
+	[Key] com.apple.security.temporary-exception.mach-lookup.global-name
+	[Value]
+		[Array]
+			[String] com.apple.remoted.control
+			[String] com.apple.modelmanager
+			[String] com.apple.modelmanager.simulator
+			[String] com.apple.modelcatalog.catalog
+			[String] com.apple.internal.xctestinternalangel.sessions
+			[String] com.apple.eligibilityd
+	[Key] platform-application
+	[Value]
+		[Bool] true
+	[Key] vm-pressure-level
+	[Value]
+		[Bool] true

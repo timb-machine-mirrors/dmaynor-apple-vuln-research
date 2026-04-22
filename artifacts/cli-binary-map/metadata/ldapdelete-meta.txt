@@ -1,0 +1,219 @@
+=== Linked Libraries ===
+/usr/bin/ldapdelete:
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration (compatibility version 1.0.0, current version 1405.100.8)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/HeimODAdmin.framework/Versions/A/HeimODAdmin (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/PasswordServer.framework/Versions/A/PasswordServer (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/AccountPolicy.framework/Versions/A/AccountPolicy (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libsasl2.2.dylib (compatibility version 3.0.0, current version 3.15.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+Delete entries from an LDAP server
+usage: %s [options] [dn]...
+dn: list of DNs to delete. If not given, it will be readed from stdin
+    or from the file specified with "-f file".
+Delete Options:
+  -c         continuous operation mode (do not stop on errors)
+  -f file    read operations from `file'
+  -M         enable Manage DSA IT control (-MM to make critical)
+  -P version protocol version (default: 3)
+  -r         delete recursively
+none
+Unable to parse size limit "%s"
+%s: invalid sizelimit (%d) specified
+ldapdelete
+%sdeleting entry "%s"
+%s: ldap_delete_ext: %s (%d)
+ldap_result
+%s: ldap_parse_result: %s (%d)
+ldap_delete
+Delete Result: %s (%d)
+Additional info: %s
+Matched DN: %s
+Referral: %s
+deleting children of: %s
+Subentries control encoding error!
+ldap_search
+ldap_prune
+removing %s
+%s removed
+  -d level   set LDAP debugging level to `level'
+  -D binddn  bind DN
+  -e [!]<ext>[=<extparam>] general extensions (! indicates criticality)
+             [!]assert=<filter>     (RFC 4528; a RFC 4515 Filter string)
+             [!]authzid=<authzid>   (RFC 4370; "dn:<dn>" or "u:<user>")
+             [!]chaining[=<resolveBehavior>[/<continuationBehavior>]]
+                     one of "chainingPreferred", "chainingRequired",
+                     "referralsPreferred", "referralsRequired"
+             [!]manageDSAit         (RFC 3296)
+             [!]noop
+             ppolicy
+             [!]postread[=<attrs>]  (RFC 4527; comma-separated attr list)
+             [!]preread[=<attrs>]   (RFC 4527; comma-separated attr list)
+             [!]relax
+             [!]sessiontracking
+             abandon, cancel, ignore (SIGINT sends abandon/cancel,
+             or ignores response; if critical, doesn't wait for SIGINT.
+             not really controls)
+  -h host    LDAP server
+  -H URI     LDAP Uniform Resource Identifier(s)
+  -I         use SASL Interactive mode
+  -n         show what would be done but don't actually do it
+  -N         do not use reverse DNS to canonicalize SASL host name
+  -O props   SASL security properties
+  -o <opt>[=<optparam] general options
+             nettimeout=<timeout> (in seconds, or "none" or "max")
+             ldif-wrap=<width> (in columns, or "no" for no wrapping)
+  -p port    port on LDAP server
+  -Q         use SASL Quiet mode
+  -R realm   SASL realm
+  -U authcid SASL authentication identity
+  -v         run in verbose mode (diagnostics to standard output)
+  -V         print version info (-VV only)
+  -w passwd  bind password (for simple authentication)
+  -W         prompt for bind password
+  -x         Simple authentication
+  -X authzid SASL authorization identity ("dn:<dn>" or "u:<user>")
+  -y file    Read password from file
+  -Y mech    SASL mechanism
+  -Z         Start TLS request (-ZZ to require successful response)
+Common options:
+matched DN: %s
+additional info: %s
+referrals:
+%s: unable to parse debug value "%s"
+%s: -D previously specified
+assert
+assert control previously specified
+assert: control value expected
+tool_args
+common.c
+assertion == NULL
+authzid
+authzid control previously specified
+authzid control incompatible with proxydn
+authzid: control value expected
+authzid: must be marked critical
+proxydn
+proxydn control previously specified
+proxydn control incompatible with authzid
+proxydn: control value expected
+proxydn: must be marked critical
+relax
+manageDIT
+relax control previously specified
+relax: no control value expected
+manageDSAit
+manageDSAit control previously specified
+manageDSAit: no control value expected
+noop
+noop control previously specified
+noop: no control value expected
+ppolicy
+ppolicy control previously specified
+ppolicy: no control value expected
+ppolicy: critical flag not allowed
+preread
+preread control previously specified
+postread
+postread control previously specified
+chaining
+chainingPreferred
+chainingRequired
+referralsPreferred
+referralsRequired
+chaining behavior control continuation value "%s" invalid
+chaining behavior control resolve value "%s" invalid
+sessiontracking
+%s: session tracking can be only specified once
+sessiontracking: critical flag not allowed
+abandon
+cancel
+ignore
+%s: no memory?
+Unable to parse value of general control %s
+Invalid general control name: %s
+%s: -f previously specified
+%s: -h previously specified
+%s: -H previously specified
+%s: incompatible previous authentication choice
+nettimeout
+nettimeout option previously specified
+nettimeout: option value expected
+Unable to parse network timeout "%s"
+%s: invalid network timeout (%ld) specified
+ldif-wrap
+Unable to parse ldif-wrap="%s"
+Invalid general option name: %s
+%s: -O previously specified
+%s: -p previously specified
+%s: unable to parse port number "%s"
+%s: unable to parse protocol version "%s"
+%s: -P 2 incompatible with version %d
+%s: protocol version should be 2 or 3
+%s: -R previously specified
+%s: -U previously specified
+%s: -Y previously specified
+%s: incompatible with authentication choice
+%s: incompatible with previous authentication choice
+%s: -X previously specified
+%s: -X incompatible with authentication choice
+%s: unrecognized option -%c
+%s: ldap_get_option(API_INFO) failed
+LDAP APIInfo version mismatch: library %d, header %d
+LDAP API version mismatch: library %d, header %d
+OpenLDAP
+LDAP vendor name mismatch: library %s, header %s
+LDAP vendor version mismatch: library %d, header %d
+(LDAP library: %s %d)
+%s: -p without -h is invalid.
+%s: -H incompatible with -h
+%s: -H incompatible with -p
+%s: -e/-M incompatible with LDAPv2
+%s: -Z incompatible with LDAPv2
+%s: -[IOQRUXY] incompatible with LDAPv2
+%s: -%c incompatible with -w
+Could not set LBER_OPT_DEBUG_LEVEL %d
+Could not set LDAP_OPT_DEBUG_LEVEL %d
+ldap
+Could not parse LDAP URI(s)=%s (%d)
+DNS SRV: Could not turn DN="%s" into a domain
+DNS SRV: Could not turn domain=%s into a hostlist
+DNS SRV: Could not parse hostlist="%s"
+DNS SRV: out of memory?
+ldap_initialize( %s )
+<DEFAULT>
+Could not create LDAP session handle for URI=%s (%d): %s
+Could not set LDAP_OPT_REFERRALS %s
+Could not set LDAP_OPT_X_SASL_NOCANON %s
+Could not set LDAP_OPT_PROTOCOL_VERSION %d
+ldap_start_tls
+Could not set LDAP_OPT_NETWORK_TIMEOUT %ld
+tool_bind
+passwd.bv_val == NULL && passwd.bv_len == 0
+Enter LDAP Password: 
+Could not set LDAP_OPT_X_SASL_SECPROPS: %s
+ldap_sasl_interactive_bind_s
+ldap_sasl_bind(SIMPLE)
+ldap_bind parse result
+ (Password expires in %d seconds)
+ (Password expired, %d grace logins remain)
+ldap_bind
+Could not unset controls
+No memory
+Unable to create assertion value "%s" (%d)
+preread attrs encode failed.
+preread flatten failed (%d)
+postread attrs encode failed.
+postread flatten failed (%d)
+Chaining behavior control encoding error!
+Could not set %scontrols
+
+=== Entitlements ===

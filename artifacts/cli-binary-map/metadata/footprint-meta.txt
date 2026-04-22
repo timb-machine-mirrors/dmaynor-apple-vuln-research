@@ -1,0 +1,234 @@
+=== Linked Libraries ===
+/usr/bin/footprint:
+	/usr/lib/libRosetta.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata (compatibility version 0.0.0, current version 130.0.0)
+	/usr/lib/libutil.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication (compatibility version 1.0.0, current version 64575.51.1)
+	/System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo (compatibility version 1.0.0, current version 1.0.0, weak)
+	/System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication (compatibility version 1.0.0, current version 64575.69.1)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+kernel_task
+Error while collecting %s: %s (%d)
+Error while collecting sys_footprint values: %s
+vm.swapusage
+vm.page_reusable_count
+kern.zones_collectable_bytes
+sys_unwired
+sys_wired
+boot_carveout
+sys_footprint
+FootprintErrorDomain
+memgraph initialization failed with unknown error
+%@ [%d] (memgraph)
+arm64_32
+Unable to determine platform architecture of target
+-[FPMemgraphProcess _populateMemoryRegionWithPageQueries:regionInfo:]
+FPMemgraphProcess.m
+memoryRegion.dirtySize == 0
+memoryRegion.swappedSize == 0
+dyld shared cache
+commpage (reserved)
+GPU Carveout (reserved)
+v24@?0@"VMUVMRegion"8^B16
+ARM64_32
+ARM64
+untagged (VM_ALLOCATE)
+MALLOC metadata
+MALLOC_SMALL
+MALLOC_LARGE
+MALLOC_HUGE
+sbrk
+MALLOC_REALLOC
+MALLOC_TINY
+MALLOC_LARGE_REUSED
+performance tool data
+MALLOC_NANO
+system/kernel diagnostics
+Mach message
+IOKit
+stack
+guard
+shared pmap
+dylib
+Objective-C dispatching code
+unshared pmap
+AppKit
+Foundation
+CoreGraphics
+CoreServices
+Java
+Core Data
+Core Data object IDs
+ATS (font support)
+CoreAnimation
+CG image
+WebKit malloc
+CG raster data
+CG shared images
+CG framebuffers
+CG backing stores
+CG x-alloc
+dyld private memory
+dyld malloc memory
+SQLite page cache
+JS VM Gigacage
+JS JIT generated code
+JS VM Isolated Heap
+OpenGL Shading Language
+OpenCL
+CoreImage
+WebCore purgeable data
+ImageIO
+CoreProfile
+Assets Library
+os_alloc_once
+libdispatch
+Accelerate image backing stores
+CoreUI image data
+CoreUI image file
+Activity Tracing
+RawCamera
+corpse info
+Swift runtime
+Swift metadata
+DHMM
+SceneKit
+skywalk
+IOSurface
+libnetwork
+audio
+video bitstream
+CoreMedia XPC
+CoreMedia RPC
+CoreMedia memory pool
+CoreMedia read cache
+CoreMedia HTTP cache
+QuickLook Thumbnails
+Accounts framework
+CoreMedia HLS
+network
+media
+graphics
+neural
+-[FPMemoryRegion setEnd:]
+FPMemoryRegion.m
+end >= self.start
+app-specific tag %d
+Owned physical footprint (unmapped)
+Memory Tag
+tag %d
+unknown
+VM ledger tag %llu
+%@ Offset %#llx [%#llx - %#llx](%@)
+%@ [%#llx - %#llx](%@)
+v16@?0^{dyld_shared_cache_s=}8
+ (nofootprint)
+Unknown
+Unable to obtain system process list
+Unable to find pid for process matching '%@'
+FPProcess[%d] %@
+Unable to retrieve page size via task_info - %s; assuming %d
+%s: skipping due to an error configuring page size for analysis
+vm.self_region_page_size
+vm.reclaim.drain_pid
+vm.get_owned_vmobjects
+unused dyld shared cache area
+mach_vm_region
+mach_vm_region_recurse
+mach_vm_page_range_query
+Tried to add an empty subrange
+mapped file
+B56@?0Q8Q16^{vm_region_submap_info_64=iiIQIIIIIISCCiiISSIQ}24i32@"NSString"36@"NSString"44B52
+page table
+com.apple.footprint
+Conclave
+ (process exited)
+ (zombie)
+%s: bailing out due to error: %s
+task_read_for_pid
+Unable to retrieve ledger entry info
+dyld_process_create_for_task
+dyld_process_snapshot_create_for_process
+__LINKEDIT
+unknown dylib
+Unable to iterate over image segments
+v16@?0^{dyld_image_s=}8
+jetsam priority
+dirty
+phys_footprint
+phys_footprint_peak
+SID: %#x  %ux%u (%s)
+%llu
+Wired
+Purgeable
+Normal
+Size:%s Resident:%s Dirty:%s IOSurfaceID:%s State:%s %s
+VM_KERN_MEMORY_NONE
+VM_KERN_MEMORY_OSFMK
+VM_KERN_MEMORY_BSD
+VM_KERN_MEMORY_IOKIT
+VM_KERN_MEMORY_KEXT
+VM_KERN_MEMORY_IPC
+VM_KERN_MEMORY_STACK
+VM_KERN_MEMORY_CPU
+VM_KERN_MEMORY_PMAP
+VM_KERN_MEMORY_PTE
+VM_KERN_MEMORY_ZONE
+VM_KERN_MEMORY_WAITQ
+VM_KERN_MEMORY_DIAG
+VM_KERN_MEMORY_LOG
+VM_KERN_MEMORY_FILE
+VM_KERN_MEMORY_MBUF
+VM_KERN_MEMORY_UBC
+VM_KERN_MEMORY_MLOCK
+VM_KERN_MEMORY_HV
+VM_KERN_MEMORY_MTAG
+VM_KERN_MEMORY_ANY
+VM_KERN_COUNT_WIRED
+VM_KERN_COUNT_STOLEN
+VM_KERN_COUNT_LOPAGE
+%s: mach_memory_info: %s
+%s: vm_deallocate: %s
+billed footprint
+billed footprint peak
+kalloc
+kalloc.%llu
+OSBundleLoadTag
+(hidden)
+(user wired)
+VM_KERN_MEMORY_%llu
+VM_KERN_COUNT_%llu
+unloaded kmod %llu
+site 0x%qx
+unknown site (0x%x, 0x%qx)
+Maps
+element_size
+__TEXT
+__OBJC_RO
+-[NSDictionary(FPAuxData) fp_mergeAuxDatum:withDatum:forceAggregate:]
+FPAuxData.m
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.ioaccelmemoryinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iosurfaceinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.kernel.get-kext-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.memorystatus
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.read.safe
+	[Value]
+		[Bool] true

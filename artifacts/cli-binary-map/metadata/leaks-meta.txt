@@ -1,0 +1,246 @@
+=== Linked Libraries ===
+/usr/bin/leaks:
+	/usr/lib/libxcselect.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication (compatibility version 1.0.0, current version 64575.51.1)
+	/System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication (compatibility version 1.0.0, current version 64575.69.1)
+	/System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging (compatibility version 1.0.0, current version 0.0.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery (compatibility version 1.0.0, current version 219.100.6, weak)
+	/System/Library/PrivateFrameworks/DTXConnectionServices.framework/Versions/A/DTXConnectionServices (compatibility version 1.0.0, current version 64575.73.1, weak)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:leaks  PROJECT:SamplingTools-64575.37.1
+MbP?
+DYLD_INSERT_LIBRARIES=
+MallocStackLogging=
+MallocStackLoggingNoCompact=
+com.apple.instruments.dtservicehub
+com.apple.instruments.server.services.deviceinfo
+com.apple.instruments.server.services.remoteleaks
+AnalyzeCorpse
+ProcessSnapshotGraphOptions
+RegionDescriptionOptions
+CollectFullDiskStackLogs
+ScannerSettings
+ScannerSettingExactScanningEnabled
+ScannerSettingAbandonedMarkingEnabled
+ScannerSettingShowRawClassNames
+ScannerSettingObjectContentLevel
+ScannerSettingScanningMask
+ScannerSettingMaxInteriorOffset
+Starting memgraph capture. Attaching to: %s (%d).
+SerializedGraph
+%s[%d]: [fatal] Error: Memgraph data not found.
+Device browsing queue
+Devices array appending queue
+v16@?0@"OS_remote_device"8
+v20@?0@"OS_remote_device"8B16
+Found no attached devices
+ Internal
+You have access to the following devices
+Choose a device (letters): 
+%s[%d]: [fatal] Failed to connect to DTServiceHub service on requested device
+%s[%d]: [fatal] Failed to create socket to DTServiceHub service
+remoteDeviceAttemptMatchingCLIInput
+remoteDeviceMemgraphCollection.m
+returnIndexesForChoices.count == 0 || returnIndexesForChoices.count == displayStrings.count
+displayStrings.count == partialMatchableStrings.count
+displayStrings.count == exactMatchableStrings.count
+%@ matching %@
+Q16@?0@"NSArray"8
+Found no matches for %s
+remoteDevicePromptUserForChoice_block_invoke
+terminatingNewlinePtr
+remoteDevicePromptUserForChoice_block_invoke_2
+input > 0
+remoteDevicePromptUserForChoice
+choiceIndexes.count == choiceLabels.count
+q24@?0@"NSDictionary"8@"NSDictionary"16
+realAppName
+You have access to the following processes on %@
+Choose a process (letters or pid): 
+%s[%d]: [fatal] Device-side memgraph collection error: %s
+unknown error
+%s[%d]: [fatal] Error: received empty response from device.
+v16@?0@"DTXMessage"8
+Memgraph capture completed.
+Total entries in autoreleasepools:
+Unique entries in autoreleasepools:
+%*s  %8u block%s  %8s bytes
+Memory size of autoreleasepool content blocks:
+Memory directly held only by autorelease pools:
+Memory indirectly held only by autorelease pools:
+Total memory of autorelease pools and content blocks:
+v16@?0@"NSString"8
+Number of autoreleases coalesced into previous entries: %d
+Entries held only by autorelease pools are marked with **
+message
+%s[%d]: [fatal] %s
+Search through a process for leaked memory.
+[options] pid | partial-process-name | memory-graph-file
+       leaks [options] --atExit -- <command-and-arguments>
+exclude
+symbol
+exclude leaked blocks whose backtraces include the specified symbol
+v24@?0@"NSString"8^@16
+help
+show this helpful usage message!
+showTiming
+initialization
+quiet
+suppress the process description header and footer
+list
+print the leaks as a list ("classic"-style) rather than as a tree
+groupByType
+in leak trees, group children by type rather than showing individual instances
+(for normal leak detection output, and --referenceTree, --dominatorTree, and --autoreleasePools modes)
+nostacks
+do not print backtraces or save them in the memory graph file, even when available
+fullStacks
+print backtraces with one line per frame
+nosources
+do not show sourceFile:lineNumber in backtraces
+rawNames
+show raw class names instead of display names.
+fullStackHistory
+collects all memory allocation call stacks that are available, including historical allocations that have been freed.
+originalBinaryPath
+path
+path to binaries backing an input core file, separated by commas
+outputGraph
+save a memory graph file into the given directory or file
+physFootprint
+physFootprint mode is now default so this flag is no longer needed
+noPhysFootprint
+compress
+fullContent
+print or save full allocation content descriptions
+(this is the default for printing output for live processes)
+readonlyContent
+print or save just readonly allocation content descriptions
+(this is the default for saving memory graphs)
+noContent
+do not save or print any allocation content descriptions
+nocontext
+excludePersonalInformation
+nocontents
+show the hex content of leaked allocations, if there is no description of content
+conservative
+don't attempt smart ivar-based scanning, scan byte-by-byte ignoring field information
+noScanOverlay
+DT_NO_SCAN_OVERLAY
+forkCorpse
+generate a corpse fork from process and run leaks on it
+getCorpseFromParent
+diffFrom
+memgraph
+show only the new leaks since the specified memgraph
+--diffFrom option can only be specified once
+specified memgraph is invalid or nil
+trace
+address
+print chains of references from process 'roots' (e.g., global data) to the given block
+specified address is invalid
+traceTree
+print a reverse tree of references, from the given block up to the process roots
+-traceTree
+dominatorTree
+print a dominator tree of allocated memory starting at root nodes. Provide an address to print only its subtree instead. Supports -virtual and -groupByType
+-dominatorTree
+referenceTree
+print a reference tree of allocated memory starting at root nodes
+virtual
+show virtual size of referenced VM regions instead of dirty size
+autoreleasePools
+print contents of autorelease pools, by thread
+debug
+mode
+enable additional debugging modes; list available modes with --debug=help
+Modes of 'leaks <process> --debug'.  More than one different mode flag can be passed,
+such as '--debug='.*Storage.*' --debug=references'.
+    --debug            -- full output
+    --debug=layout     -- full output, including object layout and values of ivars
+    --debug=histogram  -- only show histogram of number of allocations having each reference count
+    --debug=references -- only show references to the allocation (not content or layout), and only if reference count > 1
+    --debug=contents   -- only show contents (reference from the allocation)
+    --debug=<address>  -- only show the allocation at or containing <address>
+    --debug=<classes-pattern>  -- show allocations whose class name matches pattern
+    --debug=<region-description-pattern>  -- show non-malloc nodes (e.g. VM regions, threads) whose description matches pattern
+    --debug=stacks     -- show stack backtraces for nodes
+layout
+histogram
+references
+contents
+stacks
+-debug
+maxInteriorOffset
+how far into large regions to scan to find outgoing references, in bytes
+suppressOutput
+outputFile
+write output to given path instead of stdout
+unable to open output file "%s" for writing: %s (%d)
+forkCorpseRetryTime
+when creating a process corpse under system pressure, retry for the specified number of seconds
+ipsIncidentID
+rateLimit
+nonIPSMemgraphCount
+vmalso
+show leaked VM regions
+novm
+vmonly
+vmPageStatistics
+checkAbandoned
+report abandoned memory
+postprocessGraph
+atExit
+launch the specified command and run leaks when that process exits.
+This should be the last argument; use '--atExit -- <command-and-arguments>'
+processInfo
+show only process description header and binary images list
+debugSymbolicators
+symbolicate
+<dSYM-path>|<library-names>|all
+symbolicate given memgraph
+dSYM
+showResymbolicationInfo
+lzfse
+use LZFSE compression
+device
+device name
+Use Remote Service Discovery to analyze processes on an embedded device
+timeLimit
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.developer.kernel.extended-virtual-addressing
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.dt.instruments.dtservicehub.client
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.iosurfaceinfo
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.kernel.get-kext-info
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.storage.AppDataContainers
+	[Value]
+		[Bool] true
+	[Key] com.apple.rootless.datavault.metadata
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.iokit-user-client-class
+	[Value]
+		[Array]
+			[String] IOSurfaceRootUserClient
+	[Key] com.apple.system-task-ports.read
+	[Value]
+		[Bool] true
+	[Key] com.apple.system-task-ports.read.safe
+	[Value]
+		[Bool] true

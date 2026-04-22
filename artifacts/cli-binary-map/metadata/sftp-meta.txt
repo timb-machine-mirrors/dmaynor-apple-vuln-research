@@ -1,0 +1,217 @@
+=== Linked Libraries ===
+/usr/bin/sftp:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos (compatibility version 5.0.0, current version 6.0.0)
+	/System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libEndpointSecuritySystem.dylib (compatibility version 1.0.0, current version 589.100.29, weak)
+	/usr/lib/libManagedConfigurationFiles.dylib (compatibility version 1.0.0, current version 1.0.0, weak)
+	/usr/lib/libbsm.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/usr/lib/libpam.2.dylib (compatibility version 3.0.0, current version 3.0.0)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:sftp  PROJECT:OpenSSH-354.100.6
+- stalled -
+  --:-- ETA
+ ETA
+ KMGT
+%4lld%c%s
+%3lld.%1lld%cB
+/AppleInternal/Library/BuildRoots/4~CJ8XugDnvW8K7WvyiWio9QY2t1F03sbGC90ri4I/Library/Caches/com.apple.xbs/TemporaryDirectory.mxxqmr/Sources/OpenSSH/openssh/sftp-usergroup.c
+lookup_and_record
+sftp_get_users_groups_by_id
+uid %u not resolved
+record uid %u => "%s"
+gid %u not resolved
+record gid %u => "%s"
+idname_enter
+alloc
+/AppleInternal/Library/BuildRoots/4~CJ8XugDnvW8K7WvyiWio9QY2t1F03sbGC90ri4I/Library/Caches/com.apple.xbs/TemporaryDirectory.mxxqmr/Sources/OpenSSH/openssh/sftp-client.c
+sftp_init
+sshbuf_new failed
+parse
+parse type
+Invalid packet back from SSH2_FXP_INIT (type %u)
+parse version
+Remote version: %u
+parse extension
+posix-rename@openssh.com
+statvfs@openssh.com
+fstatvfs@openssh.com
+hardlink@openssh.com
+fsync@openssh.com
+lsetstat@openssh.com
+limits@openssh.com
+expand-path@openssh.com
+copy-data
+users-groups-by-id@openssh.com
+Server supports extension "%s" revision %s
+Unrecognised server extension "%s"
+limits failed
+server upload/download buffer sizes %llu / %llu; using %u / %u
+server handle limit %llu; using %u
+sftp_get_limits
+Server does not support limits@openssh.com extension
+compose
+Sent message limits@openssh.com I:%u
+Received limits reply T:%u I:%u
+ID mismatch (%u != %u)
+expected SSH2_FXP_EXTENDED_REPLY(%u) packet, got %u
+parse limits
+sftp_close
+Sent message SSH2_FXP_CLOSE I:%u
+close remote: %s
+sftp_rm
+Sending SSH2_FXP_REMOVE "%s"
+remote delete %s: %s
+sftp_mkdir
+Sending SSH2_FXP_MKDIR "%s"
+remote mkdir "%s": %s
+sftp_rmdir
+Sending SSH2_FXP_RMDIR "%s"
+remote rmdir "%s": %s
+sftp_stat
+Sending SSH2_FXP_STAT "%s"
+sftp_lstat
+Server version does not support lstat operation
+sftp_setstat
+Sending SSH2_FXP_SETSTAT "%s"
+remote setstat "%s": %s
+sftp_fsetstat
+Sending SSH2_FXP_FSETSTAT
+remote fsetstat: %s
+sftp_copy
+Server does not support copy-data extension
+Cannot copy non-regular file: %s
+buffer error
+Sent message SSH2_FXP_OPEN I:%u P:%s
+remote open("%s")
+Sent message copy-data "%s" 0 0 -> "%s" 0
+Couldn't copy file "%s" to "%s": %s
+sftp_rename
+Sending SSH2_FXP_EXTENDED(posix-rename@openssh.com) "%s" to "%s"
+compose posix-rename
+Sending SSH2_FXP_RENAME "%s" to "%s"
+compose rename
+compose paths
+Sent message %s "%s" -> "%s"
+SSH2_FXP_RENAME
+remote rename "%s" to "%s": %s
+sftp_hardlink
+Server does not support hardlink@openssh.com extension
+Sending SSH2_FXP_EXTENDED(hardlink@openssh.com) "%s" to "%s"
+Sent message hardlink@openssh.com "%s" -> "%s"
+remote link "%s" to "%s": %s
+sftp_symlink
+This server does not support the symlink operation
+Sending SSH2_FXP_SYMLINK "%s" to "%s"
+Sent message SSH2_FXP_SYMLINK "%s" -> "%s"
+remote symlink file "%s" to "%s": %s
+sftp_fsync
+Sending SSH2_FXP_EXTENDED(fsync@openssh.com)
+Sent message fsync@openssh.com I:%u
+remote fsync: %s
+sftp_statvfs
+Server does not support statvfs@openssh.com extension
+Sending SSH2_FXP_EXTENDED(statvfs@openssh.com) "%s"
+sftp_lsetstat
+Server does not support lsetstat@openssh.com extension
+Sending SSH2_FXP_EXTENDED(lsetstat@openssh.com) "%s"
+remote lsetstat "%s": %s
+sftp_download
+download remote "%s" to local "%s"
+download %s: not a regular file
+remote
+open local "%s": %s
+stat local "%s": %s
+"%s" has negative size
+Unable to resume download of "%s": local file is larger than remote
+Request range %llu -> %llu (%d/%d)
+Received reply T:%u I:%u R:%d
+Unexpected reply %u
+parse status
+parse data
+Received data %llu -> %llu
+Received more data than asked for %zu > %zu
+Short data block, re-requesting %llu -> %llu (%2d)
+Finish at %llu (%2d)
+Expected SSH2_FXP_DATA(%u) packet, got %u
+Transfer complete, but requests still in queue
+Unable to resume download of "%s": server reordered requests
+truncating at %llu
+local ftruncate "%s": %s
+read remote "%s" : %s
+write local "%s": %s
+local chmod "%s": %s
+local set times "%s": %s
+File "%s" was not modified
+syncing "%s"
+local sync "%s": %s
+sftp_download_dir
+download "%s": path canonicalization failed
+sftp_upload
+upload local "%s" to remote "%s"
+fstat local "%s": %s
+local "%s" is not a regular file
+resume "%s": destination file same size or larger
+dest
+read local "%s": %s
+Sent message SSH2_FXP_WRITE I:%u O:%llu S:%u
+Unexpected ACK %u
+Expected SSH2_FXP_STATUS(%d) packet, got %d
+SSH2_FXP_STATUS %u
+Can't find request for ID %u
+In write loop, ack for %u %zu bytes at %lld
+server reordered ACKs
+offset < 0
+write remote "%s": %s
+close local "%s": %s
+sftp_upload_dir
+upload "%s": path canonicalization failed
+download "%s": not a regular file
+Sending SSH2_FXP_EXTENDED(users-groups-by-id@openssh.com)
+compose uids
+compose gids
+users-groups-by-id %s
+Expected SSH2_FXP_EXTENDED_REPLY(%u) packet, got %u
+parse response
+parse user name
+unexpected extra username data
+unexpected extra groupname data
+send_msg
+Outbound message too long %zu
+Couldn't send packet: %s
+get_msg_extended
+reserve
+Connection closed
+Couldn't read packet: %s
+sshbuf_get_u32
+Received message too long %u
+Ensure the remote shell produces no output for non-interactive sessions.
+Read packet: %s
+get_status
+Expected SSH2_FXP_STATUS(%u) packet, got %u
+sftp_lsreaddir
+compose OPENDIR
+remote readdir("%s")
+Sending SSH2_FXP_READDIR I:%u
+compose READDIR
+Received reply T:%u I:%u
+Received SSH2_FXP_STATUS %d
+Couldn't read directory: %s
+Expected SSH2_FXP_NAME(%u) packet, got %u
+parse count
+nonsensical number of entries
+Received %d SSH2_FXP_NAME responses
+parse filenames
+couldn't decode attrib
+Server sent suspect path "%s" during readdir of "%s"
+send_string_request
+Sent message fd %d T:%u I:%u
+send_string_attrs_request
+Sent message fd %d T:%u I:%u F:0x%04x M:%05o
+
+=== Entitlements ===

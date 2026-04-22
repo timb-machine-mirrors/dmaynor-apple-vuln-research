@@ -1,0 +1,167 @@
+=== Linked Libraries ===
+/usr/bin/productsign:
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.0.0)
+	/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/PackageKit (compatibility version 1.0.0, current version 434.0.0)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61901.100.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:productsign  PROJECT:pkgbuild-864.100.2
+Usage: productsign [options] --sign <identity> <input-product-path> <output-product-path>
+productsign
+none
+productsign: error: unsupported --timestamp value "%s".
+productsign version %g
+productsign: error: input product archive "%s" not found.
+productsign: error: input and output product archive paths cannot be the same.
+productsign: error: --sign is required to specify a signing identity.
+productsign: error: The output path must be a file.
+v16@?0@"NSString"8
+productsign: %s
+Can't read input product archive "%@"
+Can't write to output product archive "%@" (%@)
+Failed to sign package with identity "%@".
+productsign: signing product with identity "%s" from keychain %s
+Could not find intermediate certificate for "%@".
+Could not find intermediate certificate for "%@" in keychain at "%@".
+productsign: adding certificate "%s"
+Could not add certificate "%@".
+Can't add contents of input archive to output.
+Failed to sign the product.
+productsign: Wrote signed product archive to %s
+productsign: error: %s
+sign
+keychain
+cert
+timestamp
+signature-size
+no-recurse
+tool-version
+productsign: using timestamp authority for signature
+CodeSignerErrorDomain
+No bundle-style package found at "%@".
+mpkg
+"%@" does not have a valid extension for a signed package.
+"%@" is not a package format which supports signing.
+Package already exists at "%@".
+preparing "%@" for signing ...
+Using timestamp authority for signature
+signing contained component package "%@" ...
+component package "%@" uses legacy installer features that make it impossible to sign.
+warning: component package "%@" not found inside "%@" and must be signed explicitly
+BaseBuilderException
+%s must be overridden by subclass
++[BaseBuilder errorDomain]
+InstallCmds
+/System/Library/CoreServices/SystemVersion.plist
+ProductBuildVersion
+T@"NSString",C,V_keychainPath
+_useTSA
+T@?,C,V_statusHandler
+numberWithBool:
+Td,V_projectVersion
+stringByAppendingPathComponent:
+URLForDirectory:inDomain:appropriateForURL:create:error:
+T@"NSError",&,V_error
+_projectVersion
+T@"NSString",C,V_signingIdentity
+dealloc
+TB,V_recursivelySignComponents
+signingIdentity
+Ti,V_useTSA
+stringByResolvingSymlinksInPath
+UTF8String
+_componentPackagePathsUnderMetaPackageAtPath:
+_error
+_inputPath
+_keychainPath
+_packageURLsForChoice:inDistribution:
+_product
+_recursivelySignComponents
+_setAllowsFolderArchives:
+_signPackageAtPath:usingIdentity:resourceRules:error:
+_signingIdentity
+_statusHandler
+absoluteURL
+addIntermediateCertificate:
+addIntermediateCertificateWithCommonName:
+addObject:
+addObjectsFromArray:
+addSignatureBySigningWithIdentity:algorithm:usingTSAIfSupported:
+archiveWithPath:
+array
+arrayWithObjects:
+attributesOfItemAtPath:error:
+bestSigningIdentityFromString:fromKeychain:forCodeSigning:error:
+closeArchive
+commonNameForCertificate:
+copy
+copyItemAtPath:toPath:error:
+countByEnumeratingWithState:objects:count:
+defaultManager
+dictionary
+dictionaryWithContentsOfFile:
+dictionaryWithObject:forKey:
+dictionaryWithObjectsAndKeys:
+distribution
+drain
+error
+errorDomain
+errorWithCode:underlying:message:
+errorWithDomain:code:userInfo:
+fileExistsAtPath:
+fileExistsAtPath:isDirectory:
+fileType
+fileURLWithPath:
+generatorVersionString
+identityRef
+init
+initForWritingToPath:ofType:error:
+initWithFormat:arguments:
+initWithProductAtPath:error:
+isEqualToString:
+keychainPath
+lastPathComponent
+localizedDescription
+moveItemAtPath:toPath:error:
+name
+objectForKey:
+packageWithPath:
+path
+pathExtension
+productByLoadingProductAtURL:error:
+projectVersion
+raise:format:
+recursivelySignComponents
+relativeString
+removeItemAtPath:error:
+rootChoiceForInterfaceType:creatingIfNeeded:
+sendStatusMessage:
+setContentsOfArchive:forPath:
+setError:
+setKeychainPath:
+setObject:forKey:
+setProjectVersion:
+setRecursivelySignComponents:
+setSignatureSize:
+setSigningIdentity:
+setStatusHandler:
+setUseTSA:
+shouldUseTSAByDefault
+statusHandler
+stringByAppendingFormat:
+stringWithFormat:
+stringWithUTF8String:
+supportingCertificateRefs
+useTSA
+valueForKey:
+writeSignedProductToPath:
+CodeSigner
+BaseBuilder
+@"NSString"
+@"PKProduct"
+@"NSError"
+
+=== Entitlements ===

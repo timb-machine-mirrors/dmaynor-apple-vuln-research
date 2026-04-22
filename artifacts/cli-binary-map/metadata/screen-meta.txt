@@ -1,0 +1,212 @@
+=== Linked Libraries ===
+/usr/bin/screen:
+	/usr/lib/libncurses.5.4.dylib (compatibility version 5.4.0, current version 5.4.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:screen  PROJECT:screen-29
+Screen version %v
+Copyright (c) 1993-2002 Juergen Weigert, Michael Schroeder
+Copyright (c) 1987 Oliver Laumann
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2, or (at your option) any later version.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along with this program (see the file COPYING); if not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+Send bugreports, fixes, enhancements, t-shirts, money, beer & pizza to screen@uni-erlangen.de
+none
+nobody
+-rwx
+detach
+displays
+version
+screen
+%s: "su %s" %s for "%s"
+failed
+succeded
+Sorry.
+Bad argument. Should be ``[user[,user...]{+|-}rwxn''.
+UsersAcl failed. Hmmm.
+BBBB02
+ASTR
+STRESC
+PRIN
+PRINESC
+PRINCSI
+PRIN4
+NONE
+STATUS
+Error writing logfile
+:window:
+printing aborted
+Warning: no space for attr - turned off
+Warning: no space for font - turned off
+Warning: no space for color - turned off
+chmod %s
+Sorry, cannot contact session "%s" again.
+There is no screen to be %sed matching %s.
+There is no screen to be %sed.
+attach
+resum
+Type "screen [-d] -r [pid.]tty.host" to resume one of them.
+stat %s
+Socket is in wrong mode (%03o)
+That screen is %sdetached.
+already 
+not 
+WriteMessage
+Cannot contact screen again. Sigh.
+LINES
+COLUMNS
+No screen session found.
+Use -S to specify a session.
+write
+LOCKPRG
+builtin
+SCREEN-LOCK
+Cannot lock terminal - fork failed
+Lock
+Lock: %s: Killed by signal: %d%s
+ (Core dumped)
+Key:   
+Again: 
+Passwords don't match.
+Getpass error.
+Screen used by %s <%s>.
+Password:
+Suddenly the Dungeon collapses!! - You die...
+acladd
+aclchg
+acldel
+aclgrp
+aclumask
+activity
+addacl
+allpartial
+altscreen
+attrcolor
+autodetach
+autonuke
+backtick
+bell
+bell_msg
+bind
+bindkey
+blanker
+blankerprg
+break
+breaktype
+bufferfile
+caption
+chacl
+charset
+chdir
+clear
+colon
+command
+compacthist
+console
+copy
+crlf
+debug
+defautonuke
+defbce
+defbreaktype
+defc1
+defcharset
+defencoding
+defescape
+defflow
+defgr
+defhstatus
+defkanji
+deflog
+defmode
+defmonitor
+defnonblock
+defobuflimit
+defscrollback
+defshell
+defsilence
+defslowpaste
+defutf8
+defwrap
+defwritelock
+digraph
+dinfo
+dumptermcap
+echo
+encoding
+escape
+eval
+exec
+flow
+focus
+hardcopy
+hardcopy_append
+hardcopydir
+hardstatus
+height
+help
+history
+hstatus
+idle
+ignorecase
+info
+kanji
+kill
+lastmsg
+license
+lockscreen
+logfile
+logtstamp
+mapdefault
+mapnotnext
+maptimeout
+markkeys
+maxwin
+meta
+monitor
+msgminwait
+msgwait
+multiuser
+nethack
+next
+nonblock
+number
+obuflimit
+only
+other
+partial
+password
+paste
+pastefont
+pow_break
+pow_detach
+pow_detach_msg
+prev
+printcmd
+process
+quit
+readbuf
+readreg
+redisplay
+register
+remove
+removebuf
+reset
+resize
+scrollback
+select
+sessionname
+setenv
+setsid
+shell
+shelltitle
+silence
+silencewait
+sleep
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.security.clear-library-validation
+	[Value]
+		[Bool] true

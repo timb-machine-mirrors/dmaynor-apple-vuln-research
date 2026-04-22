@@ -1,0 +1,99 @@
+=== Linked Libraries ===
+/usr/bin/login:
+	/usr/lib/libbsm.0.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libpam.2.dylib (compatibility version 3.0.0, current version 3.0.0)
+	/usr/lib/libEndpointSecuritySystem.dylib (compatibility version 1.0.0, current version 589.100.28, weak)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+@(#)PROGRAM:login  PROJECT:system_cmds-1042.100.6.0.1
+fffffH
+Login timed out after %d seconds
+login
+1fh:lpq
+-h option: %s
+-h option: %s: exceeds maximum hostname size
+invalid flag %c
+strdup()
+/dev/tty
+/dev/
+login: Unable to stat terminal
+Unable to stat terminal
+login.term
+pam_start()
+PAM Error
+pam_set_item(PAM_TTY)
+pam_set_item(PAM_RHOST)
+login: Unable to find user: %s
+.hushlogin
+/bin/sh
+strdup(): %m
+chflags(%s): %m
+chown(%s): %m
+ROOT LOGIN (%s) ON %s FROM %s
+ROOT LOGIN (%s) ON %s
+TERM
+pam_setcred()
+pam_open_session()
+fork
+setlogin(%s): %m - exiting
+login: initgroups() failed
+No home directory: %s
+Cannot find root directory
+ROOTDIR
+SHELL
+pwd->pw_shell not set - exiting
+HOME
+LOGNAME
+USER
+PATH
+/usr/bin:/bin:/usr/sbin:/sbin
+/usr/bin:/bin
+/etc/motd
+MAIL
+/var/mail
+You have %smail.
+new 
+user: %s: shell exceeds maximum pathname size
+shell exceeds maximum pathname size
+asprintf()
+pam_get_item(PAM_USER)
+pam_authenticate()
+pam_acct_mgmt()
+pam_chauthtok()
+CDPATH
+usage: login [-pq] [-h hostname] [username]
+       login -f [-lpq] [-h hostname] [username [prog [arg ...]]]
+malloc()
+Last login: %.*s 
+from %.*s
+%d LOGIN FAILURE%s FROM %s
+%d LOGIN FAILURE%s FROM %s, %s
+%d LOGIN FAILURE%s ON %s
+%d LOGIN FAILURE%s ON %s, %s
+LOGIN %s REFUSED (%s) FROM %s ON TTY %s
+LOGIN %s REFUSED (%s) ON TTY %s
+pam_close_session()
+Login incorrect
+could not determine audit condition
+getaudit_addr
+could not set audit mask
+setaudit_addr failed
+asprintf failed
+SECURITYSESSIONID
+audit error: au_open() failed
+audit error: au_to_subject32() failed
+audit error: au_to_return32() failed
+audit record was not committed.
+audit error: au_to_text() failed
+audit error: au_close() was not committed
+login: 
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.endpoint-security.submit.login
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.security.clear-library-validation
+	[Value]
+		[Bool] true

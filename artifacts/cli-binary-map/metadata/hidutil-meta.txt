@@ -1,0 +1,218 @@
+=== Linked Libraries ===
+/usr/bin/hidutil:
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 4424.1.255)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+List HID Event System services and devices
+Usage:
+  hidutil list [--ndjson] [ --matching <matching> ]
+Flags:
+  -n  --ndjson................print service/device information in ndjson format
+  -m  --matching..............Set matching services/devices
+                              Input can be either json style dictionary or common
+                              device string e.g. keyboard, mouse, digitizer.
+                                  Supported properties:
+                                      ProductID        - numeric value (decimal or hex)
+                                      VendorID         - numeric value (decimal or hex)
+                                      LocationID       - numeric value (decimal or hex)
+                                      PrimaryUsagePage - numeric value (decimal or hex)
+                                      PrimaryUsage     - numeric value (decimal or hex)
+                                      Transport        - string value
+                                      Product          - string value
+                                  For matching against generic properties, you will need to include
+                                  the "IOPropertyMatch" key (see example below).
+                                  Example strings:
+                                      'keyboard'
+                                      'digi'
+                                      '{"ProductID":0x8600,"VendorID":0x5ac}'
+                                      '[{"ProductID":0x8600},{"PrimaryUsagePage":1,"PrimaryUsage":6}]'
+                                      '{"IOPropertyMatch":{"ReportInterval":1000}}'
+Examples:
+  hidutil list
+  hidutil list --matching '{"ProductID":0x54c}'
+  hidutil list --matching '{"ProductID":0x54c,"VendorID":746}'
+hnm:
+Usage:
+  hidutil [command]
+Available commands:
+  help       - print this help message
+  dump       - dump HID Event System state
+  property   - read/write HID Event System property
+  list       - list HID Event System services and devices
+Use "hidutil [command] --help" for more information about a command.
+Read/Write HID Event System property
+Usage:
+  hidutil property [ --matching <matching> ][ --get <key> ][ --set <key> ]
+Flags:
+  -g  --get...................Get property with key (where key is string value)
+  -s  --set...................Set property (key/value pair JSON style dictionary)
+  -m  --matching..............Set matching services/devices
+                              Input can be either json style dictionary or common
+                              device string e.g. keyboard, mouse, digitizer.
+                                  Supported properties:
+                                      ProductID        - numeric value (decimal or hex)
+                                      VendorID         - numeric value (decimal or hex)
+                                      LocationID       - numeric value (decimal or hex)
+                                      PrimaryUsagePage - numeric value (decimal or hex)
+                                      PrimaryUsage     - numeric value (decimal or hex)
+                                      Transport        - string value
+                                      Product          - string value
+                                  For matching against generic properties, you will need to include
+                                  the "IOPropertyMatch" key (see example below).
+                                  Example strings:
+                                      'keyboard'
+                                      'digi'
+                                      '{"ProductID":0x8600,"VendorID":0x5ac}'
+                                      '[{"ProductID":0x8600},{"PrimaryUsagePage":1,"PrimaryUsage":6}]'
+                                      '{"IOPropertyMatch":{"ReportInterval":1000}}'
+Examples:
+  hidutil property --matching '{"ProductID":0x54c}' --get "HIDPointerAcceleration"
+  hidutil property --matching '{"ProductID":0x54c,"VendorID":746}' --set '{"HIDPointerAcceleration":0}'
+  hidutil property --get "HIDPointerAcceleration"
+Dump HID Event System state
+Usage:
+  hidutil dump [object] [flags]
+Examples:
+  hidutil dump system -f xml
+  hidutil dump system -o /tmp/state_dump.txt -f text
+Object:
+  system.....................HID Event System
+  clients....................HID Event System Clients
+  services...................HID Event System services
+Flags:
+  -f  --format ..............Format type (xml, text)
+  -o  --output...............Output file (or stdout if not specified)
+VendorID
+ProductID
+LocationID
+PrimaryUsagePage
+UsagePage
+PrimaryUsage
+Usage
+IORegistryEntryID
+RegistryID
+Transport
+IOClass
+Class
+Product
+IOUserClass
+UserClass
+Built-In
+bad matching string: %s
+help
+ndjson
+matching
+device
+service
+type
+NSJSONSerialization %@
+Devices:
+Services:
+List HID Event System services and devices
+Usage:
+  hidutil list [--ndjson] [ --matching <matching> ]
+Flags:
+  -n  --ndjson................print service/device information in ndjson format
+  -m  --matching..............Set matching services/devices
+                              Input can be either json style dictionary or common
+                              device string e.g. keyboard, mouse, digitizer.
+                                  Supported properties:
+                                      ProductID        - numeric value (decimal or hex)
+                                      VendorID         - numeric value (decimal or hex)
+                                      LocationID       - numeric value (decimal or hex)
+                                      PrimaryUsagePage - numeric value (decimal or hex)
+                                      PrimaryUsage     - numeric value (decimal or hex)
+                                      Transport        - string value
+                                      Product          - string value
+                                  For matching against generic properties, you will need to include
+                                  the "IOPropertyMatch" key (see example below).
+                                  Example strings:
+                                      'keyboard'
+                                      'digi'
+                                      '{"ProductID":0x8600,"VendorID":0x5ac}'
+                                      '[{"ProductID":0x8600},{"PrimaryUsagePage":1,"PrimaryUsage":6}]'
+                                      '{"IOPropertyMatch":{"ReportInterval":1000}}'
+Examples:
+  hidutil list
+  hidutil list --matching '{"ProductID":0x54c}'
+  hidutil list --matching '{"ProductID":0x54c,"VendorID":746}'
+--help
+dump
+list
+property
+Unknown command: %s
+Usage:
+  hidutil [command]
+Available commands:
+  help       - print this help message
+  dump       - dump HID Event System state
+  property   - read/write HID Event System property
+  list       - list HID Event System services and devices
+Use "hidutil [command] --help" for more information about a command.
+Value
+ERROR!!!! Unable to create property object for '%s'
+v32@?0@"NSString"8@16^B24
+UserKeyMapping
+HIDKeyboardModifierMappingPairs
+CtrlKeyboardUsageMap
+Read/Write HID Event System property
+Usage:
+  hidutil property [ --matching <matching> ][ --get <key> ][ --set <key> ]
+Flags:
+  -g  --get...................Get property with key (where key is string value)
+  -s  --set...................Set property (key/value pair JSON style dictionary)
+  -m  --matching..............Set matching services/devices
+                              Input can be either json style dictionary or common
+                              device string e.g. keyboard, mouse, digitizer.
+                                  Supported properties:
+                                      ProductID        - numeric value (decimal or hex)
+                                      VendorID         - numeric value (decimal or hex)
+                                      LocationID       - numeric value (decimal or hex)
+                                      PrimaryUsagePage - numeric value (decimal or hex)
+                                      PrimaryUsage     - numeric value (decimal or hex)
+                                      Transport        - string value
+                                      Product          - string value
+                                  For matching against generic properties, you will need to include
+                                  the "IOPropertyMatch" key (see example below).
+                                  Example strings:
+                                      'keyboard'
+                                      'digi'
+                                      '{"ProductID":0x8600,"VendorID":0x5ac}'
+                                      '[{"ProductID":0x8600},{"PrimaryUsagePage":1,"PrimaryUsage":6}]'
+                                      '{"IOPropertyMatch":{"ReportInterval":1000}}'
+Examples:
+  hidutil property --matching '{"ProductID":0x54c}' --get "HIDPointerAcceleration"
+  hidutil property --matching '{"ProductID":0x54c,"VendorID":746}' --set '{"HIDPointerAcceleration":0}'
+  hidutil property --get "HIDPointerAcceleration"
+Attempt to remap alphanumerics / special characters. If setting fails, ensure Terminal has input monitoring permissions. 
+Hidden
+text
+system
+clients
+services
+unrecognized object: %s
+output
+format
+SessionFilterDebug
+Unavailable
+ClientRecords
+ServiceRecords
+Unable to create client
+Error opening output file
+Dump HID Event System state
+Usage:
+  hidutil dump [object] [flags]
+Examples:
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.hid.heartrate-access
+	[Value]
+		[Bool] true
+	[Key] com.apple.private.hid.client.service-protected
+	[Value]
+		[Bool] true

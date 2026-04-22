@@ -1,0 +1,31 @@
+=== Linked Libraries ===
+/usr/bin/rdma_ctl:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4424.1.255)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+
+=== Readable Strings (filtered) ===
+status
+rdma-enable
+enable
+Failed to enable RDMA
+disable
+Failed to disable RDMA
+Invalid command: %s
+Usage: %s <status|enable|disable>
+IODeviceTree:/options
+com.apple.rdma
+This tool needs to be executed from Recovery OS.
+RDMA disabled
+RDMA enabled
+disabled
+enabled
+  status  - Check if RDMA is enabled
+  enable  - Enable RDMA
+  disable - Disable RDMA
+
+=== Entitlements ===
+[Dict]
+	[Key] com.apple.private.iokit.rdma
+	[Value]
+		[Bool] true

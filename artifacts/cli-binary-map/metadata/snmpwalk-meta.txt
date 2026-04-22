@@ -1,0 +1,39 @@
+=== Linked Libraries ===
+/usr/bin/snmpwalk:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: snmpwalk 
+ [OID]
+  -C APPOPTS
+Set various application specific behaviours:
+  p:  print the number of variables found
+  i:  include given OID in the search range
+  I:  don't include the given OID, even if no results are returned
+  c:  do not check returned OIDs are increasing
+  t:  Display wall-clock time to complete the request
+  E {OID}:  End the walk at the specified OID
+snmpwalk
+includeRequested
+excludeRequested
+printStatistics
+dontCheckOrdering
+timeResults
+Error: OID not increasing: 
+Error in packet.
+Reason: %s
+Failed object: 
+Timeout: No Response from %s
+Variables found: %d
+Total traversal time = %f seconds
+Unknown flag passed to -C: %c
+End of MIB
+
+=== Entitlements ===

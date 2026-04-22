@@ -1,0 +1,41 @@
+=== Linked Libraries ===
+/usr/bin/snmpset:
+	/usr/lib/libnetsnmp.25.dylib (compatibility version 26.0.0, current version 26.2.0)
+	/usr/lib/libcrypto.46.dylib (compatibility version 47.0.0, current version 47.2.0)
+	/System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 4423.1.0)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+	/System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices (compatibility version 1.0.0, current version 66.0.0)
+	/System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration (compatibility version 1.0.0, current version 1.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+
+=== Readable Strings (filtered) ===
+USAGE: snmpset 
+ OID TYPE VALUE [OID TYPE VALUE]...
+  -C APPOPTS
+Set various application specific behaviours:
+  q:  don't print results on success
+  TYPE: one of i, u, t, a, o, s, x, d, b
+i: INTEGER, u: unsigned INTEGER, t: TIMETICKS, a: IPADDRESS
+o: OBJID, s: STRING, x: HEX STRING, d: DECIMAL STRING, b: BITS
+U: unsigned int64, I: signed int64, F: float, D: double
+POSIXLY_CORRECT=1
+Missing object name
+Too many assignments specified. 
+Only %d allowed in one request.
+trace
+main
+snmpset.c
+snmp_parse_args
+handling (#%d): %s %s %s
+%s: Bad object type: %c
+%s: Needs type and value
+%s: Needs value
+snmpset
+Error in packet.
+Reason: %s
+Failed object: 
+Timeout: No Response from %s
+Unknown flag passed to -C: %c
+
+=== Entitlements ===
