@@ -1,0 +1,124 @@
+
+=== IDENTITY ===
+hostname = testMule
+timestamp = 20260422T083756Z
+uname = Darwin testMule 25.4.0 Darwin Kernel Version 25.4.0: Thu Mar 19 19:33:33 PDT 2026; root:xnu-12377.101.15~1/RELEASE_ARM64_T8140 arm64
+product_name = macOS
+product_version = 26.4.1
+build_version = 25E253
+
+=== SECURITY_POLICY ===
+csrutil_status = System Integrity Protection status: enabled.
+
+=== ARM_FEATURES ===
+hw.optional.arm.FEAT_MTE = 0
+hw.optional.arm.FEAT_MTE2 = 0
+hw.optional.arm.FEAT_MTE3 = 0
+hw.optional.arm.FEAT_MTE4 = 0
+hw.optional.arm.FEAT_MTE_NO_ADDRESS_TAGS = 0
+hw.optional.arm.FEAT_SSBS = 0
+hw.optional.arm.FEAT_SSBS2 = ABSENT
+hw.optional.arm.FEAT_SPECRES = 0
+hw.optional.arm.FEAT_SPECRES2 = 0
+hw.optional.arm.FEAT_ECBHB = ABSENT
+hw.optional.arm.FEAT_CSV2 = 1
+hw.optional.arm.FEAT_CSV3 = 1
+hw.optional.arm.FEAT_BTI = 1
+hw.optional.arm.FEAT_PAuth = 1
+hw.optional.arm.FEAT_PAuth2 = 1
+hw.optional.arm.FEAT_FPAC = 1
+hw.optional.arm.FEAT_FPACCOMBINE = 1
+hw.optional.arm.FEAT_DIT = 1
+hw.optional.arm.FEAT_LSE = 1
+hw.optional.arm.FEAT_LSE2 = 1
+hw.optional.arm.FEAT_SME = 1
+hw.optional.arm.FEAT_SME2 = 1
+hw.optional.arm.FEAT_RNG = ABSENT
+hw.optional.arm.FEAT_SHA256 = 1
+hw.optional.arm.FEAT_SHA512 = 1
+hw.optional.arm.FEAT_AES = 1
+
+=== CPU_TOPOLOGY ===
+hw.ncpu = 6
+hw.physicalcpu = 6
+hw.perflevel0.physicalcpu = 2
+hw.perflevel1.physicalcpu = 4
+hw.memsize = 8589934592
+hw.cachelinesize = 128
+machdep.cpu.brand_string = Apple A18 Pro
+
+=== KERNEL_SECURITY ===
+security.mac.sandbox.audio_active = 0
+security.mac.amfi.hsp_enable = 1
+security.mac.amfi.trust_cache_count = ABSENT
+security.codesigning.security_boot_mode_complete = 0
+kern.hv_vmm_present = 0
+kern.secure_kernel = 0
+kern.development = 0
+kern.willshutdown = 0
+debug.toggle_address_reuse = 0
+vfs.nspace.prevent_materialization = 0
+vm.panic_ws_crash = 0
+kern.exclaves_boot_stage = 100
+kern.usrstack64 = 6092308480
+
+=== SYSCTL_WRITABLE ===
+security.mac.sandbox.audio_active.writable = YES
+debug.toggle_address_reuse.writable = YES
+vfs.nspace.prevent_materialization.writable = YES
+vm.panic_ws_crash.writable = YES
+
+=== DART_CONFIG ===
+dart_count = 21
+dart_bypass_references = 9
+dart_dapf_references = 20
+
+=== SPTM_TXM ===
+SPTM.path = NOT_FOUND
+TXM.path = NOT_FOUND
+
+=== KEXT_SUMMARY ===
+loaded_kext_count = 249
+kexts_referencing_t8140 = 7
+kexts_referencing_t8142 = 0
+0
+kexts_referencing_t8110 = 1
+kexts_referencing_t8103 = 0
+0
+kexts_referencing_t8132 = 0
+0
+kext.com.apple.driver.AppleMobileFileIntegrity = 3>
+kext.com.apple.security.sandbox = 3>
+kext.com.apple.security.AppleImage4 = 3>
+kext.com.apple.kext.CoreTrust = 6>
+kext.com.apple.kec.corecrypto = 3>
+kext.com.apple.driver.AppleSEPManager = 3>
+kext.com.apple.driver.AppleCredentialManager = 3>
+kext.com.apple.AppleSystemPolicy = 3>
+kext.com.apple.security.quarantine = 3>
+
+=== IOKIT_SERVICES ===
+iokit_service_count = 815
+iokit.AppleJPEGDriver = 3
+iokit.AppleKeyStore = 3
+iokit.IOAESAccelerator = 1
+iokit.AppleMobileFileIntegrity = 3
+iokit.AppleSEPManager = 3
+iokit.IOSurfaceRoot = 3
+iokit.AppleANELoadBalancer = 0
+0
+iokit.AppleH16ANEInterface = 0
+0
+
+=== WIRELESS ===
+wifi_driver_class = UNKNOWN
+bt_driver_class = IOBluetoothHCIController
+wifi_bt_vendor = UNKNOWN
+
+=== EXCLAVE ===
+exclaves_boot_stage = 100
+exclave_kexts_loaded = 3
+
+=== CONNECTIVITY ===
+thunderbolt = ABSENT
+usb_controller = AppleT8140USBXHCI
