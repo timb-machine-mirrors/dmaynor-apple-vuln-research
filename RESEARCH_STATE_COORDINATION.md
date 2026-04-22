@@ -9,17 +9,17 @@
 
 ## Priority 1 — Exploit Chain Development (from overnight RE)
 
-### CVMServer → AMFI Code Signing Chain
-- [ ] Build minimal Metal shader that triggers CVMServer compilation path
-- [ ] Verify CVMServer registers cdhash with AMFI (observe via log stream during shader compile)
-- [ ] Analyze GPUCompiler metallib container parsing (libarchive attack surface)
-- [ ] Build AIR/LLVM bitcode fuzzer targeting MTLCodeGenServiceBuildRequest
-- [ ] Test: can crafted shader bytecode produce attacker-desired machine code output?
-- [ ] Test machOFD (requestType 0x10): does client FD injection work as analyzed?
-- [ ] Test sandboxTokens: can client expand CVMServer's sandbox via crafted tokens?
+### CVMServer → AMFI Code Signing Chain — RESOLVED: Intel/Rosetta only
+- [x] Build minimal Metal shader that triggers CVMServer compilation path — Metal uses MTLCompilerService, not CVMServer
+- [x] Verify CVMServer registers cdhash with AMFI — DOES NOT on Apple Silicon. Gate flag never set on ARM. Intel/Rosetta dead path.
+- [x] Three test programs (Metal/OpenCL/OpenGL) confirmed: /private/var/db/CVMS/ stays empty, no AMFI registration.
+- **NEW FINDING:** MTLCompilerService has ZERO AMFI integration — compiled GPU code may exist outside AMFI trust model on Apple Silicon
+- [ ] Investigate MTLCompilerService: does compiled shader code bypass AMFI entirely? How is GPU code execution trusted?
+- [ ] GPUCompiler metallib container parsing (libarchive surface) still valid — MTLCompilerService calls same parser as root
+- [ ] Test machOFD and sandboxTokens on MTLCompilerService (not CVMServer) — the RE findings apply to the live service
 
 ### V-047 AppleJPEGDriver Full Chain
-- [ ] Build targeted PoC using RE findings: input[0x7c] = controlled copy length, input[0x84] = copy source
+- [x] Build targeted PoC using RE findings: input[0x7c] = controlled copy length, input[0x84] = copy source — tools/custom/v047-targeted/ with --check/--calc/--fire modes
 - [ ] Test PGZ exhaustion on A18 — does OOB propagate silently without PGZ?
 - [ ] If silent: test heap grooming to place stack frame adjacent to JPEG allocation
 - [ ] Cross-platform: run on Air with MTE4 to confirm hardware catches same exploit
