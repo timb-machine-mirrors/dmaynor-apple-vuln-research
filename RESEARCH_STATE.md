@@ -1801,3 +1801,68 @@ Fresh Claude session ran overnight enumeration + Ghidra RE with subagents. SIP O
 - [x] Private frameworks: 2223 on both, identical sets. Key exports: Centauri `CENSendRawCommand`/`CENSendShellCommand`, ISP `ispExclaveKitCommandChExfiltration`, AMFI `AMFIDemoModeSetState`
 - [x] Binaries (/usr/libexec, /usr/bin, /usr/sbin): identical on both. Runtime differences only (centaurid on Air, ciphermld on Neo)
 - [x] JPEG driver: byte-identical code on both platforms — same vulnerable startDecoderExt, different hardware mitigation (MTE4 vs nothing)
+
+#### New Attack Surface Discovery (lsof-driven, 2026-04-22 overnight):
+
+**CVMServer** (findings/analysis/cvmserver-tempfile-race.md + gpucompiler-llvm-attack-surface.md):
+- [x] RE complete: registers arbitrary cdhashes with AMFI sel 3, no XPC client auth
+- [x] Craft shader bytecode → CVMServer compiles → signs output with AMFI → kernel trusts it
+- [x] Only binary with rootless.storage.cvms entitlement — no confused deputy needed
+- [x] Temp file race SIP-gated but real vector is controlling compiler output
+- [x] GPUCompiler: 49MB LLVM, metallib+libarchive chain, 4 parser surfaces
+- [ ] Build Metal shader fuzzer targeting GPUCompiler LLVM bitcode parser
+
+**IOMFB_bics_daemon** (findings/analysis/iomfb-bics-daemon-enumeration.md + nvme-ean-access-test.md):
+- [x] RE complete: version bypass (!=1 skips panelID check), CRC bypass flag, NVMe EAN partition write
+- [x] AppleNVMeEAN opens from unprivileged (KERN_SUCCESS) but selectors gated by com.apple.AppleNVMeEAN.allow
+- [x] IOMFB_bics_daemon IS the only binary with that entitlement — it IS the persistence path
+- [x] Data written to NVMe EAN/BIS partitions loaded before OS boot, survives reinstall
+- [ ] Determine if IOMFB_bics version-bypass can be triggered via display_storage_service XPC
+
+**MTLCompilerService** (findings/analysis/mtl-compiler-service-enumeration.md):
+- [x] RE complete: 237KB XPC harness, 49MB LLVM compiler as root, zero input validation
+- [x] Client controls: sandboxTokens, machOFD (fd injection), llvmVersion (library selection), pluginPath
+- [x] ANY Metal-using app triggers it. _MultipleInstances: per-connection root process
+- [ ] Build AIR bytecode fuzzer targeting LLVM BitcodeReader
+
+**nesessionmanager → pppd** (findings/analysis/nesessionmanager-sandbox-escape.md + pppd-sandbox-escape-surface.md):
+- [x] Explicit (allow process-exec "/usr/sbin/pppd" (with no-sandbox)) in sandbox
+- [x] Public entitlement com.apple.developer.networking.networkextension grants access
+- [x] pppd: plugins via dlopen, scripts from /etc/ppp/ (writable, empty), CVE-2020-8597 EAP code present
+- [ ] Test PPP VPN trigger path from VPN app
+
+**authd** (findings/analysis/authd-library-validation.md):
+- [x] clear-library-validation + ExtractCredential (plaintext passwords) + mach-priv-host-port
+- [x] Loads plugins from /Library/Security/SecurityAgentPlugins/ (NOT SIP-protected)
+- [ ] RE AUTHORIZATION_STAGE_PLUGIN handler
+
+**ctkahp** (findings/analysis/ctkahp-credential-extraction.md):
+- [x] Plaintext password extraction + full outbound network + plugin exec from /Library/CryptoTokenKit/
+- [x] Third-party CTK plugin runs with all 20 entitlements including password extraction
+
+**cloudd** (findings/analysis/cloudd-cloudkit-reachability.md):
+- [x] Apple's own "horrible read-everything workaround" (rdar://16923313, 2014), still active
+- [x] TCC manager read ALL, full Apple ID + bundle ID spoofing, full network
+- [x] Reachable from any app via CloudKit public framework, no entitlement needed
+
+**coreauthd** (findings/analysis/coreauthd-xpc-enumeration.md + coreauthd-context-transfer.md):
+- [x] 11 Mach services, NO sandbox, APFS WVEK + full keystore
+- [x] Bearer token transfer mode may skip receiver validation (tokenForTransferToUnknownProcess)
+- [ ] RE isReceiver:allowedToConnectWithServerToken: to confirm nil RAT = any receiver
+
+**Root daemon audit** (findings/analysis/root-daemon-sandbox-audit.md + report-only-sandbox-daemons.md + untouched-running-daemons.md):
+- [x] 16 unsandboxed root daemons, 3 weak sandbox, 12 report-only
+- [x] CVMServer: unsandboxed root + allow-jit + jit-codesigning
+- [x] 40+ running processes never researched in 36 prior sessions
+- [x] Live lsof comparison: Neo runs Intelligence harvesting, Air has TB4 stack
+
+**Other overnight findings:**
+- [x] Centauri: CENSendShellCommand = literal firmware CLI, CENSendRawCommand (65536 GID/OID commands)
+- [x] ISP exclave: exfiltration/infiltration/debug channels + FileDumpService in production
+- [x] AMFI coderequirements plist: DEAD CODE (CSR_ALLOW_APPLE_INTERNAL gate) — RE saved wasted testing
+- [x] contextstored: POSIX shm race + unrestricted network + TCC bypass for Calendar/Contacts/Location
+- [x] Intelligence harvesting: 63.4MB behavioral profile readable without TCC, safety controls writable
+- [x] apsd: unrestricted TCP + socket-delegate + 83 notification routing targets
+- [x] AudioDMA RE: boot config failures explained, SRAM bump allocator identified
+- [x] Zero security detections from overnight research on both machines (53 V-047 panics in DiagnosticReports)
+- [x] Log analysis confirms all research tools invisible to XProtect/Gatekeeper/sandbox/AMFI
