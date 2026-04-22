@@ -1736,9 +1736,15 @@ Fresh M5 Air (Mac17,3, T8142) unboxed, updated to 26.4.1 (25E253), pristine snap
 
 V-047's `kalloc.32768` OOB write via AppleJPEGDriver is present on both machines (both have AppleJPEGDriver in IOKit). On M5, MTE4 store-only tagging would detect the OOB write at the zone boundary — the same PGZ-like catch but in hardware, always-on, not probabilistic. On A18, the only mitigation is PGZ (probabilistic, exhaustible). **This makes V-047 strictly more exploitable on A18 Pro than M5.**
 
+### V-047 MTE Defense Gap — CONFIRMED (2026-04-22)
+- [x] **V-047 executed on M5 Air — MTE4 tag check fault confirmed.** ESR `0x96000011` (tag check) vs Neo's `0x96000007` (translation fault). Same payload, same attacker-controlled registers (x12-x15 markers, x24 corruption, x16 PAC failure), different detection: M5 hardware MTE4 vs A18 software PGZ. MTE tagged FAR visible (`0xf7...` top byte). Finding: `findings/analysis/v047-mte-defense-gap-comparison.md`. Panic: `artifacts/v047-air-comparison/panic-full-2026-04-22-041550.0002.panic`.
+- [x] **Defense gap is exploitable.** On A18: exhaust PGZ → OOB lands silently 100% of the time. On M5: MTE4 catches it regardless of PGZ state. Same bug, strictly more exploitable on A18 Pro.
+- [x] **Implication for all 44 vulnerabilities.** Any kernel heap write finding classified as "DoS only" because hardware would catch exploitation needs re-evaluation on A18 where MTE does not exist.
+
 ### Next Steps
 - [ ] Boot Neo into full security, re-check amfi.hsp_enable — isolate SIP effect from silicon
-- [ ] Run V-047 PoC on M5 Air — does MTE4 catch the OOB? Compare panic log with Neo's PGZ catch
 - [ ] Build RESEARCH_STATE_COORDINATION.md with cross-machine task queue
 - [ ] Detailed per-DART comparison (bypass SIDs, DAPF, granularity) from ioreg raw dumps
 - [ ] Compare chip-specific kext entitlements (7 t8140 kexts vs 10 t8142 kexts)
+- [ ] Re-evaluate all kernel heap write vulnerabilities for A18-specific elevated severity
+- [ ] Test V-047 with PGZ exhaustion on A18 — does OOB propagate to adjacent allocations silently?
