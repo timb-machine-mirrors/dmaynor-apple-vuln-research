@@ -96,6 +96,26 @@
 - [ ] Compare security log events between machines during identical operations
 - [ ] Run the same Metal shader compile on both — compare CVMServer behavior
 
+## Priority 5 — Parked Enumeration (data captured, needs analysis)
+
+### CLI Binary Mapper
+- [ ] Analyze 486 binaries scanned, 113 flagged interesting, 76 metadata files
+- [ ] Review entitled binaries list for confused deputy candidates
+- [ ] Review file-parser binaries for format fuzzing targets
+- [ ] Cross-reference with suid/sgid list
+- [ ] Iterate on mapper to improve output formatting and filtering
+
+### App-to-Daemon Map Analysis
+- [ ] Analyze threadrad activation pattern (15+ apps) — already enumerated, needs deeper RE
+- [ ] Review app mapper deltas for other daemons activated by surprising apps
+- [ ] Cross-reference app mapper results between Neo and Air
+
+### MT7932 Firmware Log Analysis
+- [ ] Review accumulated mediatek-firmware.log for anomalies
+- [ ] Analyze updatePerChannelStats INIT ERROR pattern during MCC channel switching
+- [ ] Cross-reference firmware CMD_IDs with RE of driver binary
+- [ ] Existing mt7932_tap.py running — review anomaly log for new double-free or fabric errors
+
 ## Methodology Notes
 - lsof shows what's ALIVE — run it after every new action
 - RE first, probe to confirm — 10 min or 20 attempts = spawn Ghidra in parallel
