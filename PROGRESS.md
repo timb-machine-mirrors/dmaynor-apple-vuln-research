@@ -2464,5 +2464,39 @@ The A18 Pro (t8140) is identical silicon in both devices. macOS provides a drama
 
 **Conclusion: No vulnerabilities patched in 26.4.1. All 44 findings remain applicable.**
 
+### 2026-04-21 — VS66.10 Rapport / rapportd research line (Phases 1-9)
+
+Full index: `findings/os/rapport/00-INDEX.md`.
+
+**Manual Phases 1-4** (morning session):
+- Binary at `/usr/libexec/rapportd` (shared-cache stub trap — framework path is a stub, real binary in `/usr/libexec/`), v715.2
+- Network-reachable on TCP+UDP :49152 all IPv4+IPv6 interfaces
+- 11 in-process sub-daemons; 103-method RPRemoteDisplayDaemon (new macOS 26, iPhone Mirroring), 15-method RPHIDDaemon (remote keyboard/touch/game-controller injection + sleep/wake/screensaver), RPSiriDaemon (remote Siri audio push), RPNFCTransactionController
+- 4-byte frame header RE'd: `[type u8][length u24 BE][payload]`, max 16 MiB − 1
+- Per-frame dispatch cap 16 KiB; Large Frame path streams to 16 MiB with no RSS balloon
+- `RPAutoBugCapture` type 4 instrumented on oversize headers (Apple's own anomaly telemetry)
+- Skill extracted: `~/.claude/skills/apple-vuln-research-peer-to-peer-daemon-audit/`
+
+**Autonomous ideas-loop run** 15:22–18:34 (3h12m, 16 iterations, 25+ checkpoint commits, all 5 actionable ideas terminal):
+
+- **Reportable finding (HIGH):** Pre-trust HomeKit identity UUID disclosure via PairVerify M2 AEAD decrypt. 47-byte M1 from LAN-adjacent attacker → machine's stable HomeKit pairing identity UUID + fresh Ed25519 signature from the long-term `HomeKitLocalKey`. Gated by one bit (AppFlags 0x19 bit 0 = 0). No user interaction, no Home-app event, no logging. Cross-platform — same daemon on iPhone/iPad/Watch/AppleTV. ZDI candidate per CLAUDE.md "no exploit = no Apple submission" rule. See `findings/os/rapport/rapportd-phase5.3-identity-disclosure.md`.
+- **Reportable primitive (MEDIUM):** `com.apple.rapport` preference-injection — any non-sandboxed same-user process can write 19 injectable prefs via `defaults write`, persists across rapportd restarts. Matches existing V-043 (Apple Intelligence pref inject) pattern. `findings/os/rapport/rapportd-phase6.3-preference-injection-primitive.md` + `.phase6.4`.
+- **New frame type (LOW):** ftype 0x0A = `PreAuthRequest` (unauth), returns `{_sv: "715.2"}`. Content- and size-insensitive pre-trust side-channel. `findings/os/rapport/rapportd-phase7-preauth-frame-discovery.md`.
+- **Complete frame-type enum reverse-engineered** (Phase 9): 0x00 reserved / 0x01 NoOp / 0x03 PS_Start (PairSetup M1) / 0x04 PS_Next (PairSetup M3/M5) / 0x05 PV_Start (PairVerify M1) / 0x06 PV_Next (PairVerify M3) / 0x07 U_OPACK / 0x08 E_OPACK / 0x09 P_OPACK / 0x0A PreAuthRequest / 0x0B PreAuthResponse. `findings/os/rapport/rapportd-phase9-ftype-0x01-noop-handler.md`.
+- Historical CVE regression (CVE-2021-30727, -2022-32849, -2024-23230, -2025-31203) all confirmed patched on v715.2.
+- Side-finding: 350 sig/s pre-trust PAKE amplification rate (potential CPU DoS from crafted M1 flood).
+- `LargeReceivePairVerify` thesis refuted — it's the enum constant for the Large Frame PairVerify path, cap = 16 384 B exactly.
+
+**Tools built (20+):** all in `tools/custom/rapport-probe/`. Identity-disclosure PoC chain: `pairverify_fuzz.py` sends the 47-byte M1 → `decrypt_m2.py` AEAD-opens the returned M2 proof → UUID + Ed25519 sig logged.
+
+**Infrastructure built:**
+- `research-ideas.md` queue file (6 ideas seeded from Phase 1-4 follow-ups)
+- `scripts/ideas-loop.sh` — bash loop over queue, spawns Claude per iteration, checkpoint-commits often
+- `scripts/ideas-loop-prompt.md` — per-iteration template (tightened after iter-1 revealed batching anti-pattern)
+
+**Crash tolerance:** Python probe subprocess crashed once (PAC-signed XPC callback auth-fail in `_xpc_connection_call_event_handler`, PID 8669, during iter-8 XPC unentitled probing); two `dsc_extract` crashes during Phase 9 shared-cache extraction. All absorbed by the ideas-loop harness — iterations continued and committed. **rapportd itself never crashed** — PID 628 stayed alive for 8h45m through the entire research line.
+
+**Outcome for VS66.10:** 10/11 subtasks complete. Only iPhone IPSW cross-platform diff remains (BLOCKED on IPSW acquisition).
+
 ## Dead Ends
 (Documented so we don't revisit them)
