@@ -1,0 +1,104 @@
+# Research State — Coordination Queue
+# Cross-machine and follow-up tasks from overnight + morning sessions
+# Both Neo and Air loops should check this file each iteration.
+
+## Status: ACTIVE
+## Last Updated: 2026-04-22 afternoon
+
+---
+
+## Priority 1 — Exploit Chain Development (from overnight RE)
+
+### CVMServer → AMFI Code Signing Chain
+- [ ] Build minimal Metal shader that triggers CVMServer compilation path
+- [ ] Verify CVMServer registers cdhash with AMFI (observe via log stream during shader compile)
+- [ ] Analyze GPUCompiler metallib container parsing (libarchive attack surface)
+- [ ] Build AIR/LLVM bitcode fuzzer targeting MTLCodeGenServiceBuildRequest
+- [ ] Test: can crafted shader bytecode produce attacker-desired machine code output?
+- [ ] Test machOFD (requestType 0x10): does client FD injection work as analyzed?
+- [ ] Test sandboxTokens: can client expand CVMServer's sandbox via crafted tokens?
+
+### V-047 AppleJPEGDriver Full Chain
+- [ ] Build targeted PoC using RE findings: input[0x7c] = controlled copy length, input[0x84] = copy source
+- [ ] Test PGZ exhaustion on A18 — does OOB propagate silently without PGZ?
+- [ ] If silent: test heap grooming to place stack frame adjacent to JPEG allocation
+- [ ] Cross-platform: run on Air with MTE4 to confirm hardware catches same exploit
+
+### IOMFB_bics NVMe Persistence
+- [ ] Test display_storage_service XPC: can it trigger BIC data parsing with crafted version?
+- [ ] Test version bypass: craft BIC header with version 2 or 5, verify panelID check skipped
+- [ ] If version bypass works: test write path to NVMe EAN via IOMFB_bics's own IOKit connection
+- [ ] Verify persistence: does crafted EAN data survive reboot and get loaded?
+
+## Priority 2 — New Root Daemon Investigation (from app mapper)
+
+### threadrad (root, activated by 15+ apps)
+- [ ] Enumerate: find binary, entitlements, sandbox profile, Mach services
+- [ ] From lsof: what files/sockets does it hold?
+- [ ] What is threadrad? (Thread radiation? Thread scheduling? Media threading?)
+- [ ] Is it reachable from unprivileged via the apps that activate it?
+- [ ] RE if interesting
+
+### kernelmanagerd (root, activated by Apple Configurator)
+- [ ] Enumerate: entitlements, sandbox, what kernel management operations it exposes
+- [ ] Can unprivileged trigger it (beyond Apple Configurator)?
+- [ ] Does it have XPC services accessible from user-level?
+
+### avbdeviced (root, activated by Audio MIDI Setup)
+- [ ] Enumerate: AVB (Audio Video Bridging) network daemon
+- [ ] Network-facing? What protocols does it speak?
+
+### uncd (root, activated by GarageBand)
+- [ ] What is uncd? Enumerate binary, entitlements, sandbox
+
+### cupsd (root, activated by Print Center)
+- [ ] CUPS has extensive CVE history — check version and known vuln status
+- [ ] Is the macOS 26 cupsd the same as upstream CUPS or Apple-forked?
+
+## Priority 3 — Verification & Active Testing (from overnight enumeration)
+
+### AppleMCCUserClientV2
+- [ ] Find correct IOService matching name for MCC (not AppleMCCPerformance or AppleT8140MCC)
+- [ ] Test IOServiceOpen from unprivileged
+- [ ] If opens: test selector 0x12 (testMode) with single scalar input
+- [ ] If testMode works: test selectors 7/8 (PMP quota writes)
+
+### nesessionmanager → pppd Chain
+- [ ] Create a minimal VPN configuration that triggers PPP path
+- [ ] Verify nesessionmanager execs pppd without sandbox
+- [ ] Test if /etc/ppp/options is parsed (create test file as root)
+- [ ] Check pppd EAP parser for CVE-2020-8597 via Ghidra RE
+
+### contextstored POSIX SHM Race
+- [ ] Test shm_open("contextstored", O_CREAT|O_RDWR, 0666) from unprivileged BEFORE daemon launch
+- [ ] If succeeds: does contextstored map the attacker-controlled segment?
+
+### coreauthd Bearer Token Transfer
+- [ ] RE isReceiver:allowedToConnectWithServerToken:senderAuditTokenData:
+- [ ] Test: does nil _receiverAuditTokenData mean "any receiver allowed"?
+- [ ] If yes: any app can extract + replay auth context tokens
+
+### cloudd CloudKit Confused Deputy
+- [ ] Build minimal CloudKit CKContainer operation from unprivileged
+- [ ] Monitor cloudd file access during the operation — does it read files on behalf of the caller?
+- [ ] Test: can CloudKit zone/record operations influence what cloudd reads?
+
+## Priority 4 — Cross-Platform Tasks (require both machines)
+
+### Air-side testing
+- [ ] Run app-lsof-mapper.sh on Air — compare which daemons activate differently
+- [ ] Test V-047 with PGZ exhaustion on Air — does MTE4 still catch with PGZ overwhelmed?
+- [ ] Run platform-snapshot.sh on Air after app mapper — compare live state
+- [ ] Test AppleNVMeEAN IOServiceOpen on Air — does it also open from unprivileged?
+
+### Diff tasks
+- [ ] Diff app-mapper results between Neo and Air (which apps activate different daemons?)
+- [ ] Compare security log events between machines during identical operations
+- [ ] Run the same Metal shader compile on both — compare CVMServer behavior
+
+## Methodology Notes
+- lsof shows what's ALIVE — run it after every new action
+- RE first, probe to confirm — 10 min or 20 attempts = spawn Ghidra in parallel
+- Commit frequently — git log IS the status update
+- Never use /tmp — panics clear it, use repo .tmp/ or tools/custom/
+- SAT for roadblocks, Zero for calibration, Strategic Advisor for commit decisions
