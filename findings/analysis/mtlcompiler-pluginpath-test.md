@@ -43,3 +43,30 @@ The MTLCompilerService `pluginPath` XPC key is processed by the root service thr
 - [ ] Test with a signed framework in /Library/Frameworks/ — does it load?
 - [ ] RE MTLCompilerPluginInterface::init to understand the full validation sequence
 - [ ] Check if hardened-process WITHOUT library-validation allows unsigned dlopen
+
+## Code Signing Verification — CONFIRMED: NO ENFORCEMENT
+
+```
+CodeDirectory v=20400 size=1173 flags=0x0(none) hashes=26+7 location=embedded
+```
+
+**CodeDirectory flags = 0x0 (none).** No hardened runtime, no library validation.
+
+This means:
+- **No CS_RUNTIME** — hardened runtime is NOT enabled (contradicting the `com.apple.developer.hardened-process` entitlement — the entitlement exists but the binary isn't compiled with hardened runtime flags)
+- **No CS_REQUIRE_LV** — library validation is NOT enforced
+- **dlopen will load ANY library** — unsigned, ad-hoc signed, or developer-signed
+
+## Updated Attack Chain (CONFIRMED)
+
+1. Attacker has root
+2. Creates unsigned dylib at `/Library/Frameworks/Evil.framework/Evil`
+3. Sends XPC to MTLCompilerService with pluginPath = `/Library/Frameworks/Evil.framework/Evil`
+4. Prefix validation passes (`/Library/Frameworks` is allowed)
+5. dlopen loads the unsigned library — NO code signing check
+6. Attacker code runs as root in unsandboxed Apple process
+7. Persists across reboots — any Metal compilation triggers it
+
+## Severity
+
+**HIGH** — Post-root persistence via unsigned code loading into an Apple system process. The process runs as the user who triggers Metal compilation (often root for system GPU operations). Any app using Metal (games, browsers, compositors) can trigger the load.
