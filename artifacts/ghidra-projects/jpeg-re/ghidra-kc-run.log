@@ -1,0 +1,108 @@
+INFO  Using log config file: jar:file:/opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /Users/dmaynor/Library/ghidra/ghidra_12.0.4_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /Users/dmaynor/Library/ghidra/ghidra_12.0.4_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (493 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (1515 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 176 extension points (86 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /Users/dmaynor/code/apple-vuln-research/tools/custom/ghidra-scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/Base/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/BSim/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Processors/8051/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/BytePatterns/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/Jython/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/PDB/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/homebrew/Cellar/ghidra/12.0.4/libexec/Ghidra/Debug/Debugger/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating project: /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/JPEG_KC (HeadlessAnalyzer)  
+INFO  Creating project: /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/JPEG_KC (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/JPEG_KC (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///System/Library/KernelCollections/BootKernelExtensions.kc (HeadlessAnalyzer)  
+WARN  Using unknown opinion: Mac OS X Mach-O, AARCH64:LE:64:AppleSilicon:default (LcsHintLoadSpecChooser)  
+INFO  Using Loader: Mac OS X Mach-O (ProgramLoader)  
+INFO  Using Language/Compiler: AARCH64:LE:64:AppleSilicon:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /System/Library/dyld/dyld_shared_cache_arm64e, /System/Library/dyld/dyld_shared_cache_x86_64, /System/Library/dyld/dyld_shared_cache_x86_64h, /System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_arm64e, /System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64, /System/Cryptexes/OS/System/Library/dyld/dyld_shared_cache_x86_64h, /Users/dmaynor/Library/Java/Extensions, /Library/Java/Extensions, /Network/Library/Java/Extensions, /System/Library/Java/Extensions, /usr/lib/java] (ProgramLoader)  
+WARN  More than 100 address segments have been created! (AddressMapDB)  
+INFO  Additional info:
+Loading file:///System/Library/KernelCollections/BootKernelExtensions.kc?MD5=2ccd10b72edb3e155627df92f06c122c...
+Discovered 92822 DYLD_CHAINED_PTR_X86_64_KERNEL_CACHE chained pointers.
+Fixed up 92822 chained pointers.
+------------------------------------------------
+
+ (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///System/Library/KernelCollections/BootKernelExtensions.kc (HeadlessAnalyzer)  
+ERROR Pcode error at ffffff80005db3c8: Cannot invoke "ghidra.program.model.address.AddressSpace.truncateOffset(long)" because "vn.space" is null (SleighInstructionPrototype)  
+ERROR Pcode error at ffffff80005db3c8: Cannot invoke "ghidra.program.model.address.AddressSpace.truncateOffset(long)" because "vn.space" is null (SleighInstructionPrototype)  
+INFO  Packed database cache: /var/tmp/dmaynor-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: mac_osx (ApplyDataArchiveAnalyzer)  
+INFO  -----------------------------------------------------
+    AARCH64 ELF PLT Thunks                     0.000 secs
+    ASCII Strings                              4.608 secs
+    Apply Data Archives                        0.201 secs
+    Basic Constant Reference Analyzer          0.375 secs
+    Call Convention ID                         0.000 secs
+    Call-Fixup Installer                       0.001 secs
+    Create Address Tables                      1.878 secs
+    Create Address Tables - One Time           6.639 secs
+    Create Function                            0.014 secs
+    Data Reference                             3.159 secs
+    Decompiler Switch Analysis                 0.008 secs
+    Demangler GNU                              0.024 secs
+    Disassemble Entry Points                   0.009 secs
+    Embedded Media                             0.259 secs
+    External Entry References                  0.001 secs
+    Function ID                                0.023 secs
+    Function Start Search                      0.352 secs
+    Function Start Search After Code           0.209 secs
+    Function Start Search After Data           0.345 secs
+    Mach-O Function Starts                     0.029 secs
+    Non-Returning Functions - Discovered       0.023 secs
+    Non-Returning Functions - Known            0.001 secs
+    Reference                                  1.404 secs
+    Shared Return Calls                        0.592 secs
+    Stack                                      0.004 secs
+    Subroutine References                      0.162 secs
+-----------------------------------------------------
+     Total Time   20 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///System/Library/KernelCollections/BootKernelExtensions.kc (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: JpegForceAnalysis.java  (HeadlessAnalyzer)  
+INFO  SCRIPT: /Users/dmaynor/code/apple-vuln-research/tools/custom/ghidra-scripts/JpegForceAnalysis.java (HeadlessAnalyzer)  
+INFO  JpegForceAnalysis.java> Block: 0xffffff8000100000 - 0xffffff800010459b (17820 bytes) (GhidraScript)  
+INFO  JpegForceAnalysis.java> Instructions after disassembly: 3634 (GhidraScript)  
+INFO  JpegForceAnalysis.java> Functions from PACIBSP: 0 (GhidraScript)  
+INFO  JpegForceAnalysis.java> Total functions after prologue search: 0 (GhidraScript)  
+INFO  JpegForceAnalysis.java> Final function count: 3 (GhidraScript)  
+INFO  JpegForceAnalysis.java> Crash LR not in any function — dumping raw disassembly around it (GhidraScript)  
+WARN  Decompiling ffffff8000100000, pcode error at ffffff8000100000: Unable to resolve constructor at ffffff8000100000 (DecompileCallback)  
+WARN  Decompiling ffffff8000905ed4, pcode error at ffffff8000905ed4: Unable to resolve constructor at ffffff8000905ed4 (DecompileCallback)  
+INFO  JpegForceAnalysis.java> Done. Output: /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/jpeg-re (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///System/Library/KernelCollections/BootKernelExtensions.kc (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///System/Library/KernelCollections/BootKernelExtensions.kc (HeadlessAnalyzer)  
+INFO  /BootKernelExtensions.kc: file created (dmaynor) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /BootKernelExtensions.kc (JPEG_KC:/BootKernelExtensions.kc) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

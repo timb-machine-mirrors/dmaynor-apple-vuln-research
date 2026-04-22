@@ -1,0 +1,101 @@
+=== Raw disassembly around crash LR 0xfffffe0009210ae0 ===
+  0xffffff8000100028: ldr w16,-0x7fffe7bfb8
+  0xffffff800010002c: udf 0x20b8
+  0xffffff80002ea0e0: ldr w1,-0x7fffc94db8
+  0xffffff80002ea0e4: ldr w1,-0x7fffc94634
+  0xffffff80002ea0e8: udf 0x0
+  0xffffff80002ead9c: udf 0x1b8
+  0xffffff80002eadf8: udf 0xeb8
+  0xffffff80002eaf60: udf 0xf4
+  0xffffff80002eaf70: fmad z8.D,p2/m,z10.D,z26.D
+  0xffffff80002eaf74: cmpeq p8.B,p2/z,z10.B,#-0xc
+  0xffffff80002eaf78: udf 0x10
+  0xffffff80002eb050: st3 {v5.2S,v6.2S,v7.2S},[x3], x11
+  0xffffff80002eb054: udf 0x3825
+  0xffffff80002eb8b0: str q5,[x3, #0xb4]!
+  0xffffff80002eb8b4: udf 0x1025
+  0xffffff80002eba00: st3 {v5.2S,v6.2S,v7.2S},[x3], x11
+  0xffffff80002eba04: udf 0x4025
+  0xffffff80002f0cb0: prfb PLDL3STRM,p4,[x20,x15]
+  0xffffff80002f0cb4: udf 0xcb
+  0xffffff80002f2740: str z21,[x2, #0x4a, mul vl]
+  0xffffff80002f2744: udf 0x1b8
+  0xffffff80002fb750: udf 0x1b8
+  0xffffff80002fcda0: udf 0x1b8
+  0xffffff8000300a20: udf 0xebe8
+  0xffffff8000303da0: stxrh w28,w11,[x28]
+  0xffffff8000303da4: prfb PLDL3STRM,p2,[x12,x15]
+  0xffffff8000303da8: udf 0x13b
+  0xffffff8000306a40: udf 0x5b8
+  0xffffff8000307dd0: str z21,[x2, #0x4a, mul vl]
+  0xffffff8000307dd4: ldff1w {z29.D},p2/z,[x10,z22.D]
+  0xffffff8000307dd8: udf 0x77
+  0xffffff8000307de0: ldr b17,[x2, #0x214]
+  0xffffff8000307de4: udf 0x1000
+  0xffffff800030c0d8: str z21,[x2, #0x4a, mul vl]
+  0xffffff800030c0dc: ldaxrh w8,[x26]
+  0xffffff800030c0e0: udf 0x6b8
+  0xffffff800030d668: str z21,[x2, #0x4a, mul vl]
+  0xffffff800030d66c: udf 0x1b8
+  0xffffff800030d8c8: str z21,[x2, #0x4a, mul vl]
+  0xffffff800030d8cc: udf 0x4b8
+  0xffffff800030dc78: str z21,[x2, #0x4a, mul vl]
+  0xffffff800030dc7c: udf 0x2b8
+  0xffffff800030df00: str z21,[x2, #0x4a, mul vl]
+  0xffffff800030df04: udf 0x8b8
+  0xffffff800030e04c: str z21,[x2, #0x4a, mul vl]
+  0xffffff800030e050: udf 0x4b8
+  0xffffff8000311b20: udf 0x4b8
+  0xffffff80003131d0: str z21,[x2, #0x4a, mul vl]
+  0xffffff80003131d4: st3 {v5.2S,v6.2S,v7.2S},[x3], x11
+  0xffffff80003131d8: udf 0x825
+  0xffffff8000314860: str z21,[x2, #0x4a, mul vl]
+  0xffffff8000314864: cmpeq p5.B,p2/z,z27.B,#-0xc
+  0xffffff8000314868: udf 0x20
+  0xffffff8000319560: str z21,[x2, #0x4a, mul vl]
+  0xffffff8000319564: ldtrsw x12,[x26, #0x78]
+  0xffffff8000319568: adds w4,w0,#0x0
+  0xffffff800031956c: udf 0xb9c0
+  0xffffff800031a590: mla z5.S,p2/m,z3.S,z11.S
+  0xffffff800031a594: udf 0x825
+  0xffffff80003256c0: udf 0x6b8
+  0xffffff8000326ea0: str z21,[x2, #0x4a, mul vl]
+  0xffffff8000326ea4: add x1,x18,x19, LSR #0x15
+  0xffffff8000326ea8: asr z15.D,z24.D,z25.D
+  0xffffff8000326eac: add x21,x27,x8, LSR #0xe
+  0xffffff8000326eb0: add x6,x2,x8, LSR #0x1c
+  0xffffff8000326eb4: udf 0x988e
+  0xffffff8000328070: udf 0x3b8
+  0xffffff80003295b0: adr x8,-0x7fffbd78e8
+  0xffffff80003295b4: udf 0x1b8
+  0xffffff800032b410: udf 0x2b8
+  0xffffff800032b8a0: udf 0x4b8
+  0xffffff800032e1f0: str z21,[x2, #0x4a, mul vl]
+  0xffffff800032e1f4: adr x8,-0x7fffc42ca4
+  0xffffff800032e1f8: sqdmulh v29.4H,v26.4H,v6.H[0x2]
+  0xffffff800032e1fc: udf 0x441f
+  0xffffff800032e200: str z21,[x2, #0x4a, mul vl]
+  0xffffff800032e204: adr x8,-0x7fffc42514
+  0xffffff800032e208: udf 0x0
+  0xffffff800032e530: str z21,[x2, #0x4a, mul vl]
+  0xffffff800032e534: eor x17,x17,#-0x1
+  0xffffff800032e538: udf 0x1bb9
+  0xffffff800032ec10: str z21,[x2, #0x4a, mul vl]
+  0xffffff800032ec14: mla z5.S,p2/m,z3.S,z11.S
+  0xffffff800032ec18: udf 0x1025
+  0xffffff800033c950: str z21,[x2, #0x4a, mul vl]
+  0xffffff800033c954: adr x8,-0x7fffc14543
+  0xffffff800033c958: udf 0x1b9
+  0xffffff800033d1c0: str z21,[x2, #0x4a, mul vl]
+  0xffffff800033d1c4: udf 0x1b8
+  0xffffff80003404f0: udf 0x40b8
+  0xffffff80003418f0: str z21,[x2, #0x4a, mul vl]
+  0xffffff80003418f4: udf 0x5b8
+  0xffffff80003440e0: str z21,[x2, #0x4a, mul vl]
+  0xffffff80003440e4: udf 0x2eb8
+  0xffffff8000345860: str z21,[x2, #0x4a, mul vl]
+  0xffffff8000345864: udf 0x2eb8
+  0xffffff8000347cb0: str z21,[x2, #0x4a, mul vl]
+  0xffffff8000347cb4: ldrb w8,[x26], #0x7c
+  0xffffff8000347cb8: udf 0x0
+  0xffffff800034d830: str z21,[x2, #0x4a, mul vl]
