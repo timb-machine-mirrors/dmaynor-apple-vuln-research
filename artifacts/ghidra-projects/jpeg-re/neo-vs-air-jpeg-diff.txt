@@ -1,0 +1,59 @@
+Neo vs Air M5 — AppleJPEGDriver Comparison
+============================================
+Date: 2026-04-22
+
+Sources:
+  Neo:  /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/com.apple.driver.AppleJPEGDriver
+  Air:  /Users/dmaynor/code/apple-vuln-research/artifacts/ghidra-projects/air-kernelcache/com.apple.driver.AppleJPEGDriver
+  Air KC: /System/Volumes/Preboot/B09D3797-B693-4E91-AF5D-4DAF758811D6/boot/64AA0AD3.../kernelcache
+
+1. FILE SIZE
+   Neo: 484456 bytes
+   Air: 484456 bytes
+   IDENTICAL
+
+2. SHA256 HASHES
+   Neo: af686e5fbba9ed9f08d7d1ea7ac6070935d5fcf6451782d9742a5a379cf7055b
+   Air: 032123e5364de501e483957ddcc58d782bd7110dd1032e69b12e2bd744ccc251
+   DIFFERENT
+
+3. BYTE-LEVEL DIFFERENCES
+   Total differing bytes: 34,163 out of 484,456
+   Differences start at byte 57 and occur throughout.
+
+4. SEGMENT LAYOUT
+   All segments have identical sizes:
+     __TEXT:       vmsize 0x10000,  filesize 65536
+     __TEXT_EXEC:  vmsize 0x28000,  filesize 163840
+     __DATA:       vmsize 0x4000,   filesize 16384
+     __DATA_CONST: vmsize 0x8000,   filesize 32768
+     __LINKEDIT:   vmsize 0x34000,  filesize 205928
+   Only vmaddr base addresses differ (expected: different KC layout).
+
+5. CODE BYTES (__TEXT_EXEC)
+   ZERO differences in raw code bytes.
+   The actual executable instructions are byte-for-byte identical.
+
+6. SYMBOL TABLE
+   Symbol names: IDENTICAL (no added, removed, or renamed symbols)
+   Symbol addresses: differ (expected: different base addresses in KC)
+
+7. STRINGS
+   Neo: 1168 strings
+   Air: 1169 strings
+   All string differences are short (2-4 char) fragments that decode to
+   pointer/relocation data, not meaningful string content changes.
+
+CONCLUSION
+==========
+The AppleJPEGDriver kext is the SAME CODE on Neo (A18 Pro) and Air M5.
+All 34,163 differing bytes are accounted for by:
+  - Different kernelcache base addresses (vmaddr relocation)
+  - Pointer fixups in __DATA, __DATA_CONST, and __LINKEDIT segments
+
+The executable code in __TEXT_EXEC is byte-identical. The symbol table
+has the same functions with the same names. There are no platform-specific
+code paths, no additional functions, and no removed functions.
+
+Any vulnerability in the Neo's AppleJPEGDriver applies equally to the
+Air M5 — same driver binary, different load address.
