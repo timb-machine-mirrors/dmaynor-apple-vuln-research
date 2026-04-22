@@ -1,0 +1,70 @@
+rootless.storage.cvms Entitlement Scan
+=======================================
+Date: 2026-04-22
+Host: macOS Darwin 25.4.0
+
+OBJECTIVE: Find all binaries with com.apple.rootless.storage.cvms entitlement.
+These can write to /private/var/db/CVMS/ despite SIP, making them potential
+confused deputies for the CVMServer temp file race condition.
+
+SCAN SCOPE:
+  - /usr/bin, /usr/sbin, /usr/libexec (all executables)
+  - /System/Library/Frameworks (OpenGL, OpenGLES, Metal, MetalPerformanceShaders, GPU*)
+  - /System/Library/PrivateFrameworks (top 2000 executables)
+  - /System/Library/CoreServices, /System/Library/Extensions
+  - /System/Library/LaunchDaemons, /System/Library/LaunchAgents (plist grep)
+
+========================================================================
+BINARIES WITH com.apple.rootless.storage.cvms
+========================================================================
+
+1. /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer
+   - ENTITLEMENTS:
+       com.apple.rootless.storage.cvms = true
+       com.apple.security.cs.allow-jit = true
+       jit-codesigning = true
+   - LAUNCH DAEMON: com.apple.cvmsServ (via com.apple.cvmsServ.plist)
+   - MACH SERVICE: com.apple.cvmsServ
+   - RUNS AS: root (LaunchDaemon)
+   - NOTE: This is the ONLY binary on the system with this entitlement.
+
+========================================================================
+BINARIES WITHOUT com.apple.rootless.storage.cvms (CVM-related)
+========================================================================
+
+CVMCompiler variants (NONE have the entitlement):
+  - /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMCompiler
+      LaunchAgents: cvmsCompAgent_x86_64, cvmsCompAgent_x86_64_1 (runs as root)
+  - /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/3425AMD/CVMCompiler
+      LaunchAgents: cvmsCompAgent3425AMD_x86_64, cvmsCompAgent3425AMD_x86_64_1 (runs as root)
+  - /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/3600/CVMCompiler
+      LaunchAgents: cvmsCompAgent3600_arm64, cvmsCompAgent3600_arm64_1, 3600_x86_64, 3600_x86_64_1 (runs as root)
+  - /System/Library/Frameworks/OpenGLES.framework/CVMCompiler
+      LaunchAgents: cvmsCompAgent_arm64, cvmsCompAgent_arm64_1 (runs as user 'mobile')
+      NOTE: Binary NOT FOUND on disk (arm64 native, may not exist on this platform)
+
+========================================================================
+ANALYSIS
+========================================================================
+
+CVMServer is the SOLE binary with rootless.storage.cvms. This means:
+
+1. ATTACK SURFACE IS NARROW: Only CVMServer can write to /private/var/db/CVMS/.
+   No alternative confused deputy exists -- CVMServer itself IS the deputy.
+
+2. CVMServer also has allow-jit and jit-codesigning entitlements, meaning it
+   can generate and execute code at runtime (shader compilation). This is a
+   significant additional capability.
+
+3. The CVMCompiler agents connect to CVMServer via Mach IPC (com.apple.cvmsServ).
+   They do NOT have direct write access to /private/var/db/CVMS/.
+
+4. The race condition must be exploited through CVMServer's own file operations
+   in /private/var/db/CVMS/. Any process that can send Mach messages to
+   com.apple.cvmsServ can trigger shader compilation, which creates temp files
+   in the CVMS directory -- but the window is in CVMServer's handling, not
+   the client's.
+
+5. CONFUSED DEPUTY PATH: Any process -> Mach IPC to com.apple.cvmsServ ->
+   CVMServer creates temp file in /private/var/db/CVMS/ -> race window.
+   The "deputy" is CVMServer itself, not another binary.
