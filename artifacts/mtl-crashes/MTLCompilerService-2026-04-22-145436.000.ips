@@ -1,0 +1,202 @@
+{"app_name":"MTLCompilerService","timestamp":"2026-04-22 14:54:36.00 -0400","app_version":"372.16","slice_uuid":"787eca22-6a3d-38e4-8b66-c60699a5b571","build_version":"372.16","platform":1,"bundleID":"com.apple.MTLCompilerService","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 26.4.1 (25E253)","roots_installed":0,"name":"MTLCompilerService","incident_id":"3418C6C2-83D3-45EA-B67B-FDFB533C3CE2"}
+{
+  "uptime" : 26000,
+  "procRole" : "Unspecified",
+  "version" : 2,
+  "userID" : 501,
+  "deployVersion" : 210,
+  "modelCode" : "Mac17,5",
+  "coalitionID" : 435,
+  "osVersion" : {
+    "train" : "macOS 26.4.1",
+    "build" : "25E253",
+    "releaseType" : "User"
+  },
+  "captureTime" : "2026-04-22 14:54:35.9305 -0400",
+  "codeSigningMonitor" : 2,
+  "incident" : "3418C6C2-83D3-45EA-B67B-FDFB533C3CE2",
+  "pid" : 72943,
+  "translated" : false,
+  "cpuType" : "ARM-64",
+  "procLaunch" : "2026-04-22 14:54:35.8815 -0400",
+  "procStartAbsTime" : 627104411909,
+  "procExitAbsTime" : 627105572612,
+  "procName" : "MTLCompilerService",
+  "procPath" : "\/System\/Library\/Frameworks\/Metal.framework\/Versions\/A\/XPCServices\/MTLCompilerService.xpc\/Contents\/MacOS\/MTLCompilerService",
+  "bundleInfo" : {"CFBundleShortVersionString":"372.16","CFBundleVersion":"372.16","CFBundleIdentifier":"com.apple.MTLCompilerService"},
+  "buildInfo" : {"ProjectName":"Metal","SourceVersion":"372016000000000","BuildVersion":"102"},
+  "parentProc" : "launchd",
+  "parentPid" : 1,
+  "coalitionName" : "com.apple.Terminal",
+  "crashReporterKey" : "DCC8F3A0-A8A9-51A7-AB45-AAE540884F14",
+  "appleIntelligenceStatus" : {"state":"available"},
+  "developerMode" : 1,
+  "bootProgressRegister" : "0x2f000008",
+  "responsiblePid" : 72917,
+  "responsibleProc" : "mtl_xpc_probe",
+  "consecutiveCrashCount" : 1,
+  "throttleTimeout" : 10,
+  "codeSigningID" : "com.apple.MTLCompilerService",
+  "codeSigningTeamID" : "",
+  "codeSigningFlags" : 570506001,
+  "codeSigningValidationCategory" : 1,
+  "codeSigningTrustLevel" : 4294967295,
+  "codeSigningAuxiliaryInfo" : 0,
+  "instructionByteStream" : {"beforePC":"KB0AE+pLQPkfAQBxSbGJmj8RAPFBAQBU6UdA+R8BAHEpsZSaKQFAuQ==","atPC":"qgJAuT8BCmv2F58aiAD4NwUAABQWAIBSaAD4NuBHQPnT7RCUlgAANw=="},
+  "bootSessionUUID" : "A57B38D2-4FB1-4711-BED7-7EF3393B71EA",
+  "wakeTime" : 71,
+  "sleepWakeUUID" : "6B23AFEB-1417-4333-BFF1-AB2ECACB3A2F",
+  "sip" : "enabled",
+  "vmRegionInfo" : "0x545b52b26a2e is not in any region.  \n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      UNUSED SPACE AT END",
+  "exception" : {"codes":"0x0000000000000001, 0x4d55545b52b26a2e","rawCodes":[1,5572452865147038254],"type":"EXC_BAD_ACCESS","signal":"SIGSEGV","subtype":"KERN_INVALID_ADDRESS at 0x4d55545b52b26a2e"},
+  "termination" : {"flags":0,"code":11,"namespace":"SIGNAL","indicator":"Segmentation fault: 11","byProc":"exc handler","byPid":72943},
+  "vmregioninfo" : "0x545b52b26a2e is not in any region.  \n      REGION TYPE                    START - END         [ VSIZE] PRT\/MAX SHRMOD  REGION DETAIL\n      UNUSED SPACE AT START\n--->  \n      UNUSED SPACE AT END",
+  "extMods" : {"caller":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"system":{"thread_create":0,"thread_set_state":0,"task_for_pid":34},"targeted":{"thread_create":0,"thread_set_state":0,"task_for_pid":0},"warnings":0},
+  "faultingThread" : 2,
+  "threads" : [{"id":598763,"frames":[{"imageOffset":34080,"symbol":"__semwait_signal_nocancel","symbolLocation":8,"imageIndex":1},{"imageOffset":162604,"symbol":"nanosleep$NOCANCEL","symbolLocation":208,"imageIndex":2},{"imageOffset":162304,"symbol":"sleep$NOCANCEL","symbolLocation":52,"imageIndex":2},{"imageOffset":85964,"symbol":"_dispatch_queue_cleanup2","symbolLocation":212,"imageIndex":3},{"imageOffset":18176,"symbol":"_pthread_tsd_cleanup","symbolLocation":620,"imageIndex":4},{"imageOffset":29492,"symbol":"_pthread_exit","symbolLocation":84,"imageIndex":4},{"imageOffset":17456,"symbol":"pthread_exit","symbolLocation":88,"imageIndex":4},{"imageOffset":68488,"symbol":"dispatch_main","symbolLocation":136,"imageIndex":3},{"imageOffset":100964,"symbol":"_xpc_objc_main","symbolLocation":736,"imageIndex":5},{"imageOffset":174656,"symbol":"_xpc_main","symbolLocation":40,"imageIndex":5},{"imageOffset":99808,"symbol":"xpc_main","symbolLocation":64,"imageIndex":5},{"imageOffset":18048,"symbol":"main","symbolLocation":56,"imageIndex":0},{"imageOffset":130468,"symbol":"start","symbolLocation":6992,"imageIndex":6}],"threadState":{"x":[{"value":4},{"value":0},{"value":1},{"value":1},{"value":1},{"value":0},{"value":52},{"value":0},{"value":8302505984,"symbolLocation":3288,"symbol":"usual_extra"},{"value":16387},{"value":10},{"value":6088814392},{"value":2303},{"value":8302516448,"symbolLocation":0,"symbol":"vm_page_size"},{"value":663552},{"value":17},{"value":423},{"value":8325767000},{"value":0},{"value":6088814304},{"value":6088814320},{"value":8302469536,"symbolLocation":2272,"symbol":"_main_thread"},{"value":8302559280,"symbolLocation":0,"symbol":"_pthread_keys"},{"value":8302468488,"symbolLocation":1224,"symbol":"_main_thread"},{"value":8302467568,"symbolLocation":304,"symbol":"_main_thread"},{"value":8302526464},{"value":10},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6491233068},"cpsr":{"value":1610612736},"fp":{"value":6088814288},"sp":{"value":6088814240},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6492337440},"far":{"value":0}}},{"id":598765,"frames":[{"imageOffset":34136,"symbol":"__sigsuspend_nocancel","symbolLocation":8,"imageIndex":1},{"imageOffset":86216,"symbol":"_dispatch_sigsuspend","symbolLocation":48,"imageIndex":3},{"imageOffset":86168,"symbol":"_dispatch_sig_thread","symbolLocation":56,"imageIndex":3}],"threadState":{"x":[{"value":4},{"value":0},{"value":0},{"value":6089371584},{"value":6089371712},{"value":419432703},{"value":0},{"value":0},{"value":6089371584},{"value":6089371584},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":410},{"value":8325771504},{"value":0},{"value":6491020272,"symbolLocation":0,"symbol":"_dispatch_sigsuspend.mask"},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":6490849480},"cpsr":{"value":536870912},"fp":{"value":6089371552},"sp":{"value":6089371536},"esr":{"value":1442840704,"description":"(Syscall)"},"pc":{"value":6492337496},"far":{"value":0}}},{"triggered":true,"id":598766,"threadState":{"x":[{"value":80},{"value":50081087537},{"value":14998394143816890508},{"value":50081087541},{"value":14998394143816890508},{"value":4},{"value":114},{"value":0},{"value":4},{"value":1347179597},{"value":86102606741582},{"value":50080235544},{"value":0},{"value":3709},{"value":110},{"value":549756338176},{"value":14998394143816890508},{"value":11216230256},{"value":0},{"value":50081087536},{"value":4563417240},{"value":5572452865147038254},{"value":0},{"value":50081087968},{"value":50081087992},{"value":50081087992},{"value":4563418256},{"value":0},{"value":0}],"flavor":"ARM_THREAD_STATE64","lr":{"value":3271161451589649688},"cpsr":{"value":536870912},"fp":{"value":4563417840},"sp":{"value":4563417104},"esr":{"value":2449473540,"description":"(Data Abort) byte read Translation fault"},"pc":{"value":9746761028,"matchesCrashFrame":1},"far":{"value":5572452865147038254}},"queue":"com.apple.root.default-qos.overcommit","frames":[{"imageOffset":251204,"symbol":"metalfe::GPUArchiver::guessDescriptorExtension(llvm::MemoryBuffer const*)","symbolLocation":1576,"imageIndex":8},{"imageOffset":273060,"symbol":"metalfe::GPUArchiver::addDescriptor(llvm::MachO::Architecture, llvm::MemoryBuffer const*, llvm::raw_ostream&)","symbolLocation":548,"imageIndex":8},{"imageOffset":11780,"symbol":"MTLGPUArchiverAddDescriptor","symbolLocation":232,"imageIndex":9},{"imageOffset":607716,"symbol":"MTLCompilerObject::generateMachO(void const*, unsigned long, void (unsigned int, void const*, unsigned long, char const*) block_pointer)","symbolLocation":368,"imageIndex":10},{"imageOffset":635340,"symbol":"split_stack_call","symbolLocation":24,"imageIndex":10},{"imageOffset":582496,"symbol":"MTLCodeGenServiceBuildRequest","symbolLocation":324,"imageIndex":10},{"imageOffset":4172,"symbol":"compileRequestMain","symbolLocation":140,"imageIndex":0},{"imageOffset":8668,"symbol":"MTLCompilerService::messageHandler(NSObject<OS_xpc_object>*)","symbolLocation":932,"imageIndex":0},{"imageOffset":58436,"symbol":"_xpc_connection_call_event_handler","symbolLocation":112,"imageIndex":5},{"imageOffset":52444,"symbol":"_xpc_connection_mach_event","symbolLocation":1488,"imageIndex":5},{"imageOffset":111864,"symbol":"_dispatch_client_callout4","symbolLocation":16,"imageIndex":3},{"imageOffset":122516,"symbol":"_dispatch_mach_msg_invoke","symbolLocation":480,"imageIndex":3},{"imageOffset":40600,"symbol":"_dispatch_lane_serial_drain","symbolLocation":332,"imageIndex":3},{"imageOffset":125932,"symbol":"_dispatch_mach_invoke","symbolLocation":472,"imageIndex":3},{"imageOffset":85556,"symbol":"_dispatch_root_queue_drain_deferred_wlh","symbolLocation":284,"imageIndex":3},{"imageOffset":83764,"symbol":"_dispatch_workloop_worker_thread","symbolLocation":720,"imageIndex":3},{"imageOffset":11968,"symbol":"_pthread_wqthread","symbolLocation":292,"imageIndex":4},{"imageOffset":7184,"symbol":"start_wqthread","symbolLocation":8,"imageIndex":4}]}],
+  "usedImages" : [
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 4378066944,
+    "CFBundleShortVersionString" : "372.16",
+    "CFBundleIdentifier" : "com.apple.MTLCompilerService",
+    "size" : 32768,
+    "uuid" : "787eca22-6a3d-38e4-8b66-c60699a5b571",
+    "path" : "\/System\/Library\/Frameworks\/Metal.framework\/Versions\/A\/XPCServices\/MTLCompilerService.xpc\/Contents\/MacOS\/MTLCompilerService",
+    "name" : "MTLCompilerService",
+    "CFBundleVersion" : "372.16"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6492303360,
+    "size" : 250512,
+    "uuid" : "51565b39-f595-3e96-a217-fef29815057a",
+    "path" : "\/usr\/lib\/system\/libsystem_kernel.dylib",
+    "name" : "libsystem_kernel.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6491070464,
+    "size" : 528120,
+    "uuid" : "66ebd321-6899-3863-ba24-5cfc3076a0cb",
+    "path" : "\/usr\/lib\/system\/libsystem_c.dylib",
+    "name" : "libsystem_c.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6490763264,
+    "size" : 291392,
+    "uuid" : "e17aa23f-db2a-3302-b14c-f6b08c540fcf",
+    "path" : "\/usr\/lib\/system\/libdispatch.dylib",
+    "name" : "libdispatch.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6492557312,
+    "size" : 52028,
+    "uuid" : "e7a73008-0c09-31e3-9dd9-0c61652f0e85",
+    "path" : "\/usr\/lib\/system\/libsystem_pthread.dylib",
+    "name" : "libsystem_pthread.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6489235456,
+    "size" : 345376,
+    "uuid" : "618039c8-9965-3782-a7d2-90fd4c3dd66f",
+    "path" : "\/usr\/lib\/system\/libxpc.dylib",
+    "name" : "libxpc.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 6488539136,
+    "size" : 679624,
+    "uuid" : "9f682dcf-340c-3bfa-bcdd-dd702f30313e",
+    "path" : "\/usr\/lib\/dyld",
+    "name" : "dyld"
+  },
+  {
+    "size" : 0,
+    "source" : "A",
+    "base" : 0,
+    "uuid" : "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 9746509824,
+    "size" : 11986856,
+    "uuid" : "650ab057-3770-33a6-90a4-1d04d117dcb0",
+    "path" : "\/System\/Library\/PrivateFrameworks\/GPUCompiler.framework\/Versions\/32023\/Libraries\/libGPUCompilerImpl.dylib",
+    "name" : "libGPUCompilerImpl.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 9746374656,
+    "size" : 131392,
+    "uuid" : "2d735f90-ea5d-3142-b951-eee0ae538005",
+    "path" : "\/System\/Library\/PrivateFrameworks\/GPUCompiler.framework\/Versions\/32023\/Libraries\/libGPUCompiler.dylib",
+    "name" : "libGPUCompiler.dylib"
+  },
+  {
+    "source" : "P",
+    "arch" : "arm64e",
+    "base" : 10094395392,
+    "CFBundleShortVersionString" : "372.16",
+    "CFBundleIdentifier" : "com.apple.MTLCompiler",
+    "size" : 772704,
+    "uuid" : "3da9519f-451e-349b-aa78-a820c8b0ebbc",
+    "path" : "\/System\/Library\/PrivateFrameworks\/MTLCompiler.framework\/Versions\/32024\/MTLCompiler",
+    "name" : "MTLCompiler",
+    "CFBundleVersion" : "372.16"
+  }
+],
+  "sharedCache" : {
+  "base" : 6487408640,
+  "size" : 5978570752,
+  "uuid" : "2d40543a-792e-37b8-978d-3d7030e1aa81"
+},
+  "vmSummary" : "ReadOnly portion of Libraries: Total=941.4M resident=0K(0%) swapped_out_or_unallocated=941.4M(100%)\nWritable regions: Total=153.1M written=272K(0%) resident=272K(0%) swapped_out=0K(0%) unallocated=152.8M(100%)\n\n                                VIRTUAL   REGION \nREGION TYPE                        SIZE    COUNT (non-coalesced) \n===========                     =======  ======= \nActivity Tracing                   256K        1 \nDispatch continuations            48.0M        1 \nGuard                             53.7M        6 \nKernel Alloc Once                   32K        1 \nMALLOC                            23.5M       73 \nMALLOC guard page                 3968K        4 \nMALLOC_SMALL                      1184K       63 \nMemory Tag 22                     64.0M        1 \nSTACK GUARD                       56.0M        3 \nStack                             17.0M        4 \nStack Guard                         16K        1 \nVM_ALLOCATE                        528K        2 \n__AUTH                            1326K      150 \n__AUTH_CONST                      18.1M      348 \n__CTF                               824        1 \n__DATA                            4337K      301 \n__DATA_CONST                      19.0M      347 \n__DATA_DIRTY                      1631K      289 \n__FONT_DATA                        2352        1 \n__LINKEDIT                       572.4M        2 \n__OBJC_RO                         79.1M        1 \n__OBJC_RW                         2597K        1 \n__TEXT                           369.0M      356 \n__TPRO_CONST                       128K        2 \ndyld private memory                176K        5 \nmapped file                       10.1M        3 \npage table in kernel               272K        1 \nshared memory                       48K        2 \n===========                     =======  ======= \nTOTAL                              1.3G     1970 \n",
+  "legacyInfo" : {
+  "threadTriggered" : {
+    "queue" : "com.apple.root.default-qos.overcommit"
+  }
+},
+  "logWritingSignature" : "b12f79413c19988c956167889242a8f5f1b04ef4",
+  "roots_installed" : 0,
+  "bug_type" : "309",
+  "trmStatus" : 2048,
+  "voucherInfos" : [{"originatorName":"mtl_xpc_probe","proximateName":"mtl_xpc_probe","thread_id":598766}],
+  "trialInfo" : {
+  "rollouts" : [
+    {
+      "rolloutId" : "648cada15dbc71671bb3aa1b",
+      "factorPackIds" : [
+        "65a81173096f6a1f1ba46525"
+      ],
+      "deploymentId" : 240000116
+    },
+    {
+      "rolloutId" : "67fd77fe1f9da9148f70d6ed",
+      "factorPackIds" : [
+
+      ],
+      "deploymentId" : 240000020
+    }
+  ],
+  "experiments" : [
+    {
+      "treatmentId" : "3145275e-2939-4f2a-994f-b57009c33642",
+      "experimentId" : "69bc43737856540bea5e9184",
+      "deploymentId" : 400000001
+    }
+  ]
+}
+}
