@@ -1,0 +1,29 @@
+=== Memory Blocks ===
+Total blocks: 20
+  __TEXT: 0xfffffe000746ae90 - 0xfffffe000746b557 (1736 bytes / 0.0 MB)
+  __cstring: 0xfffffe000746b558 - 0xfffffe000746dec3 (10604 bytes / 0.0 MB)
+  __os_log: 0xfffffe000746dec4 - 0xfffffe00074762cf (33804 bytes / 0.0 MB)
+  __const: 0xfffffe00074762d0 - 0xfffffe000747ae8f (19392 bytes / 0.0 MB)
+  __auth_got: 0xfffffe0007fdf8d0 - 0xfffffe0007fdfc0f (832 bytes / 0.0 MB)
+  __got: 0xfffffe0007fdfc10 - 0xfffffe0007fdfca7 (152 bytes / 0.0 MB)
+  __mod_init_func: 0xfffffe0007fdfca8 - 0xfffffe0007fdfd4f (168 bytes / 0.0 MB)
+  __mod_term_func: 0xfffffe0007fdfd50 - 0xfffffe0007fdfdf7 (168 bytes / 0.0 MB)
+  __const: 0xfffffe0007fdfdf8 - 0xfffffe0007fe5f17 (24864 bytes / 0.0 MB)
+  __kalloc_type: 0xfffffe0007fe5f18 - 0xfffffe0007fe6bd7 (3264 bytes / 0.0 MB)
+  __DATA_CONST: 0xfffffe0007fe6bd8 - 0xfffffe0007fe78cf (3320 bytes / 0.0 MB)
+  __text: 0xfffffe00092059b0 - 0xfffffe000922d19b (161772 bytes / 0.2 MB) *** CONTAINS JPEG *** *** CONTAINS CRASH LR ***
+  __TEXT_EXEC: 0xfffffe000922d19c - 0xfffffe000922d9af (2068 bytes / 0.0 MB)
+  __data: 0xfffffe000c3e5980 - 0xfffffe000c3e7a87 (8456 bytes / 0.0 MB)
+  __common: 0xfffffe000c3e7a88 - 0xfffffe000c3e7ddf (856 bytes / 0.0 MB)
+  __bss: 0xfffffe000c3e7de0 - 0xfffffe000c3e7de0 (1 bytes / 0.0 MB)
+  __DATA: 0xfffffe000c3e7de1 - 0xfffffe000c3e997f (7071 bytes / 0.0 MB)
+  __LINKEDIT: 0xfffffe000c644000 - 0xfffffe000c676467 (205928 bytes / 0.2 MB)
+  __LINKEDIT: 0xfffffe000c676468 - 0xfffffe000c677fff (7064 bytes / 0.0 MB)
+  EXTERNAL: 0xfffffe000c679000 - 0xfffffe000c679df7 (3576 bytes / 0.0 MB)
+
+Using block: __text
+
+Instructions disassembled: 39513
+Functions from PACIBSP: 0
+Total functions after RET heuristic: 0
+Crash function: startDecoderExt @ fffffe000921093c

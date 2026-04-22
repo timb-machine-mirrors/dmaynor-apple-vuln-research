@@ -1,0 +1,202 @@
+=== Disassembly around crash LR 0xfffffe0009210ae0 ===
+
+0xfffffe0009210950: stp x22,x21,[sp, #0x50]                 
+0xfffffe0009210954: stp x20,x19,[sp, #0x60]                 
+0xfffffe0009210958: stp x29,x30,[sp, #0x70]                 
+0xfffffe000921095c: add x29,sp,#0x70                        
+0xfffffe0009210960: mov x20,x2                              
+0xfffffe0009210964: mov x19,x1                              
+0xfffffe0009210968: mov x22,x0                              
+0xfffffe000921096c: mov w23,#0x2bc                          
+0xfffffe0009210970: movk w23,#0xe000, LSL #16               
+0xfffffe0009210974: mov w26,#0x448                          
+0xfffffe0009210978: movk w26,#0x2bc7, LSL #16               
+0xfffffe000921097c: cbz x1,0xfffffe0009210af0               
+0xfffffe0009210980: mov x25,x4                              
+0xfffffe0009210984: mov x24,x3                              
+0xfffffe0009210988: ldr w2,[x19, #0x48]                     
+0xfffffe000921098c: ldr x8,[x19, #0x30]                     
+0xfffffe0009210990: cmp x8,#0x0                             
+0xfffffe0009210994: cset w3,ne                              
+0xfffffe0009210998: ldr w8,[x19, #0x14]                     
+0xfffffe000921099c: ldrh w9,[x19, #0x18]                    
+0xfffffe00092109a0: orr w4,w9,w8, LSL #0x10                 
+0xfffffe00092109a4: mov w0,#0x448                           
+0xfffffe00092109a8: movk w0,#0x2bc7, LSL #16                
+0xfffffe00092109ac: mov x1,#0x0                             
+0xfffffe00092109b0: mov x5,#0x0                             
+0xfffffe00092109b4: bl 0xfffffe000b946590                   
+0xfffffe00092109b8: adrp x0,-0x1fff801a000                  
+0xfffffe00092109bc: add x0,x0,#0x2d8                        
+0xfffffe00092109c0: bl 0xfffffe000bb865b4                   
+0xfffffe00092109c4: cbz x0,0xfffffe0009210b1c               
+0xfffffe00092109c8: mov x21,x0                              
+0xfffffe00092109cc: add x27,x0,#0x344                       
+0xfffffe00092109d0: mov w23,#0x842                          
+0xfffffe00092109d4: movk w23,#0x6c7, LSL #16                
+0xfffffe00092109d8: bl 0xfffffe000920f910                   
+0xfffffe00092109dc: ldr w2,[x19, #0x48]                     
+0xfffffe00092109e0: sub w0,w23,#0x3d                        
+0xfffffe00092109e4: mov x1,#0x0                             
+0xfffffe00092109e8: mov x3,#0x0                             
+0xfffffe00092109ec: mov x4,#0x0                             
+0xfffffe00092109f0: mov x5,#0x0                             
+0xfffffe00092109f4: bl 0xfffffe000b946590                   
+0xfffffe00092109f8: add x0,x21,#0xf8                        
+0xfffffe00092109fc: bl 0xfffffe000b3d02e8                   
+0xfffffe0009210a00: stp x25,x24,[x21]                       
+0xfffffe0009210a04: ldr q0,[x19, #0x30]                     
+0xfffffe0009210a08: ldr x8,[x19, #0x30]                     
+0xfffffe0009210a0c: str q0,[x21, #0x10]                     
+0xfffffe0009210a10: ldr x9,[x19, #0x40]                     
+0xfffffe0009210a14: str x9,[x21, #0x20]                     
+0xfffffe0009210a18: ldp w9,w10,[x19]                        
+0xfffffe0009210a1c: str w9,[x21, #0x2ac]                    
+0xfffffe0009210a20: ldp w9,w11,[x19, #0x8]                  
+0xfffffe0009210a24: str w9,[x21, #0x2b0]                    
+0xfffffe0009210a28: ldrb w9,[x19, #0x20]                    
+0xfffffe0009210a2c: and w12,w9,#0x1                         
+0xfffffe0009210a30: strb w12,[x21, #0x310]                  
+0xfffffe0009210a34: ubfx w12,w9,#0x1,#0x1                   
+0xfffffe0009210a38: strb w12,[x21, #0x312]                  
+0xfffffe0009210a3c: ubfx w9,w9,#0x2,#0x1                    
+0xfffffe0009210a40: strb w9,[x21, #0x314]                   
+0xfffffe0009210a44: str wzr,[x21, #0x2a8]                   
+0xfffffe0009210a48: str w10,[x21, #0x320]                   
+0xfffffe0009210a4c: str w11,[x21, #0x324]                   
+0xfffffe0009210a50: ldur d0,[x19, #0x14]                    
+0xfffffe0009210a54: str d0,[x21, #0x328]                    
+0xfffffe0009210a58: ldur d0,[x19, #0x4c]                    
+0xfffffe0009210a5c: str d0,[x27, #0x38]                     
+0xfffffe0009210a60: ldur d0,[x19, #0x24]                    
+0xfffffe0009210a64: str d0,[x21, #0x350]                    
+0xfffffe0009210a68: ldr w9,[x19, #0x48]                     
+0xfffffe0009210a6c: str w9,[x21, #0x438]                    
+0xfffffe0009210a70: ldr w9,[x19, #0x70]                     
+0xfffffe0009210a74: str w9,[x21, #0x398]                    
+0xfffffe0009210a78: ldr w9,[x19, #0x74]                     
+0xfffffe0009210a7c: str w9,[x21, #0x39c]                    
+0xfffffe0009210a80: ldr w9,[x19, #0x7c]                     
+0xfffffe0009210a84: str w9,[x21, #0x3a0]                    
+0xfffffe0009210a88: ldr w10,[x19, #0x80]                    
+0xfffffe0009210a8c: str w10,[x21, #0x3a4]                   
+0xfffffe0009210a90: ldr w10,[x19, #0x78]                    
+0xfffffe0009210a94: str w10,[x21, #0x3a8]                   
+0xfffffe0009210a98: ldr w10,[x19, #0x54]                    
+0xfffffe0009210a9c: str w10,[x21, #0x3ac]                   
+0xfffffe0009210aa0: ldr w10,[x19, #0x58]                    
+0xfffffe0009210aa4: str w10,[x21, #0x3b0]                   
+0xfffffe0009210aa8: cbz x8,0xfffffe0009210b24               
+0xfffffe0009210aac: lsr x1,x9,#0x2                          
+0xfffffe0009210ab0: add x0,x21,#0x3d8                       
+0xfffffe0009210ab4: bl 0xfffffe0009210e6c                   
+0xfffffe0009210ab8: ldr w8,[x21, #0x3a0]                    
+0xfffffe0009210abc: ldr x23,[x21, #0x3d8]                   
+0xfffffe0009210ac0: ldr x25,[x21, #0x3e8]                   
+0xfffffe0009210ac4: and x24,x8,#0xfffffffc                  
+0xfffffe0009210ac8: cmp w8,#0x4                             
+0xfffffe0009210acc: b.cc 0xfffffe0009210ae0                 
+0xfffffe0009210ad0: add x1,x19,#0x84                        
+0xfffffe0009210ad4: mov x0,x23                              
+0xfffffe0009210ad8: mov x2,x24                              
+0xfffffe0009210adc: bl 0xfffffe000b380bf0                   
+0xfffffe0009210ae0: sub x8,x25,x23                            <<< CRASH LR
+0xfffffe0009210ae4: cmp x8,x24                              
+0xfffffe0009210ae8: b.ge 0xfffffe0009210b34                 
+0xfffffe0009210aec: brk #0x800                              
+0xfffffe0009210af0: stp xzr,x20,[sp, #0x8]                  
+0xfffffe0009210af4: str x22,[sp]                            
+0xfffffe0009210af8: adrp x0,-0x1fff8b96000                  
+0xfffffe0009210afc: add x0,x0,#0xe90                        
+0xfffffe0009210b00: adrp x1,-0x1fff8021000                  
+0xfffffe0009210b04: ldr x1,[x1, #0xc70]                     
+0xfffffe0009210b08: adrp x3,-0x1fff8b90000                  
+0xfffffe0009210b0c: add x3,x3,#0xae3                        
+0xfffffe0009210b10: mov w2,#0x0                             
+0xfffffe0009210b14: bl 0xfffffe000bb5d0b4                   
+0xfffffe0009210b18: b 0xfffffe0009210d44                    
+0xfffffe0009210b1c: add w23,w23,#0x1                        
+0xfffffe0009210b20: b 0xfffffe0009210d44                    
+0xfffffe0009210b24: add x8,x19,#0x84                        
+0xfffffe0009210b28: str x8,[x21, #0x3c8]                    
+0xfffffe0009210b2c: mov w8,#0x3df                           
+0xfffffe0009210b30: str x8,[x21, #0x3d0]                    
+0xfffffe0009210b34: ldr w8,[x19, #0x5c]                     
+0xfffffe0009210b38: str w8,[x21, #0x3b4]                    
+0xfffffe0009210b3c: ldr w8,[x19, #0x60]                     
+0xfffffe0009210b40: str w8,[x21, #0x3b8]                    
+0xfffffe0009210b44: ldr w8,[x19, #0x64]                     
+0xfffffe0009210b48: str w8,[x21, #0x3bc]                    
+0xfffffe0009210b4c: ldr w8,[x19, #0x68]                     
+0xfffffe0009210b50: str w8,[x21, #0x3c0]                    
+0xfffffe0009210b54: ldr w8,[x19, #0x6c]                     
+0xfffffe0009210b58: str w8,[x21, #0x3c4]                    
+0xfffffe0009210b5c: ldr w8,[x19, #0x2c]                     
+0xfffffe0009210b60: cmp w8,#0x1                             
+0xfffffe0009210b64: b.le 0xfffffe0009210ba4                 
+0xfffffe0009210b68: cmp w8,#0x4                             
+0xfffffe0009210b6c: b.eq 0xfffffe0009210bdc                 
+0xfffffe0009210b70: cmp w8,#0x3                             
+0xfffffe0009210b74: b.eq 0xfffffe0009210c08                 
+0xfffffe0009210b78: cmp w8,#0x2                             
+0xfffffe0009210b7c: b.ne 0xfffffe0009210dc4                 
+0xfffffe0009210b80: str xzr,[x27]                           
+0xfffffe0009210b84: add x8,x21,#0x338                       
+0xfffffe0009210b88: add x9,x21,#0x33c                       
+0xfffffe0009210b8c: add x10,x21,#0x340                      
+0xfffffe0009210b90: mov w11,#0x8                            
+0xfffffe0009210b94: str w11,[x8]                            
+0xfffffe0009210b98: str w11,[x9]                            
+0xfffffe0009210b9c: str w11,[x10]                           
+0xfffffe0009210ba0: b 0xfffffe0009210c64                    
+0xfffffe0009210ba4: cbz w8,0xfffffe0009210c38               
+0xfffffe0009210ba8: cmp w8,#0x1                             
+0xfffffe0009210bac: b.ne 0xfffffe0009210dc4                 
+0xfffffe0009210bb0: movi v0.2S,#0x1                         
+0xfffffe0009210bb4: str d0,[x27]                            
+0xfffffe0009210bb8: add x8,x21,#0x338                       
+0xfffffe0009210bbc: add x9,x21,#0x33c                       
+0xfffffe0009210bc0: add x10,x21,#0x340                      
+0xfffffe0009210bc4: mov w11,#0x10                           
+0xfffffe0009210bc8: str w11,[x8]                            
+0xfffffe0009210bcc: mov w8,#0x8                             
+0xfffffe0009210bd0: str w8,[x9]                             
+0xfffffe0009210bd4: mov w8,#0x6                             
+0xfffffe0009210bd8: b 0xfffffe0009210c60                    
+0xfffffe0009210bdc: add x8,x21,#0x344                       
+0xfffffe0009210be0: mov x9,#0x4                             
+0xfffffe0009210be4: movk x9,#0x3, LSL #32                   
+0xfffffe0009210be8: str x9,[x8]                             
+0xfffffe0009210bec: add x8,x21,#0x338                       
+0xfffffe0009210bf0: add x9,x21,#0x33c                       
+0xfffffe0009210bf4: add x10,x21,#0x340                      
+0xfffffe0009210bf8: mov w11,#0x8                            
+0xfffffe0009210bfc: str w11,[x8]                            
+0xfffffe0009210c00: str w11,[x9]                            
+0xfffffe0009210c04: b 0xfffffe0009210c30                    
+0xfffffe0009210c08: adrp x8,-0x1fff8b8a000                  
+0xfffffe0009210c0c: ldr d0,[x8, #0xc68]                     
+0xfffffe0009210c10: str d0,[x27]                            
+0xfffffe0009210c14: add x8,x21,#0x338                       
+0xfffffe0009210c18: add x9,x21,#0x33c                       
+0xfffffe0009210c1c: add x10,x21,#0x340                      
+0xfffffe0009210c20: mov w11,#0x20                           
+0xfffffe0009210c24: str w11,[x8]                            
+0xfffffe0009210c28: mov w8,#0x8                             
+0xfffffe0009210c2c: str w8,[x9]                             
+0xfffffe0009210c30: mov w8,#0x18                            
+0xfffffe0009210c34: b 0xfffffe0009210c60                    
+0xfffffe0009210c38: adrp x8,-0x1fff8b8a000                  
+0xfffffe0009210c3c: ldr d0,[x8, #0xc70]                     
+0xfffffe0009210c40: str d0,[x27]                            
+0xfffffe0009210c44: add x8,x21,#0x338                       
+0xfffffe0009210c48: add x9,x21,#0x33c                       
+0xfffffe0009210c4c: add x10,x21,#0x340                      
+0xfffffe0009210c50: mov w11,#0x10                           
+0xfffffe0009210c54: str w11,[x8]                            
+0xfffffe0009210c58: str w11,[x9]                            
+0xfffffe0009210c5c: mov w8,#0x4                             
+0xfffffe0009210c60: str w8,[x10]                            
+0xfffffe0009210c64: ldr x0,[x22, #0xc8]                     
+0xfffffe0009210c68: ldr x16,[x0]                            
+0xfffffe0009210c6c: mov x17,x0                              
