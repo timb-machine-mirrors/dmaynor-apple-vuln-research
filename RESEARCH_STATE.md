@@ -1590,6 +1590,53 @@
 - **Severity: CRITICAL (CVSS 7.5)** — unprivileged kernel panic, instant reboot, no user interaction
 - **Cross-platform risk: HIGH** — AppleJPEGDriver present on ALL Apple Silicon (iPhone, iPad, Mac)
 
+#### Fresh eyes aka a clean claude session post crash reboot
+
+**Date:** 2026-04-22
+**Context:** Fresh Claude session with zero prior context analyzed `/Volumes/X9_Pro/neo2_crash/` — the forensic capture from the PanicMedic reboot caused by `v047_lr_hunt` on 2026-04-21. All observations below are from cold-reading the crash data without access to prior session history.
+
+##### Crash Summary
+- **Trigger:** `v047_lr_hunt` (PID 806) fired 200 `IOConnectCallStructMethod` sel=5 calls to AppleJPEGDriver with offset-marker payloads (`0xDEAD00XX41414141`)
+- **Fault:** Kernel data abort on CPU 4 (PACC1 performance core), ESR `0x96000007` (translation fault level 3)
+- **FAR:** `0xfffffe2f9dfc0000` — exactly 1 byte past the end of a `data.kalloc.32768` allocation
+- **PGZ verdict:** Out-of-bounds (high confidence), 1 byte past element `[0xfffffe2f9dfb8000, 0xfffffe2f9dfc0000)`
+- **Recovery:** Watchdog reset (`wdog,reset_in_1`), boot into PanicMedic, reset count=1
+
+##### Register State Analysis
+| Register | Value | Interpretation |
+|----------|-------|----------------|
+| x12 | `0xdead000541414141` | Offset marker #5 from input buffer (offset 0x5C + 5*8 = 0x84) |
+| x13 | `0xdead000641414141` | Offset marker #6 (offset 0x8C) |
+| x14 | `0xdead000741414141` | Offset marker #7 (offset 0x94) |
+| x15 | `0xdead000841414141` | Offset marker #8 (offset 0x9C) |
+| x24 | `0x0000000041414140` | Low 32 bits are `AAAA` minus 1 — corrupted by marker data, off by alignment |
+| x16 | `0x2badfe6f10800000` | **PAC auth failure** — `0x2bad` prefix means pointer authentication failed on a corrupted pointer. The kernel tried to authenticate a forged/corrupted pointer and rejected it |
+| lr | `0xd9fcfe0037fd4ae0` | PAC-signed AppleJPEGDriver address — NOT our marker. LR hunt did not land this run |
+| pc | `0xfffffe003a144c58` | Kernel text exec base + 0xc58 — early in the fault handler |
+
+##### Key Observations
+
+1. **Markers landed in x12-x15, not lr.** The OOB write went sideways into adjacent heap metadata/data, not upward into a stack frame's saved return address. On this heap layout, the 32KB allocation's overflow neighbor doesn't contain stack frames. The lr hunt needs different heap grooming to place a stack frame adjacent to the JPEG allocation.
+
+2. **PAC failure in x16 is exploitability signal.** The `0x2bad` prefix means the corrupted data reached a code path that dereferences a PAC-authenticated pointer. This proves attacker-controlled data can influence pointer authentication — valuable for a bounty writeup even though it didn't bypass PAC. It shows the corruption reaches a control-flow-relevant location.
+
+3. **x24 = `0x41414140` (not `0x41414141`) is interesting.** The low bit got cleared, suggesting this value was used as an address or offset that got aligned/masked before the fault. Could indicate it was used as a page-aligned pointer or array index. Worth investigating which kernel code path uses x24 at the crash site.
+
+4. **The 1-byte OOB is a minimum bound, not the true overflow size.** PGZ caught it at exactly 1 byte past because that's where the guard page starts. The actual overflow from the JPEG driver could be writing much more — PGZ just catches the first byte that crosses. The markers in x12-x15 (offsets 0x84-0x9C in the input) confirm data well past the allocation boundary is reaching kernel registers.
+
+5. **GZAlloc was active (probabilistic).** The machine had kernel memory debugging enabled. This means PGZ will catch the OOB ~50% of the time before it corrupts anything useful. For a reliable exploit chain, either exhaust PGZ (as attempted in `v047_pgz_exhaust.m`) or find a non-PGZ-catchable variant of the overflow. The `v047_pgz_exhaust.m` approach of flooding NECP clients to exhaust PGZ guard pages is the right idea.
+
+6. **Backup preservation was solid.** The `backup.sh` script captured everything needed from RecoveryOS — system state, mounted volumes, kernel logs, analytics DBs, full filesystem archives. The panic log was in `System/Volumes/Data/Library/Logs/DiagnosticReports/` (extracted from `System_Volumes.tar`) and the breadcrumb plist at `/private/var/db/com.apple.DumpPanic.panicLogPathBreadcrumb` pointed to it.
+
+7. **Recovery OS logs (31 system.log rotations, 4:11 PM - 10:58 PM)** are all from the RecoveryOS session, not the pre-crash OS. Pre-crash OS unified logs would be in the Data volume's `/var/db/diagnostics/` directory if needed. The recovery session itself was clean — no filesystem corruption detected (all fsck_apfs QUICKCHECK CLEAN).
+
+##### Recommendations for Next lr Hunt Run
+
+- **Heap groom before triggering.** The current `v047_lr_hunt.m` fires blind into whatever heap layout exists. Use the `v047_heap_chain.m` IOSurface spray approach to place controlled allocations adjacent to the JPEG driver's `kalloc.32768` zone, then trigger. Goal: put a stack frame (or a return-address-containing structure) right after the JPEG allocation.
+- **Try `kalloc.16384` instead of `kalloc.32768`.** If the driver has a code path that allocates a smaller buffer, the overflow might reach further relative to the allocation size, making stack corruption more likely.
+- **The x24 alignment artifact deserves a Ghidra session.** Disassemble `AppleJPEGDriver` at the crash-site offsets to understand what x24 is used for. If it's a loop counter or memcpy length, controlling it gives a write-what-where rather than just an OOB.
+- **Consider running without PGZ.** If the goal is lr corruption (not just proving OOB), PGZ is actively preventing the interesting crashes. A run with PGZ exhausted or disabled would let the overflow propagate further into adjacent allocations.
+
 ### VS66.10: Rapport Daemon / Framework Attack Surface Mapping (2026-04-16)
 Discovered while triaging benign UI events: `rapportd` (`_rapport`) is the trust + discovery substrate beneath Handoff, Universal Clipboard, Continuity Camera/Sketch/Markup, Apple Watch unlock, AirDrop (modern), HomeKit pairing, Find My, Personal Hotspot auto-prompt, and (macOS 15+/26) iPhone Mirroring + cross-device Apple Intelligence relays. Same daemon runs on iPhone — cross-platform leverage is high. macOS 26 added new device classes (`RPRemoteDisplayDevice`, `CMContinuityCaptureTransportRapportDevice`, `DuetSync` capability bits) that haven't been audited.
 - [x] Enumerate rapportd binary, entitlements, sandbox profile — **Phase 1 recon complete 2026-04-21**. Actual path `/usr/libexec/rapportd` (NOT `Rapport.framework/Support/`), 4.5MB universal, Platform ID 26, rapport v715.2. 100+ entitlements (frontboard.launchapplications, springboard.opensensitiveurl, octagon, ckks, homekit pairing-identity, skywalk observe-all, nfcd reader, 4 TCC allow keys, MobileGestalt protected keys incl Serial/UDID/MAC, IDS alloy.nearby + alloy.coreduet.sync). Sandbox `deny default` but file-read* on /, file-write* on keychain, iokit-open on AppleKeyStoreUserClient + IOHIDResourceDeviceUserClient, 60+ mach-lookup names, `allow network*`, allow mach-task-name. Hardened-process TRUE. Runs as user gui/501 (PID 628 current), system mode via `--system`. Findings: `findings/os/rapport/rapportd-recon-phase1.md`.
@@ -1605,3 +1652,93 @@ Discovered while triaging benign UI events: `rapportd` (`_rapport`) is the trust
 - **Why interesting:** crosses BLE → WiFi-P2P → IPC → high-privilege OS state, root-equivalent Continuity actions (clipboard, file transfer, app handoff) reachable from peer-trust establishment, runs on every Apple device. Long-tail CVE surface.
 - **Severity if exploitable:** HIGH (peer-reachable) to CRITICAL (pre-trust handler bug)
 - **Cross-platform risk: HIGH** — identical daemon on iPhone/iPad/Mac/Watch/HomePod
+
+## Cross-Platform Defense Comparison (2026-04-22)
+
+### Methodology
+Fresh M5 Air (Mac17,3, T8142) unboxed, updated to 26.4.1 (25E253), pristine snapshot captured before any research tooling installed. Neo (Mac17,5, T8140) snapshot captured same day. Both running identical OS build. Comparison performed using `scripts/platform-snapshot.sh`.
+
+**SIP caveat**: Neo is in permissive security mode (SIP 0x7f, CTRR disabled). Air is stock full security. Hardware-level features (ARM registers, DART silicon) are valid comparisons regardless of SIP state. Software enforcement features (AMFI HSP, kext loading) are flagged as potentially SIP-influenced.
+
+### Hardware Security Feature Comparison
+
+| Feature | Neo (A18 Pro) | Air (M5) | Gap? |
+|---------|:---:|:---:|:---:|
+| FEAT_MTE | **0** | **1** | **CRITICAL: A18 has NO MTE** |
+| FEAT_MTE2 | **0** | **1** | **A18 has NO MTE2** |
+| FEAT_MTE4 | **0** | **1** | **A18 has NO MTE4 — kernel heap OOB unmitigated** |
+| FEAT_MTE_NO_ADDRESS_TAGS | 0 | 1 | M5 uses separate tag storage, not in-pointer |
+| FEAT_SSBS | 0 | 0 | Neither — speculative store bypass unmitigated on both |
+| FEAT_SSBS2 | ABSENT | ABSENT | Same |
+| FEAT_SPECRES | 0 | 0 | Neither — speculation barriers absent on both |
+| FEAT_SPECRES2 | 0 | 0 | Same |
+| FEAT_ECBHB | ABSENT | ABSENT | Same — no branch history buffer clearing |
+| FEAT_CSV2 | 1 | 1 | Same |
+| FEAT_CSV3 | 1 | 1 | Same |
+| FEAT_BTI | 1 | 1 | Same — branch target identification |
+| FEAT_PAuth | 1 | 1 | Same |
+| FEAT_PAuth2 | 1 | 1 | Same |
+| FEAT_FPAC | 1 | 1 | Same — strongest PAC on both |
+| FEAT_FPACCOMBINE | 1 | 1 | Same |
+| FEAT_DIT | 1 | 1 | Same |
+| FEAT_SME | 1 | 1 | Same |
+| FEAT_SME2 | 1 | 1 | Same |
+| FEAT_RNG | ABSENT | ABSENT | Same — no hardware RNG instruction |
+
+### Software Security Feature Comparison
+
+| Feature | Neo (A18 Pro) | Air (M5) | Gap? | SIP-affected? |
+|---------|:---:|:---:|:---:|:---:|
+| SIP | **Disabled** | Enabled | Config difference | YES — intentional |
+| amfi.hsp_enable | **0** | **1** | **HSP disabled on Neo** | Likely YES |
+| sandbox.audio_active writable | YES | YES | Same on both | Needs verification |
+| debug.toggle_address_reuse writable | YES | YES | Same — ASLR weakening on both | Needs verification |
+| vfs.nspace.prevent_materialization writable | YES | YES | Same on both | Needs verification |
+| vm.panic_ws_crash writable | YES | YES | Same — kernel panic trigger on both | Needs verification |
+
+### Platform Configuration Comparison
+
+| Feature | Neo (A18 Pro) | Air (M5) | Notes |
+|---------|:---:|:---:|:---|
+| Chip | Apple A18 Pro (t8140) | Apple M5 (t8142) | iPhone vs Mac silicon |
+| Cores | 6 (2P+4E) | 10 (4S+6E) | M5 has "Super" cores |
+| RAM | 8 GB | 24 GB | |
+| DARTs | 21 | 29 | Air has 8 more (TB4-related) |
+| DART IP | dart,t8110 | dart,t8110 | Same DART silicon on both |
+| DART bypass refs | 11 | 17 | Air has more — TB4 hot-plug DMA |
+| DAPF refs | 20 | 20 | Same hardware filter count |
+| Loaded kexts | 249 | 258 | |
+| Chip-specific kexts | 7 (t8140) | 10 (t8142) | |
+| BT chipset | MediaTek MT7932 | Apple N1 (Centauri) | **Completely different vendors** |
+| WiFi chipset | MediaTek MT7932 | Apple Centauri Alpha | **Different: 3rd party vs 1st party** |
+| Thunderbolt | Absent | TB4/USB4 | Neo is USB-C only |
+| USB controller | AppleT8140USBXHCI | AppleT8142USBXHCI | Chip-specific |
+| Exclave boot stage | 100 | 100 | Same |
+| Exclave kexts | 3 | 3 | Same |
+
+### Key Findings
+
+1. **MTE gap is the headline.** M5 has MTE+MTE2+MTE4 (store-only, kernel-only per Air Phase 8.5 finding). A18 Pro has ZERO MTE. Every kernel heap corruption exploit that MTE4 would catch on M5 — including V-047's confirmed `kalloc.32768` OOB write — runs completely unmitigated on Neo. This is a provable, measurable defense regression for any code running on A18 Pro vs M5.
+
+2. **MTE4 is store-only and kernel-only on M5** (confirmed in RESEARCH_STATE_AIR.md Phase 8.5). This means: kernel heap write-based exploits are partially mitigated on M5 (store tag checks), but read-based exploits bypass MTE even on M5. On A18 Pro, NEITHER reads nor writes are checked. The A18 is strictly weaker.
+
+3. **AMFI HSP difference needs SIP-controlled re-test.** `hsp_enable=0` on Neo vs `1` on Air could be SIP-related (Neo has SIP off). If HSP is disabled purely because of SIP state, it's a config difference, not a silicon gap. If HSP stays disabled on A18 even with full security, that's a separate finding. **ACTION: Boot Neo into full security and re-check.**
+
+4. **Same DART silicon, different topology.** Both use `dart,t8110`. Same DAPF count (20). Air has more DARTs (29 vs 21) and more bypass SIDs (17 vs 11), both explained by TB4 hot-plug PCIe requirements. The DART gap hypothesis (H1 from SAT) is **not confirmed** — same silicon, same DAPF coverage. The bypass SID differences are architectural (TB4 DMA needs), not a defense regression.
+
+5. **Speculative execution: equally unmitigated on both.** Neither chip has SSBS, SPECRES, or ECBHB. This is NOT an A18-specific gap — M5 shares the same weakness. Apple Silicon broadly lacks these ARM speculation barriers.
+
+6. **PAC is identical.** Both have FPAC+FPACCOMBINE (strongest mode). No PAC gap between platforms.
+
+7. **Wireless stack is the other major divergence.** MediaTek MT7932 (3rd party, test-driver in prod, JTAG enable) vs Apple N1 Centauri (1st party, proper entitlement gating). This is a known Neo-specific attack surface, not a defense gap per se, but it means Neo has a wider wireless attack surface.
+
+### Impact on V-047 Exploitation
+
+V-047's `kalloc.32768` OOB write via AppleJPEGDriver is present on both machines (both have AppleJPEGDriver in IOKit). On M5, MTE4 store-only tagging would detect the OOB write at the zone boundary — the same PGZ-like catch but in hardware, always-on, not probabilistic. On A18, the only mitigation is PGZ (probabilistic, exhaustible). **This makes V-047 strictly more exploitable on A18 Pro than M5.**
+
+### Next Steps
+- [ ] Boot Neo into full security, re-check amfi.hsp_enable — isolate SIP effect from silicon
+- [ ] Run V-047 PoC on M5 Air — does MTE4 catch the OOB? Compare panic log with Neo's PGZ catch
+- [ ] Build RESEARCH_STATE_COORDINATION.md with cross-machine task queue
+- [ ] Detailed per-DART comparison (bypass SIDs, DAPF, granularity) from ioreg raw dumps
+- [ ] Compare chip-specific kext entitlements (7 t8140 kexts vs 10 t8142 kexts)

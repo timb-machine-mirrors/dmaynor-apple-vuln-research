@@ -1,0 +1,782 @@
+    | |   | |   "name" = <"dart-apcie0">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "vm-offset" = <00000000000000000000000800000000>
+    | |   | |   "sid" = <100000001100000012000000>
+    | |   | |   "bypass-16" = <>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "bypass-18" = <>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "interrupts" = <b7050000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "vm-base" = <0000100000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000006002000004000000070000000000000004000000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <13000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-apcie0 0"})
+    | |   | |   "reg" = <000000780200000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000e03f00000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x10000041f, registered, matched, active, busy 0 (71 ms), retain 355>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+--
+    | |   | |   "clock-protection-wr-dis-id" = <12ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-apciec0">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <fd000000fe000000ff000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "interrupts" = <dc050000>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "dead-mappings" = <00000000000000000040000000000000>
+    | |   | |   "vm-base" = <0000008000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <00010000>
+    | |   | |   "relaxed-rw-protections" = <>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-apciec0 0"})
+    | |   | |   "bypass-255" = <>
+    | |   | |   "vm-size" = <0000f07f00000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x100000355, registered, matched, active, busy 0 (39 ms), retain 12>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+--
+    | |   | |   "clock-protection-wr-dis-id" = <13ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-acio0">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000100000001100000012000000130000001400000015000000160000001700000018000000190000001a0000001b000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <0a060000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "sat-dtf-apf-bypass-2" = <>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000003f000f0000000000000001000000000004080000040000003f000f0000000000020001000000000008080000040000003f000f000000000004000100000000000c080000040000003f000f0000000000060002000000000010080000040000003f000f00000000000a0002000000000014080000040000003f000f00000000000e0002000000000018080000040000003f000f000000000012000200000000001c080000040000003f000f0000000000160002000000000020080000040000003f000f00000000001a0002000000000024080000040000003f000f00000000001e0002000000000028080000040000003f000f000000000022000200000000002c080000040000003f000f0000000000260002000000000030080000040000003f000f00000000002a0002000000000034080000040000003f000f00000000002e0002000000000038080000040000003f000f000000000032000200000000003c080000040000003f000f00000000003600010000000000>
+    | |   | |   "sid-count" = <1c000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-acio0 0"})
+    | |   | |   "reg" = <0000a8010400000000c00000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x100000333, registered, matched, active, busy 0 (87 ms), retain 78>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+--
+    | |   | |   "clock-protection-wr-dis-id" = <14ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-apciec1">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <fd000000fe000000ff000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "interrupts" = <1b060000>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "dead-mappings" = <00000000000000000040000000000000>
+    | |   | |   "vm-base" = <0000008000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <00010000>
+    | |   | |   "relaxed-rw-protections" = <>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-apciec1 0"})
+    | |   | |   "bypass-255" = <>
+    | |   | |   "vm-size" = <0000f07f00000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x100000339, registered, matched, active, busy 0 (45 ms), retain 12>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+--
+    | |   | |   "clock-protection-wr-dis-id" = <15ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-acio1">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b000000100000001100000012000000130000001400000015000000160000001700000018000000190000001a0000001b000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <49060000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "sat-dtf-apf-bypass-2" = <>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000003f000f0000000000000001000000000004080000040000003f000f0000000000020001000000000008080000040000003f000f000000000004000100000000000c080000040000003f000f0000000000060002000000000010080000040000003f000f00000000000a0002000000000014080000040000003f000f00000000000e0002000000000018080000040000003f000f000000000012000200000000001c080000040000003f000f0000000000160002000000000020080000040000003f000f00000000001a0002000000000024080000040000003f000f00000000001e0002000000000028080000040000003f000f000000000022000200000000002c080000040000003f000f0000000000260002000000000030080000040000003f000f00000000002a0002000000000034080000040000003f000f00000000002e0002000000000038080000040000003f000f000000000032000200000000003c080000040000003f000f00000000003600010000000000>
+    | |   | |   "sid-count" = <1c000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-acio1 0"})
+    | |   | |   "reg" = <0000a8090400000000c00000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x10000033d, registered, matched, active, busy 0 (73 ms), retain 78>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+--
+    | |   | |   "sid-count" = <11000000>
+    | |   | |   "AAPL,phandle" = <ae000000>
+    | |   | |   "no-sleep" = <>
+    | |   | |   "clock-protection-wr-dis-id" = <26ff>
+    | |   | |   "dapf-instance-0" = <008066a104000000038066a10400000001000000000000000000000000000000000000000000000000000000000000000003010000001f88030000004b0c1f880300000001000000000000000000000000000000000000000000000000000000000000000003010000001fc8030000004b0c1fc803000000010000000000000000000000000000000000000000000000000000000000000000030100000011880300000017001188030000000100000000000000000000000000000000000000000000000000000000000000000301000080188803000000135019880300000001000000000000000000000000000000000000000000000000000000000000000003010010c16094030000001fc8609403000000010000000000000000000000000000000000000000000000000000000000000000030100008066940300000003806694030000000100000000000000000000000000000000000000000000000000000000000000000301001081618c030000001f88618c030000000100000000000000000000000000000000000000000000000000000000000000000301000000648c030000000300648c030000000100000000000000000000000000000000000000000000000000000000000000000301000040638c030000000340638c030000000100000000000000000000000000000000000000000000000000000000000000000301000000028803000000ff7f0288030000000100000000000000000000000000000000000000000000000000000000000000000301000000e08d03000000fffff18d030000000100000000000000000000000000000000000000000000000000000000000000000301000040208803000000734320880300000001000100000000000000000000000000000000000000000000000000000000000203010004012d880300000007012d880300000001000100000000000000000000000000000000000000000000000000000000000203010000402b8803000000f7492b880300000001000100000000000000000000000000000000000000000000000000000000000203010000402888030000008b41288803000000010001000000000000000000000000000000000000000000000000000000000002030100004028c8030000008b4128c80300000001000100000000000000000000000000000000000000000000000000000000000203010000c6298803000000e3c62988030000000100010000000000000000000000000000000000000000000000000000000000020301000000000000000000010000000000000000000100000000000000000000000000000000000000000000000000000000000003018a0000000000000000010000000000000000020000000000000000000000000000000000000000000000000000000000000103018b>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "l1-tt-16" = <00c0c9ff050100000100000000000000>
+    | |   | |   "pt-region-11" = <00c0cbff0501000000c0cdff05010000>
+    | |   | |   "IOInterruptSpecifiers" = (<10020000>)
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "clock-protection-dart-state" = <00>
+    | |   | |   "vm-base-9" = <0000004000010000>
+    | |   | |   "interrupts" = <10020000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "vm-base-16" = <0000004000010000>
+    | |   | |   "vm-size" = <00c02cfeff020000>
+    | |   | |   "pt-region-16" = <00c0c9ff0501000000c0cbff05010000>
+    | |   | |   "vm-size-0" = <0000000020000000>
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "vm-size-1" = <0000000020000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "l1-tt-0" = <00c0d5ff050100000100000000000000>
+    | |   | |   "pt-region-0" = <00c0d5ff0501000000c0d7ff05010000>
+    | |   | |   "instance" = <545241440000000044415254000000005257535000000000505357524449530052575350010000005053575244495300>
+    | |   | |   "l1-tt-1" = <00c0d3ff050100000100000000000000>
+--
+    | |   | |   "sid-trace" = <0c000000>
+    | |   | |   "name" = <"dart-pmp">
+    | |   | |   "instance" = <545241440000000044415254000000005257535000000000505357524449530052575350010000005053575244495300>
+    | |   | |   "l2-tt-1" = <00c0efff050100000200000000000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "dart-options" = <65000000>
+    | |   | |   "l2-tt-0" = <0000f0ff050100000200000000000000>
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "pt-region-1" = <00c0efff050100000000f0ff05010000>
+    | |   | |   "reg" = <000030700100000000c00000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-pmp 0"})
+    | |   | |   "IOInterruptSpecifiers" = (<ec030000>)
+    | |   | |   "sid-mcw" = <0d000000>
+    | |   | |   "pt-region-0" = <0000f0ff050100000040f0ff05010000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000004a8, registered, matched, active, busy 0 (90 ms), retain 16>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "name" = <"dart-sep">
+    | |   | |   "instance" = <545241440000000044415254000000005257535000000000505357524449530052575350010000005053575244495300>
+    | |   | |   "exclave-sid" = <02000000>
+    | |   | |   "vm-base-0" = <0040000000010000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "vm-size-1" = <0000005000000000>
+    | |   | |   "dart-options" = <25000000>
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "vm-base-1" = <0000000000010000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "reg" = <0000b8f80000000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-sep 0"})
+    | |   | |   "vm-size-2" = <0000ffff00000000>
+    | |   | |   "IOInterruptSpecifiers" = (<c7010000>)
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x100000446, registered, matched, active, busy 0 (94 ms), retain 36>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+    | |   |   |   "IOPlatformSleepAction" = 80000
+--
+    | |   | |   "clock-protection-wr-dis-id" = <04ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-sio">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <0000000001000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <eb040000>
+    | |   | |   "vm-base" = <00c0010000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000003003000004000000311f00000000000001000000000000003803000004000000fcffff3f0000000000c01f00000000004003000004000000fcffff3f00000000fcff1f000000000000080000040000001f000f0000000000000004000000000004080000040000001f000f0000000000100000000000000008080000040000001f000f000000000011000000000000000c080000040000001f000f0000000000000000000000000010080000040000001f000f0000000000000000000000000014080000040000001f000f0000000000000000000000000018080000040000001f000f000000000000000000000000001c080000040000001f000f0000000000000000000000000020080000040000001f000f0000000000000000000000000024080000040000001f000f0000000000000000000000000028080000040000001f000f000000000000000000000000002c080000040000001f000f0000000000000000000000000030080000040000001f000f0000000000000000000000000034080000040000001f000f0000000000000000000000000038080000040000001f000f000000000000000000000000003c080000040000001f000f00000000000000000000000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-sio 0"})
+    | |   | |   "reg" = <000006950100000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0040feffff020000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x10000043f, registered, matched, active, busy 0 (44 ms), retain 26>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "clock-protection-dart-state" = <00>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-mtp">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <00000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "interrupts" = <fb040000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "no-sleep" = <>
+    | |   | |   "dapf-instance-0" = <00c02888030000006fc028880300000001000000000000000000000000000000000000000000000000000000000000000003010080c829880300000027ca29880300000001000000000000000000000000000000000000000000000000000000000000000003010018002d880300000013012d880300000001000000000000000000000000000000000000000000000000000000000000000003010020c02c880300000023c02c88030000000100000000000000000000000000000000000000000000000000000000000000000301002443208803000000274320880300000001000000000000000000000000000000000000000000000000000000000000000003010010c16090030000001fc86090030000000100000000000000000000000000000000000000000000000000000000000000000301000080669003000000038066900300000001000000000000000000000000000000000000000000000000000000000000000003010000c0ee900300000000e0ee90030000000100000000000000000000000000000000000000000000000000000000000000000301008c001f88030000008f001f8803000000010000000000000000000000000000000000000000000000000000000000000000030100>
+    | |   | |   "vm-base" = <0040000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-mtp 0"})
+    | |   | |   "reg" = <000080840100000000c0000000000000000081840100000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000ffff00000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x10000042f, registered, matched, active, busy 0 (25 ms), retain 14>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+--
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-usb0">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <010000000e000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <eb050000>
+    | |   | |   "vm-base" = <0040000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-usb0 0"})
+    | |   | |   "reg" = <0000f0020400000000c00000000000000000f8020400000000c00000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000ffff00000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x10000042a, registered, matched, active, busy 0 (81 ms), retain 21>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-usb1">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <010000000e000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <2a060000>
+    | |   | |   "vm-base" = <0040000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-usb1 0"})
+    | |   | |   "reg" = <0000f00a0400000000c00000000000000000f80a0400000000c00000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000ffff00000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x10000042e, registered, matched, active, busy 0 (24 ms), retain 21>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "AAPL,phandle" = <12010000>
+    | |   | |   "name" = <"dart-dcp">
+    | |   | |   "instance" = <545241440000000044415254415343005257535000000000505357524449530052575350010000005053575244495300>
+    | |   | |   "l2-tt-23" = <00c0eaff050100000200000000000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "dart-options" = <65000000>
+    | |   | |   "tz" = <00000000010000003c565d1040565d1000000000000000000000000000000000000000000000000000000000000000000000000000000000>
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "reg" = <000034760000000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dcp 0"})
+    | |   | |   "vm-size-23" = <0000000010000000>
+    | |   | |   "IOInterruptSpecifiers" = (<20030000>)
+    | |   | |   "vm-base-24" = <0000000000020000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003ca, registered, matched, active, busy 0 (38 ms), retain 37>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+    | |   |   |   "IOPlatformSleepAction" = 80000
+--
+    | |   | |   "AAPL,phandle" = <14010000>
+    | |   | |   "IODeviceMemory" = (({"address"=10841227264,"length"=49152}),({"address"=10841309184,"length"=16384}),({"address"=15039807488,"length"=16384}),({"address"=15169323008,"length"=16384}))
+    | |   | |   "name" = <"dart-disp0">
+    | |   | |   "instance" = <54524144000000004441525400000000554d4d5300000000534d4d55000000005257535000000000505357524449530052575350010000005053575244495300>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "dart-options" = <65000000>
+    | |   | |   "tz" = <00000000010000003c565d1040565d1000000000000000000000000000000000000000000000000000000000000000000000000000000000>
+    | |   | |   "l2-tt-0" = <00c0edff050100000200000000000000>
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "reg" = <000030760000000000c0000000000000004031760000000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000000f000f0000000000000003000000000004080000040000000f000f00000000000800030000000000>
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-disp0 0"})
+    | |   | |   "IOInterruptSpecifiers" = (<20030000>)
+    | |   | |   "pt-region-0" = <00c0edff0501000000c0efff05010000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003cb, registered, matched, active, busy 0 (44 ms), retain 28>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+    | |   |   |   "IOPlatformSleepAction" = 80000
+--
+    | |   | |   "clock-protection-wr-dis-id" = <20ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-disp0-isoc">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <1e000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "interrupts" = <37030000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <1f000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-disp0-isoc 0"})
+    | |   | |   "reg" = <000018760000000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000010000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003cd, registered, matched, active, busy 0 (35 ms), retain 7>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-dcpext0">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <17000000>
+    | |   | |   "vm-size-23" = <0000000010000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <68030000>
+    | |   | |   "dapf-instance-0" = <0000708003000000ff7f7180030000000000800000000000000000000000000000000000000000000000000000000000000301000040728003000000ff7f7280030000000000800000000000000000000000000000000000000000000000000000000000000301000000008003000000b7900380030000000000800000000000000000000000000000000000000000000000000000000000000301000000708203000000ffff8f820300000000008000000000000000000000000000000000000000000000000000000000000003010000003c8003000000ffff3f80030000000000800000000000000000000000000000000000000000000000000000000000000301000000009a03000000ff3f009a03000000000080000000000000000000000000000000000000000000000000000000000000030100>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <20000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dcpext0 0"})
+    | |   | |   "reg" = <000034f60200000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003d2, registered, matched, active, busy 0 (42 ms), retain 27>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+--
+    | |   | |   "clock-protection-dart-state" = <00>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-dispext0">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <0000000010000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <68030000>
+    | |   | |   "l2-tt-0" = <00c0e7ff050100000200000000000000>
+    | |   | |   "real-time" = <>
+    | |   | |   "pt-region-0" = <00c0e7ff0501000000c0e9ff05010000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <20000000>
+    | |   | |   "pt-region-16" = <00c0e0ff0501000000c0e1ff05010000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "l2-tt-16" = <00c0e0ff050100000200000000000000>
+    | |   | |   "reg" = <000030f60200000000c0000000000000004031f60200000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000010000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003d3, registered, matched, active, busy 0 (45 ms), retain 9>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+--
+    | |   | |   "clock-protection-wr-dis-id" = <1cff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-dispext0-isoc">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <1e000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "interrupts" = <7f030000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <1f000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dispext0-isoc 0"})
+    | |   | |   "reg" = <000018f60200000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000010000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003d4, registered, matched, active, busy 0 (66 ms), retain 7>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-dcpext1">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <17000000>
+    | |   | |   "vm-size-23" = <0000000010000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <b3030000>
+    | |   | |   "dapf-instance-0" = <0000708003000000ff7f7180030000000000800000000000000000000000000000000000000000000000000000000000000301000040728003000000ff7f7280030000000000800000000000000000000000000000000000000000000000000000000000000301000000008003000000b7900380030000000000800000000000000000000000000000000000000000000000000000000000000301000000708203000000ffff8f820300000000008000000000000000000000000000000000000000000000000000000000000003010000003c8003000000ffff3f80030000000000800000000000000000000000000000000000000000000000000000000000000301000000009a03000000ff3f009a03000000000080000000000000000000000000000000000000000000000000000000000000030100>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <20000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dcpext1 0"})
+    | |   | |   "reg" = <0000349a0100000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003da, registered, matched, active, busy 0 (71 ms), retain 27>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+--
+    | |   | |   "clock-protection-dart-state" = <00>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-dispext1">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <0000000010000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <b3030000>
+    | |   | |   "l2-tt-0" = <00c0deff050100000200000000000000>
+    | |   | |   "real-time" = <>
+    | |   | |   "pt-region-0" = <00c0deff0501000000c0e0ff05010000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <20000000>
+    | |   | |   "pt-region-16" = <00c0d7ff0501000000c0d8ff05010000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "l2-tt-16" = <00c0d7ff050100000200000000000000>
+    | |   | |   "reg" = <0000309a0100000000c00000000000000040319a0100000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000010000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000005a1, registered, matched, active, busy 0 (13 ms), retain 9>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+--
+    | |   | |   "clock-protection-wr-dis-id" = <0fff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-dispext1-isoc">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <1e000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <00000000>
+    | |   | |   "interrupts" = <ca030000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <1f000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dispext1-isoc 0"})
+    | |   | |   "reg" = <0000189a0100000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000010000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003db, registered, matched, active, busy 0 (64 ms), retain 7>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "clock-protection-wr-dis-id" = <03ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-scaler">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <0000000001000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <b8040000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000004002000004000000003f000000000000000a0000000000005002000004000000070000000000000001000000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000007f000f000000000000000f000000000004080000040000007f000f000000000000000f000000000008080000040000007f000f000000000000000f00000000000c080000040000007f000f000000000000000f000000000010080000040000007f000f000000000000000f000000000014080000040000007f000f000000000000000f000000000018080000040000007f000f000000000000000f00000000001c080000040000007f000f000000000000000f000000000020080000040000007f000f000000000000000f000000000024080000040000007f000f000000000000000f000000000028080000040000007f000f000000000000000f00000000002c080000040000007f000f000000000000000f000000000030080000040000007f000f000000000000000f000000000034080000040000007f000f000000000000000f000000000038080000040000007f000f000000000000000f00000000003c080000040000007f000f000000000000000f000000000040080000040000007f000f000000000000000f000000000044080000040000007f000f000000000000000f00000000006002000004000000003f0000000000000010000000000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-scaler 0"})
+    | |   | |   "reg" = <000026f50000000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003e2, registered, matched, active, busy 0 (47 ms), retain 15>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+--
+    | |   | |   "clock-protection-wr-dis-id" = <02ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-jpeg">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <0000000001000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <85040000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000001f000f0000000000000004000000000004080000040000001f000f00000000001000040000000000>
+    | |   | |   "sid-count" = <02000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-jpeg 0"})
+    | |   | |   "reg" = <000002f10000000000c00000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003e5, registered, matched, active, busy 0 (67 ms), retain 10>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-ave">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <00000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <48040000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000007002000004000000001f000000000000000a0000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000003f000f0000000000000003000000000004080000040000003f000f0000000000080002000000000008080000040000003f000f00000000000c000200000000000c080000040000003f000f0000000000100002000000000010080000040000003f000f0000000000140000000000000014080000040000003f000f0000000000150002000000000018080000040000003f000f000000000019000200000000001c080000040000003f000f00000000001d0000000000000020080000040000003f000f00000000001e0004000000000024080000040000003f000f00000000002e0003000000000028080000040000003f000f000000000036000200000000002c080000040000003f000f00000000003a0000000000000030080000040000003f000f00000000003b0001000000000034080000040000003f000f00000000003d0000000000000038080000040000003f000f00000000003e000100000000003c080000040000003f000f00000000003e00010000000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-ave 0"})
+    | |   | |   "reg" = <000008710000000000c000000000000000000a710000000000c00000000000000040097100000000004000000000000000000b710000000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003e7, registered, matched, active, busy 0 (37 ms), retain 10>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "ignore-secondary" = <>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-avd">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <000000000100000002000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <3c040000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000007f000f0000000000000001000000000004080000040000007f000f0000000000020002000000000008080000040000007f000f000000000006000500000000000c080000040000007f000f0000000000260002000000000010080000040000007f000f00000000002a0003000000000014080000040000007f000f0000000000320004000000000018080000040000007f000f000000000000000000000000001c080000040000007f000f0000000000000000000000000020080000040000007f000f0000000000000000000000000024080000040000007f000f0000000000000000000000000028080000040000007f000f000000000000000000000000002c080000040000007f000f0000000000000000000000000030080000040000007f000f0000000000000000000000000034080000040000007f000f0000000000000000000000000038080000040000007f000f000000000000000000000000003c080000040000007f000f00000000000000000000000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-avd 0"})
+    | |   | |   "reg" = <000002f10200000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003e9, registered, matched, active, busy 0 (41 ms), retain 29>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "trans-idle-timeout" = <64000000>
+    | |   | |   "name" = <"dart-apr">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <0000000001000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <65050000>
+    | |   | |   "real-time" = <>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000007f000f0000000000000006000000000004080000040000007f000f0000000000000006000000000008080000040000007f000f000000000000000600000000000c080000040000007f000f0000000000000006000000000010080000040000007f000f0000000000000006000000000014080000040000007f000f0000000000000006000000000018080000040000007f000f000000000000000600000000001c080000040000007f000f0000000000400002000000000020080000040000007f000f0000000000400002000000000024080000040000007f000f0000000000400002000000000028080000040000007f000f000000000040000200000000002c080000040000007f000f0000000000400002000000000030080000040000007f000f0000000000400002000000000034080000040000007f000f0000000000400002000000000038080000040000007f000f000000000040000200000000003c080000040000007f000f00000000004000020000000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-apr 0"})
+    | |   | |   "reg" = <000002910100000000c0000000000000004003910100000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003eb, registered, matched, active, busy 0 (61 ms), retain 9>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+--
+    | |   | |   "clock-protection-wr-dis-id" = <11ff>
+    | |   | |   "IOInterruptControllers" = ("IOInterruptController0000009B")
+    | |   | |   "name" = <"dart-scdc">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <00000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <65050000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-scdc 0"})
+    | |   | |   "reg" = <000004910100000000000200000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000010000000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003ec, registered, matched, active, busy 0 (68 ms), retain 7>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "dart-tunables-instance-2" = <0c020000040000002100008000000000210000800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "instance" = <5452414400000000444152544c4c5400545241440100000044415254424c4b0054524144020000004441525452540000554d4d5301000000534d4d55424c4b00554d4d5302000000534d4d55525400004650414400000000444150464c4c54005257535000000000505357524449530052575350010000005053575244495300>
+    | |   | |   "exclave-sid" = <04000000050000000800000009000000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "dart-options" = <25000000>
+    | |   | |   "ignore-secondary" = <>
+    | |   | |   "dart-tunables-instance-1" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000009090900000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "IOReportLegendPublic" = Yes
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "reg" = <00008c920200000000c000000000000000008e920200000000c0000000000000000090920200000000c000000000000000408f920200000000400000000000000040919202000000004000000000000000008d920200000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000002101008000000000210100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-isp 0"})
+    | |   | |   "allow-apf-sid-remap" = <>
+    | |   | |   "bypass-15" = <>
+    | |   | |   "IOInterruptSpecifiers" = (<bb010000>)
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003ef, registered, matched, active, busy 0 (68 ms), retain 25>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    | |   |   |   "IOProviderClass" = "AppleARMIODevice"
+    | |   |   |   "IOPlatformActiveAction" = 80000
+    | |   |   |   "noncompliant-dead-mappings" = No
+--
+    | |   | |   "name" = <"dart-ane">
+    | |   | |   "interrupt-parent" = <9b000000>
+    | |   | |   "sid" = <000000000a0000000b0000000f0000000d000000>
+    | |   | |   "bypass-10" = <>
+    | |   | |   "exclave-sid" = <01000000020000000300000004000000050000000600000007000000>
+    | |   | |   "compatible" = <"dart,t8110">
+    | |   | |   "page-size" = <00400000>
+    | |   | |   "flush-by-dva" = <01000000>
+    | |   | |   "interrupts" = <f0020000>
+    | |   | |   "manual-availability" = <01000000>
+    | |   | |   "dapf-instance-0" = <008066a104000000038066a104000000010000000000000000000000000000000000000000000000000000000000000000030100e802708003000000eb0270800300000001000000000000000000000000000000000000000000000000000000000000000003010008c07080030000000bc070800300000001000000000000000000000000000000000000000000000000000000000000000003010000806682050000000380668205000000010000000000000000000000000000000000000000000000000000000000000000030100>
+    | |   | |   "dart-tunables-instance-2" = <0c02000004000000350b008000000000350900800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f0000000000080000040000007f000f0000000000000006000000000004080000040000007f000f0000000000000006000000000008080000040000007f000f000000000040000100000000000c080000040000007f000f0000000000400001000000000010080000040000007f000f0000000000400001000000000014080000040000007f000f0000000000400001000000000018080000040000007f000f000000000040000100000000001c080000040000007f000f0000000000400001000000000020080000040000007f000f0000000000400001000000000024080000040000007f000f0000000000400001000000000028080000040000007f000f000000000040000100000000002c080000040000007f000f0000000000400001000000000030080000040000007f000f0000000000400001000000000034080000040000007f000f0000000000400001000000000038080000040000007f000f000000000040000100000000003c080000040000007f000f00000000004000010000000000>
+    | |   | |   "vm-base" = <0000000000010000>
+    | |   | |   "dart-tunables-instance-0" = <0c020000040000003503008000000000350100800000000020020000040000000f0f0000000000000f0f0000000000002402000004000000ffff00000000000009090000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f00000000>
+    | |   | |   "sid-count" = <10000000>
+    | |   | |   "error-reflector" = <0000007f02000000>
+    | |   | |   "device_type" = <"dart">
+    | |   | |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-ane 0"})
+    | |   | |   "reg" = <000080110200000000c0000000000000000082110200000000c0000000000000000084110200000000c0000000000000000081110200000000400000000000000040717001000000004000000000000000802978010000000040000000000000>
+    | |   | |   "vm-size" = <0000000000030000>
+    | |   | | }
+    | |   | | 
+    | |   | +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003f0, registered, matched, active, busy 0 (69 ms), retain 31>
+    | |   |   | {
+    | |   |   |   "IOClass" = "AppleT8110DART"
+    | |   |   |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"

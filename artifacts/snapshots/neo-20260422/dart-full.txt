@@ -1,0 +1,2684 @@
++-o dart-apcie0@90000000  <class AppleARMIODevice, id 0x100000289, registered, matched, active, busy 0 (1126 ms), retain 11>
+  | {
+  |   "dart-id" = <00000000>
+  |   "IOInterruptSpecifiers" = (<b6040000>)
+  |   "protection-granularity" = <80000000>
+  |   "AAPL,phandle" = <3f000000>
+  |   "IODeviceMemory" = (({"address"=15300820992,"length"=131072}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <37000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-apcie0">
+  |   "interrupt-parent" = <45000000>
+  |   "vm-offset" = <00000000000000000000000800000000>
+  |   "sid" = <100000001100000012000000>
+  |   "bypass-16" = <>
+  |   "compatible" = <"dart,t8110">
+  |   "bypass-18" = <>
+  |   "interrupts" = <b6040000>
+  |   "page-size" = <00400000>
+  |   "manual-availability" = <01000000>
+  |   "dart-ungang-shared-ps" = <01000000>
+  |   "vm-base" = <0000100000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000002c02000004000000000000070000000000000004000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <13000000>
+  |   "clock-protection-slice-index" = <14000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-apcie0 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000009003000000000002000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000e03f00000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003cb, registered, matched, active, busy 0 (383 ms), retain 678>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOFunctionParent0000003F" = <>
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <3f000000>
+    | }
+    | 
+    +-o mapper-apcie0-wlan  <class IODARTMapperNub, id 0x1000003cc, registered, matched, active, busy 0 (26 ms), retain 8>
+    | | {
+    | |   "vm-force" = <0000000000010000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <01000000>
+    | |   "name" = <"mapper-apcie0-wlan">
+    | |   "AAPL,phandle" = <40000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003da, registered, matched, active, busy 0 (0 ms), retain 1695>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <40000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-apcie0-bt  <class IODARTMapperNub, id 0x1000003cd, registered, matched, active, busy 0 (26 ms), retain 8>
+    | | {
+    | |   "vm-force" = <0000000000010000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <02000000>
+    | |   "name" = <"mapper-apcie0-bt">
+    | |   "AAPL,phandle" = <41000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003d2, registered, matched, active, busy 0 (12 ms), retain 11>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <41000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-apcie0-piodma@11  <class IODARTMapperNub, id 0x1000003ce, registered, matched, active, busy 0 (383 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <11000000>
+      |   "name" = <"mapper-apcie0-piodma">
+      |   "AAPL,phandle" = <42000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000491, registered, matched, active, busy 0 (3 ms), retain 73>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <42000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-aop@FC0000  <class AppleARMIODevice, id 0x100000299, registered, matched, active, busy 0 (1790 ms), retain 17>
+  | {
+  |   "clock-protection-slice-index" = <05000000>
+  |   "l1-tt-8" = <0080daff010100000100000000000000>
+  |   "pt-region-1" = <0080dcff010100000080deff01010000>
+  |   "l1-tt-9" = <0080d8ff010100000100000000000000>
+  |   "pt-region-17" = <0080d0ff010100000080d2ff01010000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "vm-base" = <0000910100010000>
+  |   "pt-region-9" = <0080d8ff010100000080daff01010000>
+  |   "vm-size-11" = <0000ffff00000000>
+  |   "IODeviceMemory" = (({"address"=13169852416,"length"=49152}),({"address"=13021888512,"length"=16384}))
+  |   "vm-size-9" = <0000ffff00000000>
+  |   "exclave-sid" = <01000000110000000b00000009000000>
+  |   "dart-options" = <65000000>
+  |   "reg" = <0000fc000100000000c000000000000000402af8000000000040000000000000>
+  |   "pt-region-10" = <0080d6ff010100000080d8ff01010000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-aop 0"})
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000002c02000004000000070700000000000003030000000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f0000000000080000040000001f000f0000000000000004000000000004080000040000001f000f0000000000000004000000000008080000040000001f000f000000000000000400000000000c080000040000001f000f0000000000000004000000000010080000040000001f000f0000000000000004000000000014080000040000001f000f0000000000000004000000000018080000040000001f000f000000000000000400000000001c080000040000001f000f0000000000000004000000000020080000040000001f000f0000000000100004000000000024080000040000001f000f0000000000100004000000000028080000040000001f000f000000000010000400000000002c080000040000001f000f0000000000100004000000000030080000040000001f000f0000000000000004000000000034080000040000001f000f0000000000000004000000000038080000040000001f000f000000000000000400000000003c080000040000001f000f0000000000000000000000000040080000040000001f000f0000000000000004000000000044080000040000001f000f0000000000000004000000000048080000040000001f000f000000000000000400000000004c080000040000001f000f00000000000000040000000000>
+  |   "pt-region-3" = <0080ceff010100000080d0ff01010000>
+  |   "dart-id" = <01000000>
+  |   "vm-base-0" = <0000004000010000>
+  |   "l1-tt-10" = <0080d6ff010100000100000000000000>
+  |   "vm-base-1" = <0000000000020000>
+  |   "l1-tt-11" = <0080d4ff010100000100000000000000>
+  |   "vm-base-11" = <0000004000010000>
+  |   "sid" = <0c000000000000001000000003000000080000000a000000>
+  |   "allow-dram-apf-slices-0" = <00000000>
+  |   "name" = <"dart-aop">
+  |   "sid-count" = <12000000>
+  |   "vm-size-16" = <0000000020000000>
+  |   "AAPL,phandle" = <5b000000>
+  |   "no-sleep" = <>
+  |   "dapf-instance-0" = <008066210300000003806621030000000100000000000000000000000000000000000000000000000000000000000000000301000000640c030000000300640c0300000001000000000000000000000000000000000000000000000000000000000000000003010000001f08030000004b0c1f080300000001000000000000000000000000000000000000000000000000000000000000000003010000001f48030000004b0c1f480300000001000000000000000000000000000000000000000000000000000000000000000003010000001108030000001700110803000000010000000000000000000000000000000000000000000000000000000000000000030100008018080300000013501908030000000100000000000000000000000000000000000000000000000000000000000000000301001041e112040000001f48e112040000000100000000000000000000000000000000000000000000000000000000000000000301000080e512040000000380e512040000000100000000000000000000000000000000000000000000000000000000000000000301000000020803000000ff7f02080300000001000000000000000000000000000000000000000000000000000000000000000003010010c16014030000001fc8601403000000010000000000000000000000000000000000000000000000000000000000000000030100008066140300000003806614030000000100000000000000000000000000000000000000000000000000000000000000000301000000840c030000000340860c0300000001000000000000000000000000000000000000000000000000000000000000000003010010417962030000001f887962030000000100000000000000000000000000000000000000000000000000000000000000000301000080704803000000ffbf70480300000001000000000000000000000000000000000000000000000000000000000000000003010000002408030000007303240803000000010001000000000000000000000000000000000000000000000000000000000002030100004028080300000083412808030000000100010000000000000000000000000000000000000000000000000000000000020301000040284803000000834128480300000001000100000000000000000000000000000000000000000000000000000000000203010080c1290803000000e3c229080300000001000100000000000000000000000000000000000000000000000000000000000203010000002d080300000013012d080300000001000100000000000000000000000000000000000000000000000000000000000203010000402b080300000097492b08030000000100010000000000000000000000000000000000000000000000000000000000020301000000000000000000010000000000000000000100000000000000000000000000000000000000000000000000000000000003018a0000000000000000010000000000000001020100000000000000000000000000000000000000000000000000000000000203018b>
+  |   "l1-tt-16" = <0080d2ff010100000100000000000000>
+  |   "compatible" = <"dart,t8110">
+  |   "vm-size-17" = <0000000020000000>
+  |   "l1-tt-17" = <0080d0ff010100000100000000000000>
+  |   "pt-region-11" = <0080d4ff010100000080d6ff01010000>
+  |   "IOInterruptSpecifiers" = (<ac010000>)
+  |   "IOReportLegendPublic" = Yes
+  |   "vm-base-9" = <0000004000010000>
+  |   "interrupts" = <ac010000>
+  |   "vm-base-16" = <0000004000010000>
+  |   "vm-size" = <00006ffeff020000>
+  |   "pt-region-16" = <0080d2ff010100000080d4ff01010000>
+  |   "vm-size-0" = <0000000020000000>
+  |   "interrupt-parent" = <45000000>
+  |   "vm-size-1" = <0000000020000000>
+  |   "vm-base-17" = <0000000000020000>
+  |   "manual-availability" = <01000000>
+  |   "device_type" = <"dart">
+  |   "l1-tt-0" = <0080deff010100000100000000000000>
+  |   "pt-region-0" = <0080deff010100000080e0ff01010000>
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "l1-tt-1" = <0080dcff010100000100000000000000>
+  |   "page-size" = <00400000>
+  |   "bypass-12" = <>
+  |   "l1-tt-3" = <0080ceff010100000100000000000000>
+  |   "pt-region-8" = <0080daff010100000080dcff01010000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x100000390, registered, matched, active, busy 0 (1282 ms), retain 32>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOFunctionParent0000005B" = <>
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <5b000000>
+    | }
+    | 
+    +-o mapper-aop@0  <class IODARTMapperNub, id 0x100000391, registered, matched, active, busy 0 (1282 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "name" = <"mapper-aop">
+    | |   "AAPL,phandle" = <5c000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000393, registered, matched, active, busy 0 (107 ms), retain 28>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <5c000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |       "iommu-initial-translations" = <00000040000100000080064000010000>
+    |     }
+    |     
+    +-o mapper-exclave-aop@1  <class IODARTMapperNub, id 0x100000392, registered, matched, active, busy 0 (119 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <01000000>
+    | |   "name" = <"mapper-exclave-aop">
+    | |   "AAPL,phandle" = <5d000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003b9, registered, matched, active, busy 0 (0 ms), retain 7>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <5d000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-aop2@10  <class IODARTMapperNub, id 0x100000394, registered, matched, active, busy 0 (12 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <10000000>
+    | |   "name" = <"mapper-aop2">
+    | |   "AAPL,phandle" = <5e000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000039c, registered, matched, active, busy 0 (0 ms), retain 8>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <5e000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-exclave-aop2@11  <class IODARTMapperNub, id 0x100000395, registered, matched, active, busy 0 (392 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <11000000>
+    | |   "name" = <"mapper-exclave-aop2">
+    | |   "AAPL,phandle" = <5f000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000418, registered, matched, active, busy 0 (27 ms), retain 7>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <5f000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-admac-leap-s@B  <class IODARTMapperNub, id 0x100000396, registered, matched, active, busy 0 (366 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <0b000000>
+    | |   "name" = <"mapper-admac-leap-s">
+    | |   "AAPL,phandle" = <60000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000419, registered, matched, active, busy 0 (0 ms), retain 7>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <60000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-admac-base-ns@8  <class IODARTMapperNub, id 0x100000397, registered, matched, active, busy 0 (354 ms), retain 8>
+    | | {
+    | |   "compatible" = <"iommu-mapper">
+    | |   "reg" = <08000000>
+    | |   "allow-subpage-mapping" = <>
+    | |   "name" = <"mapper-admac-base-ns">
+    | |   "AAPL,phandle" = <61000000>
+    | |   "device_type" = <"dart-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000411, registered, matched, active, busy 0 (26 ms), retain 7>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <61000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-admac-leap-ns@A  <class IODARTMapperNub, id 0x100000398, registered, matched, active, busy 0 (367 ms), retain 8>
+    | | {
+    | |   "compatible" = <"iommu-mapper">
+    | |   "reg" = <0a000000>
+    | |   "allow-subpage-mapping" = <>
+    | |   "name" = <"mapper-admac-leap-ns">
+    | |   "AAPL,phandle" = <62000000>
+    | |   "device_type" = <"dart-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000040d, registered, matched, active, busy 0 (42 ms), retain 10>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <62000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-admac-base-s@9  <class IODARTMapperNub, id 0x100000399, registered, matched, active, busy 0 (328 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <09000000>
+    | |   "name" = <"mapper-admac-base-s">
+    | |   "AAPL,phandle" = <63000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000412, registered, matched, active, busy 0 (0 ms), retain 7>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <63000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-scm@3  <class IODARTMapperNub, id 0x10000039a, registered, matched, active, busy 0 (321 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <03000000>
+      |   "name" = <"mapper-scm">
+      |   "AAPL,phandle" = <64000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000408, registered, matched, active, busy 0 (0 ms), retain 6>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <64000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-pmp@F0300000  <class AppleARMIODevice, id 0x1000002a1, registered, matched, active, busy 0 (989 ms), retain 10>
+  | {
+  |   "dart-id" = <02000000>
+  |   "IOInterruptSpecifiers" = (<3b030000>)
+  |   "AAPL,phandle" = <71000000>
+  |   "IODeviceMemory" = (({"address"=12888047616,"length"=49152}),({"address"=12888113152,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <5452414400000000444152540000000046504144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-pmp">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <0000000002000000>
+  |   "compatible" = <"dart,t8110">
+  |   "interrupts" = <3b030000>
+  |   "page-size" = <00400000>
+  |   "dapf-instance-0" = <000002200200000000000320020000000100000000000000000000000000000000000000000000000000000000000000000301000000062002000000000007200200000001000000000000000000000000000000000000000000000000000000000000000003010000000a200200000000000b200200000001000000000000000000000000000000000000000000000000000000000000000003010000000e200200000000000f200200000001000000000000000000000000000000000000000000000000000000000000000003010000404020020000007040402002000000010000000000000000000000000000000000000000000000000000000000000000030100004060200200000070406020020000000100000000000000000000000000000000000000000000000000000000000000000301000040802002000000704080200200000001000000000000000000000000000000000000000000000000000000000000000003010000d01908030000000cd01908030000000400000000000000000000000000000000000000000000000000000000000000010301000000e41002000000ffffe710020000000100000000000000000000000000000000000000000000000000000000000000000301000000e41102000000ffffe7110200000001000000000000000000000000000000000000000000000000000000000000000003010000c0960104000000ffbf9701040000000100000000000000000000000000000000000000000000000000000000000000000301000040d18004000000ff3fe280040000000100000000000000000000000000000000000000000000000000000000000000000301000080e710020000000000ef10020000000100000000000000000000000000000000000000000000000000000000000000000301000080e711020000000000ef1102000000010000000000000000000000000000000000000000000000000000000000000000030100008086010400000008df8601040000000100000000000000000000000000000000000000000000000000000000000000000301000040004f020000008440004f020000000100000000000000000000000000000000000000000000000000000000000000000301000080004f0200000040c1004f0200000001000000000000000000000000000000000000000000000000000000000000000003010000400050020000008440005002000000010000000000000000000000000000000000000000000000000000000000000000030100008000500200000040c100500200000001000000000000000000000000000000000000000000000000000000000000000003010000400051020000008440005102000000010000000000000000000000000000000000000000000000000000000000000000030100008000510200000040c100510200000001000000000000000000000000000000000000000000000000000000000000000003010000c001200200000000e001200200000001000000000000000000000000000000000000000000000000000000000000000003010000c005200200000000e005200200000001000000000000000000000000000000000000000000000000000000000000000003010000c009200200000000e009200200000001000000000000000000000000000000000000000000000000000000000000000003010000c00d200200000000e00d200200000001000000000000000000000000000000000000000000000000000000000000000003010000802c080300000050802c0803000000010000000000000000000000000000000000000000000000000000000000000000030100004010200200000000c0112002000000010000000000000000000000000000000000000000000000000000000000000000030100>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <03000000>
+  |   "n-apfs-instance-0" = <20000000>
+  |   "device_type" = <"dart">
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-pmp 0"})
+  |   "reg" = <000030f00000000000c0000000000000000031f000000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000f0bf00000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003a5, registered, matched, active, busy 0 (431 ms), retain 17>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOFunctionParent00000071" = <>
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <71000000>
+    | }
+    | 
+    +-o mapper-pmp@0  <class IODARTMapperNub, id 0x1000003a6, registered, matched, active, busy 0 (431 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "name" = <"mapper-pmp">
+    | |   "AAPL,phandle" = <72000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000444, registered, matched, active, busy 0 (31 ms), retain 23>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <72000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-pmp-ptd-fwd@2  <class IODARTMapperNub, id 0x1000003a7, registered, matched, active, busy 0 (66 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <02000000>
+      |   "name" = <"mapper-pmp-ptd-fwd">
+      |   "AAPL,phandle" = <73000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003ba, registered, matched, active, busy 0 (0 ms), retain 6>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <73000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-sep@70B80000  <class AppleARMIODevice, id 0x1000002a3, registered, matched, active, busy 0 (1741 ms), retain 11>
+  | {
+  |   "dart-id" = <03000000>
+  |   "IOInterruptSpecifiers" = (<61010000>)
+  |   "vm-size-1" = <0000005000000000>
+  |   "AAPL,phandle" = <79000000>
+  |   "IODeviceMemory" = (({"address"=10749476864,"length"=131072}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "vm-base-1" = <0000000000010000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-sep">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <0000000001000000>
+  |   "retention" = <>
+  |   "vm-size-0" = <0000ffff00000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "interrupts" = <61010000>
+  |   "exclave-sid" = <02000000>
+  |   "vm-size-2" = <0000ffff00000000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <03000000>
+  |   "vm-base-0" = <0040000000010000>
+  |   "vm-base-2" = <0040000000020000>
+  |   "clock-protection-slice-index" = <1d000000>
+  |   "device_type" = <"dart">
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-sep 0"})
+  |   "vm-size" = <0000000000030000>
+  |   "reg" = <0000b87000000000000002000000000000c079f0000000000040000000000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x100000363, registered, matched, active, busy 0 (1421 ms), retain 36>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <79000000>
+    |   "IOFunctionParent00000079" = <>
+    | }
+    | 
+    +-o mapper-sep@0  <class IODARTMapperNub, id 0x100000364, registered, matched, active, busy 0 (1421 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "name" = <"mapper-sep">
+    | |   "AAPL,phandle" = <7a000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000367, registered, matched, active, busy 0 (1400 ms), retain 55>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <7a000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-sep-mpm@1  <class IODARTMapperNub, id 0x100000365, registered, matched, active, busy 0 (432 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <01000000>
+    | |   "name" = <"mapper-sep-mpm">
+    | |   "AAPL,phandle" = <7b000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003d5, registered, matched, active, busy 0 (0 ms), retain 8>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <7b000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-sep-exclave@2  <class IODARTMapperNub, id 0x100000366, registered, matched, active, busy 0 (41 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <02000000>
+      |   "name" = <"mapper-sep-exclave">
+      |   "AAPL,phandle" = <7c000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000368, registered, matched, active, busy 0 (0 ms), retain 7>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <7c000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-sio@75060000  <class AppleARMIODevice, id 0x1000002a6, registered, matched, active, busy 0 (796 ms), retain 10>
+  | {
+  |   "dart-id" = <04000000>
+  |   "IOInterruptSpecifiers" = (<60040000>)
+  |   "AAPL,phandle" = <81000000>
+  |   "IODeviceMemory" = (({"address"=15116664832,"length"=131072}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-sio">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <0000000001000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <60040000>
+  |   "vm-base" = <00c0010000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f000000003003000004000000311f00000000000001000000000000003803000004000000fcffff3f0000000000c01f00000000004003000004000000fcffff3f00000000fcff1f000000000000080000040000001f000f0000000000000004000000000004080000040000001f000f0000000000100000000000000008080000040000001f000f000000000011000000000000000c080000040000001f000f0000000000000000000000000010080000040000001f000f0000000000000000000000000014080000040000001f000f0000000000000000000000000018080000040000001f000f000000000000000000000000001c080000040000001f000f0000000000000000000000000020080000040000001f000f0000000000000000000000000024080000040000001f000f0000000000000000000000000028080000040000001f000f000000000000000000000000002c080000040000001f000f0000000000000000000000000030080000040000001f000f0000000000000000000000000034080000040000001f000f0000000000000000000000000038080000040000001f000f000000000000000000000000003c080000040000001f000f00000000000000000000000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <0c000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-sio 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000067501000000000002000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0040feffff020000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003bd, registered, matched, active, busy 0 (141 ms), retain 26>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <81000000>
+    |   "IOFunctionParent00000081" = <>
+    | }
+    | 
+    +-o mapper-sio@0  <class IODARTMapperNub, id 0x1000003be, registered, matched, active, busy 0 (133 ms), retain 8>
+    | | {
+    | |   "compatible" = <"iommu-mapper">
+    | |   "reg" = <00000000>
+    | |   "allow-subpage-mapping" = <>
+    | |   "name" = <"mapper-sio">
+    | |   "AAPL,phandle" = <82000000>
+    | |   "device_type" = <"dart-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003e4, registered, matched, active, busy 0 (10 ms), retain 37>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <82000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-aes@1  <class IODARTMapperNub, id 0x1000003bf, registered, matched, active, busy 0 (102 ms), retain 8>
+      | {
+      |   "compatible" = <"iommu-mapper">
+      |   "reg" = <01000000>
+      |   "allow-subpage-mapping" = <>
+      |   "name" = <"mapper-aes">
+      |   "AAPL,phandle" = <83000000>
+      |   "device_type" = <"dart-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003d9, registered, matched, active, busy 0 (0 ms), retain 74>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <83000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-rsm@F99A0000  <class AppleARMIODevice, id 0x1000002b9, registered, matched, active, busy 0 (1271 ms), retain 9>
+  | {
+  |   "dart-id" = <05000000>
+  |   "IOInterruptSpecifiers" = (<31010000>)
+  |   "AAPL,phandle" = <8f000000>
+  |   "IODeviceMemory" = (({"address"=13045989376,"length"=49152}),({"address"=13021888512,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-rsm">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <00000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <31010000>
+  |   "manual-availability" = <01000000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <>
+  |   "sid-count" = <01000000>
+  |   "clock-protection-slice-index" = <04000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-rsm 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <00009af90000000000c000000000000000402af8000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x10000033e, registered, matched, active, busy 0 (1048 ms), retain 7>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent0000008F" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <8f000000>
+    | }
+    | 
+    +-o mapper-rsm@0  <class IODARTMapperNub, id 0x10000035a, registered, matched, active, busy 0 (560 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <00000000>
+      |   "name" = <"mapper-rsm">
+      |   "AAPL,phandle" = <90000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000402, registered, matched, active, busy 0 (11 ms), retain 7>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <90000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-mtp@4800000  <class AppleARMIODevice, id 0x1000002bd, registered, matched, active, busy 0 (862 ms), retain 9>
+  | {
+  |   "dart-id" = <06000000>
+  |   "IOInterruptSpecifiers" = (<6f040000>)
+  |   "AAPL,phandle" = <98000000>
+  |   "IODeviceMemory" = (({"address"=13228834816,"length"=49152}),({"address"=13228900352,"length"=16384}),({"address"=13021888512,"length"=16384}))
+  |   "instance" = <5452414400000000444152540000000046504144000000004441504600000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "remap" = <010000000200000003000000>
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-mtp">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <00000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "interrupts" = <6f040000>
+  |   "dapf-instance-0" = <00c02808030000005fc028080300000001000000000000000000000000000000000000000000000000000000000000000003010080c429080300000027c629080300000001000000000000000000000000000000000000000000000000000000000000000003010004012d080300000013012d080300000001000000000000000000000000000000000000000000000000000000000000000003010020c02b080300000023c02b08030000000100000000000000000000000000000000000000000000000000000000000000000301006c001f08030000006f001f080300000001000000000000000000000000000000000000000000000000000000000000000003010058001f08030000005b001f080300000001000000000000000000000000000000000000000000000000000000000000000003010010c16010030000001fc8601003000000010000000000000000000000000000000000000000000000000000000000000000030100008066100300000003806610030000000100000000000000000000000000000000000000000000000000000000000000000301006440821003000000684082100300000001000000000000000000000000000000000000000000000000000000000000000003010000d0f6100300000000e0f61003000000010000000000000000000000000000000000000000000000000000000000000000030100>
+  |   "manual-availability" = <01000000>
+  |   "no-sleep" = <>
+  |   "vm-base" = <0040000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <06000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-mtp 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <000080040100000000c00000000000000000810401000000004000000000000000402af8000000000040000000000000>
+  |   "vm-size" = <0000ffff00000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x100000344, registered, matched, active, busy 0 (495 ms), retain 14>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent00000098" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <98000000>
+    | }
+    | 
+    +-o mapper-mtp@0  <class IODARTMapperNub, id 0x10000035c, registered, matched, active, busy 0 (493 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <00000000>
+      |   "name" = <"mapper-mtp">
+      |   "AAPL,phandle" = <99000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003de, registered, matched, active, busy 0 (0 ms), retain 22>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <99000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-usb@AF00000  <class AppleARMIODevice, id 0x1000002cb, registered, matched, active, busy 0 (842 ms), retain 9>
+  | {
+  |   "dart-id" = <07000000>
+  |   "IOInterruptSpecifiers" = (<e0040000>)
+  |   "clock-gates" = <4001000040010000>
+  |   "AAPL,phandle" = <b4000000>
+  |   "protection-granularity" = <10000000>
+  |   "instance" = <5452414400000000444152544c4c5400545241440100000044415254424c4b00465041470000000050535f50524f5400465041470100000050535f50524f5400>
+  |   "IODeviceMemory" = (({"address"=17363369984,"length"=49152}),({"address"=17363894272,"length"=49152}),({"address"=12892880896,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "dart-tunables-instance-1" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "remap" = <00010000>
+  |   "dart-options" = <27000000>
+  |   "IOReportLegendPublic" = Yes
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-usb">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <010000000e000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "interrupts" = <e0040000>
+  |   "vm-base" = <0040000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <1a000000190000001c0000001b000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-usb 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000f00a0400000000c00000000000000000f80a0400000000c000000000000000c079f000000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000ffff00000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x10000033f, registered, matched, active, busy 0 (639 ms), retain 23>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent000000B4" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <b4000000>
+    | }
+    | 
+    +-o mapper-usb@1  <class IODARTMapperNub, id 0x10000035b, registered, matched, active, busy 0 (544 ms), retain 8>
+      | {
+      |   "compatible" = <"iommu-mapper">
+      |   "reg" = <01000000>
+      |   "allow-subpage-mapping" = <>
+      |   "name" = <"mapper-usb">
+      |   "AAPL,phandle" = <b5000000>
+      |   "device_type" = <"dart-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003fe, registered, matched, active, busy 0 (0 ms), retain 44>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <b5000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-dcp@2340000  <class AppleARMIODevice, id 0x1000002d5, registered, matched, active, busy 0 (677 ms), retain 10>
+  | {
+  |   "page-size" = <00400000>
+  |   "pt-region-24" = <0080ebff010100000080edff01010000>
+  |   "interrupt-parent" = <45000000>
+  |   "dart-id" = <08000000>
+  |   "sid" = <170000000f000000>
+  |   "interrupts" = <ba020000>
+  |   "inclusive-tz-range" = <>
+  |   "pt-region-23" = <0080edff010100000080efff01010000>
+  |   "vm-size-24" = <0000000000010000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "remap" = <1b1700001c170000>
+  |   "sid-count" = <1d000000>
+  |   "vm-size" = <0000000000030000>
+  |   "dapf-instance-0" = <0000700003000000ffbf7600030000000000800000000000000000000000000000000000000000000000000000000000000301000040720003000000ff7f72000300000000008000000000000000000000000000000000000000000000000000000000000003010000000000030000007f6607000300000000008000000000000000000000000000000000000000000000000000000000000003010000003c0003000000ffff3e00030000000000800000000000000000000000000000000000000000000000000000000000000301000000800203000000ffff8f0203000000000080000000000000000000000000000000000000000000000000000000000000030100008000080300000003800008030000000000800000000000000000000000000000000000000000000000000000000000000301000000e00d03000000ffffef0d0300000000008000000000000000000000000000000000000000000000000000000000000003010000c0600c03000000ffff600c030000000000800000000000000000000000000000000000000000000000000000000000000301000000630c03000000ff3f630c030000000000800000000000000000000000000000000000000000000000000000000000000301000000701a03000000ffff771a030000000000800000000000000000000000000000000000000000000000000000000000000301000000001a03000000ff3f001a030000000000800000000000000000000000000000000000000000000000000000000000000301000000005a03000000ff3f005a030000000000800100000000000000000000000000000000000000000000000000000000000301000000720803000000ff3f7208030000000000800000000000000000000000000000000000000000000000000000000000000301000000604803000000ff7f62480300000000008001000000000000000000000000000000000000000000000000000000000003010000001f0803000000ff3f1f08030000000000800000000000000000000000000000000000000000000000000000000000000301000000601003000000ff7f6810030000000000800000000000000000000000000000000000000000000000000000000000000301000000280803000000ffff2f08030000000000800000000000000000000000000000000000000000000000000000000000000301000000284803000000ffff2f480300000000008001000000000000000000000000000000000000000000000000000000000003010000001c0803000000ff7f1c080300000000008000000000000000000000000000000000000000000000000000000000000003010000001c4803000000ff7f1c48030000000000800100000000000000000000000000000000000000000000000000000000000301000000102002000000ff071020020000000080000000000000000000000000000000000000000000000000000000000000010301001400780003000000170078000300000000008000000000000000000000000000000000000000000000000000000000000003010014007840030000001700784003000000000080010000000000000000000000000000000000000000000000000000000000030100>
+  |   "IODeviceMemory" = (({"address"=17485266944,"length"=49152}),({"address"=12892880896,"length"=16384}))
+  |   "AAPL,phandle" = <c0000000>
+  |   "name" = <"dart-dcp">
+  |   "l1-tt-24" = <0080ebff010100000100000000000000>
+  |   "instance" = <54524144000000004441525441534300465041470000000050535f50524f5400>
+  |   "exclave-sid" = <18000000>
+  |   "l2-tt-23" = <0080edff010100000200000000000000>
+  |   "device_type" = <"dart">
+  |   "compatible" = <"dart,t8110">
+  |   "dart-options" = <65000000>
+  |   "tz" = <0000000007000000b4b41e10b4b41e10000000003401220034012200000000000000f00ffcffff0f00000000000000000000000000000000>
+  |   "IOReportLegendPublic" = Yes
+  |   "vm-base" = <0000000000010000>
+  |   "reg" = <000034020200000000c000000000000000c079f0000000000040000000000000>
+  |   "clock-protection-slice-index" = <1e000000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dcp 0"})
+  |   "vm-size-23" = <0000000010000000>
+  |   "bypass-15" = <>
+  |   "vm-base-24" = <0000000000020000>
+  |   "IOInterruptSpecifiers" = (<ba020000>)
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x100000337, registered, matched, active, busy 0 (490 ms), retain 41>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent000000C0" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <c0000000>
+    | }
+    | 
+    +-o mapper-dcp@17  <class IODARTMapperNub, id 0x100000356, registered, matched, active, busy 0 (12 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-dcp">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <17000000>
+    | |   "AAPL,phandle" = <c1000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000035d, registered, matched, active, busy 0 (0 ms), retain 70>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <c1000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |       "iommu-initial-translations" = <00401c01000100000040dc01000100000000de010001000000007c0800010000>
+    |     }
+    |     
+    +-o mapper-dcp-exclave@18  <class IODARTMapperNub, id 0x100000357, registered, matched, active, busy 0 (485 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <18000000>
+      |   "name" = <"mapper-dcp-exclave">
+      |   "AAPL,phandle" = <c2000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003c2, registered, matched, active, busy 0 (85 ms), retain 7>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <c2000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-disp0@2300000  <class AppleARMIODevice, id 0x1000002d6, registered, matched, active, busy 0 (1028 ms), retain 12>
+  | {
+  |   "page-size" = <00400000>
+  |   "vm-size-16" = <0000000010000000>
+  |   "vm-alignment" = <010000000800000008000000>
+  |   "pte-remap-carveout-only" = <>
+  |   "vm-size-3" = <0000000010000000>
+  |   "interrupt-parent" = <45000000>
+  |   "flush-by-dva" = <01000000>
+  |   "sid" = <0000000010000000>
+  |   "interrupts" = <ba020000>
+  |   "l2-tt-16" = <0000e7ff010100000200000000000000>
+  |   "dart-id" = <09000000>
+  |   "vm-base-3" = <0000000000010000>
+  |   "real-time" = <>
+  |   "inclusive-tz-range" = <>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "vm-size-4" = <0000000010000000>
+  |   "l1-tt-4" = <0080e7ff010100000100000000000000>
+  |   "remap" = <010000000700000008000000090000000a0000001b00000012100000>
+  |   "sid-count" = <1d000000>
+  |   "vm-size" = <0000000000030000>
+  |   "allow-pte-remap" = <>
+  |   "pt-region-16" = <0000e7ff010100000080e7ff01010000>
+  |   "vm-size-0" = <0000000010000000>
+  |   "AAPL,phandle" = <c3000000>
+  |   "vm-base-4" = <0000000000010000>
+  |   "name" = <"dart-disp0">
+  |   "pt-region-4" = <0080e7ff010100000080e9ff01010000>
+  |   "IODeviceMemory" = (({"address"=17485004800,"length"=49152}),({"address"=17485086720,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "pt-region-3" = <0080e9ff010100000080ebff01010000>
+  |   "l1-tt-3" = <0080e9ff010100000100000000000000>
+  |   "instance" = <54524144000000004441525400000000554d4d5300000000534d4d5500000000465041470000000050535f50524f5400>
+  |   "exclave-sid" = <0300000004000000>
+  |   "device_type" = <"dart">
+  |   "compatible" = <"dart,t8110">
+  |   "dart-options" = <65000000>
+  |   "tz" = <0000000007000000b4b41e10b4b41e10000000003401220034012200000000000000f00ffcffff0f00000000000000000000000000000000>
+  |   "l2-tt-0" = <0080efff010100000200000000000000>
+  |   "IOReportLegendPublic" = Yes
+  |   "vm-base" = <0000000000010000>
+  |   "reg" = <000030020200000000c00000000000000040310202000000004000000000000000c079f0000000000040000000000000>
+  |   "clock-protection-slice-index" = <16000000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f0000000000080000040000000f000f0000000000000003000000000004080000040000000f000f00000000000800030000000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-disp0 0"})
+  |   "IOInterruptSpecifiers" = (<ba020000>)
+  |   "pt-region-0" = <0080efff010100000080f1ff01010000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000002db, registered, matched, active, busy 0 (844 ms), retain 30>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <c3000000>
+    |   "IOFunctionParent000000C3" = <>
+    | }
+    | 
+    +-o mapper-disp0@0  <class IODARTMapperNub, id 0x100000351, registered, matched, active, busy 0 (118 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-disp0">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "AAPL,phandle" = <c4000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000036b, registered, matched, active, busy 0 (0 ms), retain 47>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <c4000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |       "iommu-initial-translations" = <0000de01000100000040de01000100000040ea010001000000c05f0700010000>
+    |     }
+    |     
+    +-o mapper-disp0-piodma@10  <class IODARTMapperNub, id 0x100000352, registered, matched, active, busy 0 (37 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-disp0-piodma">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <10000000>
+    | |   "AAPL,phandle" = <c5000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000360, registered, matched, active, busy 0 (0 ms), retain 22>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <c5000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |       "iommu-initial-translations" = <0040de01000100000040ea0100010000>
+    |     }
+    |     
+    +-o mapper-disp0-scl@3  <class IODARTMapperNub, id 0x100000353, registered, matched, active, busy 0 (546 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <03000000>
+    | |   "name" = <"mapper-disp0-scl">
+    | |   "AAPL,phandle" = <c6000000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003e8, registered, matched, active, busy 0 (23 ms), retain 7>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <c6000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-disp0-sca@4  <class IODARTMapperNub, id 0x100000354, registered, matched, active, busy 0 (486 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <04000000>
+      |   "name" = <"mapper-disp0-sca">
+      |   "AAPL,phandle" = <c7000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003d4, registered, matched, active, busy 0 (0 ms), retain 7>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <c7000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-dispgrt@2320000  <class AppleARMIODevice, id 0x1000002d9, registered, matched, active, busy 0 (1252 ms), retain 9>
+  | {
+  |   "dart-id" = <0a000000>
+  |   "IOInterruptSpecifiers" = (<ba020000>)
+  |   "AAPL,phandle" = <c8000000>
+  |   "IODeviceMemory" = (({"address"=17485135872,"length"=49152}),({"address"=17485217792,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000554d4d5300000000534d4d5500000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "remap" = <09080000>
+  |   "dart-options" = <65000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-dispgrt">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <08000000>
+  |   "bypass-8" = <>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <ba020000>
+  |   "real-time" = <>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <15000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dispgrt 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <000032020200000000c00000000000000040330202000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000010000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x100000335, registered, matched, active, busy 0 (1067 ms), retain 7>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOFunctionParent000000C8" = <>
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <c8000000>
+    | }
+    | 
+    +-o mapper-dispgrt@8  <class IODARTMapperNub, id 0x100000355, registered, matched, active, busy 0 (37 ms), retain 8>
+      | {
+      |   "name" = <"mapper-dispgrt">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <40000000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <08000000>
+      |   "AAPL,phandle" = <c9000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000361, registered, matched, active, busy 0 (0 ms), retain 6>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <c9000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-dcpext0@6340000  <class AppleARMIODevice, id 0x1000002e4, registered, matched, active, busy 0 (1545 ms), retain 10>
+  | {
+  |   "pt-region-24" = <0000e1ff010100000000e3ff01010000>
+  |   "dart-id" = <0b000000>
+  |   "pt-region-23" = <0000e3ff010100000000e5ff01010000>
+  |   "l2-tt-23" = <0000e3ff010100000200000000000000>
+  |   "AAPL,phandle" = <d3000000>
+  |   "IOInterruptSpecifiers" = (<02030000>)
+  |   "instance" = <54524144000000004441525441534300465041470000000050535f50524f5400>
+  |   "IODeviceMemory" = (({"address"=17552375808,"length"=49152}),({"address"=12892880896,"length"=16384}))
+  |   "IOReportLegendPublic" = Yes
+  |   "remap" = <1b1700001c170000>
+  |   "dart-options" = <65000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-dcpext0">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <17000000>
+  |   "vm-size-23" = <0000000010000000>
+  |   "exclave-sid" = <18000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <02030000>
+  |   "dapf-instance-0" = <0000700003000000ff7f7100030000000000800000000000000000000000000000000000000000000000000000000000000301000000701a03000000ffff771a030000000000800000000000000000000000000000000000000000000000000000000000000301000040720003000000ff7f72000300000000008000000000000000000000000000000000000000000000000000000000000003010000000000030000007f6607000300000000008000000000000000000000000000000000000000000000000000000000000003010000003c0003000000ffff3e00030000000000800000000000000000000000000000000000000000000000000000000000000301000000800203000000ffff8f0203000000000080000000000000000000000000000000000000000000000000000000000000030100>
+  |   "l1-tt-24" = <0000e1ff010100000100000000000000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <1d000000>
+  |   "clock-protection-slice-index" = <18000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dcpext0 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <000034060200000000c000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000004ae, registered, matched, active, busy 0 (478 ms), retain 31>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <d3000000>
+    |   "IOFunctionParent000000D3" = <>
+    | }
+    | 
+    +-o mapper-dcpext0@17  <class IODARTMapperNub, id 0x1000004af, registered, matched, active, busy 0 (13 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-dcpext0">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <17000000>
+    | |   "AAPL,phandle" = <d4000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000004b2, registered, matched, active, busy 0 (11 ms), retain 51>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <d4000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |       "iommu-initial-translations" = <00c05f070001000000003b0900010000>
+    |     }
+    |     
+    +-o mapper-dcpext0-exclave@18  <class IODARTMapperNub, id 0x1000004b0, registered, matched, active, busy 0 (477 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <18000000>
+      |   "name" = <"mapper-dcpext0-exclave">
+      |   "AAPL,phandle" = <d5000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000561, registered, matched, active, busy 0 (15 ms), retain 6>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <d5000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-dispext0@6300000  <class AppleARMIODevice, id 0x1000002e5, registered, matched, active, busy 0 (1692 ms), retain 10>
+  | {
+  |   "l2-tt-16" = <0080e0ff010100000200000000000000>
+  |   "dart-id" = <0c000000>
+  |   "IOInterruptSpecifiers" = (<02030000>)
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-dispext0 0"})
+  |   "AAPL,phandle" = <d6000000>
+  |   "IODeviceMemory" = (({"address"=17552113664,"length"=49152}),({"address"=17552195584,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000554d4d5300000000534d4d5500000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "remap" = <010000000700000008000000090000000a0000001b00000012100000>
+  |   "dart-options" = <65000000>
+  |   "pte-remap-carveout-only" = <>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-dispext0">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <0000000010000000>
+  |   "compatible" = <"dart,t8110">
+  |   "interrupts" = <02030000>
+  |   "flush-by-dva" = <01000000>
+  |   "page-size" = <00400000>
+  |   "l2-tt-0" = <0000e5ff010100000200000000000000>
+  |   "real-time" = <>
+  |   "pt-region-0" = <0000e5ff010100000000e7ff01010000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <1d000000>
+  |   "vm-alignment" = <010000000800000008000000>
+  |   "clock-protection-slice-index" = <17000000>
+  |   "pt-region-16" = <0080e0ff010100000000e1ff01010000>
+  |   "device_type" = <"dart">
+  |   "allow-pte-remap" = <>
+  |   "reg" = <000030060200000000c00000000000000040310602000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000010000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x100000563, registered, matched, active, busy 0 (122 ms), retain 9>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent000000D6" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <d6000000>
+    | }
+    | 
+    +-o mapper-dispext0@0  <class IODARTMapperNub, id 0x10000056a, registered, matched, active, busy 0 (50 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-dispext0">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "AAPL,phandle" = <d7000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000583, registered, matched, active, busy 0 (5 ms), retain 37>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <d7000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-dispext0-piodma@10  <class IODARTMapperNub, id 0x10000056b, registered, matched, active, busy 0 (35 ms), retain 8>
+      | {
+      |   "name" = <"mapper-dispext0-piodma">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <40000000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <10000000>
+      |   "AAPL,phandle" = <d8000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x10000056c, registered, matched, active, busy 0 (11 ms), retain 15>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <d8000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-scaler@81260000  <class AppleARMIODevice, id 0x1000002e8, registered, matched, active, busy 0 (1344 ms), retain 10>
+  | {
+  |   "dart-id" = <0d000000>
+  |   "IOInterruptSpecifiers" = (<3f040000>)
+  |   "AAPL,phandle" = <db000000>
+  |   "IODeviceMemory" = (({"address"=11025121280,"length"=131072}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-scaler">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <0000000001000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <3f040000>
+  |   "manual-availability" = <01000000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f000000000008000004000000ff0f0f000000000000000f00000000000408000004000000ff0f0f000000000000000f00000000000808000004000000ff0f0f000000000000000f00000000000c08000004000000ff0f0f000000000000000f00000000001008000004000000ff0f0f000000000000000f00000000001408000004000000ff0f0f000000000000000f00000000001808000004000000ff0f0f000000000000000f00000000001c08000004000000ff0f0f000000000000000f00000000002008000004000000ff0f0f000000000000000f00000000002408000004000000ff0f0f000000000000000f00000000002808000004000000ff0f0f000000000000000f00000000002c08000004000000ff0f0f000000000000000f00000000003008000004000000ff0f0f000000000000000f00000000003408000004000000ff0f0f000000000000000f00000000003808000004000000ff0f0f000000000000000f00000000003c08000004000000ff0f0f000000000000000f0000000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <06000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-scaler 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000268100000000000002000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000004fb, registered, matched, active, busy 0 (117 ms), retain 12>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOFunctionParent000000DB" = <>
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <db000000>
+    | }
+    | 
+    +-o mapper-scaler@0  <class IODARTMapperNub, id 0x1000004fc, registered, matched, active, busy 0 (6 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-scaler">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "AAPL,phandle" = <dc000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000050b, registered, matched, active, busy 0 (0 ms), retain 39>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <dc000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-scaler-piodma@1  <class IODARTMapperNub, id 0x1000004fd, registered, matched, active, busy 0 (6 ms), retain 8>
+      | {
+      |   "name" = <"mapper-scaler-piodma">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <40000000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <01000000>
+      |   "AAPL,phandle" = <dd000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000508, registered, matched, active, busy 0 (1 ms), retain 40>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <dd000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-jpeg0-h17p@7D020000  <class AppleARMIODevice, id 0x1000002eb, registered, matched, active, busy 0 (1319 ms), retain 9>
+  | {
+  |   "dart-id" = <0e000000>
+  |   "IOInterruptSpecifiers" = (<11040000>)
+  |   "AAPL,phandle" = <e5000000>
+  |   "IODeviceMemory" = (({"address"=10955653120,"length"=49152}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-jpeg0-h17p">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <00000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <11040000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <01000000>
+  |   "clock-protection-slice-index" = <05000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-jpeg0-h17p 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000027d0000000000c000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x10000033a, registered, matched, active, busy 0 (1067 ms), retain 7>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOFunctionParent000000E5" = <>
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <e5000000>
+    | }
+    | 
+    +-o mapper-jpeg0-h17p@0  <class IODARTMapperNub, id 0x100000358, registered, matched, active, busy 0 (842 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <00000000>
+      |   "name" = <"mapper-jpeg0-h17p">
+      |   "AAPL,phandle" = <e6000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000427, registered, matched, active, busy 0 (79 ms), retain 8>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <e6000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-jpeg1-h17p@7D080000  <class AppleARMIODevice, id 0x1000002ec, registered, matched, active, busy 0 (516 ms), retain 9>
+  | {
+  |   "dart-id" = <0f000000>
+  |   "IOInterruptSpecifiers" = (<14040000>)
+  |   "AAPL,phandle" = <e7000000>
+  |   "IODeviceMemory" = (({"address"=10956046336,"length"=49152}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-jpeg1-h17p">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <00000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <14040000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <01000000>
+  |   "clock-protection-slice-index" = <04000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-jpeg1-h17p 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000087d0000000000c000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003a3, registered, matched, active, busy 0 (67 ms), retain 7>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent000000E7" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <e7000000>
+    | }
+    | 
+    +-o mapper-jpeg1-h17p@0  <class IODARTMapperNub, id 0x1000003a4, registered, matched, active, busy 0 (25 ms), retain 8>
+      | {
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <00000000>
+      |   "name" = <"mapper-jpeg1-h17p">
+      |   "AAPL,phandle" = <e8000000>
+      |   "compatible" = <"iommu-mapper">
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003ac, registered, matched, active, busy 0 (0 ms), retain 8>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <e8000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-ave@75080000  <class AppleARMIODevice, id 0x1000002ee, registered, matched, active, busy 0 (460 ms), retain 9>
+  | {
+  |   "dart-id" = <10000000>
+  |   "IOInterruptSpecifiers" = (<bb030000>)
+  |   "AAPL,phandle" = <ea000000>
+  |   "IODeviceMemory" = (({"address"=10821828608,"length"=49152}),({"address"=10821959680,"length"=49152}),({"address"=10821910528,"length"=16384}),({"address"=10822025216,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <5452414400000000444152540000000054524144010000004350554441525400554d4d5300000000534d4d550000000046504144010000004350555f44415046465041470000000050535f50524f5400>
+  |   "dart-tunables-instance-1" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "remap" = <01000000>
+  |   "dart-options" = <25000000>
+  |   "IOReportLegendPublic" = Yes
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-ave">
+  |   "interrupt-parent" = <45000000>
+  |   "bypass-12" = <>
+  |   "sid" = <000000000c000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <bb030000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff00000000000808080000000000280200000400000000003f000000000000000a00000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f0000000000080000040000003f000f0000000000000003000000000004080000040000003f000f0000000000080002000000000008080000040000003f000f00000000000c000200000000000c080000040000003f000f0000000000100002000000000010080000040000003f000f0000000000140000000000000014080000040000003f000f0000000000150002000000000018080000040000003f000f000000000019000200000000001c080000040000003f000f00000000001d0000000000000020080000040000003f000f00000000001e0004000000000024080000040000003f000f00000000002e0003000000000028080000040000003f000f000000000036000200000000002c080000040000003f000f00000000003a0000000000000030080000040000003f000f00000000003b0001000000000034080000040000003f000f00000000003d0000000000000038080000040000003f000f00000000003e000100000000003c080000040000003f000f00000000003e00010000000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <0700000008000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-ave 0"})
+  |   "dapf-instance-1" = <10c1e089020000001f88e289020000000100000000000000000000000000000000000000000000000000000000000000000301000080e589020000000380e58902000000010000000000000000000000000000000000000000000000000000000000000000030100>
+  |   "device_type" = <"dart">
+  |   "reg" = <000008750000000000c000000000000000000a750000000000c00000000000000040097500000000004000000000000000000b7500000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x10000039f, registered, matched, active, busy 0 (27 ms), retain 10>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "IOFunctionParent000000EA" = <>
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <ea000000>
+    | }
+    | 
+    +-o mapper-ave@0  <class IODARTMapperNub, id 0x1000003a0, registered, matched, active, busy 0 (27 ms), retain 8>
+      | {
+      |   "name" = <"mapper-ave">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <00020000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <00000000>
+      |   "AAPL,phandle" = <eb000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000003a8, registered, matched, active, busy 0 (0 ms), retain 12>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <eb000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-avd@71020000  <class AppleARMIODevice, id 0x1000002f0, registered, matched, active, busy 0 (1207 ms), retain 11>
+  | {
+  |   "dart-id" = <11000000>
+  |   "IOInterruptSpecifiers" = (<af030000>)
+  |   "AAPL,phandle" = <f0000000>
+  |   "IODeviceMemory" = (({"address"=15049293824,"length"=131072}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "ignore-secondary" = <>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-avd">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <000000000100000002000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <af030000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f0000000000080000040000003f000f0000000000000001000000000004080000040000003f000f0000000000020002000000000008080000040000003f000f000000000006000400000000000c080000040000003f000f0000000000160001000000000010080000040000003f000f0000000000180003000000000014080000040000003f000f0000000000200004000000000018080000040000003f000f000000000000000000000000001c080000040000003f000f0000000000000000000000000020080000040000003f000f0000000000000000000000000024080000040000003f000f0000000000000000000000000028080000040000003f000f000000000000000000000000002c080000040000003f000f0000000000000000000000000030080000040000003f000f0000000000000000000000000034080000040000003f000f0000000000000000000000000038080000040000003f000f000000000000000000000000003c080000040000003f000f00000000000000000000000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <10000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-avd 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000027101000000000002000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000004d1, registered, matched, active, busy 0 (111 ms), retain 29>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <f0000000>
+    |   "IOFunctionParent000000F0" = <>
+    | }
+    | 
+    +-o mapper-avd@0  <class IODARTMapperNub, id 0x1000004d4, registered, matched, active, busy 0 (16 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-avd">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "AAPL,phandle" = <f1000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000004d8, registered, matched, active, busy 0 (15 ms), retain 46>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <f1000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-avd-piodma@1  <class IODARTMapperNub, id 0x1000004d5, registered, matched, active, busy 0 (7 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-avd-piodma">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <40000000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <01000000>
+    | |   "AAPL,phandle" = <f2000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000004d9, registered, matched, active, busy 0 (4 ms), retain 40>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <f2000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-avd-adsbuf@2  <class IODARTMapperNub, id 0x1000004d6, registered, matched, active, busy 0 (2 ms), retain 8>
+      | {
+      |   "name" = <"mapper-avd-adsbuf">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <40000000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <02000000>
+      |   "AAPL,phandle" = <f3000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000004da, registered, matched, active, busy 0 (0 ms), retain 7>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <f3000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-apr@85020000  <class AppleARMIODevice, id 0x1000002f2, registered, matched, active, busy 0 (1121 ms), retain 9>
+  | {
+  |   "dart-id" = <12000000>
+  |   "IOInterruptSpecifiers" = (<e9040000>)
+  |   "AAPL,phandle" = <f5000000>
+  |   "IODeviceMemory" = (({"address"=11089870848,"length"=131072}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <54524144000000004441525400000000465041470000000050535f50524f5400>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "trans-idle-timeout" = <64000000>
+  |   "name" = <"dart-apr">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <00000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <e9040000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f0000000000080000040000007f000f0000000000000006000000000004080000040000007f000f0000000000000006000000000008080000040000007f000f000000000000000600000000000c080000040000007f000f0000000000000006000000000010080000040000007f000f0000000000000006000000000014080000040000007f000f0000000000000006000000000018080000040000007f000f000000000000000600000000001c080000040000007f000f0000000000400002000000000020080000040000007f000f0000000000400002000000000024080000040000007f000f0000000000400002000000000028080000040000007f000f000000000040000200000000002c080000040000007f000f0000000000400002000000000030080000040000007f000f0000000000400002000000000034080000040000007f000f0000000000400002000000000038080000040000007f000f000000000040000200000000003c080000040000007f000f00000000004000020000000000>
+  |   "sid-count" = <01000000>
+  |   "clock-protection-slice-index" = <0b000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-apr 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <0000028500000000000002000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000004ce, registered, matched, active, busy 0 (28 ms), retain 7>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <f5000000>
+    |   "IOFunctionParent000000F5" = <>
+    | }
+    | 
+    +-o mapper-apr@0  <class IODARTMapperNub, id 0x1000004cf, registered, matched, active, busy 0 (14 ms), retain 8>
+      | {
+      |   "name" = <"mapper-apr">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <80000000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <00000000>
+      |   "AAPL,phandle" = <f6000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x1000004e0, registered, matched, active, busy 0 (2 ms), retain 7>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <f6000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-isp@128C0000  <class AppleARMIODevice, id 0x1000002f4, registered, matched, active, busy 0 (1492 ms), retain 15>
+  | {
+  |   "dart-id" = <13000000>
+  |   "IOInterruptSpecifiers" = (<55010000>)
+  |   "bypass-15" = <>
+  |   "AAPL,phandle" = <f8000000>
+  |   "IODeviceMemory" = (({"address"=13464502272,"length"=49152}),({"address"=13464633344,"length"=49152}),({"address"=13464764416,"length"=49152}),({"address"=13464715264,"length"=16384}),({"address"=13464846336,"length"=16384}),({"address"=13464567808,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <5452414400000000444152544c4c5400545241440100000044415254424c4b0054524144020000004441525452540000554d4d5301000000534d4d55424c4b00554d4d5302000000534d4d55525400004650414400000000444150464c4c5400465041470000000050535f50524f5400>
+  |   "dart-tunables-instance-1" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "remap" = <010000000200000006000000070000000a0000000b000000>
+  |   "dart-options" = <25000000>
+  |   "IOReportLegendPublic" = Yes
+  |   "ignore-secondary" = <>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-isp">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <000000000c000000>
+  |   "exclave-sid" = <0400000005000000080000000900000003000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <55010000>
+  |   "manual-availability" = <01000000>
+  |   "real-time" = <>
+  |   "dapf-instance-0" = <004070000300000063407000030000000100000000000000000000000000000000000000000000000000000000000000000301000000730003000000ff3f73000300000001000000000000000000000000000000000000000000000000000000000000000003010000c0e3000300000003c0e3000300000001000000000000000000000000000000000000000000000000000000000000000003010000c06210030000000380641003000000010000000000000000000000000000000000000000000000000000000000000000030100000066010400000003006601040000000100000000000000000000000000000000000000000000000000000000000000000301000040002002000000fc620120020000000100000000000000000000000000000000000000000000000000000000000000000301000040042002000000fc620520020000000100000000000000000000000000000000000000000000000000000000000000000301000040082002000000fc6209200200000001000000000000000000000000000000000000000000000000000000000000000003010000400c2002000000fc620d20020000000100000000000000000000000000000000000000000000000000000000000000000301000040102002000000fc621120020000000100000000000000000000000000000000000000000000000000000000000000000301000040820203000000044082020300000001000000000000000000000000000000000000000000000000000000000000000003010000003c000300000000403e0003000000010000000000000000000000000000000000000000000000000000000000000000030100>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <10000000>
+  |   "dart-tunables-instance-2" = <0c020000040000002105008000000000210500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "clock-protection-slice-index" = <0d0000000e0000000f000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-isp 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <00008c120100000000c000000000000000008e120100000000c0000000000000000090120100000000c000000000000000408f120100000000400000000000000040911201000000004000000000000000008d1201000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <000000f000000000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000004fe, registered, matched, active, busy 0 (269 ms), retain 27>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IOFunctionParent000000F8" = <>
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <f8000000>
+    | }
+    | 
+    +-o mapper-isp@0  <class IODARTMapperNub, id 0x1000004ff, registered, matched, active, busy 0 (269 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-isp">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <00040000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "AAPL,phandle" = <f9000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000560, registered, matched, active, busy 0 (0 ms), retain 166>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <f9000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-isp-mpm@C  <class IODARTMapperNub, id 0x100000500, registered, matched, active, busy 0 (255 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-isp-mpm">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <b80b0000>
+    | |   "iomd-cache-size" = <00040000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <0c000000>
+    | |   "AAPL,phandle" = <fa000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000502, registered, matched, active, busy 0 (114 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <fa000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-isp-epipe0-exclave@4  <class IODARTMapperNub, id 0x100000501, registered, matched, active, busy 0 (114 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-isp-epipe0-exclave">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <b80b0000>
+    | |   "iomd-cache-size" = <00040000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <04000000>
+    | |   "AAPL,phandle" = <fb000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000052f, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <fb000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-isp-epipe1-exclave@5  <class IODARTMapperNub, id 0x100000503, registered, matched, active, busy 0 (0 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-isp-epipe1-exclave">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <b80b0000>
+    | |   "iomd-cache-size" = <00040000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <05000000>
+    | |   "AAPL,phandle" = <fc000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000507, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <fc000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-isp-piodma0-exclave@8  <class IODARTMapperNub, id 0x100000504, registered, matched, active, busy 0 (130 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-isp-piodma0-exclave">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <b80b0000>
+    | |   "iomd-cache-size" = <00040000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <08000000>
+    | |   "AAPL,phandle" = <fd000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000050c, registered, matched, active, busy 0 (127 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <fd000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-isp-piodma1-exclave@9  <class IODARTMapperNub, id 0x100000505, registered, matched, active, busy 0 (4 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-isp-piodma1-exclave">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <b80b0000>
+    | |   "iomd-cache-size" = <00040000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <09000000>
+    | |   "AAPL,phandle" = <fe000000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x10000050d, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <fe000000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-isp-exclave-secure1@3  <class IODARTMapperNub, id 0x100000506, registered, matched, active, busy 0 (186 ms), retain 8>
+      | {
+      |   "name" = <"mapper-isp-exclave-secure1">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <b80b0000>
+      |   "iomd-cache-size" = <00040000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <03000000>
+      |   "AAPL,phandle" = <ff000000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x100000530, registered, matched, active, busy 0 (72 ms), retain 6>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <ff000000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
++-o dart-ane@F1800000  <class AppleARMIODevice, id 0x1000002f8, registered, matched, active, busy 0 (929 ms), retain 17>
+  | {
+  |   "dart-id" = <14000000>
+  |   "bypass-13" = <>
+  |   "IOInterruptSpecifiers" = (<90020000>)
+  |   "AAPL,phandle" = <03010000>
+  |   "IODeviceMemory" = (({"address"=17205035008,"length"=49152}),({"address"=17205166080,"length"=131072}),({"address"=17205297152,"length"=131072}),({"address"=17205100544,"length"=16384}),({"address"=12892880896,"length"=16384}))
+  |   "instance" = <5452414400000000444152544c4c540054524144010000004441525442524400545241440200000044415254425752004650414400000000444150464c4c5400465041470000000050535f50524f5400>
+  |   "dart-tunables-instance-1" = <0c02000004000000f507008000000000f50500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f000000000008000004000000ff000f000000000000000600000000000408000004000000ff000f000000000040000600000000000808000004000000ff000f000000000080000300000000000c08000004000000ff000f000000000080000300000000001008000004000000ff000f000000000088000100000000001408000004000000ff000f000000000088000100000000001808000004000000ff000f000000000088000100000000001c08000004000000ff000f000000000088000100000000002008000004000000ff000f000000000088000100000000002408000004000000ff000f000000000088000100000000002808000004000000ff000f000000000088000100000000002c08000004000000ff000f000000000088000100000000003008000004000000ff000f000000000088000100000000003408000004000000ff000f000000000088000100000000003808000004000000ff000f000000000088000100000000003c08000004000000ff000f00000000008800010000000000>
+  |   "IOReportLegendPublic" = Yes
+  |   "dart-options" = <25000000>
+  |   "IOInterruptControllers" = ("IOInterruptController00000045")
+  |   "name" = <"dart-ane">
+  |   "interrupt-parent" = <45000000>
+  |   "sid" = <000000000b0000000f0000000a0000000d000000>
+  |   "bypass-10" = <>
+  |   "exclave-sid" = <01000000020000000300000004000000050000000600000007000000>
+  |   "compatible" = <"dart,t8110">
+  |   "page-size" = <00400000>
+  |   "flush-by-dva" = <01000000>
+  |   "interrupts" = <90020000>
+  |   "manual-availability" = <01000000>
+  |   "dapf-instance-0" = <0080662103000000038066210300000001000000000000000000000000000000000000000000000000000000000000000003010000c070000300000013c07000030000000100000000000000000000000000000000000000000000000000000000000000000301009002700003000000930270000300000001000000000000000000000000000000000000000000000000000000000000000003010000806682040000000380668204000000010000000000000000000000000000000000000000000000000000000000000000030100>
+  |   "dart-tunables-instance-2" = <0c02000004000000f507008000000000f50500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f0000000000080000040000007f000f0000000000000006000000000004080000040000007f000f0000000000000006000000000008080000040000007f000f000000000040000100000000000c080000040000007f000f0000000000400001000000000010080000040000007f000f0000000000400001000000000014080000040000007f000f0000000000400001000000000018080000040000007f000f000000000040000100000000001c080000040000007f000f0000000000400001000000000020080000040000007f000f0000000000400001000000000024080000040000007f000f0000000000400001000000000028080000040000007f000f000000000040000100000000002c080000040000007f000f0000000000400001000000000030080000040000007f000f0000000000400001000000000034080000040000007f000f0000000000400001000000000038080000040000007f000f000000000040000100000000003c080000040000007f000f00000000004000010000000000>
+  |   "vm-base" = <0000000000010000>
+  |   "dart-tunables-instance-0" = <0c02000004000000f507008000000000f50500800000000020020000040000000f0f0f00000000000f0f0f00000000002402000004000000ffffff000000000008080800000000000003000004000000311f00000000000001000000000000000803000004000000fcffff3f0000000000000010000000001003000004000000fcffff3f00000000fcffff3f000000001803000004000000311f00000000000001000000000000002003000004000000fcffff3f000000000000f00f000000002803000004000000fcffff3f00000000fc17f00f00000000>
+  |   "sid-count" = <10000000>
+  |   "clock-protection-slice-index" = <110000001200000013000000>
+  |   "IOReportLegend" = ({"IOReportGroupName"="Interrupt Statistics (by index)","IOReportChannels"=((5291294645182005248,4295098369,"               First Level Interrupt Handler Count"),(5291294645182005249,4295098369,"              Second Level Interrupt Handler Count"),(5291294645182005250,4295098369,"        First Level Interrupt Handler Time (MATUs)"),(5291294645182005251,4295098369,"   Second Level Interrupt Handler CPU Time (MATUs)"),(5291294645182005252,4295098369,"Second Level Interrupt Handler System Time (MATUs)")),"IOReportChannelInfo"={"IOReportChannelUnit"=0},"IOReportSubGroupName"="dart-ane 0"})
+  |   "device_type" = <"dart">
+  |   "reg" = <000080f10100000000c0000000000000000082f1010000000000020000000000000084f1010000000000020000000000000081f101000000004000000000000000c079f0000000000040000000000000>
+  |   "vm-size" = <0000000000030000>
+  | }
+  | 
+  +-o AppleT8110DART  <class AppleT8110DART, id 0x1000003b2, registered, matched, active, busy 0 (424 ms), retain 31>
+    | {
+    |   "IOClass" = "AppleT8110DART"
+    |   "CFBundleIdentifier" = "com.apple.driver.AppleT8110DART"
+    |   "IOProviderClass" = "AppleARMIODevice"
+    |   "IOPlatformActiveAction" = 80000
+    |   "noncompliant-dead-mappings" = No
+    |   "IOPlatformSleepAction" = 80000
+    |   "IOProbeScore" = 0
+    |   "IONameMatch" = "dart,t8110"
+    |   "IOMatchedAtBoot" = Yes
+    |   "IOMatchCategory" = "IODefaultMatchCategory"
+    |   "IOUserClientClass" = "IODARTClient"
+    |   "IONameMatched" = "dart,t8110"
+    |   "IOPersonalityPublisher" = "com.apple.driver.AppleT8110DART"
+    |   "CFBundleIdentifierKernel" = "com.apple.driver.AppleT8110DART"
+    |   "iommu-dart-identity" = <03010000>
+    |   "IOFunctionParent00000103" = <>
+    | }
+    | 
+    +-o mapper-ane@0  <class IODARTMapperNub, id 0x1000003b3, registered, matched, active, busy 0 (157 ms), retain 8>
+    | | {
+    | |   "name" = <"mapper-ane">
+    | |   "compatible" = <"iommu-mapper">
+    | |   "iomd-cache-ttl" = <d0070000>
+    | |   "iomd-cache-size" = <00020000>
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <00000000>
+    | |   "AAPL,phandle" = <04010000>
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003bc, registered, matched, active, busy 0 (113 ms), retain 1039>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "iommu-dart-translation" = Yes
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <04010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso1@1  <class IODARTMapperNub, id 0x1000003b4, registered, matched, active, busy 0 (44 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <01000000>
+    | |   "name" = <"mapper-ane-iso1">
+    | |   "AAPL,phandle" = <05010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003bb, registered, matched, active, busy 0 (11 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <05010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso2@2  <class IODARTMapperNub, id 0x1000003b5, registered, matched, active, busy 0 (153 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <02000000>
+    | |   "name" = <"mapper-ane-iso2">
+    | |   "AAPL,phandle" = <06010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003d7, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <06010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso3@3  <class IODARTMapperNub, id 0x1000003d6, registered, matched, active, busy 0 (3 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <03000000>
+    | |   "name" = <"mapper-ane-iso3">
+    | |   "AAPL,phandle" = <07010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003dd, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <07010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso4@4  <class IODARTMapperNub, id 0x1000003db, registered, matched, active, busy 0 (223 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <04000000>
+    | |   "name" = <"mapper-ane-iso4">
+    | |   "AAPL,phandle" = <08010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000403, registered, matched, active, busy 0 (170 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <08010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso5@5  <class IODARTMapperNub, id 0x1000003eb, registered, matched, active, busy 0 (1 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <05000000>
+    | |   "name" = <"mapper-ane-iso5">
+    | |   "AAPL,phandle" = <09010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003ef, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <09010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso6@6  <class IODARTMapperNub, id 0x1000003ec, registered, matched, active, busy 0 (21 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <06000000>
+    | |   "name" = <"mapper-ane-iso6">
+    | |   "AAPL,phandle" = <0a010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x1000003f4, registered, matched, active, busy 0 (19 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <0a010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-iso7@7  <class IODARTMapperNub, id 0x1000003ed, registered, matched, active, busy 0 (236 ms), retain 8>
+    | | {
+    | |   "device_type" = <"dart-mapper">
+    | |   "reg" = <07000000>
+    | |   "name" = <"mapper-ane-iso7">
+    | |   "AAPL,phandle" = <0b010000>
+    | |   "compatible" = <"iommu-mapper">
+    | | }
+    | | 
+    | +-o IODARTMapper  <class IODARTMapper, id 0x100000475, registered, matched, active, busy 0 (0 ms), retain 6>
+    |     {
+    |       "IOClass" = "IODARTMapper"
+    |       "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+    |       "IOProviderClass" = "IODARTMapperNub"
+    |       "IOUserClientClass" = "IODARTMapperClient"
+    |       "IOProbeScore" = 0
+    |       "IONameMatch" = "iommu-mapper"
+    |       "IOMatchedAtBoot" = Yes
+    |       "IOMatchCategory" = "IODefaultMatchCategory"
+    |       "IONameMatched" = "iommu-mapper"
+    |       "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+    |       "IOMapperID" = <0b010000>
+    |       "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+    |     }
+    |     
+    +-o mapper-ane-mpm@B  <class IODARTMapperNub, id 0x1000003ee, registered, matched, active, busy 0 (75 ms), retain 8>
+      | {
+      |   "name" = <"mapper-ane-mpm">
+      |   "compatible" = <"iommu-mapper">
+      |   "iomd-cache-ttl" = <d0070000>
+      |   "iomd-cache-size" = <00020000>
+      |   "device_type" = <"dart-mapper">
+      |   "reg" = <0b000000>
+      |   "AAPL,phandle" = <0c010000>
+      | }
+      | 
+      +-o IODARTMapper  <class IODARTMapper, id 0x10000041b, registered, matched, active, busy 0 (0 ms), retain 1032>
+          {
+            "IOClass" = "IODARTMapper"
+            "CFBundleIdentifier" = "com.apple.driver.IODARTFamily"
+            "IOProviderClass" = "IODARTMapperNub"
+            "iommu-dart-translation" = Yes
+            "IOUserClientClass" = "IODARTMapperClient"
+            "IOProbeScore" = 0
+            "IONameMatch" = "iommu-mapper"
+            "IOMatchedAtBoot" = Yes
+            "IOMatchCategory" = "IODefaultMatchCategory"
+            "IONameMatched" = "iommu-mapper"
+            "IOPersonalityPublisher" = "com.apple.driver.IODARTFamily"
+            "IOMapperID" = <0c010000>
+            "CFBundleIdentifierKernel" = "com.apple.driver.IODARTFamily"
+          }
+          
+
