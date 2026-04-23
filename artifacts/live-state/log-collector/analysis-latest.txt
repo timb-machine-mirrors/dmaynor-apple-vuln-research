@@ -1,0 +1,112 @@
+Log Collector Analysis — 2026-04-22 (23 iterations, 14:07-22:51)
+================================================================
+
+1. COLLECTOR SUMMARY — DENIAL & CRASH SPIKES
+---------------------------------------------
+- Two major denial spikes: iter 5 (deny=961) and iter 7 (deny=867)
+  Both driven by `heard` process sandbox denials: cfprefsd rejecting
+  heard's reads of com.apple.CloudKit preferences (missing
+  user-preference-read sandbox access). Burst pattern, not sustained.
+- Latest iteration (iter 23) shows deny=14, all from nehelper denying
+  mDNSResponder requests (missing com.apple.private.nehelper.privileged
+  entitlement). Correlates with AWDL channel-hopping activity.
+- 4 Bluetooth WILLSLEEP violations in iter 23 (locationd, CBDaemon
+  advertiser sessions stopping during sleep transition).
+- Total crashes captured: 7 across all iterations (iters 5,7,9,11,14).
+  All MTLCompilerService — see below.
+
+2. SECURITY EVENTS — SANDBOX/AMFI/XPROTECT
+-------------------------------------------
+- heard sandbox denials (CloudKit plist reads): HIGH VOLUME but known
+  pattern. heard daemon lacks user-preference-read entitlement. Not new.
+- threadradiod sandbox init failures: 5 plist sandbox extensions failed
+  at process start. Minor — standard Thread radio daemon startup noise.
+- mDNSResponder entitlement denial by nehelper: INTERESTING. Burst of
+  denials during WiFi state transitions (sleep/wake, AWDL activation).
+  mDNSResponder missing com.apple.private.nehelper.privileged. Could be
+  exploitable timing window — mDNS makes privileged requests that get
+  denied during network transitions.
+- XProtect: Active and scanning with yara rules from
+  /var/protected/xprotect/XProtect.bundle. Normal operation.
+- No AMFI enforcement events detected.
+
+3. KERNEL / DMESG
+-----------------
+- Two dmesg spikes: iter 17 (dmesg=1187) and iter 19 (dmesg=1355).
+  Both above normal baseline (~950). Likely correlated with increased
+  AWDL activity or channel switching.
+- AppleLOM.Watchdog lookup failures: 6 in latest kernel log, consistent
+  30-second cadence. watchdogd[119] looking up com.apple.AppleLOM.Watchdog
+  service that doesn't exist. LOM = Lights Out Management — this service
+  is expected on server hardware, not consumer. Harmless but notable as
+  a ghost service reference on A18 Pro.
+- No kernel panics, no memory faults, no IOKit errors in dmesg.
+
+4. MEDIATEK MT7932 FIRMWARE
+----------------------------
+- Consistent error rate: 25-45 errors per iteration (steady state).
+  All errors are updatePerChannelStats CCA calculation errors during
+  channel switches. KNOWN — logged as INIT ERROR in driver, not true
+  failures. Normal MCC (Multi-Channel Concurrency) bookkeeping noise.
+- AWDL activity: Spiked in early iterations (awdl=46-64 in iters 1-4),
+  dropped to 0 for most middle iterations, returned in iter 23 (awdl=25).
+  The return correlates with the mDNSResponder denial burst.
+- PM (power management) events spike in iter 23 (pm=170) — firmware
+  cycling between ACTIVE_MODE and POWER_SAVE rapidly during AWDL.
+  Force-stopping KAT (Keep-Alive Timer) repeatedly on AWDL notify.
+- Channel sequence: 6 (2.4GHz), 69 (5GHz), 149 (5GHz) in rotation.
+  Bluetooth coexistence active (BtOn=1, BtPro=0x304).
+- No firmware asserts, no watchdog resets, no crash indicators.
+
+5. CRASH REPORTS
+----------------
+- 5 MTLCompilerService .ips files from 14:54-15:07 timeframe.
+  ALL are EXC_BAD_ACCESS / EXC_ARM_PAC_FAIL crashes.
+  Faulting address: 0xd63f091f (not in any mapped region).
+  Exception subtype: PAC_EXCEPTION (code 261).
+  Crash location: MTLConnectionCtx::MTLConnectionCtx() ->
+    MTLCompilerService::getConnectionCtxInstance() ->
+    MTLCompilerService::messageHandler()
+  Responsible process: mtl_xpc_probe (our probing tool).
+  These are KNOWN — direct result of V-047 XPC probing.
+  PAC failures indicate the MTLCompilerService is authenticating
+  function pointers and our probe input corrupts them.
+- spotlightknowledged.updater .diag (652KB) at 14:28 — diagnostic
+  capture, not a crash. Standard Spotlight indexing overhead report.
+- suggestd .diag (54KB) at 16:45 — CPU resource diagnostic. suggestd
+  hit CPU resource limit. Minor.
+
+6. KERNEL LOGS — IOKit/KEXT
+----------------------------
+- Latest kernel log (22:51) shows only Bluetooth IOKit power source
+  updates (Device1,8237 via BLE, Battery -85% — clearly a connected
+  headset accessory). No IOKit errors, no kext load/unload events.
+- No AGX/GPU events in kernel logs. MTLCompilerService crashes don't
+  propagate to kernel.
+
+FINDINGS RELEVANT TO ACTIVE RESEARCH
+=====================================
+
+MTLCompilerService / V-047:
+  - PAC_FAIL crash pattern CONFIRMED in production logs. The PAC check
+    kills the process at MTLConnectionCtx construction. This validates
+    that PAC is enforced in the XPC message handler path. Research note:
+    the service has NO sandbox profile and runs as calling user. PAC is
+    the only defense preventing code execution after the XPC message
+    parsing stage.
+  - Crash clustering: 3 crashes at 14:54, then 2 more at 15:07 after
+    the service respawned. launchd tracking consecutive crash count.
+
+mDNSResponder Entitlement Gap:
+  - NEW FINDING. mDNSResponder (pid 192, system daemon) is making
+    requests to nehelper that require com.apple.private.nehelper.privileged
+    but doesn't have it. This creates a burst of denied operations during
+    AWDL/network transitions. Worth investigating whether this denial
+    pattern can be leveraged — if mDNSResponder falls back to an
+    unprivileged path, that path may have weaker validation.
+
+AWDL / Power State Timing:
+  - The correlation between AWDL activation, mDNS denial bursts, and
+    Bluetooth WILLSLEEP violations suggests a window during sleep/wake
+    where multiple daemons are in transitional states. Not directly
+    exploitable from current data but worth monitoring for races.

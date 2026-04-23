@@ -22,8 +22,8 @@
 - [x] 5 crash reports captured in artifacts/mtl-crashes/
 - [x] Code signing flags=0x0 confirmed — no hardened runtime, no library validation
 - [x] pluginPath dlopen validates against prefixes: /Library/Frameworks (root-writable), /System/Library/Frameworks (SSV), /usr/lib/gcc (nonexistent)
-- [ ] **CRITICAL**: Build requestType 0x10 exploit PoC — craft MachO-like input that controls which address gets read. This is an unprivileged info leak from the Metal compiler's address space.
-- [ ] RE metalfe::GPUArchiver::guessDescriptorExtension to map exactly how input bytes become the dereferenced pointer — determine if write primitives exist too
+- [x] RE metalfe::GPUArchiver::guessDescriptorExtension — COMPLETE via Ghidra. Read address = (8 bytes from XPC payload at MemoryBuffer+0x8) + 4. Type confusion: XPC bytes treated as heap pointer. Comparison oracle against 11 known magic values. No write path.
+- [ ] Build requestType 0x10 PoC — craft XPC payload to control read address, probe MTLCompilerService memory via comparison oracle (10s throttle per crash)
 - [ ] Test on Air: same crashes on M5? Same code signing flags?
 
 ### V-047 AppleJPEGDriver Full Chain
@@ -41,21 +41,33 @@
 
 ## Priority 2 — New Root Daemon Investigation (from app mapper)
 
-### threadrad (root, activated by 15+ apps)
-- [ ] Enumerate: find binary, entitlements, sandbox profile, Mach services
-- [ ] From lsof: what files/sockets does it hold?
-- [ ] What is threadrad? (Thread radiation? Thread scheduling? Media threading?)
-- [ ] Is it reachable from unprivileged via the apps that activate it?
-- [ ] RE if interesting
+### threadradiod (root, Thread 802.15.4 mesh, activated by 15+ apps)
+- [x] Enumerate: /System/Library/PrivateFrameworks/CoreThreadRadio.framework/threadradiod, 18.5MB, OpenThread+OTBR
+- [x] XPC service: com.apple.wpantund.xpc, 20+ fillmore methods (masterkey, commissioning, firmware update, radio control)
+- [x] Broad sandbox exceptions: (allow system-socket), (allow iokit-get-properties) unrestricted
+- [x] DriverKit access to Centauri radio chip (Alpha/Beta/Control variants)
+- [x] **FINDING**: String "Entitlement checks are disabled for client connections" found in binary
+- [ ] **HIGH PRIORITY**: Verify entitlement bypass is active — XPC probe sent but daemon exits immediately (exit code 1, 776 runs)
+- [ ] Test on Air: does threadradiod stay alive longer on M5? (Thread may work differently)
+- [ ] RE the entitlement check disable codepath — is it a debug flag or runtime condition?
 
 ### kernelmanagerd (root, activated by Apple Configurator)
-- [ ] Enumerate: entitlements, sandbox, what kernel management operations it exposes
-- [ ] Can unprivileged trigger it (beyond Apple Configurator)?
-- [ ] Does it have XPC services accessible from user-level?
+- [x] Enumerate: 23 entitlements inc SIP bypass, TCC full disk, NVRAM write, kext management
+- [x] Sandboxed but permissive: (allow iokit*), (allow process-exec*), (allow file-read*)
+- [x] 3 Mach services; KernelExtensionServer connectable from unpriv (operations gated)
+- [x] PanicOnConsecutiveCrash=true — crasher bug = kernel panic DoS
+- [ ] Test KernelExtensionServer XPC from unprivileged — what operations are accessible?
+- [ ] RE AllowAllSystemPolicyClient fallback — reduced kext validation when SystemPolicy unavailable?
 
-### avbdeviced (root, activated by Audio MIDI Setup)
-- [ ] Enumerate: AVB (Audio Video Bridging) network daemon
-- [ ] Network-facing? What protocols does it speak?
+### avbdeviced — **CRITICAL TARGET** (root, NO sandbox, NO hardened runtime, flags=0x0)
+- [x] Enumerate: /usr/sbin/avbdeviced, root, IEEE 1722.1 (AVDECC) protocol parser
+- [x] **NO SANDBOX, NO ENTITLEMENTS, NO HARDENED RUNTIME (flags=0x0)**
+- [x] 5 Mach/XPC services with NO visible entitlement gating
+- [x] Can be force-activated by creating /Library/Application Support/Apple/com.apple.avbdeviced.devices
+- [ ] **CRITICAL**: Probe all 5 XPC services from unprivileged — any respond?
+- [ ] Test DYLD_INSERT_LIBRARIES injection (flags=0x0 = no library validation)
+- [ ] RE IEEE 1722.1 parser — network-facing on Ethernet layer 2
+- [ ] Test on Air: same configuration? RF testing with actual Ethernet AVB traffic
 
 ### uncd (root, activated by GarageBand)
 - [ ] What is uncd? Enumerate binary, entitlements, sandbox
@@ -78,9 +90,14 @@
 - [ ] Test if /etc/ppp/options is parsed (create test file as root)
 - [ ] Check pppd EAP parser for CVE-2020-8597 via Ghidra RE
 
-### contextstored POSIX SHM Race
-- [ ] Test shm_open("contextstored", O_CREAT|O_RDWR, 0666) from unprivileged BEFORE daemon launch
-- [ ] If succeeds: does contextstored map the attacker-controlled segment?
+### contextstored POSIX SHM Race — CLOSED
+- [x] CLOSED: contextstored uses SQLite WAL file-backed shared memory at /private/var/db/CoreDuet/, NOT POSIX shm_open. No race condition — files are root-owned, no shm_open import.
+
+### mDNSResponder Entitlement Gap (NEW from log analysis)
+- [ ] mDNSResponder missing com.apple.private.nehelper.privileged — denied by nehelper during AWDL transitions
+- [ ] Investigate: what fallback code path does mDNSResponder take when nehelper denies the privileged request?
+- [ ] Does the unprivileged fallback path have weaker validation? Can it be influenced by local network attacker?
+- [ ] RE mDNSResponder nehelper interaction — is this a confused deputy angle?
 
 ### coreauthd Bearer Token Transfer
 - [ ] RE isReceiver:allowedToConnectWithServerToken:senderAuditTokenData:
@@ -99,6 +116,10 @@
 - [ ] Test V-047 with PGZ exhaustion on Air — does MTE4 still catch with PGZ overwhelmed?
 - [ ] Run platform-snapshot.sh on Air after app mapper — compare live state
 - [ ] Test AppleNVMeEAN IOServiceOpen on Air — does it also open from unprivileged?
+- [ ] Run lsof baseline on Air — what root daemons are alive at idle?
+- [ ] Test MTLCompilerService crashes on Air — same flags=0x0? Same requestType 0x10 SIGSEGV?
+- [ ] RF protocol testing: Thread 802.15.4 (threadradiod), AWDL, BLE — Air as RF probe platform
+- [ ] Run cli-binary-mapper.sh on Air — diff entitled/suid binaries between A18 and M5
 
 ### Diff tasks
 - [ ] Diff app-mapper results between Neo and Air (which apps activate different daemons?)

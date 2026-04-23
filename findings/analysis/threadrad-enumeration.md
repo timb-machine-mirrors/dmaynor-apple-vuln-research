@@ -1,6 +1,6 @@
 # threadradiod Full Enumeration
 
-**Date:** 2026-04-22
+**Date:** 2026-04-22 (updated with deep enumeration)
 **Binary:** `/System/Library/PrivateFrameworks/CoreThreadRadio.framework/threadradiod`
 **Process name in ps:** `threadrad` (truncated from `threadradiod`)
 
@@ -156,10 +156,56 @@ No difference detected in entitlements between the two platforms.
 - Large binary (18.5MB) = large attack surface
 - `(allow iokit-get-properties)` without restriction -- can read any IOKit property
 
+### Critical Finding: Entitlement Check Bypass Path
+The binary contains the string:
+```
+Entitlement checks are disabled for client connections, allowing: %s
+```
+This suggests a code path where entitlement validation on incoming XPC connections can be disabled (likely for debug/cert builds, but worth verifying on production). Combined with `getEntitlementFromMethodName: method: %s, property_name: %s, serach_entitelement: %s, ret: %s` (note typo "serach"), the entitlement checking maps XPC method names to required entitlements -- if the check-disable flag is set, any client can call privileged methods.
+
+The `com.apple.private.fillmore.*` entitlements gate sensitive operations:
+- `fillmore.masterkey.get` / `.set` -- Thread network master key access
+- `fillmore.commissionOrFormNetwork` -- create/join Thread networks
+- `fillmore.startPairing` / `.stopPairing` -- device pairing
+- `fillmore.startFWUpdate` / `.stopFWUpdate` -- firmware update of radio chip
+- `fillmore.threadStart` / `.threadLeave` -- start/stop Thread radio
+
+If entitlement checks are truly disabled on production builds, an unprivileged app could control the Thread radio, extract network keys, and initiate firmware updates.
+
+### Mac-Specific Behavior
+Strings confirm: `"Threadradiod startup: setting ThreadSession OFF on MacOS"` and `"%s: Thread feature is disabled for Macs"`. The daemon starts but immediately disables the Thread radio session on Mac hardware. However:
+- The XPC service (`com.apple.wpantund.xpc`) is still registered and accepting connections
+- Feature flags control behavior: `threadAlwaysOnFeatureEnabled`, `stateMachineEnabled`, `audioNoThreadFeatureEnabled`, `threadCertEnabled`, `threadGeoEnabled`, `regulatoryCertMode`
+- A `RegulatoryCertMode` flag could potentially re-enable Thread on Mac
+- The daemon still processes XPC messages even with Thread "disabled" -- the disable only affects the radio session, not the XPC attack surface
+
 ### Prior Art
 - OpenThread has had CVEs (buffer overflows in mesh networking parsers)
 - wpantund (the original Linux Thread daemon Apple forked from) has had vulnerabilities
 - Thread/802.15.4 protocol-level attacks are well-documented in academic literature
+
+## XPC Service Subsystems (from strings)
+
+The daemon registers/uses multiple internal wpantund subsystems via XPC:
+- `com.apple.wpantund.xpc` -- main XPC service (registered in launchd)
+- `com.apple.wpantund.xpcserver` -- server-side handler
+- `com.apple.wpantund.awd` -- analytics/AWD reporting
+- `com.apple.wpantund.commissioning` -- Thread device commissioning
+- `com.apple.wpantund.ncp` -- Network Co-Processor interface
+- `com.apple.wpantund.nm` -- Network Manager
+- `com.apple.wpantund.tdm` -- Thread Diagnostics Manager
+- `com.apple.wpantund.tnm` -- Thread Network Manager
+- `com.apple.wpantund.trm` -- Thread Radio Manager
+
+D-Bus-style property path: `/org/wpantund/utun0/Property/` (from OpenThread's wpantund heritage)
+
+## Next Steps for Exploitation Research
+
+1. **Verify entitlement check bypass:** Write a minimal XPC client to connect to `com.apple.wpantund.xpc` and attempt to call fillmore methods without entitlements. If the "disabled" check is active on production, this is a real vulnerability.
+2. **Fuzz the XPC interface:** The fillmore method names give us the XPC protocol surface. Each `com.apple.private.fillmore.*` method is an XPC handler.
+3. **Check if Thread can be re-enabled on Mac:** Try setting `threadAlwaysOnFeatureEnabled` or `RegulatoryCertMode` flags via the XPC interface -- if the daemon honors these without entitlement checks, an unprivileged app could activate the Thread radio.
+4. **OpenThread version audit:** Check if the embedded OpenThread version has known CVEs.
+5. **Spinel protocol fuzzing:** If we can reach the daemon, malformed Spinel frames via XPC could trigger memory corruption in the C++ OpenThread stack.
 
 ## Data Locations
 
